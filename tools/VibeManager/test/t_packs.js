@@ -3,7 +3,7 @@
 //   사례
 //     F1 형식 검사 음성 사례(가짜 pack.json, 임시 폴더): 축 없음, 필수 계약 없음, 팩 이름 다름, selftest 파일 없음, members 파일 없음 = FAIL
 //     F2 같은 뜻 키(pack, requires_tools, entry.selftest)를 받음. skills, members 빈칸은 keyGaps, --strict 면 FAIL
-//     F3 contracts 에 적고 함수가 null 인 계약 = 미검증 계약(FAIL 아님)
+//     F3 contracts 에 적고 함수가 null 인 계약 = 미검증 계약(FAIL 아님). 선택 계약(asisLive)과 provides 에도 있는 계약도 같음. 적지 않은 선택 계약 = 오류 0, 미검증 0
 //     R1 실제 팩 전부(NSCM 7팩 + P7 새 팩): pack.json 검사와 팩 selftest 실행 결과 팩별 PASS(contract_v1.json axes 7축 NSCM 팩 이름 전부 있음,
 //        새 팩은 NSCM 팩 이름 규칙만 빼고 판정, 2026-12-05 개선안 20261204230934_SELF)
 'use strict';
@@ -53,6 +53,14 @@ try {
   // F3
   const r3 = chk({ provides: ['tobeDb'], contracts: { dbConvert: { convert: null, rules: null, when_missing: '미검증' } } });
   ok(r3.errors.length === 0 && r3.unverified.join() === 'dbConvert.convert,rules', `F3 null 계약 = 미검증 계약(${r3.unverified.join()})`);
+  // F3 선택 계약(asisLang 축 asisLive), provides 에도 있는 필수 계약. 2026-12-14 개선안 20261212132935_SELF(합친 안 20261212133714_SELF)
+  const live = { name: 'csharp-winforms', axis: 'asisLang', provides: ['asisParser'] };
+  const r3o = chk(Object.assign({}, live, { contracts: { asisLive: { open: null, query: null, when_missing: '미검증' } } }));
+  ok(r3o.errors.length === 0 && r3o.unverified.join() === 'asisLive.open,query', `F3 선택 계약 asisLive null 함수 = 미검증 계약(오류 ${r3o.errors.length}, ${r3o.unverified.join()})`);
+  const r3n = chk(live);
+  ok(r3n.errors.length === 0 && r3n.unverified.length === 0, `F3 선택 계약 asisLive 적지 않음 = 오류 ${r3n.errors.length}, 미검증 ${r3n.unverified.length}`);
+  const r3p = chk({ contracts: { dbConvert: { convert: null, when_missing: '미검증' } } });
+  ok(r3p.errors.length === 0 && r3p.unverified.join() === 'dbConvert.convert', `F3 provides 에 있는 계약의 null 함수 = 미검증 계약(${r3p.unverified.join()})`);
 } catch (e) {
   ok(false, '예외 ' + (e && e.stack ? e.stack.split('\n').slice(0, 2).join(' / ') : e));
 } finally {

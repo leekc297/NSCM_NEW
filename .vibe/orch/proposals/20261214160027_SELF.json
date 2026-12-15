@@ -1,0 +1,31 @@
+{
+  "id": "20261214160027_SELF",
+  "at": "2026-12-14T16:00:27+09:00",
+  "ms": 1797231627417,
+  "source": "self",
+  "status": "pending",
+  "sig": "pack_tokens 에 없는 팩 n개 reactn vite tailwind express mssql powerbuilder sp first 상속 미리보기 오류",
+  "title": "PACK_TOKENS 에 없는 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 상속 미리보기 오류",
+  "evidence": "inheritPreview(['react19-vite-tailwind','express-mssql','powerbuilder','sp-first'],'conversion') 가 ok false, '팩 낱말 대응 없음' 4건(2026-12-14 15:57:01). 팩 폴더 4개는 tools/packs 아래에 있음",
+  "targets": [
+    "tools/VibeManager/vm-wizard-model.js PACK_TOKENS",
+    "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "before_after": "팩 4개 중 하나를 고르면 미리보기에 '팩 낱말 대응 없음' 오류가 나옴 → PACK_TOKENS 에 팩 4개의 낱말 대응을 적어 오류 0건",
+  "verify": "node -e \"console.log(require('./tools/VibeManager/vm-wizard-model').inheritPreview(['react19-vite-tailwind','express-mssql','powerbuilder','sp-first'],'conversion').errors.length)\" 지금 4, 기대 0",
+  "rollback": "PACK_TOKENS 에 넣은 4줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204202937_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797232834274,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

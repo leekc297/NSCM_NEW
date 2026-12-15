@@ -1,0 +1,65 @@
+{
+ "base:C1_log_202612_202712": {
+  "rows": 13376,
+  "cols": 72,
+  "hash_order": "2d25fbd504257edbb8f202026d6a8017d95daa22",
+  "hash_sorted": "20f11c450bd9ab2b8151233a5d5c861b980c7632",
+  "proc_s": 1.5,
+  "fetch_s": 1.83,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C2_202612_202705": {
+  "rows": 13376,
+  "cols": 65,
+  "hash_order": "320ff296c5e11476a77696aa6fa74d4e23a43c8e",
+  "hash_sorted": "bc4d6ca3c68c9528ade5f97da3063dd4745dc766",
+  "proc_s": 1.06,
+  "fetch_s": 1.33,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C3_EXCEL_admin": {
+  "rows": 10011,
+  "cols": 72,
+  "hash_order": "0f704efc7c56d335b744ecc453cb16b869380811",
+  "hash_sorted": "432c414838b306b25f53aa6efae84c9a1825bd88",
+  "proc_s": 1.49,
+  "fetch_s": 1.44,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C4_EXCEL_DAY": {
+  "rows": 0,
+  "cols": 72,
+  "hash_order": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+  "hash_sorted": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+  "proc_s": 1.48,
+  "fetch_s": 0.46,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C5_loss_empty": {
+  "rows": 28326,
+  "cols": 72,
+  "hash_order": "fe5180aedacc4f137f52e81e70973e1915b07194",
+  "hash_sorted": "af89c451eac02ab9f9563229af6c1616879b8ab3",
+  "proc_s": 3.58,
+  "fetch_s": 2.4,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "ds0:C1_log_202612_202712": {
+  "rows": 13376,
+  "cols": 72,
+  "hash_order": "2d25fbd504257edbb8f202026d6a8017d95daa22",
+  "hash_sorted": "20f11c450bd9ab2b8151233a5d5c861b980c7632",
+  "proc_s": 1.57,
+  "fetch_s": 1.04,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "ds0:C2_202612_202705": {
+  "rows": 13376,
+  "cols": 65,
+  "hash_order": "320ff296c5e11476a77696aa6fa74d4e23a43c8e",
+  "hash_sorted": "bc4d6ca3c68c9528ade5f97da3063dd4745dc766",
+  "proc_s": 1.14,
+  "fetch_s": 0.74,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ }
+}

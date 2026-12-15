@@ -5,3 +5,16 @@
 .processFlow :global(.MuiBox-root > .MuiTypography-root:nth-child(4)) {
   display: none;
 }
+
+/* 단계 묶음 테두리 기준 (ProcessFlow groupRanges) */
+.processFlow {
+  position: relative;
+}
+
+/* 단계 묶음 테두리 — 단계 박스 위에 겹쳐 그린다. 클릭은 아래 단계로 통과 */
+.groupBox {
+  position: absolute;
+  border: 1px solid #d9dde1;
+  border-radius: 4px;
+  pointer-events: none;
+}

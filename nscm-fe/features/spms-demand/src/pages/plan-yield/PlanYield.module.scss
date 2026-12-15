@@ -31,23 +31,58 @@
   min-width: 0;
 }
 
-// ⭐ 우측 [2. 수율/Loss] 헤더 — 좌측 [1. 샘플 요청 법인] 헤더와 제목/버튼/그리드 시작 높이를 맞춘다.
-//   SubTitleArea DOM = (제목그룹 | 버튼그룹) 한 줄 + flex-wrap:wrap, 줄간 gap 8px, sx padding '12px 0 4px 0'.
-//   제목그룹을 100% 폭으로 만들어 버튼그룹을 둘째 줄로 내리면 좌측(제목행 / 저장 버튼행)과 같은 2행 구조가 된다.
-//   상단 기본 여백 12px 은 상쇄하고, 하단은 좌측 .container gap(8px)과 같도록 4px 을 더한다.
+// ⭐ 우측 [2. 수율/Loss] 헤더 — 제목행 + 버튼행 2행. 좌측 [1. 샘플 요청 법인] RequestPlantPanel.module.scss 의
+//   .header(gap 8px) / .title(28px) / .actions(우측 정렬) 와 같은 값 — 확정·Excel 버튼이 좌측 저장 버튼과 같은
+//   높이에 온다. 버튼은 화면이 직접 그린다(공용 SubTitle 툴바 미사용 — 2026-09-08 배율 따라 버튼이 가로 스크롤
+//   뒤로 밀리던 사고). 하단 8px = 좌측 .container gap 과 동일.
 .yieldHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   flex-shrink: 0;
-  margin-top: -12px;
-  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
 
-  // SubTitleArea 루트 Box > 제목그룹 Box
-  > div > :first-child {
-    flex: 1 0 100%;
-    min-height: 28px; // 좌측 .title 과 동일 — 아래 버튼행 높이를 맞춘다
-  }
+.yieldTitle {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 600;
+}
+
+.yieldActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
 }
 
 .yieldGrid {
   flex: 1;
   min-height: 0;
+}
+
+// ===== 하단 첨부파일 (2026-10-30 수율 양식) — 결재 화면 [결재의뢰] 첨부 행과 같은 모양: 좌측 라벨 칸 | 첨부 박스 =====
+.yieldFile {
+  display: flex;
+  flex-shrink: 0;
+  margin-top: 8px;
+  border: 1px solid #d9dde1;
+  font-size: 12px;
+}
+
+.yieldFileLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 90px;
+  padding: 6px;
+  border-right: 1px solid #d9dde1;
+  background-color: #f5f7f9;
+  font-weight: 600;
+}
+
+.yieldFileBody {
+  flex: 1;
+  min-width: 0;
 }

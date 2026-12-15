@@ -1,0 +1,101 @@
+         ELSE
+            NULL;   /* [E20261215-SCP0049LTYRS] 빈 값 조건 N 이면 LTY 표를 LTY_RESULT 로 그대로 복사하던 적재 제거. 아래 데이터 합치기가 LTY 표를 바로 읽음 */
+         END IF;
+
+         /* /////////////////////////////////////////////////////////////////////////////// */
+         /* 데이터 합치기                                                                   */
+         /* /////////////////////////////////////////////////////////////////////////////// */
+         INSERT INTO GT_SCP0049_ALL_NX
+                   ( DIVISION_ID
+                   , COMPANY_ID
+                   , SITE_ID
+                   , PLANT_ID
+                   , FACTORY_ID
+                   , LINE_ID
+                   , ELECTRODE_TYPE
+                   , OPERATION_ID
+                   , LOSS_CODE
+                   , ITEM_ID
+                   , LANE_QTY
+                   , YYYYMMDD
+                   , YYYYMM
+                   , YYYY
+                   , ITEM_VALUE
+                   , BEF_M6
+                   , BEF_M5
+                   , BEF_M4
+                   , BEF_M3
+                   , BEF_M2
+                   , BEF_M1
+                   , BEF_M6_RESULT
+                   , BEF_M5_RESULT
+                   , BEF_M4_RESULT
+                   , BEF_M3_RESULT
+                   , BEF_M2_RESULT
+                   , BEF_M1_RESULT )
+         SELECT LK.DIVISION_ID
+              , LK.COMPANY_ID
+              , LK.SITE_ID
+              , LK.PLANT_ID
+              , LK.FACTORY_ID
+              , LK.LINE_ID
+              , LK.ELECTRODE_TYPE
+              , LK.OPERATION_ID
+              , LK.LOSS_CODE
+              , '-'                                        /* ITEM_ID */
+              , NULL                                       /* LANE_QTY */
+              , LK.YYYYMMDD
+              , LK.YYYYMM
+              , LK.YYYY
+              , LK.ITEM_VALUE
+              , 0                                          /* BEF_M6 */
+              , 0                                          /* BEF_M5 */
+              , 0                                          /* BEF_M4 */
+              , 0                                          /* BEF_M3 */
+              , 0                                          /* BEF_M2 */
+              , 0                                          /* BEF_M1 */
+              , 0                                          /* BEF_M6_RESULT */
+              , 0                                          /* BEF_M5_RESULT */
+              , 0                                          /* BEF_M4_RESULT */
+              , 0                                          /* BEF_M3_RESULT */
+              , 0                                          /* BEF_M2_RESULT */
+              , 0                                          /* BEF_M1_RESULT */
+           FROM GT_SCP0049_ADD_STD LK
+
+         UNION ALL
+
+         SELECT LTY.DIVISION_ID
+              , LTY.COMPANY_ID
+              , LTY.SITE_ID
+              , LTY.PLANT_ID
+              , LTY.FACTORY_ID
+              , LTY.LINE_ID
+              , LTY.ELECTRODE_TYPE
+              , LTY.OPERATION_ID
+              , LTY.LOSS_CODE
+              , LTY.ITEM_ID
+              , LTY.LANE_QTY
+              , LTY.YYYYMMDD
+              , LTY.YYYYMM
+              , LTY.YYYY
+              , LTY.ITEM_VALUE
+              , 0                                          /* BEF_M6 */
+              , 0                                          /* BEF_M5 */
+              , 0                                          /* BEF_M4 */
+              , 0                                          /* BEF_M3 */
+              , 0                                          /* BEF_M2 */
+              , 0                                          /* BEF_M1 */
+              , 0                                          /* BEF_M6_RESULT */
+              , 0                                          /* BEF_M5_RESULT */
+              , 0                                          /* BEF_M4_RESULT */
+              , 0                                          /* BEF_M3_RESULT */
+              , 0                                          /* BEF_M2_RESULT */
+              , 0                                          /* BEF_M1_RESULT */
+           FROM ( SELECT DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, OPERATION_ID, LOSS_CODE, ITEM_ID, LANE_QTY, YYYYMMDD, YYYYMM, YYYY, ITEM_VALUE
+                    FROM GT_SCP0049_LTY_RESULT
+                   WHERE P_CHECK_EMPTY = 'Y'          /* 빈 값 조건 Y: 걸러 낸 LTY_RESULT */
+                  UNION ALL
+                  SELECT DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, OPERATION_ID, LOSS_CODE, ITEM_ID, LANE_QTY, YYYYMMDD, YYYYMM, YYYY, ITEM_VALUE
+                    FROM GT_SCP0049_LTY_NX
+                   WHERE LNNVL(P_CHECK_EMPTY = 'Y')   /* 빈 값 조건 N, NULL: LTY 표 그대로 [E20261215-SCP0049LTYRS] */
+                ) LTY;

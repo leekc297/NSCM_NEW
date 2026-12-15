@@ -1,0 +1,36 @@
+SQL_ID  dk93yuyjbzg1z, child number 0
+-------------------------------------
+/* TAG_b0 */ SELECT  LE.DIVISION_ID, LE.COMPANY_ID, LE.SITE_ID, 
+LE.PLANT_ID, LE.FACTORY_ID, LE.LINE_ID, LE.ELECTRODE_TYPE, 
+LE.OPERATION_ID, 'LA001', LE.ITEM_ID      , NVL(TRUNC(LE.LANE_QTY), 0), 
+NULL, LE.MONTH, NULL, CAST(TRIM(LE.PRIORITY) AS NUMBER(10,4))   FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN LE, GT_SCP0049_STD_ITEM I  WHERE 
+LE.DIVISION_ID = I.DIVISION_ID AND LE.COMPANY_ID = I.COMPANY_ID AND 
+LE.SITE_ID = I.SITE_ID AND LE.PLANT_ID = I.PLANT_ID    AND 
+LE.FACTORY_ID = I.FACTORY_ID AND LE.OPERATION_ID = I.OPERATION_ID AND 
+LE.LINE_ID = I.LINE_ID AND UPPER(LE.ELECTRODE_TYPE) = 
+UPPER(I.ELECTRODE_TYPE)    AND LE.ITEM_ID = I.ITEM_ID AND 
+NVL(LE.LANE_QTY, 0) = NVL(I.LANE_QTY, 0) AND LE.MONTH >= '202612' AND 
+LE.MONTH <= '202712'
+ 
+Plan hash value: 3701507556
+ 
+----------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation          | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                        |      1 |        |    231K|00:00:00.24 |    9475 |       |       |          |
+|*  1 |  HASH JOIN         |                        |      1 |      4 |    231K|00:00:00.24 |    9475 |    59M|  4881K|   77M (0)|
+|*  2 |   TABLE ACCESS FULL| SCM_ITEM_LINE_ASSIGN_M |      1 |    465K|    465K|00:00:00.06 |    9127 |       |       |          |
+|   3 |   TABLE ACCESS FULL| GT_SCP0049_STD_ITEM    |      1 |   8168 |  18507 |00:00:00.01 |     348 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - access("LE"."DIVISION_ID"="I"."DIVISION_ID" AND "LE"."COMPANY_ID"="I"."COMPANY_ID" AND 
+              "LE"."SITE_ID"="I"."SITE_ID" AND "LE"."PLANT_ID"="I"."PLANT_ID" AND "LE"."FACTORY_ID"="I"."FACTORY_ID" AND 
+              "LE"."OPERATION_ID"="I"."OPERATION_ID" AND "LE"."LINE_ID"="I"."LINE_ID" AND 
+              UPPER("LE"."ELECTRODE_TYPE")=UPPER("I"."ELECTRODE_TYPE") AND "LE"."ITEM_ID"="I"."ITEM_ID" AND 
+              NVL("LE"."LANE_QTY",0)=NVL("I"."LANE_QTY",0))
+   2 - filter(("LE"."MONTH">='202612' AND "LE"."MONTH"<='202712'))
+ 

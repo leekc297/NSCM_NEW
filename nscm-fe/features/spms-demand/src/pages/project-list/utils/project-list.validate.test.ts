@@ -4,7 +4,6 @@ import { MSG } from '../project-list.constants';
 import type { MainRow, SearchCondition } from '../project-list.types';
 
 import {
-  defaultRegCompDates,
   toBulkReqPayload,
   toDisplayDate,
   toMultiParam,
@@ -24,6 +23,7 @@ const sc = (over: Partial<SearchCondition> = {}): SearchCondition => ({
   dpjtRegStatuses: 'ALL',
   regCompDateFr: '20260701',
   regCompDateTo: '20260819',
+  disabled: 'UNCHECKED',
   ...over,
 });
 
@@ -92,15 +92,6 @@ describe('toSopDateParam / toDisplayDate — 날짜 변환', () => {
   });
 });
 
-describe('defaultRegCompDates — P-27 기본 M-1(한 달 전 같은 날)~Today', () => {
-  it('fr = 오늘 - 1개월 / to = 오늘 (둘 다 yyyymmdd)', () => {
-    const { fr, to } = defaultRegCompDates();
-    expect(/^\d{8}$/.test(fr)).toBe(true);
-    expect(/^\d{8}$/.test(to)).toBe(true);
-    expect(fr < to).toBe(true);
-  });
-});
-
 describe('toReqPayload — BTN_REQ 13키 단건 계약 (계약 ① · D4)', () => {
   const row = {
     CRUD_TYPE: 'M',
@@ -162,7 +153,7 @@ describe('toBulkReqPayload — SPMS 표준 "^" 벌크 1건 (lib/bulk-save 승계
       ...over,
     }) as unknown as MainRow;
 
-  it('N행 = 키별 \'^\' 조인 1건 (SP REGEXP_SUBSTR 벌크 파서 계약)', () => {
+  it("N행 = 키별 '^' 조인 1건 (SP REGEXP_SUBSTR 벌크 파서 계약)", () => {
     const p = toBulkReqPayload([row(), row({ DPJT_KEY: 'K2', DIVISION_ID: '82' })]);
     expect(p.activeFlag).toBe('M^M');
     expect(p.dpjtKey).toBe('PJT2600001_000001^K2');

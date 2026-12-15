@@ -1,0 +1,264 @@
+-- SOURCE-FRESH: SCM_MGR.PR_SCP_ANL_RTF_SIMULATION_FIXED PROCEDURE LAST_DDL=2026-12-09 01:03:53 FETCHED=2026-12-15 14:18 DB=ZIOUI1
+-- PR_SCP_ANL_RTF_SIMULATION_FIXED 속도 개선. PROCEDURE 1개, 바꿀 곳 7곳. 먼저 전부 찾고 나서 컴파일함. 인덱스, 힌트 추가 없음
+-- 띄어쓰기, 줄바꿈, -- 주석 줄 차이는 넘어가고 낱말 순서가 같은 곳을 찾음. 이미 바뀐 곳은 건너뛰고, 나머지 중 하나라도 1곳으로 정해지지 않으면 아무것도 바꾸지 않고 멈춤
+-- [E20261215-DS2]    본문 첫 줄 세션 동적 표본 2 (임시 테이블 행 수 추정)
+-- [E20261215-GSTMRG] 5절 그룹 상태 갱신 UPDATE 2곳 → MERGE (행마다 GT_RTFS_GT4 를 다시 읽지 않음)
+-- [E20261215-FGDEL]  7절 4000행씩 반복 삭제 3곳 → 1문장 삭제 (반복 사이 COMMIT 없음. 삭제 행, 건수 같음)
+-- [E20261215-ORGPRN] 끝 ORIGIN_FROM/TO 갱신에 파티션 키 조건
+-- 원문은 ZB_RTFSIMFIX_PERF_20261215 에 보관. 되돌림은 99_ROLLBACK.sql
+SET DEFINE OFF
+SET SQLBLANKLINES ON
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 220
+SET PAGESIZE 500
+WHENEVER SQLERROR EXIT FAILURE
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+
+DECLARE
+  N NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO N FROM ALL_TABLES WHERE OWNER = 'SCM_MGR' AND TABLE_NAME = 'ZB_RTFSIMFIX_PERF_20261215';
+  IF N = 0 THEN
+    EXECUTE IMMEDIATE 'CREATE TABLE SCM_MGR.ZB_RTFSIMFIX_PERF_20261215 (OBJ_NAME VARCHAR2(128) PRIMARY KEY, LAST_DDL DATE, SAVED_AT DATE, SRC CLOB)';
+  END IF;
+END;
+/
+
+DECLARE
+  SRC   CLOB;
+  ORG   CLOB;
+  STATE VARCHAR2(10) := 'NEW';
+  BAD   NUMBER := 0;
+  CHG   NUMBER := 0;
+  E     NUMBER := 0;
+
+  PROCEDURE W(P VARCHAR2) IS BEGIN DBMS_OUTPUT.PUT_LINE(P); END;
+
+  PROCEDURE A(P_OLD VARCHAR2, P_NEW VARCHAR2) IS
+    /* 띄어쓰기, 줄바꿈, '--' 주석 줄 차이는 넘어가고 낱말 순서가 같은 곳을 찾음 */
+    O   VARCHAR2(32767) := REPLACE(P_OLD, CHR(13));
+    X   VARCHAR2(32767) := REPLACE(P_NEW, CHR(13));
+    TYPE T_TOK IS TABLE OF VARCHAR2(4000) INDEX BY PLS_INTEGER;
+    TK  T_TOK;
+    NT  PLS_INTEGER := 0;
+    LN  VARCHAR2(32767);
+    WD  VARCHAR2(4000);
+    P   PLS_INTEGER;
+    Q   PLS_INTEGER;
+    K   NUMBER := 0;
+    I   NUMBER := 1;
+    EP  NUMBER;
+    Q0  NUMBER;
+    FS  NUMBER;
+    FE  NUMBER;
+    LEN NUMBER;
+    LNO NUMBER;
+    C   VARCHAR2(4);
+    OK  BOOLEAN;
+  BEGIN
+    IF DBMS_LOB.INSTR(SRC, X) > 0 THEN
+      W('[건너뜀] 이미 바뀐 곳: ' || SUBSTR(REPLACE(X, CHR(10), ' '), 1, 120)); RETURN;
+    END IF;
+    P := 1;
+    WHILE P <= LENGTH(O) LOOP
+      Q := INSTR(O, CHR(10), P);
+      IF Q = 0 THEN Q := LENGTH(O) + 1; END IF;
+      LN := REPLACE(SUBSTR(O, P, Q - P), CHR(9), ' ');
+      P := Q + 1;
+      IF LTRIM(LN) LIKE '--%' THEN
+        LN := NULL;
+      END IF;
+      LOOP
+        LN := LTRIM(LN);
+        EXIT WHEN LN IS NULL;
+        Q := INSTR(LN, ' ');
+        IF Q = 0 THEN WD := LN; LN := NULL; ELSE WD := SUBSTR(LN, 1, Q - 1); LN := SUBSTR(LN, Q); END IF;
+        NT := NT + 1; TK(NT) := WD;
+      END LOOP;
+    END LOOP;
+    LEN := DBMS_LOB.GETLENGTH(SRC);
+    LOOP
+      I := DBMS_LOB.INSTR(SRC, TK(1), I);
+      EXIT WHEN NVL(I, 0) = 0;
+      EP := I + LENGTH(TK(1));
+      OK := TRUE;
+      FOR J IN 2 .. NT LOOP
+        Q0 := EP;
+        WHILE EP <= LEN LOOP
+          C := DBMS_LOB.SUBSTR(SRC, 1, EP);
+          IF C IN (' ', CHR(9), CHR(10)) THEN
+            EP := EP + 1;
+          ELSIF DBMS_LOB.SUBSTR(SRC, 2, EP) = '--' THEN
+            Q := DBMS_LOB.INSTR(SRC, CHR(10), EP);
+            IF NVL(Q, 0) = 0 THEN EP := LEN + 1; ELSE EP := Q + 1; END IF;
+          ELSE
+            EXIT;
+          END IF;
+        END LOOP;
+        IF EP = Q0 OR NVL(DBMS_LOB.SUBSTR(SRC, LENGTH(TK(J)), EP), CHR(0)) <> TK(J) THEN
+          OK := FALSE; EXIT;
+        END IF;
+        EP := EP + LENGTH(TK(J));
+      END LOOP;
+      IF OK THEN K := K + 1; FS := I; FE := EP; END IF;
+      I := I + 1;
+    END LOOP;
+    IF K <> 1 THEN
+      BAD := BAD + 1; W('[중지] 바꿀 곳 ' || K || '건, 기대 1건: ' || SUBSTR(REPLACE(O, CHR(10), ' '), 1, 160));
+    ELSE
+      LNO := 1; Q := 1;
+      LOOP
+        Q := DBMS_LOB.INSTR(SRC, CHR(10), Q);
+        EXIT WHEN NVL(Q, 0) = 0 OR Q >= FS;
+        LNO := LNO + 1; Q := Q + 1;
+      END LOOP;
+      W('[일치] ' || LNO || '줄부터: ' || SUBSTR(REPLACE(X, CHR(10), ' '), 1, 100));
+      SRC := SUBSTR(SRC, 1, FS - 1) || LTRIM(X, ' ' || CHR(9)) || SUBSTR(SRC, FE);
+      CHG := CHG + 1;
+    END IF;
+  END;
+BEGIN
+  DBMS_LOB.CREATETEMPORARY(ORG, TRUE);
+  FOR R IN (SELECT TEXT FROM ALL_SOURCE WHERE OWNER = 'SCM_MGR' AND TYPE = 'PROCEDURE' AND NAME = 'PR_SCP_ANL_RTF_SIMULATION_FIXED' ORDER BY LINE) LOOP
+    DBMS_LOB.WRITEAPPEND(ORG, LENGTH(R.TEXT), R.TEXT);
+  END LOOP;
+  IF DBMS_LOB.GETLENGTH(ORG) = 0 THEN
+    RAISE_APPLICATION_ERROR(-20997, 'PR_SCP_ANL_RTF_SIMULATION_FIXED PROCEDURE 원문 없음');
+  END IF;
+  SRC := REPLACE(ORG, CHR(13));
+
+  A(q'^    V_USER           VARCHAR2(100 CHAR);
+BEGIN^', q'^    V_USER           VARCHAR2(100 CHAR);
+BEGIN
+    /* [E20261215-DS2] 임시 테이블(통계 없음) 행 수 추정용. 클라우드 optimizer_dynamic_sampling 0 대비(2026-08-06 상시 지시) */
+    EXECUTE IMMEDIATE 'ALTER SESSION SET optimizer_dynamic_sampling = 2';^');
+  A(q'^            UPDATE  GT_RTFS_G_ST ST
+               SET  (ST.CUM_RTF, ST.UNMET, ST.EOH) =
+                    (SELECT  ST.CUM_RTF + T.OWN_RTF + T.DONATED
+                           , T.NEED     - T.OWN_RTF - T.RECEIVED
+                           , T.AVAIL    - T.OWN_RTF - T.DONATED
+                       FROM  GT_RTFS_GT4 T
+                      WHERE  T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+             WHERE  EXISTS (SELECT 1 FROM GT_RTFS_GT4 T
+                             WHERE T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE);^', q'^            /* [E20261215-GSTMRG] 행마다 GT4 를 다시 읽던 상관 UPDATE 를 MERGE 1번 조인으로 바꿈(키, 식 같음) */
+            MERGE INTO GT_RTFS_G_ST ST
+            USING (SELECT  PROJECT_CODE, ITEM_ID, TO_SITE, OWN_RTF, DONATED, RECEIVED, NEED, AVAIL
+                     FROM  GT_RTFS_GT4) T
+               ON (T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+            WHEN MATCHED THEN UPDATE
+               SET  ST.CUM_RTF = ST.CUM_RTF + T.OWN_RTF + T.DONATED
+                 ,  ST.UNMET   = T.NEED     - T.OWN_RTF - T.RECEIVED
+                 ,  ST.EOH     = T.AVAIL    - T.OWN_RTF - T.DONATED;^');
+  A(q'^            UPDATE  GT_RTFS_G_ST ST
+               SET  (ST.CUM_RTF, ST.UNMET, ST.EOH2) =
+                    (SELECT  ST.CUM_RTF + T.OWN_RTF + T.DONATED
+                           , T.NEED     - T.OWN_RTF - T.RECEIVED
+                           , T.AVAIL    - T.OWN_RTF - T.DONATED
+                       FROM  GT_RTFS_GT4 T
+                      WHERE  T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+             WHERE  EXISTS (SELECT 1 FROM GT_RTFS_GT4 T
+                             WHERE T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE);^', q'^            /* [E20261215-GSTMRG] 행마다 GT4 를 다시 읽던 상관 UPDATE 를 MERGE 1번 조인으로 바꿈(키, 식 같음) */
+            MERGE INTO GT_RTFS_G_ST ST
+            USING (SELECT  PROJECT_CODE, ITEM_ID, TO_SITE, OWN_RTF, DONATED, RECEIVED, NEED, AVAIL
+                     FROM  GT_RTFS_GT4) T
+               ON (T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+            WHEN MATCHED THEN UPDATE
+               SET  ST.CUM_RTF = ST.CUM_RTF + T.OWN_RTF + T.DONATED
+                 ,  ST.UNMET   = T.NEED     - T.OWN_RTF - T.RECEIVED
+                 ,  ST.EOH2    = T.AVAIL    - T.OWN_RTF - T.DONATED;^');
+  A(q'^    N_BATCH := 1;
+    WHILE N_BATCH > 0
+    LOOP
+        DELETE  FROM SCP_ANL_SHIPMENT_PLAN_FG
+         WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+           AND  PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')
+           AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+           AND  MEASURE IN ('ALLOCATION', 'BALANCE', 'WH_IN', 'WH_IN_BALANCE')
+           AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE)
+           AND  ROWNUM <= 4000;
+        -------------------------------------------------------------------
+        N_BATCH := SQL%ROWCOUNT; N_DELETED := N_DELETED + N_BATCH;
+    END LOOP;^', q'^    /* [E20261215-FGDEL] 4000행씩 반복 삭제는 반복 사이 COMMIT 이 없어 잠금을 줄이지 못하고,
+       반복마다 같은 색인 구간을 처음부터 다시 읽음. 같은 조건 1문장 삭제로 바꿈(삭제 행, 건수 같음) */
+    DELETE  FROM SCP_ANL_SHIPMENT_PLAN_FG
+     WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+       AND  PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- 파티션 프루닝
+       AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+       AND  MEASURE IN ('ALLOCATION', 'BALANCE', 'WH_IN', 'WH_IN_BALANCE')
+       AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE);
+    N_DELETED := N_DELETED + SQL%ROWCOUNT;^');
+  A(q'^        N_BATCH := 1;
+        WHILE N_BATCH > 0
+        LOOP
+            DELETE  FROM SCP_ANL_SHIPMENT_PLAN_FG
+             WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+               AND  PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')
+               AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+               AND  MEASURE = 'MKT_FCST'
+               AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE)
+               AND  ROWNUM <= 4000;
+            N_BATCH := SQL%ROWCOUNT; N_DEL_FCST := N_DEL_FCST + N_BATCH;
+        END LOOP;^', q'^        /* [E20261215-FGDEL] 1문장 삭제 */
+        DELETE  FROM SCP_ANL_SHIPMENT_PLAN_FG
+         WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+           AND  PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- 파티션 프루닝
+           AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+           AND  MEASURE = 'MKT_FCST'
+           AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE);
+        N_DEL_FCST := N_DEL_FCST + SQL%ROWCOUNT;^');
+  A(q'^    N_BATCH := 1;
+    WHILE N_BATCH > 0
+    LOOP
+        DELETE  FROM SCP_ANL_RTF_SIM_TRANS
+         WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+           AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+           AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE)
+           AND  ROWNUM <= 4000;
+        N_BATCH := SQL%ROWCOUNT; N_DEL_TR := N_DEL_TR + N_BATCH;
+    END LOOP;^', q'^    /* [E20261215-FGDEL] 1문장 삭제 */
+    DELETE  FROM SCP_ANL_RTF_SIM_TRANS
+     WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+       AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+       AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE);
+    N_DEL_TR := N_DEL_TR + SQL%ROWCOUNT;^');
+  A(q'^     WHERE DIVISION_ID         = P_DIVISION_ID
+--       AND DIVISION_ID         <> 'EE'
+       AND PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD^', q'^     WHERE DIVISION_ID         = P_DIVISION_ID
+--       AND DIVISION_ID         <> 'EE'
+       AND PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
+       AND PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- [E20261215-ORGPRN] 파티션 프루닝^');
+
+  IF BAD > 0 THEN
+    RAISE_APPLICATION_ERROR(-20999, '원문이 기준과 달라 멈춤. 바꾼 객체 0개. 위 [중지] 줄과 05_SOURCE_DUMP 결과 파일을 회신');
+  END IF;
+  IF CHG = 0 THEN
+    STATE := 'DONE'; W('[건너뜀] PR_SCP_ANL_RTF_SIMULATION_FIXED 7곳 이미 적용됨');
+  ELSE
+    W('[바꿀 곳] ' || CHG || '곳');
+  END IF;
+
+  IF STATE = 'NEW' THEN
+    INSERT INTO SCM_MGR.ZB_RTFSIMFIX_PERF_20261215 (OBJ_NAME, LAST_DDL, SAVED_AT, SRC)
+    SELECT 'PR_SCP_ANL_RTF_SIMULATION_FIXED', (SELECT LAST_DDL_TIME FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_TYPE = 'PROCEDURE' AND OBJECT_NAME = 'PR_SCP_ANL_RTF_SIMULATION_FIXED'), SYSDATE, ORG
+      FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM SCM_MGR.ZB_RTFSIMFIX_PERF_20261215 B WHERE B.OBJ_NAME = 'PR_SCP_ANL_RTF_SIMULATION_FIXED');
+    COMMIT;
+    BEGIN
+      EXECUTE IMMEDIATE TO_CLOB('CREATE OR REPLACE ') || SRC;
+      W('[적용] PR_SCP_ANL_RTF_SIMULATION_FIXED PROCEDURE');
+    EXCEPTION
+      WHEN OTHERS THEN
+        IF SQLCODE <> -24344 THEN RAISE; END IF;
+        /* 컴파일 오류: 원문으로 되돌림 */
+        EXECUTE IMMEDIATE TO_CLOB('CREATE OR REPLACE ') || ORG;
+        E := E + 1;
+        W('[컴파일 오류, 원문 복원] PR_SCP_ANL_RTF_SIMULATION_FIXED');
+    END;
+  END IF;
+
+  IF E > 0 THEN
+    RAISE_APPLICATION_ERROR(-20998, '컴파일 오류 ' || E || '건, 원문으로 되돌림. 위 줄을 회신');
+  END IF;
+  SELECT COUNT(*) INTO E FROM ALL_ERRORS WHERE OWNER = 'SCM_MGR' AND NAME = 'PR_SCP_ANL_RTF_SIMULATION_FIXED';
+  W('컴파일 오류 ' || E || '건');
+END;
+/

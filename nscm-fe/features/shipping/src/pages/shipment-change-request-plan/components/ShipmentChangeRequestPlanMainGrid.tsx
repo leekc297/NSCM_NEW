@@ -35,6 +35,7 @@ import {
   firstMissingTransportModePrereq,
   isReasonCodeMissing,
   markPropagated,
+  normalizeShipmentDate,
   propagateChangeReason,
   qtyScaleOf,
   setEditMain,
@@ -396,8 +397,13 @@ export const ShipmentChangeRequestPlanMainGrid = ({
         case COLUMN.SHIPMENT_DATE: {
           // 하한 위반이면 값을 지우고 파생·전파를 하지 않는다(cs:6313~6326 — MSG00194 -> TO-BE MSG01206).
           //   기준일수는 CHANGE_REQ_DAY lookup 실측값이다(하드코딩 금지).
+          //   빈값은 '' 가 아니라 undefined 로 지운다 — SHIPMENT_DATE 는 FPDate 셀(InputDate 에디터)이라
+          //   '' (빈 문자열)을 넣으면 그 뒤 키인·캘린더로 편집 진입이 안 되고 붙여넣기(dataType 파싱)만
+          //   통과하는 상태가 된다(사용자 신고 2026-12-10: "한번 밸리데이션 걸리면 카피 붙여넣기로만 입력됨").
+          //   신규행의 빈 날짜(buildNewRow 는 SHIPMENT_DATE 미설정=undefined)는 정상 편집되므로 그 표현에
+          //   맞춰 undefined 로 비운다 — AS-IS 의 "값 제거" 의미는 그대로 유지하면서 재입력이 가능해진다.
           if (isShipmentDateBelowBase(row[COLUMN.SHIPMENT_DATE], changeReqDay)) {
-            write(row, COLUMN.SHIPMENT_DATE, '');
+            write(row, COLUMN.SHIPMENT_DATE, undefined);
             onBlocked(
               MSG.SHIPMENT_DATE_UNDER_BASE,
               'Change requests are possible from the current D + {0} ship date.',
@@ -406,9 +412,17 @@ export const ShipmentChangeRequestPlanMainGrid = ({
             sender.invalidate();
             return;
           }
-          // R-22 / CP-10 — NEW_LT_DAY 가 공백이면 파생이 없다. AS-IS 는 그 자리에서 return 하므로
-          //   EDIT_MAIN 마킹도 하지 않는다(cs:6328) — 마킹만 남기면 저장 대상이 AS-IS 보다 넓어진다.
-          dateDerived = shipmentDateDerivedOf(row, str(row[COLUMN.SHIPMENT_DATE]));
+          // FPDate 는 Date 객체를 커밋한다(특히 조회 0행이면 usePinDashDateFormat 적용 전이라 Date 그대로).
+          //   저장(ymd8)·파생이 쓰는 str() 은 Date 를 '' 로 떨어뜨리므로, 고른 날짜를 먼저 'YYYY-MM-DD'
+          //   문자열로 정규화해 보존한다 — 없으면 0행 New 후 날짜가 빈값으로 전송된다(사용자 신고 2026-12-14).
+          const normalizedShipDate = normalizeShipmentDate(row[COLUMN.SHIPMENT_DATE]);
+          if (normalizedShipDate && str(row[COLUMN.SHIPMENT_DATE]) !== normalizedShipDate) {
+            write(row, COLUMN.SHIPMENT_DATE, normalizedShipDate);
+          }
+          // R-22 / CP-10 — NEW_LT_DAY 가 공백이면 LT 파생(NEW_ETD/ETA)이 없다. AS-IS 는 그 자리에서
+          //   return 하므로 EDIT_MAIN 마킹도 하지 않는다(cs:6328). 파생이 없어도 위에서 SHIPMENT_DATE 는
+          //   정규화해 보존했으므로(신규행 포함) 저장은 그 값으로 나간다.
+          dateDerived = shipmentDateDerivedOf(row, normalizedShipDate);
           if (!dateDerived) {
             sender.invalidate();
             return;

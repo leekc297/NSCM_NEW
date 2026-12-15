@@ -1,0 +1,13 @@
+proc 0.29
+0 rows_only 0.14 1
+0 case_eval 0.42 1
+0 pivot_kid 0.79 1
+0 full 1.26 1942
+1 rows_only 0.09 1
+1 case_eval 0.33 1
+1 pivot_kid 0.75 1
+1 full 1.01 1942
+2 rows_only 0.09 1
+2 case_eval 0.33 1
+2 pivot_kid 0.74 1
+2 full 1.02 1942

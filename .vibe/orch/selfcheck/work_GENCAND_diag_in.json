@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14 07:30:25",
+ "at": "2026-12-15 03:49:54",
  "area": {
   "area": "GENCAND",
   "name": "생성기 추가와 속도 개선",
@@ -12,194 +12,187 @@
   "since": "2026-11-30 11:08",
   "kinds": ""
  },
- "scanAt": "2026-12-14 07:24:15",
+ "scanAt": "2026-12-15 03:49:51",
  "totals": {
-  "G2": 3,
-  "G1": 58,
-  "G3": 23
+  "G1": 13,
+  "G3": 3
  },
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 1292,
-  "요청 글을 읽지 못함": 11,
-  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 6,
-  "VMO 작업 횟수 3회 미만": 14
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 70,
+  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 7,
+  "VMO 작업 횟수 3회 미만": 2
  },
  "items": [
   {
-   "key": "G1|시간+넘으면+SKIP+으로+너무+많이+소모+이상",
-   "what": "요청 작업: 2시간 넘으면 SKIP 으로 처리는 너무 시간을 많이 소모합니다... 1시간 이상 소요 시 SKIP 하고 보류 명단으로 등록해주세요",
+   "key": "G1|적용+클라우드+조회+소용+됩니다",
+   "what": "요청 작업: 적용 후 클라우드에서 조회 시 8초 소용 됩니다.",
    "kind": "G1",
    "count": 1,
    "runs": 1,
-   "sec_avg": 797,
-   "sec_total": 797,
+   "sec_avg": 2869,
+   "sec_total": 2869,
    "screens": [],
    "tools": {
-    "Bash": 25,
-    "PowerShell": 5
+    "Bash": 89,
+    "ToolSearch": 1,
+    "TaskStop": 1
    },
    "refs": [
-    ".vibe/logs/2026-12-11T15-33-37_claude_wb1.log",
-    ".vibe/logs/2026-12-12T10-48-06_claude_wb1.log",
-    ".vibe/logs/2026-12-14T06-22-24_claude_wb1.log"
-   ],
-   "samples": [],
-   "last": "2026-12-11 15:42"
-  },
-  {
-   "key": "G1|SSP+PLAN_DATE+생성+목록+쿼리+제공",
-   "what": "요청 작업: SSP PLAN_DATE 생성 목록 확인 및 생성 sp 쿼리 제공해주세요.",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 518,
-   "sec_total": 518,
-   "screens": [],
-   "tools": {
-    "Bash": 17,
-    "Read": 1,
-    "Write": 2
-   },
-   "refs": [
-    ".vibe/logs/2026-12-11T10-09-06_claude_wb1.log"
+    ".vibe/logs/2026-12-14T16-17-02_claude_wb1.log",
+    ".vibe/logs/2026-12-14T16-34-51_claude_wb1.log",
+    ".vibe/logs/2026-12-14T16-51-07_claude_wb1.log"
    ],
    "samples": [
-    "Write BATCH_SSP_PLAN_DATE_생성_ORACLE_20261211.sql",
-    "Write BATCH_SSP_PLAN_DATE_생성_MSSQL_20261211.sql",
+    "즉석 python 58회"
+   ],
+   "last": "2026-12-14 17:19"
+  },
+  {
+   "key": "G1|화면+조회+속도+개선+매뉴얼+먼저+읽고+순서",
+   "what": "요청 작업: SSP0060, SSP0046 화면 조회 속도를 개선합니다. 작업 매뉴얼 Doc/routine/UI_속도개선_작업매뉴얼.md 를 먼저 읽고 그 순서로 진행해 주세",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1989,
+   "sec_total": 1989,
+   "screens": [],
+   "tools": {
+    "Bash": 83,
+    "ToolSearch": 1,
+    "TaskStop": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T15-00-58_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 60회"
+   ],
+   "last": "2026-12-14 15:34"
+  },
+  {
+   "key": "G1|멈춤+반영할+때마다+원인+반영+절차+확인해",
+   "what": "요청 작업: VM 창 멈춤(반영할 때마다 4~14분)의 원인을 orch-improve.js 반영 절차에서 확인해 주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1551,
+   "sec_total": 1551,
+   "screens": [],
+   "tools": {
+    "Bash": 34
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T11-33-44_claude_wb2.log",
+    ".vibe/logs/2026-12-14T11-42-55_claude_wb2.log"
+   ],
+   "samples": [
+    "즉석 python 2회"
+   ],
+   "last": "2026-12-14 12:00"
+  },
+  {
+   "key": "G1|오류확인+돌아가볼게요+오류내역+추출+쿼리로+오류+확인되는데+맞나요",
+   "what": "요청 작업: SSP0200 의 오류확인으로 다시 돌아가볼게요.. 오류내역 추출 쿼리로는 오류가 없는 것으로 확인되는데 맞나요?",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 695,
+   "sec_total": 695,
+   "screens": [],
+   "tools": {
+    "Bash": 25
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T14-01-27_claude_wb1.log",
+    ".vibe/logs/2026-12-14T14-15-15_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 36회"
+   ],
+   "last": "2026-12-14 14:07"
+  },
+  {
+   "key": "G1|VMO+조치+먼저+확인한+LINKINCIDENTS+반영+전후+비교",
+   "what": "요청 작업: VMO 조치 결과를 먼저 확인한 뒤 orch-improve.js 186줄 linkIncidents와 613줄 반영 전후 비교를 고쳐 주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 564,
+   "sec_total": 564,
+   "screens": [],
+   "tools": {
+    "Bash": 7
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T11-23-06_claude_wb2.log"
+   ],
+   "samples": [],
+   "last": "2026-12-14 11:32"
+  },
+  {
+   "key": "G1|VMO+NORMAL+모드+에서+상단+부하내역+보이+안보이도록",
+   "what": "요청 작업: VMO NORMAL 모드 에서 상단에 부하내역 보이는 것 안보이도록 해주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 497,
+   "sec_total": 497,
+   "screens": [],
+   "tools": {
+    "Bash": 10
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T16-23-17_claude_wb2.log"
+   ],
+   "samples": [
     "즉석 python 4회"
    ],
-   "last": "2026-12-11 10:17"
+   "last": "2026-12-14 16:31"
   },
   {
-   "key": "G1|BATCH+JOB+목록내+건수+단독+너무+많은데+병렬",
-   "what": "요청 작업: BATCH JOB 의 현재 목록내 건수가 256건 입니다. 작업 중 단독 작업이 너무 많은데, 병렬로 더 많이 수행하면 빨리 수행될 것 같은데, 한건씩 하다보니 ",
+   "key": "G1|SCP+에서+BATCH+JOB+수행+PR_SSP_ANL_SHIP_REQ_FG+멈춤+현상",
+   "what": "요청 작업: SCP 에서 BATCH JOB 수행 시, PR_SSP_ANL_SHIP_REQ_FG에서 멈춤 현상 발생합니다. 클라우드에서 왜 멈췄는지 로그 확인 할 수 있는 점검",
    "kind": "G1",
    "count": 1,
    "runs": 1,
-   "sec_avg": 499,
-   "sec_total": 499,
+   "sec_avg": 485,
+   "sec_total": 485,
    "screens": [],
    "tools": {
-    "Bash": 37
+    "Bash": 15
    },
    "refs": [
-    ".vibe/logs/2026-12-10T15-18-58_claude_wb1.log",
-    ".vibe/logs/2026-12-10T15-35-20_claude_wb1.log"
-   ],
-   "samples": [],
-   "last": "2026-12-10 15:26"
-  },
-  {
-   "key": "G1|VMO+ROLE+에서+실패+케이스+시스템+오류+때문인지",
-   "what": "요청 작업: VMO Role 에서의 실패 케이스가 시스템 오류 때문인지 확인해서 버그나 시스템 오류 때문이면 보완 해주세요. 정상적인 실패 케이스이면 아무 작업 하지 않아도 ",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 492,
-   "sec_total": 492,
-   "screens": [],
-   "tools": {
-    "Bash": 31,
-    "TaskStop": 1,
-    "Read": 4,
-    "Edit": 4,
-    "Grep": 2
-   },
-   "refs": [
-    ".vibe/logs/2026-12-08T23-11-14_claude_wb1.log"
+    ".vibe/logs/2026-12-14T18-14-24_claude_wb3.log"
    ],
    "samples": [
-    "즉석 python 9회"
+    "즉석 python 2회"
    ],
-   "last": "2026-12-08 23:19"
+   "last": "2026-12-14 18:22"
   },
   {
-   "key": "G1|BATCH+JOB+시간+너무+많이+소요됩니다",
-   "what": "요청 작업: batch job 시간이 너무 많이 소요됩니다 확인해주세요",
+   "key": "G1|이쿼리+폴더+저장하고+저장결과+DASHBOARD+있도록+생성",
+   "what": "요청 작업: 이쿼리의 결과를 폴더에 저장하고, 그 저장결과로 DASHBOARD 로 볼 수 있도록 생성해주세요",
    "kind": "G1",
    "count": 1,
    "runs": 1,
-   "sec_avg": 488,
-   "sec_total": 488,
+   "sec_avg": 446,
+   "sec_total": 446,
    "screens": [],
    "tools": {
-    "Bash": 35,
-    "Read": 7,
-    "Grep": 5,
-    "PowerShell": 4
+    "Skill": 1,
+    "Bash": 10,
+    "Write": 3,
+    "Read": 2
    },
    "refs": [
-    ".vibe/logs/2026-12-11T11-31-23_claude_wb2.log"
-   ],
-   "samples": [],
-   "last": "2026-12-11 11:39"
-  },
-  {
-   "key": "G1|회전+하지+않네요+갑자기+이런데+원인+확실하게+찾아주세요",
-   "what": "요청 작업: 회전을 하지 않네요... 갑자기 이런데 원인을 확실하게 찾아주세요... 그리고 pulse 의 항목이 vmo 의 상황판의 내용이 변경된 것 까지 반영되도록 해주세요",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 453,
-   "sec_total": 453,
-   "screens": [],
-   "tools": {
-    "Bash": 37,
-    "Read": 5,
-    "Edit": 3,
-    "Write": 1
-   },
-   "refs": [
-    ".vibe/logs/2026-12-08T15-07-38_claude_wb1.log",
-    ".vibe/logs/2026-12-08T15-15-28_claude_wb1.log"
+    ".vibe/logs/2026-12-14T10-13-31_claude_wb2.log"
    ],
    "samples": [
-    "Write t_orbit_board_cover.js",
-    "즉석 python 16회"
-   ],
-   "last": "2026-12-08 15:12"
-  },
-  {
-   "key": "G1|JARVIS+용어+ORBIT+으로+변경할게요",
-   "what": "요청 작업: JARVIS 용어를 모두 ORBIT 으로 변경할게요.",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 451,
-   "sec_total": 451,
-   "screens": [],
-   "tools": {
-    "Bash": 19,
-    "Grep": 2,
-    "TaskStop": 1,
-    "Write": 1
-   },
-   "refs": [
-    ".vibe/logs/2026-12-07T10-20-04_claude_wb1.log"
-   ],
-   "samples": [
-    "Write rename_orbit.py",
+    "Write build_dashboard.py",
+    "Write shot_ssp_dash.py",
     "즉석 python 8회"
    ],
-   "last": "2026-12-07 10:27"
-  },
-  {
-   "key": "G1|실행결+아래+목록+P_SHIP_PLAN_SIMU_ETD+메저+대해서+수량차이+됩니다",
-   "what": "요청 작업: EE 실행결과 아래 전체 목록 중 NJ00, HQ00 P_SHIP_PLAN_SIMU_ETD 2개 메저에 대해서 수량차이가 확인 됩니다. 클라우드 에서 사유 확인 ",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 450,
-   "sec_total": 450,
-   "screens": [],
-   "tools": {
-    "Bash": 20
-   },
-   "refs": [
-    ".vibe/logs/2026-12-11T17-06-06_claude_wb2.log"
-   ],
-   "samples": [],
-   "last": "2026-12-11 17:13"
+   "last": "2026-12-14 10:20"
   }
  ]
 }

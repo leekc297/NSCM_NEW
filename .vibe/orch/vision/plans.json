@@ -1175,6 +1175,203 @@
     }
    ],
    "doneAt": "2026-12-10T03:17:21+09:00"
+  },
+  "20261212212940_VISION": {
+   "id": "20261212212940_VISION",
+   "proposal": "20261212212940_VISION",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지)",
+   "axis": "",
+   "keys": [
+    "L4|struct|usercheck|U3"
+   ],
+   "doc": ".vibe/orch/vision/concept_20261212_L4_struct_usercheck_U3.md",
+   "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-propstate.js",
+    ".claude/skills/vmo-concept-review/SKILL.md",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+   ],
+   "rollback": "단계별 하위 안의 .bak 으로 대상 파일을 되돌림. 단계 2, 3 을 되돌리면 종전 L3 효력 기준으로 돌아감. 단계 3 만 끄려면 orch-usercheck.js 항목의 transition 칸을 뺌.",
+   "status": "open",
+   "at": "2026-12-14T22:06:16+09:00",
+   "ms": 1797253576169,
+   "by": "VMO 자동(게이트 통과 조건)",
+   "related": [
+    "20261210125021_VISION",
+    "20261211194510_VISION"
+   ],
+   "absorbed": [
+    "20261211194510_VISION"
+   ],
+   "history": [
+    {
+     "at": "2026-12-14T22:06:16+09:00",
+     "what": "원장 생성(단계 5개)"
+    },
+    {
+     "at": "2026-12-14T22:06:16+09:00",
+     "what": "20261211194510_VISION 흡수 → 단계 4",
+     "step": 4
+    },
+    {
+     "at": "2026-12-14T22:06:27+09:00",
+     "what": "VMO 원장 진행: 단계 1 하위 안 20261214220626_SELF 등록",
+     "step": 1
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "text": "orch-ladder.js parseSteps 가 '- 단계: 1) … 2) …' 한 줄 형식도 읽게 하고, conceptPrompt 와 vmo-concept-review SKILL.md 에 '- 단계 N: 내용. 확인 = …' 형식을 적는다. 단계를 못 읽은 L4 안은 이력에 '단계 줄 없음, 한 번에 반영' 을 남긴다. 확인 = t_orch_plans.js 에 12-10, 12-11 U3 문서의 단계 줄을 넣어 4개, 5개를 읽음(지금 0개, 0개).",
+     "change": "orch-ladder.js parseSteps 가 '- 단계: 1) … 2) …' 한 줄 형식도 읽게 하고, conceptPrompt 와 vmo-concept-review SKILL.md 에 '- 단계 N: 내용",
+     "check": "…' 형식을 적는다. 단계를 못 읽은 L4 안은 이력에 '단계 줄 없음, 한 번에 반영' 을 남긴다. 확인 = t_orch_plans.js 에 12-10, 12-11 U3 문서의 단계 줄을 넣어 4개, 5개를 읽음(지금 0개, 0개).",
+     "observe": false,
+     "status": "proposed",
+     "proposal": "20261214220626_SELF",
+     "readyMs": 1797253586003,
+     "proposedAt": "2026-12-14T22:06:27+09:00"
+    },
+    {
+     "n": 2,
+     "text": "orch-ladder.js scan 의 L3 → L4 판정이 같은 묶음의 L3 runs 와 L4|struct runs 를 합쳐 효력이 가장 늦은 반영 완료 안을 기준으로 쓴다. 확인 = t_orch_ladder.js 에 L3 효력 12-10 08:57, L4 효력 12-12 10:58, 근거 12-12 09:30 을 넣으면 L4 0건, 근거가 효력 뒤이고 전환 표시가 없으면 L4 1건.",
+     "change": "orch-ladder.js scan 의 L3 → L4 판정이 같은 묶음의 L3 runs 와 L4|struct runs 를 합쳐 효력이 가장 늦은 반영 완료 안을 기준으로 쓴다",
+     "check": "t_orch_ladder.js 에 L3 효력 12-10 08:57, L4 효력 12-12 10:58, 근거 12-12 09:30 을 넣으면 L4 0건, 근거가 효력 뒤이고 전환 표시가 없으면 L4 1건.",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 3,
+     "text": "orch-usercheck.js 가 전환 단계 2 의 stuckProp 항목에 transition { by, until } 을 붙이고, orch-ladder.js scan 은 until 앞에 생긴 그 항목을 재발에서 빼고 '전환 관찰 중' 대기로 둔다. until 이 없거나 효력 뒤 structWatchDays 를 넘으면 종전대로 센다. 확인 = t_orch_ladder.js 에 12-12 19:19 항목을 넣으면 L4 진단 대상 0건과 대기 1건, t_orch_usercheck.js 에서 그 항목의 fail 은 그대로 남음.",
+     "change": "orch-usercheck.js 가 전환 단계 2 의 stuckProp 항목에 transition { by, until } 을 붙이고, orch-ladder.js scan 은 until 앞에 생긴 그 항목을 재발에서 빼고 '전환 관찰 중' 대기로 둔다. until 이 없거나 효력 뒤 structWatchDays 를 넘으면 종전대로 센다",
+     "check": "t_orch_ladder.js 에 12-12 19:19 항목을 넣으면 L4 진단 대상 0건과 대기 1건, t_orch_usercheck.js 에서 그 항목의 fail 은 그대로 남음.",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 4,
+     "text": "20261211194510_VISION 을 반영하고, orch-selfcheck.js applyQueue 의 ready 에서 앞 차례(depWait)가 안 끝난 안을 뺀다. 확인 = t_orch_usercheck.js 에 20261208234802_SELF 와 앞 차례 20261209004406_SELF pending 을 넣으면 ready 에 앞의 안 0건(지금 1건).",
+     "change": "20261211194510_VISION 을 반영하고, orch-selfcheck.js applyQueue 의 ready 에서 앞 차례(depWait)가 안 끝난 안을 뺀다",
+     "check": "t_orch_usercheck.js 에 20261208234802_SELF 와 앞 차례 20261209004406_SELF pending 을 넣으면 ready 에 앞의 안 0건(지금 1건).",
+     "observe": false,
+     "status": "todo",
+     "proposal": "",
+     "absorbed": "20261211194510_VISION",
+     "targets": [
+      "tools/VibeManager/orch-propstate.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/orch-dict.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "앞 단계 효력 뒤 24시간 동안 S13|U3|slotIdle fail 0건.",
+     "change": "앞 단계 효력 뒤 24시간 동안 S13|U3|slotIdle fail 0건",
+     "check": "",
+     "observe": true,
+     "status": "todo",
+     "proposal": ""
+    }
+   ]
+  },
+  "20261213190743_VISION": {
+   "id": "20261213190743_VISION",
+   "proposal": "20261213190743_VISION",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 미측정으로 둠",
+   "axis": "",
+   "keys": [
+    "L4|struct|edits|orch-selfcheck.js"
+   ],
+   "doc": ".vibe/orch/vision/concept_20261213_L4_struct_edits_orch-selfcheck.js.md",
+   "targets": [
+    "tools/VibeManager/orch-recursig.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-improve.js",
+    ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+    "tools/VibeManager/test/t_orch_recursig.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_improve.js"
+   ],
+   "rollback": "단계마다 하위 안의 .bak 으로 대상 파일을 되돌림. 세는 기준만 종전으로 돌리려면 단계 2 에서 추가하는 harness.json orch.recurSigProven 을 false 로 둠",
+   "status": "open",
+   "at": "2026-12-14T23:08:36+09:00",
+   "ms": 1797257316744,
+   "by": "VMO 자동(게이트 통과 조건)",
+   "related": [],
+   "absorbed": [],
+   "history": [
+    {
+     "at": "2026-12-14T23:08:36+09:00",
+     "what": "원장 생성(단계 5개)"
+    },
+    {
+     "at": "2026-12-14T23:11:31+09:00",
+     "what": "VMO 원장 진행: 단계 1 하위 안 20261214231131_SELF 등록",
+     "step": 1
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "text": "대기 안 20261212181926_INC 와 20261211154921_INC 를 먼저 반영함. 확인 = t_orch_recursig.js 에 20261211160454_SELF 의 조건 원문 2개를 넣으면 events 0개, unparsed 2개. t_orch_selfcheck.js 에서 효력 뒤 12건, 기준 22건이면 S8 항목 0건.",
+     "change": "대기 안 20261212181926_INC 와 20261211154921_INC 를 먼저 반영함",
+     "check": "t_orch_recursig.js 에 20261211160454_SELF 의 조건 원문 2개를 넣으면 events 0개, unparsed 2개. t_orch_selfcheck.js 에서 효력 뒤 12건, 기준 22건이면 S8 항목 0건.",
+     "observe": false,
+     "status": "proposed",
+     "proposal": "20261214231131_SELF",
+     "readyMs": 1797257490840,
+     "proposedAt": "2026-12-14T23:11:31+09:00"
+    },
+    {
+     "n": 2,
+     "text": "orch-recursig.js 가 종류만 있고 표본이 없는 조건을 unproven 으로 표시하고 세지 않음. 셀 조건이 남지 않으면 unmeasured 로 돌려줌. orch-ladder.js 와 S8 의 sigCountable 이 이 결과를 같이 쓰고, orch-ladder.js:268 근거 글은 조건에 있는 칸만 적음. 확인 = t_orch_ladder.js 에 효력 뒤 46줄과 효력 전 39줄을 넣으면 L4|struct|edits|orch-selfcheck.js 0건이고 why 에 '재발 미측정'. user.stop runId 없음 실행 중 재발 표본은 종전대로 L4 1건.",
+     "change": "orch-recursig.js 가 종류만 있고 표본이 없는 조건을 unproven 으로 표시하고 세지 않음. 셀 조건이 남지 않으면 unmeasured 로 돌려줌. orch-ladder.js 와 S8 의 sigCountable 이 이 결과를 같이 쓰고, orch-ladder.js:268 근거 글은 조건에 있는 칸만 적음",
+     "check": "t_orch_ladder.js 에 효력 뒤 46줄과 효력 전 39줄을 넣으면 L4|struct|edits|orch-selfcheck.js 0건이고 why 에 '재발 미측정'. user.stop runId 없음 실행 중 재발 표본은 종전대로 L4 1건.",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 3,
+     "text": "recurSig 에 cases, normals 칸을 두고 orch-improve.js add 가 등록 때 판정 규칙 3개로 대조해 proven 값과 사유를 남김. L3 지시문과 vmo-diagnosis-ladder SKILL.md 에 표본 적는 법을 넣음. 확인 = t_orch_recursig.js 에서 사례를 다 잡고 정상 줄을 안 잡으면 proven, 정상 줄을 1건 잡으면 unproven, events.jsonl 에 없는 종류면 unproven.",
+     "change": "recurSig 에 cases, normals 칸을 두고 orch-improve.js add 가 등록 때 판정 규칙 3개로 대조해 proven 값과 사유를 남김. L3 지시문과 vmo-diagnosis-ladder SKILL.md 에 표본 적는 법을 넣음",
+     "check": "t_orch_recursig.js 에서 사례를 다 잡고 정상 줄을 안 잡으면 proven, 정상 줄을 1건 잡으면 unproven, events.jsonl 에 없는 종류면 unproven.",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 4,
+     "text": "selfcheck.autoapply 이벤트에 resolvedBy 칸(결과의 resolved_by)을 남겨 같은 변경 반복을 이벤트로 셀 수 있게 함. 확인 = t_orch_selfcheck.js 에서 resolved_by 가 있는 반영 결과는 이벤트에 그 id 가 있고, 없는 결과는 칸이 없음.",
+     "change": "selfcheck.autoapply 이벤트에 resolvedBy 칸(결과의 resolved_by)을 남겨 같은 변경 반복을 이벤트로 셀 수 있게 함",
+     "check": "t_orch_selfcheck.js 에서 resolved_by 가 있는 반영 결과는 이벤트에 그 id 가 있고, 없는 결과는 칸이 없음.",
+     "observe": false,
+     "status": "todo",
+     "proposal": ""
+    },
+    {
+     "n": 5,
+     "text": "효력 뒤 7일 동안 ladder.json 의 L4|struct|edits 묶음 중 why 의 근거가 종류만 있는 조건인 묶음 0건.",
+     "change": "효력 뒤 7일 동안 ladder.json 의 L4|struct|edits 묶음 중 why 의 근거가 종류만 있는 조건인 묶음 0건",
+     "check": "",
+     "observe": true,
+     "status": "todo",
+     "proposal": ""
+    }
+   ],
+   "lastSeenAt": "2026-12-15T04:06:42+09:00"
   }
  }
 }

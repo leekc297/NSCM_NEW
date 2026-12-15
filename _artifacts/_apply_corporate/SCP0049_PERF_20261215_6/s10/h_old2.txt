@@ -1,0 +1,17 @@
+            INSERT INTO GT_SCP0049_LTY_NX  /* 여기부터 */
+                      ( DIVISION_ID
+                      , COMPANY_ID
+                      , SITE_ID
+                      , PLANT_ID
+                      , FACTORY_ID
+                      , LINE_ID
+                      , ELECTRODE_TYPE
+                      , OPERATION_ID
+                      , LOSS_CODE
+                      , ITEM_ID
+                      , LANE_QTY
+                      , YYYYMMDD
+                      , YYYYMM
+                      , YYYY
+                      , ITEM_VALUE )
+            SELECT LE.DIVISION_ID

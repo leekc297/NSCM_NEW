@@ -1,4 +1,5 @@
 import type { FlexGrid as FlexGridType } from '@mescius/wijmo.grid';
+import { CellType } from '@mescius/wijmo.grid';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -29,6 +30,7 @@ import styles from './UserSearchPopup.module.scss';
 
 interface UserSearchPopupProps {
   open: boolean;
+  serchDeptId: string;
   onClose: () => void;
   /** 선택 확정(Checked+OK 또는 더블클릭) 시 한 명의 사용자를 넘긴다 */
   onSelect: (user: PopupUserRow) => void;
@@ -39,7 +41,7 @@ interface UserSearchPopupProps {
 // 재사용한다(팝업 SP·컬럼 메타 소유 = SDM1010 — 재사용 화면에서 MENU_ID 를 바꾸지 않는다).
 // §확인 사항: 1.1 사용자는 한 명만 선택(마지막 Checked 한 개만 유지) /
 //   1.2 선택(Checked)&OK 또는 행 더블클릭 = 동일 동작(선택 확정 + 닫기).
-export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProps) => {
+export const UserSearchPopup = ({ open, serchDeptId, onClose, onSelect }: UserSearchPopupProps) => {
   const { t } = useTranslation();
   const tabId = useTabid();
   const setAlert = useMessageStore(state => state.setAlert);
@@ -50,15 +52,23 @@ export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProp
   const initialized = useAuthManagementPopupStore(state => state.initialized);
   const staticColumns = useAuthManagementPopupStore(state => state.staticColumns);
   const fetchStaticColumns = useAuthManagementPopupStore(state => state.fetchStaticColumns);
-
   const userGridRef = useRef<FlexGridType<PopupUserRow>>();
   const [selectedDeptId, setSelectedDeptId] = useState('');
   const [userKeyword, setUserKeyword] = useState('');
   const [appliedUserKeyword, setAppliedUserKeyword] = useState('');
 
   const orgFilters = useMemo(() => ({ sesDivisionId, sesUserId }), [sesDivisionId, sesUserId]);
+  // 관리자 제외 파라미터(P_ADMIN_USER_ID/P_INCLUDE_ADMIN_YN — AuthManagementPopup 용)는 여기선 미사용:
+  //   includeAdminYn 'Y' = 전원 포함 (SP CASE ELSE).
   const userFilters = useMemo(
-    () => ({ userInfo: appliedUserKeyword, deptId: selectedDeptId, sesDivisionId, sesUserId }),
+    () => ({
+      userInfo: appliedUserKeyword,
+      deptId: selectedDeptId,
+      adminUserId: '',
+      includeAdminYn: 'Y',
+      sesDivisionId,
+      sesUserId,
+    }),
     [appliedUserKeyword, selectedDeptId, sesDivisionId, sesUserId]
   );
   const hasUserCondition = !!selectedDeptId || !!appliedUserKeyword;
@@ -72,9 +82,8 @@ export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProp
     queryOptions: { staleTime: 0 },
   });
   // 세션 사용자의 부서 — 조직도 기본 선택/펼침 기준 (AuthManagementPopup 동일)
-  const sesDeptId = String(
-    ((orgData?.orgList as unknown as OrgTreeRow[] | undefined) ?? [])[0]?.SES_DEPT_ID ?? ''
-  ).trim();
+  //const sesDeptId = String('30298225');
+
   const { data: userData } = useTabProcQuery<MENU_ID, SHEETS.POPUP_USER>({
     menuId: MENU_ID,
     sheetName: SHEETS.POPUP_USER,
@@ -82,6 +91,14 @@ export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProp
     filters: userFilters,
     enabled: open && !!sesDivisionId && !!sesUserId && hasUserCondition,
   });
+
+  const sesDeptId = (() => {
+    const v = String(
+      ((orgData?.orgList as unknown as OrgTreeRow[] | undefined) ?? [])[0]?.SES_DEPT_ID ?? ''
+    ).trim();
+    if (serchDeptId !== '') return serchDeptId;
+    return v;
+  })();
 
   useEffect(() => {
     if (!open) return;
@@ -149,6 +166,13 @@ export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProp
       const user = g.rows[ht.row]?.dataItem as PopupUserRow | undefined;
       if (user) pickRef.current(user);
     });
+    g.hostElement.addEventListener('click', e => {
+      const ht = g.hitTest(e);
+      if (ht.cellType === CellType.Cell) {
+        const rowItem = g.rows[ht.row];
+        rowItem.isSelected = !rowItem.isSelected;
+      }
+    });
   }, []);
 
   const handleSelectDept = (deptId: string) => {
@@ -192,7 +216,7 @@ export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProp
         <div className='headerContainer'>
           <div className='headerDot' />
           {/* i18n 코드 미채번 — 임의 채번 금지 관행상 리터럴 (T-3 계열) */}
-          <h2 className='headerTitle'>사용자 조회</h2>
+          <h2 className='headerTitle'>{t('LBL01205', '_사용자 조회')}</h2>
         </div>
       }
       customContentArea={

@@ -121,8 +121,18 @@ function scan() {
   const doneByChain = p => { if (p.status !== 'superseded') return false; const q = lastOf(p); return !!q && q !== p && q.status === 'applied'; };
   // 개선안 20261205140907_SELF: 원인 진단(p.repair)이 다시 시도(retry)로 정한 안은 그 진단 시각 앞의 실패를 세지 않음(원인을 고쳤다고 본 실패). revise, stop 은 종전대로 셈
   const repairCut = p => { const r = p && p.repair; if (!r || r.decision !== 'retry' || !r.at) return 0; const t = Date.parse(r.at); return Number.isFinite(t) ? t : 0; };
-  const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; const cut = repairCut(p); for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || t < cut || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = fileOf((p.targets || [])[0] || 'unknown'); (fails[f] || (fails[f] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
-  for (const [f, ev] of Object.entries(fails)) if (ev.length >= c.l3ApplyFailMin) out.push({ key: `L3|applyfail|${f}`, level: 'L3', kind: 'applyfail', title: `${f} 대상 개선안 반영 실패 ${ev.length}건(7일)`, evidence: ev, why: `반영 실패 ${ev.length}건 ≥ ${c.l3ApplyFailMin}` });
+  // 개선안 20261212213337_SELF: 글 종류는 orch-usercheck.js applyFailKind(U21 과 같은 판정)로 정하고 fail 만 셈. 그 함수를 못 읽으면 종전 글 판정
+  //   재진단이 반려(reject)로 끝낸 안(할 일 없음 반려)도 세지 않음. 뺀 건수(실패 줄 수)는 묶음이 나올 때 why 에 적음
+  const ucK = mod('orch-usercheck'); const kindOf = h => { if (!ucK || typeof ucK.applyFailKind !== 'function') return 'fail'; try { return ucK.applyFailKind(h).kind; } catch (e) { errlog.note('orch-ladder', 'applyFailKind', e); return 'fail'; } };
+  const noopRejected = p => p.status === 'rejected' && !!p.repair && p.repair.decision === 'reject' && propState.repairAfterFail(p) !== 0;
+  const skips = {}; const skipOf = f => skips[f] || (skips[f] = { na: 0, rej: 0, gone: 0 });
+  const skipText = f => { const s = skips[f]; const a = []; if (s && s.na) a.push(`반영할 수 없는 안 ${s.na}건`); if (s && s.rej) a.push(`할 일 없음 반려 ${s.rej}건`); if (s && s.gone) a.push(`원인이 없어진 공통 시험 실패 ${s.gone}건`); return a.length ? ` · ${a.join(', ')} 제외` : ''; };
+  // 개선안 20261214225751_SELF: 여러 안을 함께 막은 시험 실패가 자가진단 S2 에서 다시 통과하면 세지 않음(orch-usercheck.js gateCauseGone, U21 과 같은 판정). 같은 실패로 막힌 안 수는 반영 완료된 안까지 7일 안 전부를 봄
+  let gone = new Set(); if (ucK && typeof ucK.gateCauseGone === 'function') { const rows = []; for (const p of props) for (const h of p.history || []) { const t = Date.parse(h.at); if (Number.isFinite(t) && now - t <= 7 * DAY && /^반영 실패\./.test(String(h.what || '')) && kindOf(h) === 'fail') rows.push({ id: p.id, ms: t, text: h.what, h }); } gone = new Set([...ucK.gateCauseGone(rows, res.checks.S2)].map(r => r.h)); }
+  const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; const cut = repairCut(p); const rej = noopRejected(p); for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || t < cut || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = fileOf((p.targets || [])[0] || 'unknown');
+    if (rej) { skipOf(f).rej++; continue; } const k = kindOf(h); if (k !== 'fail') { if (k === 'notApplicable') skipOf(f).na++; continue; } if (gone.has(h)) { skipOf(f).gone++; continue; }
+    (fails[f] || (fails[f] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
+  for (const [f, ev] of Object.entries(fails)) if (ev.length >= c.l3ApplyFailMin) out.push({ key: `L3|applyfail|${f}`, level: 'L3', kind: 'applyfail', title: `${f} 대상 개선안 반영 실패 ${ev.length}건(7일)`, evidence: ev, why: `반영 실패 ${ev.length}건 ≥ ${c.l3ApplyFailMin}${skipText(f)}` });
   // L3-5 사용자 지적 재발: S13 에 지금 걸린 지적 중, 같은 지적 감지기를 대상으로 반영 완료된 개선안이 있음
   //   개선안 20261120184003_SELF: 개선안마다 효력 시각(effMs)을 정하고, 항목이 생긴 시각(ms)이 effMs 뒤인 것만 재발로 셈
   //   effMs = needsReload 이면 appliedMs 뒤 첫 창 로드(activations.jsonl ms) · 로드 기록 없음 = 효력 전(제외) · 아니면 appliedMs
@@ -328,7 +338,7 @@ function update(cands) {
   writeJson(ledgerFile(), lad); return { ladder: lad, fresh };
 }
 
-const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": ["user.stop runId 없음 실행 중"] }, "plain": { "what": "", "risk": "", "undo": "" }, "dupOf": "" } ] }';
+const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": [{ "type": "selfcheck", "where": { "stale": true, "restaleNo": 2 } }] }, "plain": { "what": "", "risk": "", "undo": "" }, "dupOf": "" } ] }';
 // 개선안 20261210130032_SELF: 진단 입력에 넣는 끝나지 않은 같은 대상 안. 같은 원인이 문구만 달라 다시 등록되던 것(20261205141154_SELF, 20261205141707_SELF, 20261210002410_SELF)을 dupOf 로 잇게 함
 const OPEN_ST = /^(pending|approved|applying|planned|apply-failed)$/;
 const SAME_MAX = 30;
@@ -357,6 +367,7 @@ function structPrompt(b) {
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 L3 구조 진단 방법을 따른다. 원인 찾기는 systematic-debugging 을 불러 근본 원인 단계를 따른다.',
     '아래 묶음은 같은 종류 결함이 되풀이된 것이다. 사례들이 공유하는 공통 원인(설계)을 찾아 없애는 구조 개선안을 1~2건 낸다. 사례 하나만 막는 안은 내지 않는다. 공통 원인 후보마다 반증 시도를 적는다.',
     '개선안마다 recurSig(재발 서명)를 적는다. rules = 이 원인이 다시 나면 올라올 사건 규칙, funcs = 고치는 함수 "파일:함수", events = 다시 나면 남을 이벤트 조건. 효력 뒤 재발은 이 서명으로만 센다. rules 또는 events 를 1개 이상 적는다(funcs 만 있으면 재발 미측정). S 점검 결함이면 rules 에 "R12|<점검 항목 키 앞부분>"(예 R12|S1|undef)을 쓸 수 있다. R12 는 사건 sig 앞부분(예 R12|S13|U3|stuckProp)까지 적는다. "R12" 만 적으면 효력 뒤 R12 사건 전부를 재발로 센다. 적을 수 없으면 recurSig.note 에 이유를 적는다.',
+    require('./orch-recursig').EVENT_NOTE, // 개선안 20261212181926_INC: 이벤트 조건의 칸=값 형식
     '근거는 소스 파일:줄, .vibe/orch/events.jsonl, .vibe/orch/incidents, .vibe/orch/interventions.jsonl, tools/VibeManager/CHANGELOG.md 에서 이번에 읽은 것만 쓴다. 못 확인했으면 미확인.',
     require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, require('./orch-proptarget').FIELDS_RULE,
     '아래 끝나지 않은 안 목록에 원인과 대상이 같은 안이 있으면 새 안 대신 그 항목의 "dupOf" 에 그 id 를 적는다(title, evidence, targets 는 그대로 채움). 일부만 같으면 dupOf 를 쓰지 않는다.',

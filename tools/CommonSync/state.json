@@ -1,8 +1,8 @@
 {
- "baseline": "390b405f4d842c86097a8b21806cfd9415ace9f8",
- "baselineInfo": "390b405f4 2026-12-07 16:51 youngeynParkk feat(DMF0084): AI Model조정 팝업 조회·저장 SP 연동 + 예측 정확도 꺾은선 연결",
- "applied": "2026-12-08T16:23:50",
- "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261208\\README.md",
+ "baseline": "b5de098a88361be73e2e639e103f8c8aa780165b",
+ "baselineInfo": "b5de098a8 2026-12-15 11:23 eunjoo_hwang fix(SCP0009): RTF Execution 을 New 버튼과 동일한 실행 조건으로 게이트",
+ "applied": "2026-12-15T13:32:38",
+ "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261215\\README.md",
  "baselineBeApplied": "2026-11-12T10:30:49",
  "reportBe": "_artifacts\\_backup\\NSCMBE_PRE_COMMON_20261112\\README.md",
  "baselineBe": "3e1e0a081018e7121c5e7c323c3785532097f201",
@@ -146,6 +146,12 @@
    "from": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
    "applied": "2026-12-08T16:23:50",
    "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261208\\README.md"
+  },
+  {
+   "baseline": "b5de098a88361be73e2e639e103f8c8aa780165b",
+   "from": "390b405f4d842c86097a8b21806cfd9415ace9f8",
+   "applied": "2026-12-15T13:32:38",
+   "report": "_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261215\\README.md"
   }
  ]
 }

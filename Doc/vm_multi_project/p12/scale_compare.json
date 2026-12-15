@@ -2,7 +2,7 @@
  "proposal": "20261209033114_SELF",
  "generator": "Doc/vm_multi_project/p12/scale_compare.py",
  "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
- "at": "2026-12-13 17:28:28",
+ "at": "2026-12-14 16:40:18",
  "source": {
   "S": {
    "answersFrom": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s\\vibe\\project.json",
@@ -625,8 +625,8 @@
      "L_expect": true,
      "S_actual": true,
      "L_actual": true,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 6",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 25, 권한 50, 대량 데이터 50, 동시성 25",
      "match": true,
      "why": "S 'CRUD', L 은 '+' 로 포함"
     },
@@ -637,8 +637,8 @@
      "L_expect": true,
      "S_actual": false,
      "L_actual": true,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 6",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 25, 권한 50, 대량 데이터 50, 동시성 25",
      "match": true,
      "why": "M '+ 권한' 부터. scale_profiles test.gen.L kinds 권한 포함"
     },
@@ -649,8 +649,8 @@
      "L_expect": true,
      "S_actual": false,
      "L_actual": true,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 6",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 25, 권한 50, 대량 데이터 50, 동시성 25",
      "match": true,
      "why": "L '+ 대량 데이터, 동시성'"
     },
@@ -661,8 +661,8 @@
      "L_expect": false,
      "S_actual": false,
      "L_actual": false,
-     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 5",
-     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 24, 권한 48, 대량 데이터 48, 동시성 24",
+     "S_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 S, tested): CRUD · 사례 CRUD 6",
+     "L_evidence": "vibe/gen/test.json(G8 결과, 시험 등급 L, tested): CRUD,권한,대량 데이터,동시성 · 사례 CRUD 25, 권한 50, 대량 데이터 50, 동시성 25",
      "match": true,
      "why": "E '+ 부하, 장애 복구' 만 해당"
     }
@@ -783,7 +783,15 @@
     "tobe_proposal.json",
     "test.json"
    ],
-   "diffs": [],
+   "diffs": [
+    {
+     "file": "vibe/gen/tobe_proposal.json",
+     "recommended": {
+      "gen": "SAMWON+react-hook-form+sheetjs",
+      "disk": "SAMWON+wijmo-flexgrid+react-hook-form"
+     }
+    }
+   ],
    "steps": {
     "G1": "done",
     "G2": "done",
@@ -809,17 +817,10 @@
    ],
    "diffs": [
     {
-     "file": "vibe/gen/scope.csv",
-     "gen_only": [
-      "INV_TRANS_LIST"
-     ],
-     "disk_only": []
-    },
-    {
      "file": "vibe/gen/tobe_proposal.json",
      "recommended": {
       "gen": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch",
-      "disk": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+sheetjs+react-pivottable+javers+spring-batch"
+      "disk": "NSCM+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+react-pivottable+javers+spring-batch"
      }
     }
    ],

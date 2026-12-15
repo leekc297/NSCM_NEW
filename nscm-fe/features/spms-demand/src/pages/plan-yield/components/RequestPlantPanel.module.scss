@@ -1,13 +1,6 @@
 // SDM2020 [1. 샘플 요청 법인] 패널 — 설계서 GRID LEFT 시트 (SDM2010 SampleBuildPanel 골격 승계)
 
-.container {
-  display: flex;
-  flex-direction: column;
-  width: 340px;
-  flex-shrink: 0;
-  min-height: 0;
-  gap: 8px;
-}
+// 컨테이너(세로 골격·폭)는 공용 components/sample-left-panel 이 갖는다 (2026-09-09)
 
 .header {
   display: flex;
@@ -28,48 +21,7 @@
   font-weight: 600;
 }
 
-.fieldTable {
-  border: 1px solid var(--border-color, #e0e0e0);
-  border-radius: 4px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.row {
-  display: flex;
-  min-height: 30px;
-  border-bottom: 1px solid var(--border-color, #e0e0e0);
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-.label {
-  width: 90px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 8px;
-  background: var(--table-header-bg, #f5f6f8);
-  font-size: 12px;
-}
-
-.value {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 8px;
-  font-size: 12px;
-  white-space: pre-wrap;
-
-  // 빌드 차수 B | 2 | - | 1 칸 구분선
-  & + & {
-    border-left: 1px solid var(--border-color, #e0e0e0);
-  }
-}
+// 빌드 헤더 4행 표 스타일은 공용 components/sample-build-header 로 이동 (2026-09-08)
 
 .grid {
   flex: 1;
@@ -87,6 +39,14 @@
       font-size: 11px;
     }
   }
+}
+
+// 구분(공정 그룹) 셀 — 수율/Loss 조회 트리거라 링크처럼 보이게 (밑줄 + 포인터)
+.groupLink {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color:#0058fa;
+  cursor: pointer;
 }
 
 // 확인 체크박스 — 조회 전용 표시 (disabled 렌더, 클릭 무반응), 값은 서버 문자열 왕복

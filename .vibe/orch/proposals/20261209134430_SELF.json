@@ -3,7 +3,7 @@
   "at": "2026-12-09T13:44:30+09:00",
   "ms": 1796791470632,
   "source": "self",
-  "status": "pending",
+  "status": "rejected",
   "sig": "사본 vibecore 이동 목록에 quick.json user_rules.json tools/packs 넣기",
   "title": "사본 VibeCore 이동 목록에 quick.json, user_rules.json, tools/packs 넣기",
   "evidence": "Doc/vm_multi_project/p9/gate1_run_all.txt 원인 quick.json 없음 12건, user_rules.json 없음 1건, tools\\packs 없음 7건. %TEMP%\\p9_rehearsal\\VibeCore\\tools\\VibeManager\\quick.json, user_rules.json, VibeCore\\tools\\packs 없음(ls 13:4x), 사본 NSCM 쪽에는 있음",
@@ -50,6 +50,93 @@
         "tools/VibeManager/orch-usercheck.js",
         "tools/VibeManager/test/t_orch_usercheck.js"
       ]
+    },
+    {
+      "at": "2026-12-14T16:51:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T16:51:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:44:45), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1651"
+    },
+    {
+      "at": "2026-12-14T16:51:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T17:02:18+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 해결 근거: Doc/vm_multi_project/p9/move_list.csv:6068(quick.json 이동), :15925(user_rules.json 이동), tools/packs 이동 127행(예 :16295 contract_v1.json, :16386 selftest_all.js)과 제외 44행(.bak 37, __pycache__ 7). 팩의 · 대상 파일 1개 복원 · 대상 밖 변경 tools/VibeManager/WORKLOG.md, _artifacts/_diagnostics/SSP0046_PERF_20261214F/01_reply.py, _artifacts/_diagnostics/SSP0046_PERF_20261214F/02_rank.py, _artifacts/_diagnostics/SSP0046_PERF_20261214F/03_src.py, _artifacts/_diagnostics/SSP0046_PERF_20261214F/04_parse.py, _artifacts/_diagnostics/SSP0046_PERF_20261214F/05_view.py 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-14T16-51-35_claude_orch.log",
+      "sec": 638,
+      "costUsd": 1.4495660000000001,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/01_reply.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/02_rank.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/03_src.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/04_parse.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/05_view.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/06_gt.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/07_chk.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/08_chk.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/10_build.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/11_pt.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/PKG_SSP0046.BODY.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/PKG_SSP0046.BODY.TOBE.sql",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/PKG_SSP0046.SPEC.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/PT.BODY.sql",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/PT.SPEC.sql",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/SCP_MST_BOD_N_V.sql",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/diff.txt",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_CE40_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_CE40_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_CE82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_CE82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK81W_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK81W_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK81_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK81_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK82W_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK82W_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK82_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PK82_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PKHM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/ASIS_PKHM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE40_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE40_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81TEAM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81TEAM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81SITE_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81SITE_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PKHM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PKHM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/pairs.json",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/rank.txt"
+      ],
+      "kind": "notApplicable",
+      "na": "변경 없음",
+      "cause": "반영 안 됨"
+    },
+    {
+      "at": "2026-12-14T17:03:17+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 사본 이동 목록에 넣으려던 quick.json, user_rules.json, 팩 폴더는 2026-12-09 에 먼저 반영된 안 20261209143140_SELF 로 이미 들어가 있음. 이 안으로 더 고칠 내용이 없음. 원인 앞선 안 20261209143140_SELF(2026-12-09 15:07:22 반영 완료)가 같은 변경을 먼저 넣어 고칠 것이 없었음. Doc/vm_multi_project/p9/move_list.csv:6068(quick.json 이동), :15925(user_rules.json 이동), tools/packs 이동 127행을 이번에 확인함. 두 행의 비고에 앞선 안 id 가 적혀 있음. 팩은 VibeCore/tools/packs 대신 VibeCore/packs 로 이동함(:1625"
     }
   ],
   "self": true,
@@ -57,19 +144,52 @@
   "selfKey": "FU|20261209131953_SELF",
   "kind": "fix",
   "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p9/move_list.csv",
-  "autoTried": false,
+  "autoTried": true,
   "auto": true,
   "gated": true,
-  "autoTries": 0,
-  "autoMs": 1797159465373,
-  "autoFp": "e3133282c4",
-  "applyStartMs": 1797159517075,
-  "aiEndMs": 1797159708429,
+  "autoTries": 1,
+  "autoMs": 1797234683224,
+  "autoFp": "ddc52e04ed",
+  "applyStartMs": 1797234695129,
+  "aiEndMs": 1797235333547,
   "verifyJudge": {
-    "at": "2026-12-13T20:01:53+09:00",
+    "at": "2026-12-14T17:02:16+09:00",
     "verified": true,
-    "text": "실행 못 함 2건",
+    "text": "실행 통과 2건",
     "why": ""
   },
-  "noWave": true
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261209143140_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core <VibeCore 사본> --out <결과 폴더> --gates 1 을 3회 끝까지 실행함. 실행 전 확인에서 CheckList, 검증 실행 중 0건. 종료 코드는 3회 모두 0 아님(p12 기준 265/269 와 파일 수가 달라 compare.json match=False)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "258/270(2026-12-14 17:01:52). 사본에만 있는 실패 28건 → 8건, 20건 사라짐. 조건 = 리허설 VibeCore 의 별도 사본에 현재 move_list 이동 행 58개, 12-13 이후 harness.diff 절 5개와 t_vm_settings_env.js 절을 얹고 저장소가 LF 인 파일 205개를 LF 로 맞춤. 12-09 15:14 상태의 리허설 사본 그대로는 254/270(16:55:31), LF 맞춤 전 별도 사본은 257/270(16:59:05). quick.json 없음, user_rules.json 없음, 도메인 팩 없음 문구 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "고치지 않아 반영 전과 반영 뒤 값이 같음. 안 작성 때 238/270(2026-12-09 13:41:04) → 앞선 반영 20261209143140_SELF 뒤 258/270(2026-12-09 15:04:21, 그 안의 기록) → 이번 측정 2026-12-14: 리허설 사본 그대로 'SOME FAIL 파일 254/270 PASS 6549 FAIL 47', 별도 사본 '파일 257/270 PASS 6734 FAIL 45', LF 맞춤 뒤 'SOME FAIL 파일 258/270 PASS 6733 FAIL 46'(17:01:52). move_list.csv 는 백업 .bak_20261214_self1651 과 내용 같음(cmp). 원문 %TEMP%/p9_g1_1651/gate, %TEMP%/p9_g1_1651_gate2, %TEMP%/p9_g1_1651_gate3 의 gate1_run_all.txt",
+    "note": "해결 근거: Doc/vm_multi_project/p9/move_list.csv:6068(quick.json 이동), :15925(user_rules.json 이동), tools/packs 이동 127행(예 :16295 contract_v1.json, :16386 selftest_all.js)과 제외 44행(.bak 37, __pycache__ 7). 팩의 이동 위치는 VibeCore/packs(core_root_design.md:19)라 VibeCore/tools/packs 는 만들지 않음. 남은 사본 전용 실패 8건 = t_claim_proposal, t_longsess, t_orch_selfcheck, t_packs, t_task_pick_edge, t_vibe_ctx, t_vm_intro, t_wizard_panel. 이 중 t_packs, t_vm_intro, t_longsess 원인은 REPORT.md:56~63 에 있음. t_task_pick_edge 는 별도 사본에 node_modules 정션을 두지 않아 playwright 모듈 없음으로 실패함(리허설 사본에서는 page.hover 30초 초과). t_wizard_panel 은 별도 사본에서 옛 절만 되돌려지고 새 절이 적용되지 않은 상태로 실패함(리허설 사본에서는 통과). 258 에는 이 안 뒤에 반영된 패치가 들어 있음",
+    "followups": []
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-14T17:03:17+09:00",
+    "decision": "reject",
+    "cause": "앞선 안 20261209143140_SELF(2026-12-09 15:07:22 반영 완료)가 같은 변경을 먼저 넣어 고칠 것이 없었음. Doc/vm_multi_project/p9/move_list.csv:6068(quick.json 이동), :15925(user_rules.json 이동), tools/packs 이동 127행을 이번에 확인함. 두 행의 비고에 앞선 안 id 가 적혀 있음. 팩은 VibeCore/tools/packs 대신 VibeCore/packs 로 이동함(:16259). 반영 결과는 applied false, resolved_by 20261209143140_SELF, changed_files 0건임. 대체로 닫히지 않은 이유: tools/VibeManager/orch-improve.js:1190 은 바뀐 파일(files, 1165줄 changedSince)이 0건일 때만 대체 처리함. 17:02:18 경과 기록에 AI 가 고치지 않은 대상 밖 변경(tools/VibeManager/WORKLOG.md, _artifacts/_diagnostics/SSP0046_PERF_20261214F/ 파일)이 있어 실패로 기록됨",
+    "reason": "사본 이동 목록에 넣으려던 quick.json, user_rules.json, 팩 폴더는 2026-12-09 에 먼저 반영된 안 20261209143140_SELF 로 이미 들어가 있음. 이 안으로 더 고칠 내용이 없음.",
+    "log": ".vibe\\logs\\2026-12-14T17-02-33_claude_orch.log",
+    "costUsd": 0.6372948000000002,
+    "sec": 44
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 사본 이동 목록에 넣으려던 quick.json, user_rules.json, 팩 폴더는 2026-12-09 에 먼저 반영된 안 20261209143140_SELF 로 이미 들어가 있음. 이 안으로 더 고칠 내용이 없음. 원인 앞선 안 20261209143140_SELF(2026-12-09 15:07:22 반영 완료)가 같은 변경을 먼저 넣어 고칠 것이 없었음. Doc/vm_multi_project/p9/move_list.csv:6068(quick.json 이동), :15925(user_rules.json 이동), tools/packs 이동 127행을 이번에 확인함. 두 행의 비고에 앞선 안 id 가 적혀 있음. 팩은 VibeCore/tools/packs 대신 VibeCore/packs 로 이동함(:1625"
 }

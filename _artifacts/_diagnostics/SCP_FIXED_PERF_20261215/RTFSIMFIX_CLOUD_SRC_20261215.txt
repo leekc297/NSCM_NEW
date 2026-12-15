@@ -1,0 +1,1777 @@
+-- PROCEDURE VALID LAST_DDL=2026-12-15 15:07:31 LINES=1776
+1|PROCEDURE         PR_SCP_ANL_RTF_SIMULATION_FIXED
+2|(
+3|    P_DIVISION_ID          IN VARCHAR2
+4|  , P_PLAN_START_YYYYMMDD  IN VARCHAR2
+5|  , P_PLAN_TYPE            IN VARCHAR2
+6|  , P_SEQ                  IN NUMBER
+7|  , P_DEMAND_VERSION_NO    IN VARCHAR2 DEFAULT NULL    /* 수요 버전 (NULL = 최신 CUTOFF 자동) */
+8|  , P_STOCK_CUTOFF         IN VARCHAR2 DEFAULT NULL    /* 재고 스냅샷 기준일 (NULL = 계획시작일 이하 최대 CUTOFF 자동) */
+9|  , P_INTRANSIT_DATE       IN VARCHAR2 DEFAULT NULL    /* 운송중 스냅샷 기준일 (NULL = 계획시작일 이하 최대 RESULT_DATE 자동) */
+10|  , P_PROJECT_CODE         IN VARCHAR2 DEFAULT NULL
+11|  , P_HORIZON_DAYS         IN NUMBER   DEFAULT NULL    /* 생성 기간(일). NULL·1 미만이면 GSCM 구간(주간 HORIZON_END + ADD_PLAN_PERIOD 룩업) 산출, 구간 미존재 시 630 */
+12|  , P_GEN_MKT_FCST         IN VARCHAR2 DEFAULT 'Y'     /* 'Y' = MKT_FCST measure 도 수요 버전 기준으로 재생성. NULL 이면 'Y' 로 처리 */
+13|  , P_GEN_SHIP_REQ         IN VARCHAR2 DEFAULT 'N'     /* NULL 이면 'N' 으로 처리 */
+14|  , P_USER_ID              IN VARCHAR2 DEFAULT 'rtf_sim'
+15|  , O_RESULT_CODE          OUT VARCHAR2                 /* 'S' 정상 / 'F' 오류 */
+16|  , O_ERR_MESSAGE          OUT VARCHAR2                 /* 오류 메시지 ('S' 이면 NULL) */
+17|)
+18|IS
+19|/*
+20| * Program ID   : PR_SCP_ANL_RTF_SIMULATION_FIXED
+21| * Description  : RTF 재계산 및 Shipment Plan FG measure 갱신 — 엔진 미수행 대비판 (기준정보 기반)
+22| *                PR_SCP_ANL_RTF_SIMULATION 과 계산 규칙(충족 발생일 버킷, 재고 우선 FIFO,
+23| *                Demand Group 대응, BALANCE/WH_IN_BALANCE 산식)은 같고, 입력 원천만 교체한다.
+24| *                  - 수요   : 통합 Dataset 계열 MKT_FCST 대신 DM_PLN_NET_DEMAND(지정 버전).
+25| *                             계획시작일 이전 납기(과거 낙착분)는 첫 버킷으로 합산.
+26| *                             P_GEN_MKT_FCST='Y' 면 MKT_FCST measure 도 이 수요로 재생성해
+27| *                             화면 BALANCE(RTF-MKT_FCST) 정합을 유지한다
+28| *                  - 재고   : SCP_EGN_OTPT_INV_M 대신 SCM_DNM_STOCK(판매법인 스냅샷, SCM_QTY).
+29| *                             전량 기초재고(계획시작일 가용) 처리
+30| *                  - 운송중 : SCM_DNM_INTRANSIT_V(DELIVERY_QTY, RESULT_TYPE I·C). 가용일 = ETA_DATE,
+31| *                             ETA 가 없거나 계획시작일 이전이면 계획시작일(기초재고) 처리.
+32| *                             뷰의 VMI('V') 갈래는 재고 테이블 전면 스캔으로 매우 느려 생략하고
+33| *                             같은 로직(STOCK×VMI_INT_SLOC, ETA=CUTOFF+1+VMI LT)을 직접 적재
+34| *                  - 재고에는 PROJECT 구분이 없으므로 수요의 (품목×To Site) 프로젝트 비중으로 안분.
+35| *                    운송중은 자체 PROJECT 가 있으면 그대로, 없으면 같은 방식으로 안분
+36| *                  - 출하계획(SHIP_PLAN_AMEND) + BOD L/T 도착일 공급(B줄기)은 원본과 동일
+37| *                - RTF    : 충족 발생일 버킷에 생성. 재고 우선, 가용일 순 소진.
+38| *                           RTF 누적은 수요 누적을 초과할 수 없음
+39| *                - Demand Group : SCP_MST_ITEM_GROUP(_DETAIL) 기준(Project/Group당 2개 모델 이상).
+40| *                           모델별 부족분은 그룹 내 타 모델 가용분으로 대응하되
+41| *                           RTF는 공급한 모델 쪽에 집계됨 (개별 RTF가 개별 수요 초과 가능)
+42| *                - BALANCE = 오늘까지 RTF 합 - 오늘까지 수요 합
+43| *                - WH_IN_BALANCE = Balance가 0보다 작으면 Balance+기말재고, 아니면 기말재고
+44| *                - WH_IN  : From site 별 생성. 출하계획·운송중·VMI 도착분이 대상이며,
+45| *                           가용일이 계획시작일로 당겨진 운송중분도 입고로 표기한다
+46| *                           (판매법인 보유재고만 기초재고로 두고 WH_IN 에서 제외)
+47| *                - INCOTERMS : VMI 사이트는 수요 기준, 그 외는 출하계획 기준으로 세팅
+48| *                - P_GEN_SHIP_REQ='Y' 인 경우 PR_SCP_ANL_SHIP_REQ_GEN_FIXED 호출하여 SHIP_REQ 재생성
+49| *                - 처리 결과는 O_RESULT_CODE('S'/'F') · O_ERR_MESSAGE 로 반환 (오류는 로그 기록 후 상위로 전파하지 않음)
+50| *                - Demand Group 교차 이전분(공급 Item ≠ 수요 Item)은 SCP_ANL_RTF_SIM_TRANS에 기록
+51| *                상세 계산 규칙은 ShipPlanFG Measure 생성로직 정의 문서 참조
+52| * Program History
+53| *===================================================================================================
+54| *   Date       In Charge      Description
+55| *===================================================================================================
+56| * 2026.09.22   JCH            Initial Release (PR_SCP_ANL_RTF_SIMULATION)
+57| * 2026.11.18   JCH            엔진 미수행 대비판 신규 — 수요/재고/운송중 원천을 기준정보
+58| *                             (DM_PLN_NET_DEMAND · SCM_DNM_STOCK · SCM_DNM_INTRANSIT_V)로 교체,
+59| *                             MKT_FCST measure 재생성 옵션 추가, 재고 프로젝트는 수요 비중 안분
+60| * 2026.11.18   JCH            수요 납기 축 ATTRIBUTE1 반영분의 날짜 형식 오탈자 수정(+365 상한),
+61| *                             MKT_FCST 행 ATTRIBUTE1 에 납기 기록 (SHIP_REQ 납기 축 참조용)
+62| * 2026.11.23   JCH            SCP_ANL_SHIPMENT_PLAN_FG 접근 4곳에 파티션 프루닝 조건 추가
+63| *                             (가상 컬럼 PLAN_START_YYYYMMDD_DATE — 원장이 큰 서버에서 전 파티션 반복 스캔 방지)
+64| * 2026.11.23   JCH            Warranty 플랜트 룩업을 행별 함수 호출에서 변수 1회 조회로 교체
+65| *                             (FN_GET_LOOKUP_VALUE 의 결과 캐시 경합 회피)
+66| * 2026.11.23   JCH            수요 납기 축 빈 값 방어 — ATTRIBUTE1 미적재(이관) 환경은 YYYYMMDD 로 대체
+67| *                             (미방어 시 수요 0건 적재로 MKT_FCST 소실·BALANCE 이원화)
+68| * 2026.11.23   JCH            Demand Group 의 TO_SITE 칸막이 제약을 주석으로 명문화
+69| *                             (교차 사이트 제공 차단·동일 사이트 제공 허용 — 합성 시험으로 입증)
+70| * 2026.11.24   JCH            기본값 파라미터 NULL 호출 방어 — 실행 도구가 빈 칸을 NULL 로 전달하면
+71| *                             P_HORIZON_DAYS=NULL 로 재귀 캘린더가 1행이 되어 첫날 1일치만 생성되고
+72| *                             P_GEN_MKT_FCST=NULL 로 재생성이 생략되던 결함 수정
+73| *                             (HORIZON NULL·1 미만 → 폴백 기간, 생성 플래그 NULL → 선언 기본값,
+74| *                              P_USER_ID NULL → 'rtf_sim' : 시스템 속성 NOT NULL 오류 방지)
+75| * 2026.11.25   JCH            수요가 없는 공급 조합(출하계획 Amend·운송중 PROJECT 보유분)이
+76| *                             공급 수집 범위(수요 조합)에서 탈락해 WH_IN·WH_IN_BALANCE 가
+77| *                             생성되지 않던 결함 수정 — 공급 조합을 수집·산출 범위에 포함
+78| *                             (AS-IS 대조 : 수요 없는 조합도 입고·기말재고 표시. RTF 계산은 불변)
+79| * 2026.11.25   JCH            MKT_FCST 의 INCOTERMS 를 AS-IS(엔진 수요 생성) 규칙으로 정합
+80| *                             ① 수요 적재·MKT_FCST 생성을 INCOTERMS 별 행 분리로 변경
+81| *                                (대표값 합산으로 INCOTERMS 2종 수요가 한 행에 합쳐지던 결함)
+82| *                             ② 판매 사이트가 VMI 이면 INCOTERMS 'DAP' 고정, 그 외 수요 값
+83| *                                (AS-IS PR_SCP_OPT_ENG_INPUT_DEMAND 의 규칙과 동일)
+84| * 2026.11.25   JCH            품목 마스터(SCP_MST_FINAL_ITEM) 미등록 품목의 수요 제외 —
+85| *                             수요 적재의 품목 마스터 조인을 외부조인에서 내부조인으로 변경
+86| *                             (AS-IS Initial 생성과 동일. 미등록 품목은 계획 measure 미생성)
+87| * 2026.11.26   JCH            INCOTERMS 를 계산 축에 추가 — INCOTERMS 가 다르면 수요-공급 Pegging 불가
+88| *                             (AS-IS 엔진의 "사이트~INCOTERMS" 노드 구조 재현)
+89| *                             ① 내부 TO_SITE 를 "사이트~INCOTERMS" 합성 키로 통과시키고 저장 시 분해
+90| *                             ② 재고/운송중 공급의 INCOTERMS = 그 (사이트×품목) 수요 대표값
+91| *                                → 없으면 사이트 대표값 → 없으면 'DAP'
+92| *                                (AS-IS PR_SCP_OPT_ENG_INPUT_INCOMING_STOCK 1.3 규칙과 동일)
+93| *                             ③ 공급이 전무한 수요 축도 전 기간 0 measure 행 생성
+94| *                                (INCOTERMS 축별 독립 스파인 — AS-IS 원장 구조와 동일)
+95| *                             ④ Demand Group 칸막이가 (PROJECT, GROUP, 사이트~INCOTERMS) 로 세분화
+96| *                                되어 INCOTERMS 가 다르면 그룹 간 제공도 불가
+97| *                             ⑤ 교차 이전 기록(SIM_TRANS)에 INCOTERMS 칼럼 추가 기록
+98| * 2026.11.27   JCH            운송중 도착분 WH_IN 의 From site 를 '-' 에서 운송중 원장의
+99| *                             출발지(FROM_SCM_SITE_ID)로 변경 — 출하한 From site 기준 표시
+100| *                             (AS-IS 원장 실측과 동일. VMI 재고 갈래는 '-' 유지)
+101| * 2026.11.29   JCH            계획 구간 Hard-coding 제거 — 생성 기간·수요 납기 상한을 GSCM 구간 로직
+102| *                             (주간 SCM_MST_PLAN HORIZON_END_DATE + ADD_PLAN_PERIOD/ADD_DEMAND_PERIOD 룩업,
+103| *                              AS-IS PR_SCP_ENG_IN_PRE_PROC_PLAN_INFO 산식)으로 산출.
+104| *                             P_HORIZON_DAYS 기본값 630 → NULL(지정 시 그 값 우선),
+105| *                             주간 구간 미존재 시 기존값(생성 630일·납기 시작일+365일) 폴백
+106| * 2026.12.02   AJS            PROJECT 미지정('-') 공급의 수요 프로젝트 귀속 보정 추가 —
+107| *                             운송중 법인간 이동분(RESULT_TYPE 'C')·출하계획(SHIP_PLAN_AMEND)의
+108| *                             PROJECT_CODE 가 '-' 인 물량이 수요(실 프로젝트)와 매칭되지 않아
+109| *                             RTF(ALLOCATION) 를 전혀 생성하지 못하고 '-' 축에 WH_IN 만 남던 결함 수정
+110| *                             (AS-IS PR_SCP_OPT_ENG_INPUT_INCOMING_STOCK 의 '-' 보정 MERGE 2개와 같은 취지.
+111| *                              AS-IS 는 수요 프로젝트 MAX 단일 귀속, 본 건은 기존 재고·VMI 갈래와 동일하게
+112| *                              수요 비중 안분. 귀속 수요가 없으면 '-' 로 잔존)
+113| * 2026.12.03   AJS            상기 12.02 보정을 일시 되돌렸다가 재반영 — 첫 버킷에 RTF 가 집중되고
+114| *                             SHIP_REQ 앞 버킷이 줄어드는 현상은 결함이 아니라 법인간 이동분이
+115| *                             보유재고로 정상 반영된 결과임이 업무 확인으로 판명됨
+116| * 2026.12.03   AJS            공급-수요 매칭 재설계 5건 (합성 시험으로 결함 재현 후 수정)
+117| *                             ① 재고·운송중 스냅샷 기준일을 계획시작일 직전일로 통일 —
+118| *                                PR_SCP_ANL_SHIP_REQ_GEN_FIXED 와 같은 산식. 종전 「계획시작일 이하
+119| *                                최대 CUTOFF」는 적재가 밀리면 묵은 스냅샷을 집어 두 객체가 다른 재고를 봤다
+120| *                             ② 운송중 INCOTERMS 를 원장 실값(FINAL_INCOTERMS)으로 —
+121| *                                종전엔 수요 대표값(MAX) 하나로 귀속해, 수요가 INCOTERMS 2종이면
+122| *                                운송중이 엉뚱한 축으로 쏠려 다른 축은 공급을 받지 못했다
+123| *                             ③ 운송중·VMI 를 기초재고가 아닌 도착분으로 — 가용일이 계획시작일로
+124| *                                당겨져도 WH_IN 에 표기된다. 기말재고 산식이 「기초재고 + 도착 누적」이고
+125| *                                당겨진 가용일이 첫 버킷이라 기말재고·RTF 결과는 변하지 않는다
+126| *                             ④ 재고·VMI 를 수요 조합이 없어도 '-' 로 적재 (내부조인 → 외부조인) —
+127| *                                종전엔 공급에 아예 적재되지 않아 입고·기말재고에도 나타나지 않았다
+128| *                             ⑤ 공용('-') 공급을 모자란 수요에 넘긴 뒤 RTF 재계산(4-1·4-2) —
+129| *                                페깅이 PROJECT 완전 일치라 '-' 는 어떤 수요에도 붙지 못했다.
+130| *                                기준은 「전용 공급을 가용일 FIFO 로 붙인 실제 결과」이며,
+131| *                                소진 순서는 재계산에서 가용일 FIFO 가 그대로 정한다
+132| * 2026.12.04   AJS            공급 PROJECT 체계를 안분(비율 분배)에서 AS-IS 귀속(UPDATE)으로 교체 —
+133| *                             안분 비율·공용 이전·재계산(4-1·4-2) 전부 제거.
+134| *                             모든 공급 갈래는 PROJECT 미지정분을 '-' 로 적재하고,
+135| *                             3-1 에서 같은 (품목 × 도착지~INCOTERMS) 수요의 MAX(PROJECT_CODE) 로
+136| *                             UPDATE 귀속(AS-IS INCOMING_STOCK 의 프로젝트 MERGE 와 동일 규칙).
+137| *                             매칭 수요가 없으면 '-' 잔존. VMI 는 AS-IS 대로 INCOTERMS 'DAP' 고정.
+138| *                             Demand Group 파트너 품목의 수요도 귀속 대상에 포함 —
+139| *                             자기 수요 없는 파트너 공급이 '-' 로 남으면 그룹 보충(5항)이 보지 못함
+140| *                             (AS-IS 의 CONST_DEMAND_GROUP 수정품목 룩업과 같은 취지).
+141| *                             재고 INCOTERMS 귀속(수요 품목 대표값 → 사이트 대표값 → 'DAP')은
+142| *                             AS-IS 1.3 재고 INCOTERMS UPDATE 와 같은 산식이라 유지
+143| * 2026.12.04   AJS            수요축 미존재 공급의 귀속 확대 2건 (합성 매트릭스 M4·M6 재현 후 수정) —
+144| *                             ① 수요축에 없는 PROJECT 실값('/'·MES 번호 등)을 단 운송중도 미지정과
+145| *                                동일하게 수요 MAX(PROJECT) 귀속 (수요축에 있는 실값은 유지)
+146| *                             ② 운송중 INCOTERMS 실값의 수요축이 없으면 수요 대표값으로 폴백
+147| *                                (AS-IS 40 사업부 INCOTERMS_ADJUST 와 같은 취지를 전 사업부에 적용)
+148| *                             미보정 시 해당 공급은 WH_IN 에만 남고 페깅·netting 에서 영구 제외되어
+149| *                             뒤 버킷 입고가 앞 버킷 MKT_FCST 를 차감하지 못했다
+150| * 2026.12.04   AJS            위 ② INCOTERMS 폴백 철회 — INCOTERMS 가 다른 공급이 수요 INCOTERMS 로
+151| *                             바뀌어 페깅되는 것은 업무 규칙 위반(운영 실측 : DAP 운송중이 FCA 수요에
+152| *                             RTF). 원장 실값 보존, 빈 값일 때만 수요 대표값 폴백(원래 규칙).
+153| *                             불일치 공급은 자기 축에 잔존해 입고·기말재고에만 표시. ①(PROJECT)은 유지
+154| * 2026.12.04   AJS            SO RESERVE 재고(SCM_DNM_INTRANSIT_C RESULT_TYPE 'B') 갈래 추가 —
+155| *                             AS-IS INCOMING_STOCK 1.2 와 동일하게 To Site 판매법인 기초재고로 처리.
+156| *                             종전엔 이 재고가 공급 집계에서 통째로 누락되어 엔진 재고 INPUT 과
+157| *                             RTF 시뮬레이션 재고가 어긋났다. 가용일=계획시작일·입고(WH_IN) 미표기,
+158| *                             PROJECT 는 공통 귀속(3-1)·INCOTERMS 는 수요 대표값(판매 재고와 동일)
+159| * 2026.12.05   AJS            Demand Group 일자 처리를 티어 2패스로 — 그룹 내 타 품목의 재고
+160| *                             (이월 기말재고 + 당일 재고성 도착)를 자기 출하계획 도착보다 먼저 사용.
+161| *                             종전에는 당일 가용이 티어 합산이라 자기 출하계획 도착이 파트너의
+162| *                             기보유 재고보다 먼저 소진되어, 파트너 잔여 재고가 방치되다가
+163| *                             먼 버킷 부족 때에야 쓰였다(운영 실측 : 그룹 재고 29,484 가 13개월 방치).
+164| *                             비그룹 4항 FIFO 「가용일 → 재고 우선」과 동치가 되도록 정렬
+165| * 2026.12.05   AJS            그룹 이월 기말재고를 원천별 분리(EOH=재고성 · EOH2=출하계획성,
+166| *                             GT_RTFS_G_ST 칼럼 추가) — 출하계획 도착 잔여가 다음 납기에서
+167| *                             이월 재고로 둔갑해 파트너의 진짜 재고보다 먼저 쓰이던 결함 수정
+168| *                             (운영 실측 : 도착·납기가 엇갈리는 달에 그룹 재고가 널뛰며 방치).
+169| *                             규칙 확정 : 그룹 내 재고 원천은 「언제 도착했든」 출하계획 물량보다 먼저
+170| * 2026.12.05   AJS            40 사업부 Cell Biz(OPERATION_GROUP 'A') 수요의 원산지
+171| *                             (CELL_PROD_SITE_ID) FROM_SITE 페깅 — 내부 합성 키를
+172| *                             "사이트~INCOTERMS^공급축" 으로 확장(PEG 의 기존 축과 동일,
+173| *                             그 외 사업부·수요는 '^-' 중립이라 동작 불변).
+174| *                             공급축 = From site 실값 공급은 그 값, 미보유(재고·VMI·SO RESERVE)는
+175| *                             셀 생산지별 수요 비중 분배. 원산지가 다르면 페깅·그룹 보충 불가.
+176| *                             저장 시 MKT_FCST·ALLOCATION·BALANCE·WH_IN_BALANCE·SIM_TRANS 의
+177| *                             From site 에 공급축(셀 생산지)을 기록 — PEG 의 ^재조립 축과 맞물림
+178| * 2026.12.08   AJS            위 「셀 생산지별 수요 비중 분배」 폐기 — From site 미지정 공급
+179| *                             (재고·VMI·SO RESERVE)을 비중으로 쪼개면서 기초재고가 소수점으로
+180| *                             갈라져 RTF 가 14.55 / 115.45 같은 값으로 생성되던 현상.
+181| *                             단일 귀속으로 변경 : 납기가 이른 수요 우선, 같은 납기면 수량이 큰
+182| *                             수요의 셀 생산지로 전량(동률은 셀 이름). PEG 도 같은 규칙
+183| * 2026.12.08   AJS            40 사업부 한정 운송중 INCOTERMS 대체 — 운송중 원장 INCOTERMS 로
+184| *                             매칭되는 수요가 없어 RTF 를 주지 못하던 물량을, 그 (사이트 × 품목)
+185| *                             에서 납기가 가장 이른 수요의 INCOTERMS 로 바꿔 공급에 쓴다.
+186| *                             40 외 사업부 · 운송중 외 공급 · 매칭되는 수요가 있는 경우는 종전 그대로.
+187| *                             (2026.12.04 철회분과 다른 점 : 그때는 전 사업부 + 대표값(MAX) 이었다)
+188| */
+189|    /* LOG 용 변수 */
+190|    V_PROGRAM_NAME   VARCHAR2(150 CHAR)  := 'PR_SCP_ANL_RTF_SIMULATION_FIXED';
+191|    V_LOG_TYPE       VARCHAR2(30 CHAR);
+192|    N_LOG_COUNT      NUMBER              := 0;
+193|    V_LOG_MESSAGE    VARCHAR2(1000 CHAR);
+194|    V_DESCRIPTION    VARCHAR2(500 CHAR);
+195|    V_EVENT_DATE     DATE;
+196|
+197|    V_START_TIME     DATE                := SYSDATE;
+198|    V_EXEC_TIME      VARCHAR2(10 CHAR)   := '';
+199|
+200|    N_DELETED        NUMBER              := 0;
+201|    N_DEL_FCST       NUMBER              := 0;
+202|    N_DEL_TR         NUMBER              := 0;
+203|    N_BATCH          NUMBER;
+204|
+205|    /* 기준정보 스냅샷 축 (파라미터 미지정 시 자동 결정) */
+206|    V_DMD_VER        VARCHAR2(100 CHAR);
+207|    V_STK_CUT        VARCHAR2(8 CHAR);
+208|    V_INT_DT         VARCHAR2(8 CHAR);
+209|
+210|    /* 일자 순차 처리용 */
+211|    V_I              NUMBER              := 1;
+212|    V_IMAX           NUMBER;
+213|    V_DAY            VARCHAR2(32 CHAR);
+214|    --  2026.12.05 AJS (START)
+215|    V_TIER           NUMBER;                                  /* 그룹 일자 2패스 : 1=재고성, 2=출하계획 */
+216|    --  2026.12.05 AJS (END)
+217|
+218|    /* 결과 검증용 */
+219|    V_SUM_RTF        NUMBER;
+220|    V_SUM_DMD        NUMBER;
+221|    V_SUM_SUP        NUMBER;
+222|    V_CNT_NEG        NUMBER;
+223|    V_CNT_GRPCAP     NUMBER;
+224|    V_CNT_OUT        NUMBER;
+225|    V_CNT_WHIN       NUMBER;
+226|    V_CNT_TR         NUMBER;
+227|    V_SUM_TR         NUMBER;
+228|    V_CNT_MCOMBO     NUMBER;
+229|    V_CHK_MSG        VARCHAR2(1000 CHAR);
+230|    V_WARRANTY_PLANT VARCHAR2(100 CHAR);                /* Warranty 플랜트 (1회 조회) */
+231|    V_DIVISION_GROUP VARCHAR2(30 CHAR);
+232|
+233|    /* 기본값 파라미터 NULL 호출 방어 (실행 도구가 빈 칸을 NULL 로 전달하는 경우) */
+234|    V_HORIZON        NUMBER;
+235|
+236|    /* GSCM 계획 구간 산출용 (SCM_MST_PLAN 주간 구간 + 사업부별 추가기간 룩업) */
+237|    V_HZN_WEEKDAY    NUMBER;
+238|    V_HZN_MONDAY     VARCHAR2(8 CHAR);
+239|    V_HZN_SUNDAY     VARCHAR2(8 CHAR);
+240|    V_HZN_END_DT     DATE;
+241|    V_DMD_END        VARCHAR2(8 CHAR);
+242|    V_GEN_FCST       VARCHAR2(1 CHAR);
+243|    V_GEN_SHIPREQ    VARCHAR2(1 CHAR);
+244|    V_USER           VARCHAR2(100 CHAR);
+245|BEGIN
+246|
+247|    /* 결과 OUT 초기화 */
+248|    O_RESULT_CODE := 'S';
+249|    O_ERR_MESSAGE := NULL;
+250|
+251|    /* 생성 기간 — GSCM(AS-IS PR_SCP_ENG_IN_PRE_PROC_PLAN_INFO) 구간 로직과 동일 :
+252|       (주간 HORIZON_END_DATE - 계획시작일) + ADD_PLAN_PERIOD 룩업(주 단위, 기본 13주) + 1.
+253|       P_HORIZON_DAYS 지정(1 이상) 시 그 값을 우선, 주간 구간 미존재 시 기존 기본값 630 폴백 */
+254|    V_HZN_WEEKDAY := MOD(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') - DATE '1900-01-01', 7) + 1;   /* 1900-01-01 = 월요일 */
+255|    V_HZN_MONDAY  := TO_CHAR(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') + (1 - V_HZN_WEEKDAY), 'YYYYMMDD');
+256|    V_HZN_SUNDAY  := TO_CHAR(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') + (7 - V_HZN_WEEKDAY), 'YYYYMMDD');
+257|
+258|    SELECT MAX(TO_DATE(HORIZON_END_DATE, 'YYYYMMDD'))
+259|      INTO V_HZN_END_DT
+260|      FROM SCM_MST_PLAN
+261|     WHERE PLAN_CYCLE  = 'WEEKLY'
+262|       AND DIVISION_ID = P_DIVISION_ID
+263|       AND PLAN_NAME   = P_PLAN_START_YYYYMMDD
+264|     ;
+265|
+266|    IF NVL(P_HORIZON_DAYS, 0) >= 1 THEN
+267|        V_HORIZON := P_HORIZON_DAYS;
+268|    ELSIF V_HZN_END_DT IS NOT NULL THEN
+269|        SELECT (V_HZN_END_DT - TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD'))
+270|               + NVL(MAX(TO_NUMBER(TRIM(SEGMENT2)) * 7), 13 * 7) + 1
+271|          INTO V_HORIZON
+272|          FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+273|         WHERE LOOKUP_TYPE = 'ADD_PLAN_PERIOD'
+274|           AND VALID_YN    = 'Y'
+275|           AND SEGMENT1    = P_DIVISION_ID;
+276|    ELSE
+277|        V_HORIZON := 630;
+278|    END IF;
+279|
+280|    /* 수요 납기 상한 — GSCM(AS-IS PR_SCP_ENG_IN_PRE_PROC_PLAN_INFO) 구간 로직과 동일 :
+281|       주간(SCM_MST_PLAN) HORIZON_END_DATE + 사업부별 ADD_DEMAND_PERIOD 룩업(주 단위, 기본 0주).
+282|       주간 구간 미존재 시 기존값(계획시작일 + 365일) 폴백.
+283|       ※ RTF_SIMULATION·PEGGING_DTL·SHIP_REQ_GEN·SHIPMENT_PLAN_FG _FIXED 공통 산식 — 달라지면 분해·정합이 어긋남 */
+284|    IF V_HZN_END_DT IS NOT NULL THEN
+285|        SELECT TO_CHAR(V_HZN_END_DT + NVL(MAX(TO_NUMBER(TRIM(SEGMENT2)) * 7), 0), 'YYYYMMDD')
+286|          INTO V_DMD_END
+287|          FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+288|         WHERE LOOKUP_TYPE = 'ADD_DEMAND_PERIOD'
+289|           AND VALID_YN    = 'Y'
+290|           AND SEGMENT1    = P_DIVISION_ID;
+291|    ELSE
+292|        V_DMD_END := TO_CHAR(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') + 365, 'YYYYMMDD');
+293|    END IF;
+294|
+295|    /* 기본값 파라미터 NULL 방어 — 생성 플래그 NULL 은 선언 기본값 */
+296|    V_GEN_FCST    := NVL(P_GEN_MKT_FCST, 'Y');
+297|    V_GEN_SHIPREQ := NVL(P_GEN_SHIP_REQ, 'N');
+298|    V_USER        := NVL(P_USER_ID, 'rtf_sim');
+299|
+300|    /* Warranty 플랜트 룩업 — 행마다 함수 호출하지 않도록 1회만 조회 (결과 캐시 경합 회피) */
+301|    V_WARRANTY_PLANT := FN_GET_LOOKUP_VALUE('SCM_DNM_INTRANSIT_V', 'WarrantyPlant');
+302|
+303|    /* 사업부 그룹 — ORIGIN_FROM/TO_DIVISION_ID 산식(분석기 10항)의 EE 판정용 */
+304|    SELECT  MAX(ATTRIBUTE3)
+305|      INTO  V_DIVISION_GROUP
+306|      FROM  SCM_MST_DIVISION
+307|     WHERE  DIVISION_ID = P_DIVISION_ID
+308|       AND  VALID_YN    = 'Y';
+309|
+310|    /*-------------------------------------------------------------
+311|      0. 기준정보 결정 — 수요 버전 / 재고 CUTOFF / 운송중 RESULT_DATE
+312|    -------------------------------------------------------------*/
+313|    V_DMD_VER := P_DEMAND_VERSION_NO;
+314|    IF V_DMD_VER IS NULL THEN
+315|        SELECT  VERSION_NO
+316|          INTO  V_DMD_VER
+317|          FROM  (SELECT  VERSION_NO
+318|                   FROM  DM_PLN_NET_DEMAND
+319|                  WHERE  DIVISION_ID = P_DIVISION_ID
+320|                  GROUP BY VERSION_NO
+321|                  ORDER BY MAX(CUTOFF_YYYYMMDD) DESC, MAX(CREATION_DATE) DESC, VERSION_NO DESC)
+322|         WHERE  ROWNUM = 1;
+323|    END IF;
+324|
+325|    /* 재고·운송중 스냅샷 기준일 = 계획시작일 직전일.
+326|       PR_SCP_ANL_SHIP_REQ_GEN_FIXED 와 같은 산식으로 맞춰, 같은 계획에서 두 객체가 같은 재고를 보게 한다.
+327|       (종전 「계획시작일 이하 최대 CUTOFF」는 적재가 밀리면 묵은 스냅샷을 집어 ShipReq 와 어긋났다)
+328|       파라미터로 지정하면 그 값을 우선한다 */
+329|    V_STK_CUT := NVL(P_STOCK_CUTOFF,   TO_CHAR(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') - 1, 'YYYYMMDD'));
+330|    V_INT_DT  := NVL(P_INTRANSIT_DATE, TO_CHAR(TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') - 1, 'YYYYMMDD'));
+331|
+332|    /* 시작 LOG */
+333|    V_LOG_TYPE    := 'START';
+334|    V_LOG_MESSAGE := '########## Start of procedure ##########';
+335|    V_DESCRIPTION := '[' || P_DIVISION_ID || '/' || P_PLAN_START_YYYYMMDD || '/' || P_PLAN_TYPE || '/' || P_SEQ
+336|                  || '/dmd=' || V_DMD_VER || '/stk=' || V_STK_CUT || '/int=' || V_INT_DT
+337|                  || '/proj=' || NVL(P_PROJECT_CODE, 'ALL')
+338|                  || '/hrz=' || V_HORIZON || '/dmdend=' || V_DMD_END
+339|                  || '/fcst=' || V_GEN_FCST || '/shipreq=' || V_GEN_SHIPREQ || ']';
+340|    V_EVENT_DATE  := SYSDATE;
+341|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, V_EVENT_DATE);
+342|
+343|    /*-------------------------------------------------------------
+344|      1. 수요 - DM_PLN_NET_DEMAND (지정 버전)
+345|         BIZ_TYPE 은 품목 마스터(SCP_MST_FINAL_ITEM_V)의 OPERATION_GROUP 을 따름
+346|    -------------------------------------------------------------*/
+347|    DELETE FROM GT_RTFS_DMD;
+348|    INSERT INTO GT_RTFS_DMD
+349|    (
+350|        PROJECT_CODE, ITEM_ID, TO_SITE, DUE_D, MKT_INC, MKT_BIZ, QTY
+351|    )
+352|    SELECT  NVL(D.PROJECT_CODE, '-')  AS PROJECT_CODE
+353|          , D.ITEM_ID
+354|            /* 내부 TO_SITE = "사이트~INCOTERMS^공급축" 합성 키 — INCOTERMS·공급축이 다르면 수요-공급
+355|               매칭 불가. 공급축 = 40 사업부 Cell Biz(OPERATION_GROUP 'A') 수요의 원산지
+356|               CELL_PROD_SITE_ID(공급지 고정 지정), 그 외는 '-'(중립). 2026.12.05 AJS */
+357|          , D.SCM_SITE_ID || '~' || CASE WHEN NVL(VM.VMI, 'N') = 'Y' THEN 'DAP'
+358|                                         ELSE NVL(D.INCOTERMS, '-') END
+359|                          || '^' || CASE WHEN P_DIVISION_ID = '40' AND NVL(C.OPERATION_GROUP, '-') = 'A'
+360|                                         THEN NVL(D.CELL_PROD_SITE_ID, '-') ELSE '-' END AS TO_SITE
+361|          , NVL(D.ATTRIBUTE1, D.YYYYMMDD) AS DUE_DATE                           -- 납기 축 (ATTRIBUTE1 미적재 환경은 YYYYMMDD 로 대체)                                -- 납기일자 (계획시작일 이전 납기분은 첫 버킷)
+362|          , CASE WHEN NVL(VM.VMI, 'N') = 'Y' THEN 'DAP'
+363|                 ELSE NVL(D.INCOTERMS, '-') END AS MKT_INC                       -- 유효 INCOTERMS (VMI 사이트는 'DAP' 고정 — AS-IS 엔진 수요 규칙)
+364|          , MAX(NVL(C.OPERATION_GROUP, '-')) AS MKT_BIZ                          -- BIZ_TYPE (품목 마스터 OPERATION_GROUP)
+365|          , SUM(D.QTY)                AS QTY                                     -- 수요수량
+366|      FROM  DM_PLN_NET_DEMAND D
+367|            /* 품목 마스터(SCP_MST_FINAL_ITEM) 미등록 품목의 수요는 계획 대상에서 제외
+368|               (AS-IS Initial 생성의 내부조인과 동일 — 미등록 품목은 MKT_FCST 미생성) */
+369|            INNER JOIN (SELECT  ITEM_ID
+370|                             , MAX(OPERATION_GROUP) AS OPERATION_GROUP
+371|                          FROM  SCP_MST_FINAL_ITEM_V
+372|                         GROUP BY ITEM_ID
+373|                       ) C ON C.ITEM_ID = D.ITEM_ID
+374|            LEFT OUTER JOIN (SELECT  SCM_SITE_ID
+375|                                  , MAX(VMI_YN) AS VMI
+376|                               FROM  SCM_MST_SITE
+377|                              WHERE  VALID_YN = 'Y'
+378|                              GROUP BY SCM_SITE_ID
+379|                            ) VM ON VM.SCM_SITE_ID = D.SCM_SITE_ID
+380|     WHERE  D.VERSION_NO  = V_DMD_VER
+381|       AND  D.DIVISION_ID = P_DIVISION_ID
+382|       AND  D.QTY         > 0
+383|       AND  NVL(D.ATTRIBUTE1, D.YYYYMMDD) >= P_PLAN_START_YYYYMMDD
+384|       AND  NVL(D.ATTRIBUTE1, D.YYYYMMDD) <= V_DMD_END   /* GSCM 구간 상한 (기존 시작일+365 상수 제거) */
+385|       AND  (P_PROJECT_CODE IS NULL OR D.PROJECT_CODE = P_PROJECT_CODE)
+386|     GROUP BY NVL(D.PROJECT_CODE, '-'), D.ITEM_ID, D.SCM_SITE_ID
+387|            , NVL(D.ATTRIBUTE1, D.YYYYMMDD)
+388|            , CASE WHEN NVL(VM.VMI, 'N') = 'Y' THEN 'DAP'
+389|                   ELSE NVL(D.INCOTERMS, '-') END
+390|            , CASE WHEN P_DIVISION_ID = '40' AND NVL(C.OPERATION_GROUP, '-') = 'A'
+391|                   THEN NVL(D.CELL_PROD_SITE_ID, '-') ELSE '-' END
+392|--            , CASE WHEN D.YYYYMMDD < P_PLAN_START_YYYYMMDD
+393|--                   THEN P_PLAN_START_YYYYMMDD ELSE D.YYYYMMDD END
+394|     ;
+395|
+396|    /*-------------------------------------------------------------
+397|      2. Demand Group 대상 조회 (Project/Group당 모델 2개 이상인 경우만)
+398|    -------------------------------------------------------------*/
+399|    DELETE FROM GT_RTFS_GRP;
+400|    INSERT INTO GT_RTFS_GRP
+401|    (
+402|        PROJECT_CODE, ITEM_ID, GROUP_ID
+403|    )
+404|    SELECT  A.PROJECT_CODE
+405|          , A.ITEM_ID
+406|          , A.GROUP_ID
+407|      FROM  (SELECT  D.PROJECT_CODE
+408|                   , D.ITEM_ID
+409|                   , D.GROUP_ID
+410|                   , COUNT(*) OVER (PARTITION BY D.PROJECT_CODE, D.GROUP_ID) AS CNT           -- 그룹 내 모델 수
+411|               FROM  SCP_MST_ITEM_GROUP_DETAIL D
+412|              WHERE  D.DIVISION_ID = P_DIVISION_ID
+413|                AND  D.VALID_YN    = 'Y'
+414|                AND  EXISTS (SELECT 1 FROM SCP_MST_ITEM_GROUP G
+415|                              WHERE G.DIVISION_ID = D.DIVISION_ID AND G.GROUP_ID = D.GROUP_ID AND G.VALID_YN = 'Y')
+416|            ) A
+417|     WHERE  A.CNT > 1;
+418|
+419|    /*-------------------------------------------------------------
+420|      3. 공급 수집 — 재고/운송중(기준정보) + 출하계획 도착분 (수요 조합 및 같은 그룹의 모델 포함)
+421|    -------------------------------------------------------------*/
+422|    DELETE FROM GT_RTFS_UNIVERSE;
+423|    INSERT INTO GT_RTFS_UNIVERSE
+424|    (
+425|        PROJECT_CODE, ITEM_ID, TO_SITE
+426|    )
+427|    SELECT  DISTINCT
+428|            U.PROJECT_CODE
+429|          , U.ITEM_ID
+430|          , U.TO_SITE
+431|      FROM  (
+432|             SELECT  PROJECT_CODE
+433|                   , ITEM_ID
+434|                   , TO_SITE
+435|               FROM  GT_RTFS_DMD
+436|              UNION
+437|             SELECT  G2.PROJECT_CODE
+438|                   , G2.ITEM_ID
+439|                   , D.TO_SITE
+440|               FROM  GT_RTFS_DMD D
+441|                     INNER JOIN GT_RTFS_GRP G1 ON G1.PROJECT_CODE = D.PROJECT_CODE AND G1.ITEM_ID = D.ITEM_ID
+442|                     INNER JOIN GT_RTFS_GRP G2 ON G2.PROJECT_CODE = G1.PROJECT_CODE AND G2.GROUP_ID = G1.GROUP_ID
+443|            ) U;
+444|    /* ※ 수요 없는 공급 조합(출하계획 Amend·운송중)은 공급 수집이 직접 담고(UNIVERSE 필터 제거),
+445|          measure 산출 범위(MCOMBO)가 공급 조합을 포함하므로 WH_IN·기말재고가 생성된다 */
+446|
+447|    /* 공급 PROJECT 는 안분(비율 분배)하지 않는다 — 미지정분은 '-' 로 적재하고
+448|       3-1 에서 수요의 PROJECT 로 귀속(UPDATE)한다. AS-IS INCOMING_STOCK 과 같은 체계 */
+449|    DELETE FROM GT_RTFS_SUP;
+450|    INSERT INTO GT_RTFS_SUP
+451|    (
+452|        PROJECT_CODE, ITEM_ID, TO_SITE, AVAIL_D, QTY, SRC_PRIO, FROM_SITE, IS_BOH, AMEND_INC
+453|    )
+454|    WITH SALES AS (SELECT  DISTINCT SCM_SITE_ID
+455|                     FROM  SCM_MST_SITE
+456|                    WHERE  SITE_TYPE = 'SALES' AND VALID_YN = 'Y'),
+457|         /* (사이트 × 품목 × 유효 INCOTERMS) 수요 집계 — 아래 DINC·SINC·FINC 의 공통 원천 */
+458|         DIX   AS (SELECT  D.SCM_SITE_ID
+459|                         , D.ITEM_ID
+460|                         , CASE WHEN NVL(VM.VMI, 'N') = 'Y' THEN 'DAP'
+461|                                ELSE NVL(D.INCOTERMS, '-') END AS INC
+462|                         , MIN(NVL(D.ATTRIBUTE1, D.YYYYMMDD)) AS MIN_DUE
+463|                         , SUM(D.QTY) AS DQTY
+464|                     FROM  DM_PLN_NET_DEMAND D
+465|                           LEFT OUTER JOIN (SELECT  SCM_SITE_ID
+466|                                                 , MAX(VMI_YN) AS VMI
+467|                                              FROM  SCM_MST_SITE
+468|                                             WHERE  VALID_YN = 'Y'
+469|                                             GROUP BY SCM_SITE_ID
+470|                                           ) VM ON VM.SCM_SITE_ID = D.SCM_SITE_ID
+471|                    WHERE  D.VERSION_NO  = V_DMD_VER
+472|                      AND  D.DIVISION_ID = P_DIVISION_ID
+473|                      AND  D.QTY         > 0
+474|                    GROUP BY D.SCM_SITE_ID
+475|                           , D.ITEM_ID
+476|                           , CASE WHEN NVL(VM.VMI, 'N') = 'Y' THEN 'DAP'
+477|                                  ELSE NVL(D.INCOTERMS, '-') END),
+478|         /* 재고/운송중 공급의 귀속 INCOTERMS — 그 (사이트×품목) 수요 대표값 → 사이트 대표값 → 'DAP'
+479|            (AS-IS 엔진 INCOMING_STOCK 1.3 규칙. VMI 사이트 수요는 'DAP' 로 본다) */
+480|         DINC  AS (SELECT  SCM_SITE_ID
+481|                         , ITEM_ID
+482|                         , MAX(INC) AS INC_ITEM
+483|                     FROM  DIX
+484|                    GROUP BY SCM_SITE_ID, ITEM_ID),
+485|         SINC  AS (SELECT  SCM_SITE_ID
+486|                         , MAX(INC_ITEM) AS INC_SITE
+487|                     FROM  DINC
+488|                    GROUP BY SCM_SITE_ID),
+489|         /* 40 사업부 운송중 INCOTERMS 대체값 — 그 (사이트 × 품목) 에서 납기가 가장 이른 수요의
+490|            INCOTERMS (같은 납기면 수량이 큰 쪽, 동률은 INCOTERMS 이름). 2026.12.08 AJS */
+491|         FINC  AS (SELECT  SCM_SITE_ID
+492|                         , ITEM_ID
+493|                         , INC AS FIRST_INC
+494|                     FROM  (SELECT  SCM_SITE_ID
+495|                                  , ITEM_ID
+496|                                  , INC
+497|                                  , ROW_NUMBER() OVER (PARTITION BY SCM_SITE_ID, ITEM_ID
+498|                                                           ORDER BY MIN_DUE
+499|                                                                  , DQTY DESC
+500|                                                                  , INC) AS RN
+501|                              FROM  DIX)
+502|                    WHERE  RN = 1),
+503|         /* From site 를 모르는 공급(재고·VMI·SO RESERVE)의 공급축 = 단일 귀속 (PEG 와 동일).
+504|            쪼개지 않는다 — 납기가 이른 수요 우선, 같은 납기면 수량이 큰 수요의 셀 생산지로 전량 귀속.
+505|            동률은 셀 생산지 이름으로 결정(실행마다 같은 결과) */
+506|         CPRJ  AS (SELECT  ITEM_ID
+507|                         , TO_SITE
+508|                         , CELL_SITE
+509|                     FROM  (SELECT  ITEM_ID
+510|                                  , TO_SITE
+511|                                  , CELL_SITE
+512|                                  , ROW_NUMBER() OVER (PARTITION BY ITEM_ID, TO_SITE
+513|                                                           ORDER BY DUE_D
+514|                                                                  , DQTY DESC
+515|                                                                  , CELL_SITE) AS RN
+516|                              FROM  (SELECT  ITEM_ID
+517|                                           , SUBSTR(TO_SITE, 1, INSTR(TO_SITE, '^') - 1)   AS TO_SITE
+518|                                           , SUBSTR(TO_SITE, INSTR(TO_SITE, '^') + 1)      AS CELL_SITE
+519|                                           , DUE_D
+520|                                           , SUM(QTY) AS DQTY
+521|                                       FROM  GT_RTFS_DMD
+522|                                      WHERE  SUBSTR(TO_SITE, INSTR(TO_SITE, '^') + 1) <> '-'
+523|                                      GROUP BY ITEM_ID
+524|                                             , SUBSTR(TO_SITE, 1, INSTR(TO_SITE, '^') - 1)
+525|                                             , SUBSTR(TO_SITE, INSTR(TO_SITE, '^') + 1)
+526|                                             , DUE_D))
+527|                    WHERE  RN = 1),
+528|         /* 공급축을 쓰는 (품목 × 사이트~INCOTERMS) - 위 단일 귀속 집합이 곧 그 목록 */
+529|         CAX   AS (SELECT  ITEM_ID
+530|                         , TO_SITE
+531|                     FROM  CPRJ)
+532|    SELECT  S.PROJECT_CODE
+533|          , S.ITEM_ID
+534|            /* 공급축(^셀 생산지) 부여 — 축 미사용 조합은 '-', From site 실값 공급은 그 값,
+535|               미보유(재고·VMI·SO RESERVE)는 CPRJ 가 고른 단일 셀로 전량 (PEG 와 동일. 2026.12.08 AJS) */
+536|          , S.TO_SITE || '^' || CASE WHEN CX.ITEM_ID IS NULL THEN '-'
+537|                                     WHEN S.FROM_SITE <> '-' THEN S.FROM_SITE
+538|                                     ELSE NVL(CP.CELL_SITE, '-') END AS TO_SITE
+539|          , S.AVAIL_D
+540|          , S.QTY                                            /* 공급은 쪼개지 않는다 (2026.12.08 AJS) */
+541|          , S.SRC_PRIO
+542|          , S.FROM_SITE
+543|          , S.IS_BOH
+544|          , S.AMEND_INC
+545|      FROM  (
+546|             /* (1) 판매법인 재고 - 전량 기초재고, PROJECT 는 수요 비중 분배. INCOTERMS 는 수요 대표값 귀속 */
+547|             SELECT  '-' AS PROJECT_CODE                                          -- 2026.12.04 AJS : '-' 적재 후 3-1 에서 수요 PROJECT 귀속 (AS-IS 와 동일)
+548|                   , K.ITEM_ID
+549|                   , K.TO_SITE || '~' || NVL(DI.INC_ITEM, NVL(SI.INC_SITE, 'DAP')) AS TO_SITE
+550|                   , P_PLAN_START_YYYYMMDD AS AVAIL_D                                -- 가용일 (보유 재고 = 계획시작일)
+551|                   , K.STK_QTY AS QTY
+552|                   , 1   AS SRC_PRIO                                                   -- 공급 우선순위 1:재고
+553|                   , '-' AS FROM_SITE
+554|                   , 1   AS IS_BOH                                                     -- 기초재고
+555|                   , CAST(NULL AS VARCHAR2(40 CHAR)) AS AMEND_INC
+556|               FROM  (SELECT  S.ITEM_ID
+557|                            , S.SCM_SITE_ID AS TO_SITE
+558|                            , SUM(NVL(S.SCM_QTY, 0)) AS STK_QTY
+559|                        FROM  SCM_DNM_STOCK S
+560|                              INNER JOIN SALES M ON S.SCM_SITE_ID = M.SCM_SITE_ID
+561|                       WHERE  S.CUTOFF_DATE = V_STK_CUT
+562|                         AND  S.DIVISION_ID = P_DIVISION_ID
+563|                         /* VMI 매핑 저장위치 재고는 VMI로 적재*/
+564|                         AND  NOT EXISTS (SELECT 1 FROM SCM_MST_VMI_INT_SLOC VB
+565|                                           WHERE VB.DIVISION_ID = S.DIVISION_ID AND VB.PLANT_ID = S.PLANT_ID
+566|                                             AND VB.STORAGE_ID = S.STORAGE_ID AND VB.VALID_YN = 'Y')
+567|                       GROUP BY S.ITEM_ID, S.SCM_SITE_ID
+568|                      HAVING  SUM(NVL(S.SCM_QTY, 0)) > 0
+569|                     ) K
+570|                     LEFT OUTER JOIN DINC DI ON DI.SCM_SITE_ID = K.TO_SITE AND DI.ITEM_ID = K.ITEM_ID
+571|                     LEFT OUTER JOIN SINC SI ON SI.SCM_SITE_ID = K.TO_SITE
+572|              UNION ALL
+573|             /* (1b) SO RESERVE 재고 — SCM_DNM_INTRANSIT_C RESULT_TYPE 'B' 를 To Site 판매법인
+574|                기초재고로 처리 (AS-IS INCOMING_STOCK 1.2 「해상재고 대신 TO SITE 의 재고로 처리」와
+575|                동일 취지. 2026.12.04 AJS). PROJECT 는 원장값('-' 포함) 적재 후 3-1 귀속,
+576|                INCOTERMS 는 판매 재고와 동일하게 수요 대표값(AS-IS 1.2 도 '-' 적재 후 1.3 수요 귀속) */
+577|             SELECT  NVL(A.PROJECT_CODE, '-')
+578|                   , A.ITEM_ID
+579|                   , A.TO_SCM_SITE_ID || '~' || NVL(DI.INC_ITEM, NVL(SI.INC_SITE, 'DAP'))
+580|                   , P_PLAN_START_YYYYMMDD                                            -- 가용일 (보유 재고 = 계획시작일)
+581|                   , A.DELIVERY_QTY
+582|                   , 1                                                                -- 공급 우선순위 1:재고
+583|                   , '-'
+584|                   , 1                                                                -- 기초재고 (입고 표기 아님)
+585|                   , CAST(NULL AS VARCHAR2(40 CHAR))
+586|               FROM  SCM_DNM_INTRANSIT_C A
+587|                     INNER JOIN SALES M ON A.TO_SCM_SITE_ID = M.SCM_SITE_ID
+588|                     LEFT OUTER JOIN DINC DI ON DI.SCM_SITE_ID = A.TO_SCM_SITE_ID AND DI.ITEM_ID = A.ITEM_ID
+589|                     LEFT OUTER JOIN SINC SI ON SI.SCM_SITE_ID = A.TO_SCM_SITE_ID
+590|              WHERE  A.RESULT_DATE  = V_INT_DT
+591|                AND  A.RESULT_TYPE  = 'B'
+592|                AND  A.VALID_YN     = 'Y'
+593|                AND  A.DIVISION_ID  = P_DIVISION_ID
+594|                AND  A.DELIVERY_QTY > 0
+595|              UNION ALL
+596|             /* (2) 운송중 - 가용일 = ETA, ETA 가 없거나 과거면 계획시작일(기초재고)
+597|                ※ RESULT_TYPE 조건으로 VMI('V') 갈래를 생략 - View는 재고 테이블 속도 이슈로 사용 불가.
+598|                VMI 재고는 아래에서 같은 로직으로 직접 적재 */
+599|             --  2026.11.27 AJS (START)
+600|--           SELECT  V.PROJECT_CODE
+601|             /* (3) 운송중(PROJECT 미보유) — 수요 비중 안분 */
+602|             SELECT  NVL(V.PROJECT_CODE, '-')                                     -- 2026.12.04 AJS : '-' 적재 후 3-1 에서 수요 PROJECT 귀속
+603|             --  2026.11.27 AJS (END)
+604|                   , V.ITEM_ID
+605|                     --  2026.12.04 AJS (START)
+606|--                   /* 운송중 INCOTERMS = 원장 실값. 단 그 값의 수요축이 없으면(수요와 INCOTERMS 만
+607|--                      다른 운송중 — AS-IS 40 INCOTERMS_ADJUST 와 같은 취지) 수요 대표값으로 폴백.
+608|--                      2026.12.04 AJS : 수요축 미존재 실값 폴백 추가 — 미보정 시 그 공급은 영원히
+609|--                      페깅·netting 되지 못한 채 입고·기말재고에만 남는다 (합성 매트릭스 M6 재현) */
+610|--                 , V.TO_SCM_SITE_ID || '~' ||
+611|--                   CASE WHEN V.FINAL_INCOTERMS IS NOT NULL
+612|--                         AND EXISTS (SELECT 1 FROM GT_RTFS_DMD D
+613|--                                      WHERE D.ITEM_ID = V.ITEM_ID
+614|--                                        AND D.TO_SITE = V.TO_SCM_SITE_ID || '~' || V.FINAL_INCOTERMS)
+615|--                        THEN V.FINAL_INCOTERMS
+616|--                        ELSE COALESCE(DI.INC_ITEM, SI.INC_SITE, NVL(V.FINAL_INCOTERMS, 'DAP')) END
+617|                     /* 운송중 INCOTERMS = 원장 실값 그대로 (빈 값일 때만 수요 대표값 폴백).
+618|                        2026.12.04 AJS : 「수요축 미존재 실값의 대표값 폴백」 철회 — INCOTERMS 가
+619|                        다른 공급이 수요 INCOTERMS 로 바뀌어 페깅되는 것은 업무 규칙 위반
+620|                        (운영 실측 : DAP 운송중이 FCA 수요에 RTF). 불일치 공급은 자기 축에 남아
+621|                        입고·기말재고에만 표시되는 것이 정상 */
+622|                     /* 2026.12.08 AJS : 40 사업부 한정 — 운송중 원장 INCOTERMS 로 매칭되는 수요가
+623|                        없으면 그대로는 RTF 를 주지 못하므로, 납기가 가장 이른 수요의 INCOTERMS 로
+624|                        대체한다. 매칭되는 수요가 있으면 원장 실값을 그대로 쓴다(종전 동작) */
+625|                   , V.TO_SCM_SITE_ID || '~' ||
+626|                     CASE WHEN P_DIVISION_ID      = '40'
+627|                           AND V.FINAL_INCOTERMS IS NOT NULL
+628|                           AND DX.INC            IS NULL
+629|                           AND FI.FIRST_INC      IS NOT NULL
+630|                          THEN FI.FIRST_INC
+631|                          ELSE COALESCE(V.FINAL_INCOTERMS, DI.INC_ITEM, SI.INC_SITE, 'DAP') END
+632|                     --  2026.12.04 AJS (END)
+633|                   , CASE WHEN V.ETA_DATE IS NULL OR V.ETA_DATE <= P_PLAN_START_YYYYMMDD
+634|                          THEN P_PLAN_START_YYYYMMDD ELSE V.ETA_DATE END
+635|--                 , V.DELIVERY_QTY  --  2026.11.27 AJS
+636|                   , V.DELIVERY_QTY
+637|                   , 1
+638|                   , NVL(V.FROM_SCM_SITE_ID, '-')                                     -- 운송중 출발지 (WH_IN 을 출하 From site 로 표시 — AS-IS 원장과 동일)
+639|                   , 0                                                                   -- 2026.12.03 AJS : 운송중은 도착분 — 첫 버킷으로 당겨져도 WH_IN 에 표기
+640|                   , CAST(NULL AS VARCHAR2(40 CHAR))
+641|               --  2026.11.27 AJS (START)
+642|--             FROM  SCM_DNM_INTRANSIT_V V
+643|--                   INNER JOIN SALES M ON V.TO_SCM_SITE_ID = M.SCM_SITE_ID
+644|--                   LEFT OUTER JOIN DINC DI ON DI.SCM_SITE_ID = V.TO_SCM_SITE_ID AND DI.ITEM_ID = V.ITEM_ID
+645|--                   LEFT OUTER JOIN SINC SI ON SI.SCM_SITE_ID = V.TO_SCM_SITE_ID
+646|--            WHERE  V.RESULT_DATE  = V_INT_DT
+647|--              AND  V.RESULT_TYPE  IN ('I', 'C')
+648|--              AND  V.DIVISION_ID  = P_DIVISION_ID
+649|--              AND  V.PROJECT_CODE IS NOT NULL
+650|--              AND  V.DELIVERY_QTY > 0
+651|--            UNION ALL
+652|--           /* (3) 운송중(PROJECT 미보유) — 수요 비중 안분 */
+653|--           SELECT  P.PROJECT_CODE
+654|--                 , V.ITEM_ID
+655|--                 , V.TO_SCM_SITE_ID || '~' || NVL(DI.INC_ITEM, NVL(SI.INC_SITE, 'DAP'))
+656|--                 , CASE WHEN V.ETA_DATE IS NULL OR V.ETA_DATE <= P_PLAN_START_YYYYMMDD
+657|--                        THEN P_PLAN_START_YYYYMMDD ELSE V.ETA_DATE END
+658|--                 , V.DELIVERY_QTY * P.RATIO
+659|--                 , 1
+660|--                 , NVL(V.FROM_SCM_SITE_ID, '-')                                     -- 운송중 출발지 (WH_IN 을 출하 From site 로 표시 — AS-IS 원장과 동일)
+661|--                 , CASE WHEN V.ETA_DATE IS NULL OR V.ETA_DATE <= P_PLAN_START_YYYYMMDD THEN 1 ELSE 0 END
+662|--                 , CAST(NULL AS VARCHAR2(40 CHAR))
+663|--             FROM  SCM_DNM_INTRANSIT_V V
+664|--                   INNER JOIN SALES M ON V.TO_SCM_SITE_ID = M.SCM_SITE_ID
+665|--                   INNER JOIN PRJ P ON P.ITEM_ID = V.ITEM_ID AND P.TO_SITE = V.TO_SCM_SITE_ID
+666|--                   LEFT OUTER JOIN DINC DI ON DI.SCM_SITE_ID = V.TO_SCM_SITE_ID AND DI.ITEM_ID = V.ITEM_ID
+667|--                   LEFT OUTER JOIN SINC SI ON SI.SCM_SITE_ID = V.TO_SCM_SITE_ID
+668|--            WHERE  V.RESULT_DATE  = V_INT_DT
+669|--              AND  V.RESULT_TYPE  IN ('I', 'C')
+670|--              AND  V.DIVISION_ID  = P_DIVISION_ID
+671|--              AND  V.PROJECT_CODE IS NULL
+672|               FROM  (SELECT  CASE WHEN SA.SCM_SITE_ID IS NOT NULL AND IA.PROJECT_CODE IS NULL THEN '-'
+673|                                   WHEN SA.SCM_SITE_ID IS NOT NULL AND IA.RESULT_TYPE =  'C'   THEN '-'
+674|                                   WHEN SA.SCM_SITE_ID IS NULL                                 THEN '-'
+675|                                   ELSE IA.PROJECT_CODE
+676|                               END AS PROJECT_CODE
+677|--                              IA.PROJECT_CODE
+678|                            , IA.ITEM_ID
+679|                            , IA.FROM_SCM_SITE_ID
+680|                            , IA.TO_SCM_SITE_ID
+681|                            , IA.DELIVERY_QTY
+682|                            , CASE WHEN VALIDATE_CONVERSION(IA.ETA_DATE AS DATE, 'YYYYMMDD') = 1
+683|                                   THEN TO_CHAR(TO_DATE(IA.ETA_DATE, 'YYYYMMDD') + NVL(IB.LT_DAY, 0), 'YYYYMMDD')
+684|                                   ELSE IA.ETA_DATE
+685|                              END AS ETA_DATE
+686|                            , IA.RESULT_TYPE
+687|                            , IA.FINAL_INCOTERMS                                     -- 2026.12.03 AJS : 운송중 INCOTERMS 실값 (빈값 0건 실측)
+688|                        FROM  (
+689|                                 SELECT A.RESULT_DATE
+690|                                      , A.RESULT_TYPE
+691|                                      , A.COMPANY_ID
+692|                                      , A.DIVISION_ID
+693|                                      , A.PLANT_ID
+694|                                      , A.SHIPMENT_NO
+695|                                      , A.PROJECT_CODE
+696|                                      , A.ITEM_ID
+697|                                      , A.PLANT_ISSUE_DATE
+698|                                      , CASE WHEN A.FROM_SCM_SITE_ID = FN_GET_LOOKUP_VALUE('SCM_DNM_INTRANSIT_V', 'SCM_SITE_ID')
+699|                                              AND A.TO_SCM_SITE_ID = 'LGE_US_HZP' THEN 'DDP' ELSE A.INCOTERMS
+700|                                        END   AS INCOTERMS
+701|                                      , CASE WHEN A.FROM_SCM_SITE_ID = FN_GET_LOOKUP_VALUE('SCM_DNM_INTRANSIT_V', 'SCM_SITE_ID')
+702|                                              AND A.TO_SCM_SITE_ID = 'LGE_US_HZP' THEN 'DDP' ELSE A.FINAL_INCOTERMS
+703|                                        END   AS FINAL_INCOTERMS
+704|                                      , A.FCST_TYPE
+705|                                      , A.CUSTOMER_CODE
+706|                                      , A.FINAL_SOLDTO_CODE
+707|                                      , A.SHIPTO_CODE
+708|                                      , A.FROM_SCM_SITE_ID
+709|                                      , A.TO_SCM_SITE_ID
+710|                                      , B.SITE_TYPE
+711|                                      , A.DELIVERY_QTY
+712|                                      , A.UOM
+713|                                      , A.TRANSPORT_MODE
+714|                                      , A.SHIPPING_DATE
+715|                                      , A.POL
+716|                                      , A.POL_ATD_DATE
+717|                                      , A.POD
+718|                                      , A.POD_ETA_DATE
+719|                                      , A.POD_ATA_DATE
+720|                                      , A.POD_ETD_DATE
+721|                                      , A.POD_ATD_DATE
+722|                                      , A.F_DEST_PORT_CODE
+723|                                      , A.F_DEST_ETA_DATE
+724|                                      , A.F_DEST_ATA_DATE
+725|                                      , CASE WHEN A.F_DEST_ETA_DATE IS NULL THEN
+726|                                                  CASE WHEN C.ADD_AFTER_LT_TOTAL IS NULL THEN
+727|                                                            CASE WHEN D.ADD_AFTER_LT_TOTAL IS NULL
+728|                                                                 THEN TO_CHAR(TO_DATE(A.RESULT_DATE, 'YYYYMMDD') + 1, 'YYYYMMDD')
+729|                                                                 ELSE TO_CHAR(TO_DATE(A.PLANT_ISSUE_DATE, 'YYYYMMDD') + D.ADD_AFTER_LT_TOTAL, 'YYYYMMDD')
+730|                                                            END
+731|                                                       ELSE TO_CHAR(TO_DATE(A.PLANT_ISSUE_DATE, 'YYYYMMDD') + C.ADD_AFTER_LT_TOTAL, 'YYYYMMDD')
+732|                                                  END
+733|                                             ELSE A.F_DEST_ETA_DATE
+734|                                        END   AS ETA_DATE
+735|                                      , A.ATTRIBUTE2
+736|                                   FROM SCM_DNM_INTRANSIT_C   A
+737|                                      , ( SELECT DIVISION_ID
+738|                                               , SCM_SITE_ID
+739|                                               , SITE_TYPE
+740|                                            FROM SCM_MST_SITE
+741|                                           WHERE SITE_TYPE IN ('PLANT', 'SALES')
+742|                                             AND VALID_YN = 'Y' )   B
+743|                                      , SCP_MST_BOD_N_V   C
+744|                                      , ( SELECT A.DIVISION_ID
+745|                                               , A.FROM_SITE
+746|                                               , A.TO_SITE
+747|                                               , A.TRANSPORT_MODE
+748|                                               , MAX(A.ADD_AFTER_LT_TOTAL)   AS ADD_AFTER_LT_TOTAL
+749|                                            FROM SCP_MST_BOD_N_V   A
+750|                                           WHERE A.BOD_VALID_YN = 'Y'
+751|                                           GROUP BY A.DIVISION_ID, A.FROM_SITE, A.TO_SITE, A.TRANSPORT_MODE )   D
+752|                                  WHERE B.DIVISION_ID = A.DIVISION_ID
+753|                                    AND B.SCM_SITE_ID = A.TO_SCM_SITE_ID
+754|                                    AND C.DIVISION_ID(+) = A.DIVISION_ID
+755|                                    AND C.FROM_SITE(+) = A.FROM_SCM_SITE_ID
+756|                                    AND C.TO_SITE(+) = A.TO_SCM_SITE_ID
+757|                                    AND C.INCOTERMS(+) = A.FINAL_INCOTERMS
+758|                                    AND C.TRANSPORT_MODE(+) = A.TRANSPORT_MODE
+759|                                    AND C.BOD_VALID_YN(+) = 'Y'
+760|                                    AND C.FROM_YYYYMMDD(+) <= A.PLANT_ISSUE_DATE
+761|                                    AND C.TO_YYYYMMDD(+) >= A.PLANT_ISSUE_DATE
+762|                                    AND D.DIVISION_ID(+) = A.DIVISION_ID
+763|                                    AND D.FROM_SITE(+) = A.FROM_SCM_SITE_ID
+764|                                    AND D.TO_SITE(+) = A.TO_SCM_SITE_ID
+765|                                    AND D.TRANSPORT_MODE(+) = A.TRANSPORT_MODE
+766|                                    AND A.RESULT_TYPE = 'I'
+767|                                    AND A.VALID_YN = 'Y'
+768|                                    AND A.RESULT_DATE = V_INT_DT
+769|                                    AND A.DIVISION_ID = P_DIVISION_ID
+770|                                 UNION
+771|                                 SELECT A.RESULT_DATE
+772|                                      , A.RESULT_TYPE
+773|                                      , A.COMPANY_ID
+774|                                      , A.DIVISION_ID
+775|                                      , A.PLANT_ID
+776|                                      , A.SHIPMENT_NO
+777|                                      , A.PROJECT_CODE
+778|                                      , A.ITEM_ID
+779|                                      , A.PLANT_ISSUE_DATE
+780|                                      , CASE WHEN A.FROM_SCM_SITE_ID = FN_GET_LOOKUP_VALUE('SCM_DNM_INTRANSIT_V', 'SCM_SITE_ID')
+781|                                              AND A.TO_SCM_SITE_ID = 'LGE_US_HZP' THEN 'DDP' ELSE A.INCOTERMS
+782|                                        END   AS INCOTERMS
+783|                                      , CASE WHEN A.FROM_SCM_SITE_ID = FN_GET_LOOKUP_VALUE('SCM_DNM_INTRANSIT_V', 'SCM_SITE_ID')
+784|                                              AND A.TO_SCM_SITE_ID = 'LGE_US_HZP' THEN 'DDP' ELSE A.FINAL_INCOTERMS
+785|                                        END   AS FINAL_INCOTERMS
+786|                                      , A.FCST_TYPE
+787|                                      , A.CUSTOMER_CODE
+788|                                      , A.FINAL_SOLDTO_CODE
+789|                                      , A.SHIPTO_CODE
+790|                                      , A.FROM_SCM_SITE_ID
+791|                                      , A.TO_SCM_SITE_ID
+792|                                      , B.SITE_TYPE
+793|                                      , A.DELIVERY_QTY
+794|                                      , A.UOM
+795|                                      , A.TRANSPORT_MODE
+796|                                      , A.SHIPPING_DATE
+797|                                      , A.POL
+798|                                      , A.POL_ATD_DATE
+799|                                      , A.POD
+800|                                      , A.POD_ETA_DATE
+801|                                      , A.POD_ATA_DATE
+802|                                      , A.POD_ETD_DATE
+803|                                      , A.POD_ATD_DATE
+804|                                      , A.F_DEST_PORT_CODE
+805|                                      , A.F_DEST_ETA_DATE
+806|                                      , A.F_DEST_ATA_DATE
+807|                                      , CASE WHEN A.F_DEST_ETA_DATE IS NULL THEN
+808|                                                  CASE WHEN C.ADD_AFTER_LT_TOTAL IS NULL THEN
+809|                                                            CASE WHEN D.ADD_AFTER_LT_TOTAL IS NULL
+810|                                                                 THEN TO_CHAR(TO_DATE(A.RESULT_DATE, 'YYYYMMDD') + 1, 'YYYYMMDD')
+811|                                                                 ELSE TO_CHAR(TO_DATE(A.PLANT_ISSUE_DATE, 'YYYYMMDD') + D.ADD_AFTER_LT_TOTAL, 'YYYYMMDD')
+812|                                                            END
+813|                                                       ELSE TO_CHAR(TO_DATE(A.PLANT_ISSUE_DATE, 'YYYYMMDD') + C.ADD_AFTER_LT_TOTAL, 'YYYYMMDD')
+814|                                                  END
+815|                                             ELSE A.F_DEST_ETA_DATE
+816|                                        END   AS ETA_DATE
+817|                                      , A.ATTRIBUTE2
+818|                                   FROM SCM_DNM_INTRANSIT_C   A
+819|                                      , ( SELECT DIVISION_ID
+820|                                               , SCM_SITE_ID
+821|                                               , SITE_TYPE
+822|                                            FROM SCM_MST_SITE
+823|                                           WHERE VALID_YN = 'Y' )   B
+824|                                      , SCP_MST_BOD_N_V   C
+825|                                      , ( SELECT A.DIVISION_ID
+826|                                               , A.FROM_SITE
+827|                                               , A.TO_SITE
+828|                                               , A.TRANSPORT_MODE
+829|                                               , MAX(A.ADD_AFTER_LT_TOTAL)   AS ADD_AFTER_LT_TOTAL
+830|                                            FROM SCP_MST_BOD_N_V   A
+831|                                           WHERE A.BOD_VALID_YN = 'Y'
+832|                                           GROUP BY A.DIVISION_ID, A.FROM_SITE, A.TO_SITE, A.TRANSPORT_MODE )   D
+833|                                  WHERE B.DIVISION_ID = A.DIVISION_ID
+834|                                    AND B.SCM_SITE_ID = A.TO_SCM_SITE_ID
+835|                                    AND C.DIVISION_ID(+) = A.DIVISION_ID
+836|                                    AND C.FROM_SITE(+) = A.FROM_SCM_SITE_ID
+837|                                    AND C.TO_SITE(+) = A.TO_SCM_SITE_ID
+838|                                    AND C.INCOTERMS(+) = A.FINAL_INCOTERMS
+839|                                    AND C.TRANSPORT_MODE(+) = A.TRANSPORT_MODE
+840|                                    AND C.BOD_VALID_YN(+) = 'Y'
+841|                                    AND C.FROM_YYYYMMDD(+) <= A.PLANT_ISSUE_DATE
+842|                                    AND C.TO_YYYYMMDD(+) >= A.PLANT_ISSUE_DATE
+843|                                    AND D.DIVISION_ID(+) = A.DIVISION_ID
+844|                                    AND D.FROM_SITE(+) = A.FROM_SCM_SITE_ID
+845|                                    AND D.TO_SITE(+) = A.TO_SCM_SITE_ID
+846|                                    AND D.TRANSPORT_MODE(+) = A.TRANSPORT_MODE
+847|                                    AND A.RESULT_TYPE = 'C'
+848|                                    AND A.VALID_YN = 'Y'
+849|                                    AND A.RESULT_DATE = V_INT_DT
+850|                                    AND A.DIVISION_ID = P_DIVISION_ID
+851|                              ) IA
+852|                            , (SELECT  A.DIVISION_ID
+853|                                     , A.SCM_SITE_ID
+854|                                     , A.ITEM_ID
+855|                                     , MAX(NVL(A.SCP_VMI_LT, 0)) AS LT_DAY
+856|                                 FROM  SCM_MST_SITE_ITEM            A
+857|                                     , SCM_ADM_LOOKUP_MASTER_DETAIL B
+858|                                WHERE  A.DIVISION_ID = B.SEGMENT1
+859|                                  AND  A.SCM_SITE_ID = B.SEGMENT2
+860|                                  AND  B.LOOKUP_TYPE = 'VMI_LT_SITE'
+861|                                  AND  A.VALID_YN    = 'Y'
+862|                                  AND  B.VALID_YN    = 'Y'
+863|                                GROUP BY A.DIVISION_ID, A.SCM_SITE_ID, A.ITEM_ID
+864|                              ) IB
+865|                            , SALES SA
+866|                       WHERE  IB.DIVISION_ID(+) = IA.DIVISION_ID
+867|                         AND  IB.SCM_SITE_ID(+) = IA.TO_SCM_SITE_ID
+868|                         AND  IB.ITEM_ID(+)     = IA.ITEM_ID
+869|                         AND  IA.TO_SCM_SITE_ID = SA.SCM_SITE_ID(+)
+870|                         AND  (IA.FROM_SCM_SITE_ID IS NULL
+871|                           OR  IA.FROM_SCM_SITE_ID IN (SELECT  XA.SCM_SITE_ID
+872|                                                         FROM  SCM_MST_SITE XA
+873|                                                        WHERE  NVL(XA.OPERATION_GROUP, '*') <> 'W'))
+874|                         AND  IA.PLANT_ID <> V_WARRANTY_PLANT
+875|                     ) V
+876|                   , SALES M
+877|                   , DINC DI
+878|                   , SINC SI
+879|                   , DIX  DX
+880|                   , FINC FI
+881|              WHERE  M.SCM_SITE_ID     = V.TO_SCM_SITE_ID
+882|                AND  DI.SCM_SITE_ID(+) = V.TO_SCM_SITE_ID
+883|                AND  DI.ITEM_ID(+)     = V.ITEM_ID
+884|                AND  SI.SCM_SITE_ID(+) = V.TO_SCM_SITE_ID
+885|                                         /* 운송중 원장 INCOTERMS 로 매칭되는 수요가 있는지 판정 */
+886|                AND  DX.SCM_SITE_ID(+) = V.TO_SCM_SITE_ID
+887|                AND  DX.ITEM_ID(+)     = V.ITEM_ID
+888|                AND  DX.INC(+)         = V.FINAL_INCOTERMS
+889|                AND  FI.SCM_SITE_ID(+) = V.TO_SCM_SITE_ID
+890|                AND  FI.ITEM_ID(+)     = V.ITEM_ID
+891|                /* 2026.12.02 AJS : 귀속 수요가 없어 보정하지 못한 공급도 '-' 로 적재 (기존 탈락 조건 제거)
+892|                   — AS-IS 엔진도 보정 실패분을 '-' 로 남긴다 */
+893|               --  2026.11.27 AJS (END)
+894|                AND  V.DELIVERY_QTY > 0
+895|              UNION ALL
+896|             /* VMI 재고 — SCM_DNM_INTRANSIT_V 와 같은 로직을 직접 적재
+897|                (STOCK × SCM_MST_VMI_INT_SLOC, ETA = CUTOFF+1 + VMI LT, PROJECT 는 수요 비중 분배.)
+898|             */
+899|             SELECT  '-'                                                          -- 2026.12.04 AJS : '-' 적재 후 3-1 에서 수요 PROJECT 귀속
+900|                   , K.ITEM_ID
+901|                   , K.TO_SITE || '~DAP'                                             -- VMI 는 'DAP' 고정 (AS-IS VMI 적재와 동일. 수요도 VMI 사이트는 'DAP')
+902|                   , CASE WHEN K.ETA_D <= P_PLAN_START_YYYYMMDD THEN P_PLAN_START_YYYYMMDD ELSE K.ETA_D END
+903|                   , K.QTY
+904|                   , 1
+905|                   , '-'
+906|                   , 0                                                                   -- 2026.12.03 AJS : VMI 운송분도 도착분 — WH_IN 에 표기
+907|                   , CAST(NULL AS VARCHAR2(40 CHAR))
+908|               FROM  (SELECT  A.ITEM_ID
+909|                            , B.SCM_SITE_ID AS TO_SITE
+910|                            , TO_CHAR(TO_DATE(A.CUTOFF_DATE, 'YYYYMMDD') + 1 + NVL(L.LT_DAY, 0), 'YYYYMMDD') AS ETA_D
+911|                            , SUM(NVL(A.SCM_QTY, 0)) AS QTY
+912|                        FROM  SCM_DNM_STOCK A
+913|                              INNER JOIN SCM_MST_VMI_INT_SLOC B
+914|                                      ON B.DIVISION_ID = A.DIVISION_ID AND B.PLANT_ID = A.PLANT_ID
+915|                                     AND B.STORAGE_ID = A.STORAGE_ID AND B.VALID_YN = 'Y'
+916|                              INNER JOIN SALES M ON B.SCM_SITE_ID = M.SCM_SITE_ID
+917|                              LEFT OUTER JOIN (SELECT  SI.DIVISION_ID
+918|                                                     , SI.SCM_SITE_ID
+919|                                                     , SI.ITEM_ID
+920|                                                     , MAX(NVL(SI.SCP_VMI_LT, 0)) AS LT_DAY        -- VMI 전진검사 LT
+921|                                                 FROM  SCM_MST_SITE_ITEM SI
+922|                                                       INNER JOIN SCM_ADM_LOOKUP_MASTER_DETAIL LK
+923|                                                               ON LK.SEGMENT1 = SI.DIVISION_ID AND LK.SEGMENT2 = SI.SCM_SITE_ID
+924|                                                              AND LK.LOOKUP_TYPE = 'VMI_LT_SITE' AND LK.VALID_YN = 'Y'
+925|                                                WHERE  SI.VALID_YN = 'Y'
+926|                                                GROUP BY SI.DIVISION_ID, SI.SCM_SITE_ID, SI.ITEM_ID
+927|                                              ) L ON L.DIVISION_ID = A.DIVISION_ID AND L.SCM_SITE_ID = B.SCM_SITE_ID AND L.ITEM_ID = A.ITEM_ID
+928|                       WHERE  A.CUTOFF_DATE = V_STK_CUT
+929|                         AND  A.DIVISION_ID = P_DIVISION_ID
+930|                         AND  A.PLANT_ID <> V_WARRANTY_PLANT                                   -- 함수 1회 조회값 (행별 호출 제거)
+931|                       GROUP BY A.ITEM_ID, B.SCM_SITE_ID
+932|                              , TO_CHAR(TO_DATE(A.CUTOFF_DATE, 'YYYYMMDD') + 1 + NVL(L.LT_DAY, 0), 'YYYYMMDD')
+933|                      HAVING  SUM(NVL(A.SCM_QTY, 0)) > 0) K
+934|              UNION ALL
+935|             /* (4) 출하계획 도착분 - 원본 참고. INCOTERMS 는 출하계획 행의 값 (다르면 수요와 매칭 불가) */
+936|             SELECT /*+ NO_PUSH_PRED(B) */    /* 출하계획 건수를 1행으로 과소추정해 BOD 집계 뷰(B)를
+937|                                                 행마다 재평가하던 플랜 고정 - 결과는 바뀌지 않는다.
+938|                                                 2026.12.08 AJS */
+939|                     NVL(F.PROJECT_CODE, '-')                                     -- 2026.12.04 AJS : '-' 적재 후 3-1 에서 수요 PROJECT 귀속
+940|                   , F.ITEM_ID
+941|                   , F.TO_SITE || '~' || NVL(F.INCOTERMS, '-')
+942|                   , TO_CHAR(TO_DATE(F.YYYYMMDD, 'YYYYMMDD') + NVL(B.LT, 0), 'YYYYMMDD')  -- 도착일 (출하일 + 운송 L/T)
+943|                   , F.QTY
+944|                   , 2                                                                   -- 공급 우선순위 2:출하계획
+945|                   , F.FROM_SITE
+946|                   , 0                                                                   -- 기초재고 아님
+947|                   , F.INCOTERMS                                                         -- 출하계획 INCOTERMS
+948|               FROM  SCP_ANL_SHIPMENT_PLAN_FG F
+949|                     LEFT OUTER JOIN (SELECT  DIVISION_ID
+950|                                           , BOD_ID
+951|                                           , MAX(ADD_AFTER_LT_TOTAL) AS LT
+952|                                        FROM  SCP_MST_BOD_N_V
+953|                                       WHERE  BOD_VALID_YN = 'Y'
+954|                                       GROUP BY DIVISION_ID, BOD_ID
+955|                                     ) B ON B.DIVISION_ID = F.DIVISION_ID AND B.BOD_ID = F.BOD_ID
+956|              WHERE  F.PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
+957|                AND  F.PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- 파티션 프루닝
+958|                AND  F.PLAN_TYPE           = P_PLAN_TYPE
+959|                AND  F.SEQ                 = P_SEQ
+960|                AND  F.DIVISION_ID         = P_DIVISION_ID
+961|                AND  F.MEASURE             = 'SHIP_PLAN_AMEND'
+962|                AND  F.QTY > 0
+963|            ) S
+964|            LEFT OUTER JOIN CAX  CX ON CX.ITEM_ID = S.ITEM_ID AND CX.TO_SITE = S.TO_SITE
+965|            LEFT OUTER JOIN CPRJ CP ON CP.ITEM_ID = S.ITEM_ID AND CP.TO_SITE = S.TO_SITE
+966|                                   AND S.FROM_SITE = '-';
+967|
+968|    /*-------------------------------------------------------------
+969|      3-1. 공급 PROJECT 귀속 — PROJECT 미지정('-') 공급을 수요의 PROJECT 로 UPDATE
+970|           AS-IS PR_SCP_OPT_ENG_INPUT_INCOMING_STOCK 의 프로젝트 UPDATE(MERGE 2건)와 같은 규칙 :
+971|           같은 (품목 × 도착지~INCOTERMS) 수요의 MAX(PROJECT_CODE) 단일 귀속,
+972|           매칭되는 수요가 없으면 '-' 잔존(입고·기말재고에만 표시, 페깅 제외).
+973|           내부 TO_SITE 가 「사이트~INCOTERMS」 합성 축이므로 AS-IS 의 INCOTERMS 동등 조건까지
+974|           TO_SITE 동등 하나로 충족된다. 안분(비율 분배)은 쓰지 않는다
+975|    -------------------------------------------------------------*/
+976|    UPDATE  GT_RTFS_SUP A
+977|       SET  A.PROJECT_CODE = (SELECT  MAX(D.PROJECT_CODE)
+978|                                FROM  GT_RTFS_DMD D
+979|                               WHERE  D.TO_SITE = A.TO_SITE
+980|                                 AND (D.ITEM_ID = A.ITEM_ID
+981|                                      /* Demand Group 파트너 품목의 수요도 귀속 대상 —
+982|                                         자기 수요가 없는 파트너 공급이 '-' 로 남으면 5항 그룹 보충이
+983|                                         그 공급을 보지 못한다 (AS-IS 는 CONST_DEMAND_GROUP 룩업으로 동일 처리) */
+984|                                      OR EXISTS (SELECT  1
+985|                                                   FROM  GT_RTFS_GRP GA
+986|                                                       , GT_RTFS_GRP GD
+987|                                                  WHERE  GA.ITEM_ID      = A.ITEM_ID
+988|                                                    AND  GD.ITEM_ID      = D.ITEM_ID
+989|                                                    AND  GD.PROJECT_CODE = D.PROJECT_CODE
+990|                                                    AND  GA.GROUP_ID     = GD.GROUP_ID
+991|                                                    AND  GA.PROJECT_CODE = GD.PROJECT_CODE)))
+992|     WHERE  (   A.PROJECT_CODE = '-'
+993|             /* 2026.12.04 AJS : 수요축에 존재하지 않는 PROJECT 실값('/'·MES 번호 등)을 단 공급도
+994|                미지정과 동일하게 귀속 — 미보정 시 그 공급은 페깅되지 못한다 (합성 매트릭스 M4 재현).
+995|                수요축에 있는 실값은 그대로 유지된다 */
+996|             OR NOT EXISTS (SELECT  1
+997|                              FROM  GT_RTFS_DMD D0
+998|                             WHERE  D0.PROJECT_CODE = A.PROJECT_CODE
+999|                               AND  D0.ITEM_ID      = A.ITEM_ID
+1000|                               AND  D0.TO_SITE      = A.TO_SITE))
+1001|       AND  EXISTS (SELECT  1
+1002|                      FROM  GT_RTFS_DMD D
+1003|                     WHERE  D.TO_SITE = A.TO_SITE
+1004|                       AND (D.ITEM_ID = A.ITEM_ID
+1005|                            OR EXISTS (SELECT  1
+1006|                                         FROM  GT_RTFS_GRP GA
+1007|                                             , GT_RTFS_GRP GD
+1008|                                        WHERE  GA.ITEM_ID      = A.ITEM_ID
+1009|                                          AND  GD.ITEM_ID      = D.ITEM_ID
+1010|                                          AND  GD.PROJECT_CODE = D.PROJECT_CODE
+1011|                                          AND  GA.GROUP_ID     = GD.GROUP_ID
+1012|                                          AND  GA.PROJECT_CODE = GD.PROJECT_CODE)));
+1013|
+1014|    /*-------------------------------------------------------------
+1015|      4. 일반 모델 RTF 계산 (버킷 = 충족 발생일)
+1016|    -------------------------------------------------------------*/
+1017|    DELETE FROM GT_RTFS_RTF;
+1018|    INSERT INTO GT_RTFS_RTF
+1019|    (
+1020|        PROJECT_CODE, ITEM_ID, TO_SITE, BKT, QTY
+1021|    )
+1022|    WITH NG AS (SELECT  U.PROJECT_CODE, U.ITEM_ID, U.TO_SITE
+1023|                  FROM  GT_RTFS_UNIVERSE U
+1024|                 WHERE  NOT EXISTS (SELECT 1 FROM GT_RTFS_GRP G
+1025|                                     WHERE G.PROJECT_CODE = U.PROJECT_CODE AND G.ITEM_ID = U.ITEM_ID)),
+1026|         /* Demand */
+1027|         DC AS (SELECT  D.PROJECT_CODE, D.ITEM_ID, D.TO_SITE, D.DUE_D, D.QTY
+1028|                      , SUM(D.QTY) OVER (PARTITION BY D.PROJECT_CODE, D.ITEM_ID, D.TO_SITE ORDER BY D.DUE_D ROWS UNBOUNDED PRECEDING)         AS T  -- 수요 누적수량 구간 끝
+1029|                      , SUM(D.QTY) OVER (PARTITION BY D.PROJECT_CODE, D.ITEM_ID, D.TO_SITE ORDER BY D.DUE_D ROWS UNBOUNDED PRECEDING) - D.QTY AS F  -- 수요 누적수량 구간 시작
+1030|                  FROM  GT_RTFS_DMD D
+1031|                        INNER JOIN NG ON NG.PROJECT_CODE = D.PROJECT_CODE AND NG.ITEM_ID = D.ITEM_ID AND NG.TO_SITE = D.TO_SITE),
+1032|         /* Supply */
+1033|         SC AS (SELECT  S.PROJECT_CODE, S.ITEM_ID, S.TO_SITE, S.AVAIL_D, S.QTY
+1034|                      , SUM(S.QTY) OVER (PARTITION BY S.PROJECT_CODE, S.ITEM_ID, S.TO_SITE ORDER BY S.AVAIL_D, S.SRC_PRIO, S.FROM_SITE ROWS UNBOUNDED PRECEDING)       AS T  -- 공급 누적수량 구간 끝
+1035|                      , SUM(S.QTY) OVER (PARTITION BY S.PROJECT_CODE, S.ITEM_ID, S.TO_SITE ORDER BY S.AVAIL_D, S.SRC_PRIO, S.FROM_SITE ROWS UNBOUNDED PRECEDING) - S.QTY AS F  -- 공급 누적수량 구간 시작
+1036|                  FROM  GT_RTFS_SUP S
+1037|                        INNER JOIN NG ON NG.PROJECT_CODE = S.PROJECT_CODE AND NG.ITEM_ID = S.ITEM_ID AND NG.TO_SITE = S.TO_SITE)
+1038|    SELECT  D.PROJECT_CODE
+1039|          , D.ITEM_ID
+1040|          , D.TO_SITE
+1041|          , CASE WHEN D.DUE_D > S.AVAIL_D THEN D.DUE_D ELSE S.AVAIL_D END            -- RTF 버킷 = 충족 발생일 (납기/가용일 중 늦은 날)
+1042|          , SUM((CASE WHEN D.T < S.T THEN D.T ELSE S.T END) - (CASE WHEN D.F > S.F THEN D.F ELSE S.F END))  -- 배분수량 (수요/공급 누적구간 겹침)
+1043|      FROM  DC D
+1044|            INNER JOIN SC S ON (S.PROJECT_CODE = D.PROJECT_CODE AND S.ITEM_ID = D.ITEM_ID AND
+1045|                                S.TO_SITE = D.TO_SITE           AND S.F < D.T AND S.T > D.F)
+1046|     GROUP BY D.PROJECT_CODE, D.ITEM_ID, D.TO_SITE
+1047|            , CASE WHEN D.DUE_D > S.AVAIL_D THEN D.DUE_D ELSE S.AVAIL_D END;
+1048|
+1049|    /*-------------------------------------------------------------
+1050|      5. Demand Group 모델 RTF 계산 — 일자별 처리
+1051|         (자기 모델 가용 우선, 부족분은 그룹 내 타 모델 가용으로 대응. RTF는 공급 모델에 집계)
+1052|         (소진 순서) 하루를 2패스로 처리하고 이월 기말재고도 원천별로 분리 보관한다 —
+1053|                ①재고 원천(이월 EOH + 당일 재고·운송중·SO RESERVE 도착, SRC_PRIO 1)
+1054|                ②출하계획 원천(이월 EOH2 + 당일 출하계획 도착, SRC_PRIO 2).
+1055|                그룹 내 타 품목의 재고는 「언제 도착했든」 출하계획 물량(이월 잔여 포함)보다
+1056|                먼저 사용된다. 2026.12.05 AJS
+1057|         (제약) 그룹 대응은 같은 TO_SITE·같은 INCOTERMS·같은 공급축(원산지) 안에서만 — 상태·제공·수신·교차기록 전부
+1058|                (PROJECT, GROUP_ID, 사이트~INCOTERMS 합성 TO_SITE) 단위로 칸막이되어
+1059|                다른 TO_SITE 또는 다른 INCOTERMS 로는 제공 불가
+1060|    -------------------------------------------------------------*/
+1061|    DELETE FROM GT_RTFS_G_ST;
+1062|    INSERT INTO GT_RTFS_G_ST
+1063|    (
+1064|--      PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, EOH, UNMET, CUM_RTF  --  2026.12.05 AJS
+1065|        PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, EOH, EOH2, UNMET, CUM_RTF  --  2026.12.05 AJS
+1066|    )
+1067|    SELECT  U.PROJECT_CODE
+1068|          , G.GROUP_ID
+1069|          , U.TO_SITE
+1070|          , U.ITEM_ID
+1071|          --  2026.12.05 AJS (START)
+1072|--        , 0                                                                       -- 기말재고
+1073|          , 0                                                                       -- 기말재고(재고 원천)
+1074|          , 0                                                                       -- 기말재고(출하계획 원천)
+1075|          --  2026.12.05 AJS (END)
+1076|          , 0                                                                       -- 미충족 이월수량
+1077|          , 0                                                                       -- RTF 누적
+1078|      FROM  GT_RTFS_UNIVERSE U
+1079|            INNER JOIN GT_RTFS_GRP G ON (G.PROJECT_CODE = U.PROJECT_CODE AND G.ITEM_ID = U.ITEM_ID);
+1080|
+1081|    DELETE FROM GT_RTFS_G_DAYS;
+1082|    INSERT INTO GT_RTFS_G_DAYS
+1083|    (
+1084|        DAY_VAL, RN
+1085|    )
+1086|    SELECT  DAY_VAL
+1087|          , ROW_NUMBER() OVER (ORDER BY DAY_VAL) AS RN                              -- 일자 처리 순번
+1088|      FROM  (
+1089|             SELECT  DISTINCT D.DUE_D AS DAY_VAL
+1090|               FROM  GT_RTFS_DMD D
+1091|                     INNER JOIN GT_RTFS_G_ST S ON (S.PROJECT_CODE = D.PROJECT_CODE AND S.ITEM_ID = D.ITEM_ID AND S.TO_SITE = D.TO_SITE)
+1092|              UNION
+1093|             SELECT  DISTINCT P.AVAIL_D
+1094|               FROM  GT_RTFS_SUP P
+1095|                     INNER JOIN GT_RTFS_G_ST S ON (S.PROJECT_CODE = P.PROJECT_CODE AND S.ITEM_ID = P.ITEM_ID AND S.TO_SITE = P.TO_SITE)
+1096|            ) X;
+1097|
+1098|    /* 그룹 교차 이전 상세 누적용 (공급 Item ≠ 수요 Item 인 대응분만) */
+1099|    DELETE FROM GT_RTFS_G_TR;
+1100|
+1101|    ----순차 가용 Pegging
+1102|    SELECT  NVL(MAX(RN), 0) INTO V_IMAX FROM GT_RTFS_G_DAYS;
+1103|    V_I := 1;
+1104|    WHILE V_I <= V_IMAX
+1105|    LOOP
+1106|        SELECT  MAX(DAY_VAL) INTO V_DAY FROM GT_RTFS_G_DAYS WHERE RN = V_I;
+1107|
+1108|        --  2026.12.05 AJS (START)
+1109|        /* 티어 2패스 : 1=재고성(이월 EOH + 당일 SRC_PRIO 1 도착), 2=출하계획(당일 SRC_PRIO 2 도착).
+1110|           당일 수요는 패스1에만 합산하고, 패스1의 미충족이 UNMET 으로 패스2에 이월된다 */
+1111|        FOR V_TIER IN 1 .. 2
+1112|        LOOP
+1113|
+1114|        --  2026.12.05 AJS (END)
+1115|        DELETE FROM GT_RTFS_GT;
+1116|        INSERT INTO GT_RTFS_GT
+1117|        (
+1118|            PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, AVAIL, NEED
+1119|        )
+1120|        SELECT  ST.PROJECT_CODE
+1121|              , ST.GROUP_ID
+1122|              , ST.TO_SITE
+1123|              , ST.ITEM_ID
+1124|--            , ST.EOH +  --  2026.12.05 AJS
+1125|              , CASE WHEN V_TIER = 1 THEN ST.EOH ELSE ST.EOH2 END +  --  2026.12.05 AJS
+1126|                --  2026.11.27 AJS (START)
+1127|--              NVL((SELECT SUM(P.QTY) FROM GT_RTFS_SUP P WHERE P.PROJECT_CODE = ST.PROJECT_CODE AND P.ITEM_ID = ST.ITEM_ID
+1128|--                                                          AND P.TO_SITE = ST.TO_SITE AND P.AVAIL_D = V_DAY), 0) AS AVAIL  -- 당일 가용 = 전일 기말재고 + 당일 도착분
+1129|                NVL(SP.QTY, 0) AS AVAIL  -- 당일 가용 = 원천별 이월 기말재고 + 당일 해당 원천 도착분
+1130|                --  2026.11.27 AJS (END)
+1131|              , ST.UNMET +
+1132|                --  2026.11.27 AJS (START)
+1133|--              NVL((SELECT SUM(D.QTY) FROM GT_RTFS_DMD D WHERE D.PROJECT_CODE = ST.PROJECT_CODE AND D.ITEM_ID = ST.ITEM_ID
+1134|--                                                          AND D.TO_SITE = ST.TO_SITE AND D.DUE_D = V_DAY), 0)   AS NEED   -- 당일 소요 = 당일 수요 + 이월 미충족
+1135|--        FROM  GT_RTFS_G_ST ST;
+1136|--              NVL(SD.QTY, 0)   AS NEED   -- 당일 소요 = 당일 수요 + 이월 미충족  --  2026.12.05 AJS
+1137|                CASE WHEN V_TIER = 1 THEN NVL(SD.QTY, 0) ELSE 0 END   AS NEED   -- 당일 소요 = 당일 수요(패스1만) + 이월 미충족  --  2026.12.05 AJS
+1138|          FROM  GT_RTFS_G_ST ST
+1139|              , (SELECT  P.PROJECT_CODE
+1140|                       , P.ITEM_ID
+1141|                       , P.TO_SITE
+1142|                       , SUM(P.QTY) AS QTY
+1143|                   FROM  GT_RTFS_SUP P
+1144|                  --  2026.12.05 AJS (START)
+1145|--                WHERE  P.AVAIL_D = V_DAY
+1146|                  WHERE  P.AVAIL_D  = V_DAY
+1147|                    AND  P.SRC_PRIO = V_TIER                                       /* 패스별 도착 티어 */
+1148|                  --  2026.12.05 AJS (END)
+1149|                  GROUP BY P.PROJECT_CODE, P.ITEM_ID, P.TO_SITE
+1150|                ) SP
+1151|              , (SELECT  D.PROJECT_CODE
+1152|                       , D.ITEM_ID
+1153|                       , D.TO_SITE
+1154|                       , SUM(D.QTY) AS QTY
+1155|                   FROM  GT_RTFS_DMD D
+1156|                  WHERE  D.DUE_D = V_DAY
+1157|                  GROUP BY D.PROJECT_CODE, D.ITEM_ID, D.TO_SITE
+1158|                ) SD
+1159|         WHERE  SP.PROJECT_CODE(+) = ST.PROJECT_CODE
+1160|           AND  SP.ITEM_ID(+)      = ST.ITEM_ID
+1161|           AND  SP.TO_SITE(+)      = ST.TO_SITE
+1162|           AND  SD.PROJECT_CODE(+) = ST.PROJECT_CODE
+1163|           AND  SD.ITEM_ID(+)      = ST.ITEM_ID
+1164|           AND  SD.TO_SITE(+)      = ST.TO_SITE;
+1165|                --  2026.11.27 AJS (END)
+1166|
+1167|        DELETE FROM GT_RTFS_GT2;
+1168|        INSERT INTO GT_RTFS_GT2
+1169|        (
+1170|            PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, AVAIL, NEED, OWN_RTF
+1171|        )
+1172|        SELECT  G.PROJECT_CODE
+1173|              , G.GROUP_ID
+1174|              , G.TO_SITE
+1175|              , G.ITEM_ID
+1176|              , G.AVAIL
+1177|              , G.NEED
+1178|              , CASE WHEN G.NEED < G.AVAIL THEN G.NEED ELSE G.AVAIL END AS OWN_RTF  -- 자기 모델 가용으로 충족한 수량
+1179|          FROM  GT_RTFS_GT G;
+1180|
+1181|        DELETE FROM GT_RTFS_GT3;
+1182|        INSERT INTO GT_RTFS_GT3
+1183|        (
+1184|            PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, AVAIL, NEED, OWN_RTF, SURPLUS, CUM_SUR, SHORT_TOT, DONATED
+1185|        )
+1186|        SELECT  G.PROJECT_CODE
+1187|              , G.GROUP_ID
+1188|              , G.TO_SITE
+1189|              , G.ITEM_ID
+1190|              , G.AVAIL
+1191|              , G.NEED
+1192|              , G.OWN_RTF
+1193|              , G.SURPLUS
+1194|              , G.CUM_SUR
+1195|              , SH.SHORT_TOT
+1196|              , CASE WHEN G.CUM_SUR             <= SH.SHORT_TOT THEN G.SURPLUS
+1197|                     WHEN G.CUM_SUR - G.SURPLUS >= SH.SHORT_TOT THEN 0
+1198|                     ELSE SH.SHORT_TOT - (G.CUM_SUR - G.SURPLUS) END AS DONATED     -- 그룹 내 타 모델에 제공한 수량
+1199|          FROM  (SELECT  PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, AVAIL, NEED, OWN_RTF
+1200|                       , AVAIL - OWN_RTF AS SURPLUS                                            -- 자기 충족 후 잉여
+1201|                       , SUM(AVAIL - OWN_RTF) OVER (PARTITION BY PROJECT_CODE, GROUP_ID, TO_SITE ORDER BY ITEM_ID ROWS UNBOUNDED PRECEDING) AS CUM_SUR  -- 잉여 누적 (그룹 내)
+1202|                   FROM  GT_RTFS_GT2
+1203|                ) G
+1204|                INNER JOIN (SELECT  PROJECT_CODE
+1205|                                 , GROUP_ID
+1206|                                 , TO_SITE
+1207|                                 , SUM(NEED - OWN_RTF) AS SHORT_TOT                            -- 그룹 부족수량 합계
+1208|                              FROM  GT_RTFS_GT2
+1209|                             GROUP BY PROJECT_CODE, GROUP_ID, TO_SITE
+1210|                           ) SH ON (SH.PROJECT_CODE = G.PROJECT_CODE AND SH.GROUP_ID = G.GROUP_ID AND SH.TO_SITE = G.TO_SITE);
+1211|
+1212|        DELETE FROM GT_RTFS_GT4;
+1213|        INSERT INTO GT_RTFS_GT4
+1214|        (
+1215|            PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, AVAIL, NEED, OWN_RTF, SURPLUS, CUM_SUR, SHORT_TOT, DONATED, SH_Q, CUM_SH, RECEIVED
+1216|        )
+1217|        SELECT  G.PROJECT_CODE
+1218|              , G.GROUP_ID
+1219|              , G.TO_SITE
+1220|              , G.ITEM_ID
+1221|              , G.AVAIL
+1222|              , G.NEED
+1223|              , G.OWN_RTF
+1224|              , G.SURPLUS
+1225|              , G.CUM_SUR
+1226|              , G.SHORT_TOT
+1227|              , G.DONATED
+1228|              , G.SH_Q
+1229|              , G.CUM_SH
+1230|              , CASE WHEN G.CUM_SH        <= DT.DON_TOT THEN G.SH_Q
+1231|                     WHEN G.CUM_SH - G.SH_Q >= DT.DON_TOT THEN 0
+1232|                     ELSE DT.DON_TOT - (G.CUM_SH - G.SH_Q)
+1233|                 END AS RECEIVED                                                    -- 그룹 내 타 모델로부터 받은 수량
+1234|          FROM  (SELECT  PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID, AVAIL, NEED, OWN_RTF, SURPLUS, CUM_SUR, SHORT_TOT, DONATED
+1235|                       , NEED - OWN_RTF AS SH_Q                                                -- 자기 부족수량
+1236|                       , SUM(NEED - OWN_RTF) OVER (PARTITION BY PROJECT_CODE, GROUP_ID, TO_SITE ORDER BY ITEM_ID ROWS UNBOUNDED PRECEDING) AS CUM_SH  -- 부족수량 누적 (그룹 내)
+1237|                   FROM  GT_RTFS_GT3
+1238|                ) G
+1239|                INNER JOIN (SELECT  PROJECT_CODE
+1240|                                 , GROUP_ID
+1241|                                 , TO_SITE
+1242|                                 , SUM(DONATED) AS DON_TOT                                     -- 그룹 제공수량 합계
+1243|                              FROM  GT_RTFS_GT3
+1244|                             GROUP BY PROJECT_CODE, GROUP_ID, TO_SITE
+1245|                           ) DT ON (DT.PROJECT_CODE = G.PROJECT_CODE AND DT.GROUP_ID = G.GROUP_ID AND DT.TO_SITE = G.TO_SITE);
+1246|
+1247|        INSERT INTO GT_RTFS_RTF
+1248|        (
+1249|            PROJECT_CODE, ITEM_ID, TO_SITE, BKT, QTY
+1250|        )
+1251|        SELECT  T.PROJECT_CODE
+1252|              , T.ITEM_ID
+1253|              , T.TO_SITE
+1254|              , V_DAY
+1255|              , T.OWN_RTF + T.DONATED                                              -- RTF = 자기 충족 + 타 모델 제공분 (공급 모델 기준 집계)
+1256|          FROM  GT_RTFS_GT4 T
+1257|         WHERE  T.OWN_RTF + T.DONATED > 0;
+1258|
+1259|        /* 교차 이전 상세: 제공/수신 수량을 ITEM_ID 순 누적 구간 겹침으로 공급-수요 Item 쌍 분해 */
+1260|        INSERT INTO GT_RTFS_G_TR
+1261|        (
+1262|            PROJECT_CODE, GROUP_ID, TO_SITE, YYYYMMDD, SUPPLY_ITEM_ID, DEMAND_ITEM_ID, QTY
+1263|        )
+1264|        SELECT  DN.PROJECT_CODE
+1265|              , DN.GROUP_ID
+1266|              , DN.TO_SITE
+1267|              , V_DAY
+1268|              , DN.ITEM_ID                                                         -- 공급 Item
+1269|              , RC.ITEM_ID                                                         -- 수요 Item
+1270|              , (CASE WHEN DN.T < RC.T THEN DN.T ELSE RC.T END)
+1271|              - (CASE WHEN DN.F > RC.F THEN DN.F ELSE RC.F END)                    -- 이전수량 (제공/수신 누적구간 겹침)
+1272|          FROM  (SELECT  PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID
+1273|                       , SUM(DONATED) OVER (PARTITION BY PROJECT_CODE, GROUP_ID, TO_SITE ORDER BY ITEM_ID ROWS UNBOUNDED PRECEDING)           AS T  -- 제공 누적 구간 끝
+1274|                       , SUM(DONATED) OVER (PARTITION BY PROJECT_CODE, GROUP_ID, TO_SITE ORDER BY ITEM_ID ROWS UNBOUNDED PRECEDING) - DONATED AS F  -- 제공 누적 구간 시작
+1275|                   FROM  GT_RTFS_GT4
+1276|                  WHERE  DONATED > 0
+1277|                ) DN
+1278|                INNER JOIN (SELECT  PROJECT_CODE, GROUP_ID, TO_SITE, ITEM_ID
+1279|                                 , SUM(RECEIVED) OVER (PARTITION BY PROJECT_CODE, GROUP_ID, TO_SITE ORDER BY ITEM_ID ROWS UNBOUNDED PRECEDING)            AS T  -- 수신 누적 구간 끝
+1280|                                 , SUM(RECEIVED) OVER (PARTITION BY PROJECT_CODE, GROUP_ID, TO_SITE ORDER BY ITEM_ID ROWS UNBOUNDED PRECEDING) - RECEIVED AS F  -- 수신 누적 구간 시작
+1281|                              FROM  GT_RTFS_GT4
+1282|                             WHERE  RECEIVED > 0
+1283|                           ) RC ON (RC.PROJECT_CODE = DN.PROJECT_CODE AND RC.GROUP_ID = DN.GROUP_ID AND RC.TO_SITE = DN.TO_SITE
+1284|                                    AND RC.F < DN.T AND RC.T > DN.F);
+1285|
+1286|        --  2026.12.05 AJS (START)
+1287|--      /* 상태 갱신 : RTF 누적 / 미충족 이월 / 기말재고 */
+1288|--      UPDATE  GT_RTFS_G_ST ST
+1289|--         SET  (ST.CUM_RTF, ST.UNMET, ST.EOH) =
+1290|--              (SELECT  ST.CUM_RTF + T.OWN_RTF + T.DONATED
+1291|--                     , T.NEED     - T.OWN_RTF - T.RECEIVED
+1292|--                     , T.AVAIL    - T.OWN_RTF - T.DONATED
+1293|--                 FROM  GT_RTFS_GT4 T
+1294|--                WHERE  T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+1295|--       WHERE  EXISTS (SELECT 1 FROM GT_RTFS_GT4 T
+1296|--                       WHERE T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE);
+1297|        /* 상태 갱신 : RTF 누적 / 미충족 이월 / 원천별 기말재고 (해당 패스의 원천만 갱신) */
+1298|        IF V_TIER = 1 THEN
+1299|            UPDATE  GT_RTFS_G_ST ST
+1300|               SET  (ST.CUM_RTF, ST.UNMET, ST.EOH) =
+1301|                    (SELECT  ST.CUM_RTF + T.OWN_RTF + T.DONATED
+1302|                           , T.NEED     - T.OWN_RTF - T.RECEIVED
+1303|                           , T.AVAIL    - T.OWN_RTF - T.DONATED
+1304|                       FROM  GT_RTFS_GT4 T
+1305|                      WHERE  T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+1306|             WHERE  EXISTS (SELECT 1 FROM GT_RTFS_GT4 T
+1307|                             WHERE T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE);
+1308|        ELSE
+1309|            UPDATE  GT_RTFS_G_ST ST
+1310|               SET  (ST.CUM_RTF, ST.UNMET, ST.EOH2) =
+1311|                    (SELECT  ST.CUM_RTF + T.OWN_RTF + T.DONATED
+1312|                           , T.NEED     - T.OWN_RTF - T.RECEIVED
+1313|                           , T.AVAIL    - T.OWN_RTF - T.DONATED
+1314|                       FROM  GT_RTFS_GT4 T
+1315|                      WHERE  T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE)
+1316|             WHERE  EXISTS (SELECT 1 FROM GT_RTFS_GT4 T
+1317|                             WHERE T.PROJECT_CODE = ST.PROJECT_CODE AND T.ITEM_ID = ST.ITEM_ID AND T.TO_SITE = ST.TO_SITE);
+1318|        END IF;
+1319|
+1320|        END LOOP;   /* V_TIER */
+1321|        --  2026.12.05 AJS (END)
+1322|
+1323|        V_I := V_I + 1;
+1324|    END LOOP;
+1325|
+1326|    /*-------------------------------------------------------------
+1327|      6. Measure 산출 - 대상 조합 × 전체 기간 (0값 버킷 포함)
+1328|    -------------------------------------------------------------*/
+1329|    DELETE FROM GT_RTFS_MCOMBO;
+1330|    INSERT INTO GT_RTFS_MCOMBO
+1331|    (
+1332|        PROJECT_CODE, ITEM_ID, TO_SITE
+1333|    )
+1334|    SELECT  DISTINCT PROJECT_CODE
+1335|          , ITEM_ID
+1336|          , TO_SITE
+1337|      FROM  (SELECT  PROJECT_CODE
+1338|                   , ITEM_ID
+1339|                   , TO_SITE
+1340|               FROM  GT_RTFS_DMD
+1341|              UNION
+1342|             SELECT  PROJECT_CODE
+1343|                   , ITEM_ID
+1344|                   , TO_SITE
+1345|               FROM  GT_RTFS_RTF
+1346|              UNION
+1347|             /* 수요 없는 공급 조합도 measure 스파인 생성 대상 (WH_IN·기말재고 표시) */
+1348|             SELECT  PROJECT_CODE
+1349|                   , ITEM_ID
+1350|                   , TO_SITE
+1351|               FROM  GT_RTFS_SUP
+1352|            ) X;
+1353|
+1354|    DELETE FROM GT_RTFS_OUT;
+1355|    INSERT INTO GT_RTFS_OUT
+1356|    (
+1357|        PROJECT_CODE, ITEM_ID, TO_SITE, BKT, RTF, BAL, EOH
+1358|    )
+1359|    WITH CAL (D, N) AS (SELECT  TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') AS D
+1360|                              , 1 AS N                                                           -- 일자 카운터 (재귀)
+1361|                          FROM  DUAL
+1362|                        UNION ALL
+1363|                        SELECT  D + 1
+1364|                              , N + 1
+1365|                          FROM  CAL WHERE N < V_HORIZON
+1366|                       ),
+1367|         SPINE AS (SELECT  C.PROJECT_CODE
+1368|                         , C.ITEM_ID
+1369|                         , C.TO_SITE
+1370|                         , TO_CHAR(K.D, 'YYYYMMDD') AS BKT                                    -- 일자 버킷
+1371|                     FROM  GT_RTFS_MCOMBO C CROSS JOIN CAL K
+1372|                  ),
+1373|         FX AS (SELECT  PROJECT_CODE
+1374|                      , ITEM_ID
+1375|                      , TO_SITE
+1376|                      , DUE_D
+1377|                      , SUM(QTY) AS Q
+1378|                  FROM  GT_RTFS_DMD
+1379|                 GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE, DUE_D
+1380|               ),
+1381|         RX AS (SELECT  PROJECT_CODE
+1382|                      , ITEM_ID
+1383|                      , TO_SITE
+1384|                      , BKT
+1385|                      , SUM(QTY) AS Q
+1386|                  FROM  GT_RTFS_RTF
+1387|                 GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE, BKT
+1388|               ),
+1389|         WX AS (SELECT  PROJECT_CODE
+1390|                      , ITEM_ID
+1391|                      , TO_SITE
+1392|                      , AVAIL_D
+1393|                      , SUM(QTY) AS Q
+1394|                  FROM  GT_RTFS_SUP
+1395|                 WHERE  IS_BOH = 0
+1396|                 GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE, AVAIL_D
+1397|               ),
+1398|         BX AS (SELECT  PROJECT_CODE
+1399|                      , ITEM_ID
+1400|                      , TO_SITE
+1401|                      , SUM(QTY) AS Q
+1402|                  FROM  GT_RTFS_SUP
+1403|                 WHERE  IS_BOH = 1
+1404|                 GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE
+1405|               )
+1406|    SELECT  S.PROJECT_CODE
+1407|          , S.ITEM_ID
+1408|          , S.TO_SITE
+1409|          , S.BKT
+1410|          , NVL(R.Q, 0) AS RTF                                                      -- RTF
+1411|          , SUM(NVL(R.Q, 0) - NVL(F.Q, 0)) OVER (PARTITION BY S.PROJECT_CODE, S.ITEM_ID, S.TO_SITE ORDER BY S.BKT ROWS UNBOUNDED PRECEDING) AS BAL  -- Balance = RTF 누적 - 수요 누적
+1412|          , NVL(B.Q, 0)
+1413|            + SUM(NVL(W.Q, 0)) OVER (PARTITION BY S.PROJECT_CODE, S.ITEM_ID, S.TO_SITE ORDER BY S.BKT ROWS UNBOUNDED PRECEDING)
+1414|            - SUM(NVL(R.Q, 0)) OVER (PARTITION BY S.PROJECT_CODE, S.ITEM_ID, S.TO_SITE
+1415|              ORDER BY S.BKT ROWS UNBOUNDED PRECEDING) AS EOH                        -- 기말재고 = 기초재고 + 도착 누적 - RTF 누적
+1416|      FROM  SPINE S
+1417|            LEFT OUTER JOIN FX F ON F.PROJECT_CODE = S.PROJECT_CODE AND F.ITEM_ID = S.ITEM_ID AND F.TO_SITE = S.TO_SITE AND F.DUE_D = S.BKT
+1418|            LEFT OUTER JOIN RX R ON R.PROJECT_CODE = S.PROJECT_CODE AND R.ITEM_ID = S.ITEM_ID AND R.TO_SITE = S.TO_SITE AND R.BKT = S.BKT
+1419|            LEFT OUTER JOIN WX W ON W.PROJECT_CODE = S.PROJECT_CODE AND W.ITEM_ID = S.ITEM_ID AND W.TO_SITE = S.TO_SITE AND W.AVAIL_D = S.BKT
+1420|            LEFT OUTER JOIN BX B ON B.PROJECT_CODE = S.PROJECT_CODE AND B.ITEM_ID = S.ITEM_ID AND B.TO_SITE = S.TO_SITE;
+1421|
+1422|    /* WH_IN : From site 별 생성. 출하계획 도착분은 해당 From site, 재고/운송중 도착분은 '-'. 0값 버킷 포함 */
+1423|    DELETE FROM GT_RTFS_WHIN;
+1424|    INSERT INTO GT_RTFS_WHIN
+1425|    (
+1426|        PROJECT_CODE, ITEM_ID, TO_SITE, FROM_SITE, BKT, QTY
+1427|    )
+1428|    WITH CAL (D, N) AS (SELECT  TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') AS D
+1429|                              , 1 AS N                                                           -- 일자 카운터 (재귀)
+1430|                          FROM  DUAL
+1431|                        UNION ALL
+1432|                        SELECT  D + 1
+1433|                              , N + 1
+1434|                          FROM  CAL WHERE N < V_HORIZON
+1435|                       ),
+1436|         SRC AS (SELECT  PROJECT_CODE
+1437|                       , ITEM_ID
+1438|                       , TO_SITE
+1439|                       , FROM_SITE
+1440|                       , AVAIL_D
+1441|                       , SUM(QTY) AS Q
+1442|                   FROM  GT_RTFS_SUP
+1443|                  WHERE  IS_BOH = 0
+1444|                  GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE, FROM_SITE, AVAIL_D
+1445|                ),
+1446|         FSU AS (SELECT  DISTINCT
+1447|                         C.PROJECT_CODE
+1448|                       , C.ITEM_ID
+1449|                       , C.TO_SITE
+1450|                       , S.FROM_SITE
+1451|                   FROM  GT_RTFS_MCOMBO C
+1452|                         INNER JOIN SRC S ON S.PROJECT_CODE = C.PROJECT_CODE AND S.ITEM_ID = C.ITEM_ID AND S.TO_SITE = C.TO_SITE
+1453|                )
+1454|    SELECT  F.PROJECT_CODE
+1455|          , F.ITEM_ID
+1456|          , F.TO_SITE
+1457|          , F.FROM_SITE
+1458|          , TO_CHAR(K.D, 'YYYYMMDD') AS BKT
+1459|          , NVL(S.Q, 0)              AS QTY                                          -- 도착수량 (없으면 0)
+1460|      FROM  FSU F
+1461|            CROSS JOIN CAL K
+1462|            LEFT OUTER JOIN SRC S ON S.PROJECT_CODE = F.PROJECT_CODE AND S.ITEM_ID = F.ITEM_ID AND S.TO_SITE = F.TO_SITE
+1463|                                 AND S.FROM_SITE = F.FROM_SITE AND S.AVAIL_D = TO_CHAR(K.D, 'YYYYMMDD');
+1464|
+1465|    /* BIZ_TYPE / INCOTERMS 세팅 (VMI 사이트는 수요 기준, 그 외 출하계획 기준) */
+1466|    DELETE FROM GT_RTFS_ATTR;
+1467|    INSERT INTO GT_RTFS_ATTR
+1468|    (
+1469|        PROJECT_CODE, ITEM_ID, TO_SITE, BIZ_TYPE, INCOTERMS
+1470|    )
+1471|    SELECT  C.PROJECT_CODE
+1472|          , C.ITEM_ID
+1473|          , C.TO_SITE
+1474|          , COALESCE(A.AMEND_BIZ, D.MKT_BIZ, '-') AS BIZ_TYPE                        -- BIZ_TYPE (출하계획 -> 수요 순)
+1475|          , SUBSTR(C.TO_SITE, INSTR(C.TO_SITE, '~') + 1, INSTR(C.TO_SITE, '^') - INSTR(C.TO_SITE, '~') - 1) AS INCOTERMS   -- INCOTERMS (합성 축에서 분해)
+1476|      FROM  GT_RTFS_MCOMBO C
+1477|            LEFT OUTER JOIN (SELECT  PROJECT_CODE
+1478|                                  , ITEM_ID
+1479|                                  , TO_SITE
+1480|                                  , MAX(MKT_BIZ) AS MKT_BIZ
+1481|                               FROM  GT_RTFS_DMD
+1482|                              GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE
+1483|                            ) D ON D.PROJECT_CODE = C.PROJECT_CODE AND D.ITEM_ID = C.ITEM_ID AND D.TO_SITE = C.TO_SITE
+1484|            LEFT OUTER JOIN (SELECT  F.PROJECT_CODE
+1485|                                  , F.ITEM_ID
+1486|                                  , F.TO_SITE || '~' || NVL(F.INCOTERMS, '-') AS TO_SITE   -- 합성 키 (공급 적재와 동일)
+1487|                                  , MAX(F.BIZ_TYPE) AS AMEND_BIZ
+1488|                               FROM  SCP_ANL_SHIPMENT_PLAN_FG F
+1489|                              WHERE  F.PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
+1490|                                AND  F.PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- 파티션 프루닝
+1491|                                AND  F.PLAN_TYPE           = P_PLAN_TYPE
+1492|                                AND  F.SEQ                 = P_SEQ
+1493|                                AND  F.DIVISION_ID         = P_DIVISION_ID
+1494|                                AND  F.MEASURE             = 'SHIP_PLAN_AMEND'
+1495|                              GROUP BY F.PROJECT_CODE, F.ITEM_ID, F.TO_SITE || '~' || NVL(F.INCOTERMS, '-')
+1496|                            ) A ON A.PROJECT_CODE = C.PROJECT_CODE AND A.ITEM_ID = C.ITEM_ID
+1497|                                 AND A.TO_SITE = SUBSTR(C.TO_SITE, 1, INSTR(C.TO_SITE, '^') - 1);   /* 공급축 무시 매칭 */
+1498|
+1499|    /*-------------------------------------------------------------
+1500|      7. 기존 measure 삭제 후 재생성 (락 방지를 위해 분할 삭제)
+1501|    -------------------------------------------------------------*/
+1502|    N_BATCH := 1;
+1503|    WHILE N_BATCH > 0
+1504|    LOOP
+1505|        DELETE  FROM SCP_ANL_SHIPMENT_PLAN_FG
+1506|         WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+1507|           AND  PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- 파티션 프루닝
+1508|           AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+1509|           AND  MEASURE IN ('ALLOCATION', 'BALANCE', 'WH_IN', 'WH_IN_BALANCE')
+1510|           AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE)
+1511|           AND  ROWNUM <= 3999;
+1512|        -------------------------------------------------------------------
+1513|        N_BATCH := SQL%ROWCOUNT; N_DELETED := N_DELETED + N_BATCH;
+1514|    END LOOP;
+1515|
+1516|    /* MKT_FCST 재생성 — 직전 버전 복제분(엔진 미수행 Initial)을 지정 수요 버전으로 대체 */
+1517|    IF V_GEN_FCST = 'Y' THEN
+1518|        N_BATCH := 1;
+1519|        WHILE N_BATCH > 0
+1520|        LOOP
+1521|            DELETE  FROM SCP_ANL_SHIPMENT_PLAN_FG
+1522|             WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+1523|               AND  PLAN_START_YYYYMMDD_DATE = TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD')   -- 파티션 프루닝
+1524|               AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+1525|               AND  MEASURE = 'MKT_FCST'
+1526|               AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE)
+1527|               AND  ROWNUM <= 4000;
+1528|            N_BATCH := SQL%ROWCOUNT; N_DEL_FCST := N_DEL_FCST + N_BATCH;
+1529|        END LOOP;
+1530|
+1531|        INSERT INTO SCP_ANL_SHIPMENT_PLAN_FG
+1532|              ( DIVISION_ID,   PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ,       BIZ_TYPE
+1533|              , PROJECT_CODE,  ITEM_ID,             TO_SITE,   INCOTERMS, FROM_SITE, BOD_ID
+1534|              , MEASURE,       YYYYMMDD,            QTY,       ATTRIBUTE1
+1535|              , CREATED_BY,    CREATION_DATE,       LAST_UPDATED_BY,      LAST_UPDATE_DATE )
+1536|        WITH CAL (D, N) AS (SELECT  TO_DATE(P_PLAN_START_YYYYMMDD, 'YYYYMMDD') AS D
+1537|                                  , 1 AS N                                                       -- 일자 카운터 (재귀)
+1538|                              FROM  DUAL
+1539|                            UNION ALL
+1540|                            SELECT  D + 1
+1541|                                  , N + 1
+1542|                              FROM  CAL WHERE N < V_HORIZON
+1543|                           ),
+1544|             DA AS (SELECT  PROJECT_CODE
+1545|                          , ITEM_ID
+1546|                          , TO_SITE
+1547|                          , MAX(MKT_BIZ) AS MKT_BIZ
+1548|                      FROM  GT_RTFS_DMD
+1549|                     GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE
+1550|                   ),
+1551|             FX AS (SELECT  PROJECT_CODE
+1552|                          , ITEM_ID
+1553|                          , TO_SITE
+1554|                          , DUE_D
+1555|                          , SUM(QTY) AS Q
+1556|                      FROM  GT_RTFS_DMD
+1557|                     GROUP BY PROJECT_CODE, ITEM_ID, TO_SITE, DUE_D
+1558|                   )
+1559|        SELECT  P_DIVISION_ID
+1560|              , P_PLAN_START_YYYYMMDD
+1561|              , P_PLAN_TYPE
+1562|              , P_SEQ
+1563|              , COALESCE(DA.MKT_BIZ, T.BIZ_TYPE, '-')                                -- BIZ_TYPE (수요 기준, 수요 없는 축은 공통 속성)
+1564|              , C.PROJECT_CODE
+1565|              , C.ITEM_ID
+1566|              , SUBSTR(C.TO_SITE, 1, INSTR(C.TO_SITE, '~') - 1)                      -- 합성 축 분해 : 사이트
+1567|              , SUBSTR(C.TO_SITE, INSTR(C.TO_SITE, '~') + 1, INSTR(C.TO_SITE, '^') - INSTR(C.TO_SITE, '~') - 1)   -- 합성 축 분해 : INCOTERMS
+1568|              , SUBSTR(C.TO_SITE, INSTR(C.TO_SITE, '^') + 1)                                  -- From site = 공급축(셀 생산지. 미지정 '-')
+1569|              , '-'
+1570|              , 'MKT_FCST'
+1571|              , TO_CHAR(K.D, 'YYYYMMDD')
+1572|              , NVL(F.Q, 0)
+1573|              , TO_CHAR(K.D, 'YYYYMMDD')                                             -- ATTRIBUTE1 = 납기 (SHIP_REQ 가 납기 축으로 참조)
+1574|              , V_USER
+1575|              , SYSDATE
+1576|              , V_USER
+1577|              , SYSDATE
+1578|          FROM  GT_RTFS_MCOMBO C
+1579|                CROSS JOIN CAL K
+1580|                LEFT OUTER JOIN DA             ON DA.PROJECT_CODE = C.PROJECT_CODE AND DA.ITEM_ID = C.ITEM_ID AND DA.TO_SITE = C.TO_SITE
+1581|                LEFT OUTER JOIN GT_RTFS_ATTR T ON T.PROJECT_CODE = C.PROJECT_CODE AND T.ITEM_ID = C.ITEM_ID AND T.TO_SITE = C.TO_SITE
+1582|                LEFT OUTER JOIN FX F           ON F.PROJECT_CODE = C.PROJECT_CODE AND F.ITEM_ID = C.ITEM_ID AND F.TO_SITE = C.TO_SITE
+1583|                                              AND F.DUE_D = TO_CHAR(K.D, 'YYYYMMDD')
+1584|          WHERE COALESCE(DA.MKT_BIZ, T.BIZ_TYPE, '-') <> '-'
+1585|        ;
+1586|    END IF;
+1587|
+1588|    /* ALLOCATION / BALANCE / WH_IN_BALANCE : To site 기준 (From site 구분 없음) */
+1589|    INSERT INTO SCP_ANL_SHIPMENT_PLAN_FG
+1590|          ( DIVISION_ID,   PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ,       BIZ_TYPE
+1591|          , PROJECT_CODE,  ITEM_ID,             TO_SITE,   INCOTERMS, FROM_SITE, BOD_ID
+1592|          , MEASURE,       YYYYMMDD,            QTY
+1593|          , CREATED_BY,    CREATION_DATE,       LAST_UPDATED_BY,      LAST_UPDATE_DATE )
+1594|    SELECT  P_DIVISION_ID
+1595|          , P_PLAN_START_YYYYMMDD
+1596|          , P_PLAN_TYPE
+1597|          , P_SEQ
+1598|          , T.BIZ_TYPE
+1599|          , O.PROJECT_CODE
+1600|          , O.ITEM_ID
+1601|          , SUBSTR(O.TO_SITE, 1, INSTR(O.TO_SITE, '~') - 1)                        -- 합성 축 분해 : 사이트
+1602|          , SUBSTR(O.TO_SITE, INSTR(O.TO_SITE, '~') + 1, INSTR(O.TO_SITE, '^') - INSTR(O.TO_SITE, '~') - 1)     -- 합성 축 분해 : INCOTERMS
+1603|          , SUBSTR(O.TO_SITE, INSTR(O.TO_SITE, '^') + 1)                                    -- From site = 공급축(셀 생산지. 미지정 '-')
+1604|          , '-'
+1605|          , M.MNAME
+1606|          , O.BKT
+1607|          , CASE M.MNAME WHEN 'ALLOCATION' THEN O.RTF
+1608|                         WHEN 'BALANCE'    THEN O.BAL
+1609|                         ELSE CASE WHEN O.BAL < 0 THEN O.BAL ELSE 0 END + O.EOH    -- WH_IN_BALANCE = Balance(음수) + 기말재고
+1610|            END
+1611|          , V_USER
+1612|          , SYSDATE
+1613|          , V_USER
+1614|          , SYSDATE
+1615|      FROM  GT_RTFS_OUT O
+1616|            INNER JOIN GT_RTFS_ATTR T ON T.PROJECT_CODE = O.PROJECT_CODE AND T.ITEM_ID = O.ITEM_ID AND T.TO_SITE = O.TO_SITE
+1617|            CROSS JOIN (SELECT 'ALLOCATION' AS MNAME FROM DUAL
+1618|                        UNION ALL SELECT 'BALANCE' FROM DUAL
+1619|                        UNION ALL SELECT 'WH_IN_BALANCE' FROM DUAL) M;
+1620|
+1621|    /* WH_IN (From site별) */
+1622|    INSERT INTO SCP_ANL_SHIPMENT_PLAN_FG
+1623|          ( DIVISION_ID,   PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ,       BIZ_TYPE
+1624|          , PROJECT_CODE,  ITEM_ID,             TO_SITE,   INCOTERMS, FROM_SITE, BOD_ID
+1625|          , MEASURE,       YYYYMMDD,            QTY
+1626|          , CREATED_BY,    CREATION_DATE,       LAST_UPDATED_BY,      LAST_UPDATE_DATE )
+1627|    SELECT  P_DIVISION_ID
+1628|          , P_PLAN_START_YYYYMMDD
+1629|          , P_PLAN_TYPE
+1630|          , P_SEQ
+1631|          , T.BIZ_TYPE
+1632|          , W.PROJECT_CODE
+1633|          , W.ITEM_ID
+1634|          , SUBSTR(W.TO_SITE, 1, INSTR(W.TO_SITE, '~') - 1)                        -- 합성 축 분해 : 사이트
+1635|          , SUBSTR(W.TO_SITE, INSTR(W.TO_SITE, '~') + 1, INSTR(W.TO_SITE, '^') - INSTR(W.TO_SITE, '~') - 1)     -- 합성 축 분해 : INCOTERMS
+1636|          , W.FROM_SITE
+1637|          , '-'
+1638|          , 'WH_IN'
+1639|          , W.BKT
+1640|          , W.QTY
+1641|          , V_USER
+1642|          , SYSDATE
+1643|          , V_USER
+1644|          , SYSDATE
+1645|      FROM  GT_RTFS_WHIN W
+1646|            INNER JOIN GT_RTFS_ATTR T ON T.PROJECT_CODE = W.PROJECT_CODE AND T.ITEM_ID = W.ITEM_ID AND T.TO_SITE = W.TO_SITE;
+1647|
+1648|    /* Demand Group 교차 이전 상세 재생성 */
+1649|    N_BATCH := 1;
+1650|    WHILE N_BATCH > 0
+1651|    LOOP
+1652|        DELETE  FROM SCP_ANL_RTF_SIM_TRANS
+1653|         WHERE  PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD AND PLAN_TYPE = P_PLAN_TYPE
+1654|           AND  SEQ = P_SEQ AND DIVISION_ID = P_DIVISION_ID
+1655|           AND  (P_PROJECT_CODE IS NULL OR PROJECT_CODE = P_PROJECT_CODE)
+1656|           AND  ROWNUM <= 4000;
+1657|        N_BATCH := SQL%ROWCOUNT; N_DEL_TR := N_DEL_TR + N_BATCH;
+1658|    END LOOP;
+1659|
+1660|    INSERT INTO SCP_ANL_RTF_SIM_TRANS
+1661|          ( DIVISION_ID,    PLAN_START_YYYYMMDD, PLAN_TYPE,       SEQ
+1662|          , PROJECT_CODE,   GROUP_ID,            TO_SITE,         INCOTERMS,       FROM_SITE,       YYYYMMDD
+1663|          , SUPPLY_ITEM_ID, DEMAND_ITEM_ID,      QTY
+1664|          , CREATED_BY,     CREATION_DATE,       LAST_UPDATED_BY, LAST_UPDATE_DATE )
+1665|    SELECT  P_DIVISION_ID
+1666|          , P_PLAN_START_YYYYMMDD
+1667|          , P_PLAN_TYPE
+1668|          , P_SEQ
+1669|          , G.PROJECT_CODE
+1670|          , G.GROUP_ID
+1671|          , SUBSTR(G.TO_SITE, 1, INSTR(G.TO_SITE, '~') - 1)                      -- 합성 축 분해 : 사이트
+1672|          , SUBSTR(G.TO_SITE, INSTR(G.TO_SITE, '~') + 1, INSTR(G.TO_SITE, '^') - INSTR(G.TO_SITE, '~') - 1)   -- 합성 축 분해 : INCOTERMS
+1673|          , SUBSTR(G.TO_SITE, INSTR(G.TO_SITE, '^') + 1)                                  -- From site = 공급축(셀 생산지. 미지정 '-')
+1674|          , G.YYYYMMDD
+1675|          , G.SUPPLY_ITEM_ID
+1676|          , G.DEMAND_ITEM_ID
+1677|          , SUM(G.QTY)                                                           -- 이전수량
+1678|          , V_USER
+1679|          , SYSDATE
+1680|          , V_USER
+1681|          , SYSDATE
+1682|      FROM  GT_RTFS_G_TR G
+1683|     WHERE  G.QTY > 0
+1684|     GROUP BY G.PROJECT_CODE, G.GROUP_ID, G.TO_SITE, G.YYYYMMDD, G.SUPPLY_ITEM_ID, G.DEMAND_ITEM_ID;
+1685|
+1686|    /*-------------------------------------------------------------
+1687|      9. 결과 검증 (COMMIT 전 GTT 집계. 결과는 CHECK 로그로 남긴다)
+1688|    -------------------------------------------------------------*/
+1689|    SELECT NVL(SUM(QTY), 0) INTO V_SUM_RTF FROM GT_RTFS_RTF;
+1690|    SELECT NVL(SUM(QTY), 0) INTO V_SUM_DMD FROM GT_RTFS_DMD;
+1691|    SELECT NVL(SUM(QTY), 0) INTO V_SUM_SUP FROM GT_RTFS_SUP;
+1692|    SELECT COUNT(*)         INTO V_CNT_NEG FROM GT_RTFS_RTF WHERE QTY < 0;
+1693|    SELECT COUNT(*)         INTO V_CNT_OUT FROM GT_RTFS_OUT;
+1694|    SELECT COUNT(*)         INTO V_CNT_WHIN FROM GT_RTFS_WHIN;
+1695|    SELECT COUNT(*), NVL(SUM(QTY), 0) INTO V_CNT_TR, V_SUM_TR FROM GT_RTFS_G_TR WHERE QTY > 0;
+1696|    SELECT COUNT(*)         INTO V_CNT_MCOMBO FROM GT_RTFS_MCOMBO;
+1697|
+1698|    SELECT  COUNT(*) INTO V_CNT_GRPCAP
+1699|      FROM  (SELECT  A.PROJECT_CODE, A.GROUP_ID, A.TO_SITE                       -- Demand Group 단위 RTF 합 > 수요 합 위반 건
+1700|               FROM  (SELECT  G.PROJECT_CODE
+1701|                            , G.GROUP_ID
+1702|                            , R.TO_SITE
+1703|                            , SUM(R.QTY) AS RQ
+1704|                        FROM  GT_RTFS_RTF R INNER JOIN GT_RTFS_GRP G ON G.PROJECT_CODE = R.PROJECT_CODE AND G.ITEM_ID = R.ITEM_ID
+1705|                       GROUP BY G.PROJECT_CODE, G.GROUP_ID, R.TO_SITE) A
+1706|                     INNER JOIN (SELECT  G.PROJECT_CODE
+1707|                                      , G.GROUP_ID
+1708|                                      , D.TO_SITE
+1709|                                      , SUM(D.QTY) AS DQ
+1710|                                   FROM  GT_RTFS_DMD D INNER JOIN GT_RTFS_GRP G ON G.PROJECT_CODE = D.PROJECT_CODE AND G.ITEM_ID = D.ITEM_ID
+1711|                                  GROUP BY G.PROJECT_CODE, G.GROUP_ID, D.TO_SITE) B
+1712|                             ON A.PROJECT_CODE = B.PROJECT_CODE AND A.GROUP_ID = B.GROUP_ID AND A.TO_SITE = B.TO_SITE
+1713|              WHERE  A.RQ > B.DQ + 0.01) X
+1714|    ;
+1715|
+1716|    V_CHK_MSG := 'V1_rtf_le_demand='  || CASE WHEN V_SUM_RTF <= V_SUM_DMD + 0.01 THEN 'PASS' ELSE 'FAIL' END
+1717|              || ' / V2_rtf_le_supply=' || CASE WHEN V_SUM_RTF <= V_SUM_SUP + 0.01 THEN 'PASS' ELSE 'FAIL' END
+1718|              || ' / V3_no_neg_rtf='   || CASE WHEN V_CNT_NEG = 0 THEN 'PASS' ELSE 'FAIL' END
+1719|              || ' / V4_group_cap='    || CASE WHEN V_CNT_GRPCAP = 0 THEN 'PASS' ELSE 'FAIL' END
+1720|              || ' / V5_written=[deleted=' || N_DELETED || '/fcst_del=' || N_DEL_FCST
+1721|              || '/measure3=' || (V_CNT_OUT * 3) || '/whin=' || V_CNT_WHIN || ']'
+1722|              || ' / V6_trans=[deleted=' || N_DEL_TR || '/rows=' || V_CNT_TR || '/qty=' || V_SUM_TR || ']';
+1723|
+1724|    V_LOG_TYPE    := 'CHECK';
+1725|    V_LOG_MESSAGE := SUBSTR(V_CHK_MSG, 1, 1000);
+1726|    V_EVENT_DATE  := SYSDATE;
+1727|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, V_EVENT_DATE);
+1728|
+1729|    /* 종료 LOG */
+1730|    V_EXEC_TIME   := LPAD(TO_CHAR(FLOOR((SYSDATE - V_START_TIME) * 1440)), 2, '0') || ':' ||
+1731|                     LPAD(TO_CHAR(MOD(ROUND((SYSDATE - V_START_TIME) * 86400), 60)), 2, '0');
+1732|    N_LOG_COUNT   := N_DELETED;
+1733|    V_LOG_TYPE    := 'END';
+1734|    V_LOG_MESSAGE := 'deleted=' || N_DELETED || ', combos=' || V_CNT_MCOMBO || ' [' || V_EXEC_TIME || ']';
+1735|    V_EVENT_DATE  := SYSDATE;
+1736|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, V_EVENT_DATE);
+1737|
+1738|    /* 정상경로 확정 (GTT 는 이 시점에 자동으로 비워진다) */
+1739|    COMMIT;
+1740|
+1741|    /*-------------------------------------------------------------
+1742|      8. SHIP_REQ 재생성 (옵션) — 원장 확정 후 별도 트랜잭션으로 호출
+1743|    -------------------------------------------------------------*/
+1744|    IF V_GEN_SHIPREQ = 'Y' THEN
+1745|        PR_SCP_ANL_SHIP_REQ_GEN_FIXED(P_DIVISION_ID, P_PLAN_START_YYYYMMDD, P_PLAN_TYPE, P_SEQ,
+1746|                                      V_DMD_VER, V_STK_CUT, V_INT_DT, P_PROJECT_CODE, V_USER);
+1747|    END IF;
+1748|
+1749|    -- ORIGIN_FR/TO_DIVISION_ID 채우기
+1750|    UPDATE SCP_ANL_SHIPMENT_PLAN_FG O
+1751|       SET ORIGIN_FROM_DIVISION_ID = (SELECT MIN(Y.DIVISION_ID) FROM SCM_MST_SITE Y  WHERE Y.SCM_SITE_ID = REPLACE(O.FROM_SITE, '-S', '') AND Y.VALID_YN = 'Y'  AND (V_DIVISION_GROUP = 'EE' OR Y.DIVISION_ID = P_DIVISION_ID))
+1752|         , ORIGIN_TO_DIVISION_ID   = (SELECT MIN(Y.DIVISION_ID) FROM SCM_MST_SITE Y  WHERE Y.SCM_SITE_ID = REPLACE(O.TO_SITE, '-S', '') AND Y.VALID_YN = 'Y'  AND (V_DIVISION_GROUP = 'EE' OR Y.DIVISION_ID = P_DIVISION_ID))
+1753|     WHERE DIVISION_ID         = P_DIVISION_ID
+1754|--       AND DIVISION_ID         <> 'EE'
+1755|       AND PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
+1756|       AND PLAN_TYPE           = P_PLAN_TYPE
+1757|       AND SEQ                 = P_SEQ
+1758|       --AND (ORIGIN_FROM_DIVISION_ID IS NULL OR ORIGIN_TO_DIVISION_ID IS NULL)
+1759|     ;
+1760|
+1761|EXCEPTION
+1762|    WHEN OTHERS THEN
+1763|        /* 오류가 나면 이 프로시저가 바꾼 내용을 되돌리고 로그만 남긴 뒤 종료한다
+1764|           (오류를 상위로 전파하지 않는다) */
+1765|        IF DBMS_TRANSACTION.LOCAL_TRANSACTION_ID IS NOT NULL THEN
+1766|            ROLLBACK;
+1767|        END IF;
+1768|        V_LOG_TYPE    := 'ERROR';
+1769|        V_LOG_MESSAGE := SUBSTR('ERROR ' || SQLCODE || ': ' || SQLERRM || ' / ' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE, 1, 1000);
+1770|        V_EVENT_DATE  := SYSDATE;
+1771|        PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, V_EVENT_DATE);
+1772|
+1773|        /* 오류를 상위로 전파하지 않는 대신 OUT 으로 호출자에게 알린다 */
+1774|        O_RESULT_CODE := 'F';
+1775|        O_ERR_MESSAGE := V_LOG_MESSAGE;
+1776|END;

@@ -1,0 +1,43 @@
+CHILD 8 exec 1 last 2026-12-15 15:52:20
+SQL_ID  0w42xr0zndn37, child number 8
+-------------------------------------
+INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+) SELECT TE.DIVISION_ID , TE.COMPANY_ID , TE.SITE_ID , TE.PLANT_ID , 
+TE.FACTORY_ID , TE.LINE_ID , TE.ELECTRODE_TYPE , TE.OPERATION_ID , 
+'LA002' , TE.ITEM_ID , 0 , NULL , TE.MONTH , NULL , CASE WHEN 
+LV.ATTRIBUTE1 = 'DAILY CAPA' THEN TE.DAILY_CAPA WHEN LV.ATTRIBUTE1 = 
+'TACT TIME' THEN TE.TACT_TIME END FROM SCM_MST_TACT_TIME_SN TE , 
+GT_SCP0049_STD_ITEM_TACT I , SCM_SYS_LOOKUP_VALUE_SN LV WHERE 1 = 1 AND 
+TE.DIVISION_ID = I.DIVISION_ID AND TE.COMPANY_ID = I.COMPANY_ID AND 
+TE.SITE_ID = I.SITE_ID AND TE.PLANT_ID = I.PLANT_ID AND TE.FACTORY_ID = 
+I.FACTORY_ID AND TE.OPERATION_ID = I.OPERATION_ID AND TE.LINE_ID = 
+I.LINE_ID AND UPPER(TE.ELECTRODE_TYPE) = UPPER(I.ELECTRODE_TYPE) AND 
+TE.ITEM_ID = I.ITEM_ID AND TE.PLANT_ID = LV.SEGMENT2 AND 
+TE.OPERATION_ID = LV.SEGMENT3 AND LV.LOOKUP_TYPE_CODE = '
+ 
+Plan hash value: 1681637704
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT                         |                          |      1 |        |      0 |00:00:00.55 |   22831 |       |       |          |
+|   1 |  LOAD TABLE CONVENTIONAL                 | GT_SCP0049_LTY_NX        |      1 |        |      0 |00:00:00.55 |   22831 |       |       |          |
+|   2 |   UNION-ALL                              |                          |      1 |     74 |    123K|00:00:00.47 |   14368 |       |       |          |
+|   3 |    FILTER                                |                          |      1 |        |  61689 |00:00:00.22 |    7184 |       |       |          |
+|   4 |     HASH JOIN                            |                          |      1 |     37 |  61689 |00:00:00.22 |    7184 |    71M|  8666K|   84M (0)|
+|   5 |      HASH JOIN                           |                          |      1 |    157K|    351K|00:00:00.09 |    7057 |   962K|   962K| 1370K (0)|
+|   6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    338 |00:00:00.01 |      12 |       |       |          |
+|   7 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |    341 |00:00:00.01 |       5 |       |       |          |
+|   8 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|    352K|00:00:00.05 |    7045 |       |       |          |
+|   9 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   6654 |00:00:00.01 |     127 |       |       |          |
+|  10 |    FILTER                                |                          |      1 |        |  61689 |00:00:00.22 |    7184 |       |       |          |
+|  11 |     HASH JOIN                            |                          |      1 |     37 |  61689 |00:00:00.21 |    7184 |    71M|  8666K|   84M (0)|
+|  12 |      HASH JOIN                           |                          |      1 |    157K|    351K|00:00:00.08 |    7057 |   962K|   962K| 1372K (0)|
+|  13 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    338 |00:00:00.01 |      12 |       |       |          |
+|  14 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |    341 |00:00:00.01 |       5 |       |       |          |
+|  15 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|    352K|00:00:00.04 |    7045 |       |       |          |
+|  16 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   6654 |00:00:00.01 |     127 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ 

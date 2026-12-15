@@ -1,0 +1,98 @@
+SQL_ID  dxnshpzgjqn97, child number 0
+-------------------------------------
+/* TAG_c0 */  SELECT X.DIVISION_ID, X.COMPANY_ID, X.SITE_ID, 
+X.PLANT_ID, X.FACTORY_ID, X.LINE_ID, X.ELECTRODE_TYPE, X.OPERATION_ID   
+   , CASE WHEN G.N = 1 THEN 'LA002' WHEN X.ATTRIBUTE1 = 'TACT TIME' 
+THEN 'LA999' ELSE 'LA998' END      , X.ITEM_ID, 0, NULL, X.MONTH, NULL  
+    , CASE WHEN G.N = 1 THEN CASE WHEN X.ATTRIBUTE1 = 'DAILY CAPA' THEN 
+X.DAILY_CAPA WHEN X.ATTRIBUTE1 = 'TACT TIME' THEN X.TACT_TIME END       
+      ELSE CASE WHEN X.ATTRIBUTE1 = 'TACT TIME' THEN X.DAILY_CAPA WHEN 
+X.ATTRIBUTE1 = 'DAILY CAPA' THEN X.TACT_TIME END END   FROM ( SELECT 
+TE.DIVISION_ID, TE.COMPANY_ID, TE.SITE_ID, TE.PLANT_ID, TE.FACTORY_ID, 
+TE.LINE_ID, TE.ELECTRODE_TYPE, TE.OPERATION_ID, TE.ITEM_ID, TE.MONTH, 
+TE.DAILY_CAPA, TE.TACT_TIME, LV.ATTRIBUTE1 FROM SCM_MST_TACT_TIME_SN    
+ TE                  , GT_SCP0049_STD_ITEM_TACT I                  , 
+SCM_SYS_LOOKUP_VALUE_SN  LV             -- 2020/11/18, khj79            
+  WHERE 1 = 1                AND TE.DIVISION_ID    = I.DIVISION_ID      
+          AND TE.
+ 
+Plan hash value: 659666968
+ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                              | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                       |                          |      1 |        |  46074 |00:00:00.19 |    7128 |       |       |          |
+|   1 |  MERGE JOIN CARTESIAN                  |                          |      1 |      1 |  46074 |00:00:00.19 |    7128 |       |       |          |
+|*  2 |   HASH JOIN                            |                          |      1 |      1 |  23037 |00:00:00.18 |    7128 |    49M|  4734K|   59M (0)|
+|*  3 |    HASH JOIN                           |                          |      1 |   2389 |    351K|00:00:00.06 |    7057 |  1335K|  1335K| 1536K (0)|
+|*  4 |     TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      12 |       |       |          |
+|*  5 |      INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       5 |       |       |          |
+|*  6 |     TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|    352K|00:00:00.04 |    7045 |       |       |          |
+|   7 |    TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |      71 |       |       |          |
+|   8 |   BUFFER SORT                          |                          |  23037 |      2 |  46074 |00:00:00.01 |       0 |  2048 |  2048 | 2048  (0)|
+|   9 |    VIEW                                |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|  10 |     UNION-ALL                          |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|  11 |      FAST DUAL                         |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+|  12 |      FAST DUAL                         |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("TE"."DIVISION_ID"="I"."DIVISION_ID" AND "TE"."COMPANY_ID"="I"."COMPANY_ID" AND "TE"."SITE_ID"="I"."SITE_ID" AND 
+              "TE"."PLANT_ID"="I"."PLANT_ID" AND "TE"."FACTORY_ID"="I"."FACTORY_ID" AND "TE"."OPERATION_ID"="I"."OPERATION_ID" AND 
+              "TE"."LINE_ID"="I"."LINE_ID" AND UPPER("TE"."ELECTRODE_TYPE")=UPPER("I"."ELECTRODE_TYPE") AND "TE"."ITEM_ID"="I"."ITEM_ID")
+   3 - access("TE"."PLANT_ID"="LV"."SEGMENT2" AND "TE"."OPERATION_ID"="LV"."SEGMENT3")
+   4 - filter("LV"."ACTIVE_FLAG"='Y')
+   5 - access("LV"."LOOKUP_TYPE_CODE"='CAPA_UI_CAPA_DEFINIT' AND "LV"."SEGMENT1"='LA002')
+   6 - filter(("TE"."MONTH">='202612' AND "TE"."MONTH"<='202712'))
+ 
+SQL_ID  dxnshpzgjqn97, child number 1
+-------------------------------------
+/* TAG_c0 */  SELECT X.DIVISION_ID, X.COMPANY_ID, X.SITE_ID, 
+X.PLANT_ID, X.FACTORY_ID, X.LINE_ID, X.ELECTRODE_TYPE, X.OPERATION_ID   
+   , CASE WHEN G.N = 1 THEN 'LA002' WHEN X.ATTRIBUTE1 = 'TACT TIME' 
+THEN 'LA999' ELSE 'LA998' END      , X.ITEM_ID, 0, NULL, X.MONTH, NULL  
+    , CASE WHEN G.N = 1 THEN CASE WHEN X.ATTRIBUTE1 = 'DAILY CAPA' THEN 
+X.DAILY_CAPA WHEN X.ATTRIBUTE1 = 'TACT TIME' THEN X.TACT_TIME END       
+      ELSE CASE WHEN X.ATTRIBUTE1 = 'TACT TIME' THEN X.DAILY_CAPA WHEN 
+X.ATTRIBUTE1 = 'DAILY CAPA' THEN X.TACT_TIME END END   FROM ( SELECT 
+TE.DIVISION_ID, TE.COMPANY_ID, TE.SITE_ID, TE.PLANT_ID, TE.FACTORY_ID, 
+TE.LINE_ID, TE.ELECTRODE_TYPE, TE.OPERATION_ID, TE.ITEM_ID, TE.MONTH, 
+TE.DAILY_CAPA, TE.TACT_TIME, LV.ATTRIBUTE1 FROM SCM_MST_TACT_TIME_SN    
+ TE                  , GT_SCP0049_STD_ITEM_TACT I                  , 
+SCM_SYS_LOOKUP_VALUE_SN  LV             -- 2020/11/18, khj79            
+  WHERE 1 = 1                AND TE.DIVISION_ID    = I.DIVISION_ID      
+          AND TE.
+ 
+Plan hash value: 659666968
+ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                              | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                       |                          |      1 |        |    123K|00:00:00.23 |    7203 |       |       |          |
+|   1 |  MERGE JOIN CARTESIAN                  |                          |      1 |     73 |    123K|00:00:00.23 |    7203 |       |       |          |
+|*  2 |   HASH JOIN                            |                          |      1 |     37 |  61689 |00:00:00.19 |    7203 |    49M|  4734K|   59M (0)|
+|*  3 |    HASH JOIN                           |                          |      1 |    157K|    351K|00:00:00.06 |    7057 |  1335K|  1335K| 1523K (0)|
+|*  4 |     TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    338 |00:00:00.01 |      12 |       |       |          |
+|*  5 |      INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |    341 |00:00:00.01 |       5 |       |       |          |
+|*  6 |     TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|    352K|00:00:00.04 |    7045 |       |       |          |
+|   7 |    TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   6654 |00:00:00.01 |     146 |       |       |          |
+|   8 |   BUFFER SORT                          |                          |  61689 |      2 |    123K|00:00:00.02 |       0 |  2048 |  2048 | 2048  (0)|
+|   9 |    VIEW                                |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|  10 |     UNION-ALL                          |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|  11 |      FAST DUAL                         |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+|  12 |      FAST DUAL                         |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("TE"."DIVISION_ID"="I"."DIVISION_ID" AND "TE"."COMPANY_ID"="I"."COMPANY_ID" AND "TE"."SITE_ID"="I"."SITE_ID" AND 
+              "TE"."PLANT_ID"="I"."PLANT_ID" AND "TE"."FACTORY_ID"="I"."FACTORY_ID" AND "TE"."OPERATION_ID"="I"."OPERATION_ID" AND 
+              "TE"."LINE_ID"="I"."LINE_ID" AND UPPER("TE"."ELECTRODE_TYPE")=UPPER("I"."ELECTRODE_TYPE") AND "TE"."ITEM_ID"="I"."ITEM_ID")
+   3 - access("TE"."PLANT_ID"="LV"."SEGMENT2" AND "TE"."OPERATION_ID"="LV"."SEGMENT3")
+   4 - filter("LV"."ACTIVE_FLAG"='Y')
+   5 - access("LV"."LOOKUP_TYPE_CODE"='CAPA_UI_CAPA_DEFINIT' AND "LV"."SEGMENT1"='LA002')
+   6 - filter(("TE"."MONTH">='202612' AND "TE"."MONTH"<='202712'))
+ 

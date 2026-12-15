@@ -1,0 +1,71 @@
+(node:66100) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS 2건 같이 반영 완료 
+PASS AI 편집이 겹쳐 돎(늦은 시작 < 이른 끝) 
+PASS 게이트 = 반영 전 1회 + 반영 뒤 1회 
+PASS 묶음 게이트 propId = 묶음 안 id 목록(개선안 20261209162457_SELF) 
+PASS 설치 폴더 복사, CHANGELOG 절 2개, 실행 기록 파일 따로 
+PASS 대상 밖 변경에 같이 돈 안의 파일이 섞이지 않음 
+PASS 요청 글에 같이 도는 안과 전체 시험 금지 
+PASS 게이트 어긋남 = 둘 다 대기로, 1건씩 표시, 실패로 세지 않음 
+PASS 편집 되돌림(저장소, 설치본은 앞 반영 값 그대로) 
+PASS 되돌린 안을 1건씩 다시 = 반영 
+PASS 단건 게이트 propId = 그 안 id 1개(다른 안이 반영 중이어도) 
+PASS 고치지 못한 안만 대기, 나머지 반영 
+PASS 자리를 놓음 
+PASS 1건이면 병렬 아님 
+PASS 표본 1 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영 
+PASS 표본 2 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영 
+PASS 표본 3 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영 
+PASS 표본 4 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영 
+PASS 반영 안 됨(applied false), selfRepairEnabled true = 진단 아님, 대기, 1건씩, 묶음의 다른 안은 반영 
+PASS 결과 없는 항목만(v2~v6), 실패 0건, selfRepairEnabled true = 진단 아님, 대기, 1건씩, 묶음의 다른 안은 반영 
+PASS 검증 항목 실패, selfRepairEnabled false = 종전대로 대기, 1건씩 
+PASS 사람 승인 안 2건, 게이트 어긋남 = 대기, approvedWait.by '사용자'와 why(게이트 사유) 남음 
+PASS 자동 승인 안 2건, 게이트 어긋남 = 대기, approvedWait 없음 
+PASS 병렬 되돌림 ① 서버 꺼짐 글 = wave true, na 환경 대기, 준비 확인 cannot 환경 대기 
+PASS 병렬 되돌림 ② 바뀐 파일 0건, resolved_by 있음 = na 변경 없음, 준비 확인 cannot 
+PASS 병렬 되돌림 ③ 글에만 '코드 변경 없음'(resolved_by 없음) = wave, na 칸 없음, 막히지 않음 
+PASS 병렬 되돌림 ④ '늘어 반영하지 않음' 글 = wave, na 칸 없음, 막히지 않음 
+PASS 병렬 되돌림 ⑤ ① 뒤에 환경 문제로 다시 시도 판단 = 막히지 않음 
+PASS 병렬 되돌림 ⑥ ① 이력의 applyFailKind = kind 빈 값(U21 이 세지 않음) 
+PASS 확인 완료 ① 병렬: AI 가 쓴 파일 없음, 다른 파일 변경 있음, id 2개, 9번째 앞선 반영 = 대체, 실패 기록 없음, 묶음의 다른 안은 반영 
+PASS 확인 완료 ② 보관한 추가 항목 1건 등록 
+PASS 확인 완료 ③ 1건 반영도 같음 
+PASS 확인 완료 ④ AI 가 대상 파일을 고쳤으면 대체하지 않음, 편집 되돌림 
+PASS 확인 완료 ⑤ 앞선 반영 목록에 없는 id = 종전대로 진단으로 
+PASS 확인 완료 ⑥ 반영 지시문의 앞선 반영 줄은 8건까지 
+PASS 겹치는 대상(대소문자 무시) 제외, 기록 문서는 겹침 아님 
+PASS 선후 관계가 있으면 제외, 앞 항목이 끝나면 포함 
+PASS 되돌려진 안 = 1건씩, 반영 경로 파일 = 단독 아님(묶음에 1건), .claude, nscm-, AsisFacts = 단독 
+PASS 공용 파일 안 2건 + 일반 2건 = 묶음 c1, n1, n2(공용 1건) 
+PASS 묶음 차례 = c1 묶음 뒤 c2 
+PASS 적게 묶인 사유 = 공용 파일 안은 묶음에 1건 
+PASS 진행 중 공용 안 1건 + 더하기 = 공용 안 빼고 일반 안만 더함 
+PASS coreClash = 공용 안끼리만 
+PASS 직접 대상과 자동 추가 시험이 겹침 = 묶음 1건(순서 무관) 
+PASS 자동 추가 시험끼리만 겹침 = 묶음 2건 
+PASS 적게 묶인 사유: 직접 대상과 자동 추가 시험 겹침만 대상 파일 겹침 
+PASS 더하기: 진행 중, 먼저 종료한 안과 같은 기준 
+PASS 플랜에 선후 관계가 없으면 순차 
+PASS 적게 묶인 사유(R318): 대상 파일 겹침, 선후 관계, 사유 없음 
+PASS 전체 차례 = 빠짐 없이 한 번씩 
+PASS 진행 방식 저장: 기본 순차, 2~10만 
+PASS 겹치지 않는 12건 = 10건과 2건 
+PASS 되돌려진 10건 = 5건 이하 묶음, 빠짐 없음 
+PASS 4건 묶음 게이트 어긋남 = 관련된 3건 되돌림, 2건 이하 묶음으로 다시 
+PASS 4건 묶음 게이트 어긋남 = 관련 없는 d 는 반영 완료 유지 
+PASS 순차 = 1건만 진행 
+PASS 10건 선택 = 끝을 기다리지 않고 3건을 더함 
+PASS 카드에 보일 처리 결과 
+PASS 더한 안까지 4건 반영, 게이트 = 반영 전 1회 + 반영 뒤 1회 
+PASS 자리를 놓음, 열린 묶음 없음 
+PASS 더한 안이 게이트에서 어긋남 = 둘 다 되돌려 대기 
+PASS 게이트 중 순차 선택 = 1건만 반영, 3건 대기(실패로 세지 않음) 
+PASS 1건 실패 = 종전 처리(반영 실패) 
+PASS 쉬는 중 선택 = 바로 시작 
+PASS 단독 항목 반영 중 = 저장하고 사유를 알림 
+PASS waveMax 5 행 = 되돌려져 5건 이하 묶음 사유 
+PASS 여유 메모리가 사용자 몫 바로 위 = 1건(종전 최소 3건) 
+PASS 여유 메모리 20000MB = 1 + (20000-6144)/600 = 24건 
+ALL PASS

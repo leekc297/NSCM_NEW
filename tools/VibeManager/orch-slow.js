@@ -29,17 +29,17 @@ const active = p => !!p && /^(approved|applying)$/.test(p.status) && Number(p.au
 //   개선안 파일에 두지 않음: 반영 중에는 orch-improve 가 자기 사본으로 개선안 파일을 다시 써서 감시 기록이 지워짐
 const stF = () => path.join(P().vibeDir || '.vibe', 'orch', 'batch_slow_state.json');
 function readSt() { try { const v = JSON.parse(fs.readFileSync(stF(), 'utf8')); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
-function writeSt(v) { try { fs.mkdirSync(path.dirname(stF()), { recursive: true }); fs.writeFileSync(stF(), JSON.stringify(v, null, 1)); } catch (e) { errlog.note('orch-slow', 'writeSt', e); } }
+function writeSt(v) { try { fs.mkdirSync(path.dirname(stF()), { recursive: true }); require('./fs-retry').writeFileAtomic(stF(), JSON.stringify(v, null, 1), 'utf8'); } catch (e) { errlog.note('orch-slow', 'writeSt', e); } }
 /** 이 항목의 반영 시도 시간 합(초). 지금 시도 중이면 지금까지 포함 */
 function spentSec(p, now, rec) { if (!p) return 0; const r = rec || readSt()[p.id] || {}; const base = Number(r.spent) || 0; return base + (active(p) && r.counted !== Number(p.autoMs) ? Math.max(0, ((now || Date.now()) - Number(p.autoMs)) / 1000) : 0); }
 
 function writeList(a) {
-  try { fs.mkdirSync(path.dirname(listF()), { recursive: true }); fs.writeFileSync(listF(), JSON.stringify(a, null, 1)); } catch (e) { errlog.note('orch-slow', 'writeList', e); }
+  try { fs.mkdirSync(path.dirname(listF()), { recursive: true }); require('./fs-retry').writeFileAtomic(listF(), JSON.stringify(a, null, 1), 'utf8'); } catch (e) { errlog.note('orch-slow', 'writeList', e); }
   const rows = a.filter(r => !r.released);
   const md = ['# BATCH JOB 시간 초과 보류 목록', '', `기준 ${Math.round(limitSec() / 60)}분(orch.batchSlowMin). 반영 시도 시간 합이 기준을 넘은 항목과 그 항목을 앞 차례로 둔 항목. ${Math.round(skipSec() / 60)}분(orch.batchSkipMin) 넘은 항목은 SKIP 으로 표시. BATCH JOB 마무리 뒤 따로 보완함.`, '되돌리기: node tools/VibeManager/scripts/batch_slow.js release <id|all>', '',
     '| 보류 시각 | 안 | 반영 시도 시간 | 구분 | BATCH JOB | 제목 |', '|---|---|---|---|---|---|',
     ...rows.map(r => `| ${r.at} | ${r.id} | ${r.sec ? mm(r.sec) : '-'} | ${r.kind === 'dep' ? `앞 차례 ${r.dep} 보류` : KIND_KO[r.kind] || r.kind} | ${r.batch || '-'} | ${String(r.title || '').replace(/\|/g, '/').slice(0, 120)} |`), ''];
-  try { fs.writeFileSync(mdF(), md.join('\n')); } catch (e) { errlog.note('orch-slow', 'writeMd', e); }
+  try { require('./fs-retry').writeFileAtomic(mdF(), md.join('\n'), 'utf8'); } catch (e) { errlog.note('orch-slow', 'writeMd', e); }
 }
 /** 보류. kind 'slow' | 'dep' */
 function park(imp, id, kind, sec, why, st, dep) {

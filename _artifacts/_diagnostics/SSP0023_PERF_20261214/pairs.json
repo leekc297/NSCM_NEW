@@ -1,0 +1,242 @@
+[
+ [
+  17639,
+  "        V_EXEC                  CLOB;\n",
+  "        V_EXEC                  CLOB;\n        V_MODEL_ITEM            T_STR_TAB := T_STR_TAB();\n",
+  "모델 본 조회 선언"
+ ],
+ [
+  17677,
+  "    BEGIN\n\n        V_FROM_YYYYMMDD := REPLACE(",
+  "    BEGIN\n\n        /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023MODEL] 모델 조건에 맞는 품목 목록은 품목마다 다시 구하지 않고 1번만 구함 */\n        IF TRIM(P_MODEL_ID) IS NOT NULL AND UPPER(TRIM(P_MODEL_ID)) <> 'ALL' THEN\n            SELECT COLUMN_VALUE\n              BULK COLLECT INTO V_MODEL_ITEM\n              FROM TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''));\n        END IF;\n\n        V_FROM_YYYYMMDD := REPLACE(",
+  "모델 본 조회 목록"
+ ],
+ [
+  22044,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  24708,
+  "            SELECT XA.DIVISION_ID\n                 , XA.PLANT_ID\n",
+  "            /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023SITEM] 사이트 품목 뷰를 갈래마다 읽지 않고 문장에서 1번만 읽음 */\n            WITH SITEM AS\n                 (SELECT SV.DIVISION_ID\n                       , SV.COMPANY_ID\n                       , SV.SCM_SITE_ID\n                       , SV.ITEM_ID\n                       , SV.ITEM_ID_NICK_NAME\n                       , SV.ELECTRODE_TYPE\n                       , SV.ELECTRODE_POST_OPER_LT\n                       , SV.CONVERT_TO_PCM\n                       , SV.CONVERT_TO_CELL\n                    FROM SSP_MST_SITE_ITEM_EE_V SV\n                   WHERE SV.DIVISION_ID = P_DIVISION_ID\n                     AND SV.ITEM_ID IN (SELECT SP.ITEM_ID\n                                          FROM GT_0023_PLAN_ITEM SP))\n            SELECT XA.DIVISION_ID\n                 , XA.PLANT_ID\n",
+  "본 조회 WITH"
+ ],
+ [
+  26661,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  28357,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  30690,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  32708,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  34744,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  36676,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  41384,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  43101,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  46498,
+  "                                       AND XB.ETA_DATE >= P_PLAN_START_YYYYMMDD\n                                       AND XB.ETA_DATE <= V_PLAN_END_YYYYMMDD) B\n",
+  "                                       AND XB.ETA_DATE >= P_PLAN_START_YYYYMMDD\n                                       AND XB.ETA_DATE <= V_PLAN_END_YYYYMMDD\n                                       /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023CONFIRM] 품목마다 인덱스를 다시 읽지 않고 1번 읽어 조회 품목의 행 위치를 먼저 구함 */\n                                       AND XB.ROWID IN (SELECT SK.RID\n                                                          FROM (SELECT SC.ROWID  AS RID\n                                                                     , SC.TO_SITE\n                                                                     , SC.ITEM_ID\n                                                                  FROM SSP_ANL_SHIP_CONFIRM SC\n                                                                 WHERE SC.DIVISION_ID IN (SELECT SD.SEGMENT1\n                                                                                            FROM SCM_ADM_LOOKUP_MASTER_DETAIL SD\n                                                                                           WHERE SD.LOOKUP_TYPE = 'ELECTRODE_ASSY_PLANT_MAPPING'\n                                                                                             AND SD.SEGMENT3 = P_DIVISION_ID)\n                                                                   AND ROWNUM >= 1) SK\n                                                         WHERE SK.ITEM_ID IN (SELECT SP.ITEM_ID\n                                                                                FROM GT_0023_PLAN_ITEM SP)\n                                                           AND SK.TO_SITE IN (SELECT SD.ATTRIBUTE1\n                                                                                FROM SCM_ADM_LOOKUP_MASTER_DETAIL SD\n                                                                               WHERE SD.LOOKUP_TYPE = 'ELECTRODE_ASSY_PLANT_MAPPING'\n                                                                                 AND SD.SEGMENT3 = P_DIVISION_ID))) B\n",
+  "출하확정 ROWID"
+ ],
+ [
+  46692,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  48265,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  52022,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  54038,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  57757,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  59472,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  61618,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  63384,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  65509,
+  ", SSP_MST_SITE_ITEM_EE_V C\n",
+  ", SITEM C\n",
+  "본 조회 뷰"
+ ],
+ [
+  67496,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  81214,
+  "                      FROM GT_0023_ROWDATA XA\n                         , (SELECT BASIS_YYYYMMDD AS YYYYMMDD\n",
+  "                      /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023INV] 날짜를 곱하기 전에 품목 키 중복을 먼저 없앰 */\n                      FROM (SELECT DISTINCT SR.COMPANY_ID\n                                 , SR.DIVISION_ID\n                                 , SR.PLANT_ID\n                                 , SR.SCM_SITE_ID\n                                 , SR.ELECTRODE_POST_OPER_LT\n                                 , SR.ELECTRODE_TYPE\n                                 , SR.MODEL_ID\n                                 , SR.ITEM_ID\n                              FROM GT_0023_ROWDATA SR\n                             WHERE SR.COMPANY_ID = P_COMPANY_ID\n                               AND ROWNUM >= 1) XA\n                         , (SELECT BASIS_YYYYMMDD AS YYYYMMDD\n",
+  "재고 날짜 틀"
+ ],
+ [
+  98082,
+  "                      FROM GT_0023_ROWDATA XA\n                         , (SELECT BASIS_YYYYMMDD AS YYYYMMDD\n",
+  "                      /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023INV] 날짜를 곱하기 전에 품목 키 중복을 먼저 없앰 */\n                      FROM (SELECT DISTINCT SR.COMPANY_ID\n                                 , SR.DIVISION_ID\n                                 , SR.PLANT_ID\n                                 , SR.SCM_SITE_ID\n                                 , SR.ELECTRODE_POST_OPER_LT\n                                 , SR.ELECTRODE_TYPE\n                                 , SR.MODEL_ID\n                                 , SR.ITEM_ID\n                              FROM GT_0023_ROWDATA SR\n                             WHERE SR.COMPANY_ID = P_COMPANY_ID\n                               AND ROWNUM >= 1) XA\n                         , (SELECT BASIS_YYYYMMDD AS YYYYMMDD\n",
+  "재고 날짜 틀"
+ ],
+ [
+  107878,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 본 조회 조건"
+ ],
+ [
+  112278,
+  "                          FROM GT_0023_ROWDATA A\n",
+  "                          /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023RES] 측정값을 곱하기 전에 품목, 날짜 중복을 먼저 없앰 */\n                          FROM (SELECT DISTINCT SR.DIVISION_ID\n                                     , SR.PLANT_ID\n                                     , SR.SCM_SITE_ID\n                                     , SR.ELECTRODE_POST_OPER_LT\n                                     , SR.ELECTRODE_TYPE\n                                     , SR.MODEL_ID\n                                     , SR.ITEM_ID\n                                     , SR.YYYYMMDD\n                                  FROM GT_0023_ROWDATA SR\n                                 WHERE ROWNUM >= 1) A\n",
+  "결과 품목 틀"
+ ],
+ [
+  133326,
+  "        V_APP_TYPE              VARCHAR2(8) := 'SSP';\n",
+  "        V_APP_TYPE              VARCHAR2(8) := 'SSP';\n        V_MODEL_ITEM            T_STR_TAB := T_STR_TAB();\n",
+  "모델 상세 선언"
+ ],
+ [
+  133380,
+  "    BEGIN\n\n        IF P_REAL_FLAG = 'Y' THEN\n",
+  "    BEGIN\n\n        /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023MODEL] 모델 조건에 맞는 품목 목록은 품목마다 다시 구하지 않고 1번만 구함 */\n        IF TRIM(P_MODEL_ID) IS NOT NULL AND UPPER(TRIM(P_MODEL_ID)) <> 'ALL' THEN\n            SELECT COLUMN_VALUE\n              BULK COLLECT INTO V_MODEL_ITEM\n              FROM TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''));\n        END IF;\n\n        IF P_REAL_FLAG = 'Y' THEN\n",
+  "모델 상세 목록"
+ ],
+ [
+  133426,
+  "            OPEN O_RC1 FOR\n                SELECT A.DIVISION_ID\n",
+  "            OPEN O_RC1 FOR\n                /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023DTL] 출하계획 표를 요청 행마다 다시 읽지 않고 1번만 읽음. 사이트 품목 뷰도 1번만 읽음 */\n                WITH SPLAN AS\n                     (SELECT SA.DIVISION_ID\n                           , SA.SCM_SITE_ID\n                           , SA.ITEM_ID\n                           , SA.YYYYMMDD\n                           , SA.QTY\n                        FROM SSP_ANL_SHIP_PLAN_EE SA\n                       WHERE SA.PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD\n                         AND SA.DIVISION_ID = P_DIVISION_ID\n                         AND SA.MEASURE = 'P_SHIP_PLAN_SIMU_ETD')\n                   , SITEM AS\n                     (SELECT SV.*\n                        FROM SSP_MST_SITE_ITEM_EE_V SV\n                       WHERE SV.DIVISION_ID = P_DIVISION_ID)\n                SELECT A.DIVISION_ID\n",
+  "상세 WITH"
+ ],
+ [
+  144264,
+  ", SSP_MST_SITE_ITEM_EE_V XB\n",
+  ", SITEM XB\n",
+  "상세 뷰"
+ ],
+ [
+  144321,
+  ", SSP_ANL_SHIP_PLAN_EE XC\n",
+  ", SPLAN XC\n",
+  "상세 계획"
+ ],
+ [
+  144526,
+  "                           AND XC.MEASURE(+) = 'P_SHIP_PLAN_SIMU_ETD'\n                           AND XC.PLAN_START_YYYYMMDD(+) = P_PLAN_START_YYYYMMDD\n",
+  "",
+  "상세 계획"
+ ],
+ [
+  147359,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 상세 조건"
+ ],
+ [
+  156278,
+  ", SSP_MST_SITE_ITEM_EE_V XC\n",
+  ", SITEM XC\n",
+  "상세 뷰"
+ ],
+ [
+  156343,
+  ", SSP_ANL_SHIP_PLAN_EE XD\n",
+  ", SPLAN XD\n",
+  "상세 계획"
+ ],
+ [
+  156714,
+  "                                   AND XD.MEASURE(+) = 'P_SHIP_PLAN_SIMU_ETD'\n                                   AND XD.PLAN_START_YYYYMMDD(+) = P_PLAN_START_YYYYMMDD\n",
+  "",
+  "상세 계획"
+ ],
+ [
+  159764,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 상세 조건"
+ ],
+ [
+  162043,
+  "                                 WHERE SA.VALID_YN = 'Y') IA\n",
+  "                                 WHERE SA.VALID_YN = 'Y'\n                                   /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0023DTL] 변경요청 표 전체를 읽지 않고 인덱스에서 조회 기간 확정 건의 행 위치를 먼저 구함 */\n                                   AND SA.ROWID IN (SELECT SK.RID\n                                                      FROM (SELECT SB.ROWID  AS RID\n                                                                 , SB.CONFIRM_ID\n                                                              FROM SSP_ANL_SHIP_CONFIRM_CHG_REQ_DE SB\n                                                             WHERE ROWNUM >= 1) SK\n                                                     WHERE SK.CONFIRM_ID IN (SELECT SC.CONFIRM_ID\n                                                                               FROM SSP_ANL_SHIP_CONFIRM SC\n                                                                              WHERE SC.DIVISION_ID = P_DIVISION_ID\n                                                                                AND SC.YYYYMMDD >= REPLACE(P_FROM_YYYYMMDD, '-', '')\n                                                                                AND SC.YYYYMMDD <= CASE WHEN P_DBL_FLAG = 'Y' THEN REPLACE(P_FROM_YYYYMMDD, '-', '')\n                                                                                                        ELSE REPLACE(P_TO_YYYYMMDD, '-', '') END\n                                                                             UNION ALL\n                                                                             SELECT '-'\n                                                                               FROM DUAL))) IA\n",
+  "변경요청"
+ ],
+ [
+  173711,
+  "TABLE(FN_GET_ITEM_LIKE_CONDITION(P_MODEL_ID, ''))",
+  "TABLE(V_MODEL_ITEM)",
+  "모델 상세 조건"
+ ]
+]

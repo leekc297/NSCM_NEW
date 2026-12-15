@@ -1,0 +1,56 @@
+SQL_ID  16j8a1b97jqku, child number 2
+-------------------------------------
+SELECT IA.ITEM_ID , IA.NICK_NAME , SUM(IA.OQC_INSP_REQUEST) AS 
+OQC_INSP_REQUEST , SUM(IA.BEFORE_OQC) AS BEFORE_OQC , SUM(IA.OQC_NG) AS 
+OQC_NG , SUM(IA.QMS_MES_HOLD) AS QMS_MES_HOLD , SUM(IA.OQC_COMPLETE) AS 
+OQC_COMPLETE , SUM(NVL(IA.TOTAL, 0)) AS TOTAL , (SUM(NVL(IA.TOTAL, 0)) 
+- SUM(IA.OQC_NG) - SUM(IA.QMS_MES_HOLD)) AS AVAILABLE_STOCK FROM 
+(SELECT A.ATTRIBUTE5 AS ITEM_ID , A.PRJT_NAME AS NICK_NAME , CASE WHEN 
+A.AVAILABLE_YN = 'N' AND A.OQC_INSP_RESULT = 'Inspection Request' THEN 
+SUM(NVL(A.LOT_QTY, 0)) ELSE 0 END AS OQC_INSP_REQUEST , CASE WHEN 
+A.AVAILABLE_YN = 'N' AND A.OQC_INSP_RESULT IS NULL THEN 
+SUM(NVL(A.LOT_QTY, 0)) ELSE 0 END AS BEFORE_OQC , CASE WHEN 
+A.AVAILABLE_YN = 'N' AND A.OQC_INSP_RESULT = 'N' THEN 
+SUM(NVL(A.LOT_QTY, 0)) ELSE 0 END AS OQC_NG , CASE WHEN A.AVAILABLE_YN 
+= 'N' AND (A.QMS_HOLD_YN = 'Y' OR A.MES_HOLD_YN = 'Y') THEN 
+SUM(NVL(A.LOT_QTY, 0)) ELSE 0 END AS QMS_MES_HOLD , CASE WHEN 
+A.AVAILABLE_YN = 'Y' THEN SUM(NVL(A.LOT_QTY, 0)) ELSE 0 END AS 
+OQC_COMPLETE , SUM(NVL(
+ 
+Plan hash value: 2792448763
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                  | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                           |                          |      1 |        |     92 |00:00:00.08 |   42888 |       |       |          |
+|   1 |  HASH GROUP BY                             |                          |      1 |      1 |     92 |00:00:00.08 |   42888 |   777K|   777K| 1485K (0)|
+|   2 |   VIEW                                     |                          |      1 |      1 |    169 |00:00:00.08 |   42888 |       |       |          |
+|   3 |    HASH GROUP BY                           |                          |      1 |      1 |    169 |00:00:00.08 |   42888 |   861K|   861K| 1512K (0)|
+|*  4 |     FILTER                                 |                          |      1 |        |  38832 |00:00:00.07 |   42888 |       |       |          |
+|   5 |      NESTED LOOPS OUTER                    |                          |      1 |      8 |  38832 |00:00:00.07 |   42888 |       |       |          |
+|   6 |       NESTED LOOPS                         |                          |      1 |      8 |  38832 |00:00:00.02 |    3434 |       |       |          |
+|   7 |        VIEW                                | VW_NSO_1                 |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|   8 |         HASH UNIQUE                        |                          |      1 |      1 |      2 |00:00:00.01 |       0 |  1558K|  1558K|          |
+|*  9 |          COUNT STOPKEY                     |                          |      1 |        |      2 |00:00:00.01 |       0 |       |       |          |
+|  10 |           COLLECTION ITERATOR PICKLER FETCH|                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|  11 |        TABLE ACCESS BY INDEX ROWID BATCHED | SSP_DNM_GMES_STOCK_81_82 |      2 |      8 |  38832 |00:00:00.02 |    3434 |       |       |          |
+|* 12 |         INDEX RANGE SCAN                   | PK_SSP_DNM_GMES_STOCK_8X |      2 |      8 |  38832 |00:00:00.01 |     674 |       |       |          |
+|  13 |       TABLE ACCESS BY INDEX ROWID          | SCP_MST_FINAL_ITEM       |  38832 |      1 |  38832 |00:00:00.04 |   39454 |       |       |          |
+|* 14 |        INDEX UNIQUE SCAN                   | PK_SCP_MST_FINAL_ITEM    |  38832 |      1 |  38832 |00:00:00.02 |     622 |       |       |          |
+|* 15 |      COLLECTION ITERATOR PICKLER FETCH     | STRING_SPLIT             |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 16 |      COLLECTION ITERATOR PICKLER FETCH     |                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 17 |      COLLECTION ITERATOR PICKLER FETCH     | STRING_SPLIT             |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   4 - filter(((TRIM(:B3) IS NULL OR  IS NOT NULL) AND (TRIM(:B2) IS NULL OR UPPER(TRIM(:B2))='ALL' OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR  IS 
+              NOT NULL)))
+   9 - filter(ROWNUM<=100)
+  12 - access("A"."DIVISION_ID"=:B6 AND "A"."COMPANY_ID"=:B5 AND "A"."FROM_SITE"="COLUMN_VALUE" AND "A"."YYYYMMDD"=:B4)
+  14 - access("B"."DIVISION_ID"=:B6 AND "B"."ITEM_ID"="A"."ITEM_ID")
+  15 - filter(VALUE(KOKBF$)=:B1)
+  16 - filter(VALUE(KOKBF$)=:B1)
+  17 - filter(VALUE(KOKBF$)=:B1)
+ 

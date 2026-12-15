@@ -16,7 +16,7 @@
 import type { FlexGrid } from '@mescius/wijmo.grid';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
-import { parseComboFilterBindings } from '@foundation/utils';
+import { filterComboRowsByRowItem, parseComboFilterBindings } from '@foundation/utils';
 
 import { toText } from './call-proc';
 
@@ -103,16 +103,25 @@ export const attachComboCascadeAutoFill = <T>({
           return;
         }
 
+        // 표시명 → 코드는 그 행으로 좁힌 콤보 행에서 먼저 찾는다. dataMap.getKeyValue 는 컬럼 전체
+        //   목록에서 같은 이름의 첫 코드를 주므로, 상위 값만 다르고 이름이 같은 코드(파우치/각형
+        //   AZS_DNC)가 있으면 다른 상위의 코드가 들어간다. 좁힌 행에 없을 때만 getKeyValue 로 내려간다.
+        const scopedRows = filterComboRowsByRowItem(
+          (dataMap.collectionView?.items ?? []) as never,
+          getColumns().find(column => column.colNm === dependent)?.attribute2,
+          row as never
+        ) as { CODE?: unknown; NAME?: unknown }[];
+        const codeOfName = (name: string): unknown => {
+          const scoped = scopedRows.find(item => toText(item.NAME) === name);
+          return scoped ? scoped.CODE : dataMap.getKeyValue(name);
+        };
+
         const current = readCell(row, dependent);
         // 현재 값이 새 후보에 아직 유효하면 그대로 둔다 (표시명 후보 ↔ 코드 값 비교).
-        if (
-          current !== '' &&
-          candidates.some(name => toText(dataMap.getKeyValue(name)) === current)
-        )
-          return;
+        if (current !== '' && candidates.some(name => toText(codeOfName(name)) === current)) return;
 
         const firstName = toText(candidates[0]);
-        const nextValue = toText(dataMap.getKeyValue(firstName) ?? firstName);
+        const nextValue = toText(codeOfName(firstName) ?? firstName);
         if (nextValue === '' || nextValue === current) return;
 
         getEditTracker()?.storeChange(
@@ -121,7 +130,9 @@ export const attachComboCascadeAutoFill = <T>({
           current as never,
           nextValue as never
         );
-        (row as Record<string, unknown>)[dependent] = nextValue;
+        if (dependent !== 'END_CUSTOMER' && dependent !== 'SOP_PLANT_ID') {
+          (row as Record<string, unknown>)[dependent] = nextValue;
+        }
         grid.invalidate();
 
         cascadeFrom(row, dependent, visited);

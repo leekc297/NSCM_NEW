@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T15:24:46+09:00",
+  "end": "2026-12-15T15:36:16+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "클라우드에 인덱스가 있더라도 인덱스를 수행하지 않도록 하면 되지 않나요? 만들어진 인덱스의 경우 다른 케이스에 사용될 소지가 있으므로, 조회 속도 개선 시 만들어진 인덱스를 삭제하지 않고, 인덱스를 타지 않도록만 보완해서 클라우드에서 조회해보면 좋을 것 같습니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T15-24-46_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

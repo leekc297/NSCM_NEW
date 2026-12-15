@@ -1,0 +1,148 @@
+ASIS ('ZIOUI1', '2026-12-14 17:45:01')
+품목 ('ACEF1090I-A1-700', 'E90B')
+ASIS PK81SITE #1 CALL 0.43s FETCH 0.03s TOTAL 0.46s RC1=8/2f67b8e8bf RC2=1/b1d7beb261
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=437 gets=11271 disk=0
+ASIS PK81SITE #2 CALL 0.42s FETCH 0.03s TOTAL 0.45s RC1=8/2f67b8e8bf RC2=1/b1d7beb261
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=437 gets=11266 disk=0
+ASIS CE81TEAM #1 CALL 0.27s FETCH 0.03s TOTAL 0.30s RC1=0/1c101052cf RC2=1/b1d7beb261
+ASIS CE81TEAM #2 CALL 0.24s FETCH 0.03s TOTAL 0.28s RC1=0/1c101052cf RC2=1/b1d7beb261
+ASIS PK81 #1 CALL 0.48s FETCH 0.10s TOTAL 0.59s RC1=434/8317cb131c RC2=1/b1d7beb261
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=294 gets=11239 disk=0
+ASIS PK81 #2 CALL 0.49s FETCH 0.12s TOTAL 0.61s RC1=434/8317cb131c RC2=1/b1d7beb261
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=294 gets=11239 disk=0
+ASIS PK82 #1 CALL 0.39s FETCH 0.12s TOTAL 0.51s RC1=605/39b53aab05 RC2=1/b1d7beb261
+ASIS PK82 #2 CALL 0.39s FETCH 0.12s TOTAL 0.51s RC1=605/39b53aab05 RC2=1/b1d7beb261
+ASIS CE81 #1 CALL 0.23s FETCH 0.04s TOTAL 0.27s RC1=90/6a08f97527 RC2=1/b1d7beb261
+ASIS CE81 #2 CALL 0.23s FETCH 0.04s TOTAL 0.27s RC1=90/6a08f97527 RC2=1/b1d7beb261
+ASIS CE82 #1 CALL 0.24s FETCH 0.03s TOTAL 0.26s RC1=10/664cd80ba4 RC2=1/b1d7beb261
+ASIS CE82 #2 CALL 0.24s FETCH 0.03s TOTAL 0.26s RC1=10/664cd80ba4 RC2=1/b1d7beb261
+ASIS CE40 #1 CALL 0.27s FETCH 0.09s TOTAL 0.36s RC1=398/498fac8209 RC2=1/b1d7beb261
+ASIS CE40 #2 CALL 0.27s FETCH 0.09s TOTAL 0.36s RC1=398/498fac8209 RC2=1/b1d7beb261
+ASIS PKHM #1 CALL 0.06s FETCH 0.02s TOTAL 0.08s RC1=0/c112c65e8e RC2=1/b1d7beb261
+ASIS PKHM #2 CALL 0.05s FETCH 0.02s TOTAL 0.07s RC1=0/c112c65e8e RC2=1/b1d7beb261
+ASIS PK81_1203 #1 CALL 0.55s FETCH 0.12s TOTAL 0.67s RC1=464/fe03c758fe RC2=1/b1d7beb261
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=422 gets=11266 disk=0
+ASIS PK81_1203 #2 CALL 0.63s FETCH 0.22s TOTAL 0.85s RC1=464/fe03c758fe RC2=1/b1d7beb261
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=422 gets=11266 disk=0
+ASIS PK82_1203 #1 CALL 0.48s FETCH 0.15s TOTAL 0.63s RC1=824/02aa523cc7 RC2=1/b1d7beb261
+ASIS PK82_1203 #2 CALL 0.47s FETCH 0.15s TOTAL 0.62s RC1=824/02aa523cc7 RC2=1/b1d7beb261
+ASIS PK81W #1 CALL 1.45s FETCH 0.70s TOTAL 2.15s RC1=448/a10c77be61 RC2=1/b1d7beb261
+      0.12s L1782 8vws6ka1b2ydz phv=806282765 ex=1 rows=53370 gets=5549 disk=0
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=349 gets=11253 disk=0
+ASIS PK81W #2 CALL 1.46s FETCH 0.69s TOTAL 2.15s RC1=448/a10c77be61 RC2=1/b1d7beb261
+      0.12s L1782 8vws6ka1b2ydz phv=806282765 ex=1 rows=53370 gets=6499 disk=0
+      0.09s L953 a8rhw6az96008 phv=1627585906 ex=1 rows=349 gets=11253 disk=0
+ASIS PK82W #1 CALL 1.27s FETCH 0.85s TOTAL 2.12s RC1=662/b9438df07c RC2=1/b1d7beb261
+      0.15s L1782 8vws6ka1b2ydz phv=806282765 ex=1 rows=66342 gets=7948 disk=0
+ASIS PK82W #2 CALL 1.27s FETCH 0.85s TOTAL 2.13s RC1=662/b9438df07c RC2=1/b1d7beb261
+      0.15s L1782 8vws6ka1b2ydz phv=806282765 ex=1 rows=66342 gets=8251 disk=0
+NEW ('ZIOUI1', '2026-12-14 17:45:45')
+품목 ('ACEF1090I-A1-700', 'E90B')
+NEW PK81SITE #1 CALL 0.56s FETCH 0.02s TOTAL 0.58s RC1=8/2f67b8e8bf RC2=1/b1d7beb261
+      0.10s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=7728 gets=736 disk=0
+      0.10s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=956 gets=9232 disk=0
+      0.09s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=761 gets=24038 disk=0
+      0.06s L368 a2tc0cvucs37x phv=1396434180 ex=1 rows=0 gets=159 disk=0
+NEW PK81SITE #2 CALL 0.41s FETCH 0.02s TOTAL 0.43s RC1=8/2f67b8e8bf RC2=1/b1d7beb261
+      0.09s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=761 gets=24009 disk=0
+      0.08s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=7728 gets=772 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=956 gets=9199 disk=0
+NEW CE81TEAM #1 CALL 0.21s FETCH 0.02s TOTAL 0.24s RC1=0/1c101052cf RC2=1/b1d7beb261
+      0.08s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=66 gets=21399 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=0 gets=9537 disk=0
+NEW CE81TEAM #2 CALL 0.21s FETCH 0.02s TOTAL 0.23s RC1=0/1c101052cf RC2=1/b1d7beb261
+      0.08s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=66 gets=21399 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=0 gets=9537 disk=0
+NEW PK81 #1 CALL 0.58s FETCH 0.10s TOTAL 0.69s RC1=434/8317cb131c RC2=1/b1d7beb261
+      0.10s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=724 gets=9167 disk=0
+      0.09s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=15892 gets=23200 disk=0
+      0.09s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=437 gets=7241 disk=0
+      0.06s L2037 f8jykywnpbtrc phv=1442507775 ex=1 rows=434 gets=1873 disk=0
+      0.06s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=7168 gets=734 disk=0
+NEW PK81 #2 CALL 0.48s FETCH 0.11s TOTAL 0.59s RC1=434/8317cb131c RC2=1/b1d7beb261
+      0.09s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=15892 gets=23212 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=724 gets=9167 disk=0
+      0.06s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=437 gets=7241 disk=0
+      0.06s L2037 f8jykywnpbtrc phv=1442507775 ex=1 rows=434 gets=1873 disk=0
+      0.06s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=7168 gets=736 disk=0
+NEW PK82 #1 CALL 0.38s FETCH 0.12s TOTAL 0.50s RC1=605/39b53aab05 RC2=1/b1d7beb261
+      0.11s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=16147 gets=23551 disk=0
+      0.07s L2037 f8jykywnpbtrc phv=1442507775 ex=1 rows=605 gets=2386 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=249 gets=8451 disk=0
+      0.06s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=123 gets=7742 disk=0
+NEW PK82 #2 CALL 0.38s FETCH 0.12s TOTAL 0.50s RC1=605/39b53aab05 RC2=1/b1d7beb261
+      0.11s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=16147 gets=23568 disk=0
+      0.07s L2037 f8jykywnpbtrc phv=1442507775 ex=1 rows=605 gets=2386 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=249 gets=8451 disk=0
+      0.06s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=123 gets=7742 disk=0
+NEW CE81 #1 CALL 0.21s FETCH 0.04s TOTAL 0.25s RC1=90/6a08f97527 RC2=1/b1d7beb261
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=44 gets=9532 disk=0
+      0.05s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=33 gets=5143 disk=0
+NEW CE81 #2 CALL 0.21s FETCH 0.04s TOTAL 0.25s RC1=90/6a08f97527 RC2=1/b1d7beb261
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=44 gets=9532 disk=0
+      0.05s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=33 gets=5143 disk=0
+NEW CE82 #1 CALL 0.23s FETCH 0.03s TOTAL 0.26s RC1=10/664cd80ba4 RC2=1/b1d7beb261
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=1 gets=8511 disk=0
+      0.06s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=1 gets=7018 disk=0
+      0.05s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=395 gets=6332 disk=0
+NEW CE82 #2 CALL 0.23s FETCH 0.03s TOTAL 0.25s RC1=10/664cd80ba4 RC2=1/b1d7beb261
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=1 gets=8511 disk=0
+      0.06s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=1 gets=7018 disk=0
+      0.05s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=395 gets=6332 disk=0
+NEW CE40 #1 CALL 0.26s FETCH 0.08s TOTAL 0.35s RC1=398/498fac8209 RC2=1/b1d7beb261
+      0.12s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=12829 gets=22208 disk=0
+      0.05s L2037 aa4k6a62prgta phv=1707423949 ex=1 rows=398 gets=1765 disk=0
+NEW CE40 #2 CALL 0.27s FETCH 0.08s TOTAL 0.35s RC1=398/498fac8209 RC2=1/b1d7beb261
+      0.12s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=12829 gets=22208 disk=0
+NEW PKHM #1 CALL 0.05s FETCH 0.02s TOTAL 0.07s RC1=0/c112c65e8e RC2=1/b1d7beb261
+NEW PKHM #2 CALL 0.05s FETCH 0.02s TOTAL 0.07s RC1=0/c112c65e8e RC2=1/b1d7beb261
+NEW PK81_1203 #1 CALL 0.54s FETCH 0.11s TOTAL 0.65s RC1=464/fe03c758fe RC2=1/b1d7beb261
+      0.10s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=17347 gets=24579 disk=0
+      0.09s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=729 gets=22593 disk=0
+      0.07s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=7728 gets=776 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=927 gets=9196 disk=0
+      0.07s L2037 g1tq43cp9vuu8 phv=1442507775 ex=1 rows=464 gets=1998 disk=0
+NEW PK81_1203 #2 CALL 0.55s FETCH 0.11s TOTAL 0.66s RC1=464/fe03c758fe RC2=1/b1d7beb261
+      0.10s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=17347 gets=24577 disk=0
+      0.09s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=729 gets=22593 disk=0
+      0.08s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=7728 gets=776 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=927 gets=9196 disk=0
+      0.07s L2037 g1tq43cp9vuu8 phv=1442507775 ex=1 rows=464 gets=1998 disk=0
+NEW PK82_1203 #1 CALL 0.46s FETCH 0.15s TOTAL 0.61s RC1=824/02aa523cc7 RC2=1/b1d7beb261
+      0.14s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=23197 gets=31515 disk=0
+      0.10s L2037 g1tq43cp9vuu8 phv=1442507775 ex=1 rows=824 gets=3128 disk=0
+      0.08s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=233 gets=14348 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=348 gets=8515 disk=0
+NEW PK82_1203 #2 CALL 0.47s FETCH 0.15s TOTAL 0.62s RC1=824/02aa523cc7 RC2=1/b1d7beb261
+      0.15s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=23197 gets=31525 disk=0
+      0.10s L2037 g1tq43cp9vuu8 phv=1442507775 ex=1 rows=824 gets=3128 disk=0
+      0.08s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=233 gets=14348 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=348 gets=8515 disk=0
+NEW PK81W #1 CALL 1.48s FETCH 0.71s TOTAL 2.19s RC1=448/a10c77be61 RC2=1/b1d7beb261
+      0.63s L2037 7aq924kfawnjj phv=1985323168 ex=1 rows=448 gets=2975 disk=0
+      0.44s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=93683 gets=115467 disk=0
+      0.44s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=48180 gets=4106 disk=0
+      0.08s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=593 gets=15253 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=809 gets=9176 disk=0
+      0.05s L1579 fyxg9zhwc0a1d phv=3946815334 ex=1 rows=39213 gets=5838 disk=0
+NEW PK81W #2 CALL 1.46s FETCH 0.71s TOTAL 2.17s RC1=448/a10c77be61 RC2=1/b1d7beb261
+      0.63s L2037 7aq924kfawnjj phv=1985323168 ex=1 rows=448 gets=2980 disk=0
+      0.44s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=93683 gets=116183 disk=0
+      0.44s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=48180 gets=4286 disk=0
+      0.08s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=593 gets=15249 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=809 gets=9176 disk=0
+      0.05s L1579 fyxg9zhwc0a1d phv=3946815334 ex=1 rows=39213 gets=5659 disk=0
+NEW PK82W #1 CALL 1.41s FETCH 1.03s TOTAL 2.43s RC1=662/b9438df07c RC2=1/b1d7beb261
+      0.94s L2037 7aq924kfawnjj phv=1985323168 ex=1 rows=662 gets=3888 disk=0
+      0.63s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=112228 gets=130629 disk=0
+      0.23s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=51100 gets=4650 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=299 gets=8468 disk=0
+      0.07s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=175 gets=10325 disk=0
+      0.06s L1579 fyxg9zhwc0a1d phv=3946815334 ex=1 rows=45457 gets=6106 disk=0
+NEW PK82W #2 CALL 1.27s FETCH 0.84s TOTAL 2.11s RC1=662/b9438df07c RC2=1/b1d7beb261
+      0.76s L2037 7aq924kfawnjj phv=1985323168 ex=1 rows=662 gets=3888 disk=0
+      0.52s L1856 akrr9gcqm9tkp phv=3115456744 ex=1 rows=112228 gets=131141 disk=0
+      0.22s L1462 7xkphkxk5ua4b phv=559318973 ex=1 rows=51100 gets=4606 disk=0
+      0.07s L261 8gdzwtyqax9pa phv=2153281066 ex=1 rows=299 gets=8468 disk=0
+      0.07s L754 dytkdwpgfjah3 phv=1398909432 ex=1 rows=175 gets=10325 disk=0
+      0.06s L1579 fyxg9zhwc0a1d phv=3946815334 ex=1 rows=45457 gets=6094 disk=0

@@ -1,0 +1,27 @@
+[D81B] PROC_SEC  = 4.38
+[D81B] FETCH_SEC = 3.42
+[D81B] 세션대기 cell smart table scan                          초 =    0.08 횟수 = 169
+[D81B] 이번 실행 문장 수 = 62 (PKG 줄 순서, 0.01초 이상)
+[D81B] PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 누적초 | 비율 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+[D81B]     64 | gtdkvy2gq0318:0  |    1 |    0.02 |    0.02 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |     10207 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+[D81B]    100 | 16ax48vqkcvf7:0  |    1 |    0.01 |    0.03 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY
+[D81B]    100 | 5fvpha9xkrvxd:0  |    1 |    0.03 |    0.06 |   0% |    0.03 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+[D81B]    105 | fjbus90xv3vu9:0  |    1 |    0.02 |    0.08 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL_NX
+[D81B]    105 | amh990kfvvyhs:0  |    1 |    0.02 |    0.10 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1127 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_NX
+[D81B]   1191 | 80z24x42qq6r0:1  |    1 |    0.01 |    0.12 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       0 | DELETE FROM GT_SCP0049_LTY_RESULT
+[D81B]   1390 | bg6c6h7qu1zsu:1  |    1 |    0.08 |    0.21 |   1% |    0.08 |    0.00 |    0.00 |    0.00 |      3207 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+[D81B]   1739 | bxp4x8qa35x5g:2  |    1 |    0.77 |    0.97 |  10% |    0.76 |    0.00 |    0.00 |    0.00 |     19860 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81B]   2956 | 0q0dauvgazrju:1  |    1 |    0.45 |    1.46 |   6% |    0.45 |    0.00 |    0.00 |    0.00 |     11433 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3005 | 0w42xr0zndn37:1  |    1 |    1.55 |    3.01 |  20% |    1.53 |    0.00 |    0.00 |    0.00 |     17052 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3101 | 3tk24w32u9spq:1  |    1 |    0.26 |    3.27 |   3% |    0.26 |    0.00 |    0.00 |    0.00 |      8000 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3151 | 920wm4r5y6na8:1  |    1 |    0.09 |    3.36 |   1% |    0.08 |    0.00 |    0.00 |    0.00 |      9086 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3211 | 5qcajdwnmu240:1  |    1 |    0.12 |    3.48 |   2% |    0.12 |    0.00 |    0.00 |    0.00 |     14022 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3327 | bkxg40v3zb7cz:1  |    1 |    0.06 |    3.53 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      6699 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3686 | 1wjy5h4uxb52p:1  |    1 |    0.02 |    3.55 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1530 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3739 | 6yj15by9ungpm:1  |    1 |    0.07 |    3.62 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      2326 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3804 | b9cq10zdkmk4a:1  |    1 |    0.03 |    3.65 |   0% |    0.03 |    0.00 |    0.00 |    0.00 |      1537 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4012 | ab89c75hj5n89:1  |    1 |    0.15 |    3.80 |   2% |    0.15 |    0.00 |    0.00 |    0.00 |      6651 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+[D81B]   4049 | ckkuvzyj05b6x:1  |    1 |    0.44 |    4.24 |   6% |    0.40 |    0.00 |    0.00 |    0.00 |     15090 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4138 | gj15fjrha7fqx:1  |    1 |    0.21 |    4.45 |   3% |    0.20 |    0.00 |    0.00 |    0.00 |      4501 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   5024 | gfdyz5xbgcb0f:1  |    1 |    3.36 |    7.83 |  43% |    3.19 |    0.13 |    0.00 |    0.00 |     98970 |   97791 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+[D81B] 합계 프로시저+읽기 7.80초, 문장 합 7.83초, SQL 밖 처리(PL/SQL, 호출 왕복) -0.03초

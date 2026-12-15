@@ -1,0 +1,33 @@
+{
+  "id": "20261214181053_SELF",
+  "at": "2026-12-14T18:10:53+09:00",
+  "ms": 1797239453096,
+  "source": "self",
+  "status": "pending",
+  "sig": "git 이 tools/harness/verify/ .py 를 다시 쓸 때 crlf 로 바뀌지 않게 .gitattributes 추가",
+  "title": "git 이 tools/Harness/verify/*.py 를 다시 쓸 때 CRLF 로 바뀌지 않게 .gitattributes 추가",
+  "evidence": "git config --get core.autocrlf = true, .gitattributes 없음. 세션 a02a1add 의 2026-12-03 11:59:27 git checkout 뒤 tools 파일 101개가 CRLF. 2026-12-14 git diff 경고: 'LF will be replaced by CRLF the next time Git touches it'",
+  "targets": [
+    ".gitattributes"
+  ],
+  "before_after": ".gitattributes 없음 → 'tools/Harness/verify/*.py text eol=lf' 1줄. 작업 폴더에 이미 있는 CRLF 원문은 이 안으로 바뀌지 않음",
+  "verify": "git check-attr eol -- tools/Harness/verify/dbq.py: 반영 전 미측정 → 반영 뒤 'eol: lf'",
+  "rollback": ".gitattributes 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    ".gitattributes"
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203224106_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797240659702,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

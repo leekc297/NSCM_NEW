@@ -1,19 +1,89 @@
 {
- "at": "2026-12-14T15:44:58+09:00",
- "ms": 1797230698510,
+ "at": "2026-12-15T04:00:37+09:00",
+ "ms": 1797274837149,
  "dueMin": 60,
  "items": [
+  {
+   "id": "20261214_225535_R12_ALL",
+   "kind": "incident",
+   "rule": "R12",
+   "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 검증 3건",
+   "status": "acting",
+   "owner": "vmo",
+   "lastMs": 1797256864000,
+   "dueMs": 1797260464000,
+   "wait": "개선안 20261213000000_SELF 진행",
+   "overdue": true,
+   "next": "개선안 20261213000000_SELF 반영",
+   "contract": "개선안 20261213000000_SELF 로 이어 감"
+  },
+  {
+   "id": "20261214_225534_R12_ALL",
+   "kind": "incident",
+   "rule": "R12",
+   "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 실행 끊김 3건",
+   "status": "open",
+   "owner": "agent",
+   "lastMs": 1797271425000,
+   "dueMs": 1797275025000,
+   "wait": "",
+   "overdue": false
+  },
+  {
+   "id": "20261214_193550_R12_ALL_2",
+   "kind": "incident",
+   "rule": "R12",
+   "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 반영 안 됨 3건",
+   "status": "acting",
+   "owner": "vmo",
+   "lastMs": 1797244856000,
+   "dueMs": 1797248456000,
+   "wait": "개선안 20261212144520_INC 진행",
+   "overdue": true,
+   "next": "개선안 20261212144520_INC 반영",
+   "contract": "개선안 20261212144520_INC 로 이어 감"
+  },
+  {
+   "id": "20261214_182643_R12_ALL_2",
+   "kind": "incident",
+   "rule": "R12",
+   "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 검증 2건",
+   "status": "acting",
+   "owner": "vmo",
+   "lastMs": 1797256541000,
+   "dueMs": 1797260141000,
+   "wait": "개선안 20261214184152_INC 진행",
+   "overdue": true,
+   "next": "개선안 20261214184152_INC 반영",
+   "contract": "개선안 20261214184152_INC 로 이어 감"
+  },
+  {
+   "id": "20261214_171732_R12_ALL",
+   "kind": "incident",
+   "rule": "R12",
+   "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 402초(기준 300초) 20261204200754_SELF",
+   "status": "acting",
+   "owner": "vmo",
+   "lastMs": 1797236378000,
+   "dueMs": 1797239978000,
+   "wait": "개선안 20261214171937_INC 진행",
+   "overdue": true,
+   "next": "개선안 20261214171937_INC 반영",
+   "contract": "개선안 20261214171937_INC 로 이어 감"
+  },
   {
    "id": "20261214_154824_R12_ALL",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 반영 안 됨 2건",
-   "status": "open",
-   "owner": "agent",
-   "lastMs": 1797230904766,
-   "dueMs": 1797234504766,
-   "wait": "에이전트 대기열",
-   "overdue": false
+   "status": "acting",
+   "owner": "vmo",
+   "lastMs": 1797244551000,
+   "dueMs": 1797248151000,
+   "wait": "개선안 20261212144520_INC 진행",
+   "overdue": true,
+   "next": "개선안 20261212144520_INC 반영",
+   "contract": "개선안 20261212144520_INC 로 이어 감"
   },
   {
    "id": "20261214_144220_R12_ALL",
@@ -25,7 +95,7 @@
    "lastMs": 1797227893000,
    "dueMs": 1797231493000,
    "wait": "개선안 20261214145813_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261214145813_INC 반영",
    "contract": "개선안 20261214145813_INC 로 이어 감"
   },
@@ -39,7 +109,7 @@
    "lastMs": 1797227606000,
    "dueMs": 1797231206000,
    "wait": "개선안 20261214145319_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261214145319_INC 반영",
    "contract": "개선안 20261214145319_INC 로 이어 감"
   },
@@ -53,7 +123,7 @@
    "lastMs": 1797227459000,
    "dueMs": 1797231059000,
    "wait": "개선안 20261214145059_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261214145059_INC 반영",
    "contract": "개선안 20261214145059_INC 로 이어 감"
   },
@@ -67,7 +137,7 @@
    "lastMs": 1797227326000,
    "dueMs": 1797230926000,
    "wait": "개선안 20261214144845_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261214144845_INC 반영",
    "contract": "개선안 20261214144845_INC 로 이어 감"
   },
@@ -76,28 +146,24 @@
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 494초(기준 300초) 20261212192641_INC",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797218170000,
-   "dueMs": 1797221770000,
-   "wait": "개선안 20261213100521_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213100521_INC 반영",
-   "contract": "개선안 20261213100521_INC 로 이어 감"
+   "status": "open",
+   "owner": "agent",
+   "lastMs": 1797274062000,
+   "dueMs": 1797277662000,
+   "wait": "",
+   "overdue": false
   },
   {
    "id": "20261214_121042_R12_ALL_2",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 355초(기준 300초) 20261210180620_SELF",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797218099000,
-   "dueMs": 1797221699000,
-   "wait": "개선안 20261213100521_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213100521_INC 반영",
-   "contract": "개선안 20261213100521_INC 로 이어 감"
+   "status": "open",
+   "owner": "agent",
+   "lastMs": 1797274063000,
+   "dueMs": 1797277663000,
+   "wait": "",
+   "overdue": false
   },
   {
    "id": "20261214_121042_R12_ALL",
@@ -114,60 +180,31 @@
    "contract": "개선안 20261214133642_INC 로 이어 감"
   },
   {
-   "id": "20261214_095356_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261210164852_INC 를 6개 세션이 반영(5.3M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797209957000,
-   "dueMs": 1797213557000,
-   "wait": "개선안 20261213023714_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213023714_INC 반영",
-   "contract": "개선안 20261213023714_INC 로 이어 감"
-  },
-  {
    "id": "20261214_094030_R12_ALL_2",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 384초(기준 300초) 20261211092841_SELF",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797209148000,
-   "dueMs": 1797212748000,
-   "wait": "개선안 20261213100521_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213100521_INC 반영",
-   "contract": "개선안 20261213100521_INC 로 이어 감"
+   "status": "open",
+   "owner": "agent",
+   "lastMs": 1797274063000,
+   "dueMs": 1797277663000,
+   "wait": "",
+   "overdue": false
   },
   {
    "id": "20261214_063701_R12_ALL",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: resume 시작 때 Claude CLI 가 내는 빈 결과(0턴)를 보고로 세지 않음",
-   "status": "acting",
+   "status": "open",
    "owner": "vmo",
-   "lastMs": 1797209636000,
-   "dueMs": 1797213236000,
-   "wait": "개선안 20261213190743_VISION 진행",
+   "lastMs": 1797268297000,
+   "dueMs": 1797271897000,
+   "wait": "",
    "overdue": true,
-   "next": "개선안 20261213190743_VISION 반영",
-   "contract": "개선안 20261213190743_VISION 로 이어 감"
-  },
-  {
-   "id": "20261214_061718_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 377초(기준 300초) 20261210095748_SELF",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797205448000,
-   "dueMs": 1797209048000,
-   "wait": "개선안 20261213100521_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213100521_INC 반영",
-   "contract": "개선안 20261213100521_INC 로 이어 감"
+   "next": "개선안 결과 확인 뒤 사건 닫기",
+   "contract": "개선안 20261213190743_VISION planned",
+   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
   },
   {
    "id": "20261214_053302_R12_ALL_2",
@@ -204,10 +241,10 @@
    "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-14 03:45",
    "status": "acting",
    "owner": "vmo",
-   "lastMs": 1797190733000,
-   "dueMs": 1797194333000,
+   "lastMs": 1797274193000,
+   "dueMs": 1797277793000,
    "wait": "개선안 20261213180801_SELF 진행",
-   "overdue": true,
+   "overdue": false,
    "next": "개선안 20261213180801_SELF 반영",
    "contract": "개선안 20261213180801_SELF 로 이어 감"
   },
@@ -218,54 +255,12 @@
    "title": "VM 자가진단 S17 토큰 낭비: 큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-usercheck.js(경고 3번 연속)",
    "status": "acting",
    "owner": "vmo",
-   "lastMs": 1797185604000,
-   "dueMs": 1797189204000,
+   "lastMs": 1797260875000,
+   "dueMs": 1797264475000,
    "wait": "개선안 20261212182225_INC 진행",
    "overdue": true,
    "next": "개선안 20261212182225_INC 반영",
    "contract": "개선안 20261212182225_INC 로 이어 감"
-  },
-  {
-   "id": "20261214_014602_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S5 실행 오류: orch-improve.restore 오류 1회(새 서명)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797185315000,
-   "dueMs": 1797188915000,
-   "wait": "개선안 20261213022554_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213022554_INC 반영",
-   "contract": "개선안 20261213022554_INC 로 이어 감"
-  },
-  {
-   "id": "20261214_014601_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S5 실행 오류: orch-improve.restoreSkipped 오류 1회(새 서명)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797185314000,
-   "dueMs": 1797188914000,
-   "wait": "개선안 20261213022554_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213022554_INC 반영",
-   "contract": "개선안 20261213022554_INC 로 이어 감"
-  },
-  {
-   "id": "20261214_002612_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261204042623_SELF_2 를 5개 세션이 반영(6.7M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797176167000,
-   "dueMs": 1797179767000,
-   "wait": "개선안 20261213023714_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213023714_INC 반영",
-   "contract": "개선안 20261213023714_INC 로 이어 감"
   },
   {
    "id": "20261213_223311_R12_ALL_2",
@@ -274,26 +269,12 @@
    "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-13 21:35",
    "status": "acting",
    "owner": "vmo",
-   "lastMs": 1797169225000,
-   "dueMs": 1797172825000,
+   "lastMs": 1797256540000,
+   "dueMs": 1797260140000,
    "wait": "개선안 20261213180801_SELF 진행",
    "overdue": true,
    "next": "개선안 20261213180801_SELF 반영",
    "contract": "개선안 20261213180801_SELF 로 이어 감"
-  },
-  {
-   "id": "20261213_210344_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261210024501_INC 를 5개 세션이 반영(3.1M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797163659000,
-   "dueMs": 1797167259000,
-   "wait": "개선안 20261213023714_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213023714_INC 반영",
-   "contract": "개선안 20261213023714_INC 로 이어 감"
   },
   {
    "id": "20261213_210344_R12_ALL",
@@ -324,20 +305,6 @@
    "contract": "개선안 20261213164846_SELF 로 이어 감"
   },
   {
-   "id": "20261213_160222_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S5 실행 오류: orch-usercheck.vmoCadence 오류 1회(새 서명)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797217845000,
-   "dueMs": 1797221445000,
-   "wait": "개선안 20261213160613_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213160613_INC 반영",
-   "contract": "개선안 20261213160613_INC 로 이어 감"
-  },
-  {
    "id": "20261213_154939_R12_ALL_2",
    "kind": "incident",
    "rule": "R12",
@@ -350,20 +317,6 @@
    "overdue": true,
    "next": "개선안 20261213180801_SELF 반영",
    "contract": "개선안 20261213180801_SELF 로 이어 감"
-  },
-  {
-   "id": "20261213_154939_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 316초(기준 300초) 20261211040252_SELF",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797205448000,
-   "dueMs": 1797209048000,
-   "wait": "개선안 20261213100521_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213100521_INC 반영",
-   "contract": "개선안 20261213100521_INC 로 이어 감"
   },
   {
    "id": "20261213_114234_R12_ALL",
@@ -380,34 +333,6 @@
    "contract": "개선안 20261212182225_INC 로 이어 감"
   },
   {
-   "id": "20261213_114233_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261204030917_SELF 를 6개 세션이 반영(4.9M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797205448000,
-   "dueMs": 1797209048000,
-   "wait": "개선안 20261212120851_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212120851_INC 반영",
-   "contract": "개선안 20261212120851_INC 로 이어 감"
-  },
-  {
-   "id": "20261213_100711_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 704분",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797129755000,
-   "dueMs": 1797133355000,
-   "wait": "개선안 20261213024703_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213024703_INC 반영",
-   "contract": "개선안 20261213024703_INC 로 이어 감"
-  },
-  {
    "id": "20261213_100710_R12_ALL",
    "kind": "incident",
    "rule": "R12",
@@ -420,20 +345,6 @@
    "overdue": true,
    "next": "개선안 20261213101909_INC 반영",
    "contract": "개선안 20261213101909_INC 로 이어 감"
-  },
-  {
-   "id": "20261213_094721_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 425초(기준 300초) 20261203215442_SELF",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797205448000,
-   "dueMs": 1797209048000,
-   "wait": "개선안 20261213100521_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213100521_INC 반영",
-   "contract": "개선안 20261213100521_INC 로 이어 감"
   },
   {
    "id": "20261213_080323_R12_ALL",
@@ -470,26 +381,12 @@
    "title": "VM 자가진단 S17 토큰 낭비: 큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js(경고 3번 연속)",
    "status": "acting",
    "owner": "vmo",
-   "lastMs": 1797144580000,
-   "dueMs": 1797148180000,
+   "lastMs": 1797260875000,
+   "dueMs": 1797264475000,
    "wait": "개선안 20261212182225_INC 진행",
    "overdue": true,
    "next": "개선안 20261212182225_INC 반영",
    "contract": "개선안 20261212182225_INC 로 이어 감"
-  },
-  {
-   "id": "20261213_021828_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261205142214_INC 를 6개 세션이 반영(8.2M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797175573000,
-   "dueMs": 1797179173000,
-   "wait": "개선안 20261213023714_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213023714_INC 반영",
-   "contract": "개선안 20261213023714_INC 로 이어 감"
   },
   {
    "id": "20261213_021827_R12_ALL",
@@ -506,32 +403,18 @@
    "contract": "개선안 20261213022840_INC 로 이어 감"
   },
   {
-   "id": "20261213_021824_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S5 실행 오류: orch-improve.restoreSkipped 오류 1회(새 서명)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797099148000,
-   "dueMs": 1797102748000,
-   "wait": "개선안 20261213022554_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213022554_INC 반영",
-   "contract": "개선안 20261213022554_INC 로 이어 감"
-  },
-  {
    "id": "20261213_001802_R12_ALL",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: AI 주간 한도 조회가 네트워크 오류로 실패하면 1분 뒤 다시 시도(최대 3번), HTTP 429와 토큰 만",
-   "status": "acting",
+   "status": "open",
    "owner": "vmo",
-   "lastMs": 1797097650000,
-   "dueMs": 1797101250000,
-   "wait": "개선안 20261213024703_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261213024703_INC 반영",
-   "contract": "개선안 20261213024703_INC 로 이어 감"
+   "lastMs": 1797273339000,
+   "dueMs": 1797276939000,
+   "wait": "",
+   "overdue": false,
+   "next": "개선안 결과 확인 뒤 사건 닫기",
+   "contract": "개선안 20261213024703_INC applied"
   },
   {
    "id": "20261212_235214_R12_ALL",
@@ -590,34 +473,6 @@
    "contract": "개선안 20261213001630_INC 로 이어 감"
   },
   {
-   "id": "20261212_212918_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261204085337_INC 를 5개 세션이 반영(3.9M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797158365000,
-   "dueMs": 1797161965000,
-   "wait": "개선안 20261212120851_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212120851_INC 반영",
-   "contract": "개선안 20261212120851_INC 로 이어 감"
-  },
-  {
-   "id": "20261212_212917_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 게이트 시험 2건",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797114757000,
-   "dueMs": 1797118357000,
-   "wait": "개선안 20261212214759_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212214759_INC 반영",
-   "contract": "개선안 20261212214759_INC 로 이어 감"
-  },
-  {
    "id": "20261212_212917_R12_ALL",
    "kind": "incident",
    "rule": "R12",
@@ -646,46 +501,18 @@
    "contract": "개선안 20261212214136_INC 로 이어 감"
   },
   {
-   "id": "20261212_212916_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 12건: 반영 실패 원인 판정이 VMO 복원 꼬리 글을 대상 어긋남으로 읽고, 할 일 없던 안(바뀐 파일 0건, re",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797205447000,
-   "dueMs": 1797209047000,
-   "wait": "개선안 20261212213929_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212213929_INC 반영",
-   "contract": "개선안 20261212213929_INC 로 이어 감"
-  },
-  {
    "id": "20261212_192044_R12_ALL_3",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 8분 B20261212_102540",
-   "status": "acting",
+   "status": "need-user",
    "owner": "vmo",
-   "lastMs": 1797199074000,
-   "dueMs": 1797202674000,
-   "wait": "개선안 20261212193542_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212193542_INC 반영",
-   "contract": "개선안 20261212193542_INC 로 이어 감"
-  },
-  {
-   "id": "20261212_192044_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 134분",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797108878000,
-   "dueMs": 1797112478000,
-   "wait": "개선안 20261212193025_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212193025_INC 반영",
-   "contract": "개선안 20261212193025_INC 로 이어 감"
+   "lastMs": 1797272075000,
+   "dueMs": 1797275675000,
+   "wait": "",
+   "overdue": false,
+   "next": "개선안 결과 확인 뒤 사건 닫기",
+   "contract": "개선안 20261215011818_INC applied"
   },
   {
    "id": "20261212_181420_R12_ALL_2",
@@ -702,34 +529,6 @@
    "contract": "개선안 20261212182225_INC 로 이어 감"
   },
   {
-   "id": "20261212_181420_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 8건: 반영 게이트 시험 도중 VM 파일이 바뀌면 그 회차를 바로 멈추고 파일이 조용해진 뒤 다시 잼",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797205447000,
-   "dueMs": 1797209047000,
-   "wait": "개선안 20261212181926_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212181926_INC 반영",
-   "contract": "개선안 20261212181926_INC 로 이어 감"
-  },
-  {
-   "id": "20261212_144214_R12_ALL_3",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261210164625_INC 를 7개 세션이 반영(3.7M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797144580000,
-   "dueMs": 1797148180000,
-   "wait": "개선안 20261212120851_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212120851_INC 반영",
-   "contract": "개선안 20261212120851_INC 로 이어 감"
-  },
-  {
    "id": "20261212_144214_R12_ALL_2",
    "kind": "incident",
    "rule": "R12",
@@ -738,9 +537,8 @@
    "owner": "agent",
    "lastMs": 1797144579000,
    "dueMs": 1797148179000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261213180801_SELF 진행",
+   "overdue": true
   },
   {
    "id": "20261212_144213_R12_ALL",
@@ -751,9 +549,8 @@
    "owner": "agent",
    "lastMs": 1797109688000,
    "dueMs": 1797113288000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261212144520_INC 진행",
+   "overdue": true
   },
   {
    "id": "20261212_130606_R12_ALL",
@@ -762,39 +559,12 @@
    "title": "VM 자가진단 S13 사용자 지적: U45 BATCH JOB 병렬 0/10건 실행 64분 B20261212_102540",
    "status": "acting",
    "owner": "vmo",
-   "lastMs": 1797087136000,
-   "dueMs": 1797090736000,
-   "wait": "개선안 20261212131316_INC 진행",
+   "lastMs": 1797270307000,
+   "dueMs": 1797273907000,
+   "wait": "개선안 20261215024507_INC 진행",
    "overdue": true,
-   "next": "개선안 20261212131316_INC 반영",
-   "contract": "개선안 20261212131316_INC 로 이어 감"
-  },
-  {
-   "id": "20261212_120209_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S17 토큰 낭비: 같은 개선안 20261204233547_SELF 를 6개 세션이 반영(1.7M 토큰)",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1797144579000,
-   "dueMs": 1797148179000,
-   "wait": "개선안 20261212120851_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261212120851_INC 반영",
-   "contract": "개선안 20261212120851_INC 로 이어 감"
-  },
-  {
-   "id": "20261212_120208_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 2건",
-   "status": "open",
-   "owner": "agent",
-   "lastMs": 1797109689000,
-   "dueMs": 1797113289000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "next": "개선안 20261215024507_INC 반영",
+   "contract": "개선안 20261215024507_INC 로 이어 감"
   },
   {
    "id": "20261212_120208_R12_ALL",
@@ -810,19 +580,6 @@
    "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
   },
   {
-   "id": "20261211_183424_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 2건",
-   "status": "open",
-   "owner": "agent",
-   "lastMs": 1797109692000,
-   "dueMs": 1797113292000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
-  },
-  {
    "id": "20261211_183423_R12_ALL",
    "kind": "incident",
    "rule": "R12",
@@ -831,9 +588,8 @@
    "owner": "agent",
    "lastMs": 1796996478000,
    "dueMs": 1797000078000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261215034739_SELF 진행",
+   "overdue": true
   },
   {
    "id": "20261211_155149_R12_ALL",
@@ -924,22 +680,8 @@
    "owner": "agent",
    "lastMs": 1797109694000,
    "dueMs": 1797113294000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
-  },
-  {
-   "id": "20261210_202328_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 3건",
-   "status": "open",
-   "owner": "agent",
-   "lastMs": 1797109696000,
-   "dueMs": 1797113296000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261213180801_SELF 진행",
+   "overdue": true
   },
   {
    "id": "20261210_202327_R12_ALL_3",
@@ -990,9 +732,8 @@
    "owner": "agent",
    "lastMs": 1797109698000,
    "dueMs": 1797113298000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261210174330_INC 진행",
+   "overdue": true
   },
   {
    "id": "20261210_114045_R12_ALL_2",
@@ -1017,9 +758,8 @@
    "owner": "agent",
    "lastMs": 1797109699000,
    "dueMs": 1797113299000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261210123832_INC 진행",
+   "overdue": true
   },
   {
    "id": "20261210_111709_R12_ALL",
@@ -1030,9 +770,8 @@
    "owner": "agent",
    "lastMs": 1797109701000,
    "dueMs": 1797113301000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261213180801_SELF 진행",
+   "overdue": true
   },
   {
    "id": "20261210_111708_R12_ALL_2",
@@ -1043,9 +782,8 @@
    "owner": "agent",
    "lastMs": 1797109702000,
    "dueMs": 1797113302000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
+   "wait": "개선안 20261213180801_SELF 진행",
+   "overdue": true
   },
   {
    "id": "20261210_111707_R12_ALL_3",
@@ -1060,19 +798,6 @@
    "overdue": true,
    "next": "개선안 20261210123421_INC 반영",
    "contract": "개선안 20261210123421_INC 로 이어 감"
-  },
-  {
-   "id": "20261210_055349_R12_ALL_2",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U50 처리할 수 있는 개선안을 사람 판단 대기, 반려로 분류 2건",
-   "status": "open",
-   "owner": "agent",
-   "lastMs": 1797109703000,
-   "dueMs": 1797113303000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
   },
   {
    "id": "20261210_055349_R12_ALL",
@@ -1115,6 +840,570 @@
    "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
   },
   {
+   "id": "20261215034739_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "반영 뒤 바로 다시 읽기(hotReload)를 VMO 엔진 프로세스에도 적용해 자가진단이 옛 감지기로 판정하지 않게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797274059730,
+   "dueMs": 1797277659730,
+   "wait": "자동 반영 대기열",
+   "overdue": false
+  },
+  {
+   "id": "20261215033538_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "자가진단 미확인 추적(S6)과 진단 입력에서 창 다시 로드 뒤 화면 확인만 남은 줄을 열린 일로 세지 않음(R571)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797273338616,
+   "dueMs": 1797276938616,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": false
+  },
+  {
+   "id": "20261215030344_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "자가진단 입력 diag_in.json 에서 open_proposals.md 와 겹치는 미완료 안 목록을 빼 진단 세션이 읽는 양을 줄임",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797271424947,
+   "dueMs": 1797275024947,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": false
+  },
+  {
+   "id": "20261215030342_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "t_orch_usercheck.js 의 U62 시험이 같은 크기, 같은 수정 시각으로 다시 쓴 파일의 옛 값을 읽어 흔들리는 결함을 고침",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797271422920,
+   "dueMs": 1797275022920,
+   "wait": "자동 반영 대기열",
+   "overdue": false
+  },
+  {
+   "id": "20261215030341_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "자가진단 S7 이 최근 1시간의 확장 멈춤 합계 비율을 재서 짧은 멈춤이 이어지는 상태를 올림",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797271421499,
+   "dueMs": 1797275021499,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": false
+  },
+  {
+   "id": "20261215030339_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "BATCH JOB 카드 계산(view)의 반복 읽기가 확장 멈춤의 원인 경로임을 프로파일로 확인(20261214230646_VISION 근거 추가)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797271419941,
+   "dueMs": 1797275019941,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": false
+  },
+  {
+   "id": "20261215024507_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "U45 감지기가 반영 차례 판정 함수를 같이 써서 보류(park)한 안과 원인 안을 기다리는 안을 시작할 수 있는 항목으로 세지 않음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797270307319,
+   "dueMs": 1797273907319,
+   "wait": "자동 반영 대기열",
+   "overdue": true
+  },
+  {
+   "id": "20261215023415_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "이미 반영된 공통 고침(조치 중 사건에 담당이 붙음)을 들고 있는 대기 개선안 33건에서 그 고침과 orch-improve.js 대상을 코드로 빼 병렬 반영에 들어가게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797269655277,
+   "dueMs": 1797273255277,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215023414_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "반영 전 사본, 되돌리기의 파일 복사를 일시 잠김 때 다시 시도하고, 사본을 뜨지 못한 파일을 '없던 파일'로 적어 되돌릴 때 지우는 결함을 고침",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797269654391,
+   "dueMs": 1797273254391,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215021137_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "S7 미해결 사건 목록을 '개선안 대기'와 '기다리는 안 없음'으로 나누고, 기다리는 안 없는 사건을 오래된 순으로 먼저 보임",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797268297184,
+   "dueMs": 1797271897184,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215021135_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "개선안이 반영된 뒤에도 '조치 중'으로 남는 R12 사건을 닫음(autoapply 담당 제외 조건과 최신 400건 제한 수정)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797268295018,
+   "dueMs": 1797271895018,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215012538_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "백업 보관 규칙(bakKeep)이 tools/VibeManager/test 와 tools/Harness/verify 폴더의 7일 지난 백업도 옮기게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797265538685,
+   "dueMs": 1797269138685,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215011508_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "열린 일 장부가 개선안이 막 반영된 사건을 시한 초과로 보고 진단에 다시 넘기지 않게, 시한을 개선안 효력 시각부터 세고 단계 진행(planned) 안과 창 다시 로드 대기 안은 기다리는 사유로 둠",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797264908016,
+   "dueMs": 1797268508016,
+   "wait": "자동 반영 대기열",
+   "overdue": true
+  },
+  {
+   "id": "20261215005356_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "진단 사다리가 게이트 시험 실패를 실패한 시험 파일로 묶고 고친 안이 대기 중이면 다시 진단하지 않으며, 파일 묶음을 기대하는 시험 t_applyfail_cause_gone.js 를 함께 맞춤",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797263636684,
+   "dueMs": 1797267236684,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215000635_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "준비 확인을 통과한 안의 지난 '준비 확인' 대기 사유를 지움",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797260795099,
+   "dueMs": 1797264395099,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261215000632_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "BATCH JOB 목록 밖 급한 안이 반영 줄 맨 앞에 있어도 파일이 겹치지 않는 목록 항목과 같이 병렬 반영",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797265098000,
+   "dueMs": 1797268698000,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214234823_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "묶음 끝 게이트가 되돌린 반영을 '개입 효과 없음'으로 세지 않고 되돌림 건수로 따로 표시",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797259703755,
+   "dueMs": 1797263303755,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214234822_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "창을 닫을 때 끊긴 엔진 점검을 확장 안에서 다시 돌리지 않고 VM 오류로도 남기지 않음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797259702193,
+   "dueMs": 1797263302193,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214233208_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "전제가 없어져 반려된 안의 자동 반영 알림을 '반려'로 표시",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797258728142,
+   "dueMs": 1797262328142,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214231447_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "S2 시험과 반영 게이트를 고정 사본에서 돌리는 안을 끊긴 반영의 편집본으로 이어서 반영(전체 시험 비교는 1번만)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257687557,
+   "dueMs": 1797261287557,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214231131_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 미측정으로 둠 · 단계 1",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257491763,
+   "dueMs": 1797261091763,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214230649_VISION",
+   "kind": "proposal",
+   "rule": "vision",
+   "title": "컨설팅: VMO 사건 목록에서 '조치 중'과 '개선안 반영 대기'를 나눠 표시하고 기다리는 개선안으로 바로 이동",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257209860,
+   "dueMs": 1797260809860,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214230648_VISION",
+   "kind": "proposal",
+   "rule": "vision",
+   "title": "컨설팅: VMW 작업 목록 감지기(U17)가 엔진 프로세스에서도 목록을 읽어 판정하게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257208781,
+   "dueMs": 1797260808781,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214230647_VISION",
+   "kind": "proposal",
+   "rule": "vision",
+   "title": "컨설팅: VMO 화면 전송 작업 5종의 이름을 확장 멈춤 기록에 남김",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257207782,
+   "dueMs": 1797260807782,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214230646_VISION",
+   "kind": "proposal",
+   "rule": "vision",
+   "title": "컨설팅: BATCH JOB 카드 계산이 개선안 파일을 안마다 다시 읽지 않게 하고, 바뀌지 않은 개선안 파일은 읽은 값을 씀",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257206731,
+   "dueMs": 1797260806731,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214230645_VISION",
+   "kind": "proposal",
+   "rule": "vision",
+   "title": "컨설팅: 반영 실패 진단이 다른 안에서 고치는 공통 실패를 새 안에 함께 담지 않고, 그 안이 반영된 뒤 다시 시도하게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257205261,
+   "dueMs": 1797260805261,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214230644_VISION",
+   "kind": "proposal",
+   "rule": "vision",
+   "title": "컨설팅: 대기 안에 함께 담긴 고침이 이미 소스에 있으면 그 부분과 대상 파일을 빼서 같은 파일 겹침을 없앰",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797257204384,
+   "dueMs": 1797260804384,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214220626_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지) · 단계 1",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797253586977,
+   "dueMs": 1797257186977,
+   "wait": "자동 반영 대기열",
+   "overdue": true
+  },
+  {
+   "id": "20261214215803_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "events.jsonl 교체 뒤에도 U32 가 첫 자리 대기와 마지막 컨설팅 기록을 잃지 않음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797253083281,
+   "dueMs": 1797256683281,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214214914_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "지금 실패 중인 구문, 시험, 정의 점검의 사건에 연결된 고침 안은 대상이 시험 파일이 아니어도 BATCH JOB 순서 앞에서 반영함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797252554382,
+   "dueMs": 1797256154382,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214210455_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "시간 초과 보류(slow-dep)에 묶인 문장 규칙 정리 안 20261203150018_SELF 의 보류 처리",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797249895669,
+   "dueMs": 1797253495669,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214184604_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "왕복 검증에 남은 9건(hook 사본 2, 규칙 사본 1, 자리표시 초안 3, 계층 행 3)을 현재 원문으로 다시 만듦",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797241564349,
+   "dueMs": 1797245164349,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214184603_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "verify 기준 사본 30건의 manifest.json 칸과 quick.json 계층 행을 현재 원문으로 맞춤(검증은 대상 안 파일만 셈)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797241563413,
+   "dueMs": 1797245163413,
+   "wait": "자동 반영 대기열",
+   "overdue": true
+  },
+  {
+   "id": "20261214184152_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "반영을 되돌릴 때 AI 가 임시 스크립트로 바꾼 폴더 대상 파일도 결과 JSON changed_files 와 종료 지문으로 찾아 복원",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797241312223,
+   "dueMs": 1797244912223,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214181911_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "quick.json 항목 번호(Q035 뒤)가 바뀐 분류표에 맞춰 P3, P5 문서의 옛 번호 갱신",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797239951717,
+   "dueMs": 1797243551717,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214181053_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "git 이 tools/Harness/verify/*.py 를 다시 쓸 때 CRLF 로 바뀌지 않게 .gitattributes 추가",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797239453096,
+   "dueMs": 1797243053096,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214175458_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "나머지 cmd, ps1 5개 파일의 고정 경로 8행을 프로젝트 루트 계산으로 바꾸기",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797238498732,
+   "dueMs": 1797242098732,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214175457_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "gen_patches.py 가 고정 경로 없는 cmd, ps1 행을 그대로로 적고 index.csv 다시 만들기",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797238497814,
+   "dueMs": 1797242097814,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214175456_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "grid.cmd, db.cmd, hook ps1 2개의 고정 경로 9행을 프로젝트 루트 계산으로 바꾸고 hook 구문 검사 추가",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797238496879,
+   "dueMs": 1797242096879,
+   "wait": "자동 반영 대기열",
+   "overdue": true
+  },
+  {
+   "id": "20261214171937_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "시험 입력 지문에 시험이 읽는 마지막 클라우드 패키지만 넣어, 다른 패키지 작성 중 반영 게이트가 시험을 다시 재지 않게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797236377658,
+   "dueMs": 1797239977658,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214163429_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "P11 flow_test.py 가 gen.js 실패 원인을 확인하지 않고 gen.js:234 경로 키 없음으로 기록함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797233669005,
+   "dueMs": 1797237269005,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214163428_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "p11 flow_test.py 가 요구 원장을 해석기가 읽는 폴더가 아닌 paths.spec 에 쓰고, gen.js 실패 원인을 고정 문구로 적음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797233668064,
+   "dueMs": 1797237268064,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214163106_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "orch-agent.js SKILL_NOTE 주석을 지금 쓰임에 맞게 고침",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797233466530,
+   "dueMs": 1797237066530,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214161436_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "마법사 3번 '팩 없음' 경고 줄 시험 추가",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797232476005,
+   "dueMs": 1797236076005,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214160357_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "workbench.js 프로세스 목록 조회를 비동기 함수 1개(procList)로 묶고, 조회 실패를 빈 목록과 구분해 돌려줌",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797231837073,
+   "dueMs": 1797235437073,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214160027_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "PACK_TOKENS 에 없는 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 상속 미리보기 오류",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797231627417,
+   "dueMs": 1797235227417,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
+   "id": "20261214155026_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "설정 분류표 settings_class.csv 의 vision 2행을 package.json 설정 삭제, t_vm_settings.js 표본 키 변경과 한 번에 반영(20261214070218_SELF 대체)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1797231026788,
+   "dueMs": 1797234626788,
+   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+   "overdue": true
+  },
+  {
    "id": "20261214153222_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -1124,7 +1413,7 @@
    "lastMs": 1797229942258,
    "dueMs": 1797233542258,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261214145813_INC",
@@ -1136,7 +1425,7 @@
    "lastMs": 1797227893141,
    "dueMs": 1797231493141,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261214145319_INC",
@@ -1148,7 +1437,7 @@
    "lastMs": 1797227599365,
    "dueMs": 1797231199365,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261214145059_INC",
@@ -1160,7 +1449,7 @@
    "lastMs": 1797227459507,
    "dueMs": 1797231059507,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261214144845_INC",
@@ -1171,18 +1460,6 @@
    "owner": "autoapply",
    "lastMs": 1797227325975,
    "dueMs": 1797230925975,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
-  },
-  {
-   "id": "20261214144232_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "반영 뒤 게이트 합격 판정을 함수 1개로 모아 먼저 종료한 안, 묶음에 남은 안, 1건 반영이 같은 결과를 쓰고, 뒤 차례로 넘긴 시험 실패는 넘겨받은 안이 끝날 때까지 추적",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797226952104,
-   "dueMs": 1797230552104,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -1763,18 +2040,6 @@
    "overdue": true
   },
   {
-   "id": "20261214002819_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "반영 실패 진단에 '공통 원인에 막힘'(blocked) 결정을 더해, 막힌 안은 내용 그대로 원인 안 뒤에 기다리게 하고 같은 고침을 합친 새 안을 만들지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797175699286,
-   "dueMs": 1797179299286,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261214000610_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -1841,8 +2106,8 @@
    "title": "게이트 3 모델 설정 키 4개(claudeModel, modelList, claudeModelSet, planModel) 차이를 기준값과 종전 계산에 반영",
    "status": "pending",
    "owner": "autoapply",
-   "lastMs": 1797169342467,
-   "dueMs": 1797172942467,
+   "lastMs": 1797242084000,
+   "dueMs": 1797245684000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -2231,18 +2496,6 @@
    "overdue": true
   },
   {
-   "id": "20261213193322_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "이미 해결됨 판정은 앞선 반영 전체로 하고 8건 상한은 지시문 표시에만 씀",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797229276000,
-   "dueMs": 1797232876000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
-  },
-  {
    "id": "20261213192206_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -2347,18 +2600,6 @@
    "owner": "autoapply",
    "lastMs": 1797156589421,
    "dueMs": 1797160189421,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261213190743_VISION",
-   "kind": "proposal",
-   "rule": "vision",
-   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 미측정으로 둠",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797197969000,
-   "dueMs": 1797201569000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -2756,18 +2997,6 @@
    "lastMs": 1797145881535,
    "dueMs": 1797149481535,
    "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261213160613_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "설치 폴더 복사와 다시 읽기 전에 부르는 모듈에 그 함수가 있는지 확인하고, 없으면 그 모듈도 함께 복사하거나 다시 읽기를 미룸",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797145573140,
-   "dueMs": 1797149173140,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
   {
@@ -3191,18 +3420,6 @@
    "overdue": true
   },
   {
-   "id": "20261213100521_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "U49 게이트 소요 감지기가 반영 전 게이트와 반영 뒤 게이트를 한 게이트로 합쳐 300초 넘김 오판(기존 안과 같음)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797123921703,
-   "dueMs": 1797127521703,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261213094940_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -3587,18 +3804,6 @@
    "overdue": true
   },
   {
-   "id": "20261213024703_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "AI 주간 한도 조회를 별도 스레드(offthread.js)에서 실행해 확장 멈춤 중에도 연결이 끊기지 않게 함",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797097623930,
-   "dueMs": 1797101223930,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261213023834_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -3611,18 +3816,6 @@
    "overdue": true
   },
   {
-   "id": "20261213023714_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(4번째 사건 근거)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797209955000,
-   "dueMs": 1797213555000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261213022840_INC",
    "kind": "proposal",
    "rule": "incident",
@@ -3631,18 +3824,6 @@
    "owner": "autoapply",
    "lastMs": 1797096520726,
    "dueMs": 1797100120726,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261213022554_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "반영을 되돌릴 때 AI 가 손대지 않은 대상 파일은 '되돌리지 못함'으로 적지 않고 그대로 둠",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797180745000,
-   "dueMs": 1797184345000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -3695,18 +3876,6 @@
    "overdue": true
   },
   {
-   "id": "20261213004643_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로 바뀌어도 '개선안 진행' 대기로 보고 다시 넘기지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797149596000,
-   "dueMs": 1797153196000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261213002040_INC",
    "kind": "proposal",
    "rule": "incident",
@@ -3731,38 +3900,14 @@
    "overdue": true
   },
   {
-   "id": "20261213000637_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "새 감지기에 시험 운영 단계를 둠: 실제 기록으로 1번 판정받기 전에는 경고만 남기고, 걸린 항목을 감지기마다 사건 1건으로 묶어 맞는지 확인",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797087997407,
-   "dueMs": 1797091597407,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261213000000_SELF",
    "kind": "proposal",
    "rule": "self",
    "title": "반영 세션이 편집 전에 틀린 검증 기대값을 근거와 함께 바로잡아 적으면, 코드가 조건을 확인하고 바로잡은 값으로 판정함",
    "status": "pending",
    "owner": "autoapply",
-   "lastMs": 1797087600607,
-   "dueMs": 1797091200607,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212234951_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "진단 사다리가 게이트 시험 실패를 첫 대상 파일 대신 실패한 시험 파일로 묶고, 실패마다 고친 안이 대기 중이면 다시 진단하지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797086991039,
-   "dueMs": 1797090591039,
+   "lastMs": 1797256864000,
+   "dueMs": 1797260464000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -3775,66 +3920,6 @@
    "owner": "autoapply",
    "lastMs": 1797081248432,
    "dueMs": 1797084848432,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212221406_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "게이트를 막는 시험만 고치는 대기 안을 BATCH JOB 순서 앞에서 반영하고 같은 시험 안은 1건으로 합치며, 지금 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797081246252,
-   "dueMs": 1797084846252,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261212220032_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "orch-batch.js 가 retryMax, retriesOf 를 내보내고, 게이트를 막는 t_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797089506000,
-   "dueMs": 1797093106000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261212215625_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "게이트 비교에서 실행마다 바뀌는 값은 같은 코드로 두 번 돌린 실패 문장의 차이로 찾아 빼고, 반영 전부터 있던 실패를 새 실패로 세지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797226952000,
-   "dueMs": 1797230552000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212215619_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "개선안 등록 함수 add 가 '같은 안' 표시(dupOf, <id> 와 같음)를 읽어 열린 원래 안에 근거만 더하고, 이미 등록된 같은 안은 AI 호출 전에 대체 처리",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797137128000,
-   "dueMs": 1797140728000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212214759_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797205751000,
-   "dueMs": 1797209351000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -3860,102 +3945,6 @@
    "lastMs": 1797079174351,
    "dueMs": 1797082774351,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212213929_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "자가진단 S8 이 재발 서명 hits 결과의 재발 판정(recur)을 써서 판정함(selfcheck.autoapply 사례 추가)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797079169821,
-   "dueMs": 1797082769821,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212213649_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "S2 시험과 반영 게이트를 저장소 폴더 대신 시작 때 만든 고정 사본에서 돌리고, 다시 재는 조건을 반영 대상 파일이 바뀐 때로 좁힘",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797079009243,
-   "dueMs": 1797082609243,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212213341_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "바꿀 내용 없이 열린 개선안을 기다리라고만 적은 안은 새로 등록하지 않고 그 열린 안에 근거와 사건을 붙임",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797078821770,
-   "dueMs": 1797082421770,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212213337_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "진단 사다리의 반영 실패 묶음이 applyFailKind 판정을 써서 반영할 수 없는 안과 할 일 없음 반려 안을 세지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797078817710,
-   "dueMs": 1797082417710,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212212940_VISION",
-   "kind": "proposal",
-   "rule": "vision",
-   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797078580532,
-   "dueMs": 1797082180532,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212211926_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "사건 조치 중 VMA, VMU 대화가 바꾼 파일과 작업 이력 수집이 쓴 WORKLOG.md 를 에이전트 범위 밖 변경에서 나눔",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797077967000,
-   "dueMs": 1797081567000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261212210900_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "사건 조치 결과의 dupOf 개선안을 사건에 연결하고, 반영을 막은 시험 실패 원인(조치 중 사건에 담당이 붙음)과 게이트 비교의 개선안 번호 차이를 함께 고침",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797079681000,
-   "dueMs": 1797083281000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261212204450_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "병렬 되돌림 기록에 반영할 수 없는 안 부류를 남기고 준비 확인이 그 부류만 읽어 1건씩 다시 반영하지 않음(변경 없음은 결과 칸으로만 판정)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797075892000,
-   "dueMs": 1797079492000,
-   "wait": "자동 반영 대기열",
    "overdue": true
   },
   {
@@ -4015,30 +4004,6 @@
    "owner": "autoapply",
    "lastMs": 1797071745917,
    "dueMs": 1797075345917,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212193542_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "U43 감지기가 반영 실패 진단 시각을 진행으로 세고, 다음 항목을 앞 차례 대기가 아닌 안에서 고름",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797071742047,
-   "dueMs": 1797075342047,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212193025_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "U32 감지기가 컨설팅 자리 대기와 실행 중 기록(consult.request, wait, start, end)을 읽어 미기동으로 올리지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797071425345,
-   "dueMs": 1797075025345,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -4207,18 +4172,6 @@
    "owner": "autoapply",
    "lastMs": 1797185595000,
    "dueMs": 1797189195000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212181926_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "재발 서명 이벤트 조건의 칸=값(stale, restaleNo, why 등)을 저장하고, 읽지 못한 글이 남은 조건은 세지 않고 unparsed 로 남김",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797168889000,
-   "dueMs": 1797172489000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -4403,28 +4356,16 @@
    "overdue": true
   },
   {
-   "id": "20261212144709_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "U50 감지기가 할 일 없어 반려한 안(진단 decision reject)을 처리 가능한 안으로 세지 않게 함(대기 안 20261210122129_INC 와 같음)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797054429730,
-   "dueMs": 1797058029730,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261212144520_INC",
    "kind": "proposal",
    "rule": "incident",
    "title": "먼저 반영된 안이 해결한 안은 대상 밖 다른 변경이 있어도 대체로 끝내고, 재진단이 할 일 없음으로 반려한 안은 U21 반영 실패에서 뺌",
    "status": "pending",
    "owner": "autoapply",
-   "lastMs": 1797229276000,
-   "dueMs": 1797232876000,
+   "lastMs": 1797244856000,
+   "dueMs": 1797248456000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261212143721_SELF",
@@ -4475,50 +4416,14 @@
    "overdue": true
   },
   {
-   "id": "20261212134331_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "묶음 끝 게이트에서 실패한 시험과 관련된 안만 되돌리고 게이트 1회로 다시 확인(waveFinal)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797050612000,
-   "dueMs": 1797054212000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261212133714_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "t_packs.js 에 provides 에 있는 계약의 null 함수 표본 추가",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797050234967,
-   "dueMs": 1797053834967,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212132935_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "t_packs.js 에 선택 계약 null 함수의 미검증 표시 사례 추가",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797049775479,
-   "dueMs": 1797053375479,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261212131316_INC",
    "kind": "proposal",
    "rule": "incident",
    "title": "사건 조치나 점검이 AI 자리를 쓰는 동안에도 부하 기준 안이면 BATCH JOB 반영이 자리를 따로 잡고 시작",
    "status": "pending",
    "owner": "autoapply",
-   "lastMs": 1797071743000,
-   "dueMs": 1797075343000,
+   "lastMs": 1797270307000,
+   "dueMs": 1797273907000,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
    "overdue": true
   },
@@ -4691,18 +4596,6 @@
    "overdue": true
   },
   {
-   "id": "20261212120851_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(먼저 반영된 안 목록의 id 를 잘못 집음)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797079936000,
-   "dueMs": 1797083536000,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
    "id": "20261212120631_INC",
    "kind": "proposal",
    "rule": "incident",
@@ -4724,42 +4617,6 @@
    "lastMs": 1797044667554,
    "dueMs": 1797048267554,
    "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212120425_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "Role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌림(20261210173840_INC 와 같음)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797044665007,
-   "dueMs": 1797048265007,
-   "wait": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-   "overdue": true
-  },
-  {
-   "id": "20261212110406_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "Source Backup, git-merge 의 git 쓰기 작업 조회가 시간 초과면 '없음' 으로 보지 않고 다시 조회(index.lock 잘못 치움 방지)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797041046555,
-   "dueMs": 1797044646555,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261212110135_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "R356 사건 칸 조치 지시 분리 시험 추가(새 파일 표시)와 추가 항목 작성 안내에 newFiles, deletes 칸 추가",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797040895941,
-   "dueMs": 1797044495941,
-   "wait": "자동 반영 대기열",
    "overdue": true
   },
   {
@@ -4883,18 +4740,6 @@
    "overdue": true
   },
   {
-   "id": "20261211194510_VISION",
-   "kind": "proposal",
-   "rule": "vision",
-   "title": "개념 재정립: '지금 할 수 있는 일'을 반영 루프와 같은 함수 1개로 정하고, U3 는 AI 자리가 비었는데 그 일을 시작하지 않은 시간만 fail 로 봄(20261210125021_VISION 이어받음)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797085361000,
-   "dueMs": 1797088961000,
-   "wait": "반영 대기(23:22)",
-   "overdue": true
-  },
-  {
    "id": "20261211184040_INC",
    "kind": "proposal",
    "rule": "incident",
@@ -4976,18 +4821,6 @@
    "lastMs": 1797116030000,
    "dueMs": 1797119630000,
    "wait": "반영 대기(07:53)",
-   "overdue": true
-  },
-  {
-   "id": "20261211083346_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "모든 반영 게이트를 막는 시험의 수정 안은 자동 반영 줄 앞으로 보냄",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796945626249,
-   "dueMs": 1796949226249,
-   "wait": "자동 반영 대기열",
    "overdue": true
   },
   {
@@ -5135,18 +4968,6 @@
    "overdue": true
   },
   {
-   "id": "20261210071947_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "2026-12-10 창 안 처음 읽기 2구간, 다시 읽기 2구간 측정 뒤 보고서 4절 미측정 행 채움",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797117428000,
-   "dueMs": 1797121028000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261210070424_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -5213,8 +5034,8 @@
    "title": "대기·보류 사유 공용 기록(orch-waitreg.js)을 두고 생산 모듈은 적기만, 감지기 U3, U32, U43 은 읽기만 함",
    "status": "pending",
    "owner": "autoapply",
-   "lastMs": 1797085387000,
-   "dueMs": 1797088987000,
+   "lastMs": 1797257481000,
+   "dueMs": 1797261081000,
    "wait": "반영 대기(23:23)",
    "overdue": true
   },
@@ -5279,18 +5100,6 @@
    "overdue": true
   },
   {
-   "id": "20261209194954_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "U21 에서 뺀 반영할 수 없는 안을 BATCH JOB 실행 단계, 확인 완료, 재진단으로 보냄",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796813394693,
-   "dueMs": 1796816994693,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261209194953_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -5315,90 +5124,6 @@
    "overdue": true
   },
   {
-   "id": "20261209134434_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "사본 tools/Harness/vibe_ctx.py 순환 import 원인 확인",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796791474281,
-   "dueMs": 1796795074281,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209134430_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "사본 VibeCore 이동 목록에 quick.json, user_rules.json, tools/packs 넣기",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797159714000,
-   "dueMs": 1797163314000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209133536_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "리허설 게이트 5 재실행(20261209132118_SELF 반영 뒤)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796790936493,
-   "dueMs": 1796794536493,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209131957_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "P9 이동 목록에서 tools/VibeManager/quick.json, user_rules.json 이 VibeCore 로 가지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796789997639,
-   "dueMs": 1796793597639,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209131955_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "P9 패치 vibemanager.diff 가 vibe-ctx.js 에 자기 참조 require 를 넣음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797159619000,
-   "dueMs": 1797163219000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209131514_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "P9 경로 패치가 vibe-ctx.js REPO 를 자기 자신 require 로 바꿔 불러오기 실패",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796789714523,
-   "dueMs": 1796793314523,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209125649_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "cmd, ps1 고정 경로 18행 프로젝트 루트 얻는 방법 정함",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796788609762,
-   "dueMs": 1796792209762,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261209091437_INC",
    "kind": "proposal",
    "rule": "incident",
@@ -5419,18 +5144,6 @@
    "owner": "autoapply",
    "lastMs": 1796770039608,
    "dueMs": 1796773639608,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209074443_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "실행 중 BATCH JOB 의 멈춤을 고치는 안을 그 BATCH JOB 마무리 뒤로 미루지 않음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796769883165,
-   "dueMs": 1796773483165,
    "wait": "자동 반영 대기열",
    "overdue": true
   },
@@ -5459,54 +5172,6 @@
    "overdue": true
   },
   {
-   "id": "20261209064330_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "P12 S, L 흐름 G8 실패(E2E 미실행 사람 결정, 미검증 455) 해소",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796766210442,
-   "dueMs": 1796769810442,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209062829_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "audit.esign 이 등급 L 에서 켜져 3.9.4 표와 다름",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797142275000,
-   "dueMs": 1797145875000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209050810_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797153641000,
-   "dueMs": 1797157241000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209043731_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "사다리가 낸 L3, L4 구조 개선안을 재취합 보류(focusPark)에서 빼고, 이미 보류된 사다리 안은 보류를 풀어 반영 줄에 세움",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796758651658,
-   "dueMs": 1796762251658,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261209030414_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -5515,54 +5180,6 @@
    "owner": "autoapply",
    "lastMs": 1796753054590,
    "dueMs": 1796756654590,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209022934_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "gen.js 가 새 프로젝트에 harness.json 이 없으면 안내 없이 오류 원문과 종료 코드 1 로 끝남",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796750974383,
-   "dueMs": 1796754574383,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261209011626_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "도메인 팩 scm, mes 에 pack.json 없음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797147975000,
-   "dueMs": 1797151575000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261208231857_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "gen.js 가 신규 프로젝트 harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 가 없으면 path.join(undefined) 오류로 멈춤",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797139093000,
-   "dueMs": 1797142693000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261205202222_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "BATCH JOB 양보와 대기열 기아를 고치는 안을 재취합 보류(focusPark)에서 빼서 BATCH JOB 중에도 반영 차례에 세움",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796469742832,
-   "dueMs": 1796473342832,
    "wait": "자동 반영 대기열",
    "overdue": true
   },
@@ -5924,18 +5541,6 @@
    "lastMs": 1796454111000,
    "dueMs": 1796457711000,
    "wait": "반영 대기(16:01)",
-   "overdue": true
-  },
-  {
-   "id": "20261205143003_INC",
-   "kind": "proposal",
-   "rule": "incident",
-   "title": "재발 서명의 사건이 다시 난 개선안은 BATCH JOB 마무리 뒤로 미루지 않고 반영 줄 맨 앞에 세움",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796448603618,
-   "dueMs": 1796452203618,
-   "wait": "자동 반영 대기열",
    "overdue": true
   },
   {
@@ -6440,18 +6045,6 @@
    "lastMs": 1796454111000,
    "dueMs": 1796457711000,
    "wait": "반영 대기(16:01)",
-   "overdue": true
-  },
-  {
-   "id": "20261205055958_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "묶음 끝 게이트가 관계없는 팩 시험 실패로 이 안을 되돌림",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796417998539,
-   "dueMs": 1796421598539,
-   "wait": "자동 반영 대기열",
    "overdue": true
   },
   {
@@ -7115,78 +6708,6 @@
    "overdue": true
   },
   {
-   "id": "20261204225233_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "환경설정 스킬 표(openSkills)의 승인 기록이 설치 폴더 기준 경로(~/.vscode/.vibe/skill_approvals.jsonl)에 쌓임",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796392353357,
-   "dueMs": 1796395953357,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261204223437_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "P6 GATE_PASS 다시 판정과 결정 목록 기록",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796391277127,
-   "dueMs": 1796394877127,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261204223435_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "게이트 3 기준값 rulesDir 갱신 또는 승인된 차이 목록 반영",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797170021000,
-   "dueMs": 1797173621000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261204202937_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "분류표 pack 열 낱말 playwright 대응 팩 없음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796383777710,
-   "dueMs": 1796387377710,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261204202519_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "자가진단 지시문도 프로젝트 단계 스킬을 쓰게(orch-selfcheck.js diagPrompt)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796383519752,
-   "dueMs": 1796387119752,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261204200754_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "마법사 3번 화면에 scanAsis 결과(확장자 수, 팩 추천, 팩 없음) 표시 연결",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797131664000,
-   "dueMs": 1797135264000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261204193211_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -7295,18 +6816,6 @@
    "overdue": true
   },
   {
-   "id": "20261204044432_VISION_2",
-   "kind": "proposal",
-   "rule": "vision",
-   "title": "시한 있는 문장 규칙 정리 안(S11 L1)을 BATCH JOB 보류(park)와 마무리 뒤 미룸에서 뺌",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796327072978,
-   "dueMs": 1796330672978,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261204042035_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -7331,30 +6840,6 @@
    "overdue": true
   },
   {
-   "id": "20261203224106_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "tools/Harness/verify/*.py 26건 원문 줄바꿈 LF → CRLF 로 바뀜",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796305266107,
-   "dueMs": 1796308866107,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261203224105_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "분류표 quick.json 행이 원문과 4곳 어긋남(VMA 새 행, Workbench → VMU, VMO/VMW 순서)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796305265103,
-   "dueMs": 1796308865103,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261203215442_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -7364,18 +6849,6 @@
    "lastMs": 1797119549000,
    "dueMs": 1797123149000,
    "wait": "반영 대기(08:52)",
-   "overdue": true
-  },
-  {
-   "id": "20261203201717_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "whole-BASE 사본 29건, quick.json 계층 행을 현재 원문으로 다시 만듦",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796296637803,
-   "dueMs": 1796300237803,
-   "wait": "자동 반영 대기열",
    "overdue": true
   },
   {
@@ -7415,18 +6888,6 @@
    "overdue": true
   },
   {
-   "id": "20261203183818_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "20261201090516_SELF 를 superseded 로 돌림(대체 안 20261202091416_SELF)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1797165561000,
-   "dueMs": 1797169161000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261203150018_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -7461,6 +6922,166 @@
    "dueMs": 1796363938000,
    "wait": "승인됨. 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src",
    "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:1",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 1,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 1/5",
+   "status": "proposed",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "20261214220626_SELF",
+   "lastMs": 1797253586003,
+   "dueMs": 1797257186003,
+   "wait": "하위 안 20261214220626_SELF pending",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:2",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 2,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 2/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:3",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 3,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 3/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:4",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 4,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 4/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:5",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 5,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 5/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "관찰 판정",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:1",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 1,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 1/5",
+   "status": "proposed",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "20261214231131_SELF",
+   "lastMs": 1797257490840,
+   "dueMs": 1797261090840,
+   "wait": "하위 안 20261214231131_SELF pending",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:2",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 2,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 2/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:3",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 3,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 3/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:4",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 4,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 4/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:5",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 5,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 5/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "관찰 판정",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
   }
  ],
  "handoffs": {
@@ -7494,11 +7115,6 @@
    "lastMs": 1797113256736,
    "owner": "agent"
   },
-  "20261212_192044_R12_ALL_2": {
-   "n": 3,
-   "lastMs": 1797106901558,
-   "owner": "agent"
-  },
   "20261212_144213_R12_ALL": {
    "n": 3,
    "lastMs": 1797106901558,
@@ -7524,22 +7140,7 @@
    "lastMs": 1797106901558,
    "owner": "agent"
   },
-  "20261212_120208_R12_ALL_2": {
-   "n": 3,
-   "lastMs": 1797106901558,
-   "owner": "agent"
-  },
-  "20261211_183424_R12_ALL": {
-   "n": 3,
-   "lastMs": 1797106901558,
-   "owner": "agent"
-  },
   "20261210_215047_R12_ALL": {
-   "n": 3,
-   "lastMs": 1797106901558,
-   "owner": "agent"
-  },
-  "20261210_202328_R12_ALL": {
    "n": 3,
    "lastMs": 1797106901558,
    "owner": "agent"
@@ -7564,11 +7165,6 @@
    "lastMs": 1797106901558,
    "owner": "agent"
   },
-  "20261210_055349_R12_ALL_2": {
-   "n": 3,
-   "lastMs": 1797106901558,
-   "owner": "agent"
-  },
   "20261210_010044_R12_ALL_3": {
    "n": 3,
    "lastMs": 1797106901558,
@@ -7579,15 +7175,10 @@
    "lastMs": 1797106901558,
    "owner": "agent"
   },
-  "20261212_212917_R12_ALL_2": {
-   "n": 2,
-   "lastMs": 1797113256736,
-   "owner": "agent"
-  },
   "20261213_001802_R12_ALL": {
-   "n": 1,
-   "lastMs": 1797095507775,
-   "owner": "agent"
+   "n": 2,
+   "lastMs": 1797273202269,
+   "owner": "vmo"
   },
   "20261211_072819_R12_ALL": {
    "n": 1,
@@ -7598,17 +7189,213 @@
    "n": 1,
    "lastMs": 1797154461404,
    "owner": "agent"
+  },
+  "20261214_063701_R12_ALL": {
+   "n": 3,
+   "lastMs": 1797268042978,
+   "owner": "vmo"
+  },
+  "20261212_192044_R12_ALL_3": {
+   "n": 3,
+   "lastMs": 1797272053306,
+   "owner": "agent"
+  },
+  "20261214_121043_R12_ALL": {
+   "n": 3,
+   "lastMs": 1797273870226,
+   "owner": "vmo"
+  },
+  "20261214_121042_R12_ALL_2": {
+   "n": 3,
+   "lastMs": 1797273870226,
+   "owner": "vmo"
+  },
+  "20261214_094030_R12_ALL_2": {
+   "n": 3,
+   "lastMs": 1797273870226,
+   "owner": "vmo"
+  },
+  "20261212_130606_R12_ALL": {
+   "n": 1,
+   "lastMs": 1797270042455,
+   "owner": "agent"
+  },
+  "20261214_225534_R12_ALL": {
+   "n": 1,
+   "lastMs": 1797271128591,
+   "owner": "vmo"
   }
  },
  "counts": {
-  "open": 610,
-  "overdue": 598,
-  "waiting": 589,
+  "open": 579,
+  "overdue": 566,
+  "waiting": 563,
   "handed": 0,
-  "stuck": 21
+  "stuck": 10
  },
- "lastHand": "2026-12-13T18:34:21+09:00",
- "planItems": [],
+ "lastHand": "2026-12-15T03:44:30+09:00",
+ "planItems": [
+  {
+   "id": "plan:20261212212940_VISION:1",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 1,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 1/5",
+   "status": "proposed",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "20261214220626_SELF",
+   "lastMs": 1797253586003,
+   "dueMs": 1797257186003,
+   "wait": "하위 안 20261214220626_SELF pending",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:2",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 2,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 2/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:3",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 3,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 3/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:4",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 4,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 4/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261212212940_VISION:5",
+   "kind": "plan-step",
+   "plan": "20261212212940_VISION",
+   "step": 5,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽 · 단계 5/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "관찰 판정",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797257176169,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:1",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 1,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 1/5",
+   "status": "proposed",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "20261214231131_SELF",
+   "lastMs": 1797257490840,
+   "dueMs": 1797261090840,
+   "wait": "하위 안 20261214231131_SELF pending",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:2",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 2,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 2/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:3",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 3,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 3/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:4",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 4,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 4/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "하위 안 생성",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  },
+  {
+   "id": "plan:20261213190743_VISION:5",
+   "kind": "plan-step",
+   "plan": "20261213190743_VISION",
+   "step": 5,
+   "rule": "L4plan",
+   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 · 단계 5/5",
+   "status": "todo",
+   "owner": "vmo",
+   "next": "관찰 판정",
+   "proposal": "",
+   "lastMs": 0,
+   "dueMs": 1797260916744,
+   "wait": "앞 단계 진행 중",
+   "overdue": true
+  }
+ ],
  "planHandoffs": {},
- "planAt": "2026-12-14T15:53:14+09:00"
+ "planAt": "2026-12-15T04:06:42+09:00"
 }

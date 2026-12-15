@@ -11,7 +11,9 @@ const T = require('./templates');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 let ID = (a.find(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--feature' && a[a.indexOf(x) - 1] !== '--page' && a[a.indexOf(x) - 1] !== '--config') || '').toUpperCase();
 if (!ID) { console.error('화면ID 를 지정하세요'); process.exit(2); }
-const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
+// 2026-12-14 VMO 20261209022934_SELF: harness.json 없음 = 안내와 종료 코드 2(종전 ENOENT 원문, 종료 코드 1)
+const CFG_FILE = opt('--config', HARNESS_JSON); if (!fs.existsSync(CFG_FILE)) { console.error(`프로젝트 harness.json 없음: ${CFG_FILE}`); process.exit(2); }
+const cfg = JSON.parse(fs.readFileSync(CFG_FILE, 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 // 2026-12-05 VMO 20261205162010_SELF: 맥락 해석기(vibe-ctx resolve) 값으로 원천을 고름. 해석 실패 = 종전 값
 //   기대값 원천 = 신규(greenfield, generative) 면 project.expectDir(요구 원장 Doc/spec), 그 밖(NSCM 전환) = 종전 cfg.asisOutDir(Doc/asisfacts)

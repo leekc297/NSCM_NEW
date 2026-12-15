@@ -26,6 +26,12 @@ const NOTICE_STYLE_DATA_KEY: Record<NoticeStyleKind, string> = {
 const isNoticeFormatSpan = (element: Element): boolean =>
   element.tagName === 'SPAN' && !!(element as HTMLElement).dataset.noticeFormat;
 
+// 글자 색상 — 굵게/밑줄과 달리 on/off 가 아니라 값(hex)이라, CSS 규칙 대신 검증된 hex 를
+//   inline style(color)로 재조립해 렌더한다(sanitizer 가 입력 style 은 불신·제거하고 값만 재조립).
+const NOTICE_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
+const isNoticeColorSpan = (element: Element): boolean =>
+  element.tagName === 'SPAN' && NOTICE_COLOR_PATTERN.test((element as HTMLElement).dataset.noticeColor ?? '');
+
 const getNoticeStyleKind = (element: Element): NoticeStyleKind | undefined => {
   if (element.tagName !== 'SPAN') return undefined;
   const dataset = (element as HTMLElement).dataset;
@@ -97,6 +103,73 @@ const applyNoticeStyle = (
   styleElement.dataset[NOTICE_STYLE_DATA_KEY[kind]] = turnOn ? 'on' : 'off';
   styleElement.append(rebuilt);
   rebuilt = styleElement;
+
+  kept.forEach(entry => {
+    const element = globalThis.document.createElement('span');
+    if (entry.type === 'format') element.dataset.noticeFormat = entry.value;
+    else element.dataset[NOTICE_STYLE_DATA_KEY[entry.kind]] = entry.value;
+    element.append(rebuilt);
+    rebuilt = element;
+  });
+
+  spliceParent.insertBefore(rebuilt, insertionRef);
+
+  let cursor = originalParent;
+  while (cursor && cursor !== spliceParent && cursor.childNodes.length === 0) {
+    const next = cursor.parentElement;
+    cursor.remove();
+    cursor = next;
+  }
+};
+
+// 선택 텍스트에 글자 색상을 입힌다(color=null 이면 색 제거). 기존 색 span 은 교체하고,
+//   포맷(H1/H2/P)·굵게/기울임/밑줄 조상 span 은 그대로 보존한다(applyNoticeStyle 과 동일 구조).
+const applyNoticeColor = (textNode: Text, editor: HTMLDivElement, color: string | null) => {
+  type KeptAncestor =
+    | { type: 'format'; value: string }
+    | { type: 'style'; kind: NoticeStyleKind; value: string };
+  const kept: KeptAncestor[] = [];
+
+  let boundaryChild: Node = textNode;
+  let ancestor = textNode.parentElement;
+
+  // 색 span 도 경계로 삼아 소비(=교체)하고, 포맷·굵게/기울임/밑줄 조상은 kept 로 보존한다.
+  while (
+    ancestor &&
+    ancestor !== editor &&
+    (isKnownInlineDecorator(ancestor) || isNoticeColorSpan(ancestor))
+  ) {
+    const formatValue = isNoticeFormatSpan(ancestor) ? ancestor.dataset.noticeFormat : undefined;
+    const styleKind = getNoticeStyleKind(ancestor);
+
+    if (formatValue) {
+      kept.push({ type: 'format', value: formatValue });
+    } else if (styleKind) {
+      kept.push({
+        type: 'style',
+        kind: styleKind,
+        value: ancestor.dataset[NOTICE_STYLE_DATA_KEY[styleKind]] as string,
+      });
+    }
+    // 색 span(data-notice-color)은 kept 에 넣지 않는다 → 재조립 시 새 색으로 교체/제거된다.
+
+    boundaryChild = ancestor;
+    ancestor = ancestor.parentElement;
+  }
+
+  const spliceParent = boundaryChild.parentElement ?? editor;
+  const insertionRef = boundaryChild.nextSibling;
+  const originalParent = textNode.parentElement;
+
+  let rebuilt: Node = textNode;
+
+  if (color) {
+    const colorElement = globalThis.document.createElement('span');
+    colorElement.dataset.noticeColor = color;
+    colorElement.style.color = color; // 에디터 라이브 표시용 — 저장 후엔 sanitizer 가 값으로 재조립
+    colorElement.append(rebuilt);
+    rebuilt = colorElement;
+  }
 
   kept.forEach(entry => {
     const element = globalThis.document.createElement('span');
@@ -287,6 +360,7 @@ export const NoticeRichTextEditor = ({ uploadImage, isImageUploading }: NoticeRi
   const { t } = useTranslation();
   const editorRef = useRef<HTMLDivElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const colorInputRef = useRef<HTMLInputElement>(null);
   const savedRangeRef = useRef<Range | null>(null);
   const setAlert = useMessageStore(state => state.setAlert);
   const persistenceTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -539,6 +613,53 @@ export const NoticeRichTextEditor = ({ uploadImage, isImageUploading }: NoticeRi
     syncContent();
   };
 
+  // 글자 색상 적용 — color=null 이면 색 제거. 선택 영역이 있어야 적용한다(캐럿만 있으면 무시).
+  //   savedRange: 네이티브 색상 다이얼로그가 선택을 풀기 때문에, 피커 경로는 저장해둔 range 로 복원한다.
+  const applyNoticeColorToSelection = (color: string | null, savedRange?: Range | null) => {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    const selection = globalThis.document.getSelection();
+    if (!selection) return;
+
+    const liveRange =
+      selection.rangeCount && editor.contains(selection.getRangeAt(0).commonAncestorContainer)
+        ? selection.getRangeAt(0)
+        : undefined;
+    const sourceRange =
+      savedRange && editor.contains(savedRange.commonAncestorContainer) ? savedRange : liveRange;
+    if (!sourceRange || sourceRange.collapsed) return;
+
+    const clonedRange = sourceRange.cloneRange();
+    editor.focus();
+    selection.removeAllRanges();
+    selection.addRange(clonedRange);
+
+    const selectedTextNodes = collectSplitSelectedTextNodes(clonedRange, editor);
+    selectedTextNodes.forEach(textNode => applyNoticeColor(textNode, editor, color));
+
+    const firstNode = selectedTextNodes[0];
+    const lastNode = selectedTextNodes.at(-1);
+    if (firstNode && lastNode) {
+      const nextRange = globalThis.document.createRange();
+      nextRange.setStartBefore(firstNode);
+      nextRange.setEndAfter(lastNode);
+      selection.removeAllRanges();
+      selection.addRange(nextRange);
+    }
+
+    syncContent();
+  };
+
+  const handleOpenColorPicker = () => {
+    saveEditorSelection();
+    colorInputRef.current?.click();
+  };
+
+  const handleColorInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    applyNoticeColorToSelection(event.currentTarget.value, savedRangeRef.current);
+  };
+
   const handleToolbarMouseDown = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
   };
@@ -672,6 +793,28 @@ export const NoticeRichTextEditor = ({ uploadImage, isImageUploading }: NoticeRi
         >
           U
         </button>
+        <span className={styles.divider} />
+        {/* color input 을 display:none 으로 두면 레이아웃 위치가 없어 OS 색상 다이얼이 화면 좌상단에
+            뜬다. 버튼 위에 투명(opacity:0, pointer-events:none)으로 겹쳐 둬 다이얼이 버튼 옆에 뜨게 한다. */}
+        <span className={styles.colorWrap}>
+          <button
+            type='button'
+            className={`${styles.toolbarButton} ${styles.color}`}
+            aria-label={t('LBL00688', '_Color')}
+            onMouseDown={handleToolbarMouseDown}
+            onClick={handleOpenColorPicker}
+          >
+            A
+          </button>
+          <input
+            ref={colorInputRef}
+            type='color'
+            className={styles.colorInput}
+            tabIndex={-1}
+            aria-hidden='true'
+            onChange={handleColorInputChange}
+          />
+        </span>
         <span className={styles.divider} />
         <button
           type='button'

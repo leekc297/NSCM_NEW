@@ -1,0 +1,80 @@
+SQL_ID  aarr3dj2sv3ht, child number 0
+-------------------------------------
+/* TAG_b3 */ SELECT /*+ LEADING(I LE) USE_NL(LE) INDEX(LE 
+PK_SCM_ITEM_LINE_ASSIGN_M) */ LE.DIVISION_ID, LE.COMPANY_ID, 
+LE.SITE_ID, LE.PLANT_ID, LE.FACTORY_ID, LE.LINE_ID, LE.ELECTRODE_TYPE, 
+LE.OPERATION_ID, 'LA001', LE.ITEM_ID      , NVL(TRUNC(LE.LANE_QTY), 0), 
+NULL, LE.MONTH, NULL, CAST(TRIM(LE.PRIORITY) AS NUMBER(10,4))   FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN LE, GT_SCP0049_STD_ITEM I  WHERE 
+LE.DIVISION_ID = I.DIVISION_ID AND LE.COMPANY_ID = I.COMPANY_ID AND 
+LE.SITE_ID = I.SITE_ID AND LE.PLANT_ID = I.PLANT_ID    AND 
+LE.FACTORY_ID = I.FACTORY_ID AND LE.OPERATION_ID = I.OPERATION_ID AND 
+LE.LINE_ID = I.LINE_ID AND UPPER(LE.ELECTRODE_TYPE) = 
+UPPER(I.ELECTRODE_TYPE)    AND LE.ITEM_ID = I.ITEM_ID AND 
+NVL(LE.LANE_QTY, 0) = NVL(I.LANE_QTY, 0) AND LE.MONTH >= '202612' AND 
+LE.MONTH <= '202712'
+ 
+Plan hash value: 1153915260
+ 
+--------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+--------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT             |                           |      1 |        |  39916 |00:00:00.05 |   11907 |
+|   1 |  NESTED LOOPS                |                           |      1 |      4 |  39916 |00:00:00.05 |   11907 |
+|   2 |   NESTED LOOPS               |                           |      1 |   8168 |  39916 |00:00:00.03 |    7488 |
+|   3 |    TABLE ACCESS FULL         | GT_SCP0049_STD_ITEM       |      1 |   8168 |   3365 |00:00:00.01 |      70 |
+|*  4 |    INDEX RANGE SCAN          | PK_SCM_ITEM_LINE_ASSIGN_M |   3365 |      1 |  39916 |00:00:00.02 |    7418 |
+|*  5 |   TABLE ACCESS BY INDEX ROWID| SCM_ITEM_LINE_ASSIGN_M    |  39916 |      1 |  39916 |00:00:00.02 |    4419 |
+--------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   4 - access("LE"."COMPANY_ID"="I"."COMPANY_ID" AND "LE"."DIVISION_ID"="I"."DIVISION_ID" AND 
+              "LE"."SITE_ID"="I"."SITE_ID" AND "LE"."PLANT_ID"="I"."PLANT_ID" AND "LE"."FACTORY_ID"="I"."FACTORY_ID" AND 
+              "LE"."ITEM_ID"="I"."ITEM_ID" AND "LE"."OPERATION_ID"="I"."OPERATION_ID" AND "LE"."LINE_ID"="I"."LINE_ID" 
+              AND "LE"."MONTH">='202612' AND "LE"."MONTH"<='202712')
+       filter((UPPER("LE"."ELECTRODE_TYPE")=UPPER("I"."ELECTRODE_TYPE") AND "LE"."MONTH">='202612' AND 
+              "LE"."MONTH"<='202712'))
+   5 - filter(NVL("LE"."LANE_QTY",0)=NVL("I"."LANE_QTY",0))
+ 
+SQL_ID  aarr3dj2sv3ht, child number 1
+-------------------------------------
+/* TAG_b3 */ SELECT /*+ LEADING(I LE) USE_NL(LE) INDEX(LE 
+PK_SCM_ITEM_LINE_ASSIGN_M) */ LE.DIVISION_ID, LE.COMPANY_ID, 
+LE.SITE_ID, LE.PLANT_ID, LE.FACTORY_ID, LE.LINE_ID, LE.ELECTRODE_TYPE, 
+LE.OPERATION_ID, 'LA001', LE.ITEM_ID      , NVL(TRUNC(LE.LANE_QTY), 0), 
+NULL, LE.MONTH, NULL, CAST(TRIM(LE.PRIORITY) AS NUMBER(10,4))   FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN LE, GT_SCP0049_STD_ITEM I  WHERE 
+LE.DIVISION_ID = I.DIVISION_ID AND LE.COMPANY_ID = I.COMPANY_ID AND 
+LE.SITE_ID = I.SITE_ID AND LE.PLANT_ID = I.PLANT_ID    AND 
+LE.FACTORY_ID = I.FACTORY_ID AND LE.OPERATION_ID = I.OPERATION_ID AND 
+LE.LINE_ID = I.LINE_ID AND UPPER(LE.ELECTRODE_TYPE) = 
+UPPER(I.ELECTRODE_TYPE)    AND LE.ITEM_ID = I.ITEM_ID AND 
+NVL(LE.LANE_QTY, 0) = NVL(I.LANE_QTY, 0) AND LE.MONTH >= '202612' AND 
+LE.MONTH <= '202712'
+ 
+Plan hash value: 1153915260
+ 
+--------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+--------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT             |                           |      1 |        |   5449 |00:00:00.01 |    2119 |
+|   1 |  NESTED LOOPS                |                           |      1 |      4 |   5449 |00:00:00.01 |    2119 |
+|   2 |   NESTED LOOPS               |                           |      1 |   8168 |   5449 |00:00:00.01 |    1400 |
+|   3 |    TABLE ACCESS FULL         | GT_SCP0049_STD_ITEM       |      1 |   8168 |    575 |00:00:00.01 |     129 |
+|*  4 |    INDEX RANGE SCAN          | PK_SCM_ITEM_LINE_ASSIGN_M |    575 |      1 |   5449 |00:00:00.01 |    1271 |
+|*  5 |   TABLE ACCESS BY INDEX ROWID| SCM_ITEM_LINE_ASSIGN_M    |   5449 |      1 |   5449 |00:00:00.01 |     719 |
+--------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   4 - access("LE"."COMPANY_ID"="I"."COMPANY_ID" AND "LE"."DIVISION_ID"="I"."DIVISION_ID" AND 
+              "LE"."SITE_ID"="I"."SITE_ID" AND "LE"."PLANT_ID"="I"."PLANT_ID" AND "LE"."FACTORY_ID"="I"."FACTORY_ID" AND 
+              "LE"."ITEM_ID"="I"."ITEM_ID" AND "LE"."OPERATION_ID"="I"."OPERATION_ID" AND "LE"."LINE_ID"="I"."LINE_ID" 
+              AND "LE"."MONTH">='202612' AND "LE"."MONTH"<='202712')
+       filter((UPPER("LE"."ELECTRODE_TYPE")=UPPER("I"."ELECTRODE_TYPE") AND "LE"."MONTH">='202612' AND 
+              "LE"."MONTH"<='202712'))
+   5 - filter(NVL("LE"."LANE_QTY",0)=NVL("I"."LANE_QTY",0))
+ 

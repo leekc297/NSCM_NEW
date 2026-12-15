@@ -12,7 +12,7 @@ describe('mapDemandTrend', () => {
     expect(points[23].x).toBe('2027-11');
   });
 
-  it('데이터 없는 달은 null, 범위 밖 데이터는 버린다', () => {
+  it('자기 구간의 데이터 없는 달은 0, 구간 밖은 null, 범위 밖 데이터는 버린다', () => {
     const points = mapDemandTrend(
       [
         { CATEGORY: '2026-05', SERIES: 'actual', VALUE: 168 },
@@ -23,8 +23,13 @@ describe('mapDemandTrend', () => {
     );
     expect(points).toHaveLength(24);
     expect(points.find(p => p.x === '2026-05')?.actual).toBe(168);
-    expect(points.find(p => p.x === '2026-06')?.actual).toBeNull();
+    // 실적 구간(기준월 포함 과거 12개월)의 빈 달은 0, 예측 구간에선 실적 null.
+    expect(points.find(p => p.x === '2026-06')?.actual).toBe(0);
+    expect(points.find(p => p.x === '2026-12')?.actual).toBeNull();
+    // 예측 구간(미래 12개월)의 빈 달은 0, 실적 구간에선 예측 null.
     expect(points.find(p => p.x === '2026-12')?.aiFcst).toBe(100);
+    expect(points.find(p => p.x === '2027-01')?.mktFcst).toBe(0);
+    expect(points.find(p => p.x === '2026-11')?.mktFcst).toBeNull();
     expect(points.some(p => p.x === '2025-01')).toBe(false);
   });
 

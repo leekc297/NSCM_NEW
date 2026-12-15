@@ -1,0 +1,14 @@
+// 저장된 행의 첨부파일명 = 다운로드 링크
+.fileLink {
+  color: var(--primary-600, #1570ef);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// 파일등록 버튼 셀 (SDM1010 regButtons 와 동일 배치)
+.actionCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}

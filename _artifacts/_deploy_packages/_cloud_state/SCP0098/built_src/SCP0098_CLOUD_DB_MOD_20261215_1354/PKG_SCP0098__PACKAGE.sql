@@ -1,0 +1,92 @@
+PACKAGE PKG_SCP0098 IS
+
+    PROCEDURE P_COPY_MONTH_WEEK (
+        P_USER_ID       IN  VARCHAR2 DEFAULT '-'
+      , P_DAY_TYPE      IN  VARCHAR2 DEFAULT '-'
+      , P_DEBUG_MODE    IN  VARCHAR2 DEFAULT '-'
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_CAPA_MOBILITYIT (
+        P_TODAY_YYYYMMDD    IN  VARCHAR2
+      , P_FROM_YYYYMMDD     IN  VARCHAR2
+      , P_TO_YYYYMMDD       IN  VARCHAR2
+      , P_DIVISION_ID       IN  VARCHAR2
+      , P_PLANT_ID          IN  VARCHAR2
+      , P_LINE_ID           IN  VARCHAR2
+      , P_OPERATION_ID      IN  VARCHAR2
+      , P_MODEL_ID          IN  VARCHAR2
+      , P_ITEM_ID           IN  VARCHAR2
+      , P_NICK_NAME         IN  VARCHAR2
+      , P_BUCKET            IN  VARCHAR2
+      , P_USER_ID           IN  VARCHAR2
+      , P_DEBUG_MODE        IN  VARCHAR2
+      , O_RC                OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_CAPA_MOBILITYIT_LINE (
+        P_TODAY_YYYYMMDD    IN  VARCHAR2
+      , P_FROM_YYYYMMDD     IN  VARCHAR2
+      , P_TO_YYYYMMDD       IN  VARCHAR2
+      , P_DIVISION_ID       IN  VARCHAR2
+      , P_PLANT_ID          IN  VARCHAR2
+      , P_LINE_ID           IN  VARCHAR2
+      , P_OPERATION_ID      IN  VARCHAR2
+      , P_MODEL_ID          IN  VARCHAR2
+      , P_ITEM_ID           IN  VARCHAR2
+      , P_NICK_NAME         IN  VARCHAR2
+      , P_BUCKET            IN  VARCHAR2
+      , P_USER_ID           IN  VARCHAR2
+      , P_DEBUG_MODE        IN  VARCHAR2
+      , O_RC                OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_SAVE_SCP_CAPA (
+        P_ACTIVE_FLAG   IN  VARCHAR2
+      , P_DIVISION_ID   IN  VARCHAR2
+      , P_PLANT_ID      IN  VARCHAR2
+      , P_FACTORY_ID    IN  VARCHAR2
+      , P_OPERATION_ID  IN  VARCHAR2
+      , P_LINE_ID       IN  VARCHAR2
+      , P_ITEM_ID       IN  VARCHAR2
+      , P_YYYYMM        IN  VARCHAR2
+      , P_VALUE         IN  VARCHAR2
+      , P_USER_ID       IN  VARCHAR2
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_SAVE_SCP_CAPA_PRODUCT_RATE (
+        P_ACTIVE_FLAG     IN  VARCHAR2
+      , P_DIVISION_ID     IN  VARCHAR2
+      , P_PLANT_ID        IN  VARCHAR2
+      , P_FACTORY_ID      IN  VARCHAR2
+      , P_OPERATION_ID    IN  VARCHAR2
+      , P_LINE_ID         IN  VARCHAR2
+      , P_START_YYYYMMDD  IN  VARCHAR2
+      , P_END_YYYYMMDD    IN  VARCHAR2
+      , P_PRODUCT_RATE    IN  VARCHAR2
+      , P_USER_ID         IN  VARCHAR2
+      , O_RC              OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR   OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_SAVE_SCP_CAPA_WORK (
+        P_ACTIVE_FLAG   IN  VARCHAR2
+      , P_DIVISION_ID   IN  VARCHAR2
+      , P_PLANT_ID      IN  VARCHAR2
+      , P_FACTORY_ID    IN  VARCHAR2
+      , P_OPERATION_ID  IN  VARCHAR2
+      , P_LINE_ID       IN  VARCHAR2
+      , P_MEASURE       IN  VARCHAR2
+      , P_YYYYMMDD      IN  VARCHAR2
+      , P_VALUE         IN  VARCHAR2
+      , P_USER_ID       IN  VARCHAR2
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+END PKG_SCP0098;

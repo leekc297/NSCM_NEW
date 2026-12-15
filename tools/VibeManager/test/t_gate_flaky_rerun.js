@@ -37,6 +37,13 @@ const mkCtx = () => { const memo = new Map(); return { once(k, fn) { if (!memo.h
     chk('6 병렬 묶음 rerunTests 1회, 게이트 0회', f.n.rerun === 1 && f.n.gate === 0, JSON.stringify(f.n)); chk('6 안별 판정', a.newBad.length === 1 && b.newBad.length === 0 && a.mode === 'tests' && b.mode === 'tests', `${a.newBad.length}/${b.newBad.length}`);
     const ctx2 = mkCtx(); const f2 = fake(null); await Promise.all([flakyRecheck({ sc: f2.sc, selfPre: PRE, g, newBad: [T('t_y.js')], gOpt: {}, ctx: ctx2 }), flakyRecheck({ sc: f2.sc, selfPre: PRE, g, newBad: [T('t_y.js')], gOpt: {}, ctx: ctx2 })]);
     chk('6 병렬 묶음 결과 없음 = rerunTests 1회, 게이트 전체 1회', f2.n.rerun === 1 && f2.n.gate === 1, JSON.stringify(f2.n)); }
+  // 8) 개선안 20261212215625_SELF: 반영 전부터 있던 같은 실패(프로세스 번호만 다름)는 새 실패에서 빼고, 반영 전 통과하던 시험의 실패는 남김
+  { const V = pid => `S2 t_x.js 실패: exit 1 · PASS 1 · FAIL 1 · FAIL 잠금 pid=${pid} 남음`; const R = t => ({ detail: [t], detailKeys: ['S2|t_x.js'], keyText: [t] });
+    const run = async pre => { const g = Object.assign(G(['t_x.js']), R(V(15332))); const f = fake(files => Object.assign({ ok: false, files, failed: ['t_x.js'], sec: 1 }, R(V(972)))); const noted = []; f.sc.flakyNote = rows => { noted.push(...rows); return rows.length; };
+      const r = await flakyRecheck({ sc: f.sc, selfPre: pre, g, newBad: [V(15332)], gOpt: {}, ctx: null }); return { r, noted, gate: f.n.gate }; };
+    const x = await run(R(V(4120)));
+    chk('8 반영 전부터 있던 같은 실패 = 0건, 이력 문구와 바뀐 값, 흔들리는 시험 원장 0건', x.r.newBad.length === 0 && x.r.mode === 'tests' && x.gate === 0 && x.r.log.includes('반영 전부터 있던 같은 실패 1건 제외(실행마다 바뀌는 값 pid=15332)') && x.noted.length === 0, x.r.log);
+    const y = await run(PRE); chk('8 반영 전 통과하던 시험의 실패 = 1건', y.r.newBad.length === 1 && !/반영 전부터 있던/.test(y.r.log), y.r.log); }
   // 7) 실제 rerunTests: 임시 VM 폴더 + run_all.js --only. 흔들리는 시험(첫 실행 실패) 통과, 고정 실패는 남음, 없는 파일은 null
   { const root = fs.mkdtempSync(path.join(os.tmpdir(), 'flaky-')); const vibeDir = path.join(root, '.vibe'); const vm = path.join(root, 'tools', 'VibeManager');
     const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };

@@ -1,0 +1,15 @@
+// SDM4010 조회조건 — 화면 고유 스타일만 (폼 레이아웃은 공용 클래스)
+
+.keepWordsFormItem > div:first-of-type {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+// My Team 스위치 — 라벨 없는 칸, 우측 정렬 (목업: 등록 완료일 옆 'My Team' 토글)
+.switchCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 36px;
+  padding-right: 8px;
+}

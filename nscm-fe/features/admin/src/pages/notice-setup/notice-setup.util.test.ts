@@ -29,6 +29,36 @@ describe('sanitizeNoticeHtml - 이미지', () => {
   });
 });
 
+describe('sanitizeNoticeHtml - 글자 색상', () => {
+  const querySpan = (html: string) => {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html;
+    return tpl.content.querySelector('span');
+  };
+
+  it('유효한 hex data-notice-color 는 보존하고 inline color 로 재조립한다', () => {
+    const el = querySpan(sanitizeNoticeHtml('<span data-notice-color="#ff0000">t</span>'));
+    expect(el!.getAttribute('data-notice-color')).toBe('#ff0000');
+    expect(el!.style.color).toBe('rgb(255, 0, 0)');
+  });
+
+  it('입력 style 은 신뢰하지 않고 제거 후 검증된 값으로만 재조립한다', () => {
+    const el = querySpan(
+      sanitizeNoticeHtml(
+        '<span data-notice-color="#0000ff" style="color:red;background:url(x)">t</span>'
+      )
+    );
+    expect(el!.style.color).toBe('rgb(0, 0, 255)');
+    expect(el!.style.background).toBe('');
+  });
+
+  it('잘못된 색상 값은 속성과 색을 모두 제거한다', () => {
+    const el = querySpan(sanitizeNoticeHtml('<span data-notice-color="red;}evil">t</span>'));
+    expect(el!.getAttribute('data-notice-color')).toBeNull();
+    expect(el!.style.color).toBe('');
+  });
+});
+
 describe('getClipboardImageFile', () => {
   const makeFile = (type: string) => new File(['x'], 'f', { type });
 

@@ -1,0 +1,229 @@
+SQL_ID  58c2tg5xqtjza, child number 3
+-------------------------------------
+INSERT INTO GT_0060_ROWDATA ( DIVISION_ID , ITEM_ID , FROM_SITE , 
+PRODUCT_LEVEL1 , MEASURE , TO_SITE , TRANSPORT_MODE , INCOTERMS , 
+FCST_TYPE , SEQ , YYYYMMDD , QTY , CONFIRM_DAY ) SELECT IA.DIVISION_ID 
+, NVL(C.APPLIED_MODEL, IA.ITEM_ID) AS ITEM_ID , IA.FROM_SITE , CASE 
+WHEN D.GROUP_CODE1 IS NULL THEN '-' ELSE D.GROUP_CODE1 END AS 
+PRODUCT_LEVEL1 , IA.MEASURE , IA.TO_SITE , IA.TRANSPORT_MODE , 
+IA.INCOTERMS , IA.FCST_TYPE , IA.SEQ , IA.YYYYMMDD , SUM(IA.QTY) AS QTY 
+, CASE WHEN FN_GET_ANL_SHIP_FROZEN_DAY_CNT(:B9 , IA.DIVISION_ID, 
+IA.FROM_SITE, :B7 ) - 1 > 0 THEN FN_GET_ANL_SHIP_FROZEN_DAY_CNT(:B9 , 
+IA.DIVISION_ID, IA.FROM_SITE, :B7 ) - 1 ELSE 0 END AS CONFIRM_DAY FROM 
+( SELECT XA.DIVISION_ID AS DIVISION_ID , XA.ITEM_ID AS ITEM_ID , 
+XA.PLANT_SITE_ID AS FROM_SITE , 'SHIP_REQ' AS MEASURE , '' AS TO_SITE , 
+'' AS TRANSPORT_MODE , '' AS INCOTERMS , '' AS FCST_TYPE , XA.YYYYMMDD 
+AS YYYYMMDD , CASE WHEN XA.YYYYMMDD < :B7 THEN (CASE WHEN XA.QTY = 0 
+THEN NULL ELSE NVL(XA.QTY, 0) END) ELSE NVL(XA.QT
+ 
+Plan hash value: 3221590243
+ 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                                   | Name                         | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT                                            |                              |      1 |        |      0 |00:00:00.07 |   14223 |       |       |          |
+|   1 |  LOAD TABLE CONVENTIONAL                                    | GT_0060_ROWDATA              |      1 |        |      0 |00:00:00.07 |   14223 |       |       |          |
+|   2 |   HASH GROUP BY                                             |                              |      1 |      1 |    766 |00:00:00.04 |    9561 |   810K|   810K| 1492K (0)|
+|*  3 |    FILTER                                                   |                              |      1 |        |    836 |00:00:00.04 |    9561 |       |       |          |
+|   4 |     NESTED LOOPS OUTER                                      |                              |      1 |      1 |    836 |00:00:00.04 |    9561 |       |       |          |
+|   5 |      NESTED LOOPS                                           |                              |      1 |      1 |    836 |00:00:00.04 |    8342 |       |       |          |
+|*  6 |       HASH JOIN                                             |                              |      1 |      1 |    836 |00:00:00.04 |    7470 |  1055K|  1055K|  782K (0)|
+|*  7 |        TABLE ACCESS BY INDEX ROWID BATCHED                  | SCM_MST_SITE                 |      1 |      1 |      4 |00:00:00.01 |       6 |       |       |          |
+|*  8 |         INDEX RANGE SCAN                                    | IDX01_SCM_MST_SITE           |      1 |      2 |      4 |00:00:00.01 |       5 |       |       |          |
+|   9 |        VIEW                                                 |                              |      1 |   8175 |    855 |00:00:00.04 |    7464 |       |       |          |
+|  10 |         UNION-ALL                                           |                              |      1 |   8175 |    855 |00:00:00.04 |    7464 |       |       |          |
+|* 11 |          FILTER                                             |                              |      1 |        |    285 |00:00:00.01 |    2716 |       |       |          |
+|* 12 |           FILTER                                            |                              |      1 |        |    285 |00:00:00.01 |    2716 |       |       |          |
+|* 13 |            HASH JOIN                                        |                              |      1 |      2 |    285 |00:00:00.01 |    2716 |  1152K|  1152K| 1031K (0)|
+|* 14 |             TABLE ACCESS BY INDEX ROWID BATCHED             | SCM_MST_SITE                 |      1 |      9 |      8 |00:00:00.01 |       7 |       |       |          |
+|* 15 |              INDEX RANGE SCAN                               | IDX02_SCM_MST_SITE           |      1 |     98 |     98 |00:00:00.01 |       3 |       |       |          |
+|* 16 |             TABLE ACCESS FULL                               | DM_PLN_SHIPMENT_REQ          |      1 |    630 |    344 |00:00:00.01 |    2709 |       |       |          |
+|* 17 |           COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 18 |           COLLECTION ITERATOR PICKLER FETCH                 |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  19 |          SORT GROUP BY                                      |                              |      1 |   8170 |    267 |00:00:00.02 |    3837 | 48128 | 48128 |43008  (0)|
+|  20 |           VIEW                                              |                              |      1 |   8170 |    400 |00:00:00.02 |    3837 |       |       |          |
+|  21 |            UNION-ALL                                        |                              |      1 |   8170 |    400 |00:00:00.02 |    3837 |       |       |          |
+|* 22 |             FILTER                                          |                              |      1 |        |    324 |00:00:00.01 |     231 |       |       |          |
+|* 23 |              FILTER                                         |                              |      1 |        |    324 |00:00:00.01 |     231 |       |       |          |
+|* 24 |               TABLE ACCESS BY INDEX ROWID BATCHED           | SSP_ANL_SHIP_CONFIRM         |      1 |     15 |    324 |00:00:00.01 |     231 |       |       |          |
+|* 25 |                INDEX RANGE SCAN                             | IX_SSP_ANL_SHIP_CONFIRM      |      1 |     78 |    409 |00:00:00.01 |       8 |       |       |          |
+|* 26 |              COLLECTION ITERATOR PICKLER FETCH              | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 27 |              COLLECTION ITERATOR PICKLER FETCH              |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  28 |             TABLE ACCESS FULL                               | GT_0060_SHIP_RESULT          |      1 |   8168 |      0 |00:00:00.01 |       3 |       |       |          |
+|* 29 |             FILTER                                          |                              |      1 |        |     76 |00:00:00.02 |    3603 |       |       |          |
+|* 30 |              FILTER                                         |                              |      1 |        |     76 |00:00:00.02 |    3603 |       |       |          |
+|* 31 |               HASH JOIN                                     |                              |      1 |      1 |     76 |00:00:00.02 |    3603 |  1098K|  1098K|  817K (0)|
+|* 32 |                TABLE ACCESS BY INDEX ROWID BATCHED          | SCM_MST_SITE                 |      1 |      2 |      4 |00:00:00.01 |      39 |       |       |          |
+|* 33 |                 INDEX RANGE SCAN                            | IDX04_SCM_MST_SITE           |      1 |     18 |     27 |00:00:00.01 |       3 |       |       |          |
+|* 34 |                TABLE ACCESS FULL                            | DM_PLN_SHIPMENT_REQ          |      1 |    630 |    344 |00:00:00.01 |    2709 |       |       |          |
+|* 35 |              COLLECTION ITERATOR PICKLER FETCH              | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 36 |              COLLECTION ITERATOR PICKLER FETCH              |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 37 |          FILTER                                             |                              |      1 |        |    284 |00:00:00.01 |     389 |       |       |          |
+|* 38 |           FILTER                                            |                              |      1 |        |    284 |00:00:00.01 |     389 |       |       |          |
+|* 39 |            HASH JOIN RIGHT SEMI                             |                              |      1 |      2 |    284 |00:00:00.01 |     389 |  1152K|  1152K|  777K (0)|
+|* 40 |             TABLE ACCESS BY INDEX ROWID BATCHED             | SCM_MST_SITE                 |      1 |      1 |      4 |00:00:00.01 |       6 |       |       |          |
+|* 41 |              INDEX RANGE SCAN                               | IDX01_SCM_MST_SITE           |      1 |      2 |      4 |00:00:00.01 |       5 |       |       |          |
+|* 42 |             TABLE ACCESS FULL                               | SSP_DNM_FP_PLAN_FROZEN       |      1 |    136 |    284 |00:00:00.01 |     383 |       |       |          |
+|* 43 |           COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 44 |           COLLECTION ITERATOR PICKLER FETCH                 |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 45 |          FILTER                                             |                              |      1 |        |     19 |00:00:00.01 |     504 |       |       |          |
+|* 46 |           FILTER                                            |                              |      1 |        |     19 |00:00:00.01 |     504 |       |       |          |
+|  47 |            NESTED LOOPS                                     |                              |      1 |      1 |     19 |00:00:00.01 |     504 |       |       |          |
+|  48 |             NESTED LOOPS                                    |                              |      1 |     40 |    135 |00:00:00.01 |     489 |       |       |          |
+|  49 |              MERGE JOIN CARTESIAN                           |                              |      1 |      1 |      2 |00:00:00.01 |       6 |       |       |          |
+|* 50 |               TABLE ACCESS BY INDEX ROWID BATCHED           | SCM_MST_SITE                 |      1 |      1 |      1 |00:00:00.01 |       6 |       |       |          |
+|  51 |                BITMAP CONVERSION TO ROWIDS                  |                              |      1 |        |      3 |00:00:00.01 |       5 |       |       |          |
+|  52 |                 BITMAP AND                                  |                              |      1 |        |      1 |00:00:00.01 |       5 |       |       |          |
+|  53 |                  BITMAP CONVERSION FROM ROWIDS              |                              |      1 |        |      1 |00:00:00.01 |       3 |       |       |          |
+|* 54 |                   INDEX RANGE SCAN                          | IDX02_SCM_MST_SITE           |      1 |     32 |     98 |00:00:00.01 |       3 |       |       |          |
+|  55 |                  BITMAP CONVERSION FROM ROWIDS              |                              |      1 |        |      1 |00:00:00.01 |       2 |       |       |          |
+|  56 |                   SORT ORDER BY                             |                              |      1 |        |     11 |00:00:00.01 |       2 |  2048 |  2048 | 2048  (0)|
+|* 57 |                    INDEX RANGE SCAN                         | IDX01_SCM_MST_SITE           |      1 |     32 |     11 |00:00:00.01 |       2 |       |       |          |
+|  58 |               BUFFER SORT                                   |                              |      1 |      2 |      2 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|  59 |                VIEW                                         | VW_NSO_1                     |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|  60 |                 SORT UNIQUE                                 |                              |      1 |      1 |      2 |00:00:00.01 |       0 |  2048 |  2048 | 2048  (0)|
+|* 61 |                  COUNT STOPKEY                              |                              |      1 |        |      2 |00:00:00.01 |       0 |       |       |          |
+|  62 |                   COLLECTION ITERATOR PICKLER FETCH         |                              |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+|* 63 |              INDEX RANGE SCAN                               | PK_SCP_ANL_PRODUCTION_PLAN   |      2 |     40 |    135 |00:00:00.01 |     483 |       |       |          |
+|* 64 |             TABLE ACCESS BY GLOBAL INDEX ROWID              | SCP_ANL_PRODUCTION_PLAN      |    135 |      1 |     19 |00:00:00.01 |      15 |       |       |          |
+|* 65 |           COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 66 |           COLLECTION ITERATOR PICKLER FETCH                 |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 67 |          FILTER                                             |                              |      1 |        |      0 |00:00:00.01 |      17 |       |       |          |
+|* 68 |           HASH JOIN SEMI                                    |                              |      1 |      1 |      0 |00:00:00.01 |      17 |   685K|   685K|  211K (0)|
+|  69 |            NESTED LOOPS                                     |                              |      1 |      1 |      0 |00:00:00.01 |      17 |       |       |          |
+|  70 |             NESTED LOOPS                                    |                              |      1 |      1 |      0 |00:00:00.01 |      17 |       |       |          |
+|  71 |              MERGE JOIN CARTESIAN                           |                              |      1 |      1 |      0 |00:00:00.01 |      17 |       |       |          |
+|* 72 |               TABLE ACCESS BY INDEX ROWID BATCHED           | SCM_MST_SITE                 |      1 |      1 |      1 |00:00:00.01 |       7 |       |       |          |
+|* 73 |                INDEX RANGE SCAN                             | IDX01_SCM_MST_SITE           |      1 |      2 |      2 |00:00:00.01 |       5 |       |       |          |
+|  74 |               BUFFER SORT                                   |                              |      1 |      5 |      0 |00:00:00.01 |      10 | 73728 | 73728 |          |
+|  75 |                VIEW                                         |                              |      1 |      5 |      0 |00:00:00.01 |      10 |       |       |          |
+|* 76 |                 FILTER                                      |                              |      1 |        |      0 |00:00:00.01 |      10 |       |       |          |
+|  77 |                  SORT GROUP BY                              |                              |      1 |      5 |      0 |00:00:00.01 |      10 |  1024 |  1024 |          |
+|  78 |                   VIEW                                      |                              |      1 |   1653 |      0 |00:00:00.01 |      10 |       |       |          |
+|  79 |                    HASH UNIQUE                              |                              |      1 |   1653 |      0 |00:00:00.01 |      10 |   920K|   920K|          |
+|* 80 |                     FILTER                                  |                              |      1 |        |      0 |00:00:00.01 |      10 |       |       |          |
+|* 81 |                      FILTER                                 |                              |      1 |        |      0 |00:00:00.01 |      10 |       |       |          |
+|* 82 |                       HASH JOIN                             |                              |      1 |   2139 |      0 |00:00:00.01 |      10 |   851K|   851K|  226K (0)|
+|  83 |                        NESTED LOOPS                         |                              |      1 |      2 |      0 |00:00:00.01 |      10 |       |       |          |
+|  84 |                         NESTED LOOPS                        |                              |      1 |     20 |      0 |00:00:00.01 |      10 |       |       |          |
+|* 85 |                          TABLE ACCESS BY INDEX ROWID BATCHED| SCM_MST_SITE                 |      1 |      1 |      1 |00:00:00.01 |       7 |       |       |          |
+|* 86 |                           INDEX RANGE SCAN                  | IDX01_SCM_MST_SITE           |      1 |      2 |      2 |00:00:00.01 |       5 |       |       |          |
+|* 87 |                          INDEX RANGE SCAN                   | IX01_DM_PLN_SHIPMENT_REQ     |      1 |     20 |      0 |00:00:00.01 |       3 |       |       |          |
+|* 88 |                         TABLE ACCESS BY INDEX ROWID         | DM_PLN_SHIPMENT_REQ          |      0 |     42 |      0 |00:00:00.01 |       0 |       |       |          |
+|  89 |                        COLLECTION ITERATOR PICKLER FETCH    | STRING_SPLIT                 |      0 |   8168 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 90 |                      COLLECTION ITERATOR PICKLER FETCH      | STRING_SPLIT                 |      0 |     82 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 91 |                      COLLECTION ITERATOR PICKLER FETCH      |                              |      0 |     82 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 92 |              INDEX RANGE SCAN                               | IX01_DM_PLN_SHIPMENT_REQ     |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 93 |             TABLE ACCESS BY INDEX ROWID                     | DM_PLN_SHIPMENT_REQ          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  94 |            COLLECTION ITERATOR PICKLER FETCH                | STRING_SPLIT                 |      0 |   8168 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 95 |           COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 96 |           COLLECTION ITERATOR PICKLER FETCH                 |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 97 |          FILTER                                             |                              |      1 |        |      0 |00:00:00.01 |       1 |       |       |          |
+|* 98 |           FILTER                                            |                              |      1 |        |      0 |00:00:00.01 |       1 |       |       |          |
+|  99 |            NESTED LOOPS SEMI                                |                              |      1 |      1 |      0 |00:00:00.01 |       1 |       |       |          |
+|*100 |             TABLE ACCESS BY INDEX ROWID BATCHED             | SSP_DNM_FP_AMEND_SHIPAVAL    |      1 |      1 |      0 |00:00:00.01 |       1 |       |       |          |
+|*101 |              INDEX RANGE SCAN                               | PK_SSP_DNM_FP_AMEND_SHIPAVAL |      1 |      1 |      0 |00:00:00.01 |       1 |       |       |          |
+|*102 |             TABLE ACCESS BY INDEX ROWID BATCHED             | SCM_MST_SITE                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*103 |              INDEX RANGE SCAN                               | IDX01_SCM_MST_SITE           |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*104 |           COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*105 |           COLLECTION ITERATOR PICKLER FETCH                 |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*106 |       TABLE ACCESS BY INDEX ROWID                           | SCM_ITEM_M                   |    836 |      1 |    836 |00:00:00.01 |     872 |       |       |          |
+|*107 |        INDEX UNIQUE SCAN                                    | PK_SCM_ITEM_M                |    836 |      1 |    836 |00:00:00.01 |     756 |       |       |          |
+| 108 |      TABLE ACCESS BY INDEX ROWID                            | SCP_MST_FINAL_ITEM           |    836 |      1 |    836 |00:00:00.01 |    1219 |       |       |          |
+|*109 |       INDEX UNIQUE SCAN                                     | PK_SCP_MST_FINAL_ITEM        |    836 |      1 |    836 |00:00:00.01 |     383 |       |       |          |
+|*110 |     COLLECTION ITERATOR PICKLER FETCH                       | STRING_SPLIT                 |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - filter((TRIM(:B14) IS NULL OR  IS NOT NULL))
+   6 - access("IA"."FROM_SITE"="B"."SCM_SITE_ID")
+   7 - filter(("B"."SITE_TYPE"='PLANT' AND "B"."VALID_YN"='Y'))
+   8 - access("B"."COMPANY_ID"=:B5 AND "B"."DIVISION_ID"=:B6)
+       filter("B"."SITE_ID" IS NOT NULL)
+  11 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  12 - filter(:B3>=:B4)
+  13 - access("XA"."PLANT_SITE_ID"="XB"."SCM_SITE_ID")
+  14 - filter("XB"."COMPANY_ID"=:B5)
+  15 - access("XB"."SITE_TYPE"='PLANT' AND "XB"."VALID_YN"='Y')
+  16 - filter(("XA"."YYYYMMDD">=:B4 AND "XA"."DIVISION_ID"=:B6 AND "XA"."QTY">0 AND "XA"."YYYYMMDD"<=:B3 AND "XA"."MEASURE"='SHIP_REQ'))
+  17 - filter(VALUE(KOKBF$)=:B1)
+  18 - filter(VALUE(KOKBF$)=:B1)
+  22 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  23 - filter(:B3>=:B7)
+  24 - filter(("SA"."FROM_SITE_COMPANY_ID"=:B5 AND "SA"."QTY">0 AND "SA"."CHANGE_TYPE"='C' AND "SA"."BIZ_TYPE"<>'E'))
+  25 - access("SA"."DIVISION_ID"=:B6 AND "SA"."YYYYMMDD">=:B7 AND "SA"."YYYYMMDD"<=:B3)
+  26 - filter(VALUE(KOKBF$)=:B1)
+  27 - filter(VALUE(KOKBF$)=:B1)
+  29 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  30 - filter(:B3>=:B4)
+  31 - access("SB"."PLANT_SITE_ID"="SC"."SCM_SITE_ID")
+       filter("SB"."YYYYMMDD">=CASE  WHEN (NVL("SC"."SHIP_FROZEN",0)>0) THEN TO_CHAR(TO_DATE(:B7,'YYYYMMDD')+"FN_GET_ANL_SHIP_FROZEN_DAY_CNT"(:B9,"SC"."DIVISION_ID","SC"
+              ."SCM_SITE_ID",:B7),'YYYYMMDD') ELSE :B7 END )
+  32 - filter(("SC"."COMPANY_ID"=:B5 AND CASE  WHEN NVL("SC"."SHIP_FROZEN",0)>0 THEN 
+              TO_CHAR(TO_DATE(:B7,'YYYYMMDD')+"FN_GET_ANL_SHIP_FROZEN_DAY_CNT"(:B9,"SC"."DIVISION_ID","SC"."SCM_SITE_ID",:B7),'YYYYMMDD') ELSE :B7 END <=:B3))
+  33 - access("SC"."DIVISION_ID"=:B6 AND "SC"."SITE_TYPE"='PLANT' AND "SC"."VALID_YN"='Y')
+  34 - filter(("SB"."YYYYMMDD">=:B4 AND "SB"."DIVISION_ID"=:B6 AND "SB"."QTY">0 AND "SB"."YYYYMMDD"<=:B3 AND "SB"."MEASURE"='SHIP_REQ'))
+  35 - filter(VALUE(KOKBF$)=:B1)
+  36 - filter(VALUE(KOKBF$)=:B1)
+  37 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  38 - filter(:B3>=:B4)
+  39 - access("XA"."SITE_ID"="SA"."SITE_ID")
+  40 - filter(("SA"."SITE_TYPE"='PLANT' AND "SA"."VALID_YN"='Y'))
+  41 - access("SA"."COMPANY_ID"=:B5 AND "SA"."DIVISION_ID"=:B6)
+       filter("SA"."SITE_ID" IS NOT NULL)
+  42 - filter(("XA"."COMPANY_ID"=:B5 AND "XA"."PLAN_DATE"<=:B3 AND "XA"."DIVISION_ID"=:B6 AND "XA"."PLAN_DATE">=:B4 AND INTERNAL_FUNCTION("XA"."OPERATION_ID") AND 
+              "XA"."PLAN_QTY">0))
+  43 - filter(VALUE(KOKBF$)=:B1)
+  44 - filter(VALUE(KOKBF$)=:B1)
+  45 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  46 - filter(:B3>=:B4)
+  50 - filter("XC"."OSP_YN"='Y')
+  54 - access("XC"."SITE_TYPE"='PLANT' AND "XC"."VALID_YN"='Y')
+  57 - access("XC"."COMPANY_ID"=:B5 AND "XC"."DIVISION_ID"='82')
+       filter(("XC"."DIVISION_ID"='82' AND "XC"."COMPANY_ID"=:B5))
+  61 - filter(ROWNUM<=100)
+  63 - access("XA"."DIVISION_ID"='82' AND "XA"."PLAN_START_YYYYMMDD"=:B12 AND "XA"."PLAN_TYPE"=:B11 AND "XA"."SEQ"=:B10 AND "XA"."OPERATION_GROUP"="COLUMN_VALUE" AND 
+              "XC"."SCM_SITE_ID"="XA"."SCM_SITE_ID" AND "XA"."MEASURE"='PROD_PLAN_AMEND' AND "XA"."YYYYMMDD">=:B4 AND "XA"."YYYYMMDD"<=:B3)
+       filter(("XA"."YYYYMMDD"<=:B3 AND "XA"."MEASURE"='PROD_PLAN_AMEND' AND "XA"."YYYYMMDD">=:B4))
+  64 - filter("XA"."QTY">0)
+  65 - filter(VALUE(KOKBF$)=:B1)
+  66 - filter(VALUE(KOKBF$)=:B1)
+  67 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  68 - access("SA"."DIVISION_ID"=VALUE(KOKBF$))
+  72 - filter(("SB"."SITE_TYPE"='PLANT' AND "SB"."VALID_YN"='Y'))
+  73 - access("SB"."COMPANY_ID"=:B5 AND "SB"."OPERATION_GROUP"='W')
+       filter("SB"."OPERATION_GROUP"='W')
+  76 - filter((MAX("FN_GET_SSP_ETA_DATE"("SC"."DIVISION_ID","SC"."BOD_ID","SC"."YYYYMMDD"))>=:B4 AND 
+              MAX("FN_GET_SSP_ETA_DATE"("SC"."DIVISION_ID","SC"."BOD_ID","SC"."YYYYMMDD"))<:B3))
+  80 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  81 - filter(:B3>:B4)
+  82 - access("SA"."DIVISION_ID"=VALUE(KOKBF$))
+  85 - filter(("SB"."SITE_TYPE"='PLANT' AND "SB"."VALID_YN"='Y'))
+  86 - access("SB"."COMPANY_ID"=:B5 AND "SB"."OPERATION_GROUP"='W')
+       filter("SB"."OPERATION_GROUP"='W')
+  87 - access("SA"."DIVISION_ID"="SB"."DIVISION_ID" AND "SA"."SCM_SITE_ID"="SB"."SCM_SITE_ID")
+  88 - filter("SA"."QTY">0)
+  90 - filter(VALUE(KOKBF$)=:B1)
+  91 - filter(VALUE(KOKBF$)=:B1)
+  92 - access("SA"."DIVISION_ID"="SB"."DIVISION_ID" AND "SA"."SCM_SITE_ID"="SB"."SCM_SITE_ID" AND "XB"."BOD_ID"="SA"."BOD_ID" AND "XB"."YYYYMMDD"="SA"."YYYYMMDD")
+       filter(("XB"."YYYYMMDD"="SA"."YYYYMMDD" AND "XB"."BOD_ID"="SA"."BOD_ID" AND "XB"."DIVISION_ID"="SA"."DIVISION_ID"))
+  93 - filter("SA"."QTY">0)
+  95 - filter(VALUE(KOKBF$)=:B1)
+  96 - filter(VALUE(KOKBF$)=:B1)
+  97 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(TRIM(:B1))='ALL' OR  IS NOT NULL)))
+  98 - filter(:B3>=:B4)
+ 100 - filter("XA"."OUT_QTY">=0)
+ 101 - access("XA"."DIVISION_ID"=:B6 AND "XA"."COMPANY_ID"=:B5 AND "XA"."PLAN_DATE">=:B4 AND "XA"."PLAN_DATE"<=:B3)
+       filter(("XA"."PLAN_DATE">=:B4 AND "XA"."PLAN_DATE"<=:B3))
+ 102 - filter(("SA"."SITE_TYPE"='PLANT' AND "SA"."VALID_YN"='Y'))
+ 103 - access("SA"."COMPANY_ID"=:B5 AND "SA"."DIVISION_ID"=:B6 AND "XA"."SITE_ID"="SA"."SITE_ID")
+       filter("SA"."SITE_ID" IS NOT NULL)
+ 104 - filter(VALUE(KOKBF$)=:B1)
+ 105 - filter(VALUE(KOKBF$)=:B1)
+ 106 - filter(("C"."ITEM_TYPE"='H' OR "C"."ITEM_TYPE"='P'))
+ 107 - access("IA"."ITEM_ID"="C"."ITEM_ID" AND "C"."COMPANY_ID"=:B5 AND "IA"."DIVISION_ID"="C"."DIVISION_ID" AND "B"."SITE_ID"="C"."SITE_ID")
+ 109 - access("D"."DIVISION_ID"="IA"."DIVISION_ID" AND "D"."ITEM_ID"="IA"."ITEM_ID")
+ 110 - filter(VALUE(KOKBF$)=:B1)
+ 

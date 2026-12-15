@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_KO_NAME: string;
   readonly VITE_EN_NAME: string;
   readonly VITE_TITLE_NAME: string;
+  readonly VITE_PLANX_URL: string;
+  readonly VITE_PLANX_VISIBLE: string;
   readonly [key: string]: string;
   readonly MODE: string;
 }

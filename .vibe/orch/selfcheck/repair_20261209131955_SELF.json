@@ -1,0 +1,54 @@
+{
+ "proposal": {
+  "id": "20261209131955_SELF",
+  "title": "P9 패치 vibemanager.diff 가 vibe-ctx.js 에 자기 참조 require 를 넣음",
+  "evidence": "Doc/vm_multi_project/p9/patches/vibemanager.diff:188 '+const REPO = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();' → 사본 VibeCore/tools/VibeManager/vibe-ctx.js:409. module.exports 는 517줄이라 409줄 시점에 projectRoot 가 없음. gate1_run_all.txt 새 실패 134건",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+   "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py"
+  ],
+  "before_after": "vibe-ctx.js 안에서 자기 파일 require → 같은 파일 안 projectRoot 를 module.exports 뒤에 부르거나 litePick 을 직접 호출하도록 패치 생성 규칙에서 vibe-ctx.js 를 예외로 둠",
+  "verify": "p9_gates.py --gates 1 사본 실행. 지금 113/270, 기대 = projectRoot 원인 134건이 실패 목록에서 빠짐",
+  "sig": "pn 패치 vibemanager.diff 가 vibe ctx.js 에 자기 참조 require 를 넣음",
+  "check": "FU",
+  "selfKey": "FU|20261209103410_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "resolved_by": "20261209132118_SELF",
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9_g1_131955 --gates 1 실행. 2026-12-14 17:33:15~17:35:56, 사본에서 끝까지 실행됨. 종료 코드 1 은 다른 원인 실패 16개 파일 때문임"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "113/270 → 254/270. gate1_run_all.txt 에서 grep -c 'projectRoot is not a function' = 0. 남은 실패 16개 파일의 FAIL 줄에 projectRoot 문구 없음"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "반영 전(개선안 기록 값) 113/270, projectRoot 원인 134건 → 지금(2026-12-14 17:35:56) 'SOME FAIL 파일 254/270 PASS 6549 FAIL 47', projectRoot 오류 0건. 이번에 편집이 없어 측정은 1회임. compare.json match=False(기준 265/269, 지금 254/270). vibemanager.diff 의 vibe-ctx.js 절: .bak_20261209_self1335 2줄 → 지금 0줄",
+  "note": "해결 근거: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:509 RESOLVER_SELF, 569~571 예외 처리. 사본 VibeCore/tools/VibeManager/vibe-ctx.js:409 = path.resolve(__dirname, '..', '..'). index.csv 1526~1528줄 vibe-ctx.js 판정 '그대로'. 게이트 1 은 불합격으로 남음. 실패 파일: t_ai_gate, t_claim_proposal, t_copilot_lm, t_gen_db, t_gen_flow, t_gen_scale_diff, t_longsess, t_orch_selfcheck, t_packs, t_spec_ctx, t_task_pick_edge, t_vibe_ctx, t_vm_intro, t_vm_settings, t_vm_settings_env, t_wb_donemark. 이 16개의 원인은 이번에 진단하지 않음. 사본은 2026-12-09 15:14 에 패치한 것이라 그 뒤 바뀐 패치를 다시 적용한 측정은 미측정",
+  "followups": []
+ },
+ "gate": null,
+ "history": [
+  "19:58:04 VMO 자동(게이트 통과 조건): 승인",
+  "19:58:40 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8584, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 19:49:50), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1958",
+  "19:58:46 VMO: 반영 시작",
+  "20:00:19 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: gen_patches.py:509 RESOLVER_SELF, :569~571 '그대로' 처리. index.csv 1526~1528줄 vibe-ctx.js 3행 처리 '그대로'. 사본 vibe-ctx.js:409 는 path.resolve(__dirname, '..', '..'). 고친 파일 없음. verify_patches.py 실패는 이 안의 원인과 다름(패치가 지금 저장소 원문에 적용되지 않음). 이미 열린 안 20261213191857_SELF(vibemanager), 20261213194612_SE · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+  "17:32:23 VMO 자동(게이트 통과 조건): 승인",
+  "17:32:41 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 17:20:24), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1732",
+  "17:32:45 VMO: 반영 시작",
+  "17:36:19 VMO: 반영 실패. 반영 안 됨: 해결 근거: Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:509 RESOLVER_SELF, 569~571 예외 처리. 사본 VibeCore/tools/VibeManager/vibe-ctx.js:409 = path.resolve(__dirname, '..', '..'). index.csv 1526~1528줄 v · 대상 파일 2개 복원 · 대상 밖 변경 Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, Doc/verify/_common/VQ_REPLY_COMMON_20261214_173313.xlsx, _artifacts/_diagnostics/SSP0046_PERF_20261214F/50_pln.py, _artifacts/_diagnostics/SSP0046_PERF_20261214F/51_chk.py, _artifacts/_diagnostics/SSP0046_PERF_20261214G/02_rank.py 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209131955_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

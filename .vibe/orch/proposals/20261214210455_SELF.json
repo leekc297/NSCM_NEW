@@ -1,0 +1,31 @@
+{
+  "id": "20261214210455_SELF",
+  "at": "2026-12-14T21:04:55+09:00",
+  "ms": 1797249895669,
+  "source": "self",
+  "status": "pending",
+  "sig": "시간 초과 보류 slow dep 에 묶인 문장 규칙 정리 안 n_self 의 보류 처리",
+  "title": "시간 초과 보류(slow-dep)에 묶인 문장 규칙 정리 안 20261203150018_SELF 의 보류 처리",
+  "evidence": ".vibe/orch/proposals/20261203150018_SELF.json: status pending, selfKey S11|L1, park {group slow-dep, at 2026-12-11 15:13:09, by VMO(시간 초과 보류), dep 20261204042035_SELF}. orch-slow.js:48 이 앞 차례 안의 보류에 맞춰 같이 보류함. orch-batch.js waiting() 은 park 가 있으면 반영 차례에서 뺌",
+  "targets": [
+    "tools/VibeManager/orch-slow.js",
+    "tools/VibeManager/test/t_batch_slow.js"
+  ],
+  "before_after": "앞 차례가 시간 초과로 보류되면 S11|L1 안도 slow-dep 로 보류 → S11|L1 안은 slow-dep 보류에서 빼고, 이미 slow-dep 로 보류된 S11|L1 안은 보류를 풂. 30분, 1시간 초과로 직접 보류된 안(slow, slow-skip)은 종전대로 둠",
+  "verify": "node tools/VibeManager/test/t_batch_slow.js tools/VibeManager: 지금 exit 0, PASS 32 → S11|L1 시험을 더한 뒤 exit 0, PASS 33 이상. 20261203150018_SELF 의 park: 지금 slow-dep → 없음",
+  "rollback": "반영 백업으로 orch-slow.js, t_batch_slow.js 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204044432_VISION_2",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797251104147,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

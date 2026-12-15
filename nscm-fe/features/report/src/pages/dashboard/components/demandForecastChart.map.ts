@@ -17,6 +17,9 @@ export interface DemandTrendPoint {
 type SeriesKey = 'actual' | 'mktFcst' | 'aiFcst';
 const SERIES_KEYS: readonly SeriesKey[] = ['actual', 'mktFcst', 'aiFcst'];
 
+// 24개월 축에서 예측 구간이 시작하는 인덱스(기준월 다음 달). 실적→예측 구분선 위치이기도 하다.
+export const FORECAST_START_INDEX = 12;
+
 const num = (v: string | number | null | undefined): number | null => {
   if (v == null || v === '') return null;
   const n = Number(v);
@@ -35,5 +38,12 @@ export const mapDemandTrend = (rows: DemandTrendApiRow[], yyyymmdd: string): Dem
     const series = String(r.SERIES) as SeriesKey;
     if (SERIES_KEYS.includes(series)) point[series] = num(r.VALUE);
   }
-  return [...byCategory.values()];
+  // 각 시리즈 자기 구간의 빈 달은 0 으로 채운다 — 실적 = 과거 12개월(인덱스 0~11, 기준월 포함),
+  //   예측 = 미래 12개월(12~23). 값 없는 달이 null 이면 선이 아예 안 그려지거나 드문 점끼리 이어져
+  //   꺾은선이 왜곡되므로, 수량 0 으로 바닥에 선을 둔다(검토 의견 2026-12-09). 구간 밖은 null 유지.
+  return [...byCategory.values()].map((p, i) =>
+    i < FORECAST_START_INDEX
+      ? { ...p, actual: p.actual ?? 0 }
+      : { ...p, mktFcst: p.mktFcst ?? 0, aiFcst: p.aiFcst ?? 0 }
+  );
 };

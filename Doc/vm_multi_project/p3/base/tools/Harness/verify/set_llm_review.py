@@ -70,6 +70,12 @@ def main():
     a = [x for x in sys.argv[1:] if x.strip()]
     if a and a[0] == '--selftest':
         return selftest()
+    if not os.path.exists(PATH):  # 개선안 20261205161955_SELF: 신규 프로젝트에 harness.json 이 아직 없으면 조회 = 기본값(끔), 쓰기 = 종료코드 3
+        if not a or a[0].upper() in ('STATUS', '현재'):
+            print(describe({}) + f'  (harness.json 없음, 기본값: {PATH})')
+            return 0
+        print(f'[ERROR] harness.json 없음 — {PATH} 에 "llmReview" 줄을 먼저 넣는다')
+        return 3
     raw = open(PATH, encoding='utf-8-sig').read()
     cfg = json.loads(raw)
     if not a or a[0].upper() in ('STATUS', '현재'):

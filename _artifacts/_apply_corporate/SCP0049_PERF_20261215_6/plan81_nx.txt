@@ -1,0 +1,62 @@
+CHILD 2 exec 2 last 2026-12-15 15:34:56
+SQL_ID  gfdyz5xbgcb0f, child number 2
+-------------------------------------
+ SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+[E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+   , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+= 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+C.DEPT_NAME_EN                                END
+ 
+Plan hash value: 383947122
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                     | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                              |                           |      1 |        |  26771 |00:00:02.79 |   75461 |       |       |          |
+|   1 |  SORT ORDER BY                                |                           |      1 |    113K|  26771 |00:00:02.79 |   75461 |    15M|  1487K|   13M (0)|
+|   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    113K|  26771 |00:00:02.72 |   75461 |    25M|  4468K|   27M (0)|
+|   3 |    VIEW                                       |                           |      1 |    142K|    142K|00:00:00.09 |    3394 |       |       |          |
+|   4 |     HASH JOIN                                 |                           |      1 |    142K|    142K|00:00:00.08 |    3394 |  4429K|  1108K| 5359K (0)|
+|   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     755 |       |       |          |
+|   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.02 |    2639 |       |       |          |
+|   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    113K|  26771 |00:00:02.57 |   72067 |    10M|  2300K|   10M (0)|
+|   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.01 |    1102 |       |       |          |
+|   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    113K|  26771 |00:00:02.53 |   70965 |    79M|  5435K|   93M (0)|
+|  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.17 |   31547 |       |       |          |
+|  11 |      VIEW                                     |                           |      1 |    113K|  26771 |00:00:02.08 |   39418 |       |       |          |
+|  12 |       WINDOW SORT                             |                           |      1 |    113K|  26771 |00:00:02.04 |   39418 |    10M|  1241K| 9241K (0)|
+|  13 |        HASH GROUP BY                          |                           |      1 |    113K|  26771 |00:00:01.98 |   39418 |    32M|  3686K|   34M (0)|
+|  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    113K|    279K|00:00:01.22 |   39418 |   970K|   970K| 1363K (0)|
+|  15 |          VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      15 |       |       |          |
+|  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+|  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+|  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      12 |       |       |          |
+|  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       5 |       |       |          |
+|  20 |          HASH JOIN                            |                           |      1 |    113K|    279K|00:00:01.12 |   39403 |  1209K|  1209K| 1658K (0)|
+|  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+|  22 |           VIEW                                |                           |      1 |    113K|    279K|00:00:01.04 |   39400 |       |       |          |
+|  23 |            FILTER                             |                           |      1 |        |    279K|00:00:01.00 |   39400 |       |       |          |
+|  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    113K|    279K|00:00:00.95 |   39400 |    70M|  5810K|   81M (0)|
+|  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.15 |   31547 |       |       |          |
+|  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    113K|    279K|00:00:00.42 |    7853 |       |       |          |
+|  27 |               UNION-ALL                       |                           |      1 |    113K|    279K|00:00:00.38 |    7853 |       |       |          |
+|  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |  99135 |    208K|00:00:00.22 |    3935 |   875K|   875K| 1360K (0)|
+|  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |    333 |00:00:00.01 |      12 |       |       |          |
+|  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |  99135 |    208K|00:00:00.14 |    3923 |  1534K|  1228K| 1891K (0)|
+|  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |   6654 |00:00:00.01 |     122 |       |       |          |
+|  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL_NX         |      1 |  99135 |    208K|00:00:00.05 |    3801 |       |       |          |
+|  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  14233 |  70950 |00:00:00.06 |    3918 |  1862K|  1104K| 1890K (0)|
+|  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |   6571 |00:00:00.01 |     117 |       |       |          |
+|  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL_NX         |      1 |  14233 |  70950 |00:00:00.03 |    3801 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 

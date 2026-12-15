@@ -21,7 +21,7 @@ import { drawYUnitTop } from '../wijmo-axis-unit';
 import { styleLineLegend } from '../wijmo-legend';
 import { applyCompactTooltip } from '../wijmo-tooltip';
 
-import { mapDemandTrend } from './demandForecastChart.map';
+import { FORECAST_START_INDEX, mapDemandTrend } from './demandForecastChart.map';
 
 interface Props {
   product: string;
@@ -37,6 +37,7 @@ const MKT_COLOR = '#ef6c00';
 const AI_COLOR = '#2e7d32';
 // 실적→예측 경계 세로 구분선은 데이터 선과 섞이지 않게 중립 회색으로 둔다.
 const BOUNDARY_COLOR = '#90a4ae';
+const Y_FIXED_MAX = 2000;
 
 export const DemandForecastChart = ({
   product,
@@ -64,9 +65,17 @@ export const DemandForecastChart = ({
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
-    // 실적→예측 경계(예측 시리즈가 처음 생기는 지점) — 구분선과 X축 라벨 간격의 기준월.
-    const boundary = points.findIndex(d => d.mktFcst !== null || d.aiFcst !== null);
-    const anchor = monthIndex(points[boundary >= 0 ? boundary : 0]?.x ?? '');
+    // 실적→예측 경계 = 기준월 다음 달(고정). 예측 값이 처음 생기는 달을 따라가면 드문 예측 제품에서 엉뚱한 곳에 그려진다.
+    const boundary = points.length > FORECAST_START_INDEX ? FORECAST_START_INDEX : -1;
+    // Y축은 0~2000(500 간격) 고정이 기본이고, 그보다 큰 값이 있으면 자동 스케일로 넘겨 점이 잘리지 않게 한다.
+    const dataMax = Math.max(
+      0,
+      ...points.flatMap(d => [d.actual ?? 0, d.mktFcst ?? 0, d.aiFcst ?? 0])
+    );
+    const fixedY = dataMax <= Y_FIXED_MAX;
+    // X축 라벨 = 첫 달부터 3개월 간격 + 끝 달.
+    const first = monthIndex(points[0]?.x ?? '');
+    const last = monthIndex(points[points.length - 1]?.x ?? '');
     const chart = new FlexChart(hostRef.current, {
       itemsSource: points,
       bindingX: 'x',
@@ -80,14 +89,20 @@ export const DemandForecastChart = ({
       ],
       palette: [ACTUAL_COLOR, MKT_COLOR, AI_COLOR],
       legend: { position: Position.Top },
-      // X축 라벨은 기준월에서 3개월 간격인 달만 표시(자동 겹침 생략 대신 고정 간격).
+      // X축 라벨은 시작 달부터 3개월 간격 + 끝 달(자동 겹침 생략 대신 고정 간격).
       axisX: {
         labelAngle: 0,
         overlappingLabels: OverlappingLabels.Show,
-        itemFormatter: quarterLabelFormatter(anchor),
+        itemFormatter: quarterLabelFormatter(first, last),
       },
       // 가로선(Y 주눈금 그리드)은 숨기고 Y축 선·눈금·라벨(0·500·…·2000, EA)은 표시.
-      axisY: { min: 0, max: 2000, majorUnit: 500, majorGrid: false, axisLine: true },
+      axisY: {
+        min: 0,
+        max: fixedY ? Y_FIXED_MAX : undefined,
+        majorUnit: fixedY ? 500 : undefined,
+        majorGrid: false,
+        axisLine: true,
+      },
     });
     applyCompactTooltip(chart);
     styleLineLegend(chart);

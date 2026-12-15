@@ -1,54 +1,54 @@
 {
- "at": "2026-12-14 15:48:17",
+ "at": "2026-12-15 00:07:50",
  "days": 3,
  "totals": {
   "S1": 52
  },
  "prio": {
-  "1": 4,
-  "2": 0,
+  "1": 0,
+  "2": 4,
   "3": 48
  },
  "clusters": [
   {
    "key": "S1|tools/Harness/verify/facts_popup_golden.py",
    "kind": "S1",
-   "prio": 1,
+   "prio": 2,
    "count": 1,
    "refs": [
     "tools/Harness/verify/facts_popup_golden.py"
    ],
-   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 2(최근 커밋 내용 변경)"
   },
   {
    "key": "S1|tools/Harness/verify/facts_popup_meta.py",
    "kind": "S1",
-   "prio": 1,
+   "prio": 2,
    "count": 1,
    "refs": [
     "tools/Harness/verify/facts_popup_meta.py"
    ],
-   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 2(최근 커밋 내용 변경)"
   },
   {
    "key": "S1|tools/Harness/verify/run_docs_batch.py",
    "kind": "S1",
-   "prio": 1,
+   "prio": 2,
    "count": 1,
    "refs": [
     "tools/Harness/verify/run_docs_batch.py"
    ],
-   "what": "자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+   "what": "자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 2(최근 커밋 내용 변경)"
   },
   {
    "key": "S1|tools/Harness/verify/verify_if_stale.py",
    "kind": "S1",
-   "prio": 1,
+   "prio": 2,
    "count": 1,
    "refs": [
     "tools/Harness/verify/verify_if_stale.py"
    ],
-   "what": "자가 시험 없는 검증 도구 verify_if_stale.py 180줄 · 우선순위 1(HEAD 뒤 내용 변경)"
+   "what": "자가 시험 없는 검증 도구 verify_if_stale.py 180줄 · 우선순위 2(최근 커밋 내용 변경)"
   },
   {
    "key": "S1|tools/Harness/verify/asis_layout.py",
@@ -539,5 +539,5 @@
  "ignore_bad": [],
  "errors": [],
  "tool": "tools/Harness/verify/selftest_scan.py",
- "fingerprint": "7b50da62d1c2178d126065c9603680114f175429"
+ "fingerprint": "1167937a0ac2fe9d8d0c35fdf3146e5c85a072c6"
 }

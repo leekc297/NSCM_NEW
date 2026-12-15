@@ -1,0 +1,4 @@
+           FROM SCM_MST_SSO_USER_INFO A
+              , SCM_MST_SSO_DEPT_INFO B
+          WHERE A.DEPT_ID = B.DEPT_ID
+       ) C

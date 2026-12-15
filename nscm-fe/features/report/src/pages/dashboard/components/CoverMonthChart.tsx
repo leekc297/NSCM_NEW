@@ -8,7 +8,6 @@ import { useTabProcQuery } from '@shared/hooks';
 import { MENU_ID, SHEETS } from '../demand-as-dashboard.constants';
 import type { DashboardBaseFilters } from '../demand-as-dashboard.filters';
 import { LBL } from '../demand-as-dashboard.labels';
-import { PRODUCT_COLORS } from '../demand-as-dashboard.types';
 import styles from '../DemandAsDashboard.module.scss';
 import { monthIndex, quarterLabelFormatter } from '../month-axis';
 import { attachAutoSize } from '../wijmo-autosize';
@@ -27,9 +26,26 @@ interface Props {
   filters: DashboardBaseFilters & { nickName: string };
 }
 
-// 모델코드 색 — 알려진 코드는 PRODUCT_COLORS, 미지 코드는 아래 팔레트를 순환한다.
-const COLOR_BY_NAME = PRODUCT_COLORS as Record<string, string>;
-const FALLBACK_PALETTE = ['#1565c0', '#d32f2f', '#2e7d32', '#7b1fa2', '#ef6c00', '#00838f'];
+// 모델코드 색 — 시리즈 순서(콤보 DISPLAY_SEQ)대로 아래 팔레트를 하나씩 붙인다(서로 다른 15색, 넘으면 순환).
+//   같은 계열의 연한 색(연빨강 등)은 얇은 선에서 원색과 헷갈려 넣지 않고, 색상 계열이 겹치지 않게 골랐다.
+//   제품별 고정 색 표는 팔레트와 같은 색을 써 겹쳤으므로 두지 않는다(2026-12-11).
+const PALETTE = [
+  '#1565c0', // 1 파랑
+  '#d32f2f', // 2 빨강
+  '#2e7d32', // 3 초록
+  '#ef6c00', // 4 주황
+  '#7b1fa2', // 5 보라
+  '#00838f', // 6 청록
+  '#6d4c41', // 7 갈색
+  '#c2185b', // 8 자홍
+  '#9e9d24', // 9 올리브
+  '#455a64', // 10 청회색
+  '#29b6f6', // 11 하늘
+  '#f9a825', // 12 황색
+  '#212121', // 13 검정
+  '#9e9e9e', // 14 회색
+  '#7cb342', // 15 연두
+];
 
 export const CoverMonthChart = ({
   products,
@@ -61,8 +77,9 @@ export const CoverMonthChart = ({
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
-    // X축 라벨 3개월 간격의 기준 = 당월(첫 달).
-    const anchor = monthIndex(String(vm.points[0]?.x ?? ''));
+    // X축 라벨 = 첫 달부터 3개월 간격 + 끝 달.
+    const first = monthIndex(String(vm.points[0]?.x ?? ''));
+    const last = monthIndex(String(vm.points[vm.points.length - 1]?.x ?? ''));
     const chart = new FlexChart(hostRef.current, {
       itemsSource: vm.points,
       bindingX: 'x',
@@ -71,13 +88,13 @@ export const CoverMonthChart = ({
       // 데이터 없는 달(null)은 점 없이 앞뒤 점을 이어 꺾은선이 끊기지 않게 한다.
       interpolateNulls: true,
       series: vm.series.map(s => ({ name: s.name, binding: s.key, symbolSize: 6 })),
-      palette: vm.series.map((s, i) => COLOR_BY_NAME[s.name] ?? FALLBACK_PALETTE[i % FALLBACK_PALETTE.length]),
+      palette: vm.series.map((_, i) => PALETTE[i % PALETTE.length]),
       legend: { position: Position.Top },
-      // X축 라벨은 당월에서 3개월 간격인 달만 표시(수요 예측 추이·재고 전망과 동일).
+      // X축 라벨은 시작 달부터 3개월 간격 + 끝 달(수요 예측 추이·재고 전망과 동일).
       axisX: {
         labelAngle: 0,
         overlappingLabels: OverlappingLabels.Show,
-        itemFormatter: quarterLabelFormatter(anchor),
+        itemFormatter: quarterLabelFormatter(first, last),
       },
       // 가로선(Y 주눈금 그리드) 숨김 + Y축 선·라벨 표시(수요예측 추이와 동일).
       axisY: { min: 0, max: 40, majorUnit: 10, majorGrid: false, axisLine: true },

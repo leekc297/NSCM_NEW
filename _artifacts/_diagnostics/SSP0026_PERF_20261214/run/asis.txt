@@ -1,0 +1,148 @@
+ASIS ('ZIOUI1', '2026-12-14 18:02:08')
+ASIS OPEN #1 CALL 1.33 FETCH 0.02 TOTAL 1.35 0/3d5db502 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.41s L910 cmxx6361h86wt phv=2419625060 ex=1 rows=0 gets=691 disk=5
+      0.35s L1095 26wb3zua7x2mg phv=3071523799 ex=1 rows=0 gets=96 disk=4
+      0.17s L1849 0sgf9qg0p7asd phv=653516023 ex=1 rows=0 gets=221 disk=0
+      0.11s L1231 gxdx1c1xt9jfk phv=928329865 ex=1 rows=0 gets=183 disk=0
+      0.11s L1040 0xhc3zjkp2nfn phv=3572355000 ex=1 rows=0 gets=187 disk=0
+ASIS OPEN #2 CALL 0.02 FETCH 0.02 TOTAL 0.04 0/3d5db502 1/ad7e917b [('0', 'SUCCESS', '0')]
+ASIS M1 #1 CALL 9.99 FETCH 0.03 TOTAL 10.02 8/61dba4a9 1/ad7e917b [('0', 'SUCCESS', '0')]
+      7.34s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=124 gets=212628 disk=28966
+      0.70s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=1622 gets=51118 disk=14
+      0.55s L1095 26wb3zua7x2mg phv=3071523799 ex=1 rows=10 gets=39887 disk=638
+      0.41s L910 cmxx6361h86wt phv=3947073722 ex=1 rows=0 gets=753 disk=0
+      0.28s L1040 0xhc3zjkp2nfn phv=3572355000 ex=1 rows=10 gets=2642 disk=214
+      0.19s L846 0j4qws6hwc14k phv=3311447025 ex=1 rows=1 gets=31685 disk=0
+ASIS M1 #2 CALL 3.16 FETCH 0.03 TOTAL 3.19 8/61dba4a9 1/ad7e917b [('0', 'SUCCESS', '0')]
+      1.76s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=124 gets=211084 disk=0
+      0.70s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=1622 gets=50945 disk=0
+      0.31s L1095 26wb3zua7x2mg phv=3071523799 ex=1 rows=10 gets=39893 disk=0
+      0.18s L846 0j4qws6hwc14k phv=3311447025 ex=1 rows=1 gets=31547 disk=0
+      0.16s L1849 6drt94s63dypw phv=1205516652 ex=1 rows=8 gets=642 disk=0
+ASIS P1130 #1 CALL 4.40 FETCH 0.10 TOTAL 4.50 268/e2e0e1dd 1/ad7e917b [('0', 'SUCCESS', '0')]
+      2.24s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=6696 gets=186465 disk=0
+      1.78s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=90 gets=211030 disk=0
+      0.27s L1849 a38agpujv4u7b phv=258494048 ex=1 rows=268 gets=6671 disk=3
+      0.11s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=6720 gets=16238 disk=0
+ASIS P1130 #2 CALL 4.33 FETCH 0.10 TOTAL 4.43 268/e2e0e1dd 1/ad7e917b [('0', 'SUCCESS', '0')]
+      2.22s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=6696 gets=185969 disk=0
+      1.76s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=90 gets=211025 disk=0
+      0.25s L1849 a38agpujv4u7b phv=258494048 ex=1 rows=268 gets=6652 disk=0
+      0.11s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=6720 gets=16670 disk=0
+ASIS P1201L #1 CALL 8.11 FETCH 0.24 TOTAL 8.35 298/6b4cda63 1/ad7e917b [('0', 'SUCCESS', '0')]
+      5.52s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=18013 gets=487113 disk=0
+      1.72s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=97 gets=211037 disk=0
+      0.55s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=18037 gets=70485 disk=0
+      0.44s L1849 48km4yx6xdt42 phv=3188096737 ex=1 rows=298 gets=8020 disk=0
+ASIS P1201L #2 CALL 8.09 FETCH 0.24 TOTAL 8.33 298/6b4cda63 1/ad7e917b [('0', 'SUCCESS', '0')]
+      5.66s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=18013 gets=485221 disk=0
+      1.77s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=97 gets=211051 disk=0
+      0.58s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=18037 gets=69284 disk=0
+      0.20s L1849 48km4yx6xdt42 phv=3188096737 ex=1 rows=298 gets=7178 disk=0
+ASIS P1123 #1 CALL 4.12 FETCH 0.09 TOTAL 4.21 279/fd595eae 1/ad7e917b [('0', 'SUCCESS', '0')]
+      2.00s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=5884 gets=164455 disk=0
+      1.78s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=105 gets=211113 disk=0
+      0.25s L1849 6py1xkanh71fc phv=258494048 ex=1 rows=279 gets=7035 disk=1
+      0.10s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=5908 gets=26623 disk=0
+ASIS P1123 #2 CALL 4.18 FETCH 0.09 TOTAL 4.27 279/fd595eae 1/ad7e917b [('0', 'SUCCESS', '0')]
+      2.03s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=5884 gets=164456 disk=0
+      1.79s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=105 gets=211122 disk=0
+      0.26s L1849 6py1xkanh71fc phv=258494048 ex=1 rows=279 gets=7124 disk=0
+      0.10s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=5908 gets=26676 disk=0
+ASIS M2 #1 CALL 3.15 FETCH 0.02 TOTAL 3.17 0/a69539b2 1/ad7e917b [('0', 'SUCCESS', '0')]
+      1.78s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=124 gets=211118 disk=0
+      0.64s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=1440 gets=46350 disk=0
+      0.31s L1095 26wb3zua7x2mg phv=3071523799 ex=1 rows=10 gets=39904 disk=0
+      0.18s L1849 at03vuxjx69za phv=2882129508 ex=1 rows=0 gets=1050 disk=0
+      0.17s L846 0j4qws6hwc14k phv=3311447025 ex=1 rows=54 gets=31547 disk=0
+ASIS M2 #2 CALL 3.00 FETCH 0.02 TOTAL 3.02 0/a69539b2 1/ad7e917b [('0', 'SUCCESS', '0')]
+      1.79s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=124 gets=211118 disk=0
+      0.65s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=1440 gets=46354 disk=0
+      0.31s L1095 26wb3zua7x2mg phv=3071523799 ex=1 rows=10 gets=39904 disk=0
+      0.18s L846 0j4qws6hwc14k phv=3311447025 ex=1 rows=54 gets=31547 disk=0
+ASIS M3 #1 CALL 5.02 FETCH 0.02 TOTAL 5.04 0/50a03bf7 1/ad7e917b [('0', 'SUCCESS', '0')]
+      2.57s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=7830 gets=215765 disk=0
+      1.77s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=97 gets=211046 disk=0
+      0.36s L846 0j4qws6hwc14k phv=3311447025 ex=1 rows=2 gets=63094 disk=0
+      0.27s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=7830 gets=39066 disk=0
+ASIS M3 #2 CALL 4.99 FETCH 0.02 TOTAL 5.01 0/50a03bf7 1/ad7e917b [('0', 'SUCCESS', '0')]
+      2.56s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=7830 gets=215367 disk=0
+      1.75s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=97 gets=211047 disk=0
+      0.36s L846 0j4qws6hwc14k phv=3311447025 ex=1 rows=2 gets=63094 disk=0
+      0.27s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=7830 gets=38951 disk=0
+ASIS P81 #1 CALL 0.18 FETCH 0.02 TOTAL 0.20 0/0128e00c 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.16s L1849 937drc2gzwr2h phv=3676666258 ex=1 rows=0 gets=1050 disk=0
+ASIS P81 #2 CALL 0.02 FETCH 0.02 TOTAL 0.05 0/0128e00c 1/ad7e917b [('0', 'SUCCESS', '0')]
+ASIS P82 #1 CALL 0.14 FETCH 0.03 TOTAL 0.17 0/0128e00c 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.12s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=0 gets=17247 disk=679
+ASIS P82 #2 CALL 0.10 FETCH 0.02 TOTAL 0.12 0/0128e00c 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.07s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=0 gets=10632 disk=0
+ASIS P1214 #1 CALL 5.38 FETCH 0.12 TOTAL 5.51 235/ae514f66 1/ad7e917b [('0', 'SUCCESS', '0')]
+      3.17s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=9910 gets=270498 disk=0
+      1.75s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=54 gets=211035 disk=0
+      0.28s L1849 aqw2rwmu98z4x phv=258494048 ex=1 rows=235 gets=7192 disk=0
+      0.21s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=9918 gets=43776 disk=0
+ASIS P1214 #2 CALL 5.43 FETCH 0.12 TOTAL 5.56 235/ae514f66 1/ad7e917b [('0', 'SUCCESS', '0')]
+      3.19s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=9910 gets=270477 disk=0
+      1.76s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=54 gets=211035 disk=0
+      0.29s L1849 aqw2rwmu98z4x phv=258494048 ex=1 rows=235 gets=7246 disk=0
+      0.21s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=9918 gets=43776 disk=0
+ASIS P1214L #1 CALL 8.89 FETCH 0.26 TOTAL 9.15 235/72f2f39a 1/ad7e917b [('0', 'SUCCESS', '0')]
+      6.15s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=19670 gets=528527 disk=0
+      1.77s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=54 gets=211037 disk=0
+      0.65s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=19678 gets=83913 disk=0
+      0.47s L1849 0y3t8ut0uyrvz phv=3188096737 ex=1 rows=235 gets=8026 disk=0
+ASIS P1214L #2 CALL 8.67 FETCH 0.26 TOTAL 8.93 235/72f2f39a 1/ad7e917b [('0', 'SUCCESS', '0')]
+      6.17s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=19670 gets=528210 disk=0
+      1.76s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=54 gets=211035 disk=0
+      0.66s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=19678 gets=83518 disk=0
+      0.23s L1849 0y3t8ut0uyrvz phv=3188096737 ex=1 rows=235 gets=7127 disk=0
+ASIS P1Y #1 CALL 25.31 FETCH 1.85 TOTAL 27.16 235/80547243 1/ad7e917b [('0', 'SUCCESS', '0')]
+     17.87s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=58710 gets=1583046 disk=0
+      5.09s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=58718 gets=601103 disk=0
+      2.12s L1849 cgmpsxxdvaahz phv=1253147068 ex=1 rows=235 gets=9834 disk=0
+      1.78s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=54 gets=211035 disk=0
+      0.11s L1679 4jj1nvu330cqs phv=2338332965 ex=1 rows=58710 gets=17157 disk=0
+      0.05s L1381 cfsy4bz8z3frb phv=2852787106 ex=1 rows=11712 gets=6953 disk=0
+ASIS P1Y #2 CALL 24.58 FETCH 1.88 TOTAL 26.46 235/80547243 1/ad7e917b [('0', 'SUCCESS', '0')]
+     17.68s L1616 gzckwau0ug9ya phv=3118352394 ex=1 rows=58710 gets=1577299 disk=0
+      5.00s L1527 77bjmcrsj9fkw phv=2209196978 ex=1 rows=58718 gets=594886 disk=0
+      1.82s L1849 cgmpsxxdvaahz phv=1253147068 ex=1 rows=235 gets=8742 disk=0
+      1.72s L1133 fvvwqcqahm67g phv=2219958897 ex=1 rows=54 gets=211049 disk=0
+      0.09s L1679 4jj1nvu330cqs phv=2338332965 ex=1 rows=58710 gets=11983 disk=0
+      0.04s L1381 cfsy4bz8z3frb phv=2852787106 ex=1 rows=11712 gets=5896 disk=0
+ASIS D1214 #1 CALL 0.26 FETCH 1.27 TOTAL 1.52 51/4b398927 1/ad7e917b [('0', 'SUCCESS', '0')]
+      1.09s L465 ahxvw52x4axqn phv=1455293383 ex=1 rows=51 gets=19665 disk=1022
+ASIS D1214 #2 CALL 0.01 FETCH 0.54 TOTAL 0.55 51/4b398927 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.14s L465 ahxvw52x4axqn phv=1455293383 ex=1 rows=51 gets=19091 disk=0
+ASIS D1130 #1 CALL 0.01 FETCH 0.88 TOTAL 0.89 87/2f6b1b69 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.24s L465 ahxvw52x4axqn phv=1455293383 ex=1 rows=87 gets=29301 disk=4
+ASIS D1130 #2 CALL 0.01 FETCH 0.85 TOTAL 0.86 87/2f6b1b69 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.22s L465 ahxvw52x4axqn phv=1455293383 ex=1 rows=87 gets=29301 disk=0
+ASIS C1214 #1 CALL 1.85 FETCH 0.16 TOTAL 2.01 398/9c9353cd 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.41s L2856 1ngsqrs6mbyy3 phv=2889244096 ex=1 rows=18877 gets=66012 disk=1
+      0.26s L2185 80vavtq5ut8tf phv=4182607339 ex=1 rows=135 gets=34977 disk=0
+      0.26s L2134 a7886waf1xm28 phv=2530160477 ex=1 rows=138 gets=8018 disk=350
+      0.25s L2759 c77hszrs6ksrg phv=222163152 ex=1 rows=28755 gets=53317 disk=0
+      0.17s L2012 d8rvmcdt9u5k0 phv=1999352111 ex=1 rows=0 gets=688 disk=0
+      0.16s L3045 fu6dj1fnznddt phv=1546864315 ex=1 rows=398 gets=2671 disk=23
+ASIS C1214 #2 CALL 0.74 FETCH 0.16 TOTAL 0.90 398/9c9353cd 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.19s L2759 c77hszrs6ksrg phv=222163152 ex=1 rows=28755 gets=44239 disk=0
+      0.19s L2856 1ngsqrs6mbyy3 phv=2889244096 ex=1 rows=18877 gets=12600 disk=0
+      0.15s L3045 fu6dj1fnznddt phv=1546864315 ex=1 rows=398 gets=2615 disk=23
+      0.13s L2185 80vavtq5ut8tf phv=4182607339 ex=1 rows=135 gets=34732 disk=0
+      0.06s L2134 a7886waf1xm28 phv=2530160477 ex=1 rows=138 gets=7963 disk=0
+ASIS C81 #1 CALL 1.53 FETCH 0.24 TOTAL 1.78 640/ae9ddd7c 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.52s L1981 a4jxb92r9f4zs phv=3135590436 ex=1 rows=1 gets=1884 disk=1506
+      0.27s L2759 c77hszrs6ksrg phv=222163152 ex=1 rows=33642 gets=73584 disk=0
+      0.26s L2856 1ngsqrs6mbyy3 phv=2889244096 ex=1 rows=31737 gets=21603 disk=0
+      0.19s L3045 fu6dj1fnznddt phv=1546864315 ex=1 rows=640 gets=4448 disk=36
+      0.15s L2185 80vavtq5ut8tf phv=4182607339 ex=1 rows=499 gets=34867 disk=0
+      0.11s L2652 0yuq0wxxh0sfm phv=2717221283 ex=1 rows=8928 gets=81210 disk=0
+ASIS C81 #2 CALL 0.94 FETCH 0.24 TOTAL 1.17 640/60bc2a8d 1/ad7e917b [('0', 'SUCCESS', '0')]
+      0.25s L2759 c77hszrs6ksrg phv=222163152 ex=1 rows=33642 gets=64659 disk=0
+      0.24s L2856 1ngsqrs6mbyy3 phv=2889244096 ex=1 rows=31737 gets=15429 disk=0
+      0.19s L3045 fu6dj1fnznddt phv=1546864315 ex=1 rows=640 gets=4403 disk=36
+      0.15s L2185 80vavtq5ut8tf phv=4182607339 ex=1 rows=499 gets=34748 disk=0
+      0.10s L2652 0yuq0wxxh0sfm phv=2717221283 ex=1 rows=8928 gets=77665 disk=0
+      0.06s L2927 4hnbff1xz5smu phv=2300388209 ex=1 rows=31737 gets=18471 disk=0

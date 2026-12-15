@@ -1,0 +1,78 @@
+접속: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 · 문장 2 · DEFINE {}
+[1] OK  ALTER SESSION SET TEMP_UNDO_ENABLED = FALSE
+[2] OK  DECLARE TYPE T_VC IS TABLE OF VARCHAR2(200); TYPE T_NT IS TABLE OF NUMBER; TYPE T_MAP IS T
+     > [TFALSE0] 세션 TEMP_UNDO_ENABLED = FALSE , 인스턴스 ZIO , SID 862
+     > [TFALSE1] ROWS = 13376 , PROC_SEC = 1.24 , FETCH_SEC = 0.72
+     > [TFALSE1] 세션통계 db block changes           건 = 23397
+     > [TFALSE1] 세션통계 redo size                  MB = 1.2
+     > [TFALSE1] 세션통계 undo change vector size    MB = 0.8
+     > [TFALSE2] ROWS = 13376 , PROC_SEC = 1.34 , FETCH_SEC = 0.74
+     > [TFALSE2] 세션통계 db block changes           건 = 34316
+     > [TFALSE2] 세션통계 redo size                  MB = 22.4
+     > [TFALSE2] 세션통계 undo change vector size    MB = 21.4
+     > [TFALSE2] 지우기 DELETE FROM GT_SCP0049_LTY_NX            초 = 0.052
+     > [TFALSE2] 지우기 DELETE FROM GT_SCP0049_ALL_NX            초 = 0.067
+     > [TFALSE3] ROWS = 13376 , PROC_SEC = 1.41 , FETCH_SEC = 0.72
+     > [TFALSE3] 세션통계 db block changes           건 = 34820
+     > [TFALSE3] 세션통계 redo size                  MB = 22.5
+     > [TFALSE3] 세션통계 undo change vector size    MB = 21.4
+     > [TFALSE3] 지우기 DELETE FROM GT_SCP0049_LTY_NX            초 = 0.055
+     > [TFALSE3] 지우기 DELETE FROM GT_SCP0049_ALL_NX            초 = 0.070
+ROLLBACK (--commit 없음)
+접속: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 · 문장 2 · DEFINE {}
+[1] OK  ALTER SESSION SET TEMP_UNDO_ENABLED = TRUE
+[2] OK  DECLARE TYPE T_VC IS TABLE OF VARCHAR2(200); TYPE T_NT IS TABLE OF NUMBER; TYPE T_MAP IS T
+     > [TTRUE0] 세션 TEMP_UNDO_ENABLED = TRUE , 인스턴스 ZIO , SID 862
+     > [TTRUE1] ROWS = 13376 , PROC_SEC = 1.25 , FETCH_SEC = 0.74
+     > [TTRUE1] 세션통계 db block changes           건 = 23411
+     > [TTRUE1] 세션통계 redo size                  MB = 0.0
+     > [TTRUE1] 세션통계 undo change vector size    MB = 0.9
+     > [TTRUE2] ROWS = 13376 , PROC_SEC = 1.37 , FETCH_SEC = 0.72
+     > [TTRUE2] 세션통계 db block changes           건 = 34341
+     > [TTRUE2] 세션통계 redo size                  MB = 0.0
+     > [TTRUE2] 세션통계 undo change vector size    MB = 21.7
+     > [TTRUE2] 지우기 DELETE FROM GT_SCP0049_LTY_NX            초 = 0.053
+     > [TTRUE2] 지우기 DELETE FROM GT_SCP0049_ALL_NX            초 = 0.065
+     > [TTRUE3] ROWS = 13376 , PROC_SEC = 1.49 , FETCH_SEC = 0.74
+     > [TTRUE3] 세션통계 db block changes           건 = 34833
+     > [TTRUE3] 세션통계 redo size                  MB = 0.0
+     > [TTRUE3] 세션통계 undo change vector size    MB = 21.6
+     > [TTRUE3] 지우기 DELETE FROM GT_SCP0049_LTY_NX            초 = 0.047
+     > [TTRUE3] 지우기 DELETE FROM GT_SCP0049_ALL_NX            초 = 0.062
+ROLLBACK (--commit 없음)
+접속: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 · 문장 1 · DEFINE {}
+[1] OK  DECLARE TYPE T_NAMES IS TABLE OF VARCHAR2(30); V_T T_NAMES := T_NAMES('SCM_TACT_TIME_M', '
+     > [S0] SCM_TACT_TIME_M          소유 = FP_MGR
+     > [S1] SCM_TACT_TIME_M          통계행 = 421052 , 실제행 = 421052 , BLOCKS = 7168 , 수집 = 2026-11-25 15:05 , 오래됨 = NO , 잠금 = 없음
+     > [S3] SCM_TACT_TIME_M          IX01_SCM_TACT_TIME_M           통계행 = 421052 , 키 = 157 , 수집 = 2026-11-25 15:05 , 오래됨 = NO
+     > [S3] SCM_TACT_TIME_M          PK_SCM_TACT_TIME_M             통계행 = 409037 , 키 = 409037 , 수집 = 2026-11-25 15:05 , 오래됨 = NO
+     > [S4] SCM_TACT_TIME_M          통계 있는 칸 = 22 , 히스토그램 칸 = 12 , 수집 시각 없는 칸 = 0 , 칸 수집 2026-11-25 15:05 ~ 2026-11-25 15:05
+     > [S5] SCM_TACT_TIME_M          STALE_PERCENT      = 10
+     > [S5] SCM_TACT_TIME_M          ESTIMATE_PERCENT   = DBMS_STATS.AUTO_SAMPLE_SIZE
+     > [S5] SCM_TACT_TIME_M          METHOD_OPT         = FOR ALL COLUMNS SIZE AUTO
+     > [S5] SCM_TACT_TIME_M          INCREMENTAL        = FALSE
+     > [S5] SCM_TACT_TIME_M          PUBLISH            = TRUE
+     > [S0] SCM_ITEM_LINE_ASSIGN_M   소유 = FP_MGR
+     > [S1] SCM_ITEM_LINE_ASSIGN_M   통계행 = 580885 , 실제행 = 580885 , BLOCKS = 9272 , 수집 = 2026-11-25 15:05 , 오래됨 = NO , 잠금 = 없음
+     > [S3] SCM_ITEM_LINE_ASSIGN_M   IX01_SCM_ITEM_LINE_ASSIGN_M    통계행 = 580885 , 키 = 573726 , 수집 = 2026-11-25 15:05 , 오래됨 = NO
+     > [S3] SCM_ITEM_LINE_ASSIGN_M   IX02_SCM_ITEM_LINE_ASSIGN_M    통계행 = 580885 , 키 = 249521 , 수집 = 2026-11-25 15:05 , 오래됨 = NO
+     > [S3] SCM_ITEM_LINE_ASSIGN_M   PK_SCM_ITEM_LINE_ASSIGN_M      통계행 = 576503 , 키 = 576503 , 수집 = 2026-11-25 15:05 , 오래됨 = NO
+     > [S4] SCM_ITEM_LINE_ASSIGN_M   통계 있는 칸 = 23 , 히스토그램 칸 = 14 , 수집 시각 없는 칸 = 0 , 칸 수집 2026-11-25 15:05 ~ 2026-11-25 15:05
+     > [S5] SCM_ITEM_LINE_ASSIGN_M   STALE_PERCENT      = 10
+     > [S5] SCM_ITEM_LINE_ASSIGN_M   ESTIMATE_PERCENT   = DBMS_STATS.AUTO_SAMPLE_SIZE
+     > [S5] SCM_ITEM_LINE_ASSIGN_M   METHOD_OPT         = FOR ALL COLUMNS SIZE AUTO
+     > [S5] SCM_ITEM_LINE_ASSIGN_M   INCREMENTAL        = FALSE
+     > [S5] SCM_ITEM_LINE_ASSIGN_M   PUBLISH            = TRUE
+     > [S0] SCM_YIELD_M              소유 = FP_MGR
+     > [S1] SCM_YIELD_M              통계행 = 467302 , 실제행 = 467302 , BLOCKS = 6880 , 수집 = 2026-11-22 12:52 , 오래됨 = NO , 잠금 = 없음
+     > [S3] SCM_YIELD_M              IDX01_SCM_YIELD_M              통계행 = 467302 , 키 = 459290 , 수집 = 2026-11-22 12:52 , 오래됨 = NO
+     > [S3] SCM_YIELD_M              IX03_SCM_YIELD_M               통계행 = 467302 , 키 = 462578 , 수집 = 2026-11-22 12:52 , 오래됨 = NO
+     > [S3] SCM_YIELD_M              PK_SCM_YIELD_M                 통계행 = 456397 , 키 = 456397 , 수집 = 2026-11-22 12:52 , 오래됨 = NO
+     > [S4] SCM_YIELD_M              통계 있는 칸 = 17 , 히스토그램 칸 = 10 , 수집 시각 없는 칸 = 0 , 칸 수집 2026-11-22 12:52 ~ 2026-11-22 12:52
+     > [S5] SCM_YIELD_M              STALE_PERCENT      = 10
+     > [S5] SCM_YIELD_M              ESTIMATE_PERCENT   = DBMS_STATS.AUTO_SAMPLE_SIZE
+     > [S5] SCM_YIELD_M              METHOD_OPT         = FOR ALL COLUMNS SIZE AUTO
+     > [S5] SCM_YIELD_M              INCREMENTAL        = FALSE
+     > [S5] SCM_YIELD_M              PUBLISH            = TRUE
+     > [S6] auto optimizer stats collection = ENABLED
+ROLLBACK (--commit 없음)

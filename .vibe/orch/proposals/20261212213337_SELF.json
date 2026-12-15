@@ -3,7 +3,7 @@
   "at": "2026-12-12T21:33:37+09:00",
   "ms": 1797078817710,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ladder applyfail scan applyfailkind 미사용 notapplicable 셈",
   "title": "진단 사다리의 반영 실패 묶음이 applyFailKind 판정을 써서 반영할 수 없는 안과 할 일 없음 반려 안을 세지 않음",
   "evidence": "orch-ladder.js:124 글 앞부분만 판정. orch-usercheck.js:148-157 applyFailKind, :779 U21 은 notApplicable 제외. 20261210173950_INC 13:52:05, 20261210174116_INC 13:57:59 줄 kind notApplicable. ladder.json L3|applyfail|orch-improve.js firstAt 2026-12-12T13:58:12. 할 일 없음 반려 실례 20261210203209_INC(kind fail, repair.decision reject). U21 쪽 같은 제외는 대기 안 20261212144520_INC 가 다루고 orch-ladder.js 는 그 안의 대상이 아님 · 진단 사다리 묶음 L3|applyfail|orch-improve.js",
@@ -37,7 +37,58 @@
   "levelWhy": "묶음 근거 3건 중 2건이 같은 원인(notApplicable 줄을 실패로 셈). 같은 원인 2건 이상",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T18:27:26+09:00",
+      "by": "VMO",
+      "what": "진단 사다리 묶음 L3|applyfail|g8_test.js 같은 원인: 진단 사다리의 반영 실패 묶음이 반영할 수 없는 안을 세지 않음(20261212213337_SELF 와 같음)",
+      "evidence": "orch-ladder.js:124 글 앞부분만 판정, orch-usercheck.js:148-157 applyFailKind. 새 사례: 묶음 L3|applyfail|g8_test.js(firstAt 2026-12-14T16:50:22) 근거 2건 = 20261209050810_SELF 16:47:20 줄, 20261209064330_SELF 16:50:15 줄. 둘 다 kind notApplicable, na 변경 없음이고 status rejected, repair.decision reject"
+    },
+    {
+      "at": "2026-12-14T18:30:15+09:00",
+      "by": "VMO",
+      "what": "진단 사다리 묶음 L3|applyfail|extension.js 같은 원인: 진단 사다리의 반영 실패 묶음이 applyFailKind 판정을 써서 반영할 수 없는 안과 할 일 없음 반려 안을 세지 않음",
+      "evidence": "orch-ladder.js:124 는 글 앞부분만 판정함. 새 사례: 묶음 L3|applyfail|extension.js(firstAt 2026-12-14T15:04:42). 20261204213557_SELF 는 kind fail, status rejected, repair.decision reject, 실패 15:04:35 뒤 진단 15:05:19 라 20261212213337_SELF 의 (2) 조건에 해당함. 남는 근거는 20261204192811_INC 1건이고 원인은 2026-12-14 에 고쳐짐"
+    },
+    {
+      "at": "2026-12-14T18:44:14+09:00",
+      "by": "VMO",
+      "what": "진단 사다리 묶음 L3|applyfail|vibemanager.diff 같은 원인: 진단 사다리의 반영 실패 묶음이 반영할 수 없는 안과 할 일 없음 반려 안을 세지 않음(20261212213337_SELF 와 같음)",
+      "evidence": "orch-ladder.js:124 글 앞부분만 판정, orch-usercheck.js:148-157 applyFailKind. 새 사례: 묶음 L3|applyfail|vibemanager.diff(firstAt 2026-12-14T17:39:22) 근거 2건 = 20261209131955_SELF 17:36:19 줄, 20261209131514_SELF 17:39:04 줄. 둘 다 kind notApplicable, na 변경 없음, status rejected, repair.decision reject 라 20261212213337_SELF 의 (1), (2) 조건에 모두 해당함"
+    },
+    {
+      "at": "2026-12-14T22:06:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T22:06:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9127, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 22:05:57), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2206"
+    },
+    {
+      "at": "2026-12-14T22:06:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T22:11:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9133, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-14T22:11:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-14 22:07~22:08 실행. t_orch_ladder_applyfail_repair.js: 4개 PASS → 10개 PASS, ALL PASS. 새 시험을 종전 판정으로 돌리면 ⑤, ⑥, ⑦, ⑧, ⑧-2 가 FAIL(SOME FAIL). t_orch_ladder.js: PASS 121줄, ALL PASS → PASS 121줄, ALL PASS. t_orch_ladder_recur_time.js, t_orch_ladder_rediag_wait.js: 반영 뒤 ALL PASS(반영 전 미측정). node --che · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-14T22-06-50_claude_orch.log",
+      "sec": 114,
+      "costUsd": 1.3259084,
+      "files": [
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder_applyfail_repair.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "고칠 것이 없어 끝난 개선안을 실패로 세지 않아, 필요 없는 구조 진단이 돌지 않음",
     "risk": "잘못되면 되풀이되는 반영 실패가 진단 대상에 올라오지 않음",
@@ -80,5 +131,68 @@
   ],
   "autoWaitMs": 1797219856298,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797253592938,
+  "autoFp": "934b996f87",
+  "applyStartMs": 1797253610572,
+  "aiEndMs": 1797253724789,
+  "verifyJudge": {
+    "at": "2026-12-14T22:08:48+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9133, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261214_self2206",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797253898508,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ladder_applyfail_repair.js tools/VibeManager: 반영 전 4개 PASS → 반영 뒤 10개 PASS, ALL PASS. 사례 ⑤ 실제 묶음 3건(글은 앞부분만 옮김, kind, status, repair 포함) = 종전 판정 후보 1건(근거 3건) → 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 시험 사례 ⑥ 권한 막힘 글 3줄 = 종전 판정 후보 1건(근거 3건) → 0건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 시험 사례 ⑦ 20261210203209_INC 실패 줄과 repair reject 를 넣은 안 2건 = 종전 판정 후보 1건(근거 2건) → 0건. 대조 ⑦-2(실패 앞 재진단, repair 없는 반려)는 전후 후보 1건, 근거 2건"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "같은 시험 사례 ⑧ kind fail 2건, notApplicable 1건 = 종전 판정 근거 3건 → 근거 2건, why '반영 실패 2건 ≥ 2 · 반영할 수 없는 안 1건 제외'. node tools/VibeManager/test/t_orch_ladder.js tools/VibeManager: 반영 전 PASS 121줄, ALL PASS → 반영 뒤 PASS 121줄, ALL PASS. 'L3 반영 실패' 사례 3개 전후 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_ladder_applyfail_repair.js"
+    ],
+    "verify_result": "2026-12-14 22:07~22:08 실행. t_orch_ladder_applyfail_repair.js: 4개 PASS → 10개 PASS, ALL PASS. 새 시험을 종전 판정으로 돌리면 ⑤, ⑥, ⑦, ⑧, ⑧-2 가 FAIL(SOME FAIL). t_orch_ladder.js: PASS 121줄, ALL PASS → PASS 121줄, ALL PASS. t_orch_ladder_recur_time.js, t_orch_ladder_rediag_wait.js: 반영 뒤 ALL PASS(반영 전 미측정). node --check orch-ladder.js: 오류 없음. python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet: '문장 160 | 위반 0' → '문장 162 | 위반 0'. run_all.js 는 미실행(게이트에서 실행)",
+    "note": "앞선 반영 20261210130032_SELF 뒤에도 scan 의 fails 집계는 글 앞부분만 보고 있어 이 안을 반영함. 뺀 건수는 안 수가 아닌 실패 줄 수로 셈(묶음의 '반영 실패 N건'과 같은 단위). '반영 실패.' 로 시작하는 조건, 7일, repairCut, ENV_FAIL, doneByChain 조건은 그대로 둠. targets 의 나머지 시험 파일 18개는 고칠 내용이 없어 바꾸지 않음. 종전 판정 측정은 %TEMP% 임시 스크립트로 새 판정 두 곳만 종전 동작으로 바꿔 읽어 쟀고 스크립트는 지움",
+    "followups": []
+  },
+  "snap": "prop_20261212213337_SELF"
 }

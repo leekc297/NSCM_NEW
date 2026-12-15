@@ -66,9 +66,15 @@ function needUserContract(inc, getProp) {
 /** 자가진단 담당 사건의 처리 중 개선안 대기(개선안 20261201120856_SELF). handler.ref 개선안을 읽고 superseded 면 이어진 마지막 안을 따라감.
  *   상태 pending, approved, applying, apply-failed = '개선안 <id> 진행'(시한 뒤 다시 넘기지 않고 막힘으로 세지 않음). 반영 완료, 반려, 개선안 없음, 조회 실패, ref 빈 값 = ''(종전대로 시한 뒤 넘김)
  *   종전: selfdiag 분기는 handler 를 보지 않아 20261201_090105_R12_ALL(ref 20261201090516_SELF pending)을 60분마다 다시 진단에 넘김(handed 3). orch-usercheck.js 는 ref 가 있으면 진행으로 봄 */
-function refWait(inc, imp) {
-  const ref = String((inc && inc.handler && inc.handler.ref) || '').trim(); if (!ref || !imp || typeof imp.get !== 'function') return '';
-  let q = null; try { const byId = id => imp.get(id) || null; q = require('./orch-propstate').lastOf(byId(ref), byId); } catch (e) { errlog.note('orch-worklist', `refWait ${ref}`, e); return ''; }
+function refWait(inc, imp) { return propWait(String((inc && inc.handler && inc.handler.ref) || '').trim(), imp); }
+/** 에이전트, 코드 조치 담당 사건의 개선안 대기(개선안 20261213004643_INC). 사건 자신의 개선안(inc.proposal)을 먼저 보고, 비어 있을 때만 handler.ref 를 봄.
+ *   자기 안이 반영 완료, 반려면 handler.ref 안이 열려 있어도 ''(종전대로 시한 뒤 넘김)
+ *   종전: handler 가 다른 안으로 바뀐 사건(20261212_212917_R12_ALL, 자기 안 20261212144520_INC)을 에이전트에 다시 넘김 */
+function ownWait(inc, imp) { const own = String((inc && inc.proposal) || '').trim(); return own ? propWait(own, imp) : refWait(inc, imp); }
+/** 개선안 1건을 마지막 안까지 따라가 열려 있으면 '개선안 <id> 진행', 아니면 '' */
+function propWait(ref, imp) {
+  if (!ref || !imp || typeof imp.get !== 'function') return '';
+  let q = null; try { const byId = id => imp.get(id) || null; q = require('./orch-propstate').lastOf(byId(ref), byId); } catch (e) { errlog.note('orch-worklist', `propWait ${ref}`, e); return ''; }
   return q && /^(pending|approved|applying|apply-failed)$/.test(String(q.status || '')) ? `개선안 ${q.id || ref} 진행` : '';
 }
 
@@ -99,8 +105,10 @@ function build(x) {
     if ((inc.status === 'need-user' || (inc.proposal && inc.handler && inc.handler.by === 'autoapply')) && c.needUserContract !== false) { const k = needUserContract(inc, id => (imp && imp.get ? imp.get(id) : null)); owner = k.owner; wait = k.wait; next = k.next; contract = k.why; }
     else if (inc.status === 'need-user') wait = '사용자 확인';
     else if (owner === 'agent' || owner === 'code') {
-      if (ag.unavailable) wait = '에이전트 준비 전';
-      else if (ag.current === inc.id) wait = '조치 중';
+      const pw = ownWait(inc, imp);
+      if (ag.current === inc.id) wait = '조치 중';
+      else if (pw) wait = pw;
+      else if (ag.unavailable) wait = '에이전트 준비 전';
       else if (queued.has(inc.id)) wait = '에이전트 대기열';
       else if (ag.on === false || (owner === 'agent' && ag.enabled === false)) wait = '에이전트 꺼짐(agentEnabled)';
       else if (owner === 'agent' && ag.maxPerHour && ag.perHour >= ag.maxPerHour) wait = `시간당 상한 ${ag.perHour}/${ag.maxPerHour}건`;

@@ -553,15 +553,15 @@
  ],
  "last": {
   "inc": {
-   "ms": 1797231224743,
-   "received": 237,
-   "total": 2153,
+   "ms": 1797324118945,
+   "received": 221,
+   "total": 2178,
    "gapMs": 0
   },
   "prop": {
-   "ms": 1797231225170,
-   "received": 630,
-   "total": 2762,
+   "ms": 1797301472023,
+   "received": 605,
+   "total": 2817,
    "gapMs": 0
   }
  },
@@ -601,18 +601,18 @@
   }
  },
  "ai": {
-  "ms": 1797231225447,
-  "shownAt": 1797230682068,
-  "pct": 80,
+  "ms": 1797326808567,
+  "shownAt": 1797326773129,
+  "pct": 95,
   "source": "api",
   "stale": false
  },
  "batch": {
-  "ms": 1797231225453,
+  "ms": 1797326822012,
   "id": "B20261212_102540",
   "phase": "run",
-  "done": 371,
-  "total": 508
+  "done": 420,
+  "total": 513
  },
  "card": {
   "ms": 1796369986220,
@@ -624,32 +624,32 @@
   "changed": false
  },
  "look": {
-  "ms": 1797231225460,
+  "ms": 1797326827940,
   "by": {
    "vmo": {
-    "ms": 1797231225460,
+    "ms": 1797326827940,
     "theme": "dark",
     "empty": [],
     "fg": "191,191,191",
     "themeFg": "191,191,191",
     "diff": 0,
-    "worst": "body.vscode-dark.vscode-reduce-motion.jvgm-both",
+    "worst": "body.vscode-dark.vscode-reduce-motion.jv.jvgm-obj",
     "bright": []
    },
    "wb": {
-    "ms": 1797230846468,
+    "ms": 1797326114206,
     "theme": "dark",
     "empty": [],
-    "fg": "212,212,212",
+    "fg": "191,191,191",
     "themeFg": "191,191,191",
-    "diff": 21,
-    "worst": "#chat",
+    "diff": 0,
+    "worst": "body.vma.vscode-dark.vscode-reduce-motion",
     "bright": [],
     "sel": {
-     "file": false,
-     "target": ""
+     "file": true,
+     "target": "#dt-c__projects_nscm_doc_perf____ui_scp0098_ui______scp0098_20261215_1530_____sq"
     },
-    "selMs": 1797230846468
+    "selMs": 1797326114206
    }
   }
  }

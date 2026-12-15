@@ -1,0 +1,1026 @@
+-- PACKAGE BODY VALID LAST_DDL=2026-12-15 10:52:17 LINES=1025
+1|PACKAGE BODY PKG_SCP0030_PT
+2|IS
+3|
+4|    FUNCTION F_SPLIT_LIST
+5|    (
+6|        P_STR         IN VARCHAR2
+7|      , P_KEEP_EMPTY  IN VARCHAR2
+8|    )
+9|    RETURN T_STR_TAB
+10|    IS
+11|        V_TAB    T_STR_TAB := T_STR_TAB();
+12|        V_POS    PLS_INTEGER := 1;
+13|        V_IDX    PLS_INTEGER;
+14|        V_TOKEN  VARCHAR2(4000);
+15|    BEGIN
+16|        IF P_STR IS NULL THEN
+17|            IF P_KEEP_EMPTY = 'Y' THEN
+18|                V_TAB.EXTEND;
+19|                V_TAB(V_TAB.COUNT) := NULL;
+20|            END IF;
+21|            RETURN V_TAB;
+22|        END IF;
+23|
+24|        LOOP
+25|            V_IDX := INSTR(P_STR, ',', V_POS);
+26|            IF V_IDX = 0 THEN
+27|                V_TOKEN := SUBSTR(P_STR, V_POS);
+28|            ELSE
+29|                V_TOKEN := SUBSTR(P_STR, V_POS, V_IDX - V_POS);
+30|            END IF;
+31|            V_TOKEN := UPPER(TRIM(V_TOKEN));
+32|
+33|            IF V_TOKEN IS NOT NULL OR P_KEEP_EMPTY = 'Y' THEN
+34|                V_TAB.EXTEND;
+35|                V_TAB(V_TAB.COUNT) := V_TOKEN;
+36|            END IF;
+37|
+38|            EXIT WHEN V_IDX = 0;
+39|            V_POS := V_IDX + 1;
+40|        END LOOP;
+41|
+42|        RETURN V_TAB;
+43|    END F_SPLIT_LIST;
+44|
+45|    FUNCTION F_USE_LIST
+46|    (
+47|        P_STR  IN VARCHAR2
+48|    )
+49|    RETURN VARCHAR2
+50|    IS
+51|    BEGIN
+52|        IF TRIM(P_STR) IS NULL OR UPPER(TRIM(P_STR)) = 'ALL' THEN
+53|            RETURN 'N';
+54|        END IF;
+55|        RETURN 'Y';
+56|    END F_USE_LIST;
+57|
+58|    FUNCTION F_TO_YYYYMMDD
+59|    (
+60|        P_VAL  IN VARCHAR2
+61|    )
+62|    RETURN VARCHAR2
+63|    IS
+64|    BEGIN
+65|        IF REGEXP_LIKE(P_VAL, '^[0-9]{4}-[0-9]{2}-[0-9]{2}') THEN
+66|            RETURN SUBSTR(REPLACE(P_VAL, '-', ''), 1, 8);
+67|        END IF;
+68|        RETURN P_VAL;
+69|    END F_TO_YYYYMMDD;
+70|
+71|    FUNCTION F_TO_INT
+72|    (
+73|        P_VAL  IN VARCHAR2
+74|    )
+75|    RETURN NUMBER
+76|    IS
+77|    BEGIN
+78|        IF P_VAL IS NULL THEN
+79|            RETURN 0;
+80|        END IF;
+81|        IF NOT REGEXP_LIKE(P_VAL, '^[+-]?[0-9]+$') THEN
+82|            RAISE_APPLICATION_ERROR(-20245, 'Conversion failed when converting the nvarchar value ''' || P_VAL || ''' to data type int.');
+83|        END IF;
+84|        RETURN TO_NUMBER(P_VAL);
+85|    END F_TO_INT;
+86|
+87|    FUNCTION F_TO_DEC
+88|    (
+89|        P_VAL     IN VARCHAR2
+90|      , P_EXISTS  IN VARCHAR2
+91|    )
+92|    RETURN NUMBER
+93|    IS
+94|    BEGIN
+95|        IF P_EXISTS = 'N' THEN
+96|            RETURN NULL;
+97|        END IF;
+98|        IF P_VAL IS NULL OR NOT REGEXP_LIKE(P_VAL, '^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$') THEN
+99|            RAISE_APPLICATION_ERROR(-20814, 'Error converting data type nvarchar to numeric.');
+100|        END IF;
+101|        RETURN TO_NUMBER(P_VAL);
+102|    END F_TO_DEC;
+103|
+104|    PROCEDURE P_SCP_MST_BOD_ITEM_HIST
+105|    (
+106|        P_SEQ               IN NUMBER
+107|      , P_BOD_ID            IN VARCHAR2
+108|      , P_DIVISION_ID       IN VARCHAR2
+109|      , P_ITEM_ID           IN VARCHAR2
+110|      , P_PRIORITY          IN NUMBER
+111|      , P_FROM_YYYYMMDD     IN VARCHAR2
+112|      , P_TO_YYYYMMDD       IN VARCHAR2
+113|      , P_SAFETY_STOCK      IN NUMBER
+114|      , P_VALID_YN          IN VARCHAR2
+115|      , P_CREATED_BY        IN VARCHAR2
+116|      , P_CREATION_DATE     IN DATE
+117|      , P_LAST_UPDATED_BY   IN VARCHAR2
+118|      , P_LAST_UPDATE_DATE  IN DATE
+119|    )
+120|    IS
+121|    BEGIN
+122|        INSERT
+123|          INTO SCP_MST_BOD_ITEM_H
+124|             ( HISTORY_SEQ
+125|             , SEQ
+126|             , DIVISION_ID
+127|             , BOD_ID
+128|             , ITEM_ID
+129|             , PRIORITY
+130|             , FROM_YYYYMMDD
+131|             , TO_YYYYMMDD
+132|             , SAFETY_STOCK
+133|             , VALID_YN
+134|             , CREATED_BY
+135|             , CREATION_DATE
+136|             , LAST_UPDATED_BY
+137|             , LAST_UPDATE_DATE
+138|             , HISTORY_CREATION_DATE
+139|             )
+140|        VALUES
+141|             ( SEQ1_SCP_MST_BOD_ITEM_H.NEXTVAL
+142|             , P_SEQ
+143|             , P_DIVISION_ID
+144|             , P_BOD_ID
+145|             , P_ITEM_ID
+146|             , P_PRIORITY
+147|             , P_FROM_YYYYMMDD
+148|             , P_TO_YYYYMMDD
+149|             , P_SAFETY_STOCK
+150|             , P_VALID_YN
+151|             , P_CREATED_BY
+152|             , P_CREATION_DATE
+153|             , P_LAST_UPDATED_BY
+154|             , P_LAST_UPDATE_DATE
+155|             , SYSDATE
+156|             );
+157|    END P_SCP_MST_BOD_ITEM_HIST;
+158|
+159|    PROCEDURE P_SCP0030_GET_BOD_ITEM
+160|    (
+161|        P_DIVISION_ID     IN  VARCHAR2
+162|      , P_FROM_SITE       IN  VARCHAR2
+163|      , P_TO_SITE         IN  VARCHAR2
+164|      , P_INCOTERMS       IN  VARCHAR2
+165|      , P_TRANS_MODE      IN  VARCHAR2
+166|      , P_ITEM_ID         IN  VARCHAR2
+167|      , P_NICK_NAME       IN  VARCHAR2
+168|      , P_VALID           IN  VARCHAR2
+169|      , P_USER_ID         IN  VARCHAR2
+170|      , P_MENU_ID         IN  VARCHAR2
+171|      , O_RC1             OUT SYS_REFCURSOR
+172|      , O_RESULT_CURSOR   OUT SYS_REFCURSOR
+173|    )
+174|    IS
+175|        V_DIV_USE      VARCHAR2(1)   := F_USE_LIST(P_DIVISION_ID);
+176|        V_FROM_USE     VARCHAR2(1)   := F_USE_LIST(P_FROM_SITE);
+177|        V_TO_USE       VARCHAR2(1)   := F_USE_LIST(P_TO_SITE);
+178|        V_INCO_USE     VARCHAR2(1)   := F_USE_LIST(P_INCOTERMS);
+179|        V_TRANS_USE    VARCHAR2(1)   := F_USE_LIST(P_TRANS_MODE);
+180|        V_ITEM_USE     VARCHAR2(1)   := F_USE_LIST(P_ITEM_ID);
+181|        V_DIV_TAB      T_STR_TAB     := F_SPLIT_LIST(P_DIVISION_ID, 'N');
+182|        V_FROM_TAB     T_STR_TAB     := F_SPLIT_LIST(P_FROM_SITE, 'N');
+183|        V_TO_TAB       T_STR_TAB     := F_SPLIT_LIST(P_TO_SITE, 'N');
+184|        V_INCO_TAB     T_STR_TAB     := F_SPLIT_LIST(P_INCOTERMS, 'N');
+185|        V_TRANS_TAB    T_STR_TAB     := F_SPLIT_LIST(P_TRANS_MODE, 'N');
+186|        V_ITEM_TAB     T_STR_TAB     := F_SPLIT_LIST(P_ITEM_ID, 'N');
+187|        V_EXC_MODE     VARCHAR2(1);
+188|        V_VALID        VARCHAR2(4 CHAR);
+189|        V_NICK_NAME    VARCHAR2(4000);
+190|    BEGIN
+191|        IF V_ITEM_USE = 'N' THEN
+192|            V_ITEM_TAB := T_STR_TAB(NULL);
+193|        END IF;
+194|
+195|        V_EXC_MODE := CASE WHEN TRIM(P_DIVISION_ID) IS NULL THEN 'N'
+196|                           WHEN UPPER(TRIM(P_DIVISION_ID)) = 'ALL' THEN 'A'
+197|                           ELSE 'L'
+198|                      END;
+199|
+200|        V_VALID := CASE WHEN UPPER(TRIM(P_VALID)) = 'ALL' THEN NULL
+201|                        ELSE UPPER(TRIM(SUBSTR(P_VALID, 1, 1)))
+202|                   END;
+203|
+204|        V_NICK_NAME := CASE WHEN TRIM(P_NICK_NAME) IS NULL
+205|                              OR UPPER(TRIM(P_NICK_NAME)) = 'ALL' THEN NULL
+206|                            ELSE UPPER(P_NICK_NAME)
+207|                       END;
+208|
+209|        OPEN O_RC1 FOR
+210|        SELECT IA.SEQ
+211|             , IA.DIVISION_ID
+212|             , IA.CUSTOMER
+213|             , IA.FROM_SITE_CODE
+214|             , IA.FROM_CITY
+215|             , IA.TO_SITE_CODE
+216|             , IA.TO_CITY
+217|             , IA.INCOTERMS
+218|             , IA.SAFETY_STOCK
+219|             , IA.TRANSPORT_MODE
+220|             , IA.ITEM_ID
+221|             , IA.NICK_NAME
+222|             , IA.FROM_YYYYMMDD
+223|             , IA.TO_YYYYMMDD
+224|             , IA.PRIORITY
+225|             , IA.BOD_ITEM_VALID
+226|             , IA.BOD_VALID
+227|             , IA.ROUTE_VALID
+228|             , IA.ROUTE_ID
+229|             , IA.DAYS_MON
+230|             , IA.DAYS_TUE
+231|             , IA.DAYS_WED
+232|             , IA.DAYS_THU
+233|             , IA.DAYS_FRI
+234|             , IA.DAYS_SAT
+235|             , IA.DAYS_SUN
+236|             , IA.LEAD_TIME
+237|             , IA.CREATED_BY
+238|             , IA.CREATION_DATE
+239|             , IA.LAST_UPDATED_BY
+240|             , IA.LAST_UPDATE_DATE
+241|             , IA.BOD_ID
+242|             , IA.ORG_FROM_YYYYMMDD
+243|             , IA.ORG_TO_YYYYMMDD
+244|             , IA.MERGE_DATE
+245|             , CAST(NULL AS VARCHAR2(1000 CHAR)) AS Y
+246|             , IA.COMPANY_ID
+247|          --  2026.11.27 AJS (START)
+248|          FROM (SELECT /*+ LEADING(B XH XD C XF XG XB XA) USE_HASH(XH XD C XF XG XB XA) SWAP_JOIN_INPUTS(XD) SWAP_JOIN_INPUTS(C) SWAP_JOIN_INPUTS(XF) SWAP_JOIN_INPUTS(XG) SWAP_JOIN_INPUTS(XB) SWAP_JOIN_INPUTS(XA) NO_MERGE(XA) NO_MERGE(XB) NO_MERGE(XD) NO_MERGE(XF) NO_MERGE(XG) NO_MERGE(XH) NO_EXPAND OPT_PARAM('optimizer_index_cost_adj' 10000) */
+249|                       XH.SEQ
+250|                     , XH.DIVISION_ID
+251|                     , NVL(XF.END_CUSTOMER, '-') AS CUSTOMER
+252|          --  2026.11.27 AJS (END)
+253|                     , B.FROM_SITE AS FROM_SITE_CODE
+254|                     , XB.COMPANY_ID
+255|--                   , E.CITY AS FROM_CITY  --  2026.11.27 AJS
+256|                     , XG.CITY AS FROM_CITY  --  2026.11.27 AJS
+257|                     , B.TO_SITE AS TO_SITE_CODE
+258|                     , XA.CITY AS TO_CITY
+259|                     , B.INCOTERMS
+260|--                   , A.SAFETY_STOCK  --  2026.11.27 AJS
+261|                     , XH.SAFETY_STOCK  --  2026.11.27 AJS
+262|                     , C.TRANSPORT_MODE
+263|                     --  2026.11.27 AJS (START)
+264|                     , XH.ITEM_ID
+265|                     , NVL(XH.NICK_NAME, '-') AS NICK_NAME
+266|                     --  2026.11.27 AJS (END)
+267|                     --  2026.11.27 AJS (START)
+268|--                   , XC.EXC_YN  --  2026.11.27 AJS
+269|                     , XH.EXC_YN  --  2026.11.27 AJS
+270|                     --  2026.11.27 AJS (END)
+271|                     --  2026.11.27 AJS (START)
+272|--                   , A.PRIORITY
+273|                     , TO_DATE(XH.FROM_YYYYMMDD, 'YYYYMMDD') AS FROM_YYYYMMDD
+274|                     , TO_DATE(XH.TO_YYYYMMDD, 'YYYYMMDD') AS TO_YYYYMMDD
+275|                     , XH.PRIORITY
+276|                     , XH.VALID_YN AS BOD_ITEM_VALID
+277|                     --  2026.11.27 AJS (END)
+278|                     , B.VALID_YN AS BOD_VALID
+279|                     , C.VALID_YN AS ROUTE_VALID
+280|                     , C.ROUTE_ID
+281|                     , C.DAYS_MON
+282|                     , C.DAYS_TUE
+283|                     , C.DAYS_WED
+284|                     , C.DAYS_THU
+285|                     , C.DAYS_FRI
+286|                     , C.DAYS_SAT
+287|                     , C.DAYS_SUN
+288|                     , XD.LT_TOTAL AS LEAD_TIME
+289|                    -- 2025.04.07 kimcd PJ20249548R  LGES SCP역량 강화를 위한 기준정보PSI엔진 기능개선 - LEAD TIME 조회 안 되어서 SCP_MST_BOD_V를 SCP_MST_BOD_N_V 로 변경
+290|                     --  2026.11.27 AJS (START)
+291|--                   , A.CREATED_BY
+292|--                   , A.CREATION_DATE
+293|--                   , A.LAST_UPDATED_BY
+294|--                   , A.LAST_UPDATE_DATE
+295|                     , XH.CREATED_BY
+296|                     , XH.CREATION_DATE
+297|                     , XH.LAST_UPDATED_BY
+298|                     , XH.LAST_UPDATE_DATE
+299|                     --  2026.11.27 AJS (END)
+300|                     , B.BOD_ID
+301|                     --  2026.11.27 AJS (START)
+302|                     , XH.FROM_YYYYMMDD AS ORG_FROM_YYYYMMDD
+303|                     , XH.TO_YYYYMMDD AS ORG_TO_YYYYMMDD
+304|                     , XH.FROM_YYYYMMDD || XH.TO_YYYYMMDD AS MERGE_DATE
+305|                  FROM (SELECT /*+ LEADING(A XC) USE_HASH(XC) SWAP_JOIN_INPUTS(XC) NO_MERGE(XC) */
+306|                               A.SEQ
+307|                             , A.DIVISION_ID
+308|                             , A.BOD_ID
+309|                             , A.SAFETY_STOCK
+310|                             , A.ITEM_ID
+311|                             , XC.NICK_NAME
+312|                             , XC.EXC_YN
+313|                             , A.FROM_YYYYMMDD
+314|                             , A.TO_YYYYMMDD
+315|                             , A.PRIORITY
+316|                             , A.VALID_YN
+317|                             , A.CREATED_BY
+318|                             , A.CREATION_DATE
+319|                             , A.LAST_UPDATED_BY
+320|                             , A.LAST_UPDATE_DATE
+321|                          FROM SCP_MST_BOD_ITEM A
+322|                     --  2026.11.27 AJS (START)
+323|--                        FROM SCM_MST_ITEM_SN
+324|--                       WHERE NICK_NAME IS NOT NULL
+325|--                       GROUP BY ITEM_ID
+326|                             , (SELECT SC.ITEM_ID
+327|                                     , MAX(SC.NICK_NAME) AS NICK_NAME
+328|                                     , MAX(SC.EXC_YN)    AS EXC_YN
+329|                                  FROM (SELECT SA.DIVISION_ID
+330|                                             , SA.ITEM_ID
+331|                                             , MAX(SA.NICK_NAME) AS NICK_NAME
+332|                                             , CASE WHEN V_EXC_MODE <> 'N'
+333|                                                     AND (V_EXC_MODE = 'A' OR SA.DIVISION_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_DIV_TAB)))
+334|                                                     AND MAX(CASE WHEN SB.CLASS_ID IS NOT NULL AND SA.ACTIVE_FLAG = 'N' THEN 1 ELSE 0 END) = 1
+335|                                                     AND MAX(CASE WHEN SB.CLASS_ID IS NOT NULL AND SA.ACTIVE_FLAG = 'Y' THEN 1 ELSE 0 END) = 0
+336|                                                    THEN 'Y'
+337|                                               END AS EXC_YN
+338|                                          FROM SCM_MST_ITEM_SN SA
+339|                                             , SCM_MST_ITEM_CLASS_SN SB
+340|                                         WHERE SA.ITEM_CLASS  = SB.CLASS_ID(+)
+341|                                           --  2026.12.08 AJS (START)
+342|                                           AND EXISTS (SELECT 1
+343|                                                         FROM SCP_MST_BOD_ITEM SD
+344|                                                        WHERE SD.ITEM_ID = SA.ITEM_ID)
+345|                                           --  2026.12.08 AJS (END)
+346|                                           AND SB.USE_FLAG(+) = 'Y'
+347|                                         GROUP BY SA.DIVISION_ID
+348|                                                , SA.ITEM_ID
+349|                                       ) SC
+350|                                 GROUP BY SC.ITEM_ID
+351|                     --  2026.11.27 AJS (END)
+352|                               ) XC
+353|                         WHERE A.ITEM_ID = XC.ITEM_ID(+)
+354|                           AND EXISTS (SELECT 1
+355|                                         FROM TABLE(V_ITEM_TAB) SE
+356|                                        WHERE UPPER(A.ITEM_ID)   LIKE '%' || SE.COLUMN_VALUE || '%'
+357|                                           OR UPPER(XC.NICK_NAME) LIKE '%' || SE.COLUMN_VALUE || '%')
+358|                           AND XC.EXC_YN IS NULL
+359|                           AND (V_DIV_USE = 'N' OR A.DIVISION_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_DIV_TAB)))
+360|                           AND (V_VALID IS NULL OR UPPER(A.VALID_YN) = V_VALID)
+361|                       ) XH
+362|                     --  2026.11.27 AJS (END)
+363|                     , SCP_MST_BOD B
+364|                     , SCP_MST_DISTRIBUTION_ROUTE C
+365|                     --  2026.11.27 AJS (START)
+366|                     , (SELECT DISTINCT
+367|                               DIVISION_ID
+368|                             , UPPER(SCM_SITE_ID) AS SITE_KEY
+369|                             , END_CUSTOMER
+370|                          FROM SCM_MST_SITE
+371|                       ) XF
+372|                     , (SELECT DISTINCT
+373|                               DIVISION_ID
+374|                             , UPPER(SCM_SITE_ID) AS SITE_KEY
+375|                             , CITY
+376|                          FROM SCM_MST_SITE
+377|                       ) XG
+378|                     --  2026.11.27 AJS (END)
+379|                     , (SELECT DISTINCT
+380|                               UPPER(SCM_SITE_ID) AS SITE_KEY
+381|                             , CITY
+382|                          FROM SCM_MST_SITE
+383|                       ) XA
+384|                     , (SELECT UPPER(SCM_SITE_ID) AS SITE_KEY
+385|                             , MAX(COMPANY_ID) AS COMPANY_ID
+386|                          FROM SCM_MST_SITE
+387|                         GROUP BY UPPER(SCM_SITE_ID)
+388|                       ) XB
+389|                     --  2026.11.27 AJS (START)
+390|--                   --  2026.11.27 AJS (START)
+391|--                   --  2026.11.27 AJS (END)
+392|                     , (SELECT DISTINCT
+393|                               DIVISION_ID
+394|                     --  2026.11.27 AJS (END)
+395|                             , BOD_ID
+396|                             , LT_TOTAL
+397|                             --  2026.11.27 AJS (START)
+398|                             --  2026.11.27 AJS (END)
+399|                          FROM SCP_MST_BOD_N_V
+400|                       ) XD
+401|                 --  2026.11.27 AJS (START)
+402|                 WHERE XH.BOD_ID = B.BOD_ID
+403|                 --  2026.11.27 AJS (END)
+404|                   AND B.ROUTE_ID = C.ROUTE_ID(+)
+405|                   --  2026.11.27 AJS (START)
+406|                   AND XH.DIVISION_ID = XF.DIVISION_ID(+)
+407|                   AND UPPER(B.TO_SITE) = XF.SITE_KEY(+)
+408|                   AND XH.DIVISION_ID = XG.DIVISION_ID(+)
+409|                   AND UPPER(B.FROM_SITE) = XG.SITE_KEY(+)
+410|                   --  2026.11.27 AJS (END)
+411|                   AND UPPER(B.TO_SITE) = XA.SITE_KEY(+)
+412|                   AND UPPER(B.FROM_SITE) = XB.SITE_KEY(+)
+413|                   --  2026.11.27 AJS (START)
+414|                   --  2026.11.27 AJS (END)
+415|                   AND B.DIVISION_ID = XD.DIVISION_ID(+)
+416|                   AND B.BOD_ID = XD.BOD_ID(+)
+417|                   --  2026.11.27 AJS (START)
+418|                   --  2026.11.27 AJS (END)
+419|                   AND (V_FROM_USE = 'N' OR UPPER(B.FROM_SITE) IN (SELECT COLUMN_VALUE FROM TABLE(V_FROM_TAB)))
+420|                   AND (V_TO_USE = 'N' OR UPPER(B.TO_SITE) IN (SELECT COLUMN_VALUE FROM TABLE(V_TO_TAB)))
+421|                   AND (V_INCO_USE = 'N' OR UPPER(B.INCOTERMS) IN (SELECT COLUMN_VALUE FROM TABLE(V_INCO_TAB)))
+422|                   AND (V_TRANS_USE = 'N' OR UPPER(C.TRANSPORT_MODE) IN (SELECT COLUMN_VALUE FROM TABLE(V_TRANS_TAB)))
+423|--  2026.11.27 AJS (START)
+424|--  2026.11.27 AJS (END)
+425|                   --  2026.11.27 AJS (START)
+426|                   --  2026.11.27 AJS (END)
+427|                   /* 2026.10.15 [E20261015-SCP0030ITEMJOIN] (END) */
+428|                   --  2026.11.27 AJS (START)
+429|                   --  2026.11.27 AJS (END)
+430|               ) IA
+431|         --  2026.11.27 AJS (START)
+432|         WHERE IA.EXC_YN IS NULL
+433|         --  2026.11.27 AJS (END)
+434|           AND (V_NICK_NAME IS NULL OR UPPER(IA.NICK_NAME) LIKE '%' || V_NICK_NAME || '%')
+435|         ORDER BY UPPER(TRANSLATE(IA.DIVISION_ID, '_-', '/')) NULLS FIRST
+436|                , UPPER(TRANSLATE(IA.ITEM_ID, '_-', '/')) NULLS FIRST
+437|                , UPPER(TRANSLATE(IA.FROM_SITE_CODE, '_-', '/')) NULLS FIRST
+438|                , UPPER(TRANSLATE(IA.TO_SITE_CODE, '_-', '/')) NULLS FIRST
+439|                , UPPER(TRANSLATE(IA.TRANSPORT_MODE, '_-', '/')) NULLS FIRST
+440|                , IA.SEQ;
+441|
+442|        OPEN O_RESULT_CURSOR FOR
+443|        SELECT '0' AS CODE
+444|             , 'SUCCESS' AS MSG
+445|             , '0' AS EVENT
+446|          FROM DUAL;
+447|    END P_SCP0030_GET_BOD_ITEM;
+448|
+449|    PROCEDURE P_SCP0030_GET_BOD_EXCLUDED_ITEM
+450|    (
+451|        P_DIVISION_ID     IN  VARCHAR2
+452|      , P_FROM_SITE       IN  VARCHAR2
+453|      , P_TO_SITE         IN  VARCHAR2
+454|      , P_INCOTERMS       IN  VARCHAR2
+455|      , P_TRANS_MODE      IN  VARCHAR2
+456|      , P_ITEM_ID         IN  VARCHAR2
+457|      , P_NICK_NAME       IN  VARCHAR2
+458|      , P_VALID           IN  VARCHAR2
+459|      , P_PLAN_GROUP_ID   IN  VARCHAR2
+460|      , P_USER_ID         IN  VARCHAR2
+461|      , P_MENU_ID         IN  VARCHAR2
+462|      , O_RC1             OUT SYS_REFCURSOR
+463|      , O_RESULT_CURSOR   OUT SYS_REFCURSOR
+464|    )
+465|    IS
+466|        V_DIV_USE      VARCHAR2(1)   := F_USE_LIST(P_DIVISION_ID);
+467|        V_FROM_USE     VARCHAR2(1)   := F_USE_LIST(P_FROM_SITE);
+468|        V_TO_USE       VARCHAR2(1)   := F_USE_LIST(P_TO_SITE);
+469|        V_INCO_USE     VARCHAR2(1)   := F_USE_LIST(P_INCOTERMS);
+470|        V_TRANS_USE    VARCHAR2(1)   := F_USE_LIST(P_TRANS_MODE);
+471|        V_DIV_TAB      T_STR_TAB     := F_SPLIT_LIST(P_DIVISION_ID, 'N');
+472|        V_FROM_TAB     T_STR_TAB     := F_SPLIT_LIST(P_FROM_SITE, 'N');
+473|        V_TO_TAB       T_STR_TAB     := F_SPLIT_LIST(P_TO_SITE, 'N');
+474|        V_INCO_TAB     T_STR_TAB     := F_SPLIT_LIST(P_INCOTERMS, 'N');
+475|        V_TRANS_TAB    T_STR_TAB     := F_SPLIT_LIST(P_TRANS_MODE, 'N');
+476|        V_ITEM_TAB     T_STR_TAB     := F_SPLIT_LIST(P_ITEM_ID, 'Y');
+477|        V_NICK_TAB     T_STR_TAB     := F_SPLIT_LIST(P_NICK_NAME, 'Y');
+478|        V_VALID        VARCHAR2(4 CHAR);
+479|    BEGIN
+480|        V_VALID := CASE WHEN UPPER(TRIM(P_VALID)) = 'ALL' THEN NULL
+481|                        ELSE UPPER(TRIM(SUBSTR(P_VALID, 1, 1)))
+482|                   END;
+483|
+484|        OPEN O_RC1 FOR
+485|        SELECT IA.DIVISION_ID
+486|             , IA.OPMZ_PLAN_GR_NAME
+487|             , IA.ITEM_ID
+488|             , IA.NICK_NAME
+489|             , IA.BOD_ID
+490|             , IA.FROM_SITE_NAME
+491|             , IA.TO_SITE_NAME
+492|             , IA.INCOTERMS
+493|             , IA.TRANSPORT_MODE
+494|             , IA.BOD_EX_FROM_YYYYMMDD
+495|             , IA.BOD_EX_TO_YYYYMMDD
+496|             , IA.VALID_YN
+497|             , IA.LAST_UPDATED_BY
+498|             , IA.LAST_UPDATE_DATE
+499|             , IA.DIVISION_ID || '|' || IA.ITEM_ID || '|' || IA.BOD_ID || '|' || IA.ORG_BOD_EX_FROM_YYYYMMDD || '|' || IA.ORG_BOD_EX_TO_YYYYMMDD AS PRE_KEY_VALUES
+500|          FROM (SELECT XC.DIVISION_ID
+501|                     , XC.OPMZ_PLAN_GR_NAME
+502|                     , XC.ITEM_ID
+503|                     , XC.NICK_NAME
+504|                     , XC.BOD_ID
+505|                     , XC.FROM_SITE_NAME
+506|                     , XC.TO_SITE_NAME
+507|                     , XC.INCOTERMS
+508|                     , XC.TRANSPORT_MODE
+509|                     , XC.BOD_EX_FROM_YYYYMMDD
+510|                     , XC.BOD_EX_TO_YYYYMMDD
+511|                     , XC.VALID_YN
+512|                     , XC.LAST_UPDATED_BY
+513|                     , XC.LAST_UPDATE_DATE
+514|                     , XC.ORG_BOD_EX_FROM_YYYYMMDD
+515|                     , XC.ORG_BOD_EX_TO_YYYYMMDD
+516|                     , XC.FROM_SITE
+517|                     , XC.TO_SITE
+518|                  FROM (
+519|                SELECT A.DIVISION_ID
+520|                     , ' ' AS OPMZ_PLAN_GR_NAME
+521|                     , A.ITEM_ID
+522|                     , G.NICK_NAME
+523|                     , A.BOD_ID
+524|                     , D.SITE_DESCRIPTION AS FROM_SITE_NAME
+525|                     , E.SITE_DESCRIPTION AS TO_SITE_NAME
+526|                     , C.INCOTERMS
+527|                     , F.TRANSPORT_MODE
+528|                     , TO_DATE(A.BOD_EX_FROM_YYYYMMDD, 'YYYYMMDD') AS BOD_EX_FROM_YYYYMMDD
+529|                     , TO_DATE(A.BOD_EX_TO_YYYYMMDD, 'YYYYMMDD') AS BOD_EX_TO_YYYYMMDD
+530|                     , A.VALID_YN
+531|                     , A.LAST_UPDATED_BY
+532|                     , A.LAST_UPDATE_DATE
+533|                     , A.BOD_EX_FROM_YYYYMMDD AS ORG_BOD_EX_FROM_YYYYMMDD
+534|                     , A.BOD_EX_TO_YYYYMMDD AS ORG_BOD_EX_TO_YYYYMMDD
+535|                     , C.FROM_SITE
+536|                     , C.TO_SITE
+537|                     , ROW_NUMBER() OVER (PARTITION BY A.DIVISION_ID
+538|                                                     , A.ITEM_ID
+539|                                                     , A.BOD_ID
+540|                                                     , A.BOD_EX_FROM_YYYYMMDD
+541|                                                     , A.BOD_EX_TO_YYYYMMDD
+542|                                                     , UPPER(G.NICK_NAME)
+543|                                                     , UPPER(D.SITE_DESCRIPTION)
+544|                                                     , UPPER(E.SITE_DESCRIPTION)
+545|                                                     , UPPER(C.INCOTERMS)
+546|                                                     , UPPER(F.TRANSPORT_MODE)
+547|                                                     , UPPER(C.FROM_SITE)
+548|                                                     , UPPER(C.TO_SITE)
+549|                                              ORDER BY DECODE(E.DIVISION_ID, A.DIVISION_ID, 0, 1)
+550|                                                     , E.SITE_DESCRIPTION
+551|                                                     , D.SITE_DESCRIPTION
+552|                                                     , C.TO_SITE
+553|                                                     , C.FROM_SITE) AS RN
+554|                  FROM SCP_OPMZ_BOD_EXCLUDED_ITEM A
+555|                     , SCP_MST_BOD_ITEM B
+556|                     , SCP_MST_BOD C
+557|                     , SCM_MST_SITE D
+558|                     , SCM_MST_SITE E
+559|                     , SCP_MST_DISTRIBUTION_ROUTE F
+560|                     , SCP_MST_FINAL_ITEM G
+561|                 WHERE B.DIVISION_ID = A.DIVISION_ID
+562|                   AND B.ITEM_ID = A.ITEM_ID
+563|                   AND B.BOD_ID = A.BOD_ID
+564|                   AND C.BOD_ID = B.BOD_ID
+565|                   AND UPPER(D.SCM_SITE_ID) = UPPER(C.FROM_SITE)
+566|                   AND D.DIVISION_ID = B.DIVISION_ID
+567|                   AND UPPER(E.SCM_SITE_ID) = UPPER(C.TO_SITE)
+568|                   -- E20260511-000181 BOD ITEM-Excluded Item Tab 조회저장 로직 수정요청 주석처리.
+569|                   --AND ST.SITE_TYPE ='SALES'
+570|                   AND F.ROUTE_ID = C.ROUTE_ID
+571|                   AND G.DIVISION_ID = A.DIVISION_ID
+572|                   AND G.ITEM_ID = A.ITEM_ID
+573|                   AND D.SITE_TYPE = 'PLANT'
+574|                       ) XC
+575|                 WHERE XC.RN = 1
+576|               ) IA
+577|             , (SELECT DISTINCT
+578|                       '%' || CASE WHEN UPPER(TRIM(COLUMN_VALUE)) = 'ALL' THEN NULL
+579|                                   ELSE COLUMN_VALUE END || '%' AS TST
+580|                  FROM TABLE(V_ITEM_TAB)
+581|               ) XA
+582|             , (SELECT DISTINCT
+583|                       '%' || CASE WHEN UPPER(TRIM(COLUMN_VALUE)) = 'ALL' THEN NULL
+584|                                   ELSE COLUMN_VALUE END || '%' AS TST
+585|                  FROM TABLE(V_NICK_TAB)
+586|               ) XB
+587|         WHERE (UPPER(IA.ITEM_ID) LIKE XA.TST OR UPPER(IA.NICK_NAME) LIKE XA.TST)
+588|           AND UPPER(IA.NICK_NAME) LIKE XB.TST
+589|           AND (V_DIV_USE = 'N' OR IA.DIVISION_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_DIV_TAB)))
+590|           AND (V_INCO_USE = 'N' OR UPPER(IA.INCOTERMS) IN (SELECT COLUMN_VALUE FROM TABLE(V_INCO_TAB)))
+591|           AND (V_TRANS_USE = 'N' OR UPPER(IA.TRANSPORT_MODE) IN (SELECT COLUMN_VALUE FROM TABLE(V_TRANS_TAB)))
+592|           AND (V_FROM_USE = 'N' OR UPPER(IA.FROM_SITE) IN (SELECT COLUMN_VALUE FROM TABLE(V_FROM_TAB)))
+593|           AND (V_TO_USE = 'N' OR UPPER(IA.TO_SITE) IN (SELECT COLUMN_VALUE FROM TABLE(V_TO_TAB)))
+594|           AND (V_VALID IS NULL OR UPPER(IA.VALID_YN) = V_VALID);
+595|
+596|        OPEN O_RESULT_CURSOR FOR
+597|        SELECT '0' AS CODE
+598|             , 'SUCCESS' AS MSG
+599|             , '0' AS EVENT
+600|          FROM DUAL;
+601|    END P_SCP0030_GET_BOD_EXCLUDED_ITEM;
+602|
+603|    PROCEDURE P_SCP0030_SAVE_BOD_ITEM
+604|    (
+605|        P_DATA            IN  CLOB
+606|      , P_USER_ID         IN  VARCHAR2
+607|      , O_RESULT_CURSOR   OUT SYS_REFCURSOR
+608|    )
+609|    IS
+610|        V_PROGRAM_NAME   VARCHAR2(150)  := 'SCP0030_SAVE_BOM_ITEM';
+611|        V_UNIT_NAME      VARCHAR2(150)  := 'PKG_SCP0030.P_SCP0030_SAVE_BOD_ITEM';
+612|        V_WORKING_TIME   DATE;
+613|        V_LOOP_CNT       PLS_INTEGER    := 0;
+614|        V_SEQ            NUMBER(19);
+615|        V_PRIORITY       NUMBER;
+616|        V_SAFETY_STOCK   NUMBER;
+617|        V_DIVISION_ID    VARCHAR2(4000);
+618|        V_BOD_ID         VARCHAR2(4000);
+619|        V_ITEM_ID        VARCHAR2(4000);
+620|        V_FROM_YYYYMMDD  VARCHAR2(4000);
+621|        V_TO_YYYYMMDD    VARCHAR2(4000);
+622|        V_COMMITTED      VARCHAR2(1)    := 'N';
+623|        V_ERR_MSG        VARCHAR2(4000);
+624|    BEGIN
+625|        SAVEPOINT SP_SCP0030_SAVE_BOD_ITEM;
+626|        V_WORKING_TIME := SYSDATE;
+627|
+628|        /* 시작 LOG */
+629|        PR_SCM_SYS_LOG_BATCH_CALL_TRAN(V_PROGRAM_NAME, 'START', 0, '########## Start of procedure ##########', '', SYSDATE);
+630|
+631|        FOR R IN (SELECT UPPER(TRIM(JT.CRUD_TYPE)) AS CRUD_TYPE
+632|                       , TRIM(JT.SEQ) AS SEQ
+633|                       , TRIM(JT.BOD_ID) AS BOD_ID
+634|                       , TRIM(JT.DIVISION_ID) AS DIVISION_ID
+635|                       , TRIM(JT.ITEM_ID) AS ITEM_ID
+636|                       , TRIM(JT.PRIORITY) AS PRIORITY
+637|                       , TRIM(JT.FROM_YYYYMMDD) AS FROM_YYYYMMDD
+638|                       , TRIM(JT.TO_YYYYMMDD) AS TO_YYYYMMDD
+639|                       , TRIM(JT.SAFETY_STOCK) AS SAFETY_STOCK
+640|                       , DECODE(JT.SAFETY_STOCK_EXISTS, 'true', 'Y', 'N') AS SAFETY_STOCK_EXISTS
+641|                       , TRIM(JT.BOD_ITEM_VALID) AS BOD_ITEM_VALID
+642|                    FROM JSON_TABLE(P_DATA, '$[*]' ERROR ON ERROR
+643|                             COLUMNS ( CRUD_TYPE            VARCHAR2(4000) PATH '$."CRUD_TYPE"'
+644|                                     , SEQ                  VARCHAR2(4000) PATH '$."SEQ"'
+645|                                     , BOD_ID               VARCHAR2(4000) PATH '$."BOD_ID"'
+646|                                     , DIVISION_ID          VARCHAR2(4000) PATH '$."DIVISION_ID"'
+647|                                     , ITEM_ID              VARCHAR2(4000) PATH '$."ITEM_ID"'
+648|                                     , PRIORITY             VARCHAR2(4000) PATH '$."PRIORITY"'
+649|                                     , FROM_YYYYMMDD        VARCHAR2(4000) PATH '$."FROM_YYYYMMDD"'
+650|                                     , TO_YYYYMMDD          VARCHAR2(4000) PATH '$."TO_YYYYMMDD"'
+651|                                     , SAFETY_STOCK         VARCHAR2(4000) PATH '$."SAFETY_STOCK"'
+652|                                     , SAFETY_STOCK_EXISTS  VARCHAR2(5)    EXISTS PATH '$."SAFETY_STOCK"'
+653|                                     , BOD_ITEM_VALID       VARCHAR2(4000) PATH '$."BOD_ITEM_VALID"'
+654|                                     )
+655|                                    ) JT
+656|                   WHERE UPPER(TRIM(JT.CRUD_TYPE)) IN ('I', 'M', 'D'))
+657|        LOOP
+658|            V_LOOP_CNT := V_LOOP_CNT + 1;
+659|
+660|            IF R.CRUD_TYPE IN ('M', 'I') THEN
+661|                IF R.SEQ IS NULL THEN
+662|                    V_SEQ := SEQ1_SCP_MST_BOD_ITEM.NEXTVAL;
+663|                ELSE
+664|                    V_SEQ := F_TO_INT(R.SEQ);
+665|                END IF;
+666|
+667|                V_DIVISION_ID   := NVL(R.DIVISION_ID, '/');
+668|                V_BOD_ID        := NVL(R.BOD_ID, '/');
+669|                V_ITEM_ID       := NVL(R.ITEM_ID, '/');
+670|                V_FROM_YYYYMMDD := NVL(F_TO_YYYYMMDD(R.FROM_YYYYMMDD), '-');
+671|                V_TO_YYYYMMDD   := NVL(F_TO_YYYYMMDD(R.TO_YYYYMMDD), '-');
+672|                V_PRIORITY      := F_TO_INT(R.PRIORITY);
+673|                V_SAFETY_STOCK  := F_TO_DEC(R.SAFETY_STOCK, R.SAFETY_STOCK_EXISTS);
+674|
+675|                /* 이력저장 */
+676|                P_SCP_MST_BOD_ITEM_HIST(V_SEQ
+677|                                      , V_BOD_ID
+678|                                      , V_DIVISION_ID
+679|                                      , V_ITEM_ID
+680|                                      , V_PRIORITY
+681|                                      , V_FROM_YYYYMMDD
+682|                                      , V_TO_YYYYMMDD
+683|                                      , V_SAFETY_STOCK
+684|                                      , R.BOD_ITEM_VALID
+685|                                      , P_USER_ID
+686|                                      , V_WORKING_TIME
+687|                                      , P_USER_ID
+688|                                      , V_WORKING_TIME);
+689|
+690|                /* AS-IS MERGE (WHEN MATCHED UPDATE / NOT MATCHED INSERT) */
+691|                UPDATE SCP_MST_BOD_ITEM
+692|                   SET DIVISION_ID      = V_DIVISION_ID
+693|                     , FROM_YYYYMMDD    = V_FROM_YYYYMMDD
+694|                     , TO_YYYYMMDD      = V_TO_YYYYMMDD
+695|                     , PRIORITY         = V_PRIORITY
+696|                     , SAFETY_STOCK     = V_SAFETY_STOCK
+697|                     , VALID_YN         = R.BOD_ITEM_VALID
+698|                     , LAST_UPDATED_BY  = P_USER_ID
+699|                     , LAST_UPDATE_DATE = V_WORKING_TIME
+700|                 WHERE SEQ = V_SEQ;
+701|
+702|                IF SQL%ROWCOUNT = 0 THEN
+703|                    INSERT
+704|                      INTO SCP_MST_BOD_ITEM
+705|                         ( SEQ
+706|                         , DIVISION_ID
+707|                         , BOD_ID
+708|                         , ITEM_ID
+709|                         , PRIORITY
+710|                         , FROM_YYYYMMDD
+711|                         , TO_YYYYMMDD
+712|                         , SAFETY_STOCK
+713|                         , VALID_YN
+714|                         , CREATED_BY
+715|                         , CREATION_DATE
+716|                         , LAST_UPDATED_BY
+717|                         , LAST_UPDATE_DATE
+718|                         )
+719|                    VALUES
+720|                         ( V_SEQ
+721|                         , V_DIVISION_ID
+722|                         , V_BOD_ID
+723|                         , V_ITEM_ID
+724|                         , V_PRIORITY
+725|                         , V_FROM_YYYYMMDD
+726|                         , V_TO_YYYYMMDD
+727|                         , V_SAFETY_STOCK
+728|                         , R.BOD_ITEM_VALID
+729|                         , P_USER_ID
+730|                         , V_WORKING_TIME
+731|                         , P_USER_ID
+732|                         , V_WORKING_TIME
+733|                         );
+734|                END IF;
+735|            END IF;
+736|        END LOOP;
+737|
+738|        /* 종료 LOG */
+739|        PR_SCM_SYS_LOG_BATCH_CALL_TRAN(V_PROGRAM_NAME, 'END', 0, '########## END of procedure ##########', '', SYSDATE);
+740|
+741|        COMMIT;
+742|        V_COMMITTED := 'Y';
+743|
+744|        OPEN O_RESULT_CURSOR FOR
+745|        SELECT '0' AS CODE
+746|             , 'SUCCESS' AS MSG
+747|             , TO_CHAR(V_LOOP_CNT) AS EVENT
+748|             , 'S' AS RESULT_CODE
+749|             , V_LOOP_CNT AS RESULT_CNT
+750|          FROM DUAL;
+751|    EXCEPTION
+752|        WHEN OTHERS THEN
+753|            V_ERR_MSG := SUBSTR(SQLERRM, 1, 4000);
+754|            IF V_COMMITTED = 'N' THEN
+755|                ROLLBACK TO SAVEPOINT SP_SCP0030_SAVE_BOD_ITEM;
+756|            END IF;
+757|            PR_SCM_SYS_LOG_BATCH(V_UNIT_NAME, 'ERROR', NULL, V_ERR_MSG, NULL, SYSDATE);
+758|
+759|            OPEN O_RESULT_CURSOR FOR
+760|            SELECT '-1' AS CODE
+761|                 , V_ERR_MSG AS MSG
+762|                 , '0' AS EVENT
+763|                 , 'F' AS RESULT_CODE
+764|                 , 0 AS RESULT_CNT
+765|              FROM DUAL;
+766|    END P_SCP0030_SAVE_BOD_ITEM;
+767|
+768|    PROCEDURE P_SCP0030_SAVE_BOD_EXCLUDED_ITEM
+769|    (
+770|        P_DATA            IN  CLOB
+771|      , P_USER_ID         IN  VARCHAR2
+772|      , O_RESULT_CURSOR   OUT SYS_REFCURSOR
+773|    )
+774|    IS
+775|        V_PROGRAM_NAME          VARCHAR2(150)  := 'SCP0030_SAVE_BOD_EXCLUDED_ITEM';
+776|        V_UNIT_NAME             VARCHAR2(150)  := 'PKG_SCP0030.P_SCP0030_SAVE_BOD_EXCLUDED_ITEM';
+777|        V_NONE                  VARCHAR2(1)    := CHR(0);
+778|        V_LOOP_CNT              PLS_INTEGER    := 0;
+779|        V_CNT                   PLS_INTEGER    := 0;
+780|        V_DIVISION_ID           VARCHAR2(4000);
+781|        V_ITEM_ID               VARCHAR2(4000);
+782|        V_BOD_ID                VARCHAR2(4000);
+783|        V_FROM_YYYYMMDD         VARCHAR2(4000);
+784|        V_TO_YYYYMMDD           VARCHAR2(4000);
+785|        V_PRE_DIVISION_ID       VARCHAR2(4000);
+786|        V_PRE_ITEM_ID           VARCHAR2(4000);
+787|        V_PRE_BOD_ID            VARCHAR2(4000);
+788|        V_PRE_FROM_YYYYMMDD     VARCHAR2(4000);
+789|        V_PRE_TO_YYYYMMDD       VARCHAR2(4000);
+790|        V_COMMITTED             VARCHAR2(1)    := 'N';
+791|        V_ERR_MSG               VARCHAR2(4000);
+792|        EX_BIZ                  EXCEPTION;
+793|    BEGIN
+794|        SAVEPOINT SP_SCP0030_SAVE_BOD_EX_ITEM;
+795|
+796|        /* 시작 LOG */
+797|        PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, 'START', 0, '########## Start of procedure ##########', '', SYSDATE);
+798|
+799|        FOR R IN (SELECT UPPER(TRIM(JT.CRUD_TYPE)) AS CRUD_TYPE
+800|                       , TRIM(JT.DIVISION_ID) AS DIVISION_ID
+801|                       , TRIM(JT.ITEM_ID) AS ITEM_ID
+802|                       , TRIM(JT.BOD_ID) AS BOD_ID
+803|                       , TRIM(JT.BOD_EX_FROM_YYYYMMDD) AS BOD_EX_FROM_YYYYMMDD
+804|                       , TRIM(JT.BOD_EX_TO_YYYYMMDD) AS BOD_EX_TO_YYYYMMDD
+805|                       , TRIM(JT.VALID_YN) AS VALID_YN
+806|                       , JT.PRE_KEY_VALUES
+807|                    FROM JSON_TABLE(P_DATA, '$[*]' ERROR ON ERROR
+808|                             COLUMNS ( CRUD_TYPE             VARCHAR2(4000) PATH '$."CRUD_TYPE"'
+809|                                     , DIVISION_ID           VARCHAR2(4000) PATH '$."DIVISION_ID"'
+810|                                     , ITEM_ID               VARCHAR2(4000) PATH '$."ITEM_ID"'
+811|                                     , BOD_ID                VARCHAR2(4000) PATH '$."BOD_ID"'
+812|                                     , BOD_EX_FROM_YYYYMMDD  VARCHAR2(4000) PATH '$."BOD_EX_FROM_YYYYMMDD"'
+813|                                     , BOD_EX_TO_YYYYMMDD    VARCHAR2(4000) PATH '$."BOD_EX_TO_YYYYMMDD"'
+814|                                     , VALID_YN              VARCHAR2(4000) PATH '$."VALID_YN"'
+815|                                     , PRE_KEY_VALUES        VARCHAR2(4000) PATH '$."PRE_KEY_VALUES"'
+816|                                     )
+817|                                    ) JT
+818|                   WHERE UPPER(TRIM(JT.CRUD_TYPE)) IN ('I', 'M', 'D'))
+819|        LOOP
+820|            V_LOOP_CNT := V_LOOP_CNT + 1;
+821|
+822|            V_DIVISION_ID   := NVL(R.DIVISION_ID, '/');
+823|            V_ITEM_ID       := NVL(R.ITEM_ID, '/');
+824|            V_BOD_ID        := NVL(R.BOD_ID, '/');
+825|            V_FROM_YYYYMMDD := NVL(F_TO_YYYYMMDD(R.BOD_EX_FROM_YYYYMMDD), '-');
+826|            V_TO_YYYYMMDD   := NVL(F_TO_YYYYMMDD(R.BOD_EX_TO_YYYYMMDD), '-');
+827|
+828|            IF R.CRUD_TYPE = 'I' OR R.PRE_KEY_VALUES IS NULL THEN
+829|                V_PRE_DIVISION_ID   := V_NONE;
+830|                V_PRE_ITEM_ID       := V_NONE;
+831|                V_PRE_BOD_ID        := V_NONE;
+832|                V_PRE_FROM_YYYYMMDD := V_NONE;
+833|                V_PRE_TO_YYYYMMDD   := V_NONE;
+834|            ELSE
+835|                V_PRE_DIVISION_ID   := NVL(TRIM(REGEXP_SUBSTR(R.PRE_KEY_VALUES, '([^|]*)(\||$)', 1, 1, NULL, 1)), V_NONE);
+836|                V_PRE_ITEM_ID       := NVL(TRIM(REGEXP_SUBSTR(R.PRE_KEY_VALUES, '([^|]*)(\||$)', 1, 2, NULL, 1)), V_NONE);
+837|                V_PRE_BOD_ID        := NVL(TRIM(REGEXP_SUBSTR(R.PRE_KEY_VALUES, '([^|]*)(\||$)', 1, 3, NULL, 1)), V_NONE);
+838|                V_PRE_FROM_YYYYMMDD := NVL(TRIM(REGEXP_SUBSTR(R.PRE_KEY_VALUES, '([^|]*)(\||$)', 1, 4, NULL, 1)), V_NONE);
+839|                V_PRE_TO_YYYYMMDD   := NVL(TRIM(REGEXP_SUBSTR(R.PRE_KEY_VALUES, '([^|]*)(\||$)', 1, 5, NULL, 1)), V_NONE);
+840|            END IF;
+841|
+842|            /* 삭제가 아닌 경우, 중복체크 */
+843|            IF R.CRUD_TYPE <> 'D' THEN
+844|                /***** 중복체크 *****/
+845|                SELECT COUNT(*)
+846|                  INTO V_CNT
+847|                  FROM SCP_OPMZ_BOD_EXCLUDED_ITEM
+848|                 WHERE UPPER(DIVISION_ID)   = UPPER(V_DIVISION_ID)
+849|                   AND UPPER(ITEM_ID)       = UPPER(V_ITEM_ID)
+850|                   AND UPPER(BOD_ID)        = UPPER(V_BOD_ID)
+851|                   AND BOD_EX_FROM_YYYYMMDD = V_FROM_YYYYMMDD
+852|                   AND BOD_EX_TO_YYYYMMDD   = V_TO_YYYYMMDD
+853|                   AND NOT (    UPPER(DIVISION_ID)   = UPPER(V_PRE_DIVISION_ID)
+854|                            AND UPPER(ITEM_ID)       = UPPER(V_PRE_ITEM_ID)
+855|                            AND UPPER(BOD_ID)        = UPPER(V_PRE_BOD_ID)
+856|                            AND BOD_EX_FROM_YYYYMMDD = V_PRE_FROM_YYYYMMDD
+857|                            AND BOD_EX_TO_YYYYMMDD   = V_PRE_TO_YYYYMMDD
+858|                           );
+859|
+860|                IF V_CNT > 0 THEN
+861|                    V_ERR_MSG := '[99010] 입력 데이터 중 중복된 데이터가 있습니다.';
+862|                    RAISE EX_BIZ;
+863|                END IF;
+864|
+865|                /**** 날짜 중복 체크 ****/
+866|                SELECT COUNT(1)
+867|                  INTO V_CNT
+868|                  FROM SCP_OPMZ_BOD_EXCLUDED_ITEM X
+869|                 WHERE UPPER(X.DIVISION_ID) = UPPER(V_DIVISION_ID)
+870|                   AND UPPER(X.ITEM_ID)     = UPPER(V_ITEM_ID)
+871|                   AND UPPER(X.BOD_ID)      = UPPER(V_BOD_ID)
+872|                   AND NOT (V_TO_YYYYMMDD < X.BOD_EX_FROM_YYYYMMDD OR V_FROM_YYYYMMDD > X.BOD_EX_TO_YYYYMMDD)
+873|                   AND NOT (X.BOD_EX_FROM_YYYYMMDD = V_PRE_FROM_YYYYMMDD AND X.BOD_EX_TO_YYYYMMDD = V_PRE_TO_YYYYMMDD);   /* 기존 값 */
+874|
+875|                IF V_CNT > 0 THEN
+876|                    V_ERR_MSG := '[99010] 입력 데이터 중 날짜가 중복되는 데이터가 있습니다.';
+877|                    RAISE EX_BIZ;
+878|                END IF;
+879|            END IF;
+880|
+881|            IF R.CRUD_TYPE = 'I' THEN
+882|                INSERT
+883|                  INTO SCP_OPMZ_BOD_EXCLUDED_ITEM
+884|                     ( DIVISION_ID
+885|                     , ITEM_ID
+886|                     , BOD_ID
+887|                     , BOD_EX_FROM_YYYYMMDD
+888|                     , BOD_EX_TO_YYYYMMDD
+889|                     , VALID_YN
+890|                     , CREATED_BY
+891|                     , CREATION_DATE
+892|                     , LAST_UPDATED_BY
+893|                     , LAST_UPDATE_DATE
+894|                     )
+895|                VALUES
+896|                     ( V_DIVISION_ID
+897|                     , V_ITEM_ID
+898|                     , V_BOD_ID
+899|                     , V_FROM_YYYYMMDD
+900|                     , V_TO_YYYYMMDD
+901|                     , R.VALID_YN
+902|                     , P_USER_ID
+903|                     , SYSDATE
+904|                     , P_USER_ID
+905|                     , SYSDATE
+906|                     );
+907|            ELSIF R.CRUD_TYPE = 'M' THEN
+908|                UPDATE SCP_OPMZ_BOD_EXCLUDED_ITEM
+909|                   SET DIVISION_ID          = V_DIVISION_ID
+910|                     , ITEM_ID              = V_ITEM_ID
+911|                     , BOD_ID               = V_BOD_ID
+912|                     , BOD_EX_FROM_YYYYMMDD = V_FROM_YYYYMMDD
+913|                     , BOD_EX_TO_YYYYMMDD   = V_TO_YYYYMMDD
+914|                     , VALID_YN             = R.VALID_YN
+915|                     , LAST_UPDATED_BY      = P_USER_ID
+916|                     , LAST_UPDATE_DATE     = SYSDATE
+917|                 WHERE UPPER(DIVISION_ID)   = UPPER(V_PRE_DIVISION_ID)
+918|                   AND UPPER(ITEM_ID)       = UPPER(V_PRE_ITEM_ID)
+919|                   AND UPPER(BOD_ID)        = UPPER(V_PRE_BOD_ID)
+920|                   AND BOD_EX_FROM_YYYYMMDD = V_PRE_FROM_YYYYMMDD
+921|                   AND BOD_EX_TO_YYYYMMDD   = V_PRE_TO_YYYYMMDD;
+922|            /* 삭제기능 추가 (2025-07-16) */
+923|            ELSIF R.CRUD_TYPE = 'D' THEN
+924|                DELETE
+925|                  FROM SCP_OPMZ_BOD_EXCLUDED_ITEM
+926|                 WHERE UPPER(DIVISION_ID)   = UPPER(V_PRE_DIVISION_ID)
+927|                   AND UPPER(ITEM_ID)       = UPPER(V_PRE_ITEM_ID)
+928|                   AND UPPER(BOD_ID)        = UPPER(V_PRE_BOD_ID)
+929|                   AND BOD_EX_FROM_YYYYMMDD = V_PRE_FROM_YYYYMMDD
+930|                   AND BOD_EX_TO_YYYYMMDD   = V_PRE_TO_YYYYMMDD;
+931|            END IF;
+932|        END LOOP;
+933|
+934|        /* 종료 LOG */
+935|        PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, 'END', 0, '########## END of procedure ##########', '', SYSDATE);
+936|
+937|        COMMIT;
+938|        V_COMMITTED := 'Y';
+939|
+940|        OPEN O_RESULT_CURSOR FOR
+941|        SELECT '0' AS CODE
+942|             , 'SUCCESS' AS MSG
+943|             , TO_CHAR(V_LOOP_CNT) AS EVENT
+944|             , 'S' AS RESULT_CODE
+945|             , V_LOOP_CNT AS RESULT_CNT
+946|          FROM DUAL;
+947|    EXCEPTION
+948|        WHEN EX_BIZ THEN
+949|            ROLLBACK TO SAVEPOINT SP_SCP0030_SAVE_BOD_EX_ITEM;
+950|            PR_SCM_SYS_LOG_BATCH(V_UNIT_NAME, 'ERROR', NULL, V_ERR_MSG, NULL, SYSDATE);
+951|
+952|            OPEN O_RESULT_CURSOR FOR
+953|            SELECT '-1' AS CODE
+954|                 , V_ERR_MSG AS MSG
+955|                 , '0' AS EVENT
+956|                 , 'F' AS RESULT_CODE
+957|                 , 0 AS RESULT_CNT
+958|              FROM DUAL;
+959|        WHEN OTHERS THEN
+960|            V_ERR_MSG := SUBSTR(SQLERRM, 1, 4000);
+961|            IF V_COMMITTED = 'N' THEN
+962|                ROLLBACK TO SAVEPOINT SP_SCP0030_SAVE_BOD_EX_ITEM;
+963|            END IF;
+964|            PR_SCM_SYS_LOG_BATCH(V_UNIT_NAME, 'ERROR', NULL, V_ERR_MSG, NULL, SYSDATE);
+965|
+966|            OPEN O_RESULT_CURSOR FOR
+967|            SELECT '-1' AS CODE
+968|                 , V_ERR_MSG AS MSG
+969|                 , '0' AS EVENT
+970|                 , 'F' AS RESULT_CODE
+971|                 , 0 AS RESULT_CNT
+972|              FROM DUAL;
+973|    END P_SCP0030_SAVE_BOD_EXCLUDED_ITEM;
+974|
+975|    PROCEDURE P_SCP0030_GET_BOD_POPUP
+976|    (
+977|        P_DIVISION_ID           IN  VARCHAR2
+978|      , P_ITEM_ID               IN  VARCHAR2
+979|      , O_RC1                   OUT SYS_REFCURSOR
+980|      , O_RESULT_CURSOR         OUT SYS_REFCURSOR
+981|    )
+982|    IS
+983|/*
+984| * Program ID   : P_SCP0030_GET_BOD_POPUP
+985| * Description  : BOD ITEM 화면 Excluded Item 시트 BOD_ID 셀 팝업 조회
+986| * Program History
+987| *===================================================================================================
+988| *   Date       In Charge      Description
+989| *===================================================================================================
+990| * 2026.10.15   ZIONEX       [PJ202650304] 단독 SCP0030_GET_BOD_POPUP 을 패키지로 편입 · 넘기는 값 AS-IS 화면과 일치
+991| */
+992|        V_OPERATION_GROUP       VARCHAR2(30 CHAR);
+993|        V_PLAN_START_YYYYMMDD   VARCHAR2(8 CHAR);
+994|    BEGIN
+995|
+996|        BEGIN
+997|            SELECT OPERATION_GROUP
+998|              INTO V_OPERATION_GROUP
+999|              FROM SCP_MST_FINAL_ITEM
+1000|             WHERE DIVISION_ID = P_DIVISION_ID
+1001|               AND ITEM_ID     = P_ITEM_ID
+1002|               AND ROWNUM      = 1;
+1003|        EXCEPTION
+1004|            WHEN NO_DATA_FOUND THEN
+1005|                V_OPERATION_GROUP := NULL;
+1006|        END;
+1007|
+1008|--      V_PLAN_START_YYYYMMDD := TO_CHAR(SYSDATE, 'YYYY') || TO_CHAR(SYSDATE, 'MI') || TO_CHAR(SYSDATE, 'DD');  --  2026.11.26 AJS
+1009|        V_PLAN_START_YYYYMMDD := TO_CHAR(SYSDATE, 'YYYY') || '00' || TO_CHAR(SYSDATE, 'DD');  --  2026.11.26 AJS
+1010|
+1011|        PKG_SCM0002.P_SCM0002_GET_BODITEM_FOR_SUPPLY_POPUP(P_DIVISION_ID             => P_DIVISION_ID
+1012|                                                         , P_PLAN_START_YYYYMMDD     => V_PLAN_START_YYYYMMDD
+1013|                                                         , P_PLAN_TYPE               => 'MA'
+1014|                                                         , P_SEQ                     => '1'
+1015|                                                         , P_OPERATION_GROUP         => V_OPERATION_GROUP
+1016|                                                         , P_ORIGIN_FROM_DIVISION_ID => P_DIVISION_ID
+1017|                                                         , P_ORIGIN_TO_DIVISION_ID   => P_DIVISION_ID
+1018|                                                         , P_ITEM_ID                 => P_ITEM_ID
+1019|                                                         , P_PRGRAM_ID               => 'ALL'
+1020|                                                         , O_RC1                     => O_RC1
+1021|                                                         , O_RESULT_CURSOR           => O_RESULT_CURSOR);
+1022|
+1023|    END P_SCP0030_GET_BOD_POPUP;
+1024|
+1025|END PKG_SCP0030_PT;

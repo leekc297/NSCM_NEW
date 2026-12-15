@@ -1,0 +1,40 @@
+{
+ "orig_ix": [
+  {
+   "div": "81",
+   "rows": 13376,
+   "proc": 2.29,
+   "fetch": 1.72,
+   "session logical reads": 351340,
+   "redo size": 47294620,
+   "undo change vector size": 41712244
+  },
+  {
+   "div": "40",
+   "rows": 26771,
+   "proc": 4.41,
+   "fetch": 2.51,
+   "session logical reads": 1354910,
+   "redo size": 196180060,
+   "undo change vector size": 164759220
+  },
+  {
+   "div": "81",
+   "rows": 13376,
+   "proc": 4.52,
+   "fetch": 1.72,
+   "session logical reads": 2162142,
+   "redo size": 246053520,
+   "undo change vector size": 194066756
+  },
+  {
+   "div": "40",
+   "rows": 26771,
+   "proc": 4.5,
+   "fetch": 2.6,
+   "session logical reads": 1400420,
+   "redo size": 198781324,
+   "undo change vector size": 166774976
+  }
+ ]
+}

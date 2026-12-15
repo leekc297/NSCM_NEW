@@ -1843,3 +1843,6 @@
 {"at":"2026-12-14T14:41:45+09:00","from":"tools/VibeManager/quick.json.bak_20261207_env","to":".vibe/orch/bak/202612/VibeManager/quick.json.bak_20261207_env","bytes":210886,"mtime":"2026-12-07T14:31:01+09:00"}
 {"at":"2026-12-14T14:41:45+09:00","from":"tools/VibeManager/workbench.js.bak_20261207_popup","to":".vibe/orch/bak/202612/VibeManager/workbench.js.bak_20261207_popup","bytes":691331,"mtime":"2026-12-07T14:01:05+09:00"}
 {"at":"2026-12-14T14:41:45+09:00","from":"tools/Harness/check.js.bak_20261128_self2104","to":".vibe/orch/bak/202611/Harness/check.js.bak_20261128_self2104","bytes":85192,"mtime":"2026-11-09T10:54:42+09:00"}
+{"at":"2026-12-14T17:16:55+09:00","from":"tools/VibeManager/user_rules.json.bak_20261126_r239","to":".vibe/orch/bak/202611/VibeManager/user_rules.json.bak_20261126_r239","bytes":247113,"mtime":"2026-11-26T15:54:45+09:00"}
+{"at":"2026-12-14T17:16:55+09:00","from":"tools/Harness/check.js.bak_20261203_self0552","to":".vibe/orch/bak/202612/Harness/check.js.bak_20261203_self0552","bytes":87033,"mtime":"2026-12-03T02:44:19+09:00"}
+{"at":"2026-12-15T00:07:31+09:00","from":"tools/Harness/gen.js.bak_20261208_self2309","to":".vibe/orch/bak/202612/Harness/gen.js.bak_20261208_self2309","bytes":35087,"mtime":"2026-12-05T17:51:06+09:00"}

@@ -3,12 +3,56 @@
 //   서명 = { rules: 사건 규칙(R14 등), funcs: 대상 함수 { file, fn }, events: 이벤트 조건 { type, noRunId, running } }
 //   events 조건: noRunId = 줄에 runId 없음, running = 그 시각 같은 창(wb) 또는 같은 화면에 끝 기록(chain.end) 없는 chain.start 가 있음
 //   events 조건 { type: 'overtook', kind } = 입장 추월(overtakes). 읽지 못한 조건 글 = unparsed(세지 않음)
+//   events 조건 where = { 칸: 값 }(개선안 20261212181926_INC). 줄의 칸이 값과 다 맞을 때만 셈. 글로는 'selfcheck stale=true restaleNo=2'
+//     type, noRunId, running, where 로 읽고 글이나 칸이 남으면 조건 전체를 unparsed 에 원문으로 남김(종전 = 남은 글을 버리고 type 만 셈)
 //   funcs 는 저장만 함(결함 절과 대조는 단계 3)
 'use strict';
 
 // rules 항목 = 'R14'(규칙 전체) 또는 'R5|gone'(사건 sig 앞부분). R5 는 진행 없음(R5|<이름>), 끝 기록 없이 사라짐(R5|gone|…), 창 다시 로드 끊김(R5|reloadcut|…)이 한 규칙이라 앞부분으로 가름(orch-watch.js raise R5 3곳)
 const RULE_RE = /^R\d+(?:\|[\w.-]+)*$/;
 const ruleHit = (entry, inc) => entry.includes('|') ? String(inc.sig || '').startsWith(entry) : String(inc.rule || '') === entry;
+// where 칸 이름, 값. 값 = 참거짓, 숫자, 빈 글 아닌 글자. 빈 글은 모든 줄에 포함되므로 조건으로 쓰지 않음
+const KEY_RE = /^[A-Za-z_]\w*$/;
+const whereVal = v => typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v)) || (typeof v === 'string' && v.trim() !== '');
+/** 객체 조건 { type, noRunId, running, where } (overtook 은 kind) → 조건. 읽지 못한 칸이 있으면 null */
+function condOfObj(e) {
+  const type = String(e.type || ''); const ov = type === 'overtook'; if (!type) return null;
+  const flag = v => v == null || typeof v === 'boolean';
+  for (const k of Object.keys(e)) if (!['type', 'noRunId', 'running', 'where'].includes(k) && !(k === 'kind' && (ov || e.kind == null || e.kind === ''))) return null;
+  if (!flag(e.noRunId) || !flag(e.running)) return null;
+  const w = e.where == null ? {} : e.where; if (typeof w !== 'object' || Array.isArray(w)) return null;
+  const ks = Object.keys(w); if (ks.some(k => !KEY_RE.test(k) || !whereVal(w[k]))) return null;
+  if (ov) return ks.length || e.noRunId || e.running ? null : { type, kind: String(e.kind || '') };
+  const o = { type, noRunId: !!e.noRunId, running: !!e.running }; if (ks.length) o.where = Object.assign({}, w);
+  return o;
+}
+/** 글 조건 'type 칸=값 칸="빈칸 있는 값" runId 없음 실행 중' → 조건. 남은 글이 있으면 null. 따옴표 없는 true, false, 숫자는 그 형으로 읽음 */
+function condOfText(s) {
+  const type = (/^([a-z][\w.]*)/.exec(s) || [])[1] || ''; if (!type) return null;
+  let rest = s.slice(type.length); if (rest && !/^[\s,·]/.test(rest)) return null;
+  if (type === 'overtook') { const m = /^\s*(?:(?:kind\s*=\s*)?([a-z][\w-]*))?\s*$/.exec(rest); return m ? { type, kind: m[1] || '' } : null; }
+  const o = { type, noRunId: false, running: false }; const where = {}; let bad = false;
+  rest = rest.replace(/(^|[\s,·])([A-Za-z_]\w*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s,·"'=]+))(?=$|[\s,·])/g, (m, pre, k, q1, q2, raw) => {
+    const q = q1 != null ? q1 : q2; const v = q != null ? q : raw === 'true' ? true : raw === 'false' ? false : /^-?(?:0|[1-9]\d{0,14})(?:\.\d+)?$/.test(raw) ? Number(raw) : raw;
+    if (k === 'noRunId' || k === 'running') { if (typeof v === 'boolean') o[k] = v; else bad = true; return pre; }
+    if (!whereVal(v) || (k in where && where[k] !== v)) bad = true; else where[k] = v;
+    return pre;
+  });
+  rest = rest.replace(/runId\s*없음|noRunId/i, () => { o.noRunId = true; return ' '; }).replace(/실행\s*중|running/i, () => { o.running = true; return ' '; });
+  if (bad || /[^\s,·]/.test(rest)) return null;
+  if (Object.keys(where).length) o.where = where;
+  return o;
+}
+const whereKey = w => w ? JSON.stringify(Object.keys(w).sort().map(k => [k, w[k]])) : '';
+/** 줄의 칸 값이 조건 값과 맞는가. 참거짓과 숫자는 같은 값, 글자는 포함 비교. 배열 칸은 항목 하나라도 맞으면 맞음. 칸이 없으면 안 맞음 */
+function valHit(v, want) {
+  if (v == null) return false;
+  if (Array.isArray(v)) return v.some(x => valHit(x, want));
+  if (typeof v === 'object') return typeof want === 'string' && JSON.stringify(v).includes(want);
+  return typeof v === 'string' && typeof want === 'string' ? v.includes(want) : String(v) === String(want);
+}
+const whereHit = (e, w) => !w || Object.keys(w).every(k => valHit(e[k], w[k]));
+
 /** 입력(개선안 JSON 의 recurSig, 문자열 배열 허용) → 정규 서명. 빈 서명이면 null */
 function norm(x) {
   if (!x || typeof x !== 'object') return null;
@@ -23,12 +67,9 @@ function norm(x) {
   const events = []; const seenE = new Set(); const unparsed = [];
   for (const e of (Array.isArray(x.events) ? x.events : [])) {
     let o = null; let raw = '';
-    if (e && typeof e === 'object') { o = { type: String(e.type || ''), noRunId: !!e.noRunId, running: !!e.running }; if (o.type === 'overtook') o.kind = String(e.kind || ''); raw = JSON.stringify(e); }
-    else { const s = String(e).trim(); raw = s; const t = (/^([a-z][\w.]*)/.exec(s) || [])[1] || ''; o = { type: t, noRunId: /runId\s*없음|noRunId/i.test(s), running: /실행\s*중|running/i.test(s) };
-      if (t === 'overtook') { o = { type: t, kind: (/^overtook\s+(?:kind\s*=\s*)?([a-z][\w-]*)/.exec(s) || [])[1] || '' }; } }
-    if (!o.type) { if (raw && unparsed.length < 10 && !unparsed.includes(raw.slice(0, 200))) unparsed.push(raw.slice(0, 200)); continue; }
-    if (o.type === 'overtook') { o = { type: 'overtook', kind: o.kind || '' }; }
-    const k = o.type === 'overtook' ? `overtook|${o.kind}` : `${o.type}|${o.noRunId}|${o.running}`; if (seenE.has(k)) continue; seenE.add(k); events.push(o);
+    if (e && typeof e === 'object') { raw = JSON.stringify(e); o = condOfObj(e); } else { raw = String(e).trim(); o = condOfText(raw); }
+    if (!o) { if (raw && unparsed.length < 10 && !unparsed.includes(raw.slice(0, 200))) unparsed.push(raw.slice(0, 200)); continue; }
+    const k = o.type === 'overtook' ? `overtook|${o.kind}` : `${o.type}|${o.noRunId}|${o.running}|${whereKey(o.where)}`; if (seenE.has(k)) continue; seenE.add(k); events.push(o);
   }
   if (!rules.length && !funcs.length && !events.length) return null;
   const out = { rules, funcs, events }; if (unparsed.length) out.unparsed = unparsed; if (x.note) out.note = String(x.note).slice(0, 300);
@@ -95,7 +136,7 @@ function count(s, incs, evs, since, until, res) {
   if (s.events.length) {
     const run = runningAt(evs);
     for (const e of evs) { const t = msOf(e); if (!(t >= since && t <= until)) continue;
-      for (const c of s.events) { if (e.type !== c.type) continue; if (c.noRunId && e.runId) continue; if (c.running && !run(t - 1, e.wb, e.screen, e.pid)) continue;
+      for (const c of s.events) { if (e.type !== c.type) continue; if (!whereHit(e, c.where)) continue; if (c.noRunId && e.runId) continue; if (c.running && !run(t - 1, e.wb, e.screen, e.pid)) continue;
         // runId 없는 줄 앞뒤 2초 안에 같은 화면, 같은 pid 의 runId 있는 같은 종류 줄이 있으면 짝 줄(Workbench 창 중지 단추가 VMW 작업 체인을 runId 로 따로 기록, 2026-11-25 03:19 SCP0005 등 4건)이라 재발 아님
         if (c.noRunId && e.screen && evs.some(x => x.type === e.type && x.runId && x.screen === e.screen && (x.pid == null || e.pid == null || x.pid === e.pid) && Math.abs(msOf(x) - t) <= 2000)) continue; res.events++; res.n++; res.items.push({ kind: 'event', type: e.type, wb: e.wb, screen: e.screen || '', ms: t }); break; } }
     // 추월 조건: wait.end 1줄당 1건(여러 화면을 앞질러도 1건). 조건 여러 개가 같은 줄을 잡으면 1번만 셈
@@ -108,4 +149,7 @@ function count(s, incs, evs, since, until, res) {
   return res;
 }
 
-module.exports = { norm, hits, runningAt, overtakes };
+// 개선안 작성 안내(사건 조치 orch-agent.js, 사다리 진단 orch-ladder.js 가 같은 글을 씀)
+const EVENT_NOTE = "recurSig.events 조건은 { type, where: { 칸: 값 } } 로 적는다. 예 {type:'selfcheck', where:{stale:true, restaleNo:2}}. 글로 적으면 'selfcheck stale=true restaleNo=2', 빈칸 있는 값은 따옴표로 묶는다. 참거짓과 숫자는 같은 값, 글자는 포함으로 비교하고 where 의 칸이 다 맞는 줄만 센다. runId 없는 줄은 noRunId:true, 체인 실행 중인 줄은 running:true 를 더한다. type 과 칸 이름은 .vibe/orch/events.jsonl 에 있는 것만 쓴다. 설명 글이 섞인 조건은 세지 않고 unparsed 로 남는다. 사건은 events 의 incident 대신 rules 에 적는다.";
+
+module.exports = { EVENT_NOTE, norm, hits, runningAt, overtakes };

@@ -51,4 +51,21 @@ chk('23 사건 번호, 시각만 다르면 같은 실패', K(s2('20261214_061718
 chk('24 사건 규칙, 번호 종류가 다르면 새 실패', K(s2('20261214_061718_R12_ALL'), s2('20261214_061718_R7_ALL')) === 1 && K(s2('20261214061020_INC'), s2('20261214061020_SELF')) === 1);
 chk('25 시험 밖 항목은 번호를 그대로 비교', gateKey('S8 20261214061020_INC 재발') !== gateKey('S8 20261214052603_INC 재발'));
 chk('26 반영 전에 통과한 시험의 실패 = 새 실패', gateNewBad({ detail: [], detailKeys: [], keyText: [] }, G(cut(a1))).length === 1);
+// 개선안 20261212215625_SELF: 실행마다 바뀌는 값을 같은 코드로 두 번 돌린 문장(a, b)의 차이로 찾음
+const { _sameByRerun: same } = require(path.join(dir, 'orch-improve'));
+const a3 = A('20261214071020_INC', '20261214071022_INC', 3);
+chk('27 개선안 번호만 다른 3개(안 잘림) = 같은 실패', same(a1, a2, a3) === true);
+const s3 = (pid, tmp, o) => `S2 t_x.js 실패: exit 1 · PASS 1 · FAIL ${(o && o.fail) || 2} · FAIL ${(o && o.name) || '잠금 파일'} pid=${pid} 폴더 C:/Temp/vm-${tmp}/lock.json 남음 / FAIL 둘째 확인`;
+const p1 = s3(4120, 88121), p2 = s3(15332, 90233), p3 = s3(972, 91004);
+chk('28 프로세스 번호, 임시 폴더 번호만 다른 3개 = 같은 실패(gateNewBad 만으로는 새 실패)', K(p1, p2) === 1 && same(p1, p2, p3) === true);
+chk('29 FAIL 건수 3 → 4 = 새 실패', same(a1, A('20261214061020_INC', '20261214061022_INC', 4), A('20261214071020_INC', '20261214071022_INC', 4)) === false && same(p1, s3(15332, 90233, { fail: 3 }), s3(972, 91004, { fail: 3 })) === false);
+chk('30 실패 이름이 다름 = 새 실패', same(p1, s3(15332, 90233, { name: '기록 파일' }), s3(972, 91004, { name: '기록 파일' })) === false);
+chk('31 a 와 b 는 같고 pre 만 숫자가 다름(안이 바꾼 값) = 새 실패', same(p1, p2, p2) === false && same(p1, s3(15332, 88122), s3(972, 88122)) === false);
+chk('32 300자에서 잘린 개선안 번호 문장 = 같은 실패', same(cut(a1), cut(a2), cut(a3)) === true);
+const long = (pid, tail) => `${s3(pid, pid * 7)} ${'확인 '.repeat(40)}끝 ${tail || '마지막'} ${'뒤 '.repeat(60)}`;
+const badCut = []; for (let n = 0; n < 130; n++) { const t = pid => cut(`S2 t_x.js 실패: ${'x'.repeat(n)} ${long(pid).slice(4)}`); if (!same(t(9), t(15332), t(972))) badCut.push(n); }
+chk('33 자릿수가 달라 잘리는 자리가 밀려도 같은 실패(자리 130곳)', badCut.length === 0, badCut.join(','));
+chk('34 잘린 문장 앞쪽 실패 이름이 다르면 새 실패', same(cut(a1), cut(A('20261214061020_INC', '20261214061022_INC', 3, { name: '다른 확인' })), cut(A('20261214071020_INC', '20261214071022_INC', 3, { name: '다른 확인' }))) === false);
+chk('35 안 잘린 반영 전 문장에 실패 줄이 더해지면 새 실패', same(p1, `${p2} / FAIL 셋째`, `${p3} / FAIL 셋째`) === false && same(p1, cut(long(15332)), cut(long(972))) === false);
+chk('36 반영 전 문장이나 다시 돌린 문장이 없으면 새 실패', same('', p2, p3) === false && same(p1, p2, '') === false && same(undefined, p2, p3) === false);
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

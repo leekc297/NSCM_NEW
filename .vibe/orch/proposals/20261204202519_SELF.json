@@ -3,7 +3,7 @@
   "at": "2026-12-04T20:25:19+09:00",
   "ms": 1796383519752,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "자가진단 지시문도 프로젝트 단계 스킬을 쓰게 orch selfcheck.js diagprompt",
   "title": "자가진단 지시문도 프로젝트 단계 스킬을 쓰게(orch-selfcheck.js diagPrompt)",
   "evidence": "tools/VibeManager/orch-selfcheck.js:845 mod('orch-agent').SKILL_NOTE = 프로젝트 선언 없는 고정 기본 문구. 사건 지시문은 이번 반영으로 skillNote(P())",
@@ -80,7 +80,65 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T16:25:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T16:25:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:24:51), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1625"
+    },
+    {
+      "at": "2026-12-14T16:25:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 16:27:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T16:31:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2), 정의 정합 통과, 문장 규칙 위반 1 → 1, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14 16:31:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214163106_SELF"
+    },
+    {
+      "at": "2026-12-14T16:31:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-14 16:26:19(반영 전) → 16:26:34(반영 뒤): NSCM 지시문 2번째 줄 sha1 846c6ede4406 → 846c6ede4406, 임시 프로젝트 220자 → 271자(my-diag 문장 추가). node --check SYNTAX_OK. t_orch_selfcheck.js 종료 0, PASS 76, ALL PASS(16:27:06). t_orch_improve.js 종료 0, PASS 126, ALL PASS(16:27:13). t_s1_undef.js 종료 0, ALL PASS(16:27:16) · 변경 12개 파일 · 대상 목록 밖 변경 10개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/PERF_점검/UI/SSP0060/UI_적용후점검_SSP0060_20261214_1640_V1_일괄.sql, _artifacts/_diagnostics/SSP0060_PERF_20261214C/out/CHK_XWA1202I_RC1.tsv, _artifacts/_diagnostics/SSP0060_PERF_20261214C/out/CHK_XWA1202I_RC2.tsv, _artifacts/_diagnostics/SSP0060_PERF_20261214D/10_gen.py, _artifacts/_diagnostics/SSP0060_PERF_20261214D/30_item.py",
+      "log": ".vibe\\logs\\2026-12-14T16-25-30_20261204202519SELF_claude_orch.log",
+      "sec": 120,
+      "costUsd": 1.0708982,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "Doc/PERF_점검/UI/SSP0060/UI_적용후점검_SSP0060_20261214_1640_V1_일괄.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214C/out/CHK_XWA1202I_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214C/out/CHK_XWA1202I_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214D/10_gen.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214D/30_item.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214D/31_col.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214D/run/C2.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214D/run/t.sql",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214D/t_src.sql"
+      ]
+    },
+    {
+      "at": "2026-12-14T17:22:25+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T17:21:36+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204194546_SELF",
@@ -149,5 +207,67 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-selfcheck.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-selfcheck.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797233112668,
+  "autoFp": "bae45ddc94",
+  "applyStartMs": 1797233130503,
+  "aiEndMs": 1797233250260,
+  "verifyJudge": {
+    "at": "2026-12-14T16:27:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2), 정의 정합 통과, 문장 규칙 위반 1 → 1, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261214_self1625",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797233464148,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node 임시 스크립트로 diagPrompt 두 번째 줄을 편집 전후 비교. NSCM: sha1 846c6ede4406, 220자 → 846c6ede4406, 220자(같음). steps vmo-diagnose 에 my-diag 를 선언한 임시 프로젝트: 220자(기본 문구) → 271자, 끝에 '이 프로젝트의 진단 단계 스킬 my-diag 도 Skill 도구로 불러 그 기준을 따른다.' 추가"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js"
+    ],
+    "verify_result": "2026-12-14 16:26:19(반영 전) → 16:26:34(반영 뒤): NSCM 지시문 2번째 줄 sha1 846c6ede4406 → 846c6ede4406, 임시 프로젝트 220자 → 271자(my-diag 문장 추가). node --check SYNTAX_OK. t_orch_selfcheck.js 종료 0, PASS 76, ALL PASS(16:27:06). t_orch_improve.js 종료 0, PASS 126, ALL PASS(16:27:13). t_s1_undef.js 종료 0, ALL PASS(16:27:16). doc_style.py orch-selfcheck.js 위반 1 → 1. run_all.js 전체는 미실행(VMO 게이트가 실행)",
+    "note": "승인안 skillNote(P()) 에 init 전 호출 처리를 더해 skillNote(getPaths ? P() : null) 로 넣음. t_orch_improve.js 206~209줄에 diagPrompt 호출 전 sc.init 이 없고, getPaths 가 null 이면 P() 가 예외를 냄. targets 의 나머지 시험 파일은 고칠 내용이 없어 그대로 둠",
+    "followups": [
+      {
+        "title": "orch-agent.js SKILL_NOTE 주석을 지금 쓰임에 맞게 고침",
+        "evidence": "tools/VibeManager/orch-agent.js:248 주석 '자가진단 지시문이 씀'. 이번 반영으로 자가진단 지시문은 skillNote 를 부르고, SKILL_NOTE 는 시험의 비교 기준으로 쓰임",
+        "targets": [
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "'SKILL_NOTE = 프로젝트 선언 없는 기본 문구(자가진단 지시문이 씀). 사건 지시문은 skillNote(P())' → 'SKILL_NOTE = 프로젝트 선언 없는 기본 문구(시험 비교 기준). 사건, 자가진단 지시문은 skillNote(P())'",
+        "verify": "grep -c '자가진단 지시문이 씀' tools/VibeManager/orch-agent.js : 반영 전 1 → 반영 뒤 기대 0. node --check tools/VibeManager/orch-agent.js 종료 0",
+        "rollback": "VMO 되돌리기 또는 .bak 사본",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204202519_SELF",
+  "effectiveMs": 1797236496810,
+  "effectiveAt": "2026-12-14T17:21:36+09:00"
 }

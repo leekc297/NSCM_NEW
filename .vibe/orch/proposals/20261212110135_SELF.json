@@ -3,7 +3,7 @@
   "at": "2026-12-12T11:01:35+09:00",
   "ms": 1797040895941,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "rn 사건 칸 시험 newfiles 표시 followups 안내 칸 rn",
   "title": "R356 사건 칸 조치 지시 분리 시험 추가(새 파일 표시)와 추가 항목 작성 안내에 newFiles, deletes 칸 추가",
   "evidence": "1) tools/VibeManager/orchestra.js:758 이 need-user 사건을 userAsked 유무로 iu, ia 로 나누고 763줄이 표시함. tools/VibeManager 의 js 에서 paintKpi 를 찾으면 test 폴더는 0건임(2026-12-12 Grep). 2) tools/VibeManager/orch-batch.js 의 newFiles 는 0건임. 726줄 followups 안내의 칸은 title, evidence, targets, before_after, verify, rollback, impact 뿐임. 3) takeFollowups(orch-batch.js:682)는 항목의 칸을 imp.add 에 그대로 넘기고 orch-improve.js:124 가 pt.fields 로 newFiles, deletes 를 저장함. 안내만 고치면 칸이 저장됨. 4) 실패 사례 20261210231209_SELF, 2026-12-12 10:46:57 준비 확인. (반영 실패한 20261210231209_SELF 를 고친 안 · 원인 2026-12-12 10:46:57 준비 확인에서 '대상 파일 없음: tools/VibeManager/test/t_orch_kpi_asked.js'로 멈춤(orch-selfcheck.js:1221, Claude 호출 없음). 새로 만들 파일인데 안에 newFiles 칸이 없음. 글자 판정도 통과하지 못함: verify 의 파일 이름 뒤 글이 ' · 반영 전 미측정(파일 없음)'이라 orch-proptarget.js:52 NEW_AFTER 에 맞지 않고, 대상이 시험 파일 1개뿐이라 같은 파일 76줄의 시험 파일 예외도 적용되지 않음. 칸이 빠진 원인은 orch-batch.js:726 의 followups 작성 안내에 newFiles, deletes 가 없는 것임. 이 안은 추가 항목으로 등록됨(selfKey FU|20261202181542_SELF).)",
@@ -48,7 +48,76 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T17:03:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T17:03:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:44:45), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1703"
+    },
+    {
+      "at": "2026-12-14T17:03:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T17:08:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 30개 통과(65.9초), 문장 규칙 위반 2 · 72.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T17:08:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-14 17:06:41 확인. t_orch_kpi_asked.js: 파일 없음 → ALL PASS. t_orch_batch.js: ALL PASS → 새 시험 2건 포함 ALL PASS. newFiles 줄 수 0 → 1. node --check orch-batch.js 출력 없음(통과). 문장 규칙 'orch-batch.js | 문장 198 | 위반 2' → '문장 199 | 위반 2'(늘지 않음). 관련 시험 t_followup_dup.js, t_followups_failed.js, t_orch_proptarget. · 변경 28개 파일 · 대상 목록 밖 변경 25개: _artifacts/_diagnostics/SSP0046_PERF_20261214F/43_mkt.py, _artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE40_RC1.tsv, _artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE40_RC2.tsv, _artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81TEAM_RC1.tsv, _artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81TEAM_RC2.tsv, _artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81_RC1.tsv",
+      "log": ".vibe\\logs\\2026-12-14T17-03-54_20261212110135SELF_claude_orch.log",
+      "sec": 176,
+      "costUsd": 0.9515216,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/43_mkt.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE40_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE40_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81TEAM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81TEAM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_CE82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81SITE_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81SITE_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81W_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81W_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82W_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82W_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_1203_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_1203_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PK82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PKHM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214F/out/PT_PKHM_RC2.tsv",
+        "tools/VibeManager/test/t_orch_kpi_asked.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T17:16:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-14T17:22:25+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T17:21:36+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_kpi_asked.js"
   ],
@@ -89,5 +158,66 @@
   "repairOf": "20261210231209_SELF",
   "repairRoot": "20261210231209_SELF",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797235411971,
+  "autoFp": "ddc52e04ed",
+  "applyStartMs": 1797235434605,
+  "aiEndMs": 1797235611140,
+  "verifyJudge": {
+    "at": "2026-12-14T17:06:55+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 30개 통과(65.9초), 문장 규칙 위반 2 · 72.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self1703",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797235691120,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_kpi_asked.js tools/VibeManager · 반영 전 파일 없음 → 반영 뒤 (가)~(라) 4줄과 원문 찾기 1줄 PASS, 'ALL PASS', 오류 종료 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js tools/VibeManager · 반영 전 ALL PASS(새 시험 없음) → 반영 뒤 'PASS followups 안내에 newFiles, deletes 칸과 뜻 문장', 'PASS 추가 항목의 newFiles 를 imp.add 로 그대로 넘김', 'ALL PASS'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "orch-batch.js 에서 newFiles 가 든 줄 수(Grep) · 반영 전 0 → 반영 뒤 1"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js",
+      "tools/VibeManager/test/t_orch_kpi_asked.js"
+    ],
+    "verify_result": "2026-12-14 17:06:41 확인. t_orch_kpi_asked.js: 파일 없음 → ALL PASS. t_orch_batch.js: ALL PASS → 새 시험 2건 포함 ALL PASS. newFiles 줄 수 0 → 1. node --check orch-batch.js 출력 없음(통과). 문장 규칙 'orch-batch.js | 문장 198 | 위반 2' → '문장 199 | 위반 2'(늘지 않음). 관련 시험 t_followup_dup.js, t_followups_failed.js, t_orch_proptarget.js, t_orch_wave.js 각각 ALL PASS. run_all.js 는 묶음 지시에 따라 미실행.",
+    "note": "orchestra.js 는 고치지 않음. 시험은 paintKpi 원문을 잘라 돌리므로 앞뒤 표시 글('function paintKpi(){', 'let tlHidden=false;')이 바뀌면 첫 줄에서 실패함. 새 시험 2건이 수정 전 코드에서 실패하는지는 따로 돌려 보지 않음. targets 의 나머지 시험 파일은 변경 없음."
+  },
+  "snap": "prop_20261212110135_SELF",
+  "earlyClosed": "2026-12-14T17:08:11+09:00",
+  "effectiveMs": 1797236496810,
+  "effectiveAt": "2026-12-14T17:21:36+09:00"
 }

@@ -1,0 +1,14 @@
+SSP0022 현재 원문 CRLF 2.1s 바꾼 곳 19 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 전체
+SSP0022 이번 적용본 0.1s 바꾼 곳 0 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 0곳
+SSP0022 들여쓰기 바꾼 원문 2.0s 바꾼 곳 19 사내본과 같음=False 띄어쓰기 빼면 같음=True | 기대 띄어쓰기만 다름
+SSP0022 낱말 다른 원문 2.0s ORA-20999: 원문이 기준과 달라 멈춤. 바꾼 객체 0개. 위 [중지] 줄과 05_SOURCE_DUMP 결과 파일을 회신 | 기대 ORA-20999
+    [중지] 바꿀 곳 0건, 기대 1건: FROM SSP_DNM_SHIP_RESULT_OWMS_V A              , SCM_MST_SITE B              , SCM_ADM_LOOKUP_MASTER_DETAIL C /*           , SSP_MST_SITE_ITEM_EE_V D
+    [중지] 바꿀 곳 0건, 기대 1건: FROM SSP_ANL_SHIP_CONFIRM A              , SCM_MST_SITE B              , SCM_ADM_LOOKUP_MASTER_DETAIL C /*           , SSP_MST_SITE_ITEM_EE_V D */   
+    [중지] 바꿀 곳 0건, 기대 1건: , SCM_MST_SITE B /*                   , SSP_MST_SITE_ITEM_EE_V D */                      , (SELECT XA.*                            FROM SSP_MST_SITE_
+    [중지] 바꿀 곳 0건, 기대 1건: , SCM_MST_SITE C /*           , SSP_MST_SITE_ITEM_EE_V D */              , (SELECT XA.*                    FROM SSP_MST_SITE_ITEM_EE_V XA            
+    [중지] 바꿀 곳 0건, 기대 1건: , SCM_MST_SITE C /*           , SSP_MST_SITE_ITEM_EE_V D */              , (SELECT XA.*                    FROM SSP_MST_SITE_ITEM_EE_V XA            
+    [중지] 바꿀 곳 0건, 기대 1건: , SCM_MST_SITE C /*           , SSP_MST_SITE_ITEM_EE_V D */              , (SELECT XA.*                    FROM SSP_MST_SITE_ITEM_EE_V XA            
+    [중지] 바꿀 곳 0건, 기대 1건: FROM SSP_ANL_SHIP_REQ_EE A /*                   , SSP_MST_SITE_ITEM_EE_V B */                      , (SELECT XA.*                            FROM SSP
+    [중지] 바꿀 곳 0건, 기대 1건: , A.YYYYMMDD                        AS YYYYMMDD                      , CAST(A.QTY AS NUMBER(30, 3))      AS QTY                      , A.QTY_TO_PCM  
+    [중지] 바꿀 곳 0건, 기대 1건: FROM SSP_ANL_SHIP_PLAN_EE A /*                   , SSP_MST_SITE_ITEM_EE_V B */                      , (SELECT XA.*                            FROM SS
+    [중지] 바꿀 곳 0건, 기대 1건: + NVL(TO_NUMBER(C.ELECTRODE_POST_OPER_LT), 0), 'YYYYMMDD') AS YYYYMMDD                      , CAST(A.QTY AS NUMBER(30, 3))      AS QTY               

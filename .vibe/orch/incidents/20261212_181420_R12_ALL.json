@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -39,6 +39,12 @@
       "at": "2026-12-14T08:44:07+09:00",
       "by": "VMO",
       "what": "다시 점검한 결과 S8 항목에서 사라졌지만 개선안 20261212181926_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-14T23:50:37+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라짐",
       "grade": "A"
     }
   ],

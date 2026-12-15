@@ -2,6 +2,7 @@
 -- 근거 수치 = 사내 ZIOUI1 2026-12-14 15:05 ~ 15:12 실측. 적용 뒤 효과는 미측정. 같은 표를 쓰는 다른 화면 계획과 저장 시간 영향도 미측정
 -- 사내 테이블스페이스 TS_SCM_X01. 클라우드는 ALL_INDEXES.TABLESPACE_NAME 을 보고 맞춤
 
+-- 2026-12-14 17:54 [1], [2] 보류. 사용자가 SSP0046 인덱스 IDX_DM_PLN_MKT_FCST_N4 를 클라우드에서 지우기로 함
 -- [1] SSP0046 메인 1039줄, 953줄 출하확정 도착 조회. ETA_DATE 를 받는 인덱스 없음. Pack Biz 82 첫 조회 39.93초 중 22.69초, 디스크 1,176블록
 CREATE INDEX SCM_MGR.IX02_SSP_ANL_SHIP_CONFIRM ON SCM_MGR.SSP_ANL_SHIP_CONFIRM (DIVISION_ID, TO_SITE, ETA_DATE) TABLESPACE TS_SCM_X01 ONLINE;
 

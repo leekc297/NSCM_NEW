@@ -1,0 +1,25 @@
+// SDM2030 [3.] 하단 생산량 그리드 — 설계서 GRID RIGHT (Down) 시트
+
+.grid {
+  width: 100%;
+  // 높이는 내용만큼 — 인라인 style (ProdQtyGrid.tsx AUTO_HEIGHT_STYLE). 스크롤은 바깥 .scroll 1개
+  flex-shrink: 0;
+
+  :global {
+    .wj-colheaders .wj-cell {
+      line-height: 14px;
+      padding: 1px 4px;
+      font-size: 11px;
+    }
+  }
+}
+
+// 구분 영역 고정 배경 (설계서 2.4) — ROW_COLOR 구간색보다 우선한다
+.gubunCell {
+  background-color: #ddebf7 !important;
+}
+
+// ROW_COLOR 구간 배경 (설계서 2.3) — 색 값은 셀 인라인 CSS 변수로 들어온다
+.rangeColor {
+  background-color: var(--qty-row-color);
+}

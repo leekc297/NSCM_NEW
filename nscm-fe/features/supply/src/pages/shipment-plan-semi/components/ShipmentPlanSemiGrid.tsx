@@ -45,7 +45,7 @@ interface Props {
   planEditable: boolean; // GET SP o_rc2 IS_EDITABLE='Y' — plan-level 편집가능 게이트(과거주 플랜 전면 잠금)
   chkSum: boolean;
   onFocus: () => void;
-  onBodCellClick?: (row: Record<string, unknown>) => void; // BOD Master 팝업 열기(TRANSPORT_MODE/T0_SITE_DESCRIPTION 셀 클릭)
+  onBodCellClick?: (row: Record<string, unknown>) => void; // BOD Master 팝업 열기(TRANSPORT_MODE/T0_SITE_DESCRIPTION 셀 더블클릭)
 }
 
 const s = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
@@ -490,7 +490,8 @@ export const ShipmentPlanSemiGrid = ({
     });
     g.invalidate(true);
 
-    // TRANSPORT_MODE / T0_SITE_DESCRIPTION 셀 클릭 -> BOD Master 팝업(AS-IS SpdMain_CellClick .cs:4683-4706).
+    // TRANSPORT_MODE / T0_SITE_DESCRIPTION 셀 더블클릭 -> BOD Master 팝업(AS-IS SpdMain_CellClick .cs:4683-4706).
+    //   AS-IS 는 싱글클릭이나 사용자 지시(2026-12-09)로 더블클릭으로 변경 — 의도적 차이.
     //   Plan 편집가능 + Bucket != Monthly(_isInsert) + 수정되지 않은 행(AS-IS 행 action I/M/D/A 제외)일 때만.
     //   잠긴 Plan Type(FN/TE)은 부모가 본다.
     const clickHandler = (ev: MouseEvent) => {
@@ -505,11 +506,11 @@ export const ShipmentPlanSemiGrid = ({
       if (!canOpenBodPopup(row, binding)) return;
       onBodCellClickRef.current(row);
     };
-    g.hostElement.addEventListener('click', clickHandler);
+    g.hostElement.addEventListener('dblclick', clickHandler);
 
     return () => {
       try {
-        g.hostElement?.removeEventListener('click', clickHandler);
+        g.hostElement?.removeEventListener('dblclick', clickHandler);
         g.beginningEdit?.removeHandler(beginningEditHandler);
         g.cellEditEnded?.removeHandler(cellEditEndedHandler);
         g.pastedCell?.removeHandler(cellEditEndedHandler);

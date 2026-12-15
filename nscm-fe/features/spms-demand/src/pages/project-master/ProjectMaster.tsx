@@ -27,6 +27,8 @@ import { useMessageStore } from '@shared/stores';
 
 import { AuthManagementPopup } from '../../components/auth-management-popup';
 import { runPerRowProc } from '../../lib/call-proc';
+import { excelDownloadWithDisplayDates } from '../../lib/grid';
+import { ONE_YEAR_PERIOD_FILTERS } from '../../lib/search';
 
 import { ProjectMasterForm } from './components/ProjectMasterForm';
 import { ProjectMasterTab1Grid } from './components/ProjectMasterTab1Grid';
@@ -79,6 +81,7 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
   const clearFilters = useProjectMasterStore(s => s.clearFilters);
   const openSearchArea = useProjectMasterStore(s => s.openSearchArea);
   const setOpenSearchArea = useProjectMasterStore(s => s.setOpenSearchArea);
+  const restoreSearchCondition = useProjectMasterStore(s => s.restoreSearchCondition);
   const activeTab = useProjectMasterStore(s => s.activeTab);
   const setActiveTab = useProjectMasterStore(s => s.setActiveTab);
   const staticColumns = useProjectMasterStore(s => s.staticColumns);
@@ -91,6 +94,8 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
   const [openColumnSetting, setOpenColumnSetting] = useState(false);
   const queryClient = useQueryClient();
   const { saveWithValidation } = useSaveWithValidation();
+
+  const selected = true;
 
   const { hasButton } = useTabBtnPermissions({ menuId: MENU_ID }); // SPMS Administrator 단독 (P-21)
 
@@ -127,6 +132,7 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
   useEffect(() => {
     clearFilters();
     void fetchStaticColumns([SHEETS.TAB1, SHEETS.TAB2]);
+    void restoreSearchCondition();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabId]);
 
@@ -142,6 +148,20 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
   const tab2Rows = useMemo<Tab2Row[]>(() => tab2Data?.data ?? [], [tab2Data]);
 
   const isTab1 = activeTab === TAB_INDEX.TAB1;
+
+  const { data: periodData } = useTabProcQuery<MENU_ID, SHEETS.PERIOD>({
+    menuId: MENU_ID,
+    sheetName: SHEETS.PERIOD,
+    tabId,
+    filters: ONE_YEAR_PERIOD_FILTERS,
+    enabled: true,
+  });
+
+  useEffect(() => {
+    const row = periodData?.data?.[0];
+    if (!row || sc.regCompDateFr || sc.regCompDateTo) return;
+    setSearchCondition({ regCompDateFr: String(row.YMD_FR), regCompDateTo: String(row.YMD_TO) });
+  }, [periodData, sc.regCompDateFr, sc.regCompDateTo]);
 
   // 수정 pending — 양 탭 EditTracker 원본 보유 또는 CRUD 'M' 행 (UC-02/E03 축.
   //   TAB2 비활성 체크 토글은 편집기 미경유 수동 'M' 마킹 — rows 스캔이 잡는다)
@@ -303,6 +323,7 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
       if (r.totalEvent > 0) refreshTab2(); // 중도 실패 — 앞선 행은 내부 COMMIT 확정, 정합 재조회
       return;
     }
+
     if (r.totalEvent === 0) {
       alertMsg(MSG.NO_CHANGES, '_수정한 내용이 없습니다.');
       return;
@@ -319,6 +340,8 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
       openAuthRegModal({
         pjtKey: String(row.DPJT_KEY ?? ''),
         projectName: String(row.DPJT_NAME ?? ''),
+        // TAB1 커서만 MGMT_USER_ID 반환 — TAB2 는 빈 값 → 팝업이 세션 사용자를 관리자로 본다
+        mgmtUserId: String(row.MGMT_USER_ID ?? ''),
       });
     },
     [openAuthRegModal]
@@ -332,6 +355,12 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
     save: !isTab1 && hasButton(BTN.SAVE) ? () => void handleSave() : false,
     manual: false,
     upload: false,
+    // 날짜 컬럼을 화면 표시('YYYY.MM.DD')대로 내보낸다 (lib/grid excelDownloadWithDisplayDates 주석)
+    excel: () =>
+      excelDownloadWithDisplayDates(
+        isTab1 ? tab1GridRef.current : tab2GridRef.current,
+        'ProjectMaster'
+      ),
   };
 
   const columnSettingSheet = isTab1 ? SHEETS.TAB1 : SHEETS.TAB2;
@@ -342,7 +371,6 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
     iconComponent: <IcGridColumnSetup />,
     buttonLabel: '',
   };
-
   // ⭐ 페이지 최상위 = fragment (래퍼 div 금지 — hook #132)
   return (
     <div className={styles.container}>
@@ -430,7 +458,6 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
           }}
         />
       </div>
-
       <div className={styles.mainContent}>
         <TabWrapper
           persist
@@ -465,16 +492,17 @@ export const ProjectMaster = ({ tabId, title }: PageProps<MENU_ID>) => {
               excludeFromDirtyCheck={activeTab !== TAB_INDEX.TAB2}
               divisionId={sc.divisionId}
               staticColumns={staticColumns[SHEETS.TAB2]}
+              isEditable={Boolean(selected)}
               onAuthRegCellClick={handleAuthRegCellClick}
             />
           </TabItem>
         </TabWrapper>
       </div>
-
       <AuthManagementPopup
         open={!!authRegTarget}
         pjtKey={authRegTarget?.pjtKey ?? ''}
         projectName={authRegTarget?.projectName ?? ''}
+        mgmtUserId={authRegTarget?.mgmtUserId ?? ''}
         onClose={closeAuthRegModal}
         onSaved={refreshActive}
       />

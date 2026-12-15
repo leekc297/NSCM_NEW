@@ -67,6 +67,7 @@ export interface SaveTab2Payload {
   dpjtKey: string;
   dpjtDevelopStatus: string;
   disabled: string; // 'CHECKED' 정확 일치만 DISABLED, 그 외 NORMAL (계약 ⑥)
+  mgmtUserId: string;
 }
 
 // TAB2 저장 — 행마다 1회 단건 호출 (E20 — 성공 Toast MSG00002 + 재조회는 호출부)

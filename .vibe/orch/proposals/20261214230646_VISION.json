@@ -1,0 +1,32 @@
+{
+  "id": "20261214230646_VISION",
+  "at": "2026-12-14T23:06:46+09:00",
+  "ms": 1797257206731,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 batch job 카드 계산이 개선안 파일을 안마다 다시 읽지 않게 하고 바뀌지 않은 개선안 파일은 읽은 값을 씀",
+  "title": "컨설팅: BATCH JOB 카드 계산이 개선안 파일을 안마다 다시 읽지 않게 하고, 바뀌지 않은 개선안 파일은 읽은 값을 씀",
+  "evidence": "workbench.js:4709 가 VMO 창이 보이는 동안 5초마다 postBatch 를 부르고 orch-batch.js view 를 계산함. view 는 행마다 x.get(571, 574행), 남은 안마다 x.get(576), 묶음 계산의 끝 판정 eid 에서도 x.get(576, 577)을 부름. x.get 은 orch-improve.js:43 으로 부를 때마다 파일을 읽어 해석함. 목록 513건. x.list 인 propList(orch-selfcheck.js:439~444)는 부를 때마다 최신 500개와 BATCH JOB 목록의 나머지 파일을 다시 읽음. 500개 밖만 수정 시각으로 읽은 값을 씀(propTail). 대기 안 20261212192221_VISION 은 harness.json 읽기만 줄이고 개선안 파일 읽기는 다루지 않음. view 1번의 소요와 멈춤에서 차지하는 비율은 미측정",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_batch_view_reads.js"
+  ],
+  "before_after": "전: view 1번에 같은 개선안 파일을 여러 번 읽음. 후: 1) view 가 시작할 때 x.list() 결과로 id 별 표를 만들고, 그 계산 안의 get 은 표를 먼저 쓰며 없는 id 만 1번 읽음. 계산이 끝나면 표를 버림. 2) propList 의 최신 500개와 BATCH JOB 목록 파일도 propTail 처럼 이름, 크기, 수정 시각이 같으면 읽은 값을 씀. 부르는 쪽이 고쳐도 섞이지 않게 사본을 돌려줌. 3) 반영, 저장 경로(imp.get, imp.save)는 종전처럼 파일을 바로 읽음. 카드에 나오는 값은 그대로 둠",
+  "verify": "반영할 때: node tools/VibeManager/test/t_batch_view_reads.js(안 513건 표본에서 반영 전 함수와 view 결과가 같음, view 1번의 같은 파일 읽기 최대 1번, 파일을 바꾸면 다음 계산에 나옴, 돌려받은 안을 고쳐도 다음 목록에 섞이지 않음. 읽기 횟수와 소요를 전후로 같이 잼. 반영 전 미측정), node tools/VibeManager/test/t_orch_batch.js, node tools/VibeManager/test/t_orch_wave.js, node tools/VibeManager/test/t_orch_selfcheck.js, node tools/VibeManager/test/run_all.js(지금 309/310). 반영 뒤 확인: 창 다시 로드 뒤 VMO 창을 연 3시간의 host_block.jsonl 합계 초를 지금 값 3,035초와 비교",
+  "rollback": "orch-batch.js, orch-selfcheck.js 를 반영 전 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_batch_view_reads.js"
+  ],
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797258451549,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

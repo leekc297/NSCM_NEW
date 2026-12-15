@@ -1,0 +1,9 @@
+14:26:24 proc=ZT_PPF_FIXED_PERF oid=195154 args={'P_PLAN_CYCLE': 'WEEKLY', 'P_PLAN_START_YYYYMMDD': '20261116', 'P_PLAN_ID': '1470', 'P_MODELING_ID': 'MODELING', 'P_SEQ': '99', 'P_PLAN_TYPE': 'MA', 'P_MASTER_ID': '82::WEEKLY', 'P_DIVISION_ID': '82', 'P_ENGINE_PLAN_ID': 'PERF', 'P_USER_ID': 'PERF1215'} ds0=False module=PERF_PP_BASE1
+14:28:10 elapsed=105.8 out={'O_RETURN': 1.0} gets=4885005 tempwrites=0
+14:28:10   stmt sec=105.78 sql=ggj2zxyk7pga6 plan=1049541443 line=160 gets=4883834 rows=1241853
+14:28:10   stmt sec=0.03 sql=b4kk39hh45x10 plan=1962685298 line=94 gets=1063 rows=1
+14:28:10   stmt sec=0.0 sql=69ysvg5bb6bk9 plan=4056541509 line=59 gets=12 rows=1
+14:28:10   stmt sec=0.0 sql=13skdwnvvutvc plan=2223517580 line=152 gets=60 rows=0
+14:28:12 final rows,hash,qtysum=(1241853, 2665217413925444, -20579769927.59709)
+14:28:16 rollback done
+14:28:16 saved _artifacts/_diagnostics/SCP_FIXED_PERF_20261215\run_PP_BASE1.json

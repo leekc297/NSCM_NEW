@@ -1,0 +1,32 @@
+{
+  "id": "20261214230648_VISION",
+  "at": "2026-12-14T23:06:48+09:00",
+  "ms": 1797257208781,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 vmw 작업 목록 감지기 un 가 엔진 프로세스에서도 목록을 읽어 판정하게 함",
+  "title": "컨설팅: VMW 작업 목록 감지기(U17)가 엔진 프로세스에서도 목록을 읽어 판정하게 함",
+  "evidence": "result.json S13(2026-12-14 22:55) U17: '.vibe/jobs 폴더 17개인데 job-runner.list(30) 0건'. orch-usercheck.js:1086 이 job-runner.list 를 부르는데, job-runner.js:33 의 경로는 확장이 넘긴 api 에서만 나오고 list 는 폴더 읽기 오류를 빈 목록으로 바꿈(207~209). S13 감지기는 엔진 프로세스에서 돎(orch-selfcheck.js:781, 799). 엔진이 경로를 정하는 모듈은 오류 기록, 이벤트, orch-agent, orch-history 뿐임(vmo-engine.js:79~85). 최신 30개 안 작업이 목록에서 빠지는 fail 판정(1095)은 listed 가 null 이라 나올 수 없음",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_joblist_engine.js"
+  ],
+  "before_after": "전: 엔진에서는 목록이 0건이라 '판정 못 함' 경고만 되풀이함. 후: 1) job-runner.js 에 읽기 전용 함수 listIds(vibeDir, limit)를 둠. list 와 같은 기준(최신 limit 개, 그 밖의 running, interrupted, pausing, paused, 기록 깨짐 항목 포함)으로 id 목록만 돌려주고, 작업을 메모리에 올리거나 상태를 바꾸거나 파일을 쓰지 않음. 2) list 도 같은 고르기 기준 함수를 씀. 3) 감지기는 job-runner 가 초기화되지 않았으면 listIds 를 씀. 초기화된 곳은 종전처럼 list 를 씀. emptyList 경고는 listIds 도 0건일 때만 남김",
+  "verify": "반영할 때: node tools/VibeManager/test/t_joblist_engine.js(초기화 없이 폴더 17개를 읽어 경고 0건, 실행 중 작업의 job.json 이 바뀌지 않음, list 와 listIds 의 id 가 같음, 31번째 중단 작업 포함. 반영 전 미측정), node tools/VibeManager/test/t_orch_usercheck.js, node tools/VibeManager/test/t_vmo_engine.js, node tools/VibeManager/test/run_all.js(지금 309/310). 반영 뒤 확인: 다음 자가진단 result.json 에서 키 S13|U17|emptyList 가 지금 1건에서 0건",
+  "rollback": "job-runner.js, orch-usercheck.js 를 반영 전 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_joblist_engine.js"
+  ],
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797258451549,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

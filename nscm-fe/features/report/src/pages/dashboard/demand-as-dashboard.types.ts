@@ -57,11 +57,3 @@ export interface ExcessRow {
   excessEa: string; // Excess (EA)
   excessAmount: string; // Excess 금액 (억원)
 }
-
-// Cover Month 색상(멀티라인) — 알려진 모델코드 색. 미지 코드는 차트가 팔레트로 순환한다.
-export const PRODUCT_COLORS: Record<ProductKey, string> = {
-  P30B: '#2e7d32',
-  'N2.2A': '#d32f2f',
-  P39: '#1565c0',
-  F2: '#7b1fa2',
-};

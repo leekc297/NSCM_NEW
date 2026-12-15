@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:37:14+09:00",
   "ms": 1797050234967,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "t_packs.js 에 provides 에 있는 계약의 null 함수 표본 추가",
   "title": "t_packs.js 에 provides 에 있는 계약의 null 함수 표본 추가",
   "evidence": "t_packs.js 출력의 null 계약 시험은 'F3 null 계약 = 미검증 계약(dbConvert.convert,rules)' 1건임. 2026-12-12 반영 전 코드에서 provides 에 있는 asisParser.parse null 이 세어지지 않았음. t_packs.js 소스는 읽지 않아 F3 표본의 provides 값은 미확인",
@@ -18,12 +18,17 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14 21:14:05",
+      "by": "VMO",
+      "what": "같은 시험 파일 t_packs.js 을 고치는 먼저 올라온 안 20261212132935_SELF 로 합쳐 닫음"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205043631_SELF",
   "kind": "detector",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "supersededBy": "20261212132935_SELF"
 }

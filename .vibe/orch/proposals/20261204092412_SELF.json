@@ -82,6 +82,11 @@
         "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_PK81_RC1.tsv",
         "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/out/BASE_PK81_RC2.tsv"
       ]
+    },
+    {
+      "at": "2026-12-14T16:16:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T16:15:36+09:00"
     }
   ],
   "plain": {
@@ -158,5 +163,7 @@
     "note": "반영할 때 실행 항목 없음(v1 은 VMO 게이트가 판정). 개선안 식에서 2가지를 좁힘: 끝난 것으로 센 항목은 applying 이 아니면 제외, 사용자 중단(closeAsked) 뒤 pending 이고 runItem 이 있는 항목은 제외(runStageNext 가 closeAsked 에서 null 을 돌려줘 닫히지 않음). batch_history.jsonl 의 left 는 orch-roles.js, orch-usercheck.js 가 읽어 id 목록으로 두고 leftSteps 칸을 추가함. 웹뷰 파일 변경 없음",
     "followups": []
   },
-  "snap": "prop_20261204092412_SELF"
+  "snap": "prop_20261204092412_SELF",
+  "effectiveMs": 1797232536249,
+  "effectiveAt": "2026-12-14T16:15:36+09:00"
 }

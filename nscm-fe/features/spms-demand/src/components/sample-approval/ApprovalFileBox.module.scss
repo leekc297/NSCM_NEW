@@ -1,0 +1,70 @@
+// SDM 샘플 품의 공용 [결재의뢰] 첨부 박스 — 테두리 박스(체크 목록 + 요약 줄), 아래 우측 [다운로드][파일추가][파일삭제]
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+}
+
+.listPanel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #c8ccd0;
+  background-color: #fff;
+}
+
+// 그리드 래퍼 — 높이 미지정 column flex: 공용 DataGrid 인라인 style(height:100% / flex:1 1 0% / min-height:0)이
+//   내용 높이로 잡혀 파일 수만큼 늘어난다(세로 스크롤 없음). min-height(헤더 + 3행)는 initialized 에서 행 높이로 계산해 넣는다.
+//   (SDM2050 [1.]/[2.] 그리드와 같은 방식 — wijmo 하네스 실측 2026-10-27)
+// 그리드 자체 테두리는 박스 테두리와 겹치지 않게 지운다
+.gridWrap {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  :global(.wj-flexgrid) {
+    border: 0;
+  }
+}
+
+// 파일 이름 셀 — 확장자 아이콘 + 이름
+.fileName {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+
+  > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// 요약 줄 — 우측 'N 개, 합계 추가됨'
+.summary {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 10px;
+  border-top: 1px solid #e1e4e8;
+  background-color: #fafafa;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+// 'N 개, 합계' — 강조색 굵게
+.total {
+  color: #1a9bb0;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hiddenFile {
+  display: none;
+}

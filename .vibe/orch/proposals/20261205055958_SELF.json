@@ -3,7 +3,7 @@
   "at": "2026-12-05T05:59:58+09:00",
   "ms": 1796417998539,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "묶음 끝 게이트가 관계없는 팩 시험 실패로 이 안을 되돌림",
   "title": "묶음 끝 게이트가 관계없는 팩 시험 실패로 이 안을 되돌림",
   "evidence": "20261205000542_SELF history 00:24:50, 00:44:45 등: 묶음 끝 S2 t_packs.js FAIL 6(asisLang 팩 이름 csharp-winforms 기대 vs powerbuilder 등)으로 이 안의 신규 파일 2개를 되돌림. 같은 안을 00:12부터 05:56까지 18번 반영함",
@@ -19,10 +19,108 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T19:23:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T19:24:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9017, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 19:23:32), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1923"
+    },
+    {
+      "at": "2026-12-14T19:24:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T19:26:17+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 게이트 판정 변경은 20261212134331_SELF(applied, 2026-12-14 19:23:35), t_packs.js 기대값 변경은 20261204230934_SELF(applied)로 이미 들어가 있음. 관련 안을 찾지 못한 실패, 시험이 아닌 실패, 300자에서 잘린 실패 문장은 종전처럼 전부 되돌림(20261212134331_SELF 의 ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-14T19:26:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14T19:26:17+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js tools/VibeManager 의 t_packs.js 결과: 반영 전 미측정(이번 안에서 전체 시험 실행 금지) (run_all.js 전체 시험은 이번 안에서 실행 금지라 묶음 끝 VMO 게이트가 실행함. t_packs.j)"
+    },
+    {
+      "at": "2026-12-14T19:26:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 고친 파일이 없어 반영 전과 반영 뒤 값이 같음(각 1회 측정). node tools/VibeManager/test/t_packs.js tools/VibeManager(2026-12-14 19:24): PASS 28 FAIL 2 → 같은 값. 'PASS R1 팩 powerbuilder(asisLang, 새 팩) selftest 종료 코드 0 0.1s', 'PASS R1 팩 sp-first(devMode, 새 팩) selftest 종료 코드 0 1.7s', 'PASS R1 팩 express-mssql(tobeBe, 새 팩) selft · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T19-24-07_20261205055958SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 0.6851394,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-14T19:35:18+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9023, FAIL 2), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205000542_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261205014838_SELF(다시 세운 20261212134331_SELF)"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797243829795,
+  "autoFp": "3bf297a255",
+  "applyStartMs": 1797243847281,
+  "aiEndMs": 1797243974509,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js tools/VibeManager 의 t_packs.js 결과: 반영 전 미측정(이번 안에서 전체 시험 실행 금지)",
+      "why": "run_all.js 전체 시험은 이번 안에서 실행 금지라 묶음 끝 VMO 게이트가 실행함. t_packs.js 만 단독 실행(2026-12-14 19:24): '결과 PASS 28 FAIL 2'. FAIL 2건은 domain-scm 약어 미등록과 그에 따른 팩 합계 15/16 이며 [반영 전부터 어긋난 항목]과 같음. 개선안 근거의 powerbuilder,",
+      "status": "open",
+      "at": "2026-12-14T19:26:17+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-14T19:26:17+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self1923",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797243977792,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 이번 안에서 실행 금지라 묶음 끝 VMO 게이트가 실행함. t_packs.js 만 단독 실행(2026-12-14 19:24): '결과 PASS 28 FAIL 2'. FAIL 2건은 domain-scm 약어 미등록과 그에 따른 팩 합계 15/16 이며 [반영 전부터 어긋난 항목]과 같음. 개선안 근거의 powerbuilder, sp-first, express-mssql 은 PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "고친 파일이 없어 반영 전과 반영 뒤 값이 같음(각 1회 측정). node tools/VibeManager/test/t_packs.js tools/VibeManager(2026-12-14 19:24): PASS 28 FAIL 2 → 같은 값. 'PASS R1 팩 powerbuilder(asisLang, 새 팩) selftest 종료 코드 0 0.1s', 'PASS R1 팩 sp-first(devMode, 새 팩) selftest 종료 코드 0 1.7s', 'PASS R1 팩 express-mssql(tobeBe, 새 팩) selftest 종료 코드 0 0.1s', 'FAIL R1 팩 15/16(NSCM 7, 새 팩 9)'. node tools/VibeManager/test/t_wave_early_close.js tools/VibeManager(19:25:13~19:25:58): 'PASS ⑧ a.js 만 읽는 시험 실패 = a 안은 대기로 되돌림', 'PASS ⑧ 같은 묶음의 b 안은 반영 완료 유지', 'PASS ⑪ 실패 줄의 팩 이름 = 그 팩 폴더를 고친 안만 고름', 'ALL PASS'. run_all.js 전체는 미실행",
+    "note": "게이트 판정 변경은 20261212134331_SELF(applied, 2026-12-14 19:23:35), t_packs.js 기대값 변경은 20261204230934_SELF(applied)로 이미 들어가 있음. 관련 안을 찾지 못한 실패, 시험이 아닌 실패, 300자에서 잘린 실패 문장은 종전처럼 전부 되돌림(20261212134331_SELF 의 before_after 4번 조건). 20261212134331_SELF 이력에 orch-improve.js 는 창 다시 로드 뒤 적용이라고 적혀 있음. 남은 domain-scm 실패는 대기 중인 20261213164846_SELF(glossary.csv 약어 34종 등록)의 대상이라 새 안을 올리지 않음. 읽지 말라고 한 orch-improve.js, orch-selfcheck.js 는 첫 검색을 tools/VibeManager/*.js 전체로 돌려 몇 줄이 출력됨. 이후 열지 않았고 수정하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261205055958_SELF",
+  "earlyClosed": "2026-12-14T19:26:17+09:00"
 }

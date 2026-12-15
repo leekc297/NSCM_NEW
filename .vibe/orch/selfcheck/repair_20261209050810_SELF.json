@@ -1,0 +1,48 @@
+{
+ "proposal": {
+  "id": "20261209050810_SELF",
+  "title": "MES 등급 S 흐름 G8 게이트 실패(E2E 미실행으로 미검증 728)",
+  "evidence": "%TEMP%/vm_p12_mes_s/vibe/gen/state.json G8 tail 'E2E 미실행(사람 결정) · E2E 행 744 · 미검증 728', gateRule '미검증 0'",
+  "targets": [
+   "tools/Harness/generative/g8_test.js"
+  ],
+  "before_after": "시험 모드(--test-confirm)에서 E2E 미실행 행 때문에 G8 failed → 시험 모드의 E2E 미실행 행 처리 기준을 정해 G8 판정을 정함",
+  "verify": "python -u Doc/vm_multi_project/p12/flow_test.py --only S: 지금 G8 failed(미검증 728) → 기대 G8 done 또는 미실행 사유가 분리된 판정",
+  "sig": "mes 등급 s 흐름 gn 게이트 실패 ene 미실행으로 미검증 n",
+  "check": "FU",
+  "selfKey": "FU|20261209033115_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "resolved_by": "20261209094609_SELF",
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u Doc/vm_multi_project/p12/flow_test.py --only S 실행. 'G8   done     게이트 True 종료 코드 0 8335ms 산출 1 없음 0', 'flow 종료 코드 0', '어긋남 0 · NSCM 쓰기 0 · 10.9초'. 기대(G8 done 또는 미실행 사유가 분리된 판정)와 맞음"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "2026-12-14 16:46(test.json at 2026-12-14T07:46:48Z). 개선안 작성 때 G8 failed(미검증 728, 개선안 evidence 인용) → 이번 실행 G8 done, 게이트 True, 종료 코드 0. 이번에 코드를 고치지 않아 반영 전 값과 반영 뒤 값은 같음. test.json: 화면 6개 중 6개 통과, unverifiedGate 0, e2e.run false, E2E 558행 중 미검증 546. node tools/Harness/generative/g8_test.js --selftest 'ALL PASS 26'.",
+  "note": "고치지 않음. 해결 근거: tools/Harness/generative/g8_test.js:253 이 E2E 행을 뺀 미검증만 추리고 :270, :275 가 그 행만 게이트에 씀. :271, :285 가 E2E 건수와 미실행 사유를 따로 기록. 게이트를 막던 E2E 아닌 미검증 행은 20261209062826_SELF, 20261209080102_SELF, 20261209094609_SELF 가 차례로 처리했고 마지막 안의 기록이 등급 S 남은 행 10 → 0, G8 종료 코드 1 → 0. G8 done 이어도 원장 678행 중 미검증 654행(E2E 546, 수동 검수 102, AS-IS 대조 대상 아님 6)이 남아 있음. verify 실행으로 Doc/vm_multi_project/p12/flow_test.json 이 등급 S 결과만 담아 다시 쓰임(대상 목록 밖, 시험 산출물).",
+  "followups": []
+ },
+ "gate": null,
+ "history": [
+  "18:17:57 VMO 자동(게이트 통과 조건): 승인",
+  "18:19:04 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8546, FAIL 5)(반영 전 시험 결과 재사용, 잰 시각 18:11:28), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self1818",
+  "18:19:09 VMO: 반영 시작",
+  "18:20:41 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: g8_test.js:253 이 E2E 행을 뺀 미검증만 추리고 :270, :274 가 그 행만 게이트에 씀. :271, :285 가 E2E 건수와 미실행 사유를 따로 기록. 게이트를 막던 것은 E2E 아닌 미검증 행이었고 20261209062826_SELF, 20261209080102_SELF, 20261209094609_SELF 가 차례로 처리함. 마지막 안의 기록 = 등급 S 남은 행 10 → 0, G8 종료 코드 1 → 0. G8 done 이어도 원장 678행 중 미검증 654행(E2E 546, 수동 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+  "16:46:20 VMO 자동(게이트 통과 조건): 승인",
+  "16:46:26 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:44:45), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1646",
+  "16:46:29 VMO: 반영 시작",
+  "16:47:20 VMO: 반영 실패. 반영 안 됨: 고치지 않음. 해결 근거: tools/Harness/generative/g8_test.js:253 이 E2E 행을 뺀 미검증만 추리고 :270, :275 가 그 행만 게이트에 씀. :271, :285 가 E2E 건수와 미실행 사유를 따로 기록. 게이트를 막던 E2E 아닌 미검증 행은 20261209062826_SELF, 20261209080102_SELF, · 대상 파일 1개 복원 · 대상 밖 변경 Doc/vm_multi_project/p12/flow_test.json 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209050810_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

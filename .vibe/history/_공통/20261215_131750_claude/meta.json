@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T13:17:50+09:00",
+  "end": "2026-12-15T13:18:07+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "결과 회신 합니다.\n\nOK      실행 계정 SCM_MGR · CURRENT_SCHEMA SCM_MGR · 권한 CREATE PROCEDURE\n\n\nPL/SQL 프로시저가 성공적으로 완료되었습니다.\n\n경과 시간: 00:00:00.024\n> SKIP  PACKAGE BODY PKG_SCP0049 — 3개 구간 이미 반영 · 원문 무변경\n\n\nPL/SQL 프로시저가 성공적으로 완료되었습니다.\n\n경과 시간: 00:00:00.498\n\nOBJECT_NAME                                                                                                                      |~| OBJECT_TYPE             |~| STATUS  |~| LAST_DDL           \n-------------------------------------------------------------------------------------------------------------------------------- |~| ----------------------- |~| ------- |~| -------------------\nPKG_SCP0049                                                                                                                      |~| PACKAGE                 |~| VALID   |~| 2026-11-20 09:39:43\nPKG_SCP0049                                                                                                                      |~| PACKAGE BODY            |~| VALID   |~| 2026-12-15 11:55:31\n\n2개 행이 선택되었습니다. \n\n경과 시간: 00:00:00.030\n\n0개 행이 선택되었습니다. \n\n경과 시간: 00:00:00.029\n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T13-17-50_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

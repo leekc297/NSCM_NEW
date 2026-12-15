@@ -1,0 +1,20 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T18:21:05+09:00",
+  "end": null,
+  "exit": null,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "그리고 로컬에서 조회 시 3초 이내에 ui 에서 조회 되는 지 확인해주세요. 로컬에서 3초 이내에 조회 되도록 먼저 방법 강구한 후에 클라우드 반영하도록 할게요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T18-21-05_claude_wb3.log"
+  ]
+}

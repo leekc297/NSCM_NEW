@@ -79,5 +79,63 @@ const ow = aiWk({ ai: Object.assign({}, api, { checkedAt: Date.now() }) }); chk(
     for (const why of ['로그인 토큰 만료(Claude Code 를 쓰면 갱신)', '사용량 조회 응답 해석 실패']) { d = step({ ok: false, why }); chk(`${why} = 10분`, d === 600000, String(d)); }
   } finally { Date.now = realNow; }
 }
-try { fs.rmSync(vibe, { recursive: true, force: true }); } catch { }
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+// 2026-12-15 개선안 20261213024703_INC: 조회를 worker(offthread)에서 실행. 실제 주소는 부르지 않음(가짜 offthread, 로컬 서버)
+(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const fresh = () => { delete require.cache[require.resolve(path.join(dir, 'claude-usage'))]; const m = require(path.join(dir, 'claude-usage')); m.start(vibe, { timer: false }); return m; };
+  const uf = path.join(vibe, 'orch', 'ai_usage.json'); const val = Object.assign({}, api, { checkedAt: Date.now() });
+  // 조회 1번. on = offthread 켜짐, reply = worker 호출 결과(Error = 거절)
+  const run = async (on, reply) => {
+    fs.rmSync(uf, { force: true }); const m = fresh(); const c = { calls: [], stops: [], once: 0 };
+    const ot = { enabled: () => on, call: (...a) => { c.calls.push(a); return reply instanceof Error ? Promise.reject(reply) : Promise.resolve(reply); }, stop: n => c.stops.push(n) };
+    c.t0 = Date.now(); m.tick0(done => m.fetchAny(done, { ot, once: cb => { c.once++; cb({ ok: true }); } }));
+    await wait(20); c.st = m.apiState(); return c;
+  };
+  let c = await run(true, { ok: true, why: '', retryAfter: 0, value: val });
+  chk('offthread 켜짐 = worker 1번, 메인 fetchOnce 0번', c.calls.length === 1 && c.once === 0, JSON.stringify([c.calls.length, c.once]));
+  chk('worker 호출 인자(usage, fetchJob, .vibe 경로, 600초)', c.calls[0][0] === 'usage' && c.calls[0][1].module === 'claude-usage.js' && c.calls[0][1].fn === 'fetchJob' && c.calls[0][1].args[0] === vibe && c.calls[0][2].timeoutMs === 600000);
+  chk('worker 결과 ok = apiState().last 채워짐, 오류 빔, worker 끝냄', !!c.st.last && c.st.last.weekly.pct === 98 && c.st.err === '' && c.stops.join() === 'usage', c.stops.join());
+  c = await run(false, null); chk('offthread 꺼짐 = fetchOnce 1번, worker 0번', c.once === 1 && c.calls.length === 0);
+  c = await run(true, new Error('worker 종료 code 1')); chk('worker 실패 = fetchOnce 1번, worker 끝냄', c.once === 1 && c.calls.length === 1 && c.stops.join() === 'usage');
+  c = await run(true, { ok: false, why: '사용량 조회 실패: ECONNRESET', retryAfter: 0, value: null });
+  chk('worker 결과 ECONNRESET = 60초 뒤 재시도, 메인 조회 0번', c.once === 0 && c.st.netRetry === 1 && Math.abs(c.st.nextMs - c.t0 - 60000) < 2000 && /ECONNRESET/.test(c.st.err), String(c.st.nextMs - c.t0));
+  c = await run(true, { ok: false, why: '사용량 조회 HTTP 429 (retry-after 1200초)', retryAfter: 1200, value: null });
+  chk('worker 결과 HTTP 429 retry-after 1200초 = 20분', Math.abs(c.st.nextMs - c.t0 - 1200000) < 2000, String(c.st.nextMs - c.t0));
+  { // worker 조회 중에는 다음 조회 시각이 지나도 새 조회를 시작하지 않음
+    fs.rmSync(uf, { force: true }); const m = fresh(); let go = null; let n = 0; const realNow = Date.now;
+    const ot = { enabled: () => true, call: () => new Promise(r => { go = r; }), stop: () => { } };
+    const later = () => { Date.now = () => realNow() + 700000; try { m.tick0(() => { n++; }); } finally { Date.now = realNow; } };
+    m.tick0(done => m.fetchAny(done, { ot })); later(); const held = n; go({ ok: true, value: val }); await wait(20); later();
+    chk('worker 조회 중 = 새 조회 0번, 끝난 뒤 = 1번', held === 0 && n === 1, `${held}/${n}`);
+  }
+  // 재현: 로컬 서버는 이 프로세스, 자식 프로세스는 메인 스레드를 3초 막음. --require 파일이 https.request 를 로컬 서버로 돌림(worker 도 같은 실행 인자를 물려받음)
+  const home = path.join(vibe, 'home'); const TOK = 'fake-token-for-test'; fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.claude', '.credentials.json'), JSON.stringify({ claudeAiOauth: { accessToken: TOK, expiresAt: Date.now() + 3600000 } }));
+  const hits = []; const srv = require('http').createServer((q, s) => { hits.push(q.headers.authorization); s.end(JSON.stringify({ seven_day: { utilization: 41, resets_at: '2026-12-20T00:00:00+00:00' } })); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const pre = path.join(vibe, 'pre.js'); fs.writeFileSync(pre, `const http = require('http'); require('https').request = (o, cb) => http.request(Object.assign({}, o, { host: '127.0.0.1', port: ${srv.address().port} }), cb);`);
+  const child = path.join(vibe, 'child.js'); fs.writeFileSync(child, `
+    const fs = require('fs'); const path = require('path'); const [, , vm, vb, on] = process.argv;
+    const ot = require(path.join(vm, 'offthread')); ot.enable(on === '1'); const U = require(path.join(vm, 'claude-usage')); U.start(vb, { timer: false });
+    (async () => {
+      const t0 = Date.now(); U.tick0(); while (Date.now() - t0 < 3000) { /* 메인 막기 */ }
+      let v = null; try { v = JSON.parse(fs.readFileSync(path.join(vb, 'orch', 'ai_usage.json'), 'utf8')); } catch { /* 응답 없음 */ }
+      for (let i = 0; i < 100 && !U.apiState().last; i++) await new Promise(r => setTimeout(r, 50));
+      const left = Object.keys(ot.status().pools).length;
+      const job = on === '1' ? await ot.call('usage', { module: 'claude-usage.js', fn: 'fetchJob', args: [vb] }) : null; ot.stopAll();
+      console.log('OUT ' + JSON.stringify({ inBlock: v ? v.checkedAt - t0 : -1, last: U.apiState().last, left, job }));
+    })();`);
+  const exec = on => new Promise(res => {
+    fs.rmSync(uf, { force: true });
+    require('child_process').execFile(process.execPath, ['--require', pre, child, dir, vibe, on], { env: Object.assign({}, process.env, { USERPROFILE: home, HOME: home }), timeout: 60000 }, (e, so, se) => {
+      const x = /^OUT (.*)$/m.exec(so || ''); res({ o: x ? JSON.parse(x[1]) : {}, raw: `${so}${se}${e ? e.message : ''}` });
+    });
+  });
+  const w1 = await exec('1'); const w0 = await exec('0'); srv.close();
+  chk('재현: 메인 3초 막힘 중 worker 조회가 응답을 받음', w1.o.inBlock >= 0 && w1.o.inBlock < 3000 && w1.o.last && w1.o.last.weekly.pct === 41 && w1.o.left === 0, w1.o.last ? `${w1.o.inBlock}ms` : w1.raw.slice(0, 600));
+  chk('재현 대조: offthread 꺼짐 = 막힘 중 응답 없음, 풀린 뒤 받음', w0.o.inBlock === -1 && w0.o.last && w0.o.last.weekly.pct === 41, w0.o.last ? String(w0.o.inBlock) : w0.raw.slice(0, 600));
+  chk('worker 결과에 토큰 없음(칸 = ok, retryAfter, value, why)', hits.length === 3 && hits.every(h => h === `Bearer ${TOK}`) && w1.o.job && w1.o.job.ok === true && Object.keys(w1.o.job).sort().join() === 'ok,retryAfter,value,why' && !w1.raw.includes(TOK), String(hits.length));
+})().catch(e => chk('worker 조회 시험 예외 없음', false, e.stack)).finally(() => {
+  try { fs.rmSync(vibe, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+});

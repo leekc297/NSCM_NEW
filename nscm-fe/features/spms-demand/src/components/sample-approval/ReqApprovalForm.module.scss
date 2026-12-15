@@ -1,0 +1,101 @@
+// SDM 샘플 품의 공용 [결재의뢰] 고정 레이아웃 표 (SDM2050 / SDM2060) (SDM2030 SpecConfirmPanel 표 스타일 승계)
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.label,
+.value {
+  border: 1px solid #d9dde1;
+  padding: 2px 6px;
+  height: 26px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label {
+  background-color: #f5f7f9;
+  font-weight: 400;
+  text-align: center;
+  width: 90px;
+}
+
+// 내용 / 결재자 정보 / 통보자 정보 라벨 — 두 줄 표기(설계서 '결재자⏎정보')
+.tallLabel {
+  white-space: pre-line;
+  vertical-align: middle;
+}
+
+.value {
+  text-align: center;
+}
+
+// 입력칸이 있는 셀 — 항상 relative (absolute 입력칸의 기준). 편집 때만 붙이면 입력칸이 화면 전체로 늘어나 클릭을 삼킨다
+.inputCell {
+  position: relative;
+  padding: 0;
+}
+
+// 편집 가능 상태 — 그리드 편집색 표준
+.editable {
+  background-color: #fff8cd;
+}
+
+// 그리드 편집색 표준 (foundation $wj-editable-cell), 셀 꽉 채움
+.editInput {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 2px 6px;
+  border: 0;
+  background-color: #fff8cd;
+  font: inherit;
+  text-align: left;
+
+  &:disabled {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+// 내용 — 여러 줄 (설계서 템플릿 8줄)
+.contentCell {
+  height: 160px;
+  white-space: normal;
+}
+
+.contentInput {
+  resize: none;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+// 결재자/통보자 그리드 칸 — 그리드가 칸을 채운다 (자체 스크롤)
+.gridCell {
+  padding: 4px;
+  white-space: normal;
+}
+
+.gridBox {
+  height: 120px;
+  min-height: 0;
+}
+
+.userGrid {
+  width: 100%;
+  height: 100%;
+}
+
+// ===== 첨부파일 행 — ApprovalFileBox(체크 목록 + [다운로드][파일추가][파일삭제])가 칸을 채운다 =====
+.attachCell {
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+}

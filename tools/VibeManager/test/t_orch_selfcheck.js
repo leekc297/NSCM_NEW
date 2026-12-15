@@ -180,7 +180,18 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
       wp(Object.assign({}, P46, { status: 'applied' })); r8u = await sc.run(['S8'], '시험 형제 안 반영'); ku = mine(r8u.checks.S8.items.map(i => i.key));
       chk('S8: 20261202092746_INC applied = 종전대로 2건(744, 745)', ku.sort().join() === 'S8|20261202092744_INC,S8|20261202092745_INC', JSON.stringify(ku));
       wp(P46); wp(Object.assign({}, P45, { recurSig: { rules: [SIG] } })); r8u = await sc.run(['S8'], '시험 재발 서명'); const it45 = r8u.checks.S8.items.filter(i => /^S8\|2026120209274[456]_INC$/.test(i.key));
-      chk('S8: recurSig 있는 745 = 서명 건수(효력 07:11 뒤 072239 1건) · 서명 없는 744 = 형제 pending 이라 0건', it45.length === 1 && it45[0].key === 'S8|20261202092745_INC' && /같은 사건 1건/.test(it45[0].what) && /20261204_072239_R12_ALL/.test(it45[0].detail), JSON.stringify(it45));
+      chk('S8: recurSig 있는 745 = 효력 07:11 뒤 1건, 기준 구간 2건이라 0건 · 서명 없는 744 = 형제 pending 이라 0건', it45.length === 0 && (r8u.checks.S8.info || {}).bySig === 1, JSON.stringify([it45, r8u.checks.S8.info]));
+      wp(Object.assign({}, P45, { recurSig: { rules: [SIG] }, effectiveMs: Date.parse('2026-12-04T07:00:00+09:00') })); r8u = await sc.run(['S8'], '시험 재발 서명 기준 초과'); const it45b = r8u.checks.S8.items.filter(i => /^S8\|2026120209274[456]_INC$/.test(i.key));
+      chk('S8: recurSig 있는 745 = 효력 07:00 뒤 2건, 기준 구간 1건이라 항목 1건, detail 에 두 건수', it45b.length === 1 && it45b[0].key === 'S8|20261202092745_INC' && it45b[0].level === 'fail' && /같은 사건 2건/.test(it45b[0].what) && /효력 뒤 2건, 기준 1건 /.test(it45b[0].detail) && /20261204_072239_R12_ALL/.test(it45b[0].detail), JSON.stringify(it45b));
+      // 개선안 20261212213929_INC: 이벤트 서명 selfcheck.autoapply. 사건 20261212_212916_R12_ALL 값(효력 뒤 12건, 기준 구간 22건)은 재발 아님
+      { const evF = path.join(vibeDir, 'orch', 'events.jsonl'); const ev0 = fs.existsSync(evF) ? fs.readFileSync(evF) : null; const H = 3600000; const tA = Date.now() - 2 * H; const AID = '20261210202522_INC';
+        const PA = { id: AID, status: 'applied', incident: SRC, needsReload: false, appliedMs: tA, title: '반영 실패 원인 분류', targets: ['tools/VibeManager/orch-usercheck.js'], recurSig: { events: [{ type: 'selfcheck.autoapply' }] }, history: [{ at: new Date(tA).toISOString(), what: '반영 완료' }] }; wp(PA);
+        const s8ev = async (after, before, first) => { const L = []; const add = (type, ms) => L.push(JSON.stringify({ type, ms, at: new Date(ms).toISOString() })); if (first) add('vm.start', tA - 5 * H); for (let i = 0; i < before; i++) add('selfcheck.autoapply', tA - H + i * 60000); for (let i = 0; i < after; i++) add('selfcheck.autoapply', tA + 60000 + i * 60000);
+          fs.writeFileSync(evF, L.join(NL) + NL); return (await sc.run(['S8'], '시험 이벤트 서명')).checks.S8.items.filter(i => i.key === `S8|${AID}`); };
+        let ia = await s8ev(12, 22, true); chk('S8: selfcheck.autoapply 효력 뒤 12건, 기준 구간 22건 = 0건', ia.length === 0, JSON.stringify(ia));
+        ia = await s8ev(23, 22, true); chk('S8: selfcheck.autoapply 효력 뒤 23건, 기준 구간 22건 = 실패 항목 1건', ia.length === 1 && ia[0].level === 'fail' && /효력 뒤 23건, 기준 22건 /.test(ia[0].detail), JSON.stringify(ia));
+        ia = await s8ev(12, 0, false); chk('S8: 이벤트 기록이 기준 구간보다 늦게 시작 = 경고 항목 1건, 기준 건수 미확인', ia.length === 1 && ia[0].level === 'warn' && /기준 건수 미확인/.test(ia[0].detail), JSON.stringify(ia));
+        if (ev0) fs.writeFileSync(evF, ev0); else fs.rmSync(evF, { force: true }); fs.rmSync(path.join(pd, AID + '.json'), { force: true }); }
       for (const id of [P44.id, P45.id, P46.id]) fs.rmSync(path.join(pd, id + '.json'), { force: true }); for (const id of [SRC, ...AG]) fs.rmSync(path.join(id8, id + '.json'), { force: true }); }
     setCfg({ selfSettleSec: 0 }); }
   // 2026-11-20 개선안 VISION_3: 자동 동기화 조건(S1 · S2 통과, S4 통과)이 맞으면 동기화를 먼저 하고 S3 를 다시 잰 뒤 사건을 연결한다
@@ -294,6 +305,35 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
     const a3 = await go(false, 'ok');
     chk('S2 편집 (3) 수정 시각 그대로 = 재실행 없음, S2|t_e.js 유지, editedDuringRun 없음', a3.k === 'S2|t_e.js' && a3.n.length === 1 && a3.e === undefined, JSON.stringify([a3.k, a3.n, a3.e]));
     try { fs.rmSync(r6, { recursive: true, force: true }); } catch { } }
+  // 개선안 20261204202519_SELF: 자가진단 지시문 2번째 줄 = skillNote(P()). 선언 없으면 기본 문구, project.json skills.steps 선언이 있으면 끝 문장 추가
+  { const base = require(path.join(dir, 'orch-agent')).SKILL_NOTE; const r7 = fs.mkdtempSync(path.join(os.tmpdir(), 'self7-')); const p7 = { root: r7, vibeDir: path.join(r7, '.vibe') };
+    sc.init({ paths: () => p7, timer: false, autoSync: false, inventory: false, incidents: false, docStyle: false }); const l2 = () => sc.diagPrompt({ proposalMaxPerDiag: 5 }, 'x.json').split('\n')[1];
+    const d0 = l2(); fs.mkdirSync(path.join(r7, 'vibe')); fs.writeFileSync(path.join(r7, 'vibe', 'project.json'), JSON.stringify({ skills: { steps: { 'vmo-diagnose': ['my-diag'] } } })); const d1 = l2();
+    chk('자가진단 지시문 스킬: 선언 없음 = 기본 문구', d0 === base, d0.slice(-40));
+    chk('자가진단 지시문 스킬: vmo-diagnose 선언 = 끝 문장에 my-diag', d1.startsWith(base) && d1.length > base.length && d1.includes('my-diag'), d1.slice(-60));
+    try { fs.rmSync(r7, { recursive: true, force: true }); } catch { } }
+  // 개선안 20261213160613_INC: 복사할 파일이 부르는 함수가 설치본 모듈에 없으면 그 모듈을 먼저 같이 복사
+  { const r8 = fs.mkdtempSync(path.join(os.tmpdir(), 'self8-')); const v8 = path.join(r8, 'tools', 'VibeManager'); const i8 = path.join(r8, 'installed');
+    sc.init({ paths: () => ({ root: r8, vibeDir: path.join(r8, '.vibe'), extDir: i8 }), timer: false, autoSync: false, inventory: false, incidents: false, docStyle: false });
+    const two = (f, a, b) => { mk(path.join(v8, f), a + NL); mk(path.join(i8, f), b + NL); }; const call = f => { try { return String(require(path.join(i8, f)).go()); } catch (e) { return `오류 ${e.message}`; } };
+    const logOf = () => JSON.parse(fs.readFileSync(path.join(r8, '.vibe', 'orch', 'selfcheck', 'sync_log.jsonl'), 'utf8').trim().split(NL).pop());
+    two('orch-propstate.js', "const base = require('./orch-base'); const isParked = p => base.yes(p); module.exports = { stateOf: p => ({ a: 1, p }), isParked };", 'module.exports = { stateOf: p => ({ a: 1, p }) };');
+    two('orch-base.js', 'module.exports.yes = p => !!p;', 'module.exports.no = 1;'); two('orch-other.js', 'module.exports = { n: 2, gone: 1 };', 'module.exports = { n: 1 };');
+    two('orch-usercheck.js', "const ps = require('./orch-propstate'); const ot = require('./orch-other'); /* ot.gone 은 주석 */ module.exports = { go: () => `${ps.isParked(1)} ${ot.n} ot.gone` };", 'module.exports = { go: () => 0 };');
+    const s8 = sc.syncInstalled('시험', 'dep8', ['orch-usercheck.js']); const c8 = call('orch-usercheck.js'); const l8 = logOf();
+    chk('12-13 입력: 빠진 함수의 모듈을 먼저 복사(되풀이 포함), 주석과 글 안 이름은 세지 않음', s8.ok && s8.copied.join() === 'orch-base.js,orch-propstate.js,orch-usercheck.js', JSON.stringify(s8.copied));
+    chk('12-13 입력: 복사 뒤 호출 오류 0건', c8 === 'true 1 ot.gone', c8);
+    chk('sync_log deps 에 파일과 이름', JSON.stringify((l8.deps || []).map(x => [x.file, x.names.join()])) === '[["orch-base.js","yes"],["orch-propstate.js","isParked"]]', JSON.stringify(l8.deps));
+    two('vibe-ctx.js', 'function harnessFileOf() { return 7; } module.exports = { cfg: 1, harnessFileOf };', 'module.exports = { cfg: 1 };'); two('orch-ladder.js', "module.exports = { go: () => require('./vibe-ctx').harnessFileOf() };", 'module.exports = { go: () => 0 };');
+    const s9 = sc.syncInstalled('시험', 'dep9', ['orch-ladder.js']); const c9 = call('orch-ladder.js');
+    chk('12-03 입력: harnessFileOf 를 부르는 파일 복사 = vibe-ctx.js 먼저, 호출 오류 0건', s9.copied.join() === 'vibe-ctx.js,orch-ladder.js' && c9 === '7', JSON.stringify([s9.copied, c9]));
+    two('dyn.js', 'const o = { z: () => 1 }; module.exports = o;', 'module.exports = {};'); two('usedyn.js', "const d = require('./dyn'); module.exports = { go: () => d.z() };", 'module.exports = {};');
+    const s10 = sc.syncInstalled('시험', 'dep10', ['usedyn.js']);
+    chk('exports 를 정적으로 못 읽음 = 미확인 기록, 넘겨받은 파일만 복사', s10.copied.join() === 'usedyn.js' && JSON.stringify(logOf().depsUnknown) === '["usedyn.js: dyn.js"]', JSON.stringify([s10.copied, logOf().depsUnknown]));
+    two('brk.js', 'module.exports = { q: 1 }; function (', 'module.exports = {};'); two('usebrk.js', "const b = require('./brk'); module.exports = { go: () => b.q };", 'module.exports = { go: () => 0 };');
+    const s11 = sc.syncInstalled('시험', 'dep11', ['usebrk.js']);
+    chk('같이 복사할 모듈에 구문 오류 = 둘 다 복사하지 않고 사유 기록', !s11.copied.length && s11.fail.length === 2 && call('usebrk.js') === '0', JSON.stringify(s11.fail));
+    try { fs.rmSync(r8, { recursive: true, force: true }); } catch { } }
   sc.dispose(); watch.dispose(); st.dispose(); await new Promise(x => setTimeout(x, 100)); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

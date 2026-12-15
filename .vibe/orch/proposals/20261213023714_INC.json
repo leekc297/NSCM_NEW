@@ -3,7 +3,7 @@
   "at": "2026-12-13T02:37:14+09:00",
   "ms": 1797097034774,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "토큰 낭비 점검이 반영 세션의 안 id 를 개선안 본문에서 읽게 고침 n번째 사건 근거",
   "title": "토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(4번째 사건 근거)",
   "evidence": "사건 20261213_021828_R12_ALL: 세션 404616a2, 82af51c6, a170c539, c291cd68, f851acdb, ff67ced1 의 본문 id 는 5종인데 propOf 는 모두 20261205142214_INC. 5개는 '- 앞선 반영 <id>: 바뀐 파일' 줄, c291cd68 은 '- <id> <제목>' 줄의 id 를 집음. 2026-12-13 02:36:24 측정 반영 세션 174개 중 124개 id 가 다름, 안 1개당 최대 세션 수 지금 방식 19개, 본문 id 방식 2개, 본문 id 없는 세션 0개",
@@ -34,6 +34,37 @@
       "at": "2026-12-14T09:59:15+09:00",
       "by": "VMO",
       "what": "같은 파일, 비슷한 문제를 incident 이(가) 다시 올림(제목 겹침 0.89). 새 안 대신 이 안에 붙임: 토큰 낭비 점검이 반영 세션의 안 id 를 [개선안] 본문에서 읽게 고침(사건 20261214_095356_R12_ALL 근거 추가) · 근거 20261213023714_INC, 20261212120851_INC 와 원인, 대상이 같음. 사건 20261214_095356_R12_ALL: 세션 0b4857bf, 1d85d8b5, 259fb7f6, 882c1787, b24e9588, e37e93d1 의 본문 id 는 20261211092841_SELF, 20261210045513_SELF, 20261210180620_SELF, 20261209074721_SELF, 20261211092839_SELF, 20261212041416_SELF 인데 orch-tokwatch.js:46"
+    },
+    {
+      "at": "2026-12-15T01:07:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T01:07:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9231, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 01:06:26), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0107"
+    },
+    {
+      "at": "2026-12-15T01:07:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T01:11:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9232, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-15T01:11:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전(2026-12-15 01:08:12) → 반영 뒤(01:08:24). t_tokwatch.js: ALL PASS(해당 표본 없음) → ALL PASS(새 표본 1건 포함). 세션 6개 본문 id: 5종 → 5종. 최대 세션 수: 3 → 3(사건 때 종전 방식 19). doc_style.py orch-tokwatch.js --quiet: 위반 0 → 위반 0. node --check t_tokwatch.js: 출력 없음(오류 없음). run_all.js 는 미실행(VMO 게이트에서 실행) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-15T01-07-31_claude_orch.log",
+      "sec": 68,
+      "costUsd": 0.7180216,
+      "files": [
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
     }
   ],
   "recurSig": {
@@ -49,7 +80,59 @@
     "events": []
   },
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797264434471,
+  "autoFp": "2ea356ea77",
+  "testsChecked": true,
+  "applyStartMs": 1797264451627,
+  "aiEndMs": 1797264519406,
+  "verifyJudge": {
+    "at": "2026-12-15T01:08:42+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9232, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self0107",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797264695941,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tokwatch.js: 편집 전 ALL PASS('- <id> <제목>' 표본 없음) → 편집 뒤 ALL PASS. 새 줄 'PASS propOf: 앞에 - <id> <제목> 줄이 있어도 [개선안] 본문 id 20261210192343_SELF'. '- 앞선 반영 <id>: 바뀐 파일' 표본은 20261212120851_INC 가 넣은 T1 시험 2건으로 이미 있음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "세션 6개 summarize: 404616a2=20261204030538_SELF, 82af51c6=20261209073902_INC, a170c539=20261211080113_INC, c291cd68=20261210192343_SELF, f851acdb=20261209073902_INC, ff67ced1=20261210031714_SELF. 본문 id 5종. 편집 전후 같음(앞선 안이 코드를 먼저 반영함)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "sessions(24시간) 재측정 2026-12-15 01:08:24: prop 있는 세션 138개, id 129개, 안 1개당 최대 3개(20261209131957_SELF). 안 작성 때 종전 방식 19개, 기준 tokRepeatMax 4 이하. 안에 적힌 2개와 다른 것은 24시간 창이 바뀐 값임"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_tokwatch.js"
+    ],
+    "verify_result": "반영 전(2026-12-15 01:08:12) → 반영 뒤(01:08:24). t_tokwatch.js: ALL PASS(해당 표본 없음) → ALL PASS(새 표본 1건 포함). 세션 6개 본문 id: 5종 → 5종. 최대 세션 수: 3 → 3(사건 때 종전 방식 19). doc_style.py orch-tokwatch.js --quiet: 위반 0 → 위반 0. node --check t_tokwatch.js: 출력 없음(오류 없음). run_all.js 는 미실행(VMO 게이트에서 실행)",
+    "note": "propOf 코드 변경은 앞선 안 20261212120851_INC 로 이미 들어가 있어(orch-tokwatch.js:45-52) 고치지 않음. 남은 부분인 '- <id> <제목>' 줄 모양 시험 표본만 추가함. 측정용 임시 파일 C:/Users/LG/AppData/Local/Temp/tw_measure.js 가 저장소 밖에 남아 있음",
+    "followups": []
+  },
+  "snap": "prop_20261213023714_INC"
 }

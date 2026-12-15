@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T15:57:22+09:00",
+  "end": "2026-12-15T16:42:26+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "1. 조회 시 2건이 나가고, 2건의 조회는 동일 항목이 2번 발생된 것이 아니라, 다른 2개의 조회를 각각 호출한 것 입니다. \n3. 적용해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T15-57-22_claude_wb3.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

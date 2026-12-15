@@ -1,0 +1,151 @@
+/* 높이 px 고정 — 이 팝업에서만 CustomDialog 리사이즈 핸들 숨김 (AuthManagementPopup 동일) */
+:global(.MuiPaper-root):has(.wrapper) :global([class*='resizeHandler']) {
+  display: none;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--gray-50, #f7f8fa);
+  border: 1px solid var(--gray-200, #e4e7ec);
+}
+
+.userSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  > span {
+    font-weight: 600;
+  }
+}
+
+// 조직도 | 목록 | 결재방법·이동 | 결재선 정보
+.workspace {
+  display: grid;
+  grid-template-columns: 240px 300px 90px 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.orgTreePanel {
+  overflow: auto;
+  border: 1px solid var(--gray-200, #e4e7ec);
+}
+
+.orgTree {
+  height: 100%;
+  overflow: auto;
+}
+
+.gridPanel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.transferColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.methodBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.methodTitle {
+  font-weight: 600;
+}
+
+.methodOption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  input {
+    margin: 0;
+  }
+}
+
+.transferButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.linePanel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lineSelectRow,
+.lineNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rowLabel {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// CustomDropdown 루트 래퍼가 display:contents 라 className 으로 본체에 직접 준다
+.lineCombo {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+
+.hint {
+  font-size: 12px;
+  color: #2e9cb2;
+}
+
+.lineGrid {
+  flex: 1;
+  min-height: 160px;
+}
+
+.buttonWrapper {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: end;
+  gap: 4px;
+  margin-top: 5px;
+}

@@ -1,0 +1,49 @@
+{
+ "proposal": {
+  "id": "20261209011626_SELF",
+  "title": "도메인 팩 scm, mes 에 pack.json 없음",
+  "evidence": "domain_check.js tools/packs/domain/scm → errors ['pack.json 없음']. --selftest INFO '저장소 도메인 팩 0개(없음)'. listDomainPacks 는 pack.json 있는 폴더만 찾음(domain_check.js listDomainPacks)",
+  "targets": [
+   "tools/packs/domain/scm/pack.json",
+   "tools/packs/domain/mes/pack.json"
+  ],
+  "before_after": "pack.json 없음, --all 대상 0개 → axis domain, name domain-scm/domain-mes, provides domainPack 인 pack.json 추가, --all 대상 2개",
+  "verify": "node tools/packs/domain/_lib/domain_check.js --all: 지금 RESULT packs 0 → 기대 packs 2, 금지어 0건",
+  "sig": "도메인 팩 scm mes 에 pack.json 없음",
+  "check": "FU",
+  "selfKey": "FU|20261208230510_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "resolved_by": "20261209010106_SELF, 20261209004406_SELF",
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/packs/domain/_lib/domain_check.js --all → RESULT {\"packs\":2,\"pass\":1,\"fail\":1}, 두 팩 counts.forbid 0. --forbid → RESULT {\"packs\":2,\"words\":18,\"hits\":0}. 기대값 packs 2, 금지어 0건과 같음. --all 종료 코드는 1(domain-scm 약어 미등록 39건, 반영 전부터 있던 항목)"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "2026-12-14 16:45 이후 실행. 개선안 작성 때 packs 0 → 이번 실행 packs 2(파일을 고치지 않아 편집 전후 값이 같음). --all 출력: domain-mes ok true, errors 0건 / domain-scm ok false, errors 39건(glossary.csv abbr 미등록), 'pack.json 없음' 0건 / RESULT {\"packs\":2,\"pass\":1,\"fail\":1}. --forbid 출력: RESULT {\"packs\":2,\"words\":18,\"hits\":0}",
+  "note": "앞선 반영 2건으로 해결됨. 근거: tools/packs/domain/scm/pack.json:3,4,10(name domain-scm, axis domain, provides domainPack), tools/packs/domain/mes/pack.json:2,3,12-13(name domain-mes, axis domain, provides domainPack). 남은 domain-scm 약어 오류 39건은 대상 밖이며 대기 개선안 20261213164846_SELF 가 glossary.csv 를 다루므로 followups 에 올리지 않음",
+  "followups": []
+ },
+ "gate": null,
+ "history": [
+  "16:42:08 VMO 자동(게이트 통과 조건): 승인",
+  "16:45:14 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8509, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1642",
+  "16:45:20 VMO: 반영 시작",
+  "16:46:15 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 앞선 반영 2건이 나눠 해결함. scm = 20261209010106_SELF(tools/packs/domain/scm/pack.json:3 name domain-scm, :4 axis domain, :10 provides domainPack, :58 proposal). mes = 20261209004406_SELF(tools/packs/domain/mes/pack.json:2 name domain-mes, :3 axis domain, :12-13 provides domainPack, :9 proposal). orch · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+  "16:41:35 VMO 자동(게이트 통과 조건): 승인",
+  "16:44:48 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: pkg/SSP0060_PERF_CLOUD_20261214_V3), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1641",
+  "16:44:55 VMO: 반영 시작",
+  "16:45:28 VMO: 반영 실패. 반영 안 됨: 앞선 반영 2건으로 해결됨. 근거: tools/packs/domain/scm/pack.json:3,4,10(name domain-scm, axis domain, provides domainPack), tools/packs/domain/mes/pack.json:2,3,12-13(name domain-mes, axis domain, provides domain · 대상 파일 2개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209011626_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

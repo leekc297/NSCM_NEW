@@ -1,0 +1,78 @@
+-- 99_ROLLBACK (2026-12-15 13:50 · 20_PKG_PKG_SCP0049_DS2 되돌림. 문제 있을 때만 실행)
+-- SOURCE-FRESH: SCM_MGR 화면 SCP0049 PACKAGE BODY PKG_SCP0049 (DB=ZIOUI1 SERVER_HOST=localhost LAST_DDL=2026-12-15 13:37:36) FETCHED=2026-12-15 13:35:10
+/* 결과 조회문 첫 줄을 변경 전 SELECT XA.DIVISION_ID 로 되돌림. 앞 변경 [E20261215-SCP0049ITEMJOIN] 3구간은 그대로 둠
+ * 이번 변경 표시가 없으면 SKIP. 실행 계정 = SCM_MGR (전체 F5 · 반복 실행 안전)
+ */
+SET DEFINE OFF
+SET SERVEROUTPUT ON SIZE UNLIMITED
+DECLARE
+    v_raw   CLOB;
+    v_src   CLOB;
+    v_new   CLOB;
+    v_cnt   PLS_INTEGER;
+    v_pos   PLS_INTEGER;
+    v_st    VARCHAR2(30);
+    v_err   PLS_INTEGER;
+    c_old   CONSTANT VARCHAR2(4000) := q'~V_MEXEC := V_MEXEC || q'[
+SELECT XA.DIVISION_ID
+~';
+    c_new   CONSTANT VARCHAR2(4000) := q'~V_MEXEC := V_MEXEC || q'[
+SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID
+~';
+    FUNCTION cnt(c CLOB, t VARCHAR2) RETURN PLS_INTEGER IS
+        n PLS_INTEGER := 0; p PLS_INTEGER := 1;
+    BEGIN
+        LOOP
+            p := DBMS_LOB.INSTR(c, t, p);
+            EXIT WHEN NVL(p, 0) = 0;
+            n := n + 1; p := p + LENGTH(t);
+        END LOOP;
+        RETURN n;
+    END;
+BEGIN
+    IF SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') <> 'SCM_MGR' THEN
+        RAISE_APPLICATION_ERROR(-20980, '실행 계정 ' || SYS_CONTEXT('USERENV', 'SESSION_USER') || ' / CURRENT_SCHEMA ' || SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') || ' 가 SCM_MGR 아님. 변경 전에 멈춤');
+    END IF;
+    DBMS_LOB.CREATETEMPORARY(v_raw, TRUE);
+    FOR r IN (SELECT TEXT FROM ALL_SOURCE WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SCP0049' AND TYPE = 'PACKAGE BODY' ORDER BY LINE) LOOP
+        DBMS_LOB.WRITEAPPEND(v_raw, LENGTH(r.TEXT), r.TEXT);
+    END LOOP;
+    IF NVL(DBMS_LOB.GETLENGTH(v_raw), 0) = 0 THEN
+        RAISE_APPLICATION_ERROR(-20010, '중단. 클라우드에 PACKAGE BODY PKG_SCP0049 없음. 원문 무변경');
+    END IF;
+    v_src := REPLACE(v_raw, CHR(13) || CHR(10), CHR(10));
+    IF cnt(v_src, '[E20261215-SCP0049DS2]') = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('> SKIP  PACKAGE BODY PKG_SCP0049. 이번 변경 없음. 원문 무변경');
+        RETURN;
+    END IF;
+    v_cnt := cnt(v_src, c_new);
+    IF v_cnt <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20011, '중단. 되돌릴 문구 ' || v_cnt || '건(1 기대). 원문 무변경');
+    END IF;
+    v_pos := DBMS_LOB.INSTR(v_src, c_new);
+    v_new := SUBSTR(v_src, 1, v_pos - 1) || c_old || SUBSTR(v_src, v_pos + LENGTH(c_new));
+    IF cnt(v_new, '[E20261215-SCP0049DS2]') <> 0 OR DBMS_LOB.GETLENGTH(v_new) <> DBMS_LOB.GETLENGTH(v_src) - (107) THEN
+        RAISE_APPLICATION_ERROR(-20012, '중단. 되돌림 조립 확인 실패. 원문 무변경');
+    END IF;
+    BEGIN
+        EXECUTE IMMEDIATE 'CREATE OR REPLACE ' || v_new;
+    EXCEPTION WHEN OTHERS THEN
+        NULL;   -- 컴파일 오류 동반 생성도 예외로 옴. 아래 STATUS 검사에서 판정하고 원문 복원
+    END;
+    SELECT STATUS INTO v_st FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' AND OBJECT_TYPE = 'PACKAGE BODY';
+    SELECT COUNT(*) INTO v_err FROM ALL_ERRORS WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SCP0049' AND TYPE = 'PACKAGE BODY';
+    IF v_st <> 'VALID' OR v_err > 0 THEN
+        FOR e IN (SELECT LINE, POSITION, TEXT FROM ALL_ERRORS WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SCP0049' AND TYPE = 'PACKAGE BODY' ORDER BY SEQUENCE FETCH FIRST 10 ROWS ONLY) LOOP
+            DBMS_OUTPUT.PUT_LINE('  ERR L' || e.LINE || ':' || e.POSITION || ' ' || e.TEXT);
+        END LOOP;
+        EXECUTE IMMEDIATE 'CREATE OR REPLACE ' || v_raw;
+        RAISE_APPLICATION_ERROR(-20013, 'PACKAGE BODY PKG_SCP0049 컴파일 실패(' || v_st || ', 오류 ' || v_err || '). 원문 복원함');
+    END IF;
+    DBMS_OUTPUT.PUT_LINE('> ROLLBACK PACKAGE BODY PKG_SCP0049 · ' || v_st || ' · ' || TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS'));
+END;
+/
+
+/* 확인. VALID, 오류 0 */
+SELECT OBJECT_NAME, OBJECT_TYPE, STATUS, TO_CHAR(LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI:SS') AS LAST_DDL
+  FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' ORDER BY OBJECT_TYPE;
+SELECT TYPE, LINE, POSITION, TEXT FROM ALL_ERRORS WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SCP0049' ORDER BY TYPE, SEQUENCE;

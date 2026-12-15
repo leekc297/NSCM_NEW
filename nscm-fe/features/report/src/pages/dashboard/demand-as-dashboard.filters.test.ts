@@ -9,7 +9,7 @@ describe('demand-as-dashboard.filters', () => {
   });
 
   test('buildBaseFilters: searchParams → proc 요청 키(camel). baseMonth(YYYYMMDD CODE)는 그대로 yyyymmdd', () => {
-    expect(buildBaseFilters({ baseMonth: '20261116', bizType: '전체', oem: '전체' })).toEqual({
+    expect(buildBaseFilters({ div: '81', baseMonth: '20261116', bizType: '전체', oem: '전체' })).toEqual({
       divisionId: '81',
       yyyymmdd: '20261116',
       bizType: 'ALL',

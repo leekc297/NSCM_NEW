@@ -3,7 +3,7 @@
   "at": "2026-12-09T13:44:34+09:00",
   "ms": 1796791474281,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사본 tools/harness/vibe_ctx.py 순환 import 원인 확인",
   "title": "사본 tools/Harness/vibe_ctx.py 순환 import 원인 확인",
   "evidence": "t_unv_gate.js 실패: VibeCore\\tools\\Harness\\vibe_ctx.py:44 'partially initialized module vibe_ctx has no attribute project_root (circular import)'. t_ops_struct.js, t_vm_intro.js 'RuntimeError: vibe_ctx project_root() 실패'",
@@ -18,10 +18,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T17:42:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T17:42:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 17:20:24), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1742"
+    },
+    {
+      "at": "2026-12-14T17:42:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T17:47:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14T17:47:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-14. 사본 %TEMP%/p9_rehearsal(12-09 15:14 패치 상태)에서 세 시험을 node 로 실행. 반영 전 17:43: t_unv_gate 종료 코드 0 ALL PASS, t_ops_struct 종료 코드 0 ALL PASS, t_vm_intro 종료 코드 1 FAIL 4줄(rule.tobe 없음). 반영 뒤 17:44(VibeCore 복제본에 패치된 vm_intro.py 를 넣음): 3건 모두 종료 코드 0, ALL PASS. 원인 재현 17:45: 12:53 판 자기 import 3줄을 되살리면  · 변경 19개 파일 · 대상 목록 밖 변경 16개: _artifacts/_diagnostics/SSP0046_PERF_20261214G/12_po.py, _artifacts/_diagnostics/SSP0046_PERF_20261214G/46_fg.py, _artifacts/_diagnostics/SSP0046_PERF_20261214G/49_where.py, _artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81TEAM_RC1.tsv, _artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81TEAM_RC2.tsv, _artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81_RC1.tsv",
+      "log": ".vibe\\logs\\2026-12-14T17-42-15_claude_orch.log",
+      "sec": 182,
+      "costUsd": 1.6346164,
+      "files": [
+        "Doc/vm_multi_project/p9/patches/README_refs_patches.md",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/manual/docs/vm_intro.py.diff",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/12_po.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/46_fg.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/49_where.py",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81TEAM_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81TEAM_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_CE82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_PK81SITE_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_PK81SITE_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_PK81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_PK81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_PK82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/out/ASIS_PK82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0046_PERF_20261214G/run/meas.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209131953_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209131514_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797237722238,
+  "autoFp": "1f1d0a2b30",
+  "applyStartMs": 1797237735012,
+  "aiEndMs": 1797237916968,
+  "verifyJudge": {
+    "at": "2026-12-14T17:45:19+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과"
+  },
+  "selfTag": "20261214_self1742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797238079276,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/docs.diff",
+      "Doc/vm_multi_project/p9/patches/manual/docs/vm_intro.py.diff",
+      "Doc/vm_multi_project/p9/patches/README_refs_patches.md"
+    ],
+    "verify_result": "2026-12-14. 사본 %TEMP%/p9_rehearsal(12-09 15:14 패치 상태)에서 세 시험을 node 로 실행. 반영 전 17:43: t_unv_gate 종료 코드 0 ALL PASS, t_ops_struct 종료 코드 0 ALL PASS, t_vm_intro 종료 코드 1 FAIL 4줄(rule.tobe 없음). 반영 뒤 17:44(VibeCore 복제본에 패치된 vm_intro.py 를 넣음): 3건 모두 종료 코드 0, ALL PASS. 원인 재현 17:45: 12:53 판 자기 import 3줄을 되살리면 3건 모두 'partially initialized module vibe_ctx ... circular import' 와 RuntimeError 로 종료 코드 1. 새 vm_intro.py 절은 저장소 원문에 git apply 종료 코드 0, py_compile 통과. verify_patches.py 는 종료 코드 1 → 1 이고 출력 차이는 임시 폴더 이름과 소요 초뿐임(docs 묶음 적용 검사 0 → 0). doc_style.py README 위반 0.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "VMO 게이트 판정 항목. 참고로 세 시험만 사본에서 실행해 3건 ALL PASS. 사본 전체 run_all 은 실행하지 않음"
+      }
+    ],
+    "note": "순환 import 자체는 20261209132118_SELF(생성기 RESOLVER_SELF)가 이미 해결해 vibe_ctx.py 패치는 고치지 않음. 이번 변경은 t_vm_intro 에 남은 실패 원인인 vm_intro.py 98줄 경로임. 대기 안 20261213205458_SELF 와 변경 내용이 같아 그 안은 already_applied 대상임. vibemanager, harness, e2e, packs 묶음이 지금 소스에 적용되지 않는 것은 반영 전부터 있던 상태임. harness, e2e 는 20261213194612_SELF, vibemanager 는 20261213191857_SELF 대상이고 packs 담당 안은 미확인. 리허설 사본 원본은 고치지 않았고 시험용 복제본은 지움. 되돌리기: docs.diff 와 README_refs_patches.md 는 VMO 백업으로 복원, manual/docs 폴더 삭제.",
+    "followups": []
+  },
+  "snap": "prop_20261209134434_SELF"
 }

@@ -1,0 +1,159 @@
+rows 496
+('2g77kwzau1dvz', 2)
+2g77kwzau1dvz 2
+SQL_ID  2g77kwzau1dvz, child number 2
+-------------------------------------
+SELECT IA.SEQ , IA.DIVISION_ID , IA.CUSTOMER , IA.FROM_SITE_CODE , 
+IA.FROM_CITY , IA.TO_SITE_CODE , IA.TO_CITY , IA.INCOTERMS , 
+IA.SAFETY_STOCK , IA.TRANSPORT_MODE , IA.ITEM_ID , IA.NICK_NAME , 
+IA.FROM_YYYYMMDD , IA.TO_YYYYMMDD , IA.PRIORITY , IA.BOD_ITEM_VALID , 
+IA.BOD_VALID , IA.ROUTE_VALID , IA.ROUTE_ID , IA.DAYS_MON , IA.DAYS_TUE 
+, IA.DAYS_WED , IA.DAYS_THU , IA.DAYS_FRI , IA.DAYS_SAT , IA.DAYS_SUN , 
+IA.LEAD_TIME , IA.CREATED_BY , IA.CREATION_DATE , IA.LAST_UPDATED_BY , 
+IA.LAST_UPDATE_DATE , IA.BOD_ID , IA.ORG_FROM_YYYYMMDD , 
+IA.ORG_TO_YYYYMMDD , IA.MERGE_DATE , CAST(NULL AS VARCHAR2(1000 CHAR)) 
+AS Y , IA.COMPANY_ID FROM (SELECT /*+ LEADING(B XH XD C XF XG XB XA) 
+USE_HASH(XH XD C XF XG XB XA) SWAP_JOIN_INPUTS(XD) SWAP_JOIN_INPUTS(C) 
+SWAP_JOIN_INPUTS(XF) SWAP_JOIN_INPUTS(XG) SWAP_JOIN_INPUTS(XB) 
+SWAP_JOIN_INPUTS(XA) NO_MERGE(XA) NO_MERGE(XB) NO_MERGE(XD) 
+NO_MERGE(XF) NO_MERGE(XG) NO_MERGE(XH) NO_EXPAND 
+OPT_PARAM('optimizer_index_cost_adj' 10000) */ XH.SEQ , XH.DIVISION_ID 
+, NVL(XF.E
+ 
+Plan hash value: 1001419294
+ 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                     | Name                         | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                              |                              |      1 |        |    496 |00:00:01.43 |   45818 |       |       |          |
+|   1 |  SORT ORDER BY                                |                              |      1 |     21 |    496 |00:00:01.43 |   45818 |   214K|   214K|  190K (0)|
+|*  2 |   FILTER                                      |                              |      1 |        |    496 |00:00:01.43 |   45818 |       |       |          |
+|*  3 |    HASH JOIN RIGHT OUTER                      |                              |      1 |    100K|    496 |00:00:01.43 |   45818 |  1376K|  1376K| 1418K (0)|
+|   4 |     VIEW                                      |                              |      1 |   3099 |   3017 |00:00:00.01 |      54 |       |       |          |
+|   5 |      HASH UNIQUE                              |                              |      1 |   3099 |   3017 |00:00:00.01 |      54 |  1063K|  1063K| 1583K (0)|
+|   6 |       INDEX FAST FULL SCAN                    | IDX_SCM_MST_SITE_N1          |      1 |   3099 |   3099 |00:00:00.01 |      54 |       |       |          |
+|*  7 |     HASH JOIN RIGHT OUTER                     |                              |      1 |   3245 |    496 |00:00:01.43 |   45764 |  1423K|  1423K| 1397K (0)|
+|   8 |      VIEW                                     |                              |      1 |   3020 |   3017 |00:00:00.01 |      72 |       |       |          |
+|   9 |       HASH GROUP BY                           |                              |      1 |   3020 |   3017 |00:00:00.01 |      72 |  1187K|  1055K| 2671K (0)|
+|  10 |        TABLE ACCESS FULL                      | SCM_MST_SITE                 |      1 |   3099 |   3099 |00:00:00.01 |      72 |       |       |          |
+|* 11 |      HASH JOIN RIGHT OUTER                    |                              |      1 |    107 |    496 |00:00:01.43 |   45692 |  1281K|  1281K| 1502K (0)|
+|  12 |       VIEW                                    |                              |      1 |   3099 |   3099 |00:00:00.01 |      54 |       |       |          |
+|  13 |        HASH UNIQUE                            |                              |      1 |   3099 |   3099 |00:00:00.01 |      54 |  1035K|  1035K| 1471K (0)|
+|  14 |         INDEX FAST FULL SCAN                  | IDX_SCM_MST_SITE_N1          |      1 |   3099 |   3099 |00:00:00.01 |      54 |       |       |          |
+|* 15 |       HASH JOIN RIGHT OUTER                   |                              |      1 |     10 |    496 |00:00:01.43 |   45638 |  1298K|  1298K| 1502K (0)|
+|  16 |        VIEW                                   |                              |      1 |   3099 |   3099 |00:00:00.01 |      77 |       |       |          |
+|  17 |         HASH UNIQUE                           |                              |      1 |   3099 |   3099 |00:00:00.01 |      77 |  1027K|  1027K| 1535K (0)|
+|  18 |          INDEX FAST FULL SCAN                 | IDX04_SCM_MST_SITE           |      1 |   3099 |   3099 |00:00:00.01 |      77 |       |       |          |
+|* 19 |        HASH JOIN RIGHT OUTER                  |                              |      1 |      1 |    496 |00:00:01.42 |   45561 |  1562K|  1562K| 1841K (0)|
+|  20 |         TABLE ACCESS FULL                     | SCP_MST_DISTRIBUTION_ROUTE   |      1 |   8076 |   8078 |00:00:00.01 |     194 |       |       |          |
+|* 21 |         HASH JOIN RIGHT OUTER                 |                              |      1 |      1 |    496 |00:00:01.42 |   45367 |  2146K|  2146K| 2206K (0)|
+|  22 |          VIEW                                 |                              |      1 |  16744 |  16465 |00:00:00.14 |    7418 |       |       |          |
+|  23 |           HASH UNIQUE                         |                              |      1 |  16744 |  16465 |00:00:00.14 |    7418 |  2052K|  1824K| 1965K (0)|
+|  24 |            VIEW                               | SCP_MST_BOD_N_V              |      1 |  16744 |  16465 |00:00:00.14 |    7418 |       |       |          |
+|  25 |             HASH UNIQUE                       |                              |      1 |  16744 |  16465 |00:00:00.14 |    7418 |  5912K|  1993K| 5286K (0)|
+|  26 |              UNION-ALL                        |                              |      1 |  16744 |  16465 |00:00:00.11 |    7418 |       |       |          |
+|  27 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|  28 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|  29 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|  30 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|  31 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|  32 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|  33 |               FAST DUAL                       |                              |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+|* 34 |               HASH JOIN                       |                              |      1 |  15904 |  16121 |00:00:00.04 |    3546 |  1810K|  1207K| 2911K (0)|
+|  35 |                TABLE ACCESS FULL              | SCP_MST_DISTRIBUTION_ROUTE   |      1 |   8076 |   8078 |00:00:00.01 |     194 |       |       |          |
+|* 36 |                HASH JOIN                      |                              |      1 |  15904 |  16124 |00:00:00.03 |    3352 |  1423K|  1423K| 1701K (0)|
+|  37 |                 INDEX FAST FULL SCAN          | PK_SCM_MST_SITE              |      1 |   3099 |   3099 |00:00:00.01 |      32 |       |       |          |
+|* 38 |                 HASH JOIN RIGHT OUTER         |                              |      1 |  15904 |  16177 |00:00:00.02 |    3320 |  1922K|  1922K| 1198K (0)|
+|* 39 |                  TABLE ACCESS FULL            | SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |     13 |     16 |00:00:00.01 |    1440 |       |       |          |
+|* 40 |                  HASH JOIN RIGHT OUTER        |                              |      1 |  15904 |  16177 |00:00:00.02 |    1880 |  1922K|  1922K| 1202K (0)|
+|* 41 |                   TABLE ACCESS FULL           | SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |     13 |     16 |00:00:00.01 |    1440 |       |       |          |
+|* 42 |                   HASH JOIN                   |                              |      1 |  15904 |  16177 |00:00:00.01 |     440 |  1236K|  1236K| 1405K (0)|
+|* 43 |                    TABLE ACCESS FULL          | SCM_MST_SITE                 |      1 |   2981 |   2981 |00:00:00.01 |      72 |       |       |          |
+|  44 |                    TABLE ACCESS FULL          | SCP_MST_BOD                  |      1 |  16536 |  16536 |00:00:00.01 |     368 |       |       |          |
+|  45 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|  46 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|  47 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|  48 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|  49 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|  50 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|  51 |               FAST DUAL                       |                              |      2 |      1 |      2 |00:00:00.01 |       0 |       |       |          |
+|* 52 |               HASH JOIN                       |                              |      1 |    840 |    344 |00:00:00.02 |    3872 |   886K|   886K| 1391K (0)|
+|  53 |                NESTED LOOPS                   |                              |      1 |    840 |    344 |00:00:00.01 |    3678 |       |       |          |
+|* 54 |                 HASH JOIN RIGHT OUTER         |                              |      1 |    840 |    347 |00:00:00.01 |    3320 |  1922K|  1922K| 1199K (0)|
+|* 55 |                  TABLE ACCESS FULL            | SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |     13 |     16 |00:00:00.01 |    1440 |       |       |          |
+|* 56 |                  HASH JOIN RIGHT OUTER        |                              |      1 |    840 |    347 |00:00:00.01 |    1880 |  1922K|  1922K| 1188K (0)|
+|* 57 |                   TABLE ACCESS FULL           | SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |     13 |     16 |00:00:00.01 |    1440 |       |       |          |
+|* 58 |                   HASH JOIN                   |                              |      1 |    840 |    347 |00:00:00.01 |     440 |  1423K|  1423K| 1699K (0)|
+|* 59 |                    TABLE ACCESS FULL          | SCM_MST_SITE                 |      1 |    112 |    112 |00:00:00.01 |      72 |       |       |          |
+|  60 |                    TABLE ACCESS FULL          | SCP_MST_BOD                  |      1 |  16536 |  16536 |00:00:00.01 |     368 |       |       |          |
+|* 61 |                 INDEX UNIQUE SCAN             | PK_SCM_MST_SITE              |    347 |      1 |    344 |00:00:00.01 |     358 |       |       |          |
+|  62 |                TABLE ACCESS FULL              | SCP_MST_DISTRIBUTION_ROUTE   |      1 |   8076 |   8078 |00:00:00.01 |     194 |       |       |          |
+|* 63 |          HASH JOIN                            |                              |      1 |      1 |    496 |00:00:01.28 |   37949 |  2357K|  1398K| 2876K (0)|
+|  64 |           TABLE ACCESS FULL                   | SCP_MST_BOD                  |      1 |  16536 |  16536 |00:00:00.01 |     368 |       |       |          |
+|  65 |           VIEW                                |                              |      1 |      1 |    496 |00:00:01.28 |   37581 |       |       |          |
+|* 66 |            FILTER                             |                              |      1 |        |    496 |00:00:01.28 |   37581 |       |       |          |
+|* 67 |             FILTER                            |                              |      1 |        |    313K|00:00:01.01 |   37581 |       |       |          |
+|* 68 |              COLLECTION ITERATOR PICKLER FETCH|                              |      9 |      1 |      8 |00:00:00.01 |       0 |       |       |          |
+|* 69 |              HASH JOIN RIGHT OUTER            |                              |      1 |    201 |    337K|00:00:00.98 |   37581 |  1686K|  1686K| 2892K (0)|
+|  70 |               VIEW                            |                              |      1 |   9266 |   9250 |00:00:00.86 |   32971 |       |       |          |
+|  71 |                HASH GROUP BY                  |                              |      1 |   9266 |   9250 |00:00:00.86 |   32971 |  3023K|  1008K| 5077K (0)|
+|  72 |                 VIEW                          |                              |      1 |  58969 |  12492 |00:00:00.86 |   32971 |       |       |          |
+|  73 |                  HASH GROUP BY                |                              |      1 |  58969 |  12492 |00:00:00.85 |   32971 |  4012K|  1004K| 5215K (0)|
+|  74 |                   VIEW                        | VM_NWVW_2                    |      1 |   1152K|  21218 |00:00:00.84 |   32971 |       |       |          |
+|  75 |                    HASH GROUP BY              |                              |      1 |   1152K|  21218 |00:00:00.84 |   32971 |  3721K|  1124K|   43M (0)|
+|* 76 |                     HASH JOIN RIGHT OUTER     |                              |      1 |   1152K|    971K|00:00:00.64 |   32971 |  1449K|  1449K| 1665K (0)|
+|* 77 |                      TABLE ACCESS FULL        | SCM_ITEM_CLASS_M             |      1 |    330 |    330 |00:00:00.01 |      44 |       |       |          |
+|* 78 |                      HASH JOIN                |                              |      1 |   1152K|    971K|00:00:00.46 |   32927 |    25M|  3332K|   31M (0)|
+|  79 |                       INDEX FAST FULL SCAN    | IX01_SCP_MST_BOD_ITEM        |      1 |    337K|    337K|00:00:00.02 |    1380 |       |       |          |
+|  80 |                       TABLE ACCESS FULL       | SCM_ITEM_M                   |      1 |    801K|    801K|00:00:00.15 |   31547 |       |       |          |
+|* 81 |               TABLE ACCESS FULL               | SCP_MST_BOD_ITEM             |      1 |  20111 |    337K|00:00:00.05 |    4610 |       |       |          |
+|* 82 |             COLLECTION ITERATOR PICKLER FETCH |                              |      8 |      1 |      8 |00:00:00.01 |       0 |       |       |          |
+|* 83 |             COLLECTION ITERATOR PICKLER FETCH |                              |    213K|      1 |    395 |00:00:00.17 |       0 |       |       |          |
+|* 84 |    COLLECTION ITERATOR PICKLER FETCH          |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 85 |    COLLECTION ITERATOR PICKLER FETCH          |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 86 |    COLLECTION ITERATOR PICKLER FETCH          |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 87 |    COLLECTION ITERATOR PICKLER FETCH          |                              |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(((:B9='N' OR  IS NOT NULL) AND (:B8='N' OR  IS NOT NULL) AND (:B7='N' OR  IS NOT NULL) AND (:B6='N' OR  IS NOT NULL)))
+   3 - access("XA"."SITE_KEY"=UPPER("B"."TO_SITE"))
+   7 - access("XB"."SITE_KEY"=UPPER("B"."FROM_SITE"))
+  11 - access("XH"."DIVISION_ID"="XG"."DIVISION_ID" AND "XG"."SITE_KEY"=UPPER("B"."FROM_SITE"))
+  15 - access("XH"."DIVISION_ID"="XF"."DIVISION_ID" AND "XF"."SITE_KEY"=UPPER("B"."TO_SITE"))
+  19 - access("B"."ROUTE_ID"="C"."ROUTE_ID")
+  21 - access("B"."DIVISION_ID"="XD"."DIVISION_ID" AND "B"."BOD_ID"="XD"."BOD_ID")
+  34 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+  36 - access("B"."DIVISION_ID"="FS"."DIVISION_ID" AND "B"."FROM_SITE"="FS"."SCM_SITE_ID")
+  38 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1")
+  39 - filter(("LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y'))
+  40 - access("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1")
+  41 - filter(("LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y'))
+  42 - access("B"."DIVISION_ID"="S"."DIVISION_ID" AND "B"."TO_SITE"="S"."SCM_SITE_ID")
+  43 - filter("S"."SITE_TYPE"='SALES')
+  52 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+  54 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1")
+  55 - filter(("LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y'))
+  56 - access("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1")
+  57 - filter(("LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y'))
+  58 - access("B"."TO_SITE"="S"."SCM_SITE_ID")
+  59 - filter("S"."SITE_TYPE"='PLANT')
+  61 - access("B"."DIVISION_ID"="FS"."DIVISION_ID" AND "B"."FROM_SITE"="FS"."SCM_SITE_ID")
+  63 - access("XH"."BOD_ID"="B"."BOD_ID")
+  66 - filter(((:B4='N' OR  IS NOT NULL) AND  IS NOT NULL))
+  67 - filter(("XC"."EXC_YN" IS NULL AND (:B14 IS NULL OR UPPER(NVL("XC"."NICK_NAME",'-')) LIKE '%'||:B14||'%')))
+  68 - filter(VALUE(KOKBF$)=:B1)
+  69 - access("A"."ITEM_ID"="XC"."ITEM_ID")
+  76 - access("SA"."ITEM_CLASS"="SB"."CLASS_ID")
+  77 - filter("SB"."USE_FLAG"='Y')
+  78 - access("SA"."ITEM_ID"="SD"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("SD"."ITEM_ID",1,12))
+  81 - filter((:B3 IS NULL OR UPPER("A"."VALID_YN")=:B3))
+  82 - filter(VALUE(KOKBF$)=:B1)
+  83 - filter((UPPER(:B1) LIKE '%'||VALUE(KOKBF$)||'%' OR UPPER(:B2) LIKE '%'||VALUE(KOKBF$)||'%'))
+  84 - filter(VALUE(KOKBF$)=UPPER(:B1))
+  85 - filter(VALUE(KOKBF$)=UPPER(:B1))
+  86 - filter(VALUE(KOKBF$)=UPPER(:B1))
+  87 - filter(VALUE(KOKBF$)=UPPER(:B1))
+ 

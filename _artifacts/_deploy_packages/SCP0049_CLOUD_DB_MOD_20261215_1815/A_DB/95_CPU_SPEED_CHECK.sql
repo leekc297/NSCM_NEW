@@ -1,0 +1,86 @@
+-- UI_속도점검_SCP0049_20261215_1815_12차 (코어 1개 연산 속도 비교: 같은 일을 클라우드와 사내에서 몇 초에 끝내는지)
+-- ==============================================================================================================
+-- 목적 : 같은 실행 계획 문장이 클라우드에서 사내보다 1.5~8배 오래 걸리는 원인이 코어 1개 속도인지 확인. 읽기 전용, DB 변경 없음
+--   [B1] PL/SQL 숫자 계산 반복 20,000,000번 3회. 표를 읽지 않음
+--   [B2] SQL 중복 제거(해시) 2,000,000행 3회. 메모리 안 계산만 함, 표를 읽지 않음
+--   [B3] SQL 정렬 1,000,000행 3회
+--   각 줄에 걸린 초와 CPU 초를 적음. CPU 초가 걸린 초보다 작으면 CPU 순서를 기다린 시간이 있음
+-- 실행 : SQL Developer F5 또는 SQL*Plus @파일(SCM_MGR). 2~3분 걸림
+-- 결과 : 실행 폴더의 UI_SCP0049_20261215_1815_RESULT.log 파일 1개를 회신
+-- ==============================================================================================================
+
+SET DEFINE OFF
+SET ECHO OFF
+SET FEEDBACK ON
+SET TIMING ON
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 32767
+SET PAGESIZE 50000
+SET TAB OFF
+SET TRIMSPOOL ON
+SET SQLBLANKLINES ON
+SET AUTOCOMMIT OFF
+WHENEVER SQLERROR CONTINUE
+SPOOL UI_SCP0049_20261215_1815_RESULT.log APPEND
+PROMPT
+PROMPT ===== START UI_SCP0049_20261215_1815
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+
+PROMPT
+PROMPT ===== [B0] 실행 위치
+DECLARE
+    V_I NUMBER; V_H VARCHAR2(200); V_N VARCHAR2(100); V_C NUMBER; V_L NUMBER;
+BEGIN
+    SELECT INSTANCE_NUMBER, HOST_NAME, INSTANCE_NAME INTO V_I, V_H, V_N FROM V$INSTANCE;
+    SELECT MAX(CASE WHEN STAT_NAME = 'NUM_CPUS' THEN VALUE END), MAX(CASE WHEN STAT_NAME = 'LOAD' THEN VALUE END) INTO V_C, V_L FROM V$OSSTAT WHERE STAT_NAME IN ('NUM_CPUS', 'LOAD');
+    DBMS_OUTPUT.PUT_LINE('[B0] INST ' || V_I || ' ' || V_N || ' HOST ' || V_H || ' CPU수 ' || V_C || ' LOAD ' || ROUND(V_L, 1) || ' 시각 ' || TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS'));
+EXCEPTION
+    WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[B0] 오류 ' || SQLERRM);
+END;
+/
+PROMPT ===== END [B0]
+
+PROMPT
+PROMPT ===== [B1][B2][B3] 연산 속도 3회씩
+DECLARE
+    T0 NUMBER; C0 NUMBER; T1 NUMBER; C1 NUMBER;
+    X  NUMBER;
+    S  PLS_INTEGER;
+    PROCEDURE OUT(P_TAG VARCHAR2, P_K PLS_INTEGER) IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(P_TAG || ' ' || P_K || '회 걸린 초 = ' || TO_CHAR((T1 - T0) / 100, 'FM9990.00')
+            || ' , CPU 초 = ' || TO_CHAR((C1 - C0) / 100, 'FM9990.00')
+            || ' , CPU 순서 기다린 초 = ' || TO_CHAR(GREATEST((T1 - T0) - (C1 - C0), 0) / 100, 'FM9990.00'));
+    END;
+BEGIN
+    FOR K IN 1 .. 3 LOOP
+        T0 := DBMS_UTILITY.GET_TIME; C0 := DBMS_UTILITY.GET_CPU_TIME;
+        S := 0;
+        FOR I IN 1 .. 20000000 LOOP
+            S := MOD(S + I * 7, 1000003);
+        END LOOP;
+        T1 := DBMS_UTILITY.GET_TIME; C1 := DBMS_UTILITY.GET_CPU_TIME;
+        OUT('[B1] PL/SQL 계산 20,000,000번', K);
+    END LOOP;
+    FOR K IN 1 .. 3 LOOP
+        T0 := DBMS_UTILITY.GET_TIME; C0 := DBMS_UTILITY.GET_CPU_TIME;
+        SELECT /*+ NO_MERGE(V) */ COUNT(*) INTO X
+          FROM (SELECT DISTINCT MOD(LEVEL * 7, 1000003) AS K1, MOD(LEVEL, 977) AS K2 FROM DUAL CONNECT BY LEVEL <= 2000000) V;
+        T1 := DBMS_UTILITY.GET_TIME; C1 := DBMS_UTILITY.GET_CPU_TIME;
+        OUT('[B2] SQL 중복 제거 2,000,000행', K);
+    END LOOP;
+    FOR K IN 1 .. 3 LOOP
+        T0 := DBMS_UTILITY.GET_TIME; C0 := DBMS_UTILITY.GET_CPU_TIME;
+        SELECT MAX(RN) INTO X
+          FROM (SELECT ROW_NUMBER() OVER (ORDER BY MOD(LEVEL * 7919, 1000003), LEVEL) AS RN FROM DUAL CONNECT BY LEVEL <= 1000000);
+        T1 := DBMS_UTILITY.GET_TIME; C1 := DBMS_UTILITY.GET_CPU_TIME;
+        OUT('[B3] SQL 정렬 1,000,000행', K);
+    END LOOP;
+EXCEPTION
+    WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[B] 오류 ' || SQLERRM);
+END;
+/
+PROMPT ===== END [B1][B2][B3]
+PROMPT
+PROMPT ===== END UI_SCP0049_20261215_1815
+SPOOL OFF

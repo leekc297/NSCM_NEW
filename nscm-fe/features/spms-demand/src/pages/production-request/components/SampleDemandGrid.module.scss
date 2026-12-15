@@ -12,3 +12,12 @@
     }
   }
 }
+
+.gubunCell {
+  background-color: #ffffff !important;
+}
+
+
+// 모달 컬럼(생산코드/PIC)의 팝업 아이콘은 여기 없다 — admin 메타가 'FPModal' 이면 공용
+//   formatEditableColumns 가 'wj-cell-popup' 을 붙이고 @foundation _grid.scss 가 그린다
+//   (메타 = sdm2010/sql/01_SDM2010_demand_modal_columns.sql).

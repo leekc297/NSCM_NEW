@@ -1,0 +1,169 @@
+SQL_ID  9cb3x1qf1vza2, child number 0
+-------------------------------------
+/* TAG_a0 */ SELECT DISTINCT A.DIVISION_ID, A.COMPANY_ID, A.SITE_ID, 
+A.SITE_NAME, A.PLANT_ID, A.OPERATION_GROUP_ID, A.OPERATION_GROUP_NAME, 
+A.FACTORY_ID, A.FACTORY_NAME      , A.OPERATION_ID, A.OPERATION_NAME, 
+A.LINE_ID, A.LINE_NAME, A.ELECTRODE_TYPE, C.NICK_NAME, B.ITEM_ID, 
+TRUNC(NVL(B.LANE_QTY, 0)), B.PRIORITY, C.ITEM_CLASS, A.PLANT_TYPE, 
+A.WORK_CENTER_ID      , CASE WHEN TRIM(S.WORK_CENTER) IS NULL THEN NULL 
+ELSE 'Y' END   FROM GT_SCP0049_STD A      , ( SELECT /*+ NO_MERGE 
+FULL(IB) */ DISTINCT IB.COMPANY_ID, IB.DIVISION_ID, IB.SITE_ID, 
+IB.PLANT_ID, IB.FACTORY_ID, IB.LINE_ID, IB.OPERATION_ID, 
+IB.ELECTRODE_TYPE, IB.ITEM_ID, IB.LANE_QTY, IB.PRIORITY FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN IB  WHERE EXISTS ( SELECT 1 FROM 
+GT_SCP0049_STD IA WHERE IA.DIVISION_ID = IB.DIVISION_ID AND IA.SITE_ID 
+= IB.SITE_ID AND IA.PLANT_ID = IB.PLANT_ID    AND IA.FACTORY_ID = 
+IB.FACTORY_ID AND IA.LINE_ID = IB.LINE_ID AND IA.OPERATION_ID = 
+IB.OPERATION_ID AND UPPER(IA.ELECTRODE_TYPE) = UPPER(IB.ELECTRODE_TYPE) 
+)
+ 
+Plan hash value: 612165939
+ 
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                     | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT              |                                  |      1 |        |   3365 |00:00:00.24 |   19333 |       |       |          |
+|   1 |  HASH UNIQUE                  |                                  |      1 |      1 |   3365 |00:00:00.24 |   19333 |  1304K|  1044K| 1562K (0)|
+|   2 |   NESTED LOOPS OUTER          |                                  |      1 |      1 |   3391 |00:00:00.23 |   19333 |       |       |          |
+|*  3 |    HASH JOIN OUTER            |                                  |      1 |      1 |   3391 |00:00:00.23 |    9158 |  1291K|  1087K| 1509K (0)|
+|*  4 |     HASH JOIN                 |                                  |      1 |      1 |   3376 |00:00:00.22 |    9151 |  1145K|  1145K| 1618K (0)|
+|   5 |      VIEW                     |                                  |      1 |      1 |   3376 |00:00:00.22 |    9139 |       |       |          |
+|   6 |       HASH UNIQUE             |                                  |      1 |      1 |   3376 |00:00:00.22 |    9139 |  1081K|  1081K| 1561K (0)|
+|*  7 |        HASH JOIN SEMI         |                                  |      1 |    253 |  39916 |00:00:00.21 |    9139 |    54M|  5054K|   67M (0)|
+|*  8 |         TABLE ACCESS FULL     | SCM_ITEM_LINE_ASSIGN_M           |      1 |  25263 |    465K|00:00:00.09 |    9127 |       |       |          |
+|   9 |         TABLE ACCESS FULL     | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      12 |       |       |          |
+|  10 |      TABLE ACCESS FULL        | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      12 |       |       |          |
+|  11 |     INDEX FAST FULL SCAN      | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |      1 |      1 |    327 |00:00:00.01 |       7 |       |       |          |
+|* 12 |    TABLE ACCESS BY INDEX ROWID| SCM_ITEM_M                       |   3391 |      1 |   3391 |00:00:00.01 |   10175 |       |       |          |
+|* 13 |     INDEX UNIQUE SCAN         | PK_SCM_ITEM_M                    |   3391 |      1 |   3391 |00:00:00.01 |    6784 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("A"."PLANT_ID"="S"."PLANT_ID" AND "A"."FACTORY_ID"="S"."BUILNO" AND "A"."LINE_ID"="S"."LINE_ID" AND 
+              "A"."OPERATION_ID"="S"."OPERATION_ID" AND "A"."WORK_CENTER_ID"="S"."WORK_CENTER" AND "B"."ITEM_ID"="S"."ITEM_ID")
+   4 - access("A"."DIVISION_ID"="B"."DIVISION_ID" AND "A"."SITE_ID"="B"."SITE_ID" AND "A"."PLANT_ID"="B"."PLANT_ID" AND 
+              "A"."FACTORY_ID"="B"."FACTORY_ID" AND "A"."LINE_ID"="B"."LINE_ID" AND "A"."OPERATION_ID"="B"."OPERATION_ID" AND 
+              UPPER("A"."ELECTRODE_TYPE")=UPPER("B"."ELECTRODE_TYPE"))
+   7 - access("IA"."DIVISION_ID"="IB"."DIVISION_ID" AND "IA"."SITE_ID"="IB"."SITE_ID" AND "IA"."PLANT_ID"="IB"."PLANT_ID" AND 
+              "IA"."FACTORY_ID"="IB"."FACTORY_ID" AND "IA"."LINE_ID"="IB"."LINE_ID" AND "IA"."OPERATION_ID"="IB"."OPERATION_ID" AND 
+              UPPER("IA"."ELECTRODE_TYPE")=UPPER("IB"."ELECTRODE_TYPE"))
+   8 - filter(("IB"."MONTH">='202612' AND SUBSTR("IB"."MONTH",1,4)<='2027'))
+  12 - filter("C"."ACTIVE_FLAG"='Y')
+  13 - access("B"."ITEM_ID"="C"."ITEM_ID" AND "B"."COMPANY_ID"="C"."COMPANY_ID" AND "B"."DIVISION_ID"="C"."DIVISION_ID" AND 
+              "B"."SITE_ID"="C"."SITE_ID")
+ 
+SQL_ID  9cb3x1qf1vza2, child number 1
+-------------------------------------
+/* TAG_a0 */ SELECT DISTINCT A.DIVISION_ID, A.COMPANY_ID, A.SITE_ID, 
+A.SITE_NAME, A.PLANT_ID, A.OPERATION_GROUP_ID, A.OPERATION_GROUP_NAME, 
+A.FACTORY_ID, A.FACTORY_NAME      , A.OPERATION_ID, A.OPERATION_NAME, 
+A.LINE_ID, A.LINE_NAME, A.ELECTRODE_TYPE, C.NICK_NAME, B.ITEM_ID, 
+TRUNC(NVL(B.LANE_QTY, 0)), B.PRIORITY, C.ITEM_CLASS, A.PLANT_TYPE, 
+A.WORK_CENTER_ID      , CASE WHEN TRIM(S.WORK_CENTER) IS NULL THEN NULL 
+ELSE 'Y' END   FROM GT_SCP0049_STD A      , ( SELECT /*+ NO_MERGE 
+FULL(IB) */ DISTINCT IB.COMPANY_ID, IB.DIVISION_ID, IB.SITE_ID, 
+IB.PLANT_ID, IB.FACTORY_ID, IB.LINE_ID, IB.OPERATION_ID, 
+IB.ELECTRODE_TYPE, IB.ITEM_ID, IB.LANE_QTY, IB.PRIORITY FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN IB  WHERE EXISTS ( SELECT 1 FROM 
+GT_SCP0049_STD IA WHERE IA.DIVISION_ID = IB.DIVISION_ID AND IA.SITE_ID 
+= IB.SITE_ID AND IA.PLANT_ID = IB.PLANT_ID    AND IA.FACTORY_ID = 
+IB.FACTORY_ID AND IA.LINE_ID = IB.LINE_ID AND IA.OPERATION_ID = 
+IB.OPERATION_ID AND UPPER(IA.ELECTRODE_TYPE) = UPPER(IB.ELECTRODE_TYPE) 
+)
+ 
+Plan hash value: 2067215746
+ 
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                     | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT              |                                  |      1 |        |    567 |00:00:00.14 |   10851 |       |       |          |
+|   1 |  HASH UNIQUE                  |                                  |      1 |      1 |    567 |00:00:00.14 |   10851 |   777K|   777K| 1485K (0)|
+|   2 |   NESTED LOOPS OUTER          |                                  |      1 |      1 |    567 |00:00:00.14 |   10851 |       |       |          |
+|*  3 |    HASH JOIN OUTER            |                                  |      1 |      1 |    567 |00:00:00.14 |    9148 |   809K|   809K| 1340K (0)|
+|*  4 |     HASH JOIN                 |                                  |      1 |      1 |    567 |00:00:00.14 |    9141 |   974K|   974K| 1308K (0)|
+|   5 |      VIEW                     |                                  |      1 |   3376 |    567 |00:00:00.14 |    9134 |       |       |          |
+|   6 |       HASH UNIQUE             |                                  |      1 |   3376 |    567 |00:00:00.14 |    9134 |   901K|   901K| 1494K (0)|
+|*  7 |        HASH JOIN              |                                  |      1 |     82 |   5449 |00:00:00.14 |    9134 |  1123K|  1123K| 1307K (0)|
+|   8 |         SORT UNIQUE           |                                  |      1 |   8168 |    119 |00:00:00.01 |       7 | 11264 | 11264 |10240  (0)|
+|   9 |          TABLE ACCESS FULL    | GT_SCP0049_STD                   |      1 |   8168 |    119 |00:00:00.01 |       7 |       |       |          |
+|* 10 |         TABLE ACCESS FULL     | SCM_ITEM_LINE_ASSIGN_M           |      1 |    465K|    465K|00:00:00.08 |    9127 |       |       |          |
+|  11 |      TABLE ACCESS FULL        | GT_SCP0049_STD                   |      1 |   8168 |    119 |00:00:00.01 |       7 |       |       |          |
+|  12 |     INDEX FAST FULL SCAN      | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |      1 |      1 |    327 |00:00:00.01 |       7 |       |       |          |
+|* 13 |    TABLE ACCESS BY INDEX ROWID| SCM_ITEM_M                       |    567 |      1 |    562 |00:00:00.01 |    1703 |       |       |          |
+|* 14 |     INDEX UNIQUE SCAN         | PK_SCM_ITEM_M                    |    567 |      1 |    567 |00:00:00.01 |    1136 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("A"."PLANT_ID"="S"."PLANT_ID" AND "A"."FACTORY_ID"="S"."BUILNO" AND "A"."LINE_ID"="S"."LINE_ID" AND 
+              "A"."OPERATION_ID"="S"."OPERATION_ID" AND "A"."WORK_CENTER_ID"="S"."WORK_CENTER" AND "B"."ITEM_ID"="S"."ITEM_ID")
+   4 - access("A"."DIVISION_ID"="B"."DIVISION_ID" AND "A"."SITE_ID"="B"."SITE_ID" AND "A"."PLANT_ID"="B"."PLANT_ID" AND 
+              "A"."FACTORY_ID"="B"."FACTORY_ID" AND "A"."LINE_ID"="B"."LINE_ID" AND "A"."OPERATION_ID"="B"."OPERATION_ID" AND 
+              UPPER("A"."ELECTRODE_TYPE")=UPPER("B"."ELECTRODE_TYPE"))
+   7 - access("IA"."DIVISION_ID"="IB"."DIVISION_ID" AND "IA"."SITE_ID"="IB"."SITE_ID" AND "IA"."PLANT_ID"="IB"."PLANT_ID" AND 
+              "IA"."FACTORY_ID"="IB"."FACTORY_ID" AND "IA"."LINE_ID"="IB"."LINE_ID" AND "IA"."OPERATION_ID"="IB"."OPERATION_ID" AND 
+              UPPER("IA"."ELECTRODE_TYPE")=UPPER("IB"."ELECTRODE_TYPE"))
+  10 - filter(("IB"."MONTH">='202612' AND SUBSTR("IB"."MONTH",1,4)<='2027'))
+  13 - filter("C"."ACTIVE_FLAG"='Y')
+  14 - access("B"."ITEM_ID"="C"."ITEM_ID" AND "B"."COMPANY_ID"="C"."COMPANY_ID" AND "B"."DIVISION_ID"="C"."DIVISION_ID" AND 
+              "B"."SITE_ID"="C"."SITE_ID")
+ 
+SQL_ID  9cb3x1qf1vza2, child number 2
+-------------------------------------
+/* TAG_a0 */ SELECT DISTINCT A.DIVISION_ID, A.COMPANY_ID, A.SITE_ID, 
+A.SITE_NAME, A.PLANT_ID, A.OPERATION_GROUP_ID, A.OPERATION_GROUP_NAME, 
+A.FACTORY_ID, A.FACTORY_NAME      , A.OPERATION_ID, A.OPERATION_NAME, 
+A.LINE_ID, A.LINE_NAME, A.ELECTRODE_TYPE, C.NICK_NAME, B.ITEM_ID, 
+TRUNC(NVL(B.LANE_QTY, 0)), B.PRIORITY, C.ITEM_CLASS, A.PLANT_TYPE, 
+A.WORK_CENTER_ID      , CASE WHEN TRIM(S.WORK_CENTER) IS NULL THEN NULL 
+ELSE 'Y' END   FROM GT_SCP0049_STD A      , ( SELECT /*+ NO_MERGE 
+FULL(IB) */ DISTINCT IB.COMPANY_ID, IB.DIVISION_ID, IB.SITE_ID, 
+IB.PLANT_ID, IB.FACTORY_ID, IB.LINE_ID, IB.OPERATION_ID, 
+IB.ELECTRODE_TYPE, IB.ITEM_ID, IB.LANE_QTY, IB.PRIORITY FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN IB  WHERE EXISTS ( SELECT 1 FROM 
+GT_SCP0049_STD IA WHERE IA.DIVISION_ID = IB.DIVISION_ID AND IA.SITE_ID 
+= IB.SITE_ID AND IA.PLANT_ID = IB.PLANT_ID    AND IA.FACTORY_ID = 
+IB.FACTORY_ID AND IA.LINE_ID = IB.LINE_ID AND IA.OPERATION_ID = 
+IB.OPERATION_ID AND UPPER(IA.ELECTRODE_TYPE) = UPPER(IB.ELECTRODE_TYPE) 
+)
+ 
+Plan hash value: 612165939
+ 
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                     | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT              |                                  |      1 |        |   6623 |00:00:00.26 |   29019 |       |       |          |
+|   1 |  HASH UNIQUE                  |                                  |      1 |      1 |   6623 |00:00:00.26 |   29019 |  2065K|  1033K| 2885K (0)|
+|   2 |   NESTED LOOPS OUTER          |                                  |      1 |      1 |   6623 |00:00:00.25 |   29019 |       |       |          |
+|*  3 |    HASH JOIN OUTER            |                                  |      1 |      1 |   6623 |00:00:00.24 |    9148 |  1959K|  1081K| 2909K (0)|
+|*  4 |     HASH JOIN                 |                                  |      1 |      1 |   6623 |00:00:00.23 |    9141 |  1472K|  1309K| 2091K (0)|
+|   5 |      VIEW                     |                                  |      1 |      1 |   6623 |00:00:00.23 |    9134 |       |       |          |
+|   6 |       HASH UNIQUE             |                                  |      1 |      1 |   6623 |00:00:00.23 |    9134 |  1467K|  1235K| 1735K (0)|
+|*  7 |        HASH JOIN SEMI         |                                  |      1 |    253 |  81896 |00:00:00.21 |    9134 |    54M|  5054K|   67M (0)|
+|*  8 |         TABLE ACCESS FULL     | SCM_ITEM_LINE_ASSIGN_M           |      1 |  25263 |    465K|00:00:00.09 |    9127 |       |       |          |
+|   9 |         TABLE ACCESS FULL     | GT_SCP0049_STD                   |      1 |   8168 |    333 |00:00:00.01 |       7 |       |       |          |
+|  10 |      TABLE ACCESS FULL        | GT_SCP0049_STD                   |      1 |   8168 |    333 |00:00:00.01 |       7 |       |       |          |
+|  11 |     INDEX FAST FULL SCAN      | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |      1 |      1 |    327 |00:00:00.01 |       7 |       |       |          |
+|* 12 |    TABLE ACCESS BY INDEX ROWID| SCM_ITEM_M                       |   6623 |      1 |   6623 |00:00:00.01 |   19871 |       |       |          |
+|* 13 |     INDEX UNIQUE SCAN         | PK_SCM_ITEM_M                    |   6623 |      1 |   6623 |00:00:00.01 |   13248 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("A"."PLANT_ID"="S"."PLANT_ID" AND "A"."FACTORY_ID"="S"."BUILNO" AND "A"."LINE_ID"="S"."LINE_ID" AND 
+              "A"."OPERATION_ID"="S"."OPERATION_ID" AND "A"."WORK_CENTER_ID"="S"."WORK_CENTER" AND "B"."ITEM_ID"="S"."ITEM_ID")
+   4 - access("A"."DIVISION_ID"="B"."DIVISION_ID" AND "A"."SITE_ID"="B"."SITE_ID" AND "A"."PLANT_ID"="B"."PLANT_ID" AND 
+              "A"."FACTORY_ID"="B"."FACTORY_ID" AND "A"."LINE_ID"="B"."LINE_ID" AND "A"."OPERATION_ID"="B"."OPERATION_ID" AND 
+              UPPER("A"."ELECTRODE_TYPE")=UPPER("B"."ELECTRODE_TYPE"))
+   7 - access("IA"."DIVISION_ID"="IB"."DIVISION_ID" AND "IA"."SITE_ID"="IB"."SITE_ID" AND "IA"."PLANT_ID"="IB"."PLANT_ID" AND 
+              "IA"."FACTORY_ID"="IB"."FACTORY_ID" AND "IA"."LINE_ID"="IB"."LINE_ID" AND "IA"."OPERATION_ID"="IB"."OPERATION_ID" AND 
+              UPPER("IA"."ELECTRODE_TYPE")=UPPER("IB"."ELECTRODE_TYPE"))
+   8 - filter(("IB"."MONTH">='202612' AND SUBSTR("IB"."MONTH",1,4)<='2027'))
+  12 - filter("C"."ACTIVE_FLAG"='Y')
+  13 - access("B"."ITEM_ID"="C"."ITEM_ID" AND "B"."COMPANY_ID"="C"."COMPANY_ID" AND "B"."DIVISION_ID"="C"."DIVISION_ID" AND 
+              "B"."SITE_ID"="C"."SITE_ID")
+ 

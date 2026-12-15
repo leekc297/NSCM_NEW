@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T17:11:04+09:00",
+  "end": "2026-12-15T17:11:57+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "프로시저 + 결과읽기에 8초, 7초 소요되고 있습니다. 이에 대해서 프로시저 내부에서 어떤 부분이 병목인지를 먼저 확인해야 되지 않나요?",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T17-11-04_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

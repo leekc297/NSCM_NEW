@@ -1,6 +1,4 @@
 // ⭐ SDM1020 — 조회 FE 검증 + 파라미터·날짜 순수함수 (테스트 대상 — project-reg validate 골격 승계).
-import dayjs from '@foundation/dayjs';
-
 import { buildBulkSavePayload } from '../../../lib/bulk-save';
 import { isYmd, toSopDateParam } from '../../../lib/date';
 import { MSG } from '../project-list.constants';
@@ -16,14 +14,6 @@ export { toDisplayDate, toSopDateParam, ymdToDash } from '../../../lib/date';
 
 // 멀티 콤보 → SP 파라미터 (UC-06 — 콤마 연결. 빈 선택 = 'ALL' 무필터 센티널, SP OR 단락 실측)
 export const toMultiParam = (value: string): string => value.trim() || 'ALL';
-
-// ⭐ 등록 완료일 기본 구간 M-1 ~ Today (개요 F17).
-//   fr = 오늘의 한 달 전 같은 날 / to = Today — SDM1010(project-registration)과 동일 기준.
-//   (구 defaultRegCompRange 의 period 시트 앵커 → 전월 1일 방식은 폐기 — FE dayjs 단독 산출)
-export const defaultRegCompDates = (): { fr: string; to: string } => ({
-  fr: dayjs().subtract(1, 'month').format('YYYYMMDD'),
-  to: dayjs().format('YYYYMMDD'),
-});
 
 // 조회 검증 — Division 필수(P-09 MSG00097) → 등록 완료일 필수·형식·역전(P-10 MSG00108).
 //   ⚠ SDM1010 TAB2 와 달리 기간 빈 값 허용 없음 (개요 E17 필수 Y — 빈 값도 MSG00108)

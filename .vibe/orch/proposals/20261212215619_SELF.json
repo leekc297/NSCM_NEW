@@ -3,7 +3,7 @@
   "at": "2026-12-12T21:56:19+09:00",
   "ms": 1797080179456,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "improve add declared dup dupof 무시 같은 안 별도 등록",
   "title": "개선안 등록 함수 add 가 '같은 안' 표시(dupOf, <id> 와 같음)를 읽어 열린 원래 안에 근거만 더하고, 이미 등록된 같은 안은 AI 호출 전에 대체 처리",
   "evidence": "orch-improve.js:135-158, :113-118, orch-batch.js:665-690, orch-ladder.js:358-361, orch-agent.js:514-522, 로그 2026-12-11T18-42-02_claude_orch.log 158줄, open_proposals.md 11건. 대기 안과 겹치는 범위: 20261210130032_SELF 의 사다리 dupOf 흡수 부분은 이 안이 먼저 들어가면 add 에서 처리됨(진단 입력에 열린 안 목록을 넣는 부분은 남음). 20261212210900_SELF 의 dupOf 는 proposal 없이 dupOf 만 온 사건을 다뤄 겹치지 않음. 20261212144520_INC 는 같음 표시가 없는데 이미 해결된 안을 다룸 · 진단 사다리 묶음 L3|usercheck|U21",
@@ -93,6 +93,38 @@
       "at": "2026-12-13 13:45:28",
       "by": "VMO",
       "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261210_113606_R12_ALL): 같은 안 표시를 읽을 때 '<id> 과 같음' 제목과 보류된 중복안도 처리 / 20261210203938_INC 제목은 '(20261210125021_VISION 과 같음)' 이라 20261212215619_SELF 의 제목 형식 '(<id> 와 같음)' 에 안 맞음. before_after 는 'VISION 안과 같음. 지금: …' 이라 id 가 없고, 조치 결과의 dupOf 는 등록 때 저장되지 않음. 원래 안은 2026-12-12 applied. 중복안은 park(slow-dep) 상태라 approveHeld 에 닿기 전까지 대기로 남음"
+    },
+    {
+      "at": "2026-12-15T00:17:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T00:17:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9171, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 00:17:24), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0017"
+    },
+    {
+      "at": "2026-12-15T00:18:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T00:25:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9188, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-15T00:25:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 8건. 반영 전(2026-12-15 00:18:08) t_improve_link.js PASS 34, ALL PASS → 반영 뒤(00:20:53) ALL PASS, run_all 집계 't_improve_link.js PASS 51'. node --check orch-improve.js 통과. 문장 규칙 'orch-improve.js | 문장 323 | 위반 0' (반영 전 0 → 반영 뒤 0). 관련 시험 75개 파일(run_all.js --only, 00:22:25 종료): 'ALL OK 파일 75/75 PASS 3645 FAIL 0 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-15T00-18-00_claude_orch.log",
+      "sec": 284,
+      "costUsd": 2.1022426,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_improve_link.js"
+      ]
     }
   ],
   "plain": {
@@ -192,5 +224,89 @@
   ],
   "autoWaitMs": 1797219856298,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797261464352,
+  "autoFp": "b2885ec4ae",
+  "applyStartMs": 1797261480592,
+  "aiEndMs": 1797261764444,
+  "verifyJudge": {
+    "at": "2026-12-15T00:22:48+09:00",
+    "verified": true,
+    "text": "실행 통과 8건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9188, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self0017",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797261947278,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_improve_link.js tools/VibeManager: 반영 전 PASS 34, ALL PASS → 반영 뒤 PASS 51, ALL PASS(새 확인 17개). ① = PASS 28: 20261211184853_SELF 의 제목, dupOf, before_after 입력에서 새 안 0건, declared true, 원래 안 history 1줄, 사건 담당 연결"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "PASS 29: 20261210203209_INC 의 제목, before_after 입력(dupOf 없음)에서 새 안 0건. 앞선 반영 20261212213341_SELF 의 waitOnly 경로가 처리함. 원래 안이 apply-failed 면 declared 경로로 붙음(PASS 29b)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "PASS 30: dupOf 대상이 applied 면 새 안 등록, pr.dupOf = 20261210202522_INC 저장"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "PASS 31: 시험 파일만 겹치면 등록"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "PASS 32: 없는 id 20200101000000_SELF 면 등록"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "PASS 33: before_after 가 '<id> 와 같음: <추가 변경>' 이면 등록"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "PASS 34: check BQ 는 dupOf 와 제목 표시가 있어도 등록. PASS 37: 반영 때도 대체하지 않음"
+      },
+      {
+        "n": 8,
+        "result": "pass",
+        "note": "PASS 35: 원래 안이 뒤에 applied 면 superseded, supersededBy 저장, 가짜 Claude 호출 0번, 게이트 0번, 이력 1줄. 원래 안이 열려 있으면 근거를 더하고 대체(PASS 36)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_improve_link.js"
+    ],
+    "verify_result": "반영 전(2026-12-15 00:18:08) t_improve_link.js PASS 34, ALL PASS → 반영 뒤(00:20:53) ALL PASS, run_all 집계 't_improve_link.js PASS 51'. node --check orch-improve.js 통과. 문장 규칙 'orch-improve.js | 문장 323 | 위반 0' (반영 전 0 → 반영 뒤 0). 관련 시험 75개 파일(run_all.js --only, 00:22:25 종료): 'ALL OK 파일 75/75 PASS 3645 FAIL 0'. 전체 시험은 미실행(VMO 게이트가 실행).",
+    "obsolete": null,
+    "followups": [],
+    "note": "앞선 반영 20261212213341_SELF 의 waitOnlyOf 가 '새 변경 없음' 글을 이미 처리해 남은 부분(dupOf, 같음 글과 제목 괄호, apply-failed 원래 안, 반영 전 대체)만 더함. before_after 에 없던 보호 조건: 후속 안(FU)의 부모와 고친 안(sig #r<n>)이 가리킨 apply-failed 안은 같은 안으로 보지 않음(원래 안이 자기 자신으로 대체되는 것을 막음). similarOpen 의 제목 표시 비교도 check BQ 는 건너뜀. targets 의 다른 시험 파일은 고칠 것이 없어 바꾸지 않음."
+  },
+  "snap": "prop_20261212215619_SELF"
 }

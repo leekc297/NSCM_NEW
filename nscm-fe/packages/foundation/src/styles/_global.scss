@@ -17,18 +17,22 @@
   --nav-brand-bg: #{$commonBgPrimary};
   --nav-brand-bg-hover: #3ab3bf;
   --nav-brand-text: #{$navTopTextSysNamePrimary};
+  // 상단 헤더(대메뉴 바) 배경
+  --nav-header-bg: #{$navTopBgBasic};
 }
 :root[data-env='dev'] {
   // 개발서버 = 연두(yellow-green)
   --nav-brand-bg: #7cb342;
   --nav-brand-bg-hover: #8bc34a;
   --nav-brand-text: #33691e;
+  --nav-header-bg: #eef6e4;
 }
 :root[data-env='stg'] {
   // 품질서버 = 파랑(blue)
   --nav-brand-bg: #2d6fb2;
   --nav-brand-bg-hover: #3a7ecc;
   --nav-brand-text: #13457d;
+  --nav-header-bg: #e5eef8;
 }
 
 html,

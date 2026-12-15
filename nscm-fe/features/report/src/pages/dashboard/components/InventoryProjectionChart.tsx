@@ -60,8 +60,9 @@ export const InventoryProjectionChart = ({
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
-    // X축 라벨 3개월 간격의 기준 = 당월(첫 달).
-    const anchor = monthIndex(points[0]?.x ?? '');
+    // X축 라벨 = 첫 달부터 3개월 간격 + 끝 달.
+    const first = monthIndex(points[0]?.x ?? '');
+    const last = monthIndex(points[points.length - 1]?.x ?? '');
     const chart = new FlexChart(hostRef.current, {
       itemsSource: points,
       bindingX: 'x',
@@ -77,11 +78,11 @@ export const InventoryProjectionChart = ({
       ],
       palette: ['#1565c0', '#ed6c02', '#2e7d32'],
       legend: { position: Position.Top },
-      // X축 라벨은 당월에서 3개월 간격인 달만 표시(수요 예측 추이와 동일).
+      // X축 라벨은 시작 달부터 3개월 간격 + 끝 달(수요 예측 추이와 동일).
       axisX: {
         labelAngle: 0,
         overlappingLabels: OverlappingLabels.Show,
-        itemFormatter: quarterLabelFormatter(anchor),
+        itemFormatter: quarterLabelFormatter(first, last),
       },
       // 가로선(Y 주눈금 그리드) 숨김 + Y축 선·라벨 표시(수요예측 추이와 동일).
       axisY: { min: 0, majorGrid: false, axisLine: true },

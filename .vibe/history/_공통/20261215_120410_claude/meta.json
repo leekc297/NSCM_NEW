@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T12:04:10+09:00",
+  "end": "2026-12-15T12:08:14+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "적용 후 조회 확인 됩니다. 하지만 81 - 10초에서 40초, 40 - 20-25초 정도 소요 됩니다. 상세하게 병목구간을 찾아서 보완 할 수 있도록 검증쿼리 생성해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T12-04-10_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

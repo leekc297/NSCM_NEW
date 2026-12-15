@@ -1,0 +1,16 @@
+속도 점검 쿼리 로컬 검증 2026-12-15 15:02:43
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-15 15:02:40', 'SCM_MGR')
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[L0-1] 1.4초 · 1행 · 첫 행 ('PR_SCP_ANL_RTF_SIMULATION_FIXED', 'PROCEDURE', 'VALID', '2026-12-15 14:50:46', 1767, 1767, 'Y')
+[L1] 0.1초 · 21행 · 첫 행 (datetime.datetime(2026, 12, 14, 14, 23, 42), 'PR_SCP_ANL_RTF_SIMULATION_FIXED', 'END', 0, 'deleted=0, combos=1 [00:02]', '[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=63
+[L2] 0.1초 · 133행 · 첫 행 ('PR_SCP_ANL_RTF_SIMULATION_FIXED', datetime.datetime(2026, 12, 14, 14, 23, 40), datetime.datetime(2026, 12, 14, 14, 23, 42), 'END', 0, '14:23')
+[L2-0] 0.1초 · 1행 · 첫 행 (1, 'PR_SCP_ANL_RTF_SIMULATION_FIXED', 'LOG', 133, 126, 0, 0.4, 5.8, 0, 54.1, datetime.datetime(2026, 12, 14, 14, 23, 40))
+[L3] 0.5초 · 0행
+[L3-1] 0.0초 · 0행
+[L4] 0.3초 · 0행
+[L5] 0.6초 · 50행 · 첫 행 ('PR_SCP_ANL_RTF_SIMULATION_FIXED', 1531, None, '24rptqawzj09t', 6, 82.8, 13.8, 21.6, 12360397, 5646, 1124886, 2127143960, datetime.datetime(2026, 12, 15, 14, 48, 13), 'INSERT INTO SCP_ANL_SHIPMENT_PL
+[L6] 0.2초 · 0행
+[L7] 0.0초 · 1행 · 첫 행 (1, 'ZIO', 'localhost.localdomain')
+[L8] 0.3초 · 0행
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

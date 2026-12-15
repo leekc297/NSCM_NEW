@@ -1,0 +1,137 @@
+[('28m8arjjhmvgx', 0, 1729, 3, 5.25, 3520, 3044845118), ('28m8arjjhmvgx', 1, 1729, 1, 4.02, 986, 2220266705), ('28m8arjjhmvgx', 2, 1729, 2, 7.55, 2046, 2220266705)]
+| Id  | Operation                                  | Name                        | Rows  |
+|   0 | SELECT STATEMENT                           |                             |       |
+|   1 |  SORT ORDER BY                             |                             |   409 |
+|*  2 |   HASH JOIN OUTER                          |                             |   409 |
+|   3 |    JOIN FILTER CREATE                      | :BF0000                     |   409 |
+|*  4 |     HASH JOIN OUTER                        |                             |   409 |
+|   5 |      JOIN FILTER CREATE                    | :BF0001                     |   409 |
+|   6 |       VIEW                                 |                             |   409 |
+|   7 |        UNION-ALL                           |                             |   409 |
+|*  8 |         INDEX RANGE SCAN                   | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|*  9 |         INDEX UNIQUE SCAN                  | IX01_SCM_FACTORY_M          |     1 |
+|  10 |         SORT AGGREGATE                     |                             |     1 |
+|  11 |          TABLE ACCESS BY INDEX ROWID       | SCM_FACTORY_M               |     1 |
+|* 12 |           INDEX UNIQUE SCAN                | IX01_SCM_FACTORY_M          |     1 |
+|  13 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_CALENDAR_M          |     1 |
+|* 14 |          INDEX RANGE SCAN                  | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|* 15 |         HASH JOIN                          |                             |     1 |
+|  16 |          JOIN FILTER CREATE                | :BF0002                     |     1 |
+|  17 |           VIEW                             |                             |     1 |
+|  18 |            TRANSPOSE                       |                             |       |
+|  19 |             SORT GROUP BY PIVOT            |                             |     1 |
+|* 20 |              HASH JOIN OUTER               |                             |     1 |
+|* 21 |               HASH JOIN OUTER              |                             |     1 |
+|* 22 |                HASH JOIN OUTER             |                             |     1 |
+|  23 |                 JOIN FILTER CREATE         | :BF0003                     |     1 |
+|* 24 |                  HASH JOIN OUTER           |                             |     1 |
+|  25 |                   JOIN FILTER CREATE       | :BF0004                     |     1 |
+|* 26 |                    HASH JOIN               |                             |     1 |
+|  27 |                     TABLE ACCESS FULL      | GT_SCP0098_DAILYCAPA_DAY    |  8168 |
+|* 28 |                     HASH JOIN              |                             |  8168 |
+|  29 |                      TABLE ACCESS FULL     | GT_SCP0098_MEAS_CAPA        |  8168 |
+|  30 |                      SORT UNIQUE           |                             |  8168 |
+|  31 |                       TABLE ACCESS FULL    | GT_SCP0098_ITEM_MEASURE     |  8168 |
+|  32 |                   VIEW                     |                             |    82 |
+|  33 |                    HASH GROUP BY           |                             |    82 |
+|  34 |                     JOIN FILTER USE        | :BF0004                     |    82 |
+|* 35 |                      TABLE ACCESS FULL     | GT_SCP0098_MEAS_WORK        |    82 |
+|  36 |                 VIEW                       |                             |  8168 |
+|  37 |                  HASH GROUP BY             |                             |  8168 |
+|  38 |                   JOIN FILTER USE          | :BF0003                     |  8168 |
+|* 39 |                    TABLE ACCESS FULL       | GT_SCP0098_PROD_READY_RATE  |  8168 |
+|  40 |                TABLE ACCESS FULL           | GT_SCP0098_MEAS_CAPA_NOWORK |  8168 |
+|  41 |               VIEW                         |                             |  8168 |
+|  42 |                TABLE ACCESS FULL           | GT_SCP0098_DAILYCAPA_DAY    |  8168 |
+|  43 |          VIEW                              |                             |  8168 |
+|  44 |           HASH UNIQUE                      |                             |  8168 |
+|  45 |            JOIN FILTER USE                 | :BF0002                     |  8168 |
+|* 46 |             TABLE ACCESS FULL              | GT_SCP0098_ITEM_MEASURE     |  8168 |
+|  47 |         VIEW                               |                             |   408 |
+|  48 |          TRANSPOSE                         |                             |       |
+|  49 |           SORT GROUP BY PIVOT              |                             |   408 |
+|  50 |            VIEW                            |                             |   408 |
+|* 51 |             HASH JOIN                      |                             |   408 |
+|* 52 |              TABLE ACCESS FULL             | GT_SCP0098_MEAS_WORK        |   408 |
+|* 53 |              TABLE ACCESS FULL             | GT_SCP0098_LINE_MEAS_DIST   |  8168 |
+|  54 |      VIEW                                  | VW_SSQ_1                    |  8168 |
+|  55 |       HASH GROUP BY                        |                             |  8168 |
+|  56 |        JOIN FILTER USE                     | :BF0001                     |  8168 |
+|* 57 |         TABLE ACCESS FULL                  | GT_SCP0098_PROD_READY_RATE  |  8168 |
+|  58 |    VIEW                                    |                             |  8168 |
+|  59 |     HASH GROUP BY                          |                             |  8168 |
+|  60 |      JOIN FILTER USE                       | :BF0000                     |  8168 |
+|* 61 |       TABLE ACCESS FULL                    | GT_SCP0098_OEE_TERM         |  8168 |
+   2 - access("XA"."OT_DIVISION_ID"="DATA"."DIVISION_ID" AND 
+   4 - access("ITEM_0"="DATA"."DIVISION_ID" AND "ITEM_1"="DATA"."PLANT_ID" AND 
+   8 - access("SA"."BASIS_YYYYMMDD"=SUBSTR(:B1,(-8)))
+   9 - access("SB"."FACTORY_ID"=:B1)
+  12 - access("SB"."FACTORY_ID"=:B
+| Id  | Operation                                  | Name                        | Rows  |
+|   0 | SELECT STATEMENT                           |                             |       |
+|   1 |  SORT ORDER BY                             |                             |   409 |
+|*  2 |   HASH JOIN OUTER                          |                             |   409 |
+|   3 |    JOIN FILTER CREATE                      | :BF0000                     |   409 |
+|*  4 |     HASH JOIN OUTER                        |                             |   409 |
+|   5 |      JOIN FILTER CREATE                    | :BF0001                     |   409 |
+|   6 |       VIEW                                 |                             |   409 |
+|   7 |        UNION-ALL                           |                             |   409 |
+|*  8 |         INDEX RANGE SCAN                   | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|*  9 |         INDEX UNIQUE SCAN                  | IX01_SCM_FACTORY_M          |     1 |
+|  10 |         SORT AGGREGATE                     |                             |     1 |
+|  11 |          TABLE ACCESS BY INDEX ROWID       | SCM_FACTORY_M               |     1 |
+|* 12 |           INDEX UNIQUE SCAN                | IX01_SCM_FACTORY_M          |     1 |
+|  13 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_CALENDAR_M          |     1 |
+|* 14 |          INDEX RANGE SCAN                  | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|* 15 |         HASH JOIN                          |                             |     1 |
+|  16 |          JOIN FILTER CREATE                | :BF0002                     |     1 |
+|  17 |           VIEW                             |                             |     1 |
+|  18 |            TRANSPOSE                       |                             |       |
+|  19 |             SORT GROUP BY PIVOT            |                             |     1 |
+|* 20 |              HASH JOIN OUTER               |                             |     1 |
+|* 21 |               HASH JOIN OUTER              |                             |     1 |
+|* 22 |                HASH JOIN OUTER             |                             |     1 |
+|  23 |                 JOIN FILTER CREATE         | :BF0003                     |     1 |
+|* 24 |                  HASH JOIN OUTER           |                             |     1 |
+|  25 |                   JOIN FILTER CREATE       | :BF0004                     |     1 |
+|* 26 |                    HASH JOIN               |                             |     1 |
+|  27 |                     TABLE ACCESS FULL      | GT_SCP0098_DAILYCAPA_DAY    |  8168 |
+|* 28 |                     HASH JOIN              |                             |  8168 |
+|  29 |                      TABLE ACCESS FULL     | GT_SCP0098_MEAS_CAPA        |  8168 |
+|  30 |                      SORT UNIQUE           |                             |  8168 |
+|  31 |                       TABLE ACCESS FULL    | GT_SCP0098_ITEM_MEASURE     |  8168 |
+|  32 |                   VIEW                     |                             |    82 |
+|  33 |                    HASH GROUP BY           |                             |    82 |
+|  34 |                     JOIN FILTER USE        | :BF0004                     |    82 |
+|* 35 |                      TABLE ACCESS FULL     | GT_SCP0098_MEAS_WORK        |    82 |
+|  36 |                 VIEW                       |                             |  8168 |
+|  37 |                  HASH GROUP BY             |                             |  8168 |
+|  38 |                   JOIN FILTER USE          | :BF0003                     |  8168 |
+|* 39 |                    TABLE ACCESS FULL       | GT_SCP0098_PROD_READY_RATE  |  8168 |
+|  40 |                TABLE ACCESS FULL           | GT_SCP0098_MEAS_CAPA_NOWORK |  8168 |
+|  41 |               VIEW                         |                             |  8168 |
+|  42 |                TABLE ACCESS FULL           | GT_SCP0098_DAILYCAPA_DAY    |  8168 |
+|  43 |          VIEW                              |                             |  1960 |
+|  44 |           HASH UNIQUE                      |                             |  1960 |
+|  45 |            JOIN FILTER USE                 | :BF0002                     |  8168 |
+|* 46 |             TABLE ACCESS FULL              | GT_SCP0098_ITEM_MEASURE     |  8168 |
+|  47 |         VIEW                               |                             |   408 |
+|  48 |          TRANSPOSE                         |                             |       |
+|  49 |           SORT GROUP BY PIVOT              |                             |   408 |
+|  50 |            VIEW                            |                             |   408 |
+|* 51 |             HASH JOIN                      |                             |   408 |
+|* 52 |              TABLE ACCESS FULL             | GT_SCP0098_MEAS_WORK        |   408 |
+|* 53 |              TABLE ACCESS FULL             | GT_SCP0098_LINE_MEAS_DIST   |  8168 |
+|  54 |      VIEW                                  | VW_SSQ_1                    |  8168 |
+|  55 |       HASH GROUP BY                        |                             |  8168 |
+|  56 |        JOIN FILTER USE                     | :BF0001                     |  8168 |
+|* 57 |         TABLE ACCESS FULL                  | GT_SCP0098_PROD_READY_RATE  |  8168 |
+|  58 |    VIEW                                    |                             |  8168 |
+|  59 |     HASH GROUP BY                          |                             |  8168 |
+|  60 |      JOIN FILTER USE                       | :BF0000                     |  8168 |
+|* 61 |       TABLE ACCESS FULL                    | GT_SCP0098_OEE_TERM         |  8168 |
+   2 - access("XA"."OT_DIVISION_ID"="DATA"."DIVISION_ID" AND 
+   4 - access("ITEM_0"="DATA"."DIVISION_ID" AND "ITEM_1"="DATA"."PLANT_ID" AND 
+   8 - access("SA"."BASIS_YYYYMMDD"=SUBSTR(:B1,(-8)))
+   9 - access("SB"."FACTORY_ID"=:B1)
+  12 - access("SB"."FACTORY_ID"=:B

@@ -1,155 +1,28 @@
 {
-  "at": "2026-12-14T15:32:26+09:00",
+  "at": "2026-12-15T18:24:15+09:00",
   "days": 7,
   "code": {
-    "loadedAt": "2026-12-14T13:32:15+09:00",
-    "loadedPid": 126092,
-    "thisPid": 126092,
+    "loadedAt": "2026-12-15T11:24:13+09:00",
+    "loadedPid": 80656,
+    "thisPid": 80656,
     "extDir": "c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
     "staleFiles": [
       {
-        "file": "chain-runner.js",
-        "mtime": "2026-12-14T14:24:28+09:00",
-        "mtimeMs": 1797225868598
-      },
-      {
-        "file": "extension.js",
-        "mtime": "2026-12-14T14:32:03+09:00",
-        "mtimeMs": 1797226323975
-      },
-      {
-        "file": "orch-batch.js",
-        "mtime": "2026-12-14T15:06:55+09:00",
-        "mtimeMs": 1797228415085
-      },
-      {
-        "file": "selfcheck-s1.js",
-        "mtime": "2026-12-14T15:15:00+09:00",
-        "mtimeMs": 1797228900585
-      },
-      {
-        "file": "vm-wizard-panel.js",
-        "mtime": "2026-12-14T14:59:18+09:00",
-        "mtimeMs": 1797227958540
-      },
-      {
         "file": "workbench.js",
-        "mtime": "2026-12-14T14:24:24+09:00",
-        "mtimeMs": 1797225864591
+        "mtime": "2026-12-15T17:16:44+09:00",
+        "mtimeMs": 1797322604686
       }
     ],
-    "waitingReload": 10,
-    "waitingOldestAt": "2026-12-14T13:43:44+09:00"
+    "waitingReload": 0,
+    "waitingOldestAt": ""
   },
-  "events": 34725,
-  "firstEventAt": "2026-12-07T15:34:52+09:00",
-  "lastEventAt": "2026-12-14T15:32:22+09:00",
+  "events": 38967,
+  "firstEventAt": "2026-12-08T18:26:05+09:00",
+  "lastEventAt": "2026-12-15T18:22:14+09:00",
   "steps": [],
   "waits": [],
   "chains": [],
   "stopActions": [
-    {
-      "at": "2026-12-07T15:44:34+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 2,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T15:46:25+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 3,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:22:19+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 2,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:22:44+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 3,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:23:56+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 5,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:24:01+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 4,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:41:38+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 1,
-      "screens": [
-        "SSP0014"
-      ],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:43:06+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 2,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-07T17:48:34+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 3,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-08T17:55:10+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 2,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
     {
       "at": "2026-12-09T15:50:17+09:00",
       "by": "창 닫기",
@@ -223,6 +96,76 @@
       "screens": [],
       "stops": 1,
       "cancelSec": 0
+    },
+    {
+      "at": "2026-12-14T15:53:11+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 0,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-15T10:09:18+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 1,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-15T10:28:33+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-15T10:37:20+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 0,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-15T10:54:55+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 3,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-15T17:54:53+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 4,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-15T17:59:35+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
     }
   ],
   "waitGoneDup": 0,
@@ -234,21 +177,60 @@
   "chainsNoEnd": 0,
   "chainsCutByReload": 0,
   "claude": {
-    "started": 1642,
-    "unfinished": 1,
+    "started": 1812,
+    "unfinished": 2,
     "unfinishedRows": [
       {
-        "at": "2026-12-14T15:00:58+09:00",
+        "at": "2026-12-15T18:21:05+09:00",
         "screen": "",
         "source": "prompt",
-        "label": "SSP0060, SSP0046 화면 조회 속도를 개선합니다.",
-        "pid": 126092,
-        "childPid": 98028,
+        "label": "그리고 로컬에서 조회 시 3초 이내에 ui 에서 조회 되는 지 확인해주세요. 로컬에서 3초 이내에 조회 되도…",
+        "pid": 80656,
+        "childPid": 44904,
+        "live": true
+      },
+      {
+        "at": "2026-12-15T18:19:44+09:00",
+        "screen": "",
+        "source": "prompt",
+        "label": "로컬에서 3초 이내에 조회 되도록 보완 후에 클라우드 반영할 수 있도록 해주세요.",
+        "pid": 80656,
+        "childPid": 92768,
         "live": true
       }
     ],
-    "cutByReload": 15,
+    "cutByReload": 18,
     "cutRows": [
+      {
+        "at": "2026-12-14T21:40:53+09:00",
+        "screen": "",
+        "source": "orch",
+        "label": "개선안 반영 U50 감지기가 할 일 없어 반려한 안(진단 decision reject)을 처리 가능한 안으로 세지 않게 함(대기 안 202612",
+        "pid": 74328,
+        "childPid": 43824,
+        "live": false,
+        "by": "끊김 기록"
+      },
+      {
+        "at": "2026-12-14T17:20:29+09:00",
+        "screen": "",
+        "source": "orch",
+        "label": "개선안 반영 P9 이동 목록에서 tools/VibeManager/quick.json, user_rules.json 이 VibeCore 로 가지 ",
+        "pid": 82928,
+        "childPid": 103744,
+        "live": false,
+        "by": "끊김 기록"
+      },
+      {
+        "at": "2026-12-14T16:14:58+09:00",
+        "screen": "",
+        "source": "orch",
+        "label": "진단 사다리 L3 extension.js 대상 개선안 반영 실패 2건(7일)",
+        "pid": 126092,
+        "childPid": 11360,
+        "live": false,
+        "by": "끊김 기록"
+      },
       {
         "at": "2026-12-14T13:27:43+09:00",
         "screen": "",
@@ -318,48 +300,18 @@
         "childPid": 6604,
         "live": false,
         "by": "끊김 기록"
-      },
-      {
-        "at": "2026-12-12T10:57:13+09:00",
-        "screen": "",
-        "source": "orch",
-        "label": "반영 실패 진단 R356 사건 칸 조치 지시 분리 시험 추가",
-        "pid": 32432,
-        "childPid": 61812,
-        "live": false,
-        "by": "끊김 기록"
-      },
-      {
-        "at": "2026-12-11T14:35:11+09:00",
-        "screen": "",
-        "source": "orch",
-        "label": "개선안 반영 반영 실행 폴더 목록을 한 곳으로 합치고, 준비 확인이 그 목록 밖 대상 안을 Claude 호출 없이 보류",
-        "pid": 39388,
-        "childPid": 42648,
-        "live": false,
-        "by": "끊김 기록"
-      },
-      {
-        "at": "2026-12-10T18:26:30+09:00",
-        "screen": "",
-        "source": "orch",
-        "label": "개선안 반영 S8 재발 판정: 자가진단 사건은 판정 사유 갈래가 다르면 재발로 세지 않음",
-        "pid": 25332,
-        "childPid": 25712,
-        "live": false,
-        "by": "VM 다시 켜짐"
       }
     ],
-    "runningNow": 1,
-    "calls": 1626,
-    "fail": 19,
-    "timedOut": 2,
+    "runningNow": 2,
+    "calls": 1792,
+    "fail": 20,
+    "timedOut": 3,
     "stopped": 5,
     "noResult": 0,
-    "totalSec": 330236.8,
-    "costUsd": 1882.1,
-    "costCounted": 1627,
-    "costSessions": 1502,
+    "totalSec": 394213,
+    "costUsd": 2208.377,
+    "costCounted": 1792,
+    "costSessions": 1630,
     "sessionRetry": 0,
     "waitedSec": 0,
     "waits": [],
@@ -368,28 +320,28 @@
         "key": "orch 개선안 반영",
         "source": "orch",
         "purpose": "개선안 반영",
-        "n": 893,
-        "sec": 187708.7,
-        "fail": 17,
+        "n": 972,
+        "sec": 210384,
+        "fail": 18,
+        "timedOut": 1
+      },
+      {
+        "key": "prompt 프롬프트",
+        "source": "prompt",
+        "purpose": "프롬프트",
+        "n": 170,
+        "sec": 85226.9,
+        "fail": 0,
         "timedOut": 0
       },
       {
         "key": "orch 진단",
         "source": "orch",
         "purpose": "진단",
-        "n": 366,
-        "sec": 63221.4,
+        "n": 402,
+        "sec": 67581.1,
         "fail": 1,
         "timedOut": 2
-      },
-      {
-        "key": "prompt 프롬프트",
-        "source": "prompt",
-        "purpose": "프롬프트",
-        "n": 129,
-        "sec": 50517,
-        "fail": 0,
-        "timedOut": 0
       },
       {
         "key": "orch Role 작업",
@@ -404,8 +356,8 @@
         "key": "orch 사용자 지시",
         "source": "orch",
         "purpose": "사용자 지시",
-        "n": 28,
-        "sec": 6934.8,
+        "n": 29,
+        "sec": 6984.4,
         "fail": 0,
         "timedOut": 0
       },
@@ -419,11 +371,20 @@
         "timedOut": 0
       },
       {
+        "key": "orch VM 자가진단",
+        "source": "orch",
+        "purpose": "VM 자가진단",
+        "n": 10,
+        "sec": 2111.2,
+        "fail": 0,
+        "timedOut": 0
+      },
+      {
         "key": "orch 컨설팅",
         "source": "orch",
         "purpose": "컨설팅",
-        "n": 14,
-        "sec": 1465.9,
+        "n": 15,
+        "sec": 1800.9,
         "fail": 0,
         "timedOut": 0
       },
@@ -440,17 +401,8 @@
         "key": "autocompact 그 밖",
         "source": "autocompact",
         "purpose": "그 밖",
-        "n": 3,
-        "sec": 247.7,
-        "fail": 0,
-        "timedOut": 0
-      },
-      {
-        "key": "orch VM 자가진단",
-        "source": "orch",
-        "purpose": "VM 자가진단",
-        "n": 1,
-        "sec": 136.3,
+        "n": 2,
+        "sec": 119.7,
         "fail": 0,
         "timedOut": 0
       }
@@ -460,56 +412,56 @@
     {
       "why": "개선안 반영 게이트",
       "withS2": true,
-      "n": 751,
-      "sec": 90959,
-      "medianSec": 102,
+      "n": 812,
+      "sec": 101453,
+      "medianSec": 104,
       "maxSec": 907,
-      "fail": 751
+      "fail": 812
     },
     {
       "why": "정기",
       "withS2": true,
-      "n": 32,
-      "sec": 6115,
-      "medianSec": 164.5,
+      "n": 43,
+      "sec": 8394,
+      "medianSec": 191,
       "maxSec": 445,
-      "fail": 32
+      "fail": 43
     },
     {
       "why": "정기",
       "withS2": false,
-      "n": 111,
-      "sec": 5471,
+      "n": 115,
+      "sec": 5596,
       "medianSec": 26,
       "maxSec": 226,
-      "fail": 111
+      "fail": 115
     },
     {
       "why": "개선안 반영 게이트(점검 중 VM 파일 변경, 다시 잼)",
       "withS2": true,
-      "n": 31,
-      "sec": 3588,
-      "medianSec": 110,
+      "n": 34,
+      "sec": 4079,
+      "medianSec": 113,
       "maxSec": 206,
-      "fail": 31
+      "fail": 34
     },
     {
       "why": "VM 파일 변경",
       "withS2": true,
-      "n": 14,
-      "sec": 3229,
-      "medianSec": 209.5,
+      "n": 15,
+      "sec": 3456,
+      "medianSec": 217,
       "maxSec": 430,
-      "fail": 14
+      "fail": 15
     },
     {
       "why": "개선안 반영 게이트",
       "withS2": false,
-      "n": 153,
-      "sec": 1985,
-      "medianSec": 12,
+      "n": 216,
+      "sec": 2437,
+      "medianSec": 9,
       "maxSec": 59,
-      "fail": 153
+      "fail": 216
     },
     {
       "why": "하루 1회",
@@ -523,21 +475,21 @@
     {
       "why": "AI 한도 멈춤 중 토큰 감시(AI 호출 없음)",
       "withS2": false,
-      "n": 12,
-      "sec": 13,
+      "n": 20,
+      "sec": 20,
       "medianSec": 1,
       "maxSec": 4,
-      "fail": 12
+      "fail": 20
     }
   ],
   "applyCost": {
-    "aiSec": 187708.7,
-    "gateSec": 94547,
-    "n": 893,
-    "perApplySec": 316.1,
-    "distinct": 825,
-    "repeatCalls": 68,
-    "repeatSec": 10782.6,
+    "aiSec": 210384,
+    "gateSec": 105532,
+    "n": 972,
+    "perApplySec": 325,
+    "distinct": 891,
+    "repeatCalls": 81,
+    "repeatSec": 13079.9,
     "waveReverts": 85,
     "topRepeat": [
       {
@@ -562,13 +514,25 @@
       }
     ]
   },
-  "procFails": [],
+  "procFails": [
+    {
+      "label": "⬇️🔀 Source Download & Merge 미리보기",
+      "n": 3,
+      "fail": 2,
+      "stopped": 0,
+      "exits": {
+        "2": 2
+      }
+    }
+  ],
   "incidents": {
-    "total": 331,
+    "total": 343,
     "byRule": {
-      "R12": 241,
-      "R5": 14,
-      "R18": 25,
+      "R12": 254,
+      "R18": 51,
+      "R2": 1,
+      "R1": 1,
+      "R5": 17,
       "R19": 91,
       "R6": 67,
       "R7": 17
@@ -595,6 +559,16 @@
         "sig": "R6|listen|8080"
       },
       {
+        "rule": "R18",
+        "n": 40,
+        "screens": [],
+        "title": "PC 메모리 부족. 커밋 89.1%(기준 85%). VMO 자동 AI 작업 멈춤(직접 지시는 진행)",
+        "statuses": {
+          "resolved": 11
+        },
+        "sig": "R18|hold"
+      },
+      {
         "rule": "R6",
         "n": 26,
         "screens": [],
@@ -603,16 +577,6 @@
           "resolved": 23
         },
         "sig": "R6|listen|5173"
-      },
-      {
-        "rule": "R18",
-        "n": 23,
-        "screens": [],
-        "title": "부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함)",
-        "statuses": {
-          "resolved": 23
-        },
-        "sig": "R18|orphan"
       },
       {
         "rule": "R7",
@@ -625,6 +589,16 @@
         "sig": "R7|응답 중 종료"
       },
       {
+        "rule": "R18",
+        "n": 11,
+        "screens": [],
+        "title": "부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함)",
+        "statuses": {
+          "resolved": 11
+        },
+        "sig": "R18|orphan"
+      },
+      {
         "rule": "R12",
         "n": 8,
         "screens": [],
@@ -633,6 +607,16 @@
           "resolved": 1
         },
         "sig": "R12|S2|t_offthread.js"
+      },
+      {
+        "rule": "R12",
+        "n": 7,
+        "screens": [],
+        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 8분 B20261212_102540",
+        "statuses": {
+          "closed": 1
+        },
+        "sig": "R12|S13|U43|B20261212_102540"
       },
       {
         "rule": "R12",
@@ -650,19 +634,9 @@
         "screens": [],
         "title": "VM 자가진단 S5 실행 오류: orch-usercheck.vmoCadence 오류 1회(새 서명)",
         "statuses": {
-          "acting": 1
+          "resolved": 1
         },
         "sig": "R12|S5|orch-usercheck.vmoCadence | undefined is not a function"
-      },
-      {
-        "rule": "R12",
-        "n": 6,
-        "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 8분 B20261212_102540",
-        "statuses": {
-          "acting": 1
-        },
-        "sig": "R12|S13|U43|B20261212_102540"
       },
       {
         "rule": "R12",
@@ -670,8 +644,7 @@
         "screens": [],
         "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 704분",
         "statuses": {
-          "acting": 1,
-          "resolved": 4
+          "resolved": 5
         },
         "sig": "R12|S13|U27|aiUsage|stale"
       },
@@ -714,16 +687,6 @@
           "acting": 1
         },
         "sig": "R12|S13|U43|B20261203_REGROUP_R"
-      },
-      {
-        "rule": "R12",
-        "n": 3,
-        "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 3건",
-        "statuses": {
-          "resolved": 3
-        },
-        "sig": "R12|S13|U3|idleInc"
       }
     ]
   }

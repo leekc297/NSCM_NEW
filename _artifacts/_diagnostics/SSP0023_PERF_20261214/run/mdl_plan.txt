@@ -1,0 +1,574 @@
+SQL_ID  dkar91m7ud6qn, child number 12
+--------------------------------------
+SELECT A.DIVISION_ID , A.ERP_SO_NO , A.SHIPMENT_STATUS , A.ITEM_ID , 
+A.ITEM_ID_NICK_NAME , A.MODEL_ID , A.MODEL_ID_NICK_NAME , (SELECT 
+SA.DAYOFWEEK_NAME FROM SCM_SYS_CALENDAR_M SA WHERE SA.BASIS_YYYYMMDD = 
+A.YYYYMMDD) AS DAYOFWEEK_NAME , CAST(A.SHIPPING_PLAN_QTY AS NUMBER(30, 
+3)) AS SHIPPING_PLAN_QTY , CAST(NVL(A.QTY, 0) AS NUMBER(30, 3)) AS 
+SHIPMENT_CONFIRM_QTY , CAST((A.SHIPPING_PLAN_QTY - NVL(A.QTY, 0)) AS 
+NUMBER(30, 3)) AS GAP , TO_CHAR(TO_DATE(A.YYYYMMDD, 'YYYYMMDD'), 
+'YYYY-MM-DD') AS SHIPMENT_DATE , ROW_NUMBER() OVER(PARTITION BY 
+A.DIVISION_ID, A.ERP_SO_NO, A.SHIPMENT_STATUS, A.CELL_TYPE, A.YYYYMMDD, 
+A.ITEM_ID, A.MODEL_ID, A.FROM_SITE, A.TO_SITE ORDER BY A.DIVISION_ID, 
+A.SHIPMENT_STATUS, A.ERP_SO_NO DESC, A.CELL_TYPE, A.YYYYMMDD, 
+A.ITEM_ID, A.FROM_SITE, A.TO_SITE) AS MERGE_NUM , A.DOM_EXP_TYPE AS 
+DOM_EXP , A.FACTORY_ID AS FACTORY_ID , A.FACTORY_ID AS FACTORY_NAME , 
+A.CONFIRM_QTY_PANCAKE , A.CONFIRM_QTY_JR , A.CONFIRM_QTY_CELL , 
+A.CONFIRM_QTY_ROLL_LENGTH , A.PACKAGE_TYPE_CODE AS P
+ 
+Plan hash value: 4022814396
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                                    | Name                               | Rows  | Bytes |TempSpc| Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                                             |                                    |       |       |       | 44262 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED                         | SCM_SYS_CALENDAR_M                 |     1 |    18 |       |     2   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                                           | IDX_SCM_SYS_CALENDAR_N3            |     1 |       |       |     1   (0)| 00:00:01 |
+|   3 |  WINDOW SORT                                                 |                                    |     1 |  5430 |       | 44262   (1)| 00:00:02 |
+|   4 |   NESTED LOOPS OUTER                                         |                                    |     1 |  5430 |       | 44260   (1)| 00:00:02 |
+|*  5 |    HASH JOIN OUTER                                           |                                    |     1 |  5379 |       | 44259   (1)| 00:00:02 |
+|   6 |     NESTED LOOPS                                             |                                    |     1 |  5333 |       | 26298   (1)| 00:00:02 |
+|   7 |      NESTED LOOPS OUTER                                      |                                    |     2 |  9104 |       | 26296   (1)| 00:00:02 |
+|   8 |       NESTED LOOPS OUTER                                     |                                    |     2 |  9002 |       | 26295   (1)| 00:00:02 |
+|   9 |        NESTED LOOPS OUTER                                    |                                    |     2 |  8900 |       | 26294   (1)| 00:00:02 |
+|  10 |         VIEW                                                 |                                    |     2 |  8818 |       | 26294   (1)| 00:00:02 |
+|  11 |          UNION-ALL                                           |                                    |     2 |  3995 |       |            |          |
+|  12 |           HASH UNIQUE                                        |                                    |     1 |  1868 |       | 24157   (1)| 00:00:01 |
+|  13 |            CONCATENATION                                     |                                    |       |       |       |            |          |
+|* 14 |             FILTER                                           |                                    |       |       |       |            |          |
+|* 15 |              FILTER                                          |                                    |       |       |       |            |          |
+|* 16 |               HASH JOIN OUTER                                |                                    |   525 |   957K|       |  6187   (1)| 00:00:01 |
+|* 17 |                HASH JOIN                                     |                                    |   525 |   925K|       |  4635   (1)| 00:00:01 |
+|* 18 |                 TABLE ACCESS BY INDEX ROWID BATCHED          | SSP_ANL_SHIP_CONFIRM               |  1375 |   273K|       |  4073   (1)| 00:00:01 |
+|* 19 |                  INDEX RANGE SCAN                            | IX_SSP_ANL_SHIP_CONFIRM            |  6652 |       |       |    57   (0)| 00:00:01 |
+|  20 |                 VIEW                                         | SSP_MST_SITE_ITEM_EE_V             | 15915 |    24M|       |   562   (1)| 00:00:01 |
+|  21 |                  HASH GROUP BY                               |                                    | 15915 |  9060K|       |   562   (1)| 00:00:01 |
+|  22 |                   NESTED LOOPS                               |                                    |    48 | 27984 |       |   561   (1)| 00:00:01 |
+|* 23 |                    HASH JOIN RIGHT OUTER                     |                                    |    33 | 18216 |       |   462   (1)| 00:00:01 |
+|* 24 |                     INDEX RANGE SCAN                         | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     3 |   132 |       |     3   (0)| 00:00:01 |
+|  25 |                     NESTED LOOPS                             |                                    |    33 | 16764 |       |   459   (1)| 00:00:01 |
+|* 26 |                      HASH JOIN OUTER                         |                                    |    30 | 14430 |       |   399   (1)| 00:00:01 |
+|  27 |                       NESTED LOOPS OUTER                     |                                    |    30 | 12870 |       |   381   (1)| 00:00:01 |
+|* 28 |                        HASH JOIN                             |                                    |    30 | 11400 |       |   350   (1)| 00:00:01 |
+|* 29 |                         HASH JOIN RIGHT OUTER                |                                    |   413 |   135K|       |    64   (0)| 00:00:01 |
+|  30 |                          TABLE ACCESS FULL                   | SCM_FACTORY_M                      |   123 |  3444 |       |     5   (0)| 00:00:01 |
+|* 31 |                          HASH JOIN RIGHT OUTER               |                                    |   413 |   123K|       |    59   (0)| 00:00:01 |
+|* 32 |                           INDEX RANGE SCAN                   | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |    18 |  1026 |       |     3   (0)| 00:00:01 |
+|* 33 |                           HASH JOIN RIGHT OUTER              |                                    |   413 |   100K|       |    56   (0)| 00:00:01 |
+|* 34 |                            INDEX RANGE SCAN                  | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     3 |   132 |       |     3   (0)| 00:00:01 |
+|  35 |                            NESTED LOOPS OUTER                |                                    |   413 | 85078 |       |    53   (0)| 00:00:01 |
+|  36 |                             NESTED LOOPS                     |                                    |   413 | 64428 |       |    52   (0)| 00:00:01 |
+|  37 |                              NESTED LOOPS OUTER              |                                    |    21 |  2583 |       |    10   (0)| 00:00:01 |
+|* 38 |                               HASH JOIN OUTER                |                                    |    21 |  1953 |       |     9   (0)| 00:00:01 |
+|  39 | ATCHED                         TABLE ACCESS BY INDEX ROWID B | SCM_MST_SITE                       |    21 |   693 |       |     5   (0)| 00:00:01 |
+|* 40 |                                 INDEX RANGE SCAN             | IDX04_SCM_MST_SITE                 |    21 |       |       |     2   (0)| 00:00:01 |
+|* 41 | ATCHED                         TABLE ACCESS BY INDEX ROWID B | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    60 |       |     4   (0)| 00:00:01 |
+|* 42 |                                 INDEX RANGE SCAN             | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     1 |       |       |     3   (0)| 00:00:01 |
+|* 43 | TCHED                         TABLE ACCESS BY INDEX ROWID BA | SCM_MST_SITE                       |     1 |    30 |       |     1   (0)| 00:00:01 |
+|* 44 |                                INDEX RANGE SCAN              | IDX03_SCM_MST_SITE                 |     1 |       |       |     0   (0)|          |
+|* 45 |                              INDEX RANGE SCAN                | IDX04_SCM_MST_SITE_ITEM            |    20 |   660 |       |     2   (0)| 00:00:01 |
+|  46 |                             TABLE ACCESS BY INDEX ROWID      | SSP_MST_SHIP_MASTER_EE             |     1 |    50 |       |     1   (0)| 00:00:01 |
+|* 47 |                              INDEX UNIQUE SCAN               | PK_SSP_MST_SHIP_MASTER_EE          |     1 |       |       |     0   (0)|          |
+|* 48 |                         TABLE ACCESS FULL                    | SCP_MST_FINAL_ITEM                 |  1168 | 52560 |       |   286   (1)| 00:00:01 |
+|  49 |                        TABLE ACCESS BY INDEX ROWID BATCHED   | SCP_MST_TACT_TIME                  |     1 |    49 |       |     2   (0)| 00:00:01 |
+|* 50 |                         INDEX RANGE SCAN                     | PK_SCP_MST_TACT_TIME               |     1 |       |       |     1   (0)| 00:00:01 |
+|  51 |                       TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_ADM_LOOKUP_MASTER_DETAIL       |   139 |  7228 |       |    18   (0)| 00:00:01 |
+|* 52 |                        INDEX RANGE SCAN                      | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |   139 |       |       |     4   (0)| 00:00:01 |
+|  53 |                      TABLE ACCESS BY INDEX ROWID BATCHED     | SCP_MST_FINAL_ITEM                 |     1 |    27 |       |     2   (0)| 00:00:01 |
+|* 54 |                       INDEX RANGE SCAN                       | IX01_SCP_MST_FINAL_ITEM            |     1 |       |       |     1   (0)| 00:00:01 |
+|* 55 |                    TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_ITEM_M                         |     1 |    31 |       |     3   (0)| 00:00:01 |
+|* 56 |                     INDEX RANGE SCAN                         | IX_SCM_ITEM_M_FBI01                |     1 |       |       |     2   (0)| 00:00:01 |
+|* 57 |                TABLE ACCESS BY INDEX ROWID BATCHED           | SSP_ANL_SHIP_PLAN_EE               |  6921 |   419K|       |  1553   (1)| 00:00:01 |
+|* 58 |                 INDEX SKIP SCAN                              | IDX01_SSP_ANL_SHIP_PLAN_EE         | 46352 |       |       |   205   (0)| 00:00:01 |
+|  59 |              UNION-ALL                                       |                                    |     2 |    43 |       |            |          |
+|* 60 |               HASH JOIN SEMI                                 |                                    |     1 |    31 |       |    31   (0)| 00:00:01 |
+|  61 |                TABLE ACCESS BY INDEX ROWID                   | SCM_ADM_USER_M                     |     1 |    29 |       |     2   (0)| 00:00:01 |
+|* 62 |                 INDEX UNIQUE SCAN                            | PK_SCM_ADM_USER_M                  |     1 |       |       |     1   (0)| 00:00:01 |
+|  63 |                COLLECTION ITERATOR PICKLER FETCH             | STRING_SPLIT                       |  8168 | 16336 |       |    29   (0)| 00:00:01 |
+|* 64 |               HASH JOIN SEMI                                 |                                    |     1 |    12 |       |    30   (0)| 00:00:01 |
+|* 65 |                INDEX UNIQUE SCAN                             | PK_SCM_ADM_USER_M                  |     1 |    10 |       |     1   (0)| 00:00:01 |
+|  66 |                COLLECTION ITERATOR PICKLER FETCH             | STRING_SPLIT                       |  8168 | 16336 |       |    29   (0)| 00:00:01 |
+|* 67 |              FILTER                                          |                                    |       |       |       |            |          |
+|* 68 |               TABLE ACCESS BY INDEX ROWID                    | SSP_MST_MODEL_USER                 |     1 |    52 |       |     2   (0)| 00:00:01 |
+|* 69 |                INDEX UNIQUE SCAN                             | PK_SSP_MST_MODEL_USER              |     1 |       |       |     1   (0)| 00:00:01 |
+|  70 |               SORT UNIQUE                                    |                                    |     2 |    44 |       |    10  (10)| 00:00:01 |
+|  71 |                UNION-ALL                                     |                                    |     2 |    22 |       |            |          |
+|* 72 |                 FILTER                                       |                                    |       |       |       |            |          |
+|  73 |                  FAST DUAL                                   |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+|* 74 |                 FILTER                                       |                                    |       |       |       |            |          |
+|  75 |                  HASH GROUP BY                               |                                    |     1 |    22 |       |     8  (13)| 00:00:01 |
+|* 76 |                   TABLE ACCESS FULL                          | SSP_MST_DELEGATE                   |     1 |    22 |       |     7   (0)| 00:00:01 |
+|* 77 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|* 78 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|* 79 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|* 80 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|* 81 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|* 82 |              COLLECTION ITERATOR PICKLER FETCH               | FN_GET_ITEM_LIKE_CONDITION         |    82 |   164 |       |    29   (0)| 00:00:01 |
+|* 83 |             FILTER                                           |                                    |       |       |       |            |          |
+|* 84 |              FILTER                                          |                                    |       |       |       |            |          |
+|  85 |               NESTED LOOPS OUTER                             |                                    |     1 |  1868 |       |  2163   (1)| 00:00:01 |
+|* 86 |                HASH JOIN                                     |                                    |     1 |  1806 |       |   612   (1)| 00:00:01 |
+|* 87 |                 TABLE ACCESS BY INDEX ROWID BATCHED          | SSP_ANL_SHIP_CONFIRM               |    16 |  3264 |       |    50   (0)| 00:00:01 |
+|* 88 |                  INDEX RANGE SCAN                            | IX_SSP_ANL_SHIP_CONFIRM            |    78 |       |       |     3   (0)| 00:00:01 |
+|  89 |                 VIEW                                         | SSP_MST_SITE_ITEM_EE_V             | 15915 |    24M|       |   562   (1)| 00:00:01 |
+|  90 |                  HASH GROUP BY                               |                                    | 15915 |  9060K|       |   562   (1)| 00:00:01 |
+|  91 |                   NESTED LOOPS                               |                                    |    48 | 27984 |       |   561   (1)| 00:00:01 |
+|* 92 |                    HASH JOIN RIGHT OUTER                     |                                    |    33 | 18216 |       |   462   (1)| 00:00:01 |
+|* 93 |                     INDEX RANGE SCAN                         | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     3 |   132 |       |     3   (0)| 00:00:01 |
+|  94 |                     NESTED LOOPS                             |                                    |    33 | 16764 |       |   459   (1)| 00:00:01 |
+|* 95 |                      HASH JOIN OUTER                         |                                    |    30 | 14430 |       |   399   (1)| 00:00:01 |
+|  96 |                       NESTED LOOPS OUTER                     |                                    |    30 | 12870 |       |   381   (1)| 00:00:01 |
+|* 97 |                        HASH JOIN                             |                                    |    30 | 11400 |       |   350   (1)| 00:00:01 |
+|* 98 |                         HASH JOIN RIGHT OUTER                |                                    |   413 |   135K|       |    64   (0)| 00:00:01 |
+|  99 |                          TABLE ACCESS FULL                   | SCM_FACTORY_M                      |   123 |  3444 |       |     5   (0)| 00:00:01 |
+|*100 |                          HASH JOIN RIGHT OUTER               |                                    |   413 |   123K|       |    59   (0)| 00:00:01 |
+|*101 |                           INDEX RANGE SCAN                   | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |    18 |  1026 |       |     3   (0)| 00:00:01 |
+|*102 |                           HASH JOIN RIGHT OUTER              |                                    |   413 |   100K|       |    56   (0)| 00:00:01 |
+|*103 |                            INDEX RANGE SCAN                  | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     3 |   132 |       |     3   (0)| 00:00:01 |
+| 104 |                            NESTED LOOPS OUTER                |                                    |   413 | 85078 |       |    53   (0)| 00:00:01 |
+| 105 |                             NESTED LOOPS                     |                                    |   413 | 64428 |       |    52   (0)| 00:00:01 |
+| 106 |                              NESTED LOOPS OUTER              |                                    |    21 |  2583 |       |    10   (0)| 00:00:01 |
+|*107 |                               HASH JOIN OUTER                |                                    |    21 |  1953 |       |     9   (0)| 00:00:01 |
+| 108 | ATCHED                         TABLE ACCESS BY INDEX ROWID B | SCM_MST_SITE                       |    21 |   693 |       |     5   (0)| 00:00:01 |
+|*109 |                                 INDEX RANGE SCAN             | IDX04_SCM_MST_SITE                 |    21 |       |       |     2   (0)| 00:00:01 |
+|*110 | ATCHED                         TABLE ACCESS BY INDEX ROWID B | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    60 |       |     4   (0)| 00:00:01 |
+|*111 |                                 INDEX RANGE SCAN             | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     1 |       |       |     3   (0)| 00:00:01 |
+|*112 | TCHED                         TABLE ACCESS BY INDEX ROWID BA | SCM_MST_SITE                       |     1 |    30 |       |     1   (0)| 00:00:01 |
+|*113 |                                INDEX RANGE SCAN              | IDX03_SCM_MST_SITE                 |     1 |       |       |     0   (0)|          |
+|*114 |                              INDEX RANGE SCAN                | IDX04_SCM_MST_SITE_ITEM            |    20 |   660 |       |     2   (0)| 00:00:01 |
+| 115 |                             TABLE ACCESS BY INDEX ROWID      | SSP_MST_SHIP_MASTER_EE             |     1 |    50 |       |     1   (0)| 00:00:01 |
+|*116 |                              INDEX UNIQUE SCAN               | PK_SSP_MST_SHIP_MASTER_EE          |     1 |       |       |     0   (0)|          |
+|*117 |                         TABLE ACCESS FULL                    | SCP_MST_FINAL_ITEM                 |  1168 | 52560 |       |   286   (1)| 00:00:01 |
+| 118 |                        TABLE ACCESS BY INDEX ROWID BATCHED   | SCP_MST_TACT_TIME                  |     1 |    49 |       |     2   (0)| 00:00:01 |
+|*119 |                         INDEX RANGE SCAN                     | PK_SCP_MST_TACT_TIME               |     1 |       |       |     1   (0)| 00:00:01 |
+| 120 |                       TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_ADM_LOOKUP_MASTER_DETAIL       |   139 |  7228 |       |    18   (0)| 00:00:01 |
+|*121 |                        INDEX RANGE SCAN                      | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |   139 |       |       |     4   (0)| 00:00:01 |
+| 122 |                      TABLE ACCESS BY INDEX ROWID BATCHED     | SCP_MST_FINAL_ITEM                 |     1 |    27 |       |     2   (0)| 00:00:01 |
+|*123 |                       INDEX RANGE SCAN                       | IX01_SCP_MST_FINAL_ITEM            |     1 |       |       |     1   (0)| 00:00:01 |
+|*124 |                    TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_ITEM_M                         |     1 |    31 |       |     3   (0)| 00:00:01 |
+|*125 |                     INDEX RANGE SCAN                         | IX_SCM_ITEM_M_FBI01                |     1 |       |       |     2   (0)| 00:00:01 |
+|*126 |                TABLE ACCESS BY INDEX ROWID BATCHED           | SSP_ANL_SHIP_PLAN_EE               |     1 |    62 |       |  1552   (1)| 00:00:01 |
+|*127 |                 INDEX SKIP SCAN                              | IDX01_SSP_ANL_SHIP_PLAN_EE         | 46352 |       |       |   204   (0)| 00:00:01 |
+| 128 |              UNION-ALL                                       |                                    |     2 |    43 |       |            |          |
+|*129 |               HASH JOIN SEMI                                 |                                    |     1 |    31 |       |    31   (0)| 00:00:01 |
+| 130 |                TABLE ACCESS BY INDEX ROWID                   | SCM_ADM_USER_M                     |     1 |    29 |       |     2   (0)| 00:00:01 |
+|*131 |                 INDEX UNIQUE SCAN                            | PK_SCM_ADM_USER_M                  |     1 |       |       |     1   (0)| 00:00:01 |
+| 132 |                COLLECTION ITERATOR PICKLER FETCH             | STRING_SPLIT                       |  8168 | 16336 |       |    29   (0)| 00:00:01 |
+|*133 |               HASH JOIN SEMI                                 |                                    |     1 |    12 |       |    30   (0)| 00:00:01 |
+|*134 |                INDEX UNIQUE SCAN                             | PK_SCM_ADM_USER_M                  |     1 |    10 |       |     1   (0)| 00:00:01 |
+| 135 |                COLLECTION ITERATOR PICKLER FETCH             | STRING_SPLIT                       |  8168 | 16336 |       |    29   (0)| 00:00:01 |
+|*136 |              FILTER                                          |                                    |       |       |       |            |          |
+|*137 |               TABLE ACCESS BY INDEX ROWID                    | SSP_MST_MODEL_USER                 |     1 |    52 |       |     2   (0)| 00:00:01 |
+|*138 |                INDEX UNIQUE SCAN                             | PK_SSP_MST_MODEL_USER              |     1 |       |       |     1   (0)| 00:00:01 |
+| 139 |               SORT UNIQUE                                    |                                    |     2 |    44 |       |    10  (10)| 00:00:01 |
+| 140 |                UNION-ALL                                     |                                    |     2 |    22 |       |            |          |
+|*141 |                 FILTER                                       |                                    |       |       |       |            |          |
+| 142 |                  FAST DUAL                                   |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+|*143 |                 FILTER                                       |                                    |       |       |       |            |          |
+| 144 |                  HASH GROUP BY                               |                                    |     1 |    22 |       |     8  (13)| 00:00:01 |
+|*145 |                   TABLE ACCESS FULL                          | SSP_MST_DELEGATE                   |     1 |    22 |       |     7   (0)| 00:00:01 |
+|*146 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|*147 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|*148 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|*149 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|*150 |              COLLECTION ITERATOR PICKLER FETCH               | STRING_SPLIT                       |    82 |   164 |       |    29   (0)| 00:00:01 |
+|*151 |              COLLECTION ITERATOR PICKLER FETCH               | FN_GET_ITEM_LIKE_CONDITION         |    82 |   164 |       |    29   (0)| 00:00:01 |
+|*152 |           FILTER                                             |                                    |       |       |       |            |          |
+| 153 |            NESTED LOOPS OUTER                                |                                    |     1 |  2127 |       |  2117   (1)| 00:00:01 |
+|*154 |             HASH JOIN                                        |                                    |     1 |  2065 |       |   566   (1)| 00:00:01 |
+| 155 |              JOIN FILTER CREATE                              | :BF0000                            |     1 |   463 |       |     4   (0)| 00:00:01 |
+| 156 |               NESTED LOOPS                                   |                                    |     1 |   463 |       |     4   (0)| 00:00:01 |
+|*157 |                TABLE ACCESS BY INDEX ROWID BATCHED           | SSP_ANL_SHIP_REQ_EE                |     1 |    99 |       |     3   (0)| 00:00:01 |
+|*158 |                 INDEX RANGE SCAN                             | IX01_SSP_ANL_SHIP_REQ_EE           |     1 |       |       |     2   (0)| 00:00:01 |
+| 159 |                VIEW                                          | SCP_MST_BOD_N_V                    |     7 |  2548 |       |     1   (0)| 00:00:01 |
+| 160 |                 SORT UNIQUE                                  |                                    |       |       |       |            |          |
+| 161 |                  UNION-ALL PARTITION                         |                                    |       |       |       |            |          |
+| 162 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 163 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 164 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 165 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 166 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 167 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 168 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 169 |                   NESTED LOOPS OUTER                         |                                    |     1 |   291 |       |    10   (0)| 00:00:01 |
+| 170 |                    NESTED LOOPS OUTER                        |                                    |     1 |   245 |       |     7   (0)| 00:00:01 |
+| 171 |                     NESTED LOOPS                             |                                    |     1 |   199 |       |     4   (0)| 00:00:01 |
+| 172 |                      NESTED LOOPS                            |                                    |     1 |   126 |       |     3   (0)| 00:00:01 |
+| 173 |                       NESTED LOOPS                           |                                    |     1 |   106 |       |     3   (0)| 00:00:01 |
+|*174 |                        TABLE ACCESS BY INDEX ROWID           | SCP_MST_BOD                        |     1 |    78 |       |     2   (0)| 00:00:01 |
+|*175 |                         INDEX UNIQUE SCAN                    | PK_SCP_MST_BOD                     |     1 |       |       |     1   (0)| 00:00:01 |
+|*176 |                        TABLE ACCESS BY INDEX ROWID           | SCM_MST_SITE                       |     1 |    28 |       |     1   (0)| 00:00:01 |
+|*177 |                         INDEX UNIQUE SCAN                    | PK_SCM_MST_SITE                    |     1 |       |       |     0   (0)|          |
+|*178 |                       INDEX UNIQUE SCAN                      | PK_SCM_MST_SITE                    |     1 |    20 |       |     0   (0)|          |
+| 179 |                      TABLE ACCESS BY INDEX ROWID             | SCP_MST_DISTRIBUTION_ROUTE         |     1 |    73 |       |     1   (0)| 00:00:01 |
+|*180 |                       INDEX UNIQUE SCAN                      | PK_SCP_MST_DISTRIBUTION_ROUTE      |     1 |       |       |     0   (0)|          |
+| 181 |                     TABLE ACCESS BY INDEX ROWID BATCHED      | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*182 |                      INDEX RANGE SCAN                        | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+| 183 |                    TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*184 |                     INDEX RANGE SCAN                         | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+| 185 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 186 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 187 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 188 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 189 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 190 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 191 |                   FAST DUAL                                  |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 192 |                   NESTED LOOPS                               |                                    |     1 |   287 |       |    16   (0)| 00:00:01 |
+| 193 |                    NESTED LOOPS                              |                                    |   112 |   287 |       |    16   (0)| 00:00:01 |
+| 194 |                     NESTED LOOPS OUTER                       |                                    |     1 |   263 |       |     9   (0)| 00:00:01 |
+| 195 |                      NESTED LOOPS OUTER                      |                                    |     1 |   217 |       |     6   (0)| 00:00:01 |
+| 196 |                       NESTED LOOPS                           |                                    |     1 |   171 |       |     3   (0)| 00:00:01 |
+| 197 |                        NESTED LOOPS                          |                                    |     1 |    98 |       |     2   (0)| 00:00:01 |
+|*198 |                         TABLE ACCESS BY INDEX ROWID          | SCP_MST_BOD                        |     1 |    78 |       |     2   (0)| 00:00:01 |
+|*199 |                          INDEX UNIQUE SCAN                   | PK_SCP_MST_BOD                     |     1 |       |       |     1   (0)| 00:00:01 |
+|*200 |                         INDEX UNIQUE SCAN                    | PK_SCM_MST_SITE                    |     1 |    20 |       |     0   (0)|          |
+| 201 |                        TABLE ACCESS BY INDEX ROWID           | SCP_MST_DISTRIBUTION_ROUTE         |     1 |    73 |       |     1   (0)| 00:00:01 |
+|*202 |                         INDEX UNIQUE SCAN                    | PK_SCP_MST_DISTRIBUTION_ROUTE      |     1 |       |       |     0   (0)|          |
+| 203 |                       TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*204 |                        INDEX RANGE SCAN                      | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+| 205 |                      TABLE ACCESS BY INDEX ROWID BATCHED     | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*206 |                       INDEX RANGE SCAN                       | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+|*207 |                     INDEX RANGE SCAN                         | IDX02_SCM_MST_SITE                 |   112 |       |       |     1   (0)| 00:00:01 |
+|*208 |                    TABLE ACCESS BY INDEX ROWID               | SCM_MST_SITE                       |     1 |    24 |       |     7   (0)| 00:00:01 |
+| 209 |              VIEW                                            | SSP_MST_SITE_ITEM_EE_V             | 15915 |    24M|       |   562   (1)| 00:00:01 |
+| 210 |               HASH GROUP BY                                  |                                    | 15915 |  9060K|       |   562   (1)| 00:00:01 |
+| 211 |                JOIN FILTER USE                               | :BF0000                            |    48 | 27984 |       |   561   (1)| 00:00:01 |
+| 212 |                 NESTED LOOPS                                 |                                    |    48 | 27984 |       |   561   (1)| 00:00:01 |
+|*213 |                  HASH JOIN RIGHT OUTER                       |                                    |    33 | 18216 |       |   462   (1)| 00:00:01 |
+|*214 |                   INDEX RANGE SCAN                           | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |    18 |   792 |       |     3   (0)| 00:00:01 |
+| 215 |                   NESTED LOOPS                               |                                    |    33 | 16764 |       |   459   (1)| 00:00:01 |
+|*216 |                    HASH JOIN OUTER                           |                                    |    30 | 14430 |       |   399   (1)| 00:00:01 |
+| 217 |                     NESTED LOOPS OUTER                       |                                    |    30 | 12870 |       |   381   (1)| 00:00:01 |
+|*218 |                      HASH JOIN                               |                                    |    30 | 11400 |       |   350   (1)| 00:00:01 |
+|*219 |                       HASH JOIN RIGHT OUTER                  |                                    |   413 |   135K|       |    64   (0)| 00:00:01 |
+| 220 |                        TABLE ACCESS FULL                     | SCM_FACTORY_M                      |   123 |  3444 |       |     5   (0)| 00:00:01 |
+|*221 |                        HASH JOIN RIGHT OUTER                 |                                    |   413 |   123K|       |    59   (0)| 00:00:01 |
+|*222 |                         INDEX RANGE SCAN                     | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |    18 |  1026 |       |     3   (0)| 00:00:01 |
+|*223 |                         HASH JOIN RIGHT OUTER                |                                    |   413 |   100K|       |    56   (0)| 00:00:01 |
+|*224 |                          INDEX RANGE SCAN                    | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |    11 |   484 |       |     3   (0)| 00:00:01 |
+| 225 |                          NESTED LOOPS OUTER                  |                                    |   413 | 85078 |       |    53   (0)| 00:00:01 |
+| 226 |                           NESTED LOOPS                       |                                    |   413 | 64428 |       |    52   (0)| 00:00:01 |
+| 227 |                            NESTED LOOPS OUTER                |                                    |    21 |  2583 |       |    10   (0)| 00:00:01 |
+|*228 |                             HASH JOIN OUTER                  |                                    |    21 |  1953 |       |     9   (0)| 00:00:01 |
+| 229 | CHED                         TABLE ACCESS BY INDEX ROWID BAT | SCM_MST_SITE                       |    21 |   693 |       |     5   (0)| 00:00:01 |
+|*230 |                               INDEX RANGE SCAN               | IDX04_SCM_MST_SITE                 |    21 |       |       |     2   (0)| 00:00:01 |
+|*231 | CHED                         TABLE ACCESS BY INDEX ROWID BAT | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    60 |       |     4   (0)| 00:00:01 |
+|*232 |                               INDEX RANGE SCAN               | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |     1 |       |       |     3   (0)| 00:00:01 |
+|*233 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_SITE                       |     1 |    30 |       |     1   (0)| 00:00:01 |
+|*234 |                              INDEX RANGE SCAN                | IDX03_SCM_MST_SITE                 |     1 |       |       |     0   (0)|          |
+|*235 |                            INDEX RANGE SCAN                  | IDX04_SCM_MST_SITE_ITEM            |    20 |   660 |       |     2   (0)| 00:00:01 |
+| 236 |                           TABLE ACCESS BY INDEX ROWID        | SSP_MST_SHIP_MASTER_EE             |     1 |    50 |       |     1   (0)| 00:00:01 |
+|*237 |                            INDEX UNIQUE SCAN                 | PK_SSP_MST_SHIP_MASTER_EE          |     1 |       |       |     0   (0)|          |
+|*238 |                       TABLE ACCESS FULL                      | SCP_MST_FINAL_ITEM                 |  1168 | 52560 |       |   286   (1)| 00:00:01 |
+| 239 |                      TABLE ACCESS BY INDEX ROWID BATCHED     | SCP_MST_TACT_TIME                  |     1 |    49 |       |     2   (0)| 00:00:01 |
+|*240 |                       INDEX RANGE SCAN                       | PK_SCP_MST_TACT_TIME               |     1 |       |       |     1   (0)| 00:00:01 |
+| 241 |                     TABLE ACCESS BY INDEX ROWID BATCHED      | SCM_ADM_LOOKUP_MASTER_DETAIL       |   139 |  7228 |       |    18   (0)| 00:00:01 |
+|*242 |                      INDEX RANGE SCAN                        | PK_SCM_ADM_LOOKUP_MASTER_DETAIL    |   139 |       |       |     4   (0)| 00:00:01 |
+| 243 |                    TABLE ACCESS BY INDEX ROWID BATCHED       | SCP_MST_FINAL_ITEM                 |     1 |    27 |       |     2   (0)| 00:00:01 |
+|*244 |                     INDEX RANGE SCAN                         | IX01_SCP_MST_FINAL_ITEM            |     1 |       |       |     1   (0)| 00:00:01 |
+|*245 |                  TABLE ACCESS BY INDEX ROWID BATCHED         | SCM_ITEM_M                         |     1 |    31 |       |     3   (0)| 00:00:01 |
+|*246 |                   INDEX RANGE SCAN                           | IX_SCM_ITEM_M_FBI01                |     1 |       |       |     2   (0)| 00:00:01 |
+|*247 |             TABLE ACCESS BY INDEX ROWID BATCHED              | SSP_ANL_SHIP_PLAN_EE               |     1 |    62 |       |  1552   (1)| 00:00:01 |
+|*248 |              INDEX SKIP SCAN                                 | IDX01_SSP_ANL_SHIP_PLAN_EE         | 46352 |       |       |   204   (0)| 00:00:01 |
+|*249 |            FILTER                                            |                                    |       |       |       |            |          |
+|*250 |             TABLE ACCESS BY INDEX ROWID                      | SSP_MST_MODEL_USER                 |     1 |    52 |       |     2   (0)| 00:00:01 |
+|*251 |              INDEX UNIQUE SCAN                               | PK_SSP_MST_MODEL_USER              |     1 |       |       |     1   (0)| 00:00:01 |
+| 252 |             SORT UNIQUE                                      |                                    |     2 |    44 |       |    10  (10)| 00:00:01 |
+| 253 |              UNION-ALL                                       |                                    |     2 |    22 |       |            |          |
+|*254 |               FILTER                                         |                                    |       |       |       |            |          |
+| 255 |                FAST DUAL                                     |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+|*256 |               FILTER                                         |                                    |       |       |       |            |          |
+| 257 |                HASH GROUP BY                                 |                                    |     1 |    22 |       |     8  (13)| 00:00:01 |
+|*258 |                 TABLE ACCESS FULL                            | SSP_MST_DELEGATE                   |     1 |    22 |       |     7   (0)| 00:00:01 |
+|*259 |            COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                       |     1 |     2 |       |     2   (0)| 00:00:01 |
+|*260 |            COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                       |     1 |     2 |       |     2   (0)| 00:00:01 |
+|*261 |            COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                       |     1 |     2 |       |     2   (0)| 00:00:01 |
+|*262 |            COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                       |     1 |     2 |       |     2   (0)| 00:00:01 |
+|*263 |            COLLECTION ITERATOR PICKLER FETCH                 | STRING_SPLIT                       |     1 |     2 |       |     2   (0)| 00:00:01 |
+|*264 |            COLLECTION ITERATOR PICKLER FETCH                 | FN_GET_ITEM_LIKE_CONDITION         |     1 |     2 |       |     2   (0)| 00:00:01 |
+|*265 |         TABLE ACCESS BY INDEX ROWID                          | SSP_MST_MODEL_USER                 |     1 |    41 |       |     1   (0)| 00:00:01 |
+|*266 |          INDEX UNIQUE SCAN                                   | PK_SSP_MST_MODEL_USER              |     1 |       |       |     0   (0)|          |
+|*267 |        TABLE ACCESS BY INDEX ROWID                           | SCM_ADM_USER_M                     |     1 |    51 |       |     1   (0)| 00:00:01 |
+|*268 |         INDEX UNIQUE SCAN                                    | PK_SCM_ADM_USER_M                  |     1 |       |       |     0   (0)|          |
+|*269 |       TABLE ACCESS BY INDEX ROWID                            | SCM_ADM_USER_M                     |     1 |    51 |       |     1   (0)| 00:00:01 |
+|*270 |        INDEX UNIQUE SCAN                                     | PK_SCM_ADM_USER_M                  |     1 |       |       |     0   (0)|          |
+|*271 |      VIEW                                                    | SCP_MST_BOD_N_V                    |     1 |   781 |       |     1   (0)| 00:00:01 |
+| 272 |       SORT UNIQUE                                            |                                    |       |       |       |            |          |
+| 273 |        UNION-ALL PARTITION                                   |                                    |       |       |       |            |          |
+| 274 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 275 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 276 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 277 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 278 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 279 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 280 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 281 |         NESTED LOOPS OUTER                                   |                                    |     1 |   291 |       |    10   (0)| 00:00:01 |
+| 282 |          NESTED LOOPS OUTER                                  |                                    |     1 |   245 |       |     7   (0)| 00:00:01 |
+| 283 |           NESTED LOOPS                                       |                                    |     1 |   199 |       |     4   (0)| 00:00:01 |
+| 284 |            NESTED LOOPS                                      |                                    |     1 |   126 |       |     3   (0)| 00:00:01 |
+| 285 |             NESTED LOOPS                                     |                                    |     1 |   106 |       |     3   (0)| 00:00:01 |
+| 286 |              TABLE ACCESS BY INDEX ROWID                     | SCP_MST_BOD                        |     1 |    78 |       |     2   (0)| 00:00:01 |
+|*287 |               INDEX UNIQUE SCAN                              | PK_SCP_MST_BOD                     |     1 |       |       |     1   (0)| 00:00:01 |
+|*288 |              TABLE ACCESS BY INDEX ROWID                     | SCM_MST_SITE                       |     1 |    28 |       |     1   (0)| 00:00:01 |
+|*289 |               INDEX UNIQUE SCAN                              | PK_SCM_MST_SITE                    |     1 |       |       |     0   (0)|          |
+|*290 |             INDEX UNIQUE SCAN                                | PK_SCM_MST_SITE                    |     1 |    20 |       |     0   (0)|          |
+| 291 |            TABLE ACCESS BY INDEX ROWID                       | SCP_MST_DISTRIBUTION_ROUTE         |     1 |    73 |       |     1   (0)| 00:00:01 |
+|*292 |             INDEX UNIQUE SCAN                                | PK_SCP_MST_DISTRIBUTION_ROUTE      |     1 |       |       |     0   (0)|          |
+| 293 |           TABLE ACCESS BY INDEX ROWID BATCHED                | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*294 |            INDEX RANGE SCAN                                  | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+| 295 |          TABLE ACCESS BY INDEX ROWID BATCHED                 | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*296 |           INDEX RANGE SCAN                                   | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+| 297 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 298 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 299 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 300 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 301 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 302 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 303 |         FAST DUAL                                            |                                    |     1 |       |       |     2   (0)| 00:00:01 |
+| 304 |         NESTED LOOPS                                         |                                    |     1 |   287 |       |    16   (0)| 00:00:01 |
+| 305 |          NESTED LOOPS                                        |                                    |   112 |   287 |       |    16   (0)| 00:00:01 |
+| 306 |           NESTED LOOPS OUTER                                 |                                    |     1 |   263 |       |     9   (0)| 00:00:01 |
+| 307 |            NESTED LOOPS OUTER                                |                                    |     1 |   217 |       |     6   (0)| 00:00:01 |
+| 308 |             NESTED LOOPS                                     |                                    |     1 |   171 |       |     3   (0)| 00:00:01 |
+| 309 |              NESTED LOOPS                                    |                                    |     1 |    98 |       |     2   (0)| 00:00:01 |
+| 310 |               TABLE ACCESS BY INDEX ROWID                    | SCP_MST_BOD                        |     1 |    78 |       |     2   (0)| 00:00:01 |
+|*311 |                INDEX UNIQUE SCAN                             | PK_SCP_MST_BOD                     |     1 |       |       |     1   (0)| 00:00:01 |
+|*312 |               INDEX UNIQUE SCAN                              | PK_SCM_MST_SITE                    |     1 |    20 |       |     0   (0)|          |
+| 313 |              TABLE ACCESS BY INDEX ROWID                     | SCP_MST_DISTRIBUTION_ROUTE         |     1 |    73 |       |     1   (0)| 00:00:01 |
+|*314 |               INDEX UNIQUE SCAN                              | PK_SCP_MST_DISTRIBUTION_ROUTE      |     1 |       |       |     0   (0)|          |
+| 315 |             TABLE ACCESS BY INDEX ROWID BATCHED              | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*316 |              INDEX RANGE SCAN                                | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+| 317 |            TABLE ACCESS BY INDEX ROWID BATCHED               | SCM_ADM_LOOKUP_MASTER_DETAIL       |     1 |    46 |       |     3   (0)| 00:00:01 |
+|*318 |             INDEX RANGE SCAN                                 | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |     1 |       |       |     2   (0)| 00:00:01 |
+|*319 |           INDEX RANGE SCAN                                   | IDX02_SCM_MST_SITE                 |   112 |       |       |     1   (0)| 00:00:01 |
+|*320 |          TABLE ACCESS BY INDEX ROWID                         | SCM_MST_SITE                       |     1 |    24 |       |     7   (0)| 00:00:01 |
+|*321 |     VIEW                                                     |                                    |   440K|    19M|       | 17960   (1)| 00:00:01 |
+|*322 |      WINDOW SORT PUSHED RANK                                 |                                    |   701K|    23M|    32M| 17960   (1)| 00:00:01 |
+|*323 |       TABLE ACCESS FULL                                      | SSP_ANL_SHIP_CONFIRM_CHG_REQ_DE    |   701K|    23M|       | 11452   (1)| 00:00:01 |
+|*324 |    TABLE ACCESS BY INDEX ROWID                               | SCM_ADM_USER_M                     |     1 |    51 |       |     1   (0)| 00:00:01 |
+|*325 |     INDEX UNIQUE SCAN                                        | PK_SCM_ADM_USER_M                  |     1 |       |       |     0   (0)|          |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("SA"."BASIS_YYYYMMDD"=:B1)
+   5 - access("IA"."CONFIRM_ID"="A"."CONFIRM_ID")
+  14 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (NVL(:B9,'Y')='Y' OR  IS NOT NULL) AND (TRIM(:B8) IS NULL OR UPPER(:B8)='ALL' OR  IS NOT 
+              NULL) AND (TRIM(:B6) IS NULL OR UPPER(:B6)='ALL' OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR  IS NOT NULL) AND (TRIM(:B7) IS 
+              NULL OR UPPER(TRIM(:B7))='ALL' OR  IS NOT NULL OR  IS NOT NULL OR  IS NOT NULL)))
+  15 - filter(:B5<>'Y')
+  16 - access("XC"."DIVISION_ID"="XB"."DIVISION_ID" AND "XC"."SCM_SITE_ID"="XB"."SCM_SITE_ID" AND "XC"."ITEM_ID"="XB"."ITEM_ID" AND 
+              "XC"."YYYYMMDD"="XA"."YYYYMMDD")
+  17 - access("XB"."DIVISION_ID"="XA"."DIVISION_ID" AND "XB"."SCM_SITE_ID"="XA"."FROM_SITE" AND "XB"."ITEM_ID"="XA"."ITEM_ID")
+  18 - filter(("XA"."FROM_SITE_COMPANY_ID"=:B10 AND "XA"."QTY">0 AND "XA"."CHANGE_TYPE"='C'))
+  19 - access("XA"."DIVISION_ID"=:B11 AND "XA"."YYYYMMDD">=REPLACE(:B4,'-','') AND "XA"."YYYYMMDD"<=REPLACE(:B3,'-',''))
+  23 - access("LC"."SEGMENT1"="CF"."CELL_TYPE_GROUP_CODE")
+  24 - access("LC"."LOOKUP_TYPE"='CELL_TYPE_GROUP_CODE')
+  26 - access("L"."SEGMENT1"="T"."PLANT_SITE_ID" AND "L"."SEGMENT4"="T"."LINE_ID")
+  28 - access("F"."DIVISION_ID"="S"."DIVISION_ID" AND "F"."ITEM_ID"="S"."ITEM_ID")
+  29 - access("B"."COMPANY_ID"="MS"."COMPANY_ID" AND "B"."PLANT_ID"="MS"."PLANT_ID" AND "B"."DIVISION_ID"="M"."DIVISION_ID" AND 
+              "B"."FACTORY_ID"="M"."FACTORY_ID")
+  31 - access("LO"."SEGMENT1"="M"."DIVISION_ID" AND "LO"."SEGMENT2"="M"."ELECTRODE_POST_OPER_CODE")
+  32 - access("LO"."LOOKUP_TYPE"='ELECTRODE_POST_OPER_CODE')
+  33 - access("LP"."SEGMENT1"="M"."PACKAGE_TYPE_CODE")
+  34 - access("LP"."LOOKUP_TYPE"='ELECTRODE_PACKAGE_TYPE')
+  38 - access("LA"."SEGMENT3"="MS"."DIVISION_ID" AND "LA"."SEGMENT4"="MS"."PLANT_ID")
+  40 - access("MS"."DIVISION_ID"=:B11 AND "MS"."SITE_TYPE"='PLANT')
+  41 - filter("LA"."VALID_YN"='Y')
+  42 - access("LA"."LOOKUP_TYPE"='ELECTRODE_ASSY_PLANT_MAPPING' AND "LA"."SEGMENT3"=:B11)
+       filter("LA"."SEGMENT3"=:B11)
+  43 - filter(("LS"."SITE_TYPE"='PLANT' AND "LS"."DIVISION_ID"="LA"."SEGMENT1"))
+  44 - access("LS"."PLANT_ID"="LA"."SEGMENT2" AND "LS"."OPERATION_GROUP"='A')
+  45 - access("S"."DIVISION_ID"=:B11 AND "MS"."SCM_SITE_ID"="S"."SCM_SITE_ID")
+  47 - access("M"."DIVISION_ID"=:B11 AND "M"."SCM_SITE_ID"="S"."SCM_SITE_ID" AND "M"."ITEM_ID"="S"."ITEM_ID")
+  48 - filter(("F"."CELL_ITEM_ID" IS NOT NULL AND "F"."DIVISION_ID"=:B11 AND "F"."OPERATION_GROUP"='E'))
+  50 - access("T"."DIVISION_ID"=:B11 AND "T"."PLANT_SITE_ID"="S"."SCM_SITE_ID" AND "T"."ITEM_ID"="S"."ITEM_ID")
+  52 - access("L"."LOOKUP_TYPE"='ELECTRODE_LINE_WIDE_RATE')
+  54 - access("CF"."ITEM_ID"="F"."CELL_ITEM_ID")
+  55 - filter("ITEM_ID"="F"."ITEM_ID")
+  56 - access("DIVISION_ID"=:B11 AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR("F"."ITEM_ID",1,12))
+  57 - filter("XC"."MEASURE"='P_SHIP_PLAN_SIMU_ETD')
+  58 - access("XC"."PLAN_START_YYYYMMDD"=:B12 AND "XC"."DIVISION_ID"=:B11)
+       filter("XC"."DIVISION_ID"=:B11)
+  60 - access(UPPER("SA"."USER_NM")=UPPER(VALUE(KOKBF$)))
+  62 - access("SA"."USER_ID"=:B1)
+  64 - access(UPPER("SA"."USER_ID")=UPPER(VALUE(KOKBF$)))
+  65 - access("SA"."USER_ID"=:B1)
+  67 - filter(("SA"."TEAM_LEADER"=CASE :B14 WHEN 'Y' THEN :B13 ELSE 'X' END  OR "SA"."PART_LEADER"=CASE :B15 WHEN 'Y' THEN :B13 ELSE 'X' END  OR  
+              IS NOT NULL))
+  68 - filter("SA"."VALID_YN"='Y')
+  69 - access("SA"."DIVISION_ID"=:B1 AND "SA"."FROM_SITE"=:B2 AND "SA"."ITEM_ID"=:B3)
+  72 - filter(CASE :B16 WHEN 'Y' THEN :B13 ELSE 'X' END =:B1)
+  74 - filter(CASE :B17 WHEN 'Y' THEN "SB"."USER_ID" ELSE 'X' END =:B1)
+  76 - filter(("SB"."DELEGATEE_ID"=:B13 AND "SB"."VALID_YN"='Y'))
+  77 - filter(UPPER(TRIM(VALUE(KOKBF$)))=UPPER(:B1))
+  78 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+  79 - filter(VALUE(KOKBF$)=:B1)
+  80 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+  81 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+  82 - filter(VALUE(KOKBF$)=:B1)
+  83 - filter(((LNNVL(:B5<>'Y') OR LNNVL("XA"."YYYYMMDD">=REPLACE(:B4,'-','')) OR LNNVL("XA"."YYYYMMDD"<=REPLACE(:B3,'-','')) OR (LNNVL(TRIM(:B2) 
+              IS NULL) AND LNNVL( IS NOT NULL))) AND (NVL(:B9,'Y')='Y' OR  IS NOT NULL) AND (TRIM(:B8) IS NULL OR UPPER(:B8)='ALL' OR  IS NOT NULL) AND 
+              (TRIM(:B6) IS NULL OR UPPER(:B6)='ALL' OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR  IS NOT NULL) AND (TRIM(:B7) IS NULL OR 
+              UPPER(TRIM(:B7))='ALL' OR  IS NOT NULL OR  IS NOT NULL OR  IS NOT NULL)))
+  84 - filter(:B5='Y')
+  86 - access("XB"."DIVISION_ID"="XA"."DIVISION_ID" AND "XB"."SCM_SITE_ID"="XA"."FROM_SITE" AND "XB"."ITEM_ID"="XA"."ITEM_ID")
+  87 - filter(("XA"."FROM_SITE_COMPANY_ID"=:B10 AND "XA"."QTY">0 AND "XA"."CHANGE_TYPE"='C'))
+  88 - access("XA"."DIVISION_ID"=:B11 AND "XA"."YYYYMMDD"=REPLACE(:B4,'-',''))
+  92 - access("LC"."SEGMENT1"="CF"."CELL_TYPE_GROUP_CODE")
+  93 - access("LC"."LOOKUP_TYPE"='CELL_TYPE_GROUP_CODE')
+  95 - access("L"."SEGMENT1"="T"."PLANT_SITE_ID" AND "L"."SEGMENT4"="T"."LINE_ID")
+  97 - access("F"."DIVISION_ID"="S"."DIVISION_ID" AND "F"."ITEM_ID"="S"."ITEM_ID")
+  98 - access("B"."COMPANY_ID"="MS"."COMPANY_ID" AND "B"."PLANT_ID"="MS"."PLANT_ID" AND "B"."DIVISION_ID"="M"."DIVISION_ID" AND 
+              "B"."FACTORY_ID"="M"."FACTORY_ID")
+ 100 - access("LO"."SEGMENT1"="M"."DIVISION_ID" AND "LO"."SEGMENT2"="M"."ELECTRODE_POST_OPER_CODE")
+ 101 - access("LO"."LOOKUP_TYPE"='ELECTRODE_POST_OPER_CODE')
+ 102 - access("LP"."SEGMENT1"="M"."PACKAGE_TYPE_CODE")
+ 103 - access("LP"."LOOKUP_TYPE"='ELECTRODE_PACKAGE_TYPE')
+ 107 - access("LA"."SEGMENT3"="MS"."DIVISION_ID" AND "LA"."SEGMENT4"="MS"."PLANT_ID")
+ 109 - access("MS"."DIVISION_ID"=:B11 AND "MS"."SITE_TYPE"='PLANT')
+ 110 - filter("LA"."VALID_YN"='Y')
+ 111 - access("LA"."LOOKUP_TYPE"='ELECTRODE_ASSY_PLANT_MAPPING' AND "LA"."SEGMENT3"=:B11)
+       filter("LA"."SEGMENT3"=:B11)
+ 112 - filter(("LS"."SITE_TYPE"='PLANT' AND "LS"."DIVISION_ID"="LA"."SEGMENT1"))
+ 113 - access("LS"."PLANT_ID"="LA"."SEGMENT2" AND "LS"."OPERATION_GROUP"='A')
+ 114 - access("S"."DIVISION_ID"=:B11 AND "MS"."SCM_SITE_ID"="S"."SCM_SITE_ID")
+ 116 - access("M"."DIVISION_ID"=:B11 AND "M"."SCM_SITE_ID"="S"."SCM_SITE_ID" AND "M"."ITEM_ID"="S"."ITEM_ID")
+ 117 - filter(("F"."CELL_ITEM_ID" IS NOT NULL AND "F"."DIVISION_ID"=:B11 AND "F"."OPERATION_GROUP"='E'))
+ 119 - access("T"."DIVISION_ID"=:B11 AND "T"."PLANT_SITE_ID"="S"."SCM_SITE_ID" AND "T"."ITEM_ID"="S"."ITEM_ID")
+ 121 - access("L"."LOOKUP_TYPE"='ELECTRODE_LINE_WIDE_RATE')
+ 123 - access("CF"."ITEM_ID"="F"."CELL_ITEM_ID")
+ 124 - filter("ITEM_ID"="F"."ITEM_ID")
+ 125 - access("DIVISION_ID"=:B11 AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR("F"."ITEM_ID",1,12))
+ 126 - filter(("XC"."ITEM_ID"="XB"."ITEM_ID" AND "XC"."YYYYMMDD"="XA"."YYYYMMDD" AND "XC"."SCM_SITE_ID"="XB"."SCM_SITE_ID" AND 
+              "XC"."MEASURE"='P_SHIP_PLAN_SIMU_ETD'))
+ 127 - access("XC"."PLAN_START_YYYYMMDD"=:B12 AND "XC"."DIVISION_ID"=:B11)
+       filter("XC"."DIVISION_ID"=:B11)
+ 129 - access(UPPER("SA"."USER_NM")=UPPER(VALUE(KOKBF$)))
+ 131 - access("SA"."USER_ID"=:B1)
+ 133 - access(UPPER("SA"."USER_ID")=UPPER(VALUE(KOKBF$)))
+ 134 - access("SA"."USER_ID"=:B1)
+ 136 - filter(("SA"."TEAM_LEADER"=CASE :B14 WHEN 'Y' THEN :B13 ELSE 'X' END  OR "SA"."PART_LEADER"=CASE :B15 WHEN 'Y' THEN :B13 ELSE 'X' END  OR  
+              IS NOT NULL))
+ 137 - filter("SA"."VALID_YN"='Y')
+ 138 - access("SA"."DIVISION_ID"=:B1 AND "SA"."FROM_SITE"=:B2 AND "SA"."ITEM_ID"=:B3)
+ 141 - filter(CASE :B16 WHEN 'Y' THEN :B13 ELSE 'X' END =:B1)
+ 143 - filter(CASE :B17 WHEN 'Y' THEN "SB"."USER_ID" ELSE 'X' END =:B1)
+ 145 - filter(("SB"."DELEGATEE_ID"=:B13 AND "SB"."VALID_YN"='Y'))
+ 146 - filter(UPPER(TRIM(VALUE(KOKBF$)))=UPPER(:B1))
+ 147 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+ 148 - filter(VALUE(KOKBF$)=:B1)
+ 149 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+ 150 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+ 151 - filter(VALUE(KOKBF$)=:B1)
+ 152 - filter(((NVL(:B9,'Y')='Y' OR  IS NOT NULL) AND (TRIM(:B8) IS NULL OR UPPER(:B8)='ALL' OR  IS NOT NULL) AND (TRIM(:B6) IS NULL OR 
+              UPPER(:B6)='ALL' OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR UPPER(:B1)='ALL' OR  IS NOT NULL) AND (TRIM(:B7) IS NULL OR UPPER(TRIM(:B7))='ALL' OR  
+              IS NOT NULL OR  IS NOT NULL OR  IS NOT NULL)))
+ 154 - access("XC"."DIVISION_ID"="XA"."FROM_DIVISION_ID" AND "XC"."SCM_SITE_ID"="XA"."FROM_SITE" AND "XC"."ITEM_ID"="XA"."ITEM_ID")
+ 157 - filter((((:B5<>'Y' AND "XA"."ETD_DATE">=REPLACE(:B4,'-','') AND "XA"."ETD_DATE"<=REPLACE(:B3,'-','')) OR (:B5='Y' AND 
+              "XA"."ETD_DATE"=REPLACE(:B4,'-',''))) AND "XA"."QTY">0 AND "XA"."ETD_DATE">=TO_CHAR(TO_DATE(:B12,'YYYYMMDD')+"FN_GET_ANL_SHIP_FROZEN_DAY_CNT"(:B18,
+              "XA"."FROM_DIVISION_ID","XA"."FROM_SITE",:B12),'YYYYMMDD')))
+ 158 - access("XA"."FROM_COMPANY_ID"=:B10 AND "XA"."FROM_DIVISION_ID"=:B11)
+ 174 - filter("B"."DIVISION_ID"=:B11)
+ 175 - access("B"."BOD_ID"="XA"."BOD_ID")
+ 176 - filter("S"."SITE_TYPE"='SALES')
+ 177 - access("S"."DIVISION_ID"=:B11 AND "B"."TO_SITE"="S"."SCM_SITE_ID")
+ 178 - access("FS"."DIVISION_ID"=:B11 AND "B"."FROM_SITE"="FS"."SCM_SITE_ID")
+ 180 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+ 182 - access("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 184 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 198 - filter("B"."DIVISION_ID"=:B11)
+ 199 - access("B"."BOD_ID"="XA"."BOD_ID")
+ 200 - access("FS"."DIVISION_ID"=:B11 AND "B"."FROM_SITE"="FS"."SCM_SITE_ID")
+ 202 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+ 204 - access("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 206 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 207 - access("S"."SITE_TYPE"='PLANT')
+ 208 - filter("B"."TO_SITE"="S"."SCM_SITE_ID")
+ 213 - access("LC"."SEGMENT1"="CF"."CELL_TYPE_GROUP_CODE")
+ 214 - access("LC"."LOOKUP_TYPE"='CELL_TYPE_GROUP_CODE')
+ 216 - access("L"."SEGMENT1"="T"."PLANT_SITE_ID" AND "L"."SEGMENT4"="T"."LINE_ID")
+ 218 - access("F"."DIVISION_ID"="S"."DIVISION_ID" AND "F"."ITEM_ID"="S"."ITEM_ID")
+ 219 - access("B"."COMPANY_ID"="MS"."COMPANY_ID" AND "B"."PLANT_ID"="MS"."PLANT_ID" AND "B"."DIVISION_ID"="M"."DIVISION_ID" AND 
+              "B"."FACTORY_ID"="M"."FACTORY_ID")
+ 221 - access("LO"."SEGMENT1"="M"."DIVISION_ID" AND "LO"."SEGMENT2"="M"."ELECTRODE_POST_OPER_CODE")
+ 222 - access("LO"."LOOKUP_TYPE"='ELECTRODE_POST_OPER_CODE')
+ 223 - access("LP"."SEGMENT1"="M"."PACKAGE_TYPE_CODE")
+ 224 - access("LP"."LOOKUP_TYPE"='ELECTRODE_PACKAGE_TYPE')
+ 228 - access("LA"."SEGMENT3"="MS"."DIVISION_ID" AND "LA"."SEGMENT4"="MS"."PLANT_ID")
+ 230 - access("MS"."DIVISION_ID"=:B11 AND "MS"."SITE_TYPE"='PLANT')
+ 231 - filter("LA"."VALID_YN"='Y')
+ 232 - access("LA"."LOOKUP_TYPE"='ELECTRODE_ASSY_PLANT_MAPPING' AND "LA"."SEGMENT3"=:B11)
+       filter("LA"."SEGMENT3"=:B11)
+ 233 - filter(("LS"."SITE_TYPE"='PLANT' AND "LS"."DIVISION_ID"="LA"."SEGMENT1"))
+ 234 - access("LS"."PLANT_ID"="LA"."SEGMENT2" AND "LS"."OPERATION_GROUP"='A')
+ 235 - access("S"."DIVISION_ID"=:B11 AND "MS"."SCM_SITE_ID"="S"."SCM_SITE_ID")
+ 237 - access("M"."DIVISION_ID"=:B11 AND "M"."SCM_SITE_ID"="S"."SCM_SITE_ID" AND "M"."ITEM_ID"="S"."ITEM_ID")
+ 238 - filter(("F"."CELL_ITEM_ID" IS NOT NULL AND "F"."DIVISION_ID"=:B11 AND "F"."OPERATION_GROUP"='E'))
+ 240 - access("T"."DIVISION_ID"=:B11 AND "T"."PLANT_SITE_ID"="S"."SCM_SITE_ID" AND "T"."ITEM_ID"="S"."ITEM_ID")
+ 242 - access("L"."LOOKUP_TYPE"='ELECTRODE_LINE_WIDE_RATE')
+ 244 - access("CF"."ITEM_ID"="F"."CELL_ITEM_ID")
+ 245 - filter("ITEM_ID"="F"."ITEM_ID")
+ 246 - access("DIVISION_ID"=:B11 AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR("F"."ITEM_ID",1,12))
+ 247 - filter(("XD"."YYYYMMDD"="XA"."ETD_DATE" AND "XD"."ITEM_ID"="XC"."ITEM_ID" AND "XD"."SCM_SITE_ID"="XC"."SCM_SITE_ID" AND 
+              "XD"."MEASURE"='P_SHIP_PLAN_SIMU_ETD'))
+ 248 - access("XD"."PLAN_START_YYYYMMDD"=:B12 AND "XD"."DIVISION_ID"=:B11)
+       filter("XD"."DIVISION_ID"=:B11)
+ 249 - filter(("SA"."TEAM_LEADER"=CASE :B14 WHEN 'Y' THEN :B13 ELSE 'X' END  OR "SA"."PART_LEADER"=CASE :B15 WHEN 'Y' THEN :B13 ELSE 'X' END  OR  
+              IS NOT NULL))
+ 250 - filter("SA"."VALID_YN"='Y')
+ 251 - access("SA"."DIVISION_ID"=:B1 AND "SA"."FROM_SITE"=:B2 AND "SA"."ITEM_ID"=:B3)
+ 254 - filter(CASE :B16 WHEN 'Y' THEN :B13 ELSE 'X' END =:B1)
+ 256 - filter(CASE :B17 WHEN 'Y' THEN "SB"."USER_ID" ELSE 'X' END =:B1)
+ 258 - filter(("SB"."DELEGATEE_ID"=:B13 AND "SB"."VALID_YN"='Y'))
+ 259 - filter(UPPER(TRIM(VALUE(KOKBF$)))=UPPER(:B1))
+ 260 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+ 261 - filter(VALUE(KOKBF$)=:B1)
+ 262 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+ 263 - filter(UPPER(TRIM(VALUE(KOKBF$)))=:B1)
+ 264 - filter(VALUE(KOKBF$)=:B1)
+ 265 - filter("E"."VALID_YN"='Y')
+ 266 - access("E"."DIVISION_ID"="A"."ORIGIN_FROM_DIVISION_ID" AND "E"."FROM_SITE"="A"."FROM_SITE" AND "E"."ITEM_ID"="A"."ITEM_ID")
+ 267 - filter("F"."USE_YN"='Y')
+ 268 - access("A"."REQUESTOR"="F"."USER_ID")
+ 269 - filter("C"."USE_YN"='Y')
+ 270 - access("A"."LAST_UPDATED_BY"="C"."USER_ID")
+ 271 - filter("B"."DIVISION_ID"=CASE "A"."DIVISION_ID" WHEN 'EE' THEN "A"."ORIGIN_FROM_DIVISION_ID" ELSE "A"."DIVISION_ID" END )
+ 287 - access("B"."BOD_ID"="A"."BOD_ID")
+ 288 - filter("S"."SITE_TYPE"='SALES')
+ 289 - access("B"."DIVISION_ID"="S"."DIVISION_ID" AND "B"."TO_SITE"="S"."SCM_SITE_ID")
+ 290 - access("B"."DIVISION_ID"="FS"."DIVISION_ID" AND "B"."FROM_SITE"="FS"."SCM_SITE_ID")
+ 292 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+ 294 - access("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 296 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 311 - access("B"."BOD_ID"="A"."BOD_ID")
+ 312 - access("B"."DIVISION_ID"="FS"."DIVISION_ID" AND "B"."FROM_SITE"="FS"."SCM_SITE_ID")
+ 314 - access("B"."ROUTE_ID"="R"."ROUTE_ID")
+ 316 - access("B"."INCOTERMS"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 318 - access("B"."ATTRIBUTE1"="SCM_ADM_LOOKUP_MASTER_DETAIL"."SEGMENT1" AND "LOOKUP_TYPE"='INCOTERMS' AND "VALID_YN"='Y')
+ 319 - access("S"."SITE_TYPE"='PLANT')
+ 320 - filter("B"."TO_SITE"="S"."SCM_SITE_ID")
+ 321 - filter("IA"."NUM"=1)
+ 322 - filter(ROW_NUMBER() OVER ( PARTITION BY "SA"."CONFIRM_ID" ORDER BY "SA"."CHANGE_REQ_NO" DESC )<=1)
+ 323 - filter("SA"."VALID_YN"='Y')
+ 324 - filter("G"."USE_YN"='Y')
+ 325 - access("E"."USER_ID"="G"."USER_ID")
+ 
+Note
+-----
+   - statistics feedback used for this statement
+ 
+SQL Analysis Report (identified by operation id/Query Block Name/Object Alias):
+-------------------------------------------------------------------------------
+ 
+  70 -  SET$2
+           -  The query block contains UNION which may be expensive. 
+              Consider using UNION ALL if duplicates are allowed or 
+              uniqueness is guaranteed.
+ 
+ 252 -  SET$5
+           -  The query block contains UNION which may be expensive. 
+              Consider using UNION ALL if duplicates are allowed or 
+              uniqueness is guaranteed.
+ 

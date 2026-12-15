@@ -1,2 +1,7 @@
 {"at":"2026-12-14T02:14:53.745Z","ev":"start","source":"/login","reason":"사용자 /login"}
 {"at":"2026-12-14T02:15:31.676Z","ev":"ok","source":"/login","sec":38,"email":"set","expiresAt":"2027-01-10T18:43:54.394Z"}
+{"at":"2026-12-15T02:12:41.655Z","ev":"start","source":"/login","reason":"사용자 /login"}
+{"at":"2026-12-15T02:12:46.451Z","ev":"ok","source":"/login","sec":5,"email":"set","expiresAt":"2027-01-10T18:43:53.780Z"}
+{"at":"2026-12-15T07:12:46.037Z","ev":"start","source":"/login","reason":"사용자 /login"}
+{"at":"2026-12-15T07:16:41.690Z","ev":"ok","source":"/login","sec":236,"email":"set","expiresAt":"2027-01-12T05:15:29.725Z"}
+{"at":"2026-12-15T07:16:39.861Z","ev":"ok","source":"claude auth login(세션 직접 실행)","sec":31,"email":"set","expiresAt":"2027-01-12T05:15:29.725Z"}

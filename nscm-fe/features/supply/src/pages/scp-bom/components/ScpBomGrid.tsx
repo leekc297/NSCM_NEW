@@ -9,7 +9,7 @@ import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { type MutableRefObject, useEffect, useMemo } from 'react';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
-import type { EditTracker } from '@foundation/utils';
+import type { EditTracker, NumberInputRule } from '@foundation/utils';
 import { DataGrid } from '@shared/components';
 
 import { EDITABLE_COLUMNS, MENU_ID, MERGE_COLUMNS } from '../scp-bom.constants';
@@ -25,6 +25,12 @@ interface Props {
 }
 
 const EDITABLE = EDITABLE_COLUMNS as readonly string[];
+
+// SI_ALT_PRIORITY 정수 전용 — 콤보(SEQ_NUMBER 1~N) 편집기에 '.'·'-' 타이핑이 그대로 들어가 소수가 입력됐다.
+//   공용 DataGrid numberRules 로 타이핑·편집 종료·붙여넣기 모두 차단한다.
+const NUMBER_RULES: Record<string, NumberInputRule> = {
+  SI_ALT_PRIORITY: { positiveOnly: true, integerOnly: true },
+};
 
 // EFF_START_DATE/EFF_END_DATE 는 메타 FPDate(표시전용 S)이나 GET SP 가 DATE 를
 //   'YYYY-MM-DD HH:MI:SS' 문자열로 내려, Wijmo 는 문자열엔 날짜 포맷(yyyy.MM.dd)을 못 입혀
@@ -168,6 +174,7 @@ export const ScpBomGrid = ({
       itemsSource={rows as unknown as WijmoRowItem[]}
       staticColumns={staticColumns}
       comboParams={comboParams}
+      numberRules={NUMBER_RULES}
       // 다단 병합헤더('Simulator' 그룹·PLANT_ID 상단 'Plant ID')는 메타 LARGE/SMALL_CLASS_LABEL 자동 소비.
       //   세로 계층 병합(전 표시 컬럼 좌측 누적)은 Cells + 위 updatedLayout 제한으로 적용(design 03 §3.4).
       allowMerging={AllowMerging.Cells}

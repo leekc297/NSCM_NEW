@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:33:22+09:00",
   "ms": 1797158002378,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "lateronsame n건 상한 resolved_by 판정과 지시문 표시 분리",
   "title": "이미 해결됨 판정은 앞선 반영 전체로 하고 8건 상한은 지시문 표시에만 씀",
   "evidence": "orch-improve.js:142-146 laterOnSame slice(0, 8), :139 dupEndOf, :148 priorLines, :1156 rbOk 가 같은 목록을 씀. 대기 안 20261212120425_INC 뒤 같은 대상에 반영된 안 9건 중 20261210173840_INC(appliedMs 1797061785862)가 가장 일러 목록에서 빠짐. 20261210173840_INC 는 대상 3개가 다 겹치고 나머지 8건은 orch-usercheck.js 1개만 겹침. 겹치는 대기 안: 20261212144520_INC 는 files 조건만, 20261212215619_SELF 는 '같음' 표시가 있는 안만, 20261212120854_INC 는 laterOnSame 을 그대로 씀 · 진단 사다리 묶음 L3|applyfail|orch-vision.js",
@@ -94,6 +94,39 @@
       "by": "VMO",
       "what": "진단 사다리 묶음 L3|applyfail|orchestra.js 같은 원인: 이미 해결됨 판정은 앞선 반영 전체로 하고 8건 상한은 지시문 표시에만 씀(20261213193322_SELF 와 같음)",
       "evidence": "orch-improve.js:142-145 laterOnSame slice(0, 8), :139 dupEndOf, :1190 rbOk. 20261213193322_SELF 가 미확인으로 둔 '상한으로 실패한 과거 사례' 1건을 확인함: 20261205202758_SELF(2026-12-14 08:23:31 실패)를 해결한 20261210001446_SELF(appliedMs 1797068583870) 뒤에 orchestra.js 대상 안 13건이 먼저 반영돼 8건 목록에서 빠짐. 13건 = 20261210165322_INC, 20261205202800_SELF, 20261212092759_SELF, 20261212061653_SELF, 20261212061658_SELF, 20261212000043_SELF, 20261212020223_SELF, 20261212020217_SELF, 20261210001455_SELF, 20261210001450_SELF, 20261209074722_SELF, 20261203214758_SELF, 20261212181545_SELF. 대조: 20261204092414_SELF 는 3건이라 상한과 관계없음"
+    },
+    {
+      "at": "2026-12-15T01:38:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T01:38:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9242, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 01:37:43), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0138"
+    },
+    {
+      "at": "2026-12-15T01:38:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T01:48:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9251, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-15T01:48:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-15 01:39 ~ 01:45 실행. 시험 추가 전: t_improve_link.js ALL PASS, t_orch_improve_prior.js ALL PASS. 시험 추가 뒤 코드 편집 전 → 편집 뒤: t_orch_improve_prior.js 'FAIL 6b, 6c, 6d / SOME FAIL' → 'ALL PASS', t_improve_link.js 'ALL PASS' → 'ALL PASS'. node --check orch-improve.js 오류 없음. t_orch_wave.js ALL PASS(앞선 반영 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-15T01-38-44_claude_orch.log",
+      "sec": 409,
+      "costUsd": 1.538305,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_improve_link.js",
+        "tools/VibeManager/test/t_orch_improve_prior.js"
+      ]
     }
   ],
   "plain": {
@@ -197,5 +230,64 @@
   ],
   "autoWaitMs": 1797221025827,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797266306422,
+  "autoFp": "bc3877b611",
+  "applyStartMs": 1797266323978,
+  "aiEndMs": 1797266733120,
+  "verifyJudge": {
+    "at": "2026-12-15T01:45:37+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9251, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self0138",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797266916294,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_improve_link.js tools/VibeManager → ALL PASS(PASS 56). 더한 사례 21b(9건이면 가장 이른 안도 laterOnSame 에 있음), 21c(등록 전 반영된 안 없음), 21d(다른 파일 안 없음) PASS. laterOnSame 은 이미 자르지 않는 상태라 orch-improve.js 편집 전에도 세 사례가 PASS 였음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve_prior.js tools/VibeManager → 편집 전 6b, 6c, 6d FAIL(SOME FAIL), 편집 뒤 ALL PASS(PASS 17). 첫 줄 = 20261210173840_INC, 앞선 반영 줄 8개, '그 밖의 앞선 반영 1건: 20261209191635_SELF'. 안 10건의 id, 시험 아닌 대상, 시각 간격은 개선안 기록 값임"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "t_improve_link.js 21e: 묶음 사례 20261211155040_INC, 20261210202703_INC 에 resolved_by 20261210173840_INC(9번째 앞선 반영)와 대상 밖 CSV 2개를 넣으면 2건 superseded. 20261212144520_INC 는 대기 상태라 그 안의 조건 대신 이미 있는 aiWroteOf 조건으로 확인함. orch-improve.js 편집 전에도 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_improve_link.js",
+      "tools/VibeManager/test/t_orch_improve_prior.js"
+    ],
+    "verify_result": "2026-12-15 01:39 ~ 01:45 실행. 시험 추가 전: t_improve_link.js ALL PASS, t_orch_improve_prior.js ALL PASS. 시험 추가 뒤 코드 편집 전 → 편집 뒤: t_orch_improve_prior.js 'FAIL 6b, 6c, 6d / SOME FAIL' → 'ALL PASS', t_improve_link.js 'ALL PASS' → 'ALL PASS'. node --check orch-improve.js 오류 없음. t_orch_wave.js ALL PASS(앞선 반영 줄 8건까지 포함). doc_style.py: 'orch-improve.js | 문장 326 | 위반 0' (반영 전 0). run_all.js: '파일 311/312 PASS 9251 FAIL 2', 실패 파일은 반영 전부터 어긋난 t_packs.js 1개",
+    "note": "before_after (1), (2) 의 자르지 않는 목록 판정은 이미 코드에 있어(주석 기준 20261209194954_SELF) 남은 (3) priorLines 만 고침. laterOnSame 의 max 인자는 쓰는 곳이 없어 넣지 않음. (4) t_improve_link.js 11번 정규식은 지금 코드와 맞아 바꾸지 않음. 선행 안 20261212144520_INC 는 pending 상태임",
+    "followups": []
+  },
+  "snap": "prop_20261213193322_SELF"
 }

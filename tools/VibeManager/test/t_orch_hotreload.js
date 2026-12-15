@@ -107,8 +107,14 @@ try {
     const r9 = sc.hotReload([an, 'dep.js'], { dir: d7 });
     ok(!r9.hot.includes(an) && r9.reload.includes(an) && r9.reload.includes('dep.js') && ha.v() === 1, `v1 dep.js 같은 묶음 = ${an} 다시 읽지 않고 창 로드 대상, 종전 함수 유지 (${JSON.stringify(r9)})`);
     ok(r9.fail.some(x => x === `${an}: dep.js 창 로드 대기라 미룸`), `v1 미룬 사유 기록 (${JSON.stringify(r9.fail)})`);
-    const r10 = sc.hotReload([an], { dir: d7 });
-    ok(r10.hot.includes(an) && !r10.reload.length, `v2 dep.js 를 넘기지 않은 호출 = 종전처럼 다시 읽음 (${JSON.stringify(r10)})`);
+    // 개선안 20261213160613_INC: dep.js 를 넘기지 않아도 실행 중 dep.js 에 새 소스가 부르는 f 가 없으면 미룸
+    const why = `${an}: dep.js.f 없음, 창 로드 대기`; const r10 = sc.hotReload([an], { dir: d7 });
+    ok(!r10.hot.length && r10.reload.includes(an) && r10.fail.includes(why) && ha.v() === 1, `v2 실행 중 dep.js 에 f 없음 = 다시 읽지 않고 창 로드 대상 (${JSON.stringify(r10)})`);
+    const ft = Date.now() + 5000; fs.utimesSync(af, ft / 1000, ft / 1000); const pt = Date.now() - 60000; fs.utimesSync(df, pt / 1000, pt / 1000);
+    const wait = []; const s10 = sc.staleHot({ dir: d7, since: Date.now() - 1000, wait });
+    ok(!s10.includes(an) && wait.some(x => x.file === an && x.why === why), `v2 staleHot 도 dep.js 에 f 없음 = ${an} 제외, 사유 기록 (${JSON.stringify([s10, wait])})`);
+    require(df).f = () => 2; const r10b = sc.hotReload([an], { dir: d7 });
+    ok(r10b.hot.includes(an) && !r10b.reload.length && ha.v() === 2, `v2 실행 중 dep.js 에 f 있음 = 다시 읽음 (${JSON.stringify(r10b)})`);
     const batch = ['orch-ladder.js', 'orch-usercheck.js', 'orch-worklist.js', 'chain-runner.js', 'extension.js', 'flow-panel.js', 'job-runner.js', 'jobs.js', 'log-retention.js', 'orch-afterwork.js', 'orch-agent.js', 'orch-batch.js', 'orch-busy.js', 'orch-consult.js', 'orch-history.js', 'orch-improve.js', 'orch-ledger.js', 'orch-longrun.js', 'orch-mem.js', 'orch-selfcheck.js', 'orch-sessionwork.js', 'orch-userrule.js', 'orch-vision.js', 'orch-watch.js', 'server-service.js', 'vibe-ctx.js', 'vq-route.js', 'workbench.js'];
     const r11 = sc.hotReload(batch, { dir });
     ok(batch.length === 28 && r11.hot.length === 0 && r11.reload.length === 28, `v3 12-03 03:00:05 묶음 28개 = hot ${JSON.stringify(r11.hot)}, reload ${r11.reload.length}개`);

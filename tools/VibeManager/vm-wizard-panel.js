@@ -145,9 +145,10 @@ function createSkillCtl(o) {
   const mod = c.skillsMod || vsk;
   const sopt = Object.assign({}, c.skillOpt);
   const s = { cands: {}, approvals: [] };
-  const logFile = c.approvalLog || pathsOf().approvalLog;
+  // 2026-12-14 개선안 20261204225233_SELF: approvalLog 가 없으면 승인할 때 받은 맥락(workbench paths())의 vibeDir 에 기록. 표를 연 채 프로젝트를 바꿔도 지금 프로젝트에 남음
+  const logFileOf = ctx => c.approvalLog || projectOpts(ctx).approvalLog || pathsOf().approvalLog;
   const record = typeof c.recordApproval === 'function' ? c.recordApproval
-    : rec => { try { fs.mkdirSync(path.dirname(logFile), { recursive: true }); fs.appendFileSync(logFile, JSON.stringify(rec) + '\n', 'utf8'); } catch (e) { rec.logError = e.code || e.message; } };
+    : (rec, ctx) => { try { const logFile = logFileOf(ctx); fs.mkdirSync(path.dirname(logFile), { recursive: true }); fs.appendFileSync(logFile, JSON.stringify(rec) + '\n', 'utf8'); } catch (e) { rec.logError = e.code || e.message; } };
   const approver = typeof c.approver === 'function' ? c.approver : () => { try { return os.userInfo().username || '사용자'; } catch { return '사용자'; } };
 
   function view(ctx) {
@@ -181,7 +182,7 @@ function createSkillCtl(o) {
       let r;
       try { r = mod.install(name, approval, {}); } catch (e) { r = { ok: false, reason: e.message }; }
       const rec = { name, approvedBy: approval.approvedBy, at: approval.at, ok: !!r.ok, planned: !!r.planned, reason: r.reason || '' };
-      s.approvals.push(rec); record(rec);
+      s.approvals.push(rec); record(rec, ctx);
       return true;
     }
     return false;
@@ -719,7 +720,7 @@ function render(){const s=S;const nav=$('nav');nav.textContent='';
  if(s.cur===7&&s.skills)skillTable(b,s.skills);
  if(s.note)b.appendChild(el('div','note',s.note));if(s.busy)b.appendChild(el('div','note',s.busy));
  errs(b,s.errors);
- if(s.cur===3){if(s.scan){if(s.scan.errors&&s.scan.errors.length)errs(b,s.scan.errors);if(s.scan.exts){b.appendChild(el('div','note','파일 '+s.scan.files+'개, '+Math.round((s.scan.elapsedMs||0)/100)/10+'초'+(s.scan.aborted?', '+s.scan.abortMsg:'')));b.appendChild(table(['확장자','파일 수'],s.scan.exts.slice(0,15).map(x=>[x.ext,x.count])));if(s.scan.packs.length)b.appendChild(table(['팩','상태','강한 확장자','약한 확장자','추천'],s.scan.packs.map(p=>[p.label,p.status,p.strong,p.weak,p.name===s.scan.recommend?'추천':''])));}}}
+ if(s.cur===3){if(s.scan){if(s.scan.errors&&s.scan.errors.length)errs(b,s.scan.errors);if(s.scan.exts){b.appendChild(el('div','note','파일 '+s.scan.files+'개, '+Math.round((s.scan.elapsedMs||0)/100)/10+'초'+(s.scan.aborted?', '+s.scan.abortMsg:'')));b.appendChild(table(['확장자','파일 수'],s.scan.exts.slice(0,15).map(x=>[x.ext,x.count])));if(s.scan.packs.length)b.appendChild(table(['팩','상태','강한 확장자','약한 확장자','추천'],s.scan.packs.map(p=>[p.label,p.status,p.strong,p.weak,p.name===s.scan.recommend?'추천':''])));errs(b,s.scan.packs.filter(p=>p.name===s.scan.recommend&&!p.exists).map(p=>'팩 없음: 추천 팩 '+p.label+'('+p.name+') 폴더가 tools/packs/asis-lang 에 없음'));}}}
  if(s.cur===6&&s.preview){const p=s.preview;errs(b,p.errors);if(p.counts){const c=p.counts;b.appendChild(table(['구분','건수'],[['BASE',c.base],['BASE-TPL',c.baseTpl],['고른 팩의 룰',c.pack],['빠지는 NSCM 전용',c.dropProject],['팩 없어 빠짐',c.dropPack],['넣음',c.included],['뺌',c.excluded]]));
   b.appendChild(table(['팩','룰 수'],Object.keys(p.byPack||{}).map(k=>[k,p.byPack[k]])));b.appendChild(lines('빠지는 NSCM 전용',p.dropProject||[]));b.appendChild(lines('팩 없어 빠짐',p.dropPack||[]));
   if(p.spec){b.appendChild(el('div','note','요구 원장 판으로 바뀜 '+p.spec.draft+'건, 대상 아님 '+p.spec.notTarget+'건, 판 없음 '+p.spec.none+'건'));b.appendChild(lines('요구 원장 판 목록',p.spec.list));}}}

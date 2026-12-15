@@ -1,0 +1,568 @@
+#### child 0
+EXPLAINED SQL STATEMENT:
+------------------------
+SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ DIVISION_ID     
+ , PLANT_ID      , FACTORY_ID      , OPERATION_ID      , LINE_ID      , 
+MEASURE_UI      , ITEM_ID      , ITEM_NAME      , FACTORY_NAME      , 
+LINE_NAME      , MEASURE_NAME      , SORT_ORDER_NO      , CASE WHEN 
+MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202612             
+ELSE NULL        END AS M_202612      , CASE WHEN MEASURE_UI = 
+'DAILY_CAPA'             THEN XA.OEE_M_202701             ELSE NULL     
+   END AS M_202701      , CASE WHEN MEASURE_UI = 'DAILY_CAPA'           
+  THEN XA.OEE_M_202702             ELSE NULL        END AS M_202702     
+ , CASE WHEN MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202703 
+            ELSE NULL        END AS M_202703      , CASE WHEN 
+MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202704             
+ELSE NULL        END AS M_202704      , CASE WHEN MEASURE_UI = 
+'DAILY_CAPA'             THEN XA.OEE_M_202705             ELSE NULL     
+   END AS M_202705      , CA
+ 
+Plan hash value: 3540873035
+ 
+-----------------------------------------------------------------------------------------
+| Id  | Operation                                 | Name                        | Rows  |
+-----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                          |                             |       |
+|   1 |  SORT ORDER BY                            |                             |   511 |
+|   2 |   HASH JOIN RIGHT OUTER                   |                             |   511 |
+|   3 |    VIEW                                   | VW_SSQ_1                    |     1 |
+|   4 |     HASH GROUP BY                         |                             |     1 |
+|   5 |      TABLE ACCESS FULL                    | GT_SCP0098_PROD_READY_RATE  |     1 |
+|   6 |    HASH JOIN OUTER                        |                             |   511 |
+|   7 |     JOIN FILTER CREATE                    | :BF0000                     |   511 |
+|   8 |      VIEW                                 |                             |   511 |
+|   9 |       UNION-ALL                           |                             |   511 |
+|  10 |        INDEX RANGE SCAN                   | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|  11 |        TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_CALENDAR_M          |     1 |
+|  12 |         INDEX RANGE SCAN                  | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|  13 |        HASH JOIN                          |                             |   510 |
+|  14 |         VIEW                              |                             |    26 |
+|  15 |          TRANSPOSE                        |                             |       |
+|  16 |           SORT GROUP BY PIVOT             |                             |    26 |
+|  17 |            HASH JOIN                      |                             |    26 |
+|  18 |             VIEW                          |                             |     4 |
+|  19 |              HASH JOIN                    |                             |     4 |
+|  20 |               HASH JOIN RIGHT SEMI        |                             |     4 |
+|  21 |                TABLE ACCESS FULL          | GT_SCP0098_ITEM_MEASURE     |  1960 |
+|  22 |                TABLE ACCESS FULL          | GT_SCP0098_MEAS_CAPA        | 28913 |
+|  23 |               VIEW                        |                             | 28913 |
+|  24 |                WINDOW SORT                |                             | 28913 |
+|  25 |                 VIEW                      |                             | 28913 |
+|  26 |                  HASH UNIQUE              |                             | 28913 |
+|  27 |                   TABLE ACCESS FULL       | GT_SCP0098_MEAS_CAPA        | 28913 |
+|  28 |             VIEW                          |                             |    11M|
+|  29 |              HASH JOIN RIGHT OUTER        |                             |    11M|
+|  30 |               VIEW                        |                             |   396 |
+|  31 |                TABLE ACCESS FULL          | GT_SCP0098_DAILYCAPA_DAY    |   396 |
+|  32 |               HASH JOIN RIGHT OUTER       |                             |    11M|
+|  33 |                VIEW                       |                             |     1 |
+|  34 |                 HASH GROUP BY             |                             |     1 |
+|  35 |                  TABLE ACCESS FULL        | GT_SCP0098_MEAS_WORK        |     1 |
+|  36 |                HASH JOIN RIGHT OUTER      |                             |    11M|
+|  37 |                 TABLE ACCESS FULL         | GT_SCP0098_MEAS_CAPA_NOWORK |     1 |
+|  38 |                 MERGE JOIN CARTESIAN      |                             |    11M|
+|  39 |                  HASH JOIN RIGHT OUTER    |                             | 28913 |
+|  40 |                   VIEW                    |                             |   123 |
+|  41 |                    HASH GROUP BY          |                             |   123 |
+|  42 |                     TABLE ACCESS FULL     | SCM_FACTORY_M               |   123 |
+|  43 |                   HASH JOIN RIGHT OUTER   |                             | 28913 |
+|  44 |                    VIEW                   |                             |     1 |
+|  45 |                     HASH GROUP BY         |                             |     1 |
+|  46 |                      TABLE ACCESS FULL    | GT_SCP0098_PROD_READY_RATE  |     1 |
+|  47 |                    VIEW                   |                             | 28913 |
+|  48 |                     HASH UNIQUE           |                             | 28913 |
+|  49 |                      TABLE ACCESS FULL    | GT_SCP0098_MEAS_CAPA        | 28913 |
+|  50 |                  BUFFER SORT              |                             |   396 |
+|  51 |                   TABLE ACCESS FULL       | GT_SCP0098_DAILYCAPA_DAY    |   396 |
+|  52 |         HASH JOIN                         |                             |  1960 |
+|  53 |          VIEW                             |                             | 28913 |
+|  54 |           WINDOW SORT                     |                             | 28913 |
+|  55 |            VIEW                           |                             | 28913 |
+|  56 |             HASH UNIQUE                   |                             | 28913 |
+|  57 |              TABLE ACCESS FULL            | GT_SCP0098_MEAS_CAPA        | 28913 |
+|  58 |          VIEW                             |                             |  1960 |
+|  59 |           HASH UNIQUE                     |                             |  1960 |
+|  60 |            TABLE ACCESS FULL              | GT_SCP0098_ITEM_MEASURE     |  1960 |
+|  61 |        VIEW                               |                             |     1 |
+|  62 |         TRANSPOSE                         |                             |       |
+|  63 |          SORT GROUP BY PIVOT              |                             |     1 |
+|  64 |           VIEW                            |                             |     1 |
+|  65 |            HASH JOIN                      |                             |     1 |
+|  66 |             TABLE ACCESS FULL             | GT_SCP0098_MEAS_WORK        |     1 |
+|  67 |             TABLE ACCESS FULL             | GT_SCP0098_LINE_MEAS_DIST   |     1 |
+|  68 |     VIEW                                  |                             | 27548 |
+|  69 |      HASH GROUP BY                        |                             | 27548 |
+|  70 |       JOIN FILTER USE                     | :BF0000                     | 27548 |
+|  71 |        TABLE ACCESS FULL                  | GT_SCP0098_OEE_TERM         | 27548 |
+-----------------------------------------------------------------------------------------
+ 
+Outline Data
+-------------
+ 
+  /*+
+      BEGIN_OUTLINE_DATA
+      IGNORE_OPTIM_EMBEDDED_HINTS
+      OPTIMIZER_FEATURES_ENABLE('23.1.0')
+      DB_VERSION('23.1.0')
+      ALL_ROWS
+      OUTLINE_LEAF(@"SEL$291F8F59")
+      OUTLINE_LEAF(@"SEL$15")
+      OUTLINE_LEAF(@"SEL$14")
+      OUTLINE_LEAF(@"SEL$B1F9BAC8")
+      UNNEST(@"SEL$16")
+      OUTLINE_LEAF(@"SEL$18")
+      OUTLINE_LEAF(@"SEL$20")
+      OUTLINE_LEAF(@"SEL$22")
+      OUTLINE_LEAF(@"SEL$27")
+      OUTLINE_LEAF(@"SEL$28")
+      OUTLINE_LEAF(@"SEL$A35C1FEA")
+      MERGE(@"SEL$29" >"SEL$26")
+      OUTLINE_LEAF(@"SEL$31")
+      OUTLINE_LEAF(@"SEL$7DB4EDCB")
+      MERGE(@"SEL$A0A812F7" >"SEL$C8FE5B6B")
+      OUTLINE_LEAF(@"SEL$A4727306")
+      MERGE(@"SEL$DB118D4C" >"SEL$9")
+      OUTLINE_LEAF(@"SEL$36")
+      OUTLINE_LEAF(@"SEL$35")
+      OUTLINE_LEAF(@"SEL$37")
+      OUTLINE_LEAF(@"SEL$3116D438")
+      MERGE(@"SEL$AD57DA68" >"SEL$6")
+      OUTLINE_LEAF(@"SEL$5")
+      OUTLINE_LEAF(@"SEL$4")
+      OUTLINE_LEAF(@"SEL$38")
+      OUTLINE_LEAF(@"SET$1")
+      OUTLINE_LEAF(@"SEL$39")
+      OUTLINE_LEAF(@"SEL$93B2D9E4")
+      UNNEST(@"SEL$3")
+      OUTLINE(@"SEL$3")
+      OUTLINE(@"SEL$13")
+      OUTLINE(@"SEL$16")
+      OUTLINE(@"SEL$26")
+      OUTLINE(@"SEL$29")
+      OUTLINE(@"SEL$C8FE5B6B")
+      ANSI_REARCH(@"SEL$32")
+      OUTLINE(@"SEL$A0A812F7")
+      MERGE(@"SEL$A95A2D99" >"SEL$E3324844")
+      OUTLINE(@"SEL$9")
+      OUTLINE(@"SEL$DB118D4C")
+      MERGE(@"SEL$E4816F17" >"SEL$10")
+      OUTLINE(@"SEL$6")
+      OUTLINE(@"SEL$AD57DA68")
+      MERGE(@"SEL$6C274202" >"SEL$7")
+      OUTLINE(@"SEL$8E04CB56")
+      OUTLINE(@"SEL$32")
+      OUTLINE(@"SEL$E3324844")
+      ANSI_REARCH(@"SEL$93E5FEA3")
+      OUTLINE(@"SEL$A95A2D99")
+      MERGE(@"SEL$ACBDBDC3" >"SEL$0E3B709F")
+      OUTLINE(@"SEL$10")
+      OUTLINE(@"SEL$E4816F17")
+      MERGE(@"SEL$D7FB9C4F" >"SEL$11")
+      OUTLINE(@"SEL$7")
+      OUTLINE(@"SEL$6C274202")
+      MERGE(@"SEL$34" >"SEL$8")
+      OUTLINE(@"SEL$F5BB74E1")
+      MERGE(@"SEL$2" >"SEL$1")
+      OUTLINE(@"SEL$93E5FEA3")
+      ANSI_REARCH(@"SEL$30")
+      OUTLINE(@"SEL$0E3B709F")
+      ANSI_REARCH(@"SEL$9A8FA099")
+      OUTLINE(@"SEL$ACBDBDC3")
+      MERGE(@"SEL$24" >"SEL$AA803760")
+      MERGE(@"SEL$319B8066" >"SEL$AA803760")
+      OUTLINE(@"SEL$11")
+      OUTLINE(@"SEL$D7FB9C4F")
+      MERGE(@"SEL$12" >"SEL$33")
+      OUTLINE(@"SEL$8")
+      OUTLINE(@"SEL$34")
+      OUTLINE(@"SEL$1")
+      OUTLINE(@"SEL$2")
+      OUTLINE(@"SEL$30")
+      OUTLINE(@"SEL$9A8FA099")
+      ANSI_REARCH(@"SEL$25")
+      OUTLINE(@"SEL$AA803760")
+      ANSI_REARCH(@"SEL$9486834F")
+      OUTLINE(@"SEL$24")
+      OUTLINE(@"SEL$319B8066")
+      MERGE(@"SEL$0CCC9E63" >"SEL$73FC3556")
+      OUTLINE(@"SEL$33")
+      OUTLINE(@"SEL$12")
+      OUTLINE(@"SEL$25")
+      OUTLINE(@"SEL$9486834F")
+      ANSI_REARCH(@"SEL$23")
+      OUTLINE(@"SEL$73FC3556")
+      ANSI_REARCH(@"SEL$3507188C")
+      OUTLINE(@"SEL$0CCC9E63")
+      MERGE(@"SEL$17" >"SEL$69E4A3DB")
+      OUTLINE(@"SEL$23")
+      OUTLINE(@"SEL$3507188C")
+      ANSI_REARCH(@"SEL$21")
+      OUTLINE(@"SEL$69E4A3DB")
+      ANSI_REARCH(@"SEL$19")
+      OUTLINE(@"SEL$17")
+      OUTLINE(@"SEL$21")
+      OUTLINE(@"SEL$19")
+      NO_ACCESS(@"SEL$93B2D9E4" "DATA"@"SEL$2")
+      NO_ACCESS(@"SEL$93B2D9E4" "XA"@"SEL$1")
+      NO_ACCESS(@"SEL$93B2D9E4" "VW_SSQ_1"@"SEL$8E04CB56")
+      LEADING(@"SEL$93B2D9E4" "DATA"@"SEL$2" "XA"@"SEL$1" "VW_SSQ_1"@"SEL$8E04CB56")
+      USE_HASH(@"SEL$93B2D9E4" "XA"@"SEL$1")
+      USE_HASH(@"SEL$93B2D9E4" "VW_SSQ_1"@"SEL$8E04CB56")
+      PX_JOIN_FILTER(@"SEL$93B2D9E4" "XA"@"SEL$1")
+      SWAP_JOIN_INPUTS(@"SEL$93B2D9E4" "VW_SSQ_1"@"SEL$8E04CB56")
+      FULL(@"SEL$291F8F59" "GT_SCP0098_PROD_READY_RATE"@"SEL$3")
+      USE_HASH_AGGREGATION(@"SEL$291F8F59" GROUP_BY)
+      FULL(@"SEL$39" "GT_SCP0098_OEE_TERM"@"SEL$39")
+      USE_HASH_AGGREGATION(@"SEL$39" GROUP_BY)
+      NO_ACCESS(@"SEL$38" "IB"@"SEL$38")
+      NO_ACCESS(@"SEL$3116D438" "KK"@"SEL$8")
+      NO_ACCESS(@"SEL$3116D438" "L"@"SEL$7")
+      NO_ACCESS(@"SEL$3116D438" "from$_subquery$_040"@"SEL$34")
+      LEADING(@"SEL$3116D438" "KK"@"SEL$8" "L"@"SEL$7" "from$_subquery$_040"@"SEL$34")
+      USE_HASH(@"SEL$3116D438" "L"@"SEL$7")
+      USE_HASH(@"SEL$3116D438" "from$_subquery$_040"@"SEL$34")
+      SWAP_JOIN_INPUTS(@"SEL$3116D438" "from$_subquery$_040"@"SEL$34")
+      NO_ACCESS(@"SEL$A4727306" "M"@"SEL$12")
+      NO_ACCESS(@"SEL$A4727306" "D"@"SEL$12")
+      LEADING(@"SEL$A4727306" "M"@"SEL$12" "D"@"SEL$12")
+      USE_HASH(@"SEL$A4727306" "D"@"SEL$12")
+      NO_ACCESS(@"SEL$35" "Z"@"SEL$35")
+      FULL(@"SEL$37" "GT_SCP0098_ITEM_MEASURE"@"SEL$37")
+      USE_HASH_AGGREGATION(@"SEL$37" UNIQUE)
+      FULL(@"SEL$36" "GT_SCP0098_MEAS_CAPA"@"SEL$36")
+      USE_HASH_AGGREGATION(@"SEL$36" UNIQUE)
+      FULL(@"SEL$B1F9BAC8" "M"@"SEL$13")
+      FULL(@"SEL$B1F9BAC8" "SA"@"SEL$16")
+      NO_ACCESS(@"SEL$B1F9BAC8" "KK"@"SEL$13")
+      LEADING(@"SEL$B1F9BAC8" "M"@"SEL$13" "SA"@"SEL$16" "KK"@"SEL$13")
+      USE_HASH(@"SEL$B1F9BAC8" "SA"@"SEL$16")
+      USE_HASH(@"SEL$B1F9BAC8" "KK"@"SEL$13")
+      SWAP_JOIN_INPUTS(@"SEL$B1F9BAC8" "SA"@"SEL$16")
+      NO_ACCESS(@"SEL$7DB4EDCB" "L"@"SEL$17")
+      NO_ACCESS(@"SEL$7DB4EDCB" "PR"@"SEL$21")
+      NO_ACCESS(@"SEL$7DB4EDCB" "FS"@"SEL$30")
+      FULL(@"SEL$7DB4EDCB" "IA"@"SEL$17")
+      FULL(@"SEL$7DB4EDCB" "CA"@"SEL$24")
+      NO_ACCESS(@"SEL$7DB4EDCB" "W"@"SEL$19")
+      NO_ACCESS(@"SEL$7DB4EDCB" "XA"@"SEL$25")
+      LEADING(@"SEL$7DB4EDCB" "L"@"SEL$17" "PR"@"SEL$21" "FS"@"SEL$30" "IA"@"SEL$17" 
+              "CA"@"SEL$24" "W"@"SEL$19" "XA"@"SEL$25")
+      USE_HASH(@"SEL$7DB4EDCB" "PR"@"SEL$21")
+      USE_HASH(@"SEL$7DB4EDCB" "FS"@"SEL$30")
+      USE_MERGE_CARTESIAN(@"SEL$7DB4EDCB" "IA"@"SEL$17")
+      USE_HASH(@"SEL$7DB4EDCB" "CA"@"SEL$24")
+      USE_HASH(@"SEL$7DB4EDCB" "W"@"SEL$19")
+      USE_HASH(@"SEL$7DB4EDCB" "XA"@"SEL$25")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "PR"@"SEL$21")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "FS"@"SEL$30")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "CA"@"SEL$24")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "W"@"SEL$19")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "XA"@"SEL$25")
+      FULL(@"SEL$18" "GT_SCP0098_MEAS_CAPA"@"SEL$18")
+      USE_HASH_AGGREGATION(@"SEL$18" UNIQUE)
+      FULL(@"SEL$20" "CA"@"SEL$20")
+      USE_HASH_AGGREGATION(@"SEL$20" GROUP_BY)
+      FULL(@"SEL$22" "CA"@"SEL$22")
+      USE_HASH_AGGREGATION(@"SEL$22" GROUP_BY)
+      FULL(@"SEL$A35C1FEA" "GT_SCP0098_DAILYCAPA_DAY"@"SEL$29")
+      FULL(@"SEL$31" "SB"@"SEL$31")
+      USE_HASH_AGGREGATION(@"SEL$31" GROUP_BY)
+      INDEX_RS_ASC(@"SEL$28" "SA"@"SEL$28" ("SCM_SYS_CALENDAR_M"."BASIS_YYYYMMDD"))
+      BATCH_TABLE_ACCESS_BY_ROWID(@"SEL$28" "SA"@"SEL$28")
+      INDEX(@"SEL$27" "SA"@"SEL$27" ("SCM_SYS_CALENDAR_M"."BASIS_YYYYMMDD"))
+      NO_ACCESS(@"SEL$14" "Z"@"SEL$14")
+      FULL(@"SEL$15" "GT_SCP0098_MEAS_CAPA"@"SEL$15")
+      USE_HASH_AGGREGATION(@"SEL$15" UNIQUE)
+      NO_ACCESS(@"SEL$4" "from$_subquery$_046"@"SEL$4")
+      FULL(@"SEL$5" "A"@"SEL$5")
+      FULL(@"SEL$5" "L"@"SEL$5")
+      LEADING(@"SEL$5" "A"@"SEL$5" "L"@"SEL$5")
+      USE_HASH(@"SEL$5" "L"@"SEL$5")
+      END_OUTLINE_DATA
+  */
+ 
+#### child 3
+EXPLAINED SQL STATEMENT:
+------------------------
+SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ DIVISION_ID     
+ , PLANT_ID      , FACTORY_ID      , OPERATION_ID      , LINE_ID      , 
+MEASURE_UI      , ITEM_ID      , ITEM_NAME      , FACTORY_NAME      , 
+LINE_NAME      , MEASURE_NAME      , SORT_ORDER_NO      , CASE WHEN 
+MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202612             
+ELSE NULL        END AS M_202612      , CASE WHEN MEASURE_UI = 
+'DAILY_CAPA'             THEN XA.OEE_M_202701             ELSE NULL     
+   END AS M_202701      , CASE WHEN MEASURE_UI = 'DAILY_CAPA'           
+  THEN XA.OEE_M_202702             ELSE NULL        END AS M_202702     
+ , CASE WHEN MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202703 
+            ELSE NULL        END AS M_202703      , CASE WHEN 
+MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202704             
+ELSE NULL        END AS M_202704      , CASE WHEN MEASURE_UI = 
+'DAILY_CAPA'             THEN XA.OEE_M_202705             ELSE NULL     
+   END AS M_202705      , CA
+ 
+Plan hash value: 3504631718
+ 
+-----------------------------------------------------------------------------------------
+| Id  | Operation                                 | Name                        | Rows  |
+-----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                          |                             |       |
+|   1 |  SORT ORDER BY                            |                             |   861 |
+|   2 |   HASH JOIN OUTER                         |                             |   861 |
+|   3 |    JOIN FILTER CREATE                     | :BF0000                     |     2 |
+|   4 |     HASH JOIN RIGHT OUTER                 |                             |     2 |
+|   5 |      VIEW                                 | VW_SSQ_1                    |     1 |
+|   6 |       HASH GROUP BY                       |                             |     1 |
+|   7 |        TABLE ACCESS FULL                  | GT_SCP0098_PROD_READY_RATE  |     1 |
+|   8 |      VIEW                                 |                             |     2 |
+|   9 |       UNION-ALL                           |                             |     2 |
+|  10 |        INDEX RANGE SCAN                   | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|  11 |        TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_CALENDAR_M          |     1 |
+|  12 |         INDEX RANGE SCAN                  | IDX_SCM_SYS_CALENDAR_N3     |     1 |
+|  13 |        HASH JOIN                          |                             |     1 |
+|  14 |         JOIN FILTER CREATE                | :BF0001                     |     1 |
+|  15 |          HASH JOIN                        |                             |     1 |
+|  16 |           VIEW                            |                             |     1 |
+|  17 |            TRANSPOSE                      |                             |       |
+|  18 |             SORT GROUP BY PIVOT           |                             |     1 |
+|  19 |              HASH JOIN                    |                             |     1 |
+|  20 |               VIEW                        |                             |     1 |
+|  21 |                HASH JOIN SEMI             |                             |     1 |
+|  22 |                 HASH JOIN                 |                             |    83 |
+|  23 |                  VIEW                     |                             |    83 |
+|  24 |                   WINDOW SORT             |                             |    83 |
+|  25 |                    VIEW                   |                             |    83 |
+|  26 |                     HASH UNIQUE           |                             |    83 |
+|  27 |                      TABLE ACCESS FULL    | GT_SCP0098_MEAS_CAPA        | 25453 |
+|  28 |                  TABLE ACCESS FULL        | GT_SCP0098_MEAS_CAPA        | 25453 |
+|  29 |                 TABLE ACCESS FULL         | GT_SCP0098_ITEM_MEASURE     |  1960 |
+|  30 |               VIEW                        |                             |   792 |
+|  31 |                HASH JOIN RIGHT OUTER      |                             |   792 |
+|  32 |                 VIEW                      |                             |   396 |
+|  33 |                  TABLE ACCESS FULL        | GT_SCP0098_DAILYCAPA_DAY    |   396 |
+|  34 |                 HASH JOIN RIGHT OUTER     |                             |   792 |
+|  35 |                  VIEW                     |                             |     1 |
+|  36 |                   HASH GROUP BY           |                             |     1 |
+|  37 |                    TABLE ACCESS FULL      | GT_SCP0098_MEAS_WORK        |     1 |
+|  38 |                  HASH JOIN RIGHT OUTER    |                             |   792 |
+|  39 |                   TABLE ACCESS FULL       | GT_SCP0098_MEAS_CAPA_NOWORK |     1 |
+|  40 |                   MERGE JOIN CARTESIAN    |                             |   792 |
+|  41 |                    HASH JOIN OUTER        |                             |     2 |
+|  42 |                     JOIN FILTER CREATE    | :BF0002                     |     2 |
+|  43 |                      HASH JOIN OUTER      |                             |     2 |
+|  44 |                       VIEW                |                             |     2 |
+|  45 |                        HASH UNIQUE        |                             |     2 |
+|  46 |                         TABLE ACCESS FULL | GT_SCP0098_MEAS_CAPA        | 25453 |
+|  47 |                       VIEW                |                             |     1 |
+|  48 |                        HASH GROUP BY      |                             |     1 |
+|  49 |                         TABLE ACCESS FULL | GT_SCP0098_PROD_READY_RATE  |     1 |
+|  50 |                     VIEW                  |                             |   123 |
+|  51 |                      HASH GROUP BY        |                             |   123 |
+|  52 |                       JOIN FILTER USE     | :BF0002                     |   123 |
+|  53 |                        TABLE ACCESS FULL  | SCM_FACTORY_M               |   123 |
+|  54 |                    BUFFER SORT            |                             |   396 |
+|  55 |                     TABLE ACCESS FULL     | GT_SCP0098_DAILYCAPA_DAY    |   396 |
+|  56 |           VIEW                            |                             |    83 |
+|  57 |            WINDOW SORT                    |                             |    83 |
+|  58 |             VIEW                          |                             |    83 |
+|  59 |              HASH UNIQUE                  |                             |    83 |
+|  60 |               TABLE ACCESS FULL           | GT_SCP0098_MEAS_CAPA        | 25453 |
+|  61 |         VIEW                              |                             |  1960 |
+|  62 |          HASH UNIQUE                      |                             |  1960 |
+|  63 |           JOIN FILTER USE                 | :BF0001                     |  1960 |
+|  64 |            TABLE ACCESS FULL              | GT_SCP0098_ITEM_MEASURE     |  1960 |
+|  65 |        VIEW                               |                             |     1 |
+|  66 |         TRANSPOSE                         |                             |       |
+|  67 |          SORT GROUP BY PIVOT              |                             |     1 |
+|  68 |           VIEW                            |                             |     1 |
+|  69 |            HASH JOIN                      |                             |     1 |
+|  70 |             TABLE ACCESS FULL             | GT_SCP0098_MEAS_WORK        |     1 |
+|  71 |             TABLE ACCESS FULL             | GT_SCP0098_LINE_MEAS_DIST   |     1 |
+|  72 |    VIEW                                   |                             | 27548 |
+|  73 |     HASH GROUP BY                         |                             | 27548 |
+|  74 |      JOIN FILTER USE                      | :BF0000                     | 27548 |
+|  75 |       TABLE ACCESS FULL                   | GT_SCP0098_OEE_TERM         | 27548 |
+-----------------------------------------------------------------------------------------
+ 
+Outline Data
+-------------
+ 
+  /*+
+      BEGIN_OUTLINE_DATA
+      IGNORE_OPTIM_EMBEDDED_HINTS
+      OPTIMIZER_FEATURES_ENABLE('23.1.0')
+      DB_VERSION('23.1.0')
+      ALL_ROWS
+      OUTLINE_LEAF(@"SEL$291F8F59")
+      OUTLINE_LEAF(@"SEL$15")
+      OUTLINE_LEAF(@"SEL$14")
+      OUTLINE_LEAF(@"SEL$B1F9BAC8")
+      UNNEST(@"SEL$16")
+      OUTLINE_LEAF(@"SEL$18")
+      OUTLINE_LEAF(@"SEL$20")
+      OUTLINE_LEAF(@"SEL$22")
+      OUTLINE_LEAF(@"SEL$27")
+      OUTLINE_LEAF(@"SEL$28")
+      OUTLINE_LEAF(@"SEL$A35C1FEA")
+      MERGE(@"SEL$29" >"SEL$26")
+      OUTLINE_LEAF(@"SEL$31")
+      OUTLINE_LEAF(@"SEL$7DB4EDCB")
+      MERGE(@"SEL$A0A812F7" >"SEL$C8FE5B6B")
+      OUTLINE_LEAF(@"SEL$A4727306")
+      MERGE(@"SEL$DB118D4C" >"SEL$9")
+      OUTLINE_LEAF(@"SEL$36")
+      OUTLINE_LEAF(@"SEL$35")
+      OUTLINE_LEAF(@"SEL$37")
+      OUTLINE_LEAF(@"SEL$3116D438")
+      MERGE(@"SEL$AD57DA68" >"SEL$6")
+      OUTLINE_LEAF(@"SEL$5")
+      OUTLINE_LEAF(@"SEL$4")
+      OUTLINE_LEAF(@"SEL$38")
+      OUTLINE_LEAF(@"SET$1")
+      OUTLINE_LEAF(@"SEL$39")
+      OUTLINE_LEAF(@"SEL$93B2D9E4")
+      UNNEST(@"SEL$3")
+      OUTLINE(@"SEL$3")
+      OUTLINE(@"SEL$13")
+      OUTLINE(@"SEL$16")
+      OUTLINE(@"SEL$26")
+      OUTLINE(@"SEL$29")
+      OUTLINE(@"SEL$C8FE5B6B")
+      ANSI_REARCH(@"SEL$32")
+      OUTLINE(@"SEL$A0A812F7")
+      MERGE(@"SEL$A95A2D99" >"SEL$E3324844")
+      OUTLINE(@"SEL$9")
+      OUTLINE(@"SEL$DB118D4C")
+      MERGE(@"SEL$E4816F17" >"SEL$10")
+      OUTLINE(@"SEL$6")
+      OUTLINE(@"SEL$AD57DA68")
+      MERGE(@"SEL$6C274202" >"SEL$7")
+      OUTLINE(@"SEL$8E04CB56")
+      OUTLINE(@"SEL$32")
+      OUTLINE(@"SEL$E3324844")
+      ANSI_REARCH(@"SEL$93E5FEA3")
+      OUTLINE(@"SEL$A95A2D99")
+      MERGE(@"SEL$ACBDBDC3" >"SEL$0E3B709F")
+      OUTLINE(@"SEL$10")
+      OUTLINE(@"SEL$E4816F17")
+      MERGE(@"SEL$D7FB9C4F" >"SEL$11")
+      OUTLINE(@"SEL$7")
+      OUTLINE(@"SEL$6C274202")
+      MERGE(@"SEL$34" >"SEL$8")
+      OUTLINE(@"SEL$F5BB74E1")
+      MERGE(@"SEL$2" >"SEL$1")
+      OUTLINE(@"SEL$93E5FEA3")
+      ANSI_REARCH(@"SEL$30")
+      OUTLINE(@"SEL$0E3B709F")
+      ANSI_REARCH(@"SEL$9A8FA099")
+      OUTLINE(@"SEL$ACBDBDC3")
+      MERGE(@"SEL$24" >"SEL$AA803760")
+      MERGE(@"SEL$319B8066" >"SEL$AA803760")
+      OUTLINE(@"SEL$11")
+      OUTLINE(@"SEL$D7FB9C4F")
+      MERGE(@"SEL$12" >"SEL$33")
+      OUTLINE(@"SEL$8")
+      OUTLINE(@"SEL$34")
+      OUTLINE(@"SEL$1")
+      OUTLINE(@"SEL$2")
+      OUTLINE(@"SEL$30")
+      OUTLINE(@"SEL$9A8FA099")
+      ANSI_REARCH(@"SEL$25")
+      OUTLINE(@"SEL$AA803760")
+      ANSI_REARCH(@"SEL$9486834F")
+      OUTLINE(@"SEL$24")
+      OUTLINE(@"SEL$319B8066")
+      MERGE(@"SEL$0CCC9E63" >"SEL$73FC3556")
+      OUTLINE(@"SEL$33")
+      OUTLINE(@"SEL$12")
+      OUTLINE(@"SEL$25")
+      OUTLINE(@"SEL$9486834F")
+      ANSI_REARCH(@"SEL$23")
+      OUTLINE(@"SEL$73FC3556")
+      ANSI_REARCH(@"SEL$3507188C")
+      OUTLINE(@"SEL$0CCC9E63")
+      MERGE(@"SEL$17" >"SEL$69E4A3DB")
+      OUTLINE(@"SEL$23")
+      OUTLINE(@"SEL$3507188C")
+      ANSI_REARCH(@"SEL$21")
+      OUTLINE(@"SEL$69E4A3DB")
+      ANSI_REARCH(@"SEL$19")
+      OUTLINE(@"SEL$17")
+      OUTLINE(@"SEL$21")
+      OUTLINE(@"SEL$19")
+      NO_ACCESS(@"SEL$93B2D9E4" "DATA"@"SEL$2")
+      NO_ACCESS(@"SEL$93B2D9E4" "VW_SSQ_1"@"SEL$8E04CB56")
+      NO_ACCESS(@"SEL$93B2D9E4" "XA"@"SEL$1")
+      LEADING(@"SEL$93B2D9E4" "DATA"@"SEL$2" "VW_SSQ_1"@"SEL$8E04CB56" "XA"@"SEL$1")
+      USE_HASH(@"SEL$93B2D9E4" "VW_SSQ_1"@"SEL$8E04CB56")
+      USE_HASH(@"SEL$93B2D9E4" "XA"@"SEL$1")
+      PX_JOIN_FILTER(@"SEL$93B2D9E4" "XA"@"SEL$1")
+      SWAP_JOIN_INPUTS(@"SEL$93B2D9E4" "VW_SSQ_1"@"SEL$8E04CB56")
+      FULL(@"SEL$291F8F59" "GT_SCP0098_PROD_READY_RATE"@"SEL$3")
+      USE_HASH_AGGREGATION(@"SEL$291F8F59" GROUP_BY)
+      FULL(@"SEL$39" "GT_SCP0098_OEE_TERM"@"SEL$39")
+      USE_HASH_AGGREGATION(@"SEL$39" GROUP_BY)
+      NO_ACCESS(@"SEL$38" "IB"@"SEL$38")
+      NO_ACCESS(@"SEL$3116D438" "from$_subquery$_040"@"SEL$34")
+      NO_ACCESS(@"SEL$3116D438" "KK"@"SEL$8")
+      NO_ACCESS(@"SEL$3116D438" "L"@"SEL$7")
+      LEADING(@"SEL$3116D438" "from$_subquery$_040"@"SEL$34" "KK"@"SEL$8" "L"@"SEL$7")
+      USE_HASH(@"SEL$3116D438" "KK"@"SEL$8")
+      USE_HASH(@"SEL$3116D438" "L"@"SEL$7")
+      PX_JOIN_FILTER(@"SEL$3116D438" "L"@"SEL$7")
+      NO_ACCESS(@"SEL$A4727306" "M"@"SEL$12")
+      NO_ACCESS(@"SEL$A4727306" "D"@"SEL$12")
+      LEADING(@"SEL$A4727306" "M"@"SEL$12" "D"@"SEL$12")
+      USE_HASH(@"SEL$A4727306" "D"@"SEL$12")
+      NO_ACCESS(@"SEL$35" "Z"@"SEL$35")
+      FULL(@"SEL$37" "GT_SCP0098_ITEM_MEASURE"@"SEL$37")
+      USE_HASH_AGGREGATION(@"SEL$37" UNIQUE)
+      FULL(@"SEL$36" "GT_SCP0098_MEAS_CAPA"@"SEL$36")
+      USE_HASH_AGGREGATION(@"SEL$36" UNIQUE)
+      NO_ACCESS(@"SEL$B1F9BAC8" "KK"@"SEL$13")
+      FULL(@"SEL$B1F9BAC8" "M"@"SEL$13")
+      FULL(@"SEL$B1F9BAC8" "SA"@"SEL$16")
+      LEADING(@"SEL$B1F9BAC8" "KK"@"SEL$13" "M"@"SEL$13" "SA"@"SEL$16")
+      USE_HASH(@"SEL$B1F9BAC8" "M"@"SEL$13")
+      USE_HASH(@"SEL$B1F9BAC8" "SA"@"SEL$16")
+      NO_ACCESS(@"SEL$7DB4EDCB" "L"@"SEL$17")
+      NO_ACCESS(@"SEL$7DB4EDCB" "PR"@"SEL$21")
+      NO_ACCESS(@"SEL$7DB4EDCB" "FS"@"SEL$30")
+      FULL(@"SEL$7DB4EDCB" "IA"@"SEL$17")
+      FULL(@"SEL$7DB4EDCB" "CA"@"SEL$24")
+      NO_ACCESS(@"SEL$7DB4EDCB" "W"@"SEL$19")
+      NO_ACCESS(@"SEL$7DB4EDCB" "XA"@"SEL$25")
+      LEADING(@"SEL$7DB4EDCB" "L"@"SEL$17" "PR"@"SEL$21" "FS"@"SEL$30" "IA"@"SEL$17" 
+              "CA"@"SEL$24" "W"@"SEL$19" "XA"@"SEL$25")
+      USE_HASH(@"SEL$7DB4EDCB" "PR"@"SEL$21")
+      USE_HASH(@"SEL$7DB4EDCB" "FS"@"SEL$30")
+      USE_MERGE_CARTESIAN(@"SEL$7DB4EDCB" "IA"@"SEL$17")
+      USE_HASH(@"SEL$7DB4EDCB" "CA"@"SEL$24")
+      USE_HASH(@"SEL$7DB4EDCB" "W"@"SEL$19")
+      USE_HASH(@"SEL$7DB4EDCB" "XA"@"SEL$25")
+      PX_JOIN_FILTER(@"SEL$7DB4EDCB" "FS"@"SEL$30")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "CA"@"SEL$24")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "W"@"SEL$19")
+      SWAP_JOIN_INPUTS(@"SEL$7DB4EDCB" "XA"@"SEL$25")
+      FULL(@"SEL$18" "GT_SCP0098_MEAS_CAPA"@"SEL$18")
+      USE_HASH_AGGREGATION(@"SEL$18" UNIQUE)
+      FULL(@"SEL$20" "CA"@"SEL$20")
+      USE_HASH_AGGREGATION(@"SEL$20" GROUP_BY)
+      FULL(@"SEL$22" "CA"@"SEL$22")
+      USE_HASH_AGGREGATION(@"SEL$22" GROUP_BY)
+      FULL(@"SEL$A35C1FEA" "GT_SCP0098_DAILYCAPA_DAY"@"SEL$29")
+      FULL(@"SEL$31" "SB"@"SEL$31")
+      USE_HASH_AGGREGATION(@"SEL$31" GROUP_BY)
+      INDEX_RS_ASC(@"SEL$28" "SA"@"SEL$28" ("SCM_SYS_CALENDAR_M"."BASIS_YYYYMMDD"))
+      BATCH_TABLE_ACCESS_BY_ROWID(@"SEL$28" "SA"@"SEL$28")
+      INDEX(@"SEL$27" "SA"@"SEL$27" ("SCM_SYS_CALENDAR_M"."BASIS_YYYYMMDD"))
+      NO_ACCESS(@"SEL$14" "Z"@"SEL$14")
+      FULL(@"SEL$15" "GT_SCP0098_MEAS_CAPA"@"SEL$15")
+      USE_HASH_AGGREGATION(@"SEL$15" UNIQUE)
+      NO_ACCESS(@"SEL$4" "from$_subquery$_046"@"SEL$4")
+      FULL(@"SEL$5" "A"@"SEL$5")
+      FULL(@"SEL$5" "L"@"SEL$5")
+      LEADING(@"SEL$5" "A"@"SEL$5" "L"@"SEL$5")
+      USE_HASH(@"SEL$5" "L"@"SEL$5")
+      END_OUTLINE_DATA
+  */
+ 

@@ -1,0 +1,17 @@
+            INSERT INTO GT_SCP0049_LTY_NX  /* 여기부터 */
+                      ( DIVISION_ID
+                      , COMPANY_ID
+                      , SITE_ID
+                      , PLANT_ID
+                      , FACTORY_ID
+                      , LINE_ID
+                      , ELECTRODE_TYPE
+                      , OPERATION_ID
+                      , LOSS_CODE
+                      , ITEM_ID
+                      , LANE_QTY
+                      , YYYYMMDD
+                      , YYYYMM
+                      , YYYY
+                      , ITEM_VALUE )
+            SELECT /*+ LEADING(I LE) USE_NL(LE) INDEX(LE PK_SCM_ITEM_LINE_ASSIGN_M) */ LE.DIVISION_ID  /* [E20261215-SCP0049LANL] 기준 품목(GT_SCP0049_STD_ITEM)으로 라인 배정 원본을 기본 키 색인으로 찾음. 예전 = 원본 통째 읽기 */

@@ -3,7 +3,7 @@
   "at": "2026-12-03T22:41:05+09:00",
   "ms": 1796305265103,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "분류표 quick.json 행이 원문과 n곳 어긋남 vma 새 행 workbench vmu vmo/vmw 순서",
   "title": "분류표 quick.json 행이 원문과 4곳 어긋남(VMA 새 행, Workbench → VMU, VMO/VMW 순서)",
   "evidence": "Doc/vm_multi_project/p0/asset_class.csv quick.json 100행, 원문 groups[].items[] 101행. difflib 대조 = 40번 '🧰 Workbench' → 'VMO, VMW, VMU', 42~43번 'VMW, VMO' → 'VMA'",
@@ -19,10 +19,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T18:11:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T18:11:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 18:10:00), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1811"
+    },
+    {
+      "at": "2026-12-14T18:11:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 18:16:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T18:19:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14 18:19:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214181911_SELF"
+    },
+    {
+      "at": "2026-12-14T18:19:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤. ranges 단계: '분류표 대조 실패'(100행/원문 92행) → '멈춤 없음 92행, 미분류 0'(18:13:21). 제목, 순서 대조(difflib): 어긋난 구간 있음 → '= 1 92 1 92'(92행 일치). git diff 변경 줄에 quick.json 외 행 0건. t_wizard_model.js: ALL PASS, 분류 합계 1482 = 1482 → FAIL 0, 분류 합계 1474 = 분류표 행 1474, BASE 488 → 479. run_all.js: 파일 306/307, PASS 900 · 변경 13개 파일 · 대상 목록 밖 변경 11개: Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, _artifacts/_diagnostics/SSP0022_PERF_20261214/PKG_SSP0022.BODY.ASIS.sql, _artifacts/_diagnostics/SSP0022_PERF_20261214/PKG_SSP0022.SPEC.ASIS.sql, _artifacts/_diagnostics/SSP0023_PERF_20261214/PKG_SSP0023.BODY.ASIS.sql, _artifacts/_diagnostics/SSP0023_PERF_20261214/PKG_SSP0023.SPEC.ASIS.sql",
+      "log": ".vibe\\logs\\2026-12-14T18-11-19_claude_orch.log",
+      "sec": 306,
+      "costUsd": 1.6407547999999998,
+      "files": [
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+        "_artifacts/_diagnostics/SSP0022_PERF_20261214/PKG_SSP0022.BODY.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0022_PERF_20261214/PKG_SSP0022.SPEC.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0023_PERF_20261214/PKG_SSP0023.BODY.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0023_PERF_20261214/PKG_SSP0023.SPEC.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/46_fg.py",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/run/fg40.txt",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/run/fg81.txt",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/run/fg82.txt",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/run/fgX.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203123303_SELF",
   "kind": "fix",
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/asset_class.csv"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/asset_class.csv",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797239467409,
+  "autoFp": "1f1d0a2b30",
+  "applyStartMs": 1797239479873,
+  "aiEndMs": 1797239786438,
+  "verifyJudge": {
+    "at": "2026-12-14T18:16:29+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과"
+  },
+  "selfTag": "20261214_self1811",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797239950723,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "split.js 는 대조를 통과하면 계층 파일을 쓰므로, 원문을 그대로 읽고 마지막 main() 호출만 뺀 임시 래퍼(%TEMP%/qcls/ranges_only.js)로 ranges 단계만 실행함. 반영 전: '멈춤: 분류표 대조 실패: 분류표 100행, 원문 92행 / Q035 제목 ...' 종료 코드 1. 반영 뒤(2026-12-14 18:13:21): '멈춤 없음 92행 {PACK 17, BASE-TPL 13, BASE 33, PROJECT 29} 미분류 0' 종료 코드 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "쓰기 모드는 실행하지 않음. 반영 뒤 git status 에 Doc/vm_multi_project/p3/layers/quick 변경 없음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class.csv",
+      "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. ranges 단계: '분류표 대조 실패'(100행/원문 92행) → '멈춤 없음 92행, 미분류 0'(18:13:21). 제목, 순서 대조(difflib): 어긋난 구간 있음 → '= 1 92 1 92'(92행 일치). git diff 변경 줄에 quick.json 외 행 0건. t_wizard_model.js: ALL PASS, 분류 합계 1482 = 1482 → FAIL 0, 분류 합계 1474 = 분류표 행 1474, BASE 488 → 479. run_all.js: 파일 306/307, PASS 9004, FAIL 2(t_packs.js, 반영 전부터 어긋난 항목), 153.1초",
+    "note": "원문 quick.json 이 2026-12-14 13:53 판에서 92행이라 개선안의 4곳 대신 92행을 원문 순서, 제목에 맞춤. VMA 계층 = BASE(VMO, VMW, VMU 와 같은 VM 명령 항목). 새 행 5개, 없앤 행 13개, 이름이 바뀌어 옛 분류를 이어받은 행 5개. evidence 의 줄 번호는 지금 원문의 label 줄로 바꿈. 부분표와 합본의 class 차이는 12건 → 7건으로 줄었고 나머지는 대기 안 20261213204526_SELF 몫이라 부분표 값을 유지함. asset_class_summary.md 건수는 20261213204521_SELF, quick 계층 파일 재생성은 20261203201717_SELF 몫이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "quick.json 항목 번호(Q035 뒤)가 바뀐 분류표에 맞춰 P3, P5 문서의 옛 번호 갱신",
+        "evidence": "split.js 가 번호를 원문 순서로 대조하므로 분류표 번호를 다시 매김. 옛 번호 Q035 뒤를 쓰는 행: confirmed_base.csv 29, placeholders.csv 8, questions.csv 25, spec_draft/line_map.csv 14, spec_draft_index.csv 6, p5/pack_members.csv 18(합 100행). vm-wizard-model.js:291~298 이 spec_draft_index.csv 를 '파일#항목' 키로 찾으므로 신규 프로젝트 상속 미리보기에서 Q037, Q051, Q055, Q057, Q074, Q075 의 요구 원장 판이 다른 항목에 붙거나 빠짐",
+        "targets": [
+          "Doc/vm_multi_project/p3/confirmed_base.csv",
+          "Doc/vm_multi_project/p3/placeholders.csv",
+          "Doc/vm_multi_project/p3/questions.csv",
+          "Doc/vm_multi_project/p3/QUESTIONS.md",
+          "Doc/vm_multi_project/p3/spec_draft_index.csv",
+          "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+          "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+          "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+          "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+          "Doc/vm_multi_project/p5/pack_members.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "옛 번호 → asset_class.csv 의 지금 번호(제목으로 짝지음. 예: 🚒 자동보완 Q037 → Q038, 📋 대조표 Q051 → Q046, 🧾 대조표 검증 커버리지 Q055 → Q048, 🔌 DB 접속 Q074 → Q091, 🗄️ AS-IS Q075 → Q087). 원문에서 없어진 13개 항목 행은 없어진 항목으로 표시. 옛 번호와 제목은 asset_class.csv.bak_20261214_self1811 에서 읽음",
+        "verify": "각 파일의 quick.json 행에서 번호와 제목의 짝을 asset_class.csv 와 대조해 어긋난 행 수를 셈. 어긋난 행 수는 반영 전 미측정(Q035 뒤 번호가 있는 행은 CSV 6개에서 100행), 기대값 0건(없어진 항목 표시 행 제외)",
+        "rollback": "대상 파일 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203224105_SELF"
 }

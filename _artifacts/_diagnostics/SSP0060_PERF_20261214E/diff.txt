@@ -1,0 +1,172 @@
+--- 
++++ 
+@@ -364,5 +364,5 @@
+     END P_SSP0060_GET_ERP_SO_NO_CNT;
+ 
+-    PROCEDURE P_SSP0060_GET_SHIPMENT_PSI_COMMENTS
++    PROCEDURE P_SSP0060_PSI_COMMENTS_SUB
+     (
+         P_DIVISION_ID           IN  VARCHAR2
+@@ -373,21 +373,13 @@
+        ,P_FROM_YYYYMMDD         IN  VARCHAR2
+        ,P_TO_YYYYMMDD           IN  VARCHAR2
++       ,V_ITEM_TAB              IN  T_STR_TAB
+        ,O_RC1                   OUT SYS_REFCURSOR
+     )
+     IS
+ /*
+- * Program ID   : SSP0060_GET_SHIPMENT_PSI_COMMENTS
+- * Description  : Shipment Plan Confrim COMMENTS LOAD
+- * Program History
+- *===================================================================================================
+- *   Date       In Charge      Description
+- *===================================================================================================
+- * 2024/06/11   hsbang		   SSP 시스템 개선 요청건(Shipment Plan)
+- * 2026.09.22   ZIONEX       [PJ202650304] MSSQL -> Oracle 전환
++ * Program ID   : P_SSP0060_PSI_COMMENTS_SUB
++ * Description  : [E20261214-SSP0060ITM] Shipment Plan Confrim COMMENTS LOAD. 품목 목록을 받아 씀(목록을 다시 만들지 않음)
+  */
+-        V_ITEM_TAB              T_STR_TAB := T_STR_TAB();
+     BEGIN
+-        V_ITEM_TAB := FN_SSP0060_ITEM_TAB(P_DIVISION_ID, P_ITEM_ID);
+-
+         OPEN O_RC1 FOR
+             SELECT IA.DIVISION_ID
+@@ -440,4 +432,34 @@
+                             , A.FCST_TYPE
+                             , A.YYYYMMDD) IA;
++
++    END P_SSP0060_PSI_COMMENTS_SUB;
++
++    PROCEDURE P_SSP0060_GET_SHIPMENT_PSI_COMMENTS
++    (
++        P_DIVISION_ID           IN  VARCHAR2
++       ,P_COMPANY_ID            IN  VARCHAR2
++       ,P_PLAN_START_YYYYMMDD   IN  VARCHAR2
++       ,P_FROM_SITE             IN  VARCHAR2
++       ,P_ITEM_ID               IN  VARCHAR2
++       ,P_FROM_YYYYMMDD         IN  VARCHAR2
++       ,P_TO_YYYYMMDD           IN  VARCHAR2
++       ,O_RC1                   OUT SYS_REFCURSOR
++    )
++    IS
++/*
++ * Program ID   : SSP0060_GET_SHIPMENT_PSI_COMMENTS
++ * Description  : Shipment Plan Confrim COMMENTS LOAD
++ * Program History
++ *===================================================================================================
++ *   Date       In Charge      Description
++ *===================================================================================================
++ * 2024/06/11   hsbang		   SSP 시스템 개선 요청건(Shipment Plan)
++ * 2026.09.22   ZIONEX       [PJ202650304] MSSQL -> Oracle 전환
++ */
++        V_ITEM_TAB              T_STR_TAB := T_STR_TAB();
++    BEGIN
++        V_ITEM_TAB := FN_SSP0060_ITEM_TAB(P_DIVISION_ID, P_ITEM_ID);
++
++        P_SSP0060_PSI_COMMENTS_SUB(P_DIVISION_ID, P_COMPANY_ID, P_PLAN_START_YYYYMMDD, P_FROM_SITE, P_ITEM_ID, P_FROM_YYYYMMDD, P_TO_YYYYMMDD, V_ITEM_TAB, O_RC1);
+ 
+     END P_SSP0060_GET_SHIPMENT_PSI_COMMENTS;
+@@ -2223,23 +2245,32 @@
+                              , SUM(SA.AVAILABLE_QTY) AS BOH_QTY
+                              , 11 AS SEQ                                        /* MEASURE 위치와 동일하게 */
+-                          FROM SSP_ANL_OWMS_STOCK_C2 SA
++                          FROM (/* [E20261214-SSP0060OWM] 재고를 1번만 읽어 상태값별로 더한 뒤 상태값 목록과 맞춤. ROWNUM 은 목록보다 먼저 읽게 함 */
++                                SELECT SA.DIVISION_ID
++                                     , SA.FROM_SITE
++                                     , SA.ITEM_ID
++                                     , SA.CUTOFF_DATE
++                                     , SA.STOCK_STATUS
++                                     , SUM(SA.AVAILABLE_QTY) AS AVAILABLE_QTY
++                                  FROM SSP_ANL_OWMS_STOCK_C2 SA
++                                 WHERE ROWNUM >= 1
++                                   AND SA.DIVISION_ID = P_DIVISION_ID
++                                   AND SA.COMPANY_ID = P_COMPANY_ID
++                                   AND SA.CUTOFF_DATE = V_BOH_YYYYMMDD
++                                   AND (TRIM(P_FROM_SITE) IS NULL
++                                    OR SA.FROM_SITE IN (SELECT COLUMN_VALUE
++                                                          FROM TABLE(STRING_SPLIT(P_FROM_SITE, ','))))
++                                   AND (TRIM(P_ITEM_ID) IS NULL
++                                    OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
++--                                    OR SA.ITEM_ID IN (SELECT COLUMN_VALUE
++--                                                        FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))))
++                                    /* OR SA.ITEM_ID MEMBER OF V_ITEM_TAB) */
++                                    OR SA.ITEM_ID IN (SELECT COLUMN_VALUE
++                                                      FROM TABLE(V_ITEM_TAB)))
++                                 GROUP BY SA.DIVISION_ID, SA.FROM_SITE, SA.ITEM_ID, SA.CUTOFF_DATE, SA.STOCK_STATUS) SA
+                              , SCM_ADM_LOOKUP_MASTER_DETAIL SB
+-                         WHERE SB.LOOKUP_TYPE = 'OWMS_STOCK_STATUS'             /* C20220419-000607 */
++                         WHERE SB.LOOKUP_TYPE = 'OWMS_STOCK_STATUS'     /* C20220419-000607 */
+                            AND SB.VALID_YN = 'Y'
+                            AND SB.ATTRIBUTE1 = 'Y'
+                            AND SB.SEGMENT1 = SA.STOCK_STATUS
+-                           AND SA.DIVISION_ID = P_DIVISION_ID
+-                           AND SA.COMPANY_ID = P_COMPANY_ID
+-                           AND SA.CUTOFF_DATE = V_BOH_YYYYMMDD
+-                           AND (TRIM(P_FROM_SITE) IS NULL
+-                            OR SA.FROM_SITE IN (SELECT COLUMN_VALUE
+-                                                  FROM TABLE(STRING_SPLIT(P_FROM_SITE, ','))))
+-                           AND (TRIM(P_ITEM_ID) IS NULL
+-                            OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
+---                            OR SA.ITEM_ID IN (SELECT COLUMN_VALUE
+---                                                FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))))
+-                            /* OR SA.ITEM_ID MEMBER OF V_ITEM_TAB) */
+-                            OR SA.ITEM_ID IN (SELECT COLUMN_VALUE
+-                                              FROM TABLE(V_ITEM_TAB)))
+                          GROUP BY SA.DIVISION_ID, SA.FROM_SITE, SA.ITEM_ID, SA.CUTOFF_DATE) XA
+                  GROUP BY XA.DIVISION_ID, XA.FROM_SITE, XA.ITEM_ID, XA.BOH_TYPE, XA.YYYYMMDD, XA.SEQ
+@@ -2343,23 +2374,32 @@
+                      , SUM(XA.AVAILABLE_QTY) AS BOH_QTY
+                      , 7 AS SEQ                                                 /* MEASURE 위치와 동일하게 */
+-                  FROM SSP_ANL_OWMS_STOCK_C2 XA
++                  FROM (/* [E20261214-SSP0060OWM] 재고를 1번만 읽어 상태값별로 더한 뒤 상태값 목록과 맞춤. ROWNUM 은 목록보다 먼저 읽게 함 */
++                        SELECT XA.DIVISION_ID
++                             , XA.FROM_SITE
++                             , XA.ITEM_ID
++                             , XA.CUTOFF_DATE
++                             , XA.STOCK_STATUS
++                             , SUM(XA.AVAILABLE_QTY) AS AVAILABLE_QTY
++                          FROM SSP_ANL_OWMS_STOCK_C2 XA
++                         WHERE ROWNUM >= 1
++                           AND XA.DIVISION_ID = P_DIVISION_ID
++                           AND XA.COMPANY_ID = P_COMPANY_ID
++                           AND XA.CUTOFF_DATE = V_BOH_YYYYMMDD
++                           AND (TRIM(P_FROM_SITE) IS NULL
++                            OR XA.FROM_SITE IN (SELECT COLUMN_VALUE
++                                                  FROM TABLE(STRING_SPLIT(P_FROM_SITE, ','))))
++                           AND (TRIM(P_ITEM_ID) IS NULL
++                            OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
++--                            OR XA.ITEM_ID IN (SELECT COLUMN_VALUE
++--                                                FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))))
++                            /* OR XA.ITEM_ID MEMBER OF V_ITEM_TAB) */
++                            OR XA.ITEM_ID IN (SELECT COLUMN_VALUE
++                                              FROM TABLE(V_ITEM_TAB)))
++                         GROUP BY XA.DIVISION_ID, XA.FROM_SITE, XA.ITEM_ID, XA.CUTOFF_DATE, XA.STOCK_STATUS) XA
+                      , SCM_ADM_LOOKUP_MASTER_DETAIL XB
+-                 WHERE XB.LOOKUP_TYPE = 'OWMS_STOCK_STATUS'                     /* C20220419-000607 */
++                 WHERE XB.LOOKUP_TYPE = 'OWMS_STOCK_STATUS'     /* C20220419-000607 */
+                    AND XB.VALID_YN = 'Y'
+                    AND XB.ATTRIBUTE1 = 'Y'
+                    AND XB.SEGMENT1 = XA.STOCK_STATUS
+-                   AND XA.DIVISION_ID = P_DIVISION_ID
+-                   AND XA.COMPANY_ID = P_COMPANY_ID
+-                   AND XA.CUTOFF_DATE = V_BOH_YYYYMMDD
+-                   AND (TRIM(P_FROM_SITE) IS NULL
+-                    OR XA.FROM_SITE IN (SELECT COLUMN_VALUE
+-                                          FROM TABLE(STRING_SPLIT(P_FROM_SITE, ','))))
+-                   AND (TRIM(P_ITEM_ID) IS NULL
+-                    OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
+---                    OR XA.ITEM_ID IN (SELECT COLUMN_VALUE
+---                                        FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))))
+-                    /* OR XA.ITEM_ID MEMBER OF V_ITEM_TAB) */
+-                    OR XA.ITEM_ID IN (SELECT COLUMN_VALUE
+-                                      FROM TABLE(V_ITEM_TAB)))
+                  GROUP BY XA.DIVISION_ID, XA.FROM_SITE, XA.ITEM_ID, XA.CUTOFF_DATE
+                 UNION ALL
+@@ -4370,5 +4410,5 @@
+ 
+         /* NOTE Load */
+-        P_SSP0060_GET_SHIPMENT_PSI_COMMENTS(P_DIVISION_ID, P_COMPANY_ID, P_PLAN_START_YYYYMMDD, P_FROM_SITE, P_ITEM_ID, P_FROM_YYYYMMDD, P_TO_YYYYMMDD, O_RC2);
++        P_SSP0060_PSI_COMMENTS_SUB(P_DIVISION_ID, P_COMPANY_ID, P_PLAN_START_YYYYMMDD, P_FROM_SITE, P_ITEM_ID, P_FROM_YYYYMMDD, P_TO_YYYYMMDD, V_ITEM_TAB, O_RC2);    /* [E20261214-SSP0060ITM] */
+ 
+     END P_SSP0060_GET_SHIPMENT_PLAN;

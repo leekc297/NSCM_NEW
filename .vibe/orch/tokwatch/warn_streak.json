@@ -1,6 +1,14 @@
 {
- "S17|T2|d9ba3d769b": {
-  "n": 12,
-  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-usercheck.js"
+ "S17|T2|12518ae4f1": {
+  "n": 16,
+  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/.vibe/orch/selfcheck/diag_in.json"
+ },
+ "S17|T2|06f8386c1c": {
+  "n": 16,
+  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-selfcheck.js"
+ },
+ "S17|T2|e7102d28c8": {
+  "n": 19,
+  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js"
  }
 }

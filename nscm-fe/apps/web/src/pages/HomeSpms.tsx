@@ -48,7 +48,7 @@ const collectFavorites = (menus: Menu[]): FavoriteEntry[] => {
 
 export const HomeSpms = () => {
   const { t } = useTranslation();
-  const [id, setId] = useState('minyonglee1');
+  const [id, setId] = useState('');
 
   const isLogin = useSessionStore(state => state.isLogin);
   const login = useSessionStore(state => state.login);

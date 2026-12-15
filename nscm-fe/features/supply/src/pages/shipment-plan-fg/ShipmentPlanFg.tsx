@@ -375,6 +375,72 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
     });
   };
 
+  // RTF Execution(TO-BE 신규 버튼, AS-IS 없음 — 사용자 지시 2026-12-09).
+  //   main/RTF_EXECUTION -> API P_SCP0009_EXE_RTF -> PKG_SCP0009.P_SCP0009_EXE_RTF_SIMULATION
+  //   (등록: design/10_register_rtf_execution.sql). 비멱등 실행이라 retry:0.
+  //   주의: SP 는 내부 RTF 실패를 로그만 남기고 RESULT_CODE 'S' 를 돌려준다(2026-12-09 정의 실측) —
+  //   'S' 가 아닐 때만 실패로 안내할 수 있다.
+  const { mutateAsync: rtfExecuteAsync } = useMutation({
+    mutationKey: [tabId, SHEETS.MAIN, 'RTF_EXECUTION'],
+    retry: 0,
+    mutationFn: (payload: { divisionId: string; planStartYyyymmdd: string; planType: string; seq: string }) =>
+      apiClient.post<{ o_rc1?: { RESULT_CODE?: string; ERR_MESSAGE?: string }[] }>(
+        `/${MENU_ID}/${SHEETS.MAIN}/RTF_EXECUTION/call-proc`,
+        payload
+      ),
+  });
+
+  const runRtfExecution = async () => {
+    const showFailed = () =>
+      void setAlert({ type: 'alert', content: t(MSG.RTF_EXECUTE_FAILED, '_RTF execution failed.') });
+    try {
+      const res = await rtfExecuteAsync({
+        divisionId: sc.divisionId,
+        planStartYyyymmdd: sc.planStartYyyymmdd,
+        planType: sc.planType,
+        seq: sc.planSeq,
+      });
+      if (isSaveResultFailure(res)) {
+        showFailed();
+        return;
+      }
+      const result = (res.data?.result?.o_rc1 ?? [])[0];
+      if (result && String(result.RESULT_CODE ?? '') !== 'S') {
+        showFailed();
+        return;
+      }
+    } catch {
+      showFailed();
+      return;
+    }
+    setToast({ type: 'success', message: t(MSG.RTF_EXECUTE_COMPLETED, '_RTF execution completed.') });
+    if (mainRows.length > 0) setFilter(); // 조회된 결과가 있으면 재조회로 갱신
+  };
+
+  const handleRtfExecution = async () => {
+    if (!hasButton('RTF_EXECUTION')) {
+      void setAlert({ type: 'alert', content: t(MSG.NO_PERMISSION, '_No permission.') });
+      return;
+    }
+    if (!sc.divisionId || !sc.planStartYyyymmdd || !sc.planType || !sc.planSeq) {
+      void setAlert({ type: 'alert', content: t(MSG.REQUIRED_FIELD, '_Required field missing.') });
+      return;
+    }
+    // RTF Execution 은 값을 변경하는 기능이므로 New 와 동일한 실행가능 조건을 적용한다(사용자 지시 2026-12-15).
+    //   canCreateNew: 잠금 PLAN(FN/TE·과거 planSeq) + EE+operationGroup 'A' 조합 차단(버튼 disabled 와 동일).
+    //   메시지 없이 차단하는 것도 New(EE+A silent, isLockedPlan 은 disabled)와 동일.
+    if (!canCreateNew) return;
+    // 최종 PLAN 상태(서버 수정가능 판정) — New(.cs:1119)·Fix·Unfix·Save 와 동일 게이트. 실패 시 SAVE_NOT_ALLOWED 안내.
+    if (!(await checkServerSaveYn())) return;
+    void setAlert({
+      type: 'confirm',
+      content: t(MSG.CONFIRM_EXECUTE, '_Would you like to proceed?'),
+      onConfirm: () => {
+        void runRtfExecution();
+      },
+    });
+  };
+
   // New Plan 팝업 호출 컨텍스트 — AS-IS BtnNew_Click 이 팝업에 넘기는 값(.cs:1133-1141)이다.
   //   useMemo 로 참조를 고정한다 — 매 렌더 새 객체면 모달의 staticColumns/핸들러 재부착이 저장 대기 중에
   //   재실행돼 그리드 행이 비워지는 레이스를 유발한다(NewPlanModal handleSave 스냅샷 주석 참조).
@@ -562,6 +628,12 @@ export const ShipmentPlanFg = ({ tabId, title }: PageProps<MENU_ID>) => {
           hasButton('NEW') && { label: t(SCREEN_TEXT.NEW, { defaultValue: 'New' }), action: handleNew, disabled: !canCreateNew },
           hasButton('FIX') && { label: t(LBL.FIX, '_Fix'), action: handleFix, disabled: isLockedPlan },
           hasButton('UNFIX') && { label: t(LBL.UNFIX, '_Unfix'), action: handleUnfix, disabled: isLockedPlan },
+          hasButton('RTF_EXECUTION') && {
+            label: t(SCREEN_TEXT.RTF_EXECUTION, { defaultValue: 'RTF Execution' }),
+            action: handleRtfExecution,
+            // 값 변경 기능이라 New 와 동일한 활성 조건(canCreateNew)으로 활성/비활성 표시(사용자 지시 2026-12-15).
+            disabled: !canCreateNew,
+          },
           hasButton('COLUMN_SETUP') && {
             label: t(LBL.COLUMN, '_Column'),
             title: t(LBL.COLUMN, '_Column'),

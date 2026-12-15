@@ -126,7 +126,13 @@ chk('없는 종류 = 예외', thrown);
   const specRows = [{ '파일': 'a.md', '항목': 'B1', '판 파일': 'a.spec.md', '상태': '초안' }, { '파일': 'c.md', '항목': 'T1', '판 파일': 'c.spec.md', '상태': '초안(신규 대상 아님)' }];
   const p = wm.inheritPreview(['oracle19c'], 'conversion', { rows, specRows });
   chk('미리보기 건수 BASE 3, BASE-TPL 1, 팩 1, 빠짐 1+2', p.ok && p.counts.base === 3 && p.counts.baseTpl === 1 && p.counts.pack === 1 && p.counts.dropProject === 1 && p.counts.dropPack === 2, JSON.stringify(p.counts));
-  chk('팩 없는 낱말 playwright 1', p.tokensNoPack.playwright === 1 && !p.tokensNoPack.oracle, JSON.stringify(p.tokensNoPack));
+  // 2026-12-14 개선안 20261204202937_SELF: playwright 낱말 = 그리드 팩 2개에 대응
+  const pu = wm.inheritPreview(['oracle19c'], 'conversion', { rows: rows.concat([R('u.md', 'U1', 'PACK', 'no-such-token', 'N')]), specRows });
+  chk('팩 없는 낱말 no-such-token 1, playwright 0', pu.tokensNoPack['no-such-token'] === 1 && !pu.tokensNoPack.playwright && !pu.tokensNoPack.oracle, JSON.stringify(pu.tokensNoPack));
+  for (const gp of ['wijmo-flexgrid', 'tanstack-table-v8']) {
+    const pg = wm.inheritPreview([gp], 'conversion', { rows, specRows });
+    chk(`${gp} 고르면 playwright 행 P3 상속`, pg.ok && pg.counts.pack === 1 && pg.inherited.pack[0].id === 'P3', JSON.stringify(pg.counts));
+  }
   chk('전환 = 요구 원장 판 목록 없음', p.spec === null);
   const pn = wm.inheritPreview({ tobeFe: 'react18-nscm', tobeDb: 'oracle19c' }, 'greenfield', { rows, specRows, exclude: ['B2'], include: ['J1'] });
   chk('뺌 B2, 넣음 J1', pn.ok && pn.counts.base === 2 && pn.counts.excluded === 1 && pn.counts.included === 1 && pn.counts.dropProject === 0 && pn.counts.pack === 2, JSON.stringify(pn.counts));

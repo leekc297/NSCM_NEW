@@ -1,0 +1,199 @@
+// SDM3010 [3. 샘플 요청정보] / [4. 출하 평가 결과] 고정 레이아웃 표 — 공용 SampleDemandForm / ReqApprovalForm 표 스타일 승계
+//   (설계서 [품의대상 GRID] R23~R25 / R30~R34). 셀 콤보 모양은 공용 CellCombo.module.scss.
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.label,
+.value {
+  border: 1px solid #d9dde1;
+  padding: 2px 6px;
+  height: 26px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label {
+  background-color: #f5f7f9;
+  font-weight: 400;
+  text-align: center;
+  width: 90px;
+}
+
+// [4.] 라벨은 문구가 길다 (설계서 '* 샘플 검사 결과 여부') — 두 줄 허용
+.wideLabel {
+  width: 130px;
+  white-space: normal;
+}
+
+// 필수 표시 '*' — 라벨 문구(다국어) 앞에 붙는 마크업
+.requiredMark {
+  margin-right: 4px;
+}
+
+.value {
+  text-align: center;
+}
+
+// 입력칸이 있는 셀 — 항상 relative (absolute 입력칸·콤보의 기준). 편집 때만 붙이면 입력칸이 화면 전체로 늘어나 클릭을 삼킨다
+.inputCell {
+  position: relative;
+  padding: 0;
+}
+
+// 편집 가능 상태 — 그리드 편집색 표준 ($wj-editable-cell)
+.editable {
+  background-color: #fff8cd;
+}
+
+// 그리드 편집색 표준, 셀 꽉 채움 (공용 SampleDemandForm .editInput 과 동일)
+.editInput {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 2px 6px;
+  border: 0;
+  background-color: #fff8cd;
+  font: inherit;
+  text-align: left;
+
+  &:disabled {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+// 셀 콤보 위치 — 셀 전체
+.fullCombo {
+  inset: 0;
+}
+
+// ===== [4.] 첨부 칸 — 위: 파일명(링크) + 우측 클립 / 아래: 내용 입력 (설계서 목업). 일반 흐름 배치(absolute 아님) =====
+.attachCell {
+  padding: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fileRow {
+  width: 22px;
+  margin-left: auto;
+  gap: 4px;
+  height: 22px;
+  padding: 0 4px 0 6px;
+}
+
+.fileList {
+  width:100%;
+  min-width: 280px;
+  margin: 0 5px 0 6px;
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 저장된 첨부 = 다운로드 링크 (설계서 '파일명' 밑줄 파란 글자)
+.fileLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a56db;
+  font: inherit;
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}
+
+// 새로 고른 파일 (결재의뢰 작성 전) — 링크 아님
+.fileNew {
+  cursor: pointer;
+  display: inline-block;
+  float: left;
+  justify-content: flex-start; /* 왼쪽 정렬 (기본값) */
+  height: 26px;
+  color: #374151;
+  font-style: italic;
+}
+.fileBtn {
+  display: inline-block;
+  float: left;
+  height: 26px;
+}
+
+
+.clip {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: #6b7280;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.textInput {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 26px;
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 1px solid #eef0f2;
+  background-color: #fff8cd;
+  font: inherit;
+
+  &:disabled {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+.hiddenFile {
+  display: none;
+}
+
+// ===== [4.] 샘플 검사 결과 여부 — Choice Chip (PASS / FAIL) =====
+.chipCell {
+  text-align: left;
+}
+
+.chip {
+  min-width: 52px;
+  margin-right: 4px;
+  padding: 2px 12px;
+  border: 1px solid #c4c9cf;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #374151;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.chipOn {
+  border-color: #2a9cb5;
+  background-color: #2a9cb5;
+  color: #fff;
+}

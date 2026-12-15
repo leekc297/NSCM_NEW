@@ -3,7 +3,7 @@
   "at": "2026-12-14T00:28:19+09:00",
   "ms": 1797175699286,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "반영 실패 진단 blocked 결정 없음 공통 원인 고침을 안마다 합친 고친 안 blockedby",
   "title": "반영 실패 진단에 '공통 원인에 막힘'(blocked) 결정을 더해, 막힌 안은 내용 그대로 원인 안 뒤에 기다리게 하고 같은 고침을 합친 새 안을 만들지 않음",
   "evidence": "orch-selfcheck.js:1419-1421 결정은 revise, retry, reject(또는 stop)뿐이고 :1522-1523 은 revise 마다 새 안을 만듦. orch-batch.js:584-595 retryCause 는 같은 목록의 안이 같은 파일을 반영했거나 플랜 선후 관계일 때만 다시 시도해, 목록 밖 원인 안을 잇지 못함. 같은 고침이 든 repairOf 안 18건, 진단 비용 합계 21.31 USD(events.jsonl 2026-12-12 21:09 ~ 2026-12-14 00:06). 원인만 고치는 20261212192641_INC 는 batch.json deferred 에 있음. 게이트 고침 안을 앞당기는 조건은 20261212214759_INC, 20261212221406_SELF, 20261211083346_INC 가 다루고, 이 안은 막힌 안과 원인 안의 연결, 새 안 만들기 중단을 다룸. 20261212215625_SELF 가 반영돼도 들쭉날쭉한 시험이나 FAIL 건수가 바뀌는 공통 원인에서는 같은 일이 남음 · 진단 사다리 묶음 L3|applyfail|orch-improve.js",
@@ -113,7 +113,45 @@
   "levelWhy": "같은 공통 원인을 합친 고친 안 18건(기준 2건 이상). 반영 실패 처리 절차에 결정 1개와 대기 순서를 더하므로 core",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-15T01:49:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T01:49:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 311/312개 파일 통과(PASS 9251, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 01:48:33), 정의 정합 통과, 문장 규칙 위반 3 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0149"
+    },
+    {
+      "at": "2026-12-15T01:49:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T02:06:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 312/313개 파일 통과(PASS 9277, FAIL 2), 정의 정합 통과, 문장 규칙 위반 3 → 3 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-15T02:06:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 9건. 2026-12-15 02:03:09 최종 실행. t_repair_blocked.js 파일 없음 → 'exit 0 PASS 26 FAIL 0 ALL PASS'. t_followups_failed.js PASS 17 → 17, t_no_human_stop.js PASS 8 → 8, t_orch_batch_park.js PASS 29 → 29. node --check 두 파일 0. 문장 규칙 orch-selfcheck.js 위반 1 → 1, orch-batch.js 위반 2 → 2. 전체 시험(run_all.js) 'SOME FAIL 파 · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/t_repair_blocked.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-15T01-49-48_claude_orch.log",
+      "sec": 820,
+      "costUsd": 3.4880748,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_no_human_stop.js",
+        "Doc/_doc_style/t_repair_blocked.js.style.csv",
+        "tools/VibeManager/test/t_repair_blocked.js"
+      ]
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_repair_blocked.js"
   ],
@@ -249,5 +287,97 @@
   ],
   "autoWaitMs": 1797221025827,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797266967820,
+  "autoFp": "0984dde7c7",
+  "applyStartMs": 1797266988810,
+  "aiEndMs": 1797267809384,
+  "verifyJudge": {
+    "at": "2026-12-15T02:03:34+09:00",
+    "verified": true,
+    "text": "실행 통과 9건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 312/313개 파일 통과(PASS 9277, FAIL 2), 정의 정합 통과, 문장 규칙 위반 3 → 3"
+  },
+  "selfTag": "20261215_self0149",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797267988810,
+  "synced": [
+    "orch-batch.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_repair_blocked.js tools/VibeManager: 반영 전 파일 없음 → exit 0, PASS 26, FAIL 0, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "① blocked = pending, blockedBy 원인 안, retryN 그대로 PASS. ① 새 안 0건 PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "② 두 번째 안 = AI 호출 없이 같은 원인 안에 이어짐 PASS(진단 호출 누계 1회)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "③ 반영 줄에 막힌 안 없음 PASS. 원인 안이 첫 막힌 안 앞에 서고 먼저 반영됨 PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "④ 원인 안이 반영되면 두 안이 반영 줄에 다시 섬 PASS. 목록 순서대로 반영되고 blockedBy 지워짐 PASS"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "⑤ 원인 안이 반려되면 apply-failed 로 돌아와 진단 대상이 됨 PASS. 나머지 1건도 진단됨 PASS"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "⑥ FAIL 건수 다름, 다른 시험도 실패, 첫 FAIL 글 다름, 마지막 실패가 게이트 실패 아님 4건 PASS"
+      },
+      {
+        "n": 8,
+        "result": "pass",
+        "note": "⑦ 자기 자신, 자기를 기다리는 안, 플랜에서 뒤 차례인 안, 이미 반영된 안, 게이트 기록에 없는 시험 파일 5건 PASS"
+      },
+      {
+        "n": 9,
+        "result": "pass",
+        "note": "⑧ retry, reject, revise 3건 PASS. t_followups_failed.js PASS 17 → 17, t_no_human_stop.js PASS 8 → 8(기대 문자열 1곳을 새 결정 목록에 맞춤)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_repair_blocked.js",
+      "tools/VibeManager/test/t_no_human_stop.js"
+    ],
+    "verify_result": "2026-12-15 02:03:09 최종 실행. t_repair_blocked.js 파일 없음 → 'exit 0 PASS 26 FAIL 0 ALL PASS'. t_followups_failed.js PASS 17 → 17, t_no_human_stop.js PASS 8 → 8, t_orch_batch_park.js PASS 29 → 29. node --check 두 파일 0. 문장 규칙 orch-selfcheck.js 위반 1 → 1, orch-batch.js 위반 2 → 2. 전체 시험(run_all.js) 'SOME FAIL 파일 312/313 PASS 9277 FAIL 2 163.6s', 실패 파일은 반영 전부터 어긋난 t_packs.js 1개. 전체 시험 출력은 .vibe/logs/rb_run_all_20261214002819.txt",
+    "note": "중간 실행에서 t_no_human_stop.js 1건, t_orch_batch_park.js 1건이 실패해 고침. 앞은 결정 목록 문자열을 고정해 본 시험이라 기대값에 blocked 를 더했고, 뒤는 소스 글자를 보는 시험이라 autoApplyNext 조건 순서를 원래 글자대로 되돌림. 20261212214759_INC 는 20261214214914_SELF 로 대체돼 대기 중이라 원인 안을 앞에 넣는 처리를 이 안에서 구현함(raiseBlockers). 원인 안의 재취합 보류 풀기와 보류된 원인 안의 BATCH JOB 남은 항목 기록은 막힌 안이 계속 기다리는 것을 막으려고 더함. 원인 안 20261212192641_INC 는 이미 applied 라 시험에서 그 모양만 씀. 실제 Claude 진단이 blocked 를 고르는지는 미확인. 이미 올라온 고친 안 18건은 바꾸지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261214002819_SELF"
 }

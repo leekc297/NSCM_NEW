@@ -1,0 +1,6 @@
+conn 0.3
+[('FP_MGR', 'SCM_FACTORY_M'), ('FP_MGR', 'SCM_ITEM_M')]
+rows, items (801588, 222775)
+items with >1 nick (0,)
+factory rows, ids (123, 123)
+factory with >1 site (0,)

@@ -1,0 +1,906 @@
+접속: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 · 문장 15 · DEFINE {}
+[1] OK  ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[2] OK  ALTER SESSION DISABLE COMMIT IN PROCEDURE
+[3] OK  ALTER SESSION SET STATISTICS_LEVEL = ALL
+[4] OK  DECLARE V_CNT NUMBER; BEGIN FOR R IN (SELECT OBJECT_TYPE, STATUS, TO_CHAR(LAST_DDL_TIME, '
+     > [H1] PACKAGE        VALID LAST_DDL = 2026-11-17 17:17:12
+     > [H1] PACKAGE BODY   VALID LAST_DDL = 2026-12-15 14:00:59
+     > [H1] 변경 표시 [E20261215-SCP0049ITEMJOIN] 건수 = 3 (3 기대)
+     > [H1] 변경 표시 [E20261215-SCP0049DS2] 건수 = 1 (1 기대)
+[5] OK  DECLARE V_DDL DATE; V_MAX NUMBER; V_N NUMBER := 0; BEGIN SELECT LAST_DDL_TIME INTO V_DDL F
+     > [H2] 기준 시각(PKG 본문 LAST_DDL) = 2026-12-15 14:00:59
+     > [H2] SQL_LOG 건수 = 0
+     > [H2] SYS_LOG 건수 = 0
+[6] OK  DECLARE V_N NUMBER; V_TXT VARCHAR2(400 CHAR); BEGIN FOR R IN (SELECT I.TABLE_NAME, I.INDEX
+[7] OK  DECLARE TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(80); B_ELA T_NUM; B_EXE T_NUM; B_G
+     > [D81A] 사업부 81 묶음 A O_RC ROWS = 13376 , COLS = 72
+     > [D81A] PROC_SEC  = 1.56
+     > [D81A] FETCH_SEC = 1.56
+     > [D81A] GT_SCP0049_ALL               ROWS = 109693
+     > [D81A] GT_SCP0049_LTY               ROWS = 109693
+     > [D81A] GT_SCP0049_LTY_RESULT        ROWS = 109693
+     > [D81A] GT_SCP0049_STD               ROWS = 544
+     > [D81A] GT_SCP0049_STD_ITEM_TACT     ROWS = 3365
+     > [D81A] GT_SCP0049_STD_ITEM_YIELD    ROWS = 3287
+     > [D81A] GT_SCP0049_LOOKUP            ROWS = 38
+     > [D81A] 세션통계 session logical reads                          = 195329
+     > [D81A] 세션통계 CPU used by this session                       = 326
+     > [D81A] 세션통계 physical reads                                 = 2
+     > [D81A] 세션통계 db block changes                               = 32598
+     > [D81A] 세션통계 physical writes direct temporary tablespace    = 0
+     > [D81A] 세션통계 redo size                                      = 764
+     > [D81A] 세션통계 gc cr blocks received                          = 0
+     > [D81A] 세션통계 gc current blocks received                     = 0
+     > [D81A] 세션통계 undo change vector size                        = 1296808
+     > [D81A] 세션통계 workarea executions - onepass                  = 0
+     > [D81A] 세션통계 workarea executions - multipass                = 0
+     > [D81A] 세션통계 sorts (disk)                                   = 0
+     > [D81A] 이번 실행 문장 수 = 62 (소요 큰 순 상위 20)
+     > [D81A] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+     > [D81A]  1 |   5013 | 3g70554unu7qw:3  |    1 |    1.52 |    1.51 |    0.00 |    0.00 |    0.00 |     70733 |       0 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+     > [D81A]  2 |   2995 | 1s4zbw2ka4uu1:11 |    1 |    0.42 |    0.42 |    0.00 |    0.00 |    0.00 |     17382 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A]  3 |   2946 | 2370np6r5cv34:5  |    1 |    0.24 |    0.24 |    0.00 |    0.00 |    0.00 |     11881 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A]  4 |   1737 | bxp4x8qa35x5g:2  |    1 |    0.17 |    0.17 |    0.00 |    0.00 |    0.00 |     19737 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D81A]  5 |   4038 | c7r4wrz7d750x:1  |    1 |    0.15 |    0.15 |    0.00 |    0.00 |    0.00 |     10895 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A]  6 |   3091 | g0j8xm8b7y7ft:4  |    1 |    0.13 |    0.13 |    0.00 |    0.00 |    0.00 |      8120 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A]  7 |   3201 | 08zpmt3fu47td:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |     14090 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A]  8 |   4001 | 74h84q8jmykpm:1  |    1 |    0.07 |    0.07 |    0.00 |    0.00 |    0.00 |      8507 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+     > [D81A]  9 |   3141 | 4dh584wx0vzwy:3  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |      9127 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 10 |   1388 | bg6c6h7qu1zsu:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      3983 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+     > [D81A] 11 |   3317 | 7skcuvtrczxgn:3  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |      6760 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 12 |   3728 | 7f4n40p7yn99m:7  |    1 |    0.03 |    0.03 |    0.00 |    0.00 |    0.00 |      2300 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 13 |   4127 | dfd4sd3v5zv8v:4  |    1 |    0.03 |    0.03 |    0.00 |    0.00 |    0.00 |      4504 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 14 |   3675 | cvdhsqksjnbtc:3  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      1233 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 15 |   3793 | 0r3x5pnd6fpzz:2  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      1261 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 16 |   4313 | 7383n37m6yu5k:3  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      1496 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81A] 17 |   4441 | 0g83bmprwa212:3  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      1496 |       0 |       0 | UPDATE GT_SCP0049_ALL SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , BEF_
+     > [D81A] 18 |    100 | 5fvpha9xkrvxd:0  |    1 |    0.01 |    0.00 |    0.00 |    0.00 |    0.00 |      1206 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+     > [D81A] 19 |   1967 | gm6snhvy4csar:2  |    1 |    0.01 |    0.00 |    0.00 |    0.00 |    0.00 |       429 |       0 |    3287 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+     > [D81A] 20 |   1873 | atkck7vgctq13:2  |    1 |    0.00 |    0.00 |    0.00 |    0.00 |    0.00 |       465 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_I
+     > [D81A] ===== 실행계획 1위 3g70554unu7qw:3 PKG줄 5013
+     > [D81A] SQL_ID  3g70554unu7qw, child number 3
+     > [D81A] -------------------------------------
+     > [D81A]  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+     > [D81A] [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+     > [D81A]    , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+     > [D81A] XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+     > [D81A] XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+     > [D81A] XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     > [D81A]      , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+     > [D81A] 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+     > [D81A] XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+     > [D81A] NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+     > [D81A] = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [D81A] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [D81A] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [D81A] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [D81A] C.DEPT_NAME_EN                                END
+     > [D81A]  
+     > [D81A] Plan hash value: 2527958731
+     > [D81A]  
+     > [D81A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81A] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D81A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81A] |   0 | SELECT STATEMENT                              |                           |      1 |        |  1447K(100)|  13376 |00:00:01.51 |   70733 |       |       |          |
+     > [D81A] |   1 |  SORT ORDER BY                                |                           |      1 |    125K|  1447K  (1)|  13376 |00:00:01.51 |   70733 |  7894K|  1110K| 7016K (0)|
+     > [D81A] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    125K|  1089K  (1)|  13376 |00:00:01.48 |   70733 |    25M|  4468K|   27M (0)|
+     > [D81A] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.08 |    3395 |       |       |          |
+     > [D81A] |   4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.07 |    3395 |  4429K|  1108K| 5359K (0)|
+     > [D81A] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [D81A] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.02 |    2640 |       |       |          |
+     > [D81A] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    125K|  1006K  (1)|  13376 |00:00:01.36 |   67338 |    10M|  2300K|   10M (0)|
+     > [D81A] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1103 |       |       |          |
+     > [D81A] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    125K|   927K  (1)|  13376 |00:00:01.32 |   66235 |    79M|  5435K|   93M (0)|
+     > [D81A] |  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|  8868   (1)|    801K|00:00:00.14 |   31547 |       |       |          |
+     > [D81A] |  11 |      VIEW                                     |                           |      1 |    125K|   838K  (1)|  13376 |00:00:00.97 |   34688 |       |       |          |
+     > [D81A] |  12 |       WINDOW SORT                             |                           |      1 |    125K|   838K  (1)|  13376 |00:00:00.95 |   34688 |  5081K|   935K| 4516K (0)|
+     > [D81A] |  13 |        HASH GROUP BY                          |                           |      1 |    125K|   838K  (1)|  13376 |00:00:00.92 |   34688 |    17M|  3687K|   22M (0)|
+     > [D81A] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    125K| 40786   (1)|    109K|00:00:00.63 |   34688 |   970K|   970K| 1363K (0)|
+     > [D81A] |  15 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [D81A] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+     > [D81A] |  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D81A] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D81A] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D81A] |  20 |          HASH JOIN                            |                           |      1 |    125K| 40765   (1)|    109K|00:00:00.60 |   34673 |  1209K|  1209K| 1658K (0)|
+     > [D81A] |  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D81A] |  22 |           VIEW                                |                           |      1 |    125K| 40763   (1)|    109K|00:00:00.57 |   34670 |       |       |          |
+     > [D81A] |  23 |            FILTER                             |                           |      1 |        |            |    109K|00:00:00.55 |   34670 |       |       |          |
+     > [D81A] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    125K| 40763   (1)|    109K|00:00:00.54 |   34670 |    70M|  5810K|   81M (0)|
+     > [D81A] |  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|  8866   (1)|    801K|00:00:00.13 |   31547 |       |       |          |
+     > [D81A] |  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    125K|  9685   (1)|    109K|00:00:00.16 |    3123 |       |       |          |
+     > [D81A] |  27 |               UNION-ALL                       |                           |      1 |    101K|            |    109K|00:00:00.14 |    3123 |       |       |          |
+     > [D81A] |  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |    104K|  7496   (1)|  88564 |00:00:00.09 |    1570 |   877K|   877K| 1424K (0)|
+     > [D81A] |  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |     4   (0)|    544 |00:00:00.01 |      12 |       |       |          |
+     > [D81A] |  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |    104K|  7492   (1)|  88564 |00:00:00.05 |    1558 |  1158K|  1158K| 2723K (0)|
+     > [D81A] |  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|   3365 |00:00:00.01 |      62 |       |       |          |
+     > [D81A] |  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL            |      1 |    104K|   408   (1)|  88564 |00:00:00.02 |    1496 |       |       |          |
+     > [D81A] |  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  21314 |  2189   (1)|  21129 |00:00:00.02 |    1553 |  1253K|  1114K| 1826K (0)|
+     > [D81A] |  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|   3287 |00:00:00.01 |      57 |       |       |          |
+     > [D81A] |  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  21314 |   407   (1)|  21129 |00:00:00.01 |    1496 |       |       |          |
+     > [D81A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81A]  
+     > [D81A] ===== 실행계획 2위 1s4zbw2ka4uu1:11 PKG줄 2995
+     > [D81A] SQL_ID  1s4zbw2ka4uu1, child number 11
+     > [D81A] --------------------------------------
+     > [D81A] INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+     > [D81A] PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+     > [D81A] LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+     > [D81A] ) SELECT TE.DIVISION_ID , TE.COMPANY_ID , TE.SITE_ID , TE.PLANT_ID , 
+     > [D81A] TE.FACTORY_ID , TE.LINE_ID , TE.ELECTRODE_TYPE , TE.OPERATION_ID , 
+     > [D81A] 'LA002' , TE.ITEM_ID , 0 , NULL , TE.MONTH , NULL , CASE WHEN 
+     > [D81A] LV.ATTRIBUTE1 = 'DAILY CAPA' THEN TE.DAILY_CAPA WHEN LV.ATTRIBUTE1 = 
+     > [D81A] 'TACT TIME' THEN TE.TACT_TIME END FROM SCM_MST_TACT_TIME_SN TE , 
+     > [D81A] GT_SCP0049_STD_ITEM_TACT I , SCM_SYS_LOOKUP_VALUE_SN LV WHERE 1 = 1 AND 
+     > [D81A] TE.DIVISION_ID = I.DIVISION_ID AND TE.COMPANY_ID = I.COMPANY_ID AND 
+     > [D81A] TE.SITE_ID = I.SITE_ID AND TE.PLANT_ID = I.PLANT_ID AND TE.FACTORY_ID = 
+     > [D81A] I.FACTORY_ID AND TE.OPERATION_ID = I.OPERATION_ID AND TE.LINE_ID = 
+     > [D81A] I.LINE_ID AND UPPER(TE.ELECTRODE_TYPE) = UPPER(I.ELECTRODE_TYPE) AND 
+     > [D81A] TE.ITEM_ID = I.ITEM_ID AND TE.PLANT_ID = LV.SEGMENT2 AND 
+     > [D81A] TE.OPERATION_ID = LV.SEGMENT3 AND LV.LOOKUP_TYPE_CODE = 'CAP
+     > [D81A]  
+     > [D81A] Plan hash value: 1681637704
+     > [D81A]  
+     > [D81A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81A] | Id  | Operation                                | Name                     | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D81A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81A] |   0 | INSERT STATEMENT                         |                          |      1 |        |  6198 (100)|      0 |00:00:00.42 |   17382 |       |       |          |
+     > [D81A] |   1 |  LOAD TABLE CONVENTIONAL                 | GT_SCP0049_LTY           |      1 |        |            |      0 |00:00:00.42 |   17382 |       |       |          |
+     > [D81A] |   2 |   UNION-ALL                              |                          |      1 |     30 |  6198   (1)|  46074 |00:00:00.40 |   14239 |       |       |          |
+     > [D81A] |   3 |    FILTER                                |                          |      1 |        |            |  23037 |00:00:00.19 |    7120 |       |       |          |
+     > [D81A] |   4 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|  23037 |00:00:00.19 |    7120 |    71M|  8666K|   85M (0)|
+     > [D81A] |   5 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7058 |   962K|   962K| 1332K (0)|
+     > [D81A] |   6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D81A] |   7 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D81A] |   8 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7046 |       |       |          |
+     > [D81A] |   9 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|   3365 |00:00:00.01 |      62 |       |       |          |
+     > [D81A] |  10 |    FILTER                                |                          |      1 |        |            |  23037 |00:00:00.19 |    7119 |       |       |          |
+     > [D81A] |  11 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|  23037 |00:00:00.19 |    7119 |    71M|  8666K|   84M (0)|
+     > [D81A] |  12 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1365K (0)|
+     > [D81A] |  13 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D81A] |  14 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D81A] |  15 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D81A] |  16 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|   3365 |00:00:00.01 |      62 |       |       |          |
+     > [D81A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81A]  
+[8] OK  DECLARE TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(80); B_ELA T_NUM; B_EXE T_NUM; B_G
+     > [D81ALL] 사업부 81 묶음 ALL O_RC ROWS = 47917 , COLS = 72
+     > [D81ALL] PROC_SEC  = 2.99
+     > [D81ALL] FETCH_SEC = 3.48
+     > [D81ALL] GT_SCP0049_ALL               ROWS = 405577
+     > [D81ALL] GT_SCP0049_LTY               ROWS = 405577
+     > [D81ALL] GT_SCP0049_LTY_RESULT        ROWS = 405577
+     > [D81ALL] GT_SCP0049_STD               ROWS = 1182
+     > [D81ALL] GT_SCP0049_STD_ITEM_TACT     ROWS = 12329
+     > [D81ALL] GT_SCP0049_STD_ITEM_YIELD    ROWS = 12217
+     > [D81ALL] GT_SCP0049_LOOKUP            ROWS = 38
+     > [D81ALL] 세션통계 session logical reads                          = 342621
+     > [D81ALL] 세션통계 CPU used by this session                       = 661
+     > [D81ALL] 세션통계 physical reads                                 = 0
+     > [D81ALL] 세션통계 db block changes                               = 113626
+     > [D81ALL] 세션통계 physical writes direct temporary tablespace    = 0
+     > [D81ALL] 세션통계 redo size                                      = 280
+     > [D81ALL] 세션통계 gc cr blocks received                          = 0
+     > [D81ALL] 세션통계 gc current blocks received                     = 0
+     > [D81ALL] 세션통계 undo change vector size                        = 4852960
+     > [D81ALL] 세션통계 workarea executions - onepass                  = 0
+     > [D81ALL] 세션통계 workarea executions - multipass                = 0
+     > [D81ALL] 세션통계 sorts (disk)                                   = 0
+     > [D81ALL] 이번 실행 문장 수 = 60 (소요 큰 순 상위 20)
+     > [D81ALL] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+     > [D81ALL]  1 |   5013 | 3g70554unu7qw:3  |    1 |    3.33 |    3.33 |    0.00 |    0.00 |    0.00 |     79335 |       0 |   47917 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+     > [D81ALL]  2 |   2995 | 1s4zbw2ka4uu1:11 |    1 |    0.59 |    0.59 |    0.00 |    0.00 |    0.00 |     25890 |       0 |  161964 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL]  3 |   4038 | c7r4wrz7d750x:1  |    1 |    0.58 |    0.58 |    0.00 |    0.00 |    0.00 |     40197 |       0 |  405577 | INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL]  4 |   2946 | 2370np6r5cv34:5  |    1 |    0.36 |    0.36 |    0.00 |    0.00 |    0.00 |     19008 |       0 |  149407 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL]  5 |   1737 | bxp4x8qa35x5g:2  |    1 |    0.28 |    0.28 |    0.00 |    0.00 |    0.00 |     44228 |       0 |   12390 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D81ALL]  6 |   4001 | 74h84q8jmykpm:1  |    1 |    0.27 |    0.27 |    0.00 |    0.00 |    0.00 |     31618 |       0 |  405577 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+     > [D81ALL]  7 |   3091 | g0j8xm8b7y7ft:4  |    1 |    0.19 |    0.19 |    0.00 |    0.00 |    0.00 |     12307 |       0 |   78549 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL]  8 |   3728 | 7f4n40p7yn99m:7  |    1 |    0.13 |    0.13 |    0.00 |    0.00 |    0.00 |      8692 |       0 |    5201 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL]  9 |   4127 | dfd4sd3v5zv8v:4  |    1 |    0.10 |    0.10 |    0.00 |    0.00 |    0.00 |     16921 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 10 |   3201 | 08zpmt3fu47td:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |     14090 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 11 |   3141 | 4dh584wx0vzwy:3  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |      9127 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 12 |   3675 | cvdhsqksjnbtc:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      4682 |       0 |    5201 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 13 |   3793 | 0r3x5pnd6fpzz:2  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      4783 |       0 |    5255 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 14 |   1388 | bg6c6h7qu1zsu:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      4027 |       0 |    1182 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+     > [D81ALL] 15 |   3317 | 7skcuvtrczxgn:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      6760 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 16 |   4313 | 7383n37m6yu5k:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      5635 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D81ALL] 17 |   1967 | gm6snhvy4csar:2  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      1567 |       0 |   12217 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+     > [D81ALL] 18 |   4441 | 0g83bmprwa212:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      5635 |       0 |       0 | UPDATE GT_SCP0049_ALL SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , BEF_
+     > [D81ALL] 19 |   1873 | atkck7vgctq13:2  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      1656 |       0 |   12367 | INSERT INTO GT_SCP0049_STD_ITEM ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_I
+     > [D81ALL] 20 |   1923 | c225nvfwgt56s:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      1599 |       0 |   12329 | INSERT INTO GT_SCP0049_STD_ITEM_TACT ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D81ALL] ===== 실행계획 1위 3g70554unu7qw:3 PKG줄 5013
+     > [D81ALL] SQL_ID  3g70554unu7qw, child number 3
+     > [D81ALL] -------------------------------------
+     > [D81ALL]  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+     > [D81ALL] [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+     > [D81ALL]    , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+     > [D81ALL] XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+     > [D81ALL] XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+     > [D81ALL] XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     > [D81ALL]      , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+     > [D81ALL] 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+     > [D81ALL] XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+     > [D81ALL] NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+     > [D81ALL] = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [D81ALL] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [D81ALL] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [D81ALL] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [D81ALL] C.DEPT_NAME_EN                                END
+     > [D81ALL]  
+     > [D81ALL] Plan hash value: 2527958731
+     > [D81ALL]  
+     > [D81ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81ALL] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D81ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81ALL] |   0 | SELECT STATEMENT                              |                           |      1 |        |  1447K(100)|  47917 |00:00:03.32 |   79335 |       |       |          |
+     > [D81ALL] |   1 |  SORT ORDER BY                                |                           |      1 |    125K|  1447K  (1)|  47917 |00:00:03.32 |   79335 |    28M|  1917K|   25M (0)|
+     > [D81ALL] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    125K|  1089K  (1)|  47917 |00:00:03.20 |   79335 |    25M|  4468K|   27M (0)|
+     > [D81ALL] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.08 |    3394 |       |       |          |
+     > [D81ALL] |   4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.07 |    3394 |  4429K|  1108K| 5359K (0)|
+     > [D81ALL] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [D81ALL] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.02 |    2639 |       |       |          |
+     > [D81ALL] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    125K|  1006K  (1)|  47917 |00:00:03.07 |   75941 |    10M|  2300K|   10M (0)|
+     > [D81ALL] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1102 |       |       |          |
+     > [D81ALL] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    125K|   927K  (1)|  47917 |00:00:03.02 |   74839 |    79M|  5435K|   93M (0)|
+     > [D81ALL] |  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|  8868   (1)|    801K|00:00:00.14 |   31547 |       |       |          |
+     > [D81ALL] |  11 |      VIEW                                     |                           |      1 |    125K|   838K  (1)|  47917 |00:00:02.66 |   43292 |       |       |          |
+     > [D81ALL] |  12 |       WINDOW SORT                             |                           |      1 |    125K|   838K  (1)|  47917 |00:00:02.60 |   43292 |    17M|  1572K|   15M (0)|
+     > [D81ALL] |  13 |        HASH GROUP BY                          |                           |      1 |    125K|   838K  (1)|  47917 |00:00:02.50 |   43292 |    57M|  3686K|   60M (0)|
+     > [D81ALL] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    125K| 40786   (1)|    391K|00:00:01.46 |   43292 |   970K|   970K| 1363K (0)|
+     > [D81ALL] |  15 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [D81ALL] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+     > [D81ALL] |  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D81ALL] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D81ALL] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D81ALL] |  20 |          HASH JOIN                            |                           |      1 |    125K| 40765   (1)|    391K|00:00:01.33 |   43277 |  1209K|  1209K| 1658K (0)|
+     > [D81ALL] |  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D81ALL] |  22 |           VIEW                                |                           |      1 |    125K| 40763   (1)|    391K|00:00:01.23 |   43274 |       |       |          |
+     > [D81ALL] |  23 |            FILTER                             |                           |      1 |        |            |    391K|00:00:01.17 |   43274 |       |       |          |
+     > [D81ALL] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    125K| 40763   (1)|    405K|00:00:01.10 |   43274 |    70M|  5810K|   81M (0)|
+     > [D81ALL] |  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|  8866   (1)|    801K|00:00:00.13 |   31547 |       |       |          |
+     > [D81ALL] |  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    125K|  9685   (1)|    405K|00:00:00.59 |   11727 |       |       |          |
+     > [D81ALL] |  27 |               UNION-ALL                       |                           |      1 |    101K|            |    405K|00:00:00.53 |   11727 |       |       |          |
+     > [D81ALL] |  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |    104K|  7496   (1)|    321K|00:00:00.32 |    5877 |   871K|   871K| 1424K (0)|
+     > [D81ALL] |  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |     4   (0)|   1182 |00:00:00.01 |      22 |       |       |          |
+     > [D81ALL] |  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |    104K|  7492   (1)|    321K|00:00:00.20 |    5855 |  2294K|  1224K| 2886K (0)|
+     > [D81ALL] |  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|  12329 |00:00:00.01 |     220 |       |       |          |
+     > [D81ALL] |  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL            |      1 |    104K|   408   (1)|    321K|00:00:00.06 |    5635 |       |       |          |
+     > [D81ALL] |  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  21314 |  2189   (1)|  83804 |00:00:00.07 |    5850 |  2834K|  1107K| 2929K (0)|
+     > [D81ALL] |  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|  12217 |00:00:00.01 |     215 |       |       |          |
+     > [D81ALL] |  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  21314 |   407   (1)|  83804 |00:00:00.04 |    5635 |       |       |          |
+     > [D81ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81ALL]  
+     > [D81ALL] ===== 실행계획 2위 1s4zbw2ka4uu1:11 PKG줄 2995
+     > [D81ALL] SQL_ID  1s4zbw2ka4uu1, child number 11
+     > [D81ALL] --------------------------------------
+     > [D81ALL] INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+     > [D81ALL] PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+     > [D81ALL] LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+     > [D81ALL] ) SELECT TE.DIVISION_ID , TE.COMPANY_ID , TE.SITE_ID , TE.PLANT_ID , 
+     > [D81ALL] TE.FACTORY_ID , TE.LINE_ID , TE.ELECTRODE_TYPE , TE.OPERATION_ID , 
+     > [D81ALL] 'LA002' , TE.ITEM_ID , 0 , NULL , TE.MONTH , NULL , CASE WHEN 
+     > [D81ALL] LV.ATTRIBUTE1 = 'DAILY CAPA' THEN TE.DAILY_CAPA WHEN LV.ATTRIBUTE1 = 
+     > [D81ALL] 'TACT TIME' THEN TE.TACT_TIME END FROM SCM_MST_TACT_TIME_SN TE , 
+     > [D81ALL] GT_SCP0049_STD_ITEM_TACT I , SCM_SYS_LOOKUP_VALUE_SN LV WHERE 1 = 1 AND 
+     > [D81ALL] TE.DIVISION_ID = I.DIVISION_ID AND TE.COMPANY_ID = I.COMPANY_ID AND 
+     > [D81ALL] TE.SITE_ID = I.SITE_ID AND TE.PLANT_ID = I.PLANT_ID AND TE.FACTORY_ID = 
+     > [D81ALL] I.FACTORY_ID AND TE.OPERATION_ID = I.OPERATION_ID AND TE.LINE_ID = 
+     > [D81ALL] I.LINE_ID AND UPPER(TE.ELECTRODE_TYPE) = UPPER(I.ELECTRODE_TYPE) AND 
+     > [D81ALL] TE.ITEM_ID = I.ITEM_ID AND TE.PLANT_ID = LV.SEGMENT2 AND 
+     > [D81ALL] TE.OPERATION_ID = LV.SEGMENT3 AND LV.LOOKUP_TYPE_CODE = 'CAP
+     > [D81ALL]  
+     > [D81ALL] Plan hash value: 1681637704
+     > [D81ALL]  
+     > [D81ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81ALL] | Id  | Operation                                | Name                     | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D81ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81ALL] |   0 | INSERT STATEMENT                         |                          |      1 |        |  6198 (100)|      0 |00:00:00.59 |   25890 |       |       |          |
+     > [D81ALL] |   1 |  LOAD TABLE CONVENTIONAL                 | GT_SCP0049_LTY           |      1 |        |            |      0 |00:00:00.59 |   25890 |       |       |          |
+     > [D81ALL] |   2 |   UNION-ALL                              |                          |      1 |     30 |  6198   (1)|    161K|00:00:00.49 |   14554 |       |       |          |
+     > [D81ALL] |   3 |    FILTER                                |                          |      1 |        |            |  80982 |00:00:00.22 |    7277 |       |       |          |
+     > [D81ALL] |   4 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|  80982 |00:00:00.22 |    7277 |    71M|  8666K|   85M (0)|
+     > [D81ALL] |   5 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1336K (0)|
+     > [D81ALL] |   6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D81ALL] |   7 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D81ALL] |   8 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D81ALL] |   9 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|  12329 |00:00:00.01 |     220 |       |       |          |
+     > [D81ALL] |  10 |    FILTER                                |                          |      1 |        |            |  80982 |00:00:00.22 |    7277 |       |       |          |
+     > [D81ALL] |  11 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|  80982 |00:00:00.21 |    7277 |    71M|  8666K|   84M (0)|
+     > [D81ALL] |  12 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1315K (0)|
+     > [D81ALL] |  13 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D81ALL] |  14 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D81ALL] |  15 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D81ALL] |  16 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|  12329 |00:00:00.01 |     220 |       |       |          |
+     > [D81ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D81ALL]  
+[9] OK  DECLARE TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(80); B_ELA T_NUM; B_EXE T_NUM; B_G
+     > [D40A] 사업부 40 묶음 A O_RC ROWS = 26771 , COLS = 72
+     > [D40A] PROC_SEC  = 2.44
+     > [D40A] FETCH_SEC = 2.71
+     > [D40A] GT_SCP0049_ALL               ROWS = 279662
+     > [D40A] GT_SCP0049_LTY               ROWS = 279662
+     > [D40A] GT_SCP0049_LTY_RESULT        ROWS = 279662
+     > [D40A] GT_SCP0049_STD               ROWS = 333
+     > [D40A] GT_SCP0049_STD_ITEM_TACT     ROWS = 6654
+     > [D40A] GT_SCP0049_STD_ITEM_YIELD    ROWS = 6571
+     > [D40A] GT_SCP0049_LOOKUP            ROWS = 38
+     > [D40A] 세션통계 session logical reads                          = 301079
+     > [D40A] 세션통계 CPU used by this session                       = 528
+     > [D40A] 세션통계 physical reads                                 = 0
+     > [D40A] 세션통계 db block changes                               = 57556
+     > [D40A] 세션통계 physical writes direct temporary tablespace    = 0
+     > [D40A] 세션통계 redo size                                      = 236
+     > [D40A] 세션통계 gc cr blocks received                          = 0
+     > [D40A] 세션통계 gc current blocks received                     = 0
+     > [D40A] 세션통계 undo change vector size                        = 3267784
+     > [D40A] 세션통계 workarea executions - onepass                  = 0
+     > [D40A] 세션통계 workarea executions - multipass                = 0
+     > [D40A] 세션통계 sorts (disk)                                   = 0
+     > [D40A] 이번 실행 문장 수 = 60 (소요 큰 순 상위 20)
+     > [D40A] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+     > [D40A]  1 |   5013 | 3g70554unu7qw:3  |    1 |    2.62 |    2.61 |    0.00 |    0.00 |    0.00 |     79335 |       0 |   26771 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+     > [D40A]  2 |   2995 | 1s4zbw2ka4uu1:11 |    1 |    0.54 |    0.54 |    0.00 |    0.00 |    0.00 |     22110 |       0 |  123378 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A]  3 |   4038 | c7r4wrz7d750x:1  |    1 |    0.41 |    0.41 |    0.00 |    0.00 |    0.00 |     26739 |       0 |  279662 | INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A]  4 |   2946 | 2370np6r5cv34:5  |    1 |    0.29 |    0.29 |    0.00 |    0.00 |    0.00 |     14308 |       0 |   81896 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A]  5 |   1737 | bxp4x8qa35x5g:2  |    1 |    0.21 |    0.21 |    0.00 |    0.00 |    0.00 |     27493 |       0 |    6655 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D40A]  6 |   4001 | 74h84q8jmykpm:1  |    1 |    0.19 |    0.19 |    0.00 |    0.00 |    0.00 |     21243 |       0 |  279662 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+     > [D40A]  7 |   3091 | g0j8xm8b7y7ft:4  |    1 |    0.18 |    0.18 |    0.00 |    0.00 |    0.00 |     11198 |       0 |   70072 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A]  8 |   3728 | 7f4n40p7yn99m:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |      8661 |       0 |    1719 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A]  9 |   3201 | 08zpmt3fu47td:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |     14090 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 10 |   4127 | dfd4sd3v5zv8v:4  |    1 |    0.09 |    0.08 |    0.00 |    0.00 |    0.00 |     16921 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 11 |   3141 | 4dh584wx0vzwy:3  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |      9127 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 12 |   1388 | bg6c6h7qu1zsu:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      3943 |       0 |     333 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+     > [D40A] 13 |   3793 | 0r3x5pnd6fpzz:2  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      4550 |       0 |     878 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 14 |   3317 | 7skcuvtrczxgn:3  |    1 |    0.05 |    0.04 |    0.00 |    0.00 |    0.00 |      6760 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 15 |   3675 | cvdhsqksjnbtc:3  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |      4597 |       0 |    1719 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 16 |   4313 | 7383n37m6yu5k:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      5635 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40A] 17 |   4441 | 0g83bmprwa212:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      5635 |       0 |       0 | UPDATE GT_SCP0049_ALL SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , BEF_
+     > [D40A] 18 |     64 | gtdkvy2gq0318:0  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      5635 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+     > [D40A] 19 |   1967 | gm6snhvy4csar:2  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |       891 |       0 |    6571 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+     > [D40A] 20 |   1192 | cz3xd91b5sh3x:1  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      5635 |       0 |       0 | DELETE FROM GT_SCP0049_ALL
+     > [D40A] ===== 실행계획 1위 3g70554unu7qw:3 PKG줄 5013
+     > [D40A] SQL_ID  3g70554unu7qw, child number 3
+     > [D40A] -------------------------------------
+     > [D40A]  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+     > [D40A] [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+     > [D40A]    , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+     > [D40A] XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+     > [D40A] XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+     > [D40A] XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     > [D40A]      , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+     > [D40A] 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+     > [D40A] XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+     > [D40A] NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+     > [D40A] = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [D40A] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [D40A] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [D40A] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [D40A] C.DEPT_NAME_EN                                END
+     > [D40A]  
+     > [D40A] Plan hash value: 2527958731
+     > [D40A]  
+     > [D40A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40A] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D40A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40A] |   0 | SELECT STATEMENT                              |                           |      1 |        |  1447K(100)|  26771 |00:00:02.61 |   79335 |       |       |          |
+     > [D40A] |   1 |  SORT ORDER BY                                |                           |      1 |    125K|  1447K  (1)|  26771 |00:00:02.61 |   79335 |    15M|  1487K|   13M (0)|
+     > [D40A] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    125K|  1089K  (1)|  26771 |00:00:02.54 |   79335 |    25M|  4468K|   27M (0)|
+     > [D40A] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.08 |    3394 |       |       |          |
+     > [D40A] |   4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.07 |    3394 |  4429K|  1108K| 5359K (0)|
+     > [D40A] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [D40A] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.02 |    2639 |       |       |          |
+     > [D40A] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    125K|  1006K  (1)|  26771 |00:00:02.41 |   75941 |    10M|  2300K|   10M (0)|
+     > [D40A] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1102 |       |       |          |
+     > [D40A] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    125K|   927K  (1)|  26771 |00:00:02.37 |   74839 |    79M|  5435K|   93M (0)|
+     > [D40A] |  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|  8868   (1)|    801K|00:00:00.15 |   31547 |       |       |          |
+     > [D40A] |  11 |      VIEW                                     |                           |      1 |    125K|   838K  (1)|  26771 |00:00:01.99 |   43292 |       |       |          |
+     > [D40A] |  12 |       WINDOW SORT                             |                           |      1 |    125K|   838K  (1)|  26771 |00:00:01.96 |   43292 |    10M|  1241K| 9241K (0)|
+     > [D40A] |  13 |        HASH GROUP BY                          |                           |      1 |    125K|   838K  (1)|  26771 |00:00:01.90 |   43292 |    32M|  3686K|   33M (0)|
+     > [D40A] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    125K| 40786   (1)|    279K|00:00:01.15 |   43292 |   970K|   970K| 1363K (0)|
+     > [D40A] |  15 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [D40A] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+     > [D40A] |  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D40A] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D40A] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D40A] |  20 |          HASH JOIN                            |                           |      1 |    125K| 40765   (1)|    279K|00:00:01.05 |   43277 |  1209K|  1209K| 1658K (0)|
+     > [D40A] |  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D40A] |  22 |           VIEW                                |                           |      1 |    125K| 40763   (1)|    279K|00:00:00.98 |   43274 |       |       |          |
+     > [D40A] |  23 |            FILTER                             |                           |      1 |        |            |    279K|00:00:00.94 |   43274 |       |       |          |
+     > [D40A] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    125K| 40763   (1)|    279K|00:00:00.89 |   43274 |    70M|  5810K|   81M (0)|
+     > [D40A] |  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|  8866   (1)|    801K|00:00:00.13 |   31547 |       |       |          |
+     > [D40A] |  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    125K|  9685   (1)|    279K|00:00:00.42 |   11727 |       |       |          |
+     > [D40A] |  27 |               UNION-ALL                       |                           |      1 |    101K|            |    279K|00:00:00.37 |   11727 |       |       |          |
+     > [D40A] |  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |    104K|  7496   (1)|    208K|00:00:00.22 |    5877 |   875K|   875K| 1360K (0)|
+     > [D40A] |  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |     4   (0)|    333 |00:00:00.01 |      22 |       |       |          |
+     > [D40A] |  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |    104K|  7492   (1)|    208K|00:00:00.14 |    5855 |  1534K|  1228K| 2915K (0)|
+     > [D40A] |  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|   6654 |00:00:00.01 |     220 |       |       |          |
+     > [D40A] |  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL            |      1 |    104K|   408   (1)|    208K|00:00:00.05 |    5635 |       |       |          |
+     > [D40A] |  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  21314 |  2189   (1)|  70950 |00:00:00.06 |    5850 |  1862K|  1104K| 3243K (0)|
+     > [D40A] |  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|   6571 |00:00:00.01 |     215 |       |       |          |
+     > [D40A] |  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  21314 |   407   (1)|  70950 |00:00:00.03 |    5635 |       |       |          |
+     > [D40A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40A]  
+     > [D40A] ===== 실행계획 2위 1s4zbw2ka4uu1:11 PKG줄 2995
+     > [D40A] SQL_ID  1s4zbw2ka4uu1, child number 11
+     > [D40A] --------------------------------------
+     > [D40A] INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+     > [D40A] PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+     > [D40A] LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+     > [D40A] ) SELECT TE.DIVISION_ID , TE.COMPANY_ID , TE.SITE_ID , TE.PLANT_ID , 
+     > [D40A] TE.FACTORY_ID , TE.LINE_ID , TE.ELECTRODE_TYPE , TE.OPERATION_ID , 
+     > [D40A] 'LA002' , TE.ITEM_ID , 0 , NULL , TE.MONTH , NULL , CASE WHEN 
+     > [D40A] LV.ATTRIBUTE1 = 'DAILY CAPA' THEN TE.DAILY_CAPA WHEN LV.ATTRIBUTE1 = 
+     > [D40A] 'TACT TIME' THEN TE.TACT_TIME END FROM SCM_MST_TACT_TIME_SN TE , 
+     > [D40A] GT_SCP0049_STD_ITEM_TACT I , SCM_SYS_LOOKUP_VALUE_SN LV WHERE 1 = 1 AND 
+     > [D40A] TE.DIVISION_ID = I.DIVISION_ID AND TE.COMPANY_ID = I.COMPANY_ID AND 
+     > [D40A] TE.SITE_ID = I.SITE_ID AND TE.PLANT_ID = I.PLANT_ID AND TE.FACTORY_ID = 
+     > [D40A] I.FACTORY_ID AND TE.OPERATION_ID = I.OPERATION_ID AND TE.LINE_ID = 
+     > [D40A] I.LINE_ID AND UPPER(TE.ELECTRODE_TYPE) = UPPER(I.ELECTRODE_TYPE) AND 
+     > [D40A] TE.ITEM_ID = I.ITEM_ID AND TE.PLANT_ID = LV.SEGMENT2 AND 
+     > [D40A] TE.OPERATION_ID = LV.SEGMENT3 AND LV.LOOKUP_TYPE_CODE = 'CAP
+     > [D40A]  
+     > [D40A] Plan hash value: 1681637704
+     > [D40A]  
+     > [D40A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40A] | Id  | Operation                                | Name                     | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D40A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40A] |   0 | INSERT STATEMENT                         |                          |      1 |        |  6198 (100)|      0 |00:00:00.54 |   22110 |       |       |          |
+     > [D40A] |   1 |  LOAD TABLE CONVENTIONAL                 | GT_SCP0049_LTY           |      1 |        |            |      0 |00:00:00.54 |   22110 |       |       |          |
+     > [D40A] |   2 |   UNION-ALL                              |                          |      1 |     30 |  6198   (1)|    123K|00:00:00.46 |   14554 |       |       |          |
+     > [D40A] |   3 |    FILTER                                |                          |      1 |        |            |  61689 |00:00:00.22 |    7277 |       |       |          |
+     > [D40A] |   4 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|  61689 |00:00:00.21 |    7277 |    71M|  8666K|   85M (0)|
+     > [D40A] |   5 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1338K (0)|
+     > [D40A] |   6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D40A] |   7 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D40A] |   8 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D40A] |   9 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|   6654 |00:00:00.01 |     220 |       |       |          |
+     > [D40A] |  10 |    FILTER                                |                          |      1 |        |            |  61689 |00:00:00.21 |    7277 |       |       |          |
+     > [D40A] |  11 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|  61689 |00:00:00.20 |    7277 |    71M|  8666K|   84M (0)|
+     > [D40A] |  12 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1346K (0)|
+     > [D40A] |  13 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D40A] |  14 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D40A] |  15 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D40A] |  16 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|   6654 |00:00:00.01 |     220 |       |       |          |
+     > [D40A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40A]  
+[10] OK  DECLARE TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(80); B_ELA T_NUM; B_EXE T_NUM; B_G
+     > [D40ALL] 사업부 40 묶음 ALL O_RC ROWS = 73040 , COLS = 72
+     > [D40ALL] PROC_SEC  = 4.47
+     > [D40ALL] FETCH_SEC = 5.63
+     > [D40ALL] GT_SCP0049_ALL               ROWS = 727245
+     > [D40ALL] GT_SCP0049_LTY               ROWS = 727245
+     > [D40ALL] GT_SCP0049_LTY_RESULT        ROWS = 727245
+     > [D40ALL] GT_SCP0049_STD               ROWS = 685
+     > [D40ALL] GT_SCP0049_STD_ITEM_TACT     ROWS = 18468
+     > [D40ALL] GT_SCP0049_STD_ITEM_YIELD    ROWS = 18372
+     > [D40ALL] GT_SCP0049_LOOKUP            ROWS = 38
+     > [D40ALL] 세션통계 session logical reads                          = 491033
+     > [D40ALL] 세션통계 CPU used by this session                       = 1024
+     > [D40ALL] 세션통계 physical reads                                 = 0
+     > [D40ALL] 세션통계 db block changes                               = 185637
+     > [D40ALL] 세션통계 physical writes direct temporary tablespace    = 0
+     > [D40ALL] 세션통계 redo size                                      = 280
+     > [D40ALL] 세션통계 gc cr blocks received                          = 0
+     > [D40ALL] 세션통계 gc current blocks received                     = 0
+     > [D40ALL] 세션통계 undo change vector size                        = 8708476
+     > [D40ALL] 세션통계 workarea executions - onepass                  = 0
+     > [D40ALL] 세션통계 workarea executions - multipass                = 0
+     > [D40ALL] 세션통계 sorts (disk)                                   = 0
+     > [D40ALL] 이번 실행 문장 수 = 60 (소요 큰 순 상위 20)
+     > [D40ALL] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+     > [D40ALL]  1 |   5013 | 3g70554unu7qw:3  |    1 |    5.40 |    5.39 |    0.00 |    0.00 |    0.00 |     88708 |       0 |   73040 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+     > [D40ALL]  2 |   4038 | c7r4wrz7d750x:1  |    1 |    1.05 |    1.05 |    0.00 |    0.00 |    0.00 |     71165 |       0 |  727245 | INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL]  3 |   2995 | 1s4zbw2ka4uu1:11 |    1 |    0.79 |    0.79 |    0.00 |    0.00 |    0.00 |     34055 |       0 |  284536 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL]  4 |   4001 | 74h84q8jmykpm:1  |    1 |    0.48 |    0.48 |    0.00 |    0.00 |    0.00 |     56259 |       0 |  727245 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+     > [D40ALL]  5 |   2946 | 2370np6r5cv34:5  |    1 |    0.45 |    0.45 |    0.00 |    0.00 |    0.00 |     24406 |       0 |  231989 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL]  6 |   1737 | bxp4x8qa35x5g:2  |    1 |    0.36 |    0.36 |    0.00 |    0.00 |    0.00 |     55228 |       0 |   18579 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D40ALL]  7 |   3091 | g0j8xm8b7y7ft:4  |    1 |    0.29 |    0.29 |    0.00 |    0.00 |    0.00 |     20316 |       0 |  195520 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL]  8 |   3728 | 7f4n40p7yn99m:7  |    1 |    0.22 |    0.22 |    0.00 |    0.00 |    0.00 |     15772 |       0 |    5750 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL]  9 |   4127 | dfd4sd3v5zv8v:4  |    1 |    0.18 |    0.18 |    0.00 |    0.00 |    0.00 |     30649 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 10 |   3793 | 0r3x5pnd6fpzz:2  |    1 |    0.10 |    0.10 |    0.00 |    0.00 |    0.00 |      8261 |       0 |    2739 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 11 |   3201 | 08zpmt3fu47td:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |     14090 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 12 |   3675 | cvdhsqksjnbtc:3  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |      8404 |       0 |    6711 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 13 |   3141 | 4dh584wx0vzwy:3  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |      9127 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 14 |   1388 | bg6c6h7qu1zsu:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      3977 |       0 |     685 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+     > [D40ALL] 15 |   3317 | 7skcuvtrczxgn:3  |    1 |    0.05 |    0.04 |    0.00 |    0.00 |    0.00 |      6760 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 16 |   4313 | 7383n37m6yu5k:3  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D40ALL] 17 |   4441 | 0g83bmprwa212:3  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | UPDATE GT_SCP0049_ALL SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , BEF_
+     > [D40ALL] 18 |   1967 | gm6snhvy4csar:2  |    1 |    0.03 |    0.03 |    0.00 |    0.00 |    0.00 |      2283 |       0 |   18372 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+     > [D40ALL] 19 |   1873 | atkck7vgctq13:2  |    1 |    0.03 |    0.03 |    0.00 |    0.00 |    0.00 |      2440 |       0 |   18507 | INSERT INTO GT_SCP0049_STD_ITEM ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_I
+     > [D40ALL] 20 |     64 | gtdkvy2gq0318:0  |    1 |    0.03 |    0.03 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+     > [D40ALL] ===== 실행계획 1위 3g70554unu7qw:3 PKG줄 5013
+     > [D40ALL] SQL_ID  3g70554unu7qw, child number 3
+     > [D40ALL] -------------------------------------
+     > [D40ALL]  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+     > [D40ALL] [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+     > [D40ALL]    , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+     > [D40ALL] XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+     > [D40ALL] XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+     > [D40ALL] XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     > [D40ALL]      , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+     > [D40ALL] 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+     > [D40ALL] XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+     > [D40ALL] NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+     > [D40ALL] = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [D40ALL] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [D40ALL] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [D40ALL] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [D40ALL] C.DEPT_NAME_EN                                END
+     > [D40ALL]  
+     > [D40ALL] Plan hash value: 2527958731
+     > [D40ALL]  
+     > [D40ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40ALL] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D40ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40ALL] |   0 | SELECT STATEMENT                              |                           |      1 |        |  1447K(100)|  73040 |00:00:05.38 |   88708 |       |       |          |
+     > [D40ALL] |   1 |  SORT ORDER BY                                |                           |      1 |    125K|  1447K  (1)|  73040 |00:00:05.38 |   88708 |    41M|  2292K|   37M (0)|
+     > [D40ALL] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    125K|  1089K  (1)|  73040 |00:00:05.18 |   88708 |    25M|  4468K|   27M (0)|
+     > [D40ALL] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.08 |    3394 |       |       |          |
+     > [D40ALL] |   4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.07 |    3394 |  4429K|  1108K| 5359K (0)|
+     > [D40ALL] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [D40ALL] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.02 |    2639 |       |       |          |
+     > [D40ALL] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    125K|  1006K  (1)|  73040 |00:00:05.05 |   85314 |    10M|  2300K|   10M (0)|
+     > [D40ALL] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1102 |       |       |          |
+     > [D40ALL] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    125K|   927K  (1)|  73040 |00:00:04.99 |   84212 |    79M|  5435K|   93M (0)|
+     > [D40ALL] |  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|  8868   (1)|    801K|00:00:00.15 |   31547 |       |       |          |
+     > [D40ALL] |  11 |      VIEW                                     |                           |      1 |    125K|   838K  (1)|  73040 |00:00:04.61 |   52665 |       |       |          |
+     > [D40ALL] |  12 |       WINDOW SORT                             |                           |      1 |    125K|   838K  (1)|  73040 |00:00:04.52 |   52665 |    27M|  1899K|   24M (0)|
+     > [D40ALL] |  13 |        HASH GROUP BY                          |                           |      1 |    125K|   838K  (1)|  73040 |00:00:04.35 |   52665 |    89M|  7368K|   92M (0)|
+     > [D40ALL] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    125K| 40786   (1)|    727K|00:00:02.39 |   52665 |   970K|   970K| 1363K (0)|
+     > [D40ALL] |  15 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [D40ALL] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+     > [D40ALL] |  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D40ALL] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D40ALL] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D40ALL] |  20 |          HASH JOIN                            |                           |      1 |    125K| 40765   (1)|    727K|00:00:02.14 |   52650 |  1209K|  1209K| 1658K (0)|
+     > [D40ALL] |  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D40ALL] |  22 |           VIEW                                |                           |      1 |    125K| 40763   (1)|    727K|00:00:01.94 |   52647 |       |       |          |
+     > [D40ALL] |  23 |            FILTER                             |                           |      1 |        |            |    727K|00:00:01.83 |   52647 |       |       |          |
+     > [D40ALL] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    125K| 40763   (1)|    727K|00:00:01.71 |   52647 |    70M|  5810K|   81M (0)|
+     > [D40ALL] |  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|  8866   (1)|    801K|00:00:00.13 |   31547 |       |       |          |
+     > [D40ALL] |  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    125K|  9685   (1)|    727K|00:00:01.08 |   21100 |       |       |          |
+     > [D40ALL] |  27 |               UNION-ALL                       |                           |      1 |    101K|            |    727K|00:00:00.96 |   21100 |       |       |          |
+     > [D40ALL] |  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |    104K|  7496   (1)|    528K|00:00:00.55 |   10566 |   866K|   866K| 1424K (0)|
+     > [D40ALL] |  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |     4   (0)|    685 |00:00:00.01 |      22 |       |       |          |
+     > [D40ALL] |  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |    104K|  7492   (1)|    528K|00:00:00.34 |   10544 |  3041K|  1217K| 2886K (0)|
+     > [D40ALL] |  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|  18468 |00:00:00.01 |     333 |       |       |          |
+     > [D40ALL] |  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL            |      1 |    104K|   408   (1)|    528K|00:00:00.11 |   10211 |       |       |          |
+     > [D40ALL] |  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  21314 |  2189   (1)|    198K|00:00:00.15 |   10534 |  3934K|  1105K| 3963K (0)|
+     > [D40ALL] |  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|  18372 |00:00:00.01 |     323 |       |       |          |
+     > [D40ALL] |  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  21314 |   407   (1)|    198K|00:00:00.07 |   10211 |       |       |          |
+     > [D40ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D40ALL]  
+     > [D40ALL] ===== 실행계획 2위 c7r4wrz7d750x:1 PKG줄 4038
+     > [D40ALL] SQL_ID  c7r4wrz7d750x, child number 1
+     > [D40ALL] -------------------------------------
+     > [D40ALL] INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+     > [D40ALL] PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+     > [D40ALL] LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+     > [D40ALL] , BEF_M6 , BEF_M5 , BEF_M4 , BEF_M3 , BEF_M2 , BEF_M1 , BEF_M6_RESULT , 
+     > [D40ALL] BEF_M5_RESULT , BEF_M4_RESULT , BEF_M3_RESULT , BEF_M2_RESULT , 
+     > [D40ALL] BEF_M1_RESULT ) SELECT LK.DIVISION_ID , LK.COMPANY_ID , LK.SITE_ID , 
+     > [D40ALL] LK.PLANT_ID , LK.FACTORY_ID , LK.LINE_ID , LK.ELECTRODE_TYPE , 
+     > [D40ALL] LK.OPERATION_ID , LK.LOSS_CODE , '-' , NULL , LK.YYYYMMDD , LK.YYYYMM , 
+     > [D40ALL] LK.YYYY , LK.ITEM_VALUE , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 
+     > [D40ALL] FROM GT_SCP0049_ADD_STD LK UNION ALL SELECT LTY.DIVISION_ID , 
+     > [D40ALL] LTY.COMPANY_ID , LTY.SITE_ID , LTY.PLANT_ID , LTY.FACTORY_ID , 
+     > [D40ALL] LTY.LINE_ID , LTY.ELECTRODE_TYPE , LTY.OPERATION_ID , LTY.LOSS_CODE , 
+     > [D40ALL] LTY.ITEM_ID , LTY.LANE_QTY , LTY.YYYYMMDD , LTY.YYYYMM , LTY.YYYY , 
+     > [D40ALL] LTY.ITEM_VALUE , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 FROM 
+     > [D40ALL] GT_SCP0049_LTY_RESULT LTY
+     > [D40ALL]  
+     > [D40ALL] Plan hash value: 3264264942
+     > [D40ALL]  
+     > [D40ALL] -------------------------------------------------------------------------------------------------------------------------
+     > [D40ALL] | Id  | Operation                | Name                  | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |
+     > [D40ALL] -------------------------------------------------------------------------------------------------------------------------
+     > [D40ALL] |   0 | INSERT STATEMENT         |                       |      1 |        |   157 (100)|      0 |00:00:01.05 |   71165 |
+     > [D40ALL] |   1 |  LOAD TABLE CONVENTIONAL | GT_SCP0049_ALL        |      1 |        |            |      0 |00:00:01.05 |   71165 |
+     > [D40ALL] |   2 |   UNION-ALL              |                       |      1 |  56048 |   157   (1)|    727K|00:00:00.25 |    7773 |
+     > [D40ALL] |   3 |    TABLE ACCESS FULL     | GT_SCP0049_ADD_STD    |      1 |      1 |     2   (0)|      0 |00:00:00.01 |       0 |
+     > [D40ALL] |   4 |    TABLE ACCESS FULL     | GT_SCP0049_LTY_RESULT |      1 |  56047 |   155   (1)|    727K|00:00:00.07 |    7773 |
+     > [D40ALL] -------------------------------------------------------------------------------------------------------------------------
+     > [D40ALL]  
+[11] OK  DECLARE TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(80); B_ELA T_NUM; B_EXE T_NUM; B_G
+     > [D82A] 사업부 82 묶음 A O_RC ROWS = 2242 , COLS = 72
+     > [D82A] PROC_SEC  = 1.39
+     > [D82A] FETCH_SEC = 1.02
+     > [D82A] GT_SCP0049_ALL               ROWS = 17694
+     > [D82A] GT_SCP0049_LTY               ROWS = 17694
+     > [D82A] GT_SCP0049_LTY_RESULT        ROWS = 17694
+     > [D82A] GT_SCP0049_STD               ROWS = 119
+     > [D82A] GT_SCP0049_STD_ITEM_TACT     ROWS = 575
+     > [D82A] GT_SCP0049_STD_ITEM_YIELD    ROWS = 549
+     > [D82A] GT_SCP0049_LOOKUP            ROWS = 38
+     > [D82A] 세션통계 session logical reads                          = 296685
+     > [D82A] 세션통계 CPU used by this session                       = 256
+     > [D82A] 세션통계 physical reads                                 = 0
+     > [D82A] 세션통계 db block changes                               = 3813
+     > [D82A] 세션통계 physical writes direct temporary tablespace    = 0
+     > [D82A] 세션통계 redo size                                      = 280
+     > [D82A] 세션통계 gc cr blocks received                          = 0
+     > [D82A] 세션통계 gc current blocks received                     = 0
+     > [D82A] 세션통계 undo change vector size                        = 213552
+     > [D82A] 세션통계 workarea executions - onepass                  = 0
+     > [D82A] 세션통계 workarea executions - multipass                = 0
+     > [D82A] 세션통계 sorts (disk)                                   = 0
+     > [D82A] 이번 실행 문장 수 = 60 (소요 큰 순 상위 20)
+     > [D82A] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+     > [D82A]  1 |   5013 | 3g70554unu7qw:3  |    1 |    1.01 |    1.00 |    0.00 |    0.00 |    0.00 |     88708 |       0 |    2242 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+     > [D82A]  2 |   2995 | 1s4zbw2ka4uu1:11 |    1 |    0.39 |    0.39 |    0.00 |    0.00 |    0.00 |     15294 |       0 |    8050 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A]  3 |   2946 | 2370np6r5cv34:5  |    1 |    0.21 |    0.21 |    0.00 |    0.00 |    0.00 |      9805 |       0 |    5449 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A]  4 |   1737 | bxp4x8qa35x5g:2  |    1 |    0.15 |    0.15 |    0.00 |    0.00 |    0.00 |     11082 |       0 |     583 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D82A]  5 |   3091 | g0j8xm8b7y7ft:4  |    1 |    0.12 |    0.12 |    0.00 |    0.00 |    0.00 |      7327 |       0 |    3829 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A]  6 |   3201 | 08zpmt3fu47td:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |     14090 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A]  7 |   3141 | 4dh584wx0vzwy:3  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |      9127 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A]  8 |   4127 | dfd4sd3v5zv8v:4  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |     30649 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A]  9 |   1388 | bg6c6h7qu1zsu:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      3927 |       0 |     119 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+     > [D82A] 10 |   3317 | 7skcuvtrczxgn:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      6760 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A] 11 |   4038 | c7r4wrz7d750x:1  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |      9231 |       0 |   17694 | INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A] 12 |   3728 | 7f4n40p7yn99m:7  |    1 |    0.03 |    0.03 |    0.00 |    0.00 |    0.00 |     15565 |       0 |     119 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A] 13 |   4001 | 74h84q8jmykpm:1  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      8877 |       0 |   17694 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+     > [D82A] 14 |     64 | gtdkvy2gq0318:0  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+     > [D82A] 15 |   4313 | 7383n37m6yu5k:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A] 16 |   1192 | cz3xd91b5sh3x:1  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | DELETE FROM GT_SCP0049_ALL
+     > [D82A] 17 |   4441 | 0g83bmprwa212:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | UPDATE GT_SCP0049_ALL SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , BEF_
+     > [D82A] 18 |   3675 | cvdhsqksjnbtc:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      8123 |       0 |     119 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A] 19 |   3793 | 0r3x5pnd6fpzz:2  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      8124 |       0 |     128 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82A] 20 |    100 | 5fvpha9xkrvxd:0  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      7773 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+     > [D82A] ===== 실행계획 1위 3g70554unu7qw:3 PKG줄 5013
+     > [D82A] SQL_ID  3g70554unu7qw, child number 3
+     > [D82A] -------------------------------------
+     > [D82A]  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+     > [D82A] [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+     > [D82A]    , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+     > [D82A] XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+     > [D82A] XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+     > [D82A] XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     > [D82A]      , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+     > [D82A] 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+     > [D82A] XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+     > [D82A] NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+     > [D82A] = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [D82A] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [D82A] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [D82A] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [D82A] C.DEPT_NAME_EN                                END
+     > [D82A]  
+     > [D82A] Plan hash value: 2527958731
+     > [D82A]  
+     > [D82A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82A] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D82A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82A] |   0 | SELECT STATEMENT                              |                           |      1 |        |  1447K(100)|   2242 |00:00:01.01 |   88708 |       |       |          |
+     > [D82A] |   1 |  SORT ORDER BY                                |                           |      1 |    125K|  1447K  (1)|   2242 |00:00:01.01 |   88708 |  1231K|   574K| 1094K (0)|
+     > [D82A] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    125K|  1089K  (1)|   2242 |00:00:01.00 |   88708 |    25M|  4468K|   27M (0)|
+     > [D82A] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.08 |    3394 |       |       |          |
+     > [D82A] |   4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.07 |    3394 |  4429K|  1108K| 5359K (0)|
+     > [D82A] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [D82A] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.02 |    2639 |       |       |          |
+     > [D82A] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    125K|  1006K  (1)|   2242 |00:00:00.88 |   85314 |    10M|  2300K|   10M (0)|
+     > [D82A] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1102 |       |       |          |
+     > [D82A] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    125K|   927K  (1)|   2242 |00:00:00.85 |   84212 |    79M|  5435K|   93M (0)|
+     > [D82A] |  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|  8868   (1)|    801K|00:00:00.15 |   31547 |       |       |          |
+     > [D82A] |  11 |      VIEW                                     |                           |      1 |    125K|   838K  (1)|   2242 |00:00:00.48 |   52665 |       |       |          |
+     > [D82A] |  12 |       WINDOW SORT                             |                           |      1 |    125K|   838K  (1)|   2242 |00:00:00.48 |   52665 |   900K|   523K|  799K (0)|
+     > [D82A] |  13 |        HASH GROUP BY                          |                           |      1 |    125K|   838K  (1)|   2242 |00:00:00.48 |   52665 |  3165K|   921K|   11M (0)|
+     > [D82A] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    125K| 40786   (1)|  17614 |00:00:00.43 |   52665 |   970K|   970K| 1363K (0)|
+     > [D82A] |  15 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [D82A] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+     > [D82A] |  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D82A] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D82A] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D82A] |  20 |          HASH JOIN                            |                           |      1 |    125K| 40765   (1)|  17614 |00:00:00.42 |   52650 |  1209K|  1209K| 1658K (0)|
+     > [D82A] |  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D82A] |  22 |           VIEW                                |                           |      1 |    125K| 40763   (1)|  17614 |00:00:00.42 |   52647 |       |       |          |
+     > [D82A] |  23 |            FILTER                             |                           |      1 |        |            |  17614 |00:00:00.41 |   52647 |       |       |          |
+     > [D82A] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    125K| 40763   (1)|  17694 |00:00:00.41 |   52647 |    70M|  5810K|   81M (0)|
+     > [D82A] |  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|  8866   (1)|    801K|00:00:00.13 |   31547 |       |       |          |
+     > [D82A] |  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    125K|  9685   (1)|  17694 |00:00:00.06 |   21100 |       |       |          |
+     > [D82A] |  27 |               UNION-ALL                       |                           |      1 |    101K|            |  17694 |00:00:00.06 |   21100 |       |       |          |
+     > [D82A] |  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |    104K|  7496   (1)|  13737 |00:00:00.03 |   10566 |   863K|   863K| 1360K (0)|
+     > [D82A] |  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |     4   (0)|    119 |00:00:00.01 |      22 |       |       |          |
+     > [D82A] |  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |    104K|  7492   (1)|  13737 |00:00:00.03 |   10544 |   935K|   935K| 2723K (0)|
+     > [D82A] |  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|    575 |00:00:00.01 |     333 |       |       |          |
+     > [D82A] |  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL            |      1 |    104K|   408   (1)|  13737 |00:00:00.02 |   10211 |       |       |          |
+     > [D82A] |  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  21314 |  2189   (1)|   3957 |00:00:00.02 |   10534 |   829K|   829K| 1826K (0)|
+     > [D82A] |  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|    549 |00:00:00.01 |     323 |       |       |          |
+     > [D82A] |  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  21314 |   407   (1)|   3957 |00:00:00.02 |   10211 |       |       |          |
+     > [D82A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82A]  
+     > [D82A] ===== 실행계획 2위 1s4zbw2ka4uu1:11 PKG줄 2995
+     > [D82A] SQL_ID  1s4zbw2ka4uu1, child number 11
+     > [D82A] --------------------------------------
+     > [D82A] INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+     > [D82A] PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+     > [D82A] LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+     > [D82A] ) SELECT TE.DIVISION_ID , TE.COMPANY_ID , TE.SITE_ID , TE.PLANT_ID , 
+     > [D82A] TE.FACTORY_ID , TE.LINE_ID , TE.ELECTRODE_TYPE , TE.OPERATION_ID , 
+     > [D82A] 'LA002' , TE.ITEM_ID , 0 , NULL , TE.MONTH , NULL , CASE WHEN 
+     > [D82A] LV.ATTRIBUTE1 = 'DAILY CAPA' THEN TE.DAILY_CAPA WHEN LV.ATTRIBUTE1 = 
+     > [D82A] 'TACT TIME' THEN TE.TACT_TIME END FROM SCM_MST_TACT_TIME_SN TE , 
+     > [D82A] GT_SCP0049_STD_ITEM_TACT I , SCM_SYS_LOOKUP_VALUE_SN LV WHERE 1 = 1 AND 
+     > [D82A] TE.DIVISION_ID = I.DIVISION_ID AND TE.COMPANY_ID = I.COMPANY_ID AND 
+     > [D82A] TE.SITE_ID = I.SITE_ID AND TE.PLANT_ID = I.PLANT_ID AND TE.FACTORY_ID = 
+     > [D82A] I.FACTORY_ID AND TE.OPERATION_ID = I.OPERATION_ID AND TE.LINE_ID = 
+     > [D82A] I.LINE_ID AND UPPER(TE.ELECTRODE_TYPE) = UPPER(I.ELECTRODE_TYPE) AND 
+     > [D82A] TE.ITEM_ID = I.ITEM_ID AND TE.PLANT_ID = LV.SEGMENT2 AND 
+     > [D82A] TE.OPERATION_ID = LV.SEGMENT3 AND LV.LOOKUP_TYPE_CODE = 'CAP
+     > [D82A]  
+     > [D82A] Plan hash value: 1681637704
+     > [D82A]  
+     > [D82A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82A] | Id  | Operation                                | Name                     | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D82A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82A] |   0 | INSERT STATEMENT                         |                          |      1 |        |  6198 (100)|      0 |00:00:00.39 |   15294 |       |       |          |
+     > [D82A] |   1 |  LOAD TABLE CONVENTIONAL                 | GT_SCP0049_LTY           |      1 |        |            |      0 |00:00:00.39 |   15294 |       |       |          |
+     > [D82A] |   2 |   UNION-ALL                              |                          |      1 |     30 |  6198   (1)|   8050 |00:00:00.39 |   14780 |       |       |          |
+     > [D82A] |   3 |    FILTER                                |                          |      1 |        |            |   4025 |00:00:00.19 |    7390 |       |       |          |
+     > [D82A] |   4 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|   4025 |00:00:00.19 |    7390 |    71M|  8666K|   85M (0)|
+     > [D82A] |   5 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1338K (0)|
+     > [D82A] |   6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D82A] |   7 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D82A] |   8 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D82A] |   9 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|    575 |00:00:00.01 |     333 |       |       |          |
+     > [D82A] |  10 |    FILTER                                |                          |      1 |        |            |   4025 |00:00:00.19 |    7390 |       |       |          |
+     > [D82A] |  11 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|   4025 |00:00:00.19 |    7390 |    71M|  8666K|   84M (0)|
+     > [D82A] |  12 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1345K (0)|
+     > [D82A] |  13 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D82A] |  14 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D82A] |  15 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D82A] |  16 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|    575 |00:00:00.01 |     333 |       |       |          |
+     > [D82A] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82A]  
+[12] OK  DECLARE TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(80); B_ELA T_NUM; B_EXE T_NUM; B_G
+     > [D82ALL] 사업부 82 묶음 ALL O_RC ROWS = 5006 , COLS = 72
+     > [D82ALL] PROC_SEC  = 1.50
+     > [D82ALL] FETCH_SEC = 1.18
+     > [D82ALL] GT_SCP0049_ALL               ROWS = 35872
+     > [D82ALL] GT_SCP0049_LTY               ROWS = 35872
+     > [D82ALL] GT_SCP0049_LTY_RESULT        ROWS = 35872
+     > [D82ALL] GT_SCP0049_STD               ROWS = 164
+     > [D82ALL] GT_SCP0049_STD_ITEM_TACT     ROWS = 1269
+     > [D82ALL] GT_SCP0049_STD_ITEM_YIELD    ROWS = 1243
+     > [D82ALL] GT_SCP0049_LOOKUP            ROWS = 38
+     > [D82ALL] 세션통계 session logical reads                          = 302385
+     > [D82ALL] 세션통계 CPU used by this session                       = 282
+     > [D82ALL] 세션통계 physical reads                                 = 0
+     > [D82ALL] 세션통계 db block changes                               = 7843
+     > [D82ALL] 세션통계 physical writes direct temporary tablespace    = 0
+     > [D82ALL] 세션통계 redo size                                      = 236
+     > [D82ALL] 세션통계 gc cr blocks received                          = 0
+     > [D82ALL] 세션통계 gc current blocks received                     = 0
+     > [D82ALL] 세션통계 undo change vector size                        = 435916
+     > [D82ALL] 세션통계 workarea executions - onepass                  = 0
+     > [D82ALL] 세션통계 workarea executions - multipass                = 0
+     > [D82ALL] 세션통계 sorts (disk)                                   = 0
+     > [D82ALL] 이번 실행 문장 수 = 60 (소요 큰 순 상위 20)
+     > [D82ALL] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+     > [D82ALL]  1 |   5013 | 3g70554unu7qw:3  |    1 |    1.17 |    1.17 |    0.00 |    0.00 |    0.00 |     88708 |       0 |    5006 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+     > [D82ALL]  2 |   2995 | 1s4zbw2ka4uu1:11 |    1 |    0.41 |    0.40 |    0.00 |    0.00 |    0.00 |     15699 |       0 |   14324 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL]  3 |   2946 | 2370np6r5cv34:5  |    1 |    0.22 |    0.22 |    0.00 |    0.00 |    0.00 |     10346 |       0 |   13829 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL]  4 |   1737 | bxp4x8qa35x5g:2  |    1 |    0.16 |    0.16 |    0.00 |    0.00 |    0.00 |     12713 |       0 |    1281 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+     > [D82ALL]  5 |   3091 | g0j8xm8b7y7ft:4  |    1 |    0.13 |    0.13 |    0.00 |    0.00 |    0.00 |      7511 |       0 |    6874 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL]  6 |   3201 | 08zpmt3fu47td:7  |    1 |    0.09 |    0.09 |    0.00 |    0.00 |    0.00 |     14090 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL]  7 |   4038 | c7r4wrz7d750x:1  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |     10743 |       0 |   35872 | INSERT INTO GT_SCP0049_ALL ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL]  8 |   3141 | 4dh584wx0vzwy:3  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |      9127 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL]  9 |   4127 | dfd4sd3v5zv8v:4  |    1 |    0.06 |    0.06 |    0.00 |    0.00 |    0.00 |     30649 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL] 10 |   1388 | bg6c6h7qu1zsu:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      3931 |       0 |     164 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+     > [D82ALL] 11 |   3317 | 7skcuvtrczxgn:3  |    1 |    0.05 |    0.05 |    0.00 |    0.00 |    0.00 |      6760 |       0 |       0 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL] 12 |   4001 | 74h84q8jmykpm:1  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |     10034 |       0 |   35872 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+     > [D82ALL] 13 |   3728 | 7f4n40p7yn99m:7  |    1 |    0.04 |    0.04 |    0.00 |    0.00 |    0.00 |     15577 |       0 |     265 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL] 14 |   4313 | 7383n37m6yu5k:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | INSERT INTO GT_SCP0049_ALL ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL] 15 |     64 | gtdkvy2gq0318:0  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+     > [D82ALL] 16 |   4441 | 0g83bmprwa212:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | UPDATE GT_SCP0049_ALL SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , BEF_
+     > [D82ALL] 17 |   3675 | cvdhsqksjnbtc:3  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      8130 |       0 |     265 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL] 18 |   1192 | cz3xd91b5sh3x:1  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |     10211 |       0 |       0 | DELETE FROM GT_SCP0049_ALL
+     > [D82ALL] 19 |   3793 | 0r3x5pnd6fpzz:2  |    1 |    0.02 |    0.02 |    0.00 |    0.00 |    0.00 |      8135 |       0 |     315 | INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+     > [D82ALL] 20 |    100 | 5fvpha9xkrvxd:0  |    1 |    0.01 |    0.01 |    0.00 |    0.00 |    0.00 |      7773 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+     > [D82ALL] ===== 실행계획 1위 3g70554unu7qw:3 PKG줄 5013
+     > [D82ALL] SQL_ID  3g70554unu7qw, child number 3
+     > [D82ALL] -------------------------------------
+     > [D82ALL]  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+     > [D82ALL] [E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+     > [D82ALL]    , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+     > [D82ALL] XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+     > [D82ALL] XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+     > [D82ALL] XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     > [D82ALL]      , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+     > [D82ALL] 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+     > [D82ALL] XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+     > [D82ALL] NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+     > [D82ALL] = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [D82ALL] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [D82ALL] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [D82ALL] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [D82ALL] C.DEPT_NAME_EN                                END
+     > [D82ALL]  
+     > [D82ALL] Plan hash value: 2527958731
+     > [D82ALL]  
+     > [D82ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82ALL] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D82ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82ALL] |   0 | SELECT STATEMENT                              |                           |      1 |        |  1447K(100)|   5006 |00:00:01.17 |   88708 |       |       |          |
+     > [D82ALL] |   1 |  SORT ORDER BY                                |                           |      1 |    125K|  1447K  (1)|   5006 |00:00:01.17 |   88708 |  2649K|   737K| 2354K (0)|
+     > [D82ALL] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    125K|  1089K  (1)|   5006 |00:00:01.16 |   88708 |    25M|  4468K|   27M (0)|
+     > [D82ALL] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.08 |    3394 |       |       |          |
+     > [D82ALL] |   4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.07 |    3394 |  4429K|  1108K| 5359K (0)|
+     > [D82ALL] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [D82ALL] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.02 |    2639 |       |       |          |
+     > [D82ALL] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    125K|  1006K  (1)|   5006 |00:00:01.03 |   85314 |    10M|  2300K|   10M (0)|
+     > [D82ALL] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1102 |       |       |          |
+     > [D82ALL] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    125K|   927K  (1)|   5006 |00:00:01.00 |   84212 |    79M|  5435K|   93M (0)|
+     > [D82ALL] |  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|  8868   (1)|    801K|00:00:00.15 |   31547 |       |       |          |
+     > [D82ALL] |  11 |      VIEW                                     |                           |      1 |    125K|   838K  (1)|   5006 |00:00:00.62 |   52665 |       |       |          |
+     > [D82ALL] |  12 |       WINDOW SORT                             |                           |      1 |    125K|   838K  (1)|   5006 |00:00:00.61 |   52665 |  1963K|   666K| 1744K (0)|
+     > [D82ALL] |  13 |        HASH GROUP BY                          |                           |      1 |    125K|   838K  (1)|   5006 |00:00:00.60 |   52665 |  6961K|  1843K| 7072K (0)|
+     > [D82ALL] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    125K| 40786   (1)|  35760 |00:00:00.50 |   52665 |   970K|   970K| 1363K (0)|
+     > [D82ALL] |  15 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [D82ALL] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+     > [D82ALL] |  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D82ALL] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D82ALL] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D82ALL] |  20 |          HASH JOIN                            |                           |      1 |    125K| 40765   (1)|  35760 |00:00:00.49 |   52650 |  1209K|  1209K| 1658K (0)|
+     > [D82ALL] |  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [D82ALL] |  22 |           VIEW                                |                           |      1 |    125K| 40763   (1)|  35760 |00:00:00.48 |   52647 |       |       |          |
+     > [D82ALL] |  23 |            FILTER                             |                           |      1 |        |            |  35760 |00:00:00.47 |   52647 |       |       |          |
+     > [D82ALL] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    125K| 40763   (1)|  35872 |00:00:00.47 |   52647 |    70M|  5810K|   81M (0)|
+     > [D82ALL] |  25 |              TABLE ACCESS FULL                | SCM_ITEM_M                |      1 |    801K|  8866   (1)|    801K|00:00:00.14 |   31547 |       |       |          |
+     > [D82ALL] |  26 |              VIEW                             | VW_JF_SET$93B63828        |      1 |    125K|  9685   (1)|  35872 |00:00:00.09 |   21100 |       |       |          |
+     > [D82ALL] |  27 |               UNION-ALL                       |                           |      1 |    101K|            |  35872 |00:00:00.08 |   21100 |       |       |          |
+     > [D82ALL] |  28 |                HASH JOIN RIGHT OUTER          |                           |      1 |    104K|  7496   (1)|  28683 |00:00:00.05 |   10566 |   860K|   860K| 1360K (0)|
+     > [D82ALL] |  29 |                 TABLE ACCESS FULL             | GT_SCP0049_STD            |      1 |    544 |     4   (0)|    164 |00:00:00.01 |      22 |       |       |          |
+     > [D82ALL] |  30 |                 HASH JOIN RIGHT OUTER         |                           |      1 |    104K|  7492   (1)|  28683 |00:00:00.04 |   10544 |   921K|   921K| 1381K (0)|
+     > [D82ALL] |  31 |                  TABLE ACCESS FULL            | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|   1269 |00:00:00.01 |     333 |       |       |          |
+     > [D82ALL] |  32 |                  TABLE ACCESS FULL            | GT_SCP0049_ALL            |      1 |    104K|   408   (1)|  28683 |00:00:00.02 |   10211 |       |       |          |
+     > [D82ALL] |  33 |                HASH JOIN RIGHT OUTER          |                           |      1 |  21314 |  2189   (1)|   7189 |00:00:00.02 |   10534 |   895K|   895K| 1416K (0)|
+     > [D82ALL] |  34 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|   1243 |00:00:00.01 |     323 |       |       |          |
+     > [D82ALL] |  35 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  21314 |   407   (1)|   7189 |00:00:00.02 |   10211 |       |       |          |
+     > [D82ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82ALL]  
+     > [D82ALL] ===== 실행계획 2위 1s4zbw2ka4uu1:11 PKG줄 2995
+     > [D82ALL] SQL_ID  1s4zbw2ka4uu1, child number 11
+     > [D82ALL] --------------------------------------
+     > [D82ALL] INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE_ID , 
+     > [D82ALL] PLANT_ID , FACTORY_ID , LINE_ID , ELECTRODE_TYPE , OPERATION_ID , 
+     > [D82ALL] LOSS_CODE , ITEM_ID , LANE_QTY , YYYYMMDD , YYYYMM , YYYY , ITEM_VALUE 
+     > [D82ALL] ) SELECT TE.DIVISION_ID , TE.COMPANY_ID , TE.SITE_ID , TE.PLANT_ID , 
+     > [D82ALL] TE.FACTORY_ID , TE.LINE_ID , TE.ELECTRODE_TYPE , TE.OPERATION_ID , 
+     > [D82ALL] 'LA002' , TE.ITEM_ID , 0 , NULL , TE.MONTH , NULL , CASE WHEN 
+     > [D82ALL] LV.ATTRIBUTE1 = 'DAILY CAPA' THEN TE.DAILY_CAPA WHEN LV.ATTRIBUTE1 = 
+     > [D82ALL] 'TACT TIME' THEN TE.TACT_TIME END FROM SCM_MST_TACT_TIME_SN TE , 
+     > [D82ALL] GT_SCP0049_STD_ITEM_TACT I , SCM_SYS_LOOKUP_VALUE_SN LV WHERE 1 = 1 AND 
+     > [D82ALL] TE.DIVISION_ID = I.DIVISION_ID AND TE.COMPANY_ID = I.COMPANY_ID AND 
+     > [D82ALL] TE.SITE_ID = I.SITE_ID AND TE.PLANT_ID = I.PLANT_ID AND TE.FACTORY_ID = 
+     > [D82ALL] I.FACTORY_ID AND TE.OPERATION_ID = I.OPERATION_ID AND TE.LINE_ID = 
+     > [D82ALL] I.LINE_ID AND UPPER(TE.ELECTRODE_TYPE) = UPPER(I.ELECTRODE_TYPE) AND 
+     > [D82ALL] TE.ITEM_ID = I.ITEM_ID AND TE.PLANT_ID = LV.SEGMENT2 AND 
+     > [D82ALL] TE.OPERATION_ID = LV.SEGMENT3 AND LV.LOOKUP_TYPE_CODE = 'CAP
+     > [D82ALL]  
+     > [D82ALL] Plan hash value: 1681637704
+     > [D82ALL]  
+     > [D82ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82ALL] | Id  | Operation                                | Name                     | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [D82ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82ALL] |   0 | INSERT STATEMENT                         |                          |      1 |        |  6198 (100)|      0 |00:00:00.41 |   15699 |       |       |          |
+     > [D82ALL] |   1 |  LOAD TABLE CONVENTIONAL                 | GT_SCP0049_LTY           |      1 |        |            |      0 |00:00:00.41 |   15699 |       |       |          |
+     > [D82ALL] |   2 |   UNION-ALL                              |                          |      1 |     30 |  6198   (1)|  14324 |00:00:00.40 |   14780 |       |       |          |
+     > [D82ALL] |   3 |    FILTER                                |                          |      1 |        |            |   7162 |00:00:00.20 |    7390 |       |       |          |
+     > [D82ALL] |   4 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|   7162 |00:00:00.20 |    7390 |    71M|  8666K|   85M (0)|
+     > [D82ALL] |   5 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1371K (0)|
+     > [D82ALL] |   6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D82ALL] |   7 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D82ALL] |   8 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D82ALL] |   9 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|   1269 |00:00:00.01 |     333 |       |       |          |
+     > [D82ALL] |  10 |    FILTER                                |                          |      1 |        |            |   7162 |00:00:00.19 |    7390 |       |       |          |
+     > [D82ALL] |  11 |     HASH JOIN                            |                          |      1 |     15 |  3099   (1)|   7162 |00:00:00.19 |    7390 |    71M|  8666K|   84M (0)|
+     > [D82ALL] |  12 |      HASH JOIN                           |                          |      1 |    157K|  1968   (1)|    351K|00:00:00.08 |    7057 |   962K|   962K| 1344K (0)|
+     > [D82ALL] |  13 |       TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |    338 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [D82ALL] |  14 |        INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [D82ALL] |  15 |       TABLE ACCESS FULL                  | SCM_TACT_TIME_M          |      1 |    352K|  1948   (1)|    352K|00:00:00.04 |    7045 |       |       |          |
+     > [D82ALL] |  16 |      TABLE ACCESS FULL                   | GT_SCP0049_STD_ITEM_TACT |      1 |   3365 |    18   (0)|   1269 |00:00:00.01 |     333 |       |       |          |
+     > [D82ALL] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [D82ALL]  
+[13] OK  ROLLBACK
+[14] OK  ALTER SESSION ENABLE COMMIT IN PROCEDURE
+[15] OK  ALTER SESSION SET STATISTICS_LEVEL = TYPICAL
+ROLLBACK (--commit 없음)

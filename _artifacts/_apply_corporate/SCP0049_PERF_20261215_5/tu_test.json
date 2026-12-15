@@ -1,0 +1,76 @@
+{
+ "temp_undo_TRUE": {
+  "rows": 73040,
+  "proc_s": 3.82,
+  "fetch_s": 5.23,
+  "stat": {
+   "session logical reads": 495313,
+   "db block changes": 155977,
+   "redo size": 236,
+   "undo change vector size": 8685468,
+   "CPU used by this session": 820,
+   "temp space allocated (bytes)": 1048576
+  },
+  "ZZ_GT49_NOIX": {
+   "rows": 727245,
+   "sec": 0.58,
+   "stat": {
+    "session logical reads": 77496,
+    "db block changes": 83430,
+    "redo size": 0,
+    "undo change vector size": 3023556,
+    "CPU used by this session": 56,
+    "temp space allocated (bytes)": 87031808
+   }
+  },
+  "ZZ_GT49_IX": {
+   "rows": 727245,
+   "sec": 2.36,
+   "stat": {
+    "session logical reads": 596155,
+    "db block changes": 578240,
+    "redo size": 4884208,
+    "undo change vector size": 144981848,
+    "CPU used by this session": 233,
+    "temp space allocated (bytes)": 381681664
+   }
+  }
+ },
+ "temp_undo_FALSE": {
+  "rows": 73040,
+  "proc_s": 3.71,
+  "fetch_s": 4.93,
+  "stat": {
+   "session logical reads": 495120,
+   "db block changes": 155878,
+   "redo size": 11976492,
+   "undo change vector size": 7879676,
+   "CPU used by this session": 797,
+   "temp space allocated (bytes)": 0
+  },
+  "ZZ_GT49_NOIX": {
+   "rows": 727245,
+   "sec": 0.54,
+   "stat": {
+    "session logical reads": 76946,
+    "db block changes": 83392,
+    "redo size": 4260480,
+    "undo change vector size": 2719656,
+    "CPU used by this session": 53,
+    "temp space allocated (bytes)": 83886080
+   }
+  },
+  "ZZ_GT49_IX": {
+   "rows": 727245,
+   "sec": 2.23,
+   "stat": {
+    "session logical reads": 601853,
+    "db block changes": 524915,
+    "redo size": 158226764,
+    "undo change vector size": 140928996,
+    "CPU used by this session": 220,
+    "temp space allocated (bytes)": 162529280
+   }
+  }
+ }
+}

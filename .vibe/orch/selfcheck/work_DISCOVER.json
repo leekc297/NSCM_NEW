@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14 15:48:16",
+ "at": "2026-12-15 03:49:50",
  "days": 3,
  "totals": {
   "D1": 2,
@@ -55,42 +55,44 @@
    "key": "D1|CHANGELOG",
    "kind": "D1",
    "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 8,
+   "count": 10,
    "screens": [],
    "refs": [
-    "tools/VibeManager/CHANGELOG.md:27",
-    "tools/VibeManager/CHANGELOG.md:31",
-    "tools/VibeManager/CHANGELOG.md:39",
-    "tools/VibeManager/CHANGELOG.md:47",
-    "tools/VibeManager/CHANGELOG.md:55",
-    "tools/VibeManager/CHANGELOG.md:63",
-    "tools/VibeManager/CHANGELOG.md:71",
+    "tools/VibeManager/CHANGELOG.md:6",
+    "tools/VibeManager/CHANGELOG.md:14",
+    "tools/VibeManager/CHANGELOG.md:22",
+    "tools/VibeManager/CHANGELOG.md:30",
+    "tools/VibeManager/CHANGELOG.md:38",
+    "tools/VibeManager/CHANGELOG.md:53",
+    "tools/VibeManager/CHANGELOG.md:61",
+    "tools/VibeManager/CHANGELOG.md:69",
+    "tools/VibeManager/CHANGELOG.md:77",
     "tools/VibeManager/CHANGELOG.md:85"
    ],
    "samples": [
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:27",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 반영 밖 사람 세션의 VM .js 편집에도 정의 안 된 이름 검사] 사용자(2026-12-14 15:18): 개선안 20261210200115_SELF 승인(VM 자가진단 FU FU|20261209044359_INC). 근거 = 사건 20261208_230541_R12_ALL: workbench.js 4901줄 주석에 묻힌 const cwd 가 백업 커밋 94402ce51(2026-12-08 15:20)에 들어감. 반영 게이트를 거친 편집인지 미확인. 이번 "
+     "ref": "tools/VibeManager/CHANGELOG.md:6",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BATCH JOB 멈춤을 고치는 안 판정(stallFix)이 사건 칸이 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:31",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 반영 밖 사람 세션의 VM .js 편집에도 정의 안 된 이름 검사] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:14",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AI 주간 한도 조회를 별도 스레드(offthread.js)에서 실행해 ] 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 2건: 반영 뒤 확인: 창 다시 로드 뒤 24시간 동안 ai_usage_state.json fails 중 host_block.jsonl 멈춤 구간과 겹치는 ECONNRESET, ECONNABORTED 건수. / 지금 값 20건, 기대값 0건."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:39",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R394 같은 문제: tools/VibeManager/orc] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:22",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로] 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 2) 실제 기록: 자기 개선안이 열린 사건 26건(00:42)의 worklist.json wait 가 '개선안 <id> 진행' 또는 '조치 중'이고, 반영 뒤 그 사건에 새 '열린 일 장부' 다시 넘김 기록 0건."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:47",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: vm-wizard-panel.js 머리 주석의 '확장 명령 연결은 범위 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:30",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 새 감지기에 시험 운영 단계를 둠: 실제 기록으로 1번 판정받기 전에는 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:55",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 새 프로젝트 만들기 명령에서 마법사 패널 열기 연결 (2026-12-14] 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 실화면 확인은 창 다시 로드 필요(반영 전 미측정)."
+     "ref": "tools/VibeManager/CHANGELOG.md:38",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 세션에 끊기는 시각을 알리고, 시간 제한으로 끊긴 반영의 편집을 보] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:63",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 끊긴 뒤 프로젝트 AS-IS 유무가 바뀌어 다시 이어 실행이 거부될 때 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:53",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 뒤 게이트 합격 판정을 함수 1개로 모아 먼저 종료한 안, 묶음에 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
     }
    ]
   },
@@ -240,5 +242,5 @@
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "d6dd328a1709cb4d944f826f558e2d3c587606f7"
+ "fingerprint": "6f0041258992d1b03acec9d928e688d169321f28"
 }

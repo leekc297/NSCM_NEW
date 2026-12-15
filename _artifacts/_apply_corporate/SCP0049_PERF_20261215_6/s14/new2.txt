@@ -1,0 +1,5 @@
+           FROM SCM_MST_SSO_USER_INFO A
+              , SCM_MST_SSO_DEPT_INFO B
+          WHERE A.DEPT_ID = B.DEPT_ID
+            AND A.USER_ID IN (SELECT M2.USER_ID_1 FROM SCM_MASTER_MANAGER_M_SN M2 WHERE M2.USER_ID_1 IS NOT NULL)   /* [E20261215-SCP0049LOC3] 담당자 표에 있는 사용자만 연결(사용자 142,673행 전체 연결 제거) */
+       ) C

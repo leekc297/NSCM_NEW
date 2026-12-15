@@ -1,0 +1,27 @@
+{
+  "id": "20261215_153923_R18_ALL",
+  "at": "2026-12-15T15:39:23+09:00",
+  "ms": 1797316763197,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "bash.exe 74356(6MB, 12-15 15:25~) \"C:\\Program Files\\Git\\usr\\bin\\bash.exe\" /c/Projects/NSCM/_artifacts/_diagnostics/SCP_FIXED",
+  "evidence": {
+    "pids": [
+      74356
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-15T15:39:23+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

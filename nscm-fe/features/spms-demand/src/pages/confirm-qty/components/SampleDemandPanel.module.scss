@@ -1,0 +1,69 @@
+// SDM2040 좌측 패널 — 설계서 GRID LEFT 시트 (SDM2030 SampleDemandPanel 골격 승계, DOE 영역 없음)
+
+// 컨테이너(세로 골격·폭)는 공용 components/sample-left-panel 이 갖는다
+
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 600;
+}
+
+.buildHeader {
+  flex-shrink: 0;
+}
+
+.grid {
+  flex: 1;
+  min-height: 160px;
+}
+
+// 확인 체크박스 — 조회 전용 표시. 셀을 flex 로 만들어 세로·가로 중앙
+.checkbox {
+  pointer-events: none;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.checkboxCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 진행률 도넛 (Spec 점검 진척률) — SVG stroke-dasharray
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.donut {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg); // 12시 방향 시작
+}
+
+.donutTrack,
+.donutValue {
+  fill: none;
+  stroke-width: 4;
+}
+
+.donutTrack {
+  stroke: #e6e8eb;
+}
+
+.donutValue {
+  stroke: #2e9cb2;
+  stroke-linecap: butt;
+}
+
+.progressText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e9cb2;
+}

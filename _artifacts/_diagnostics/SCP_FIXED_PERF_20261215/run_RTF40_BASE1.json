@@ -1,0 +1,38 @@
+{
+ "label": "RTF40_BASE1",
+ "proc": "ZT_RTFS_FIXED_PERF",
+ "object_id": 195153,
+ "args": {
+  "P_DIVISION_ID": "40",
+  "P_PLAN_START_YYYYMMDD": "20261116",
+  "P_PLAN_TYPE": "FN",
+  "P_SEQ": 2
+ },
+ "binds": {},
+ "ds0": false,
+ "elapsed_sec": 94.6,
+ "out": {
+  "O_RESULT_CODE": "S",
+  "O_ERR_MESSAGE": null
+ },
+ "logical_reads": 29843770,
+ "temp_writes": 0,
+ "stmts": [
+  {
+   "sec": 0.0,
+   "sql_id": "axxwwm7m6wz3r",
+   "plan": 1490009690,
+   "line": 269,
+   "gets": 4,
+   "rows": 1
+  }
+ ],
+ "result": {
+  "rows": 1920688,
+  "hash": 4126459014460080,
+  "qtysum": -646000755478.9005,
+  "qty_col": "(result.sql)",
+  "sec": 5.4
+ },
+ "at": "2026-12-15 14:40:32"
+}

@@ -1,0 +1,155 @@
+{
+ "label": "PP2_BASE1",
+ "proc": "ZT_PPF_FIXED_PERF",
+ "object_id": 195154,
+ "args": {
+  "P_PLAN_CYCLE": "WEEKLY",
+  "P_PLAN_START_YYYYMMDD": "20261116",
+  "P_PLAN_ID": "1470",
+  "P_MODELING_ID": "MODELING",
+  "P_SEQ": "99",
+  "P_PLAN_TYPE": "MA",
+  "P_MASTER_ID": "82::WEEKLY",
+  "P_DIVISION_ID": "82",
+  "P_ENGINE_PLAN_ID": "PERF",
+  "P_USER_ID": "PERF1215"
+ },
+ "binds": {},
+ "ds0": false,
+ "elapsed_sec": 531.4,
+ "out": {
+  "O_RETURN": 1.0
+ },
+ "logical_reads": 3073795,
+ "temp_writes": 2337885,
+ "stmts": [
+  {
+   "sec": 513.54,
+   "sql_id": "5rz6py7cnp00r",
+   "plan": 2346483522,
+   "line": 1058,
+   "gets": 63990,
+   "rows": 0
+  },
+  {
+   "sec": 12.42,
+   "sql_id": "76b4bttdad0u8",
+   "plan": 2059929871,
+   "line": 174,
+   "gets": 1801104,
+   "rows": 1130976
+  },
+  {
+   "sec": 2.48,
+   "sql_id": "fhg2apunrpzmb",
+   "plan": 1026676081,
+   "line": 713,
+   "gets": 505383,
+   "rows": 31248
+  },
+  {
+   "sec": 1.98,
+   "sql_id": "93kvw4hxz2z6g",
+   "plan": 1048270735,
+   "line": 696,
+   "gets": 663943,
+   "rows": 30296
+  },
+  {
+   "sec": 0.75,
+   "sql_id": "cgw97awhd0k3q",
+   "plan": 3847146289,
+   "line": 1147,
+   "gets": 7493,
+   "rows": 0
+  },
+  {
+   "sec": 0.04,
+   "sql_id": "13skdwnvvutvc",
+   "plan": 2223517580,
+   "line": 152,
+   "gets": 29117,
+   "rows": 0
+  },
+  {
+   "sec": 0.02,
+   "sql_id": "fffrgq5kf4hy5",
+   "plan": 1962685298,
+   "line": 105,
+   "gets": 970,
+   "rows": 1
+  },
+  {
+   "sec": 0.02,
+   "sql_id": "3scj2krpu0upw",
+   "plan": 1360809094,
+   "line": 629,
+   "gets": 452,
+   "rows": 4
+  },
+  {
+   "sec": 0.01,
+   "sql_id": "gpb7a507n8cqz",
+   "plan": 2262720535,
+   "line": 673,
+   "gets": 1018,
+   "rows": 25
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "5hz1m7acuhyu6",
+   "plan": 1425659232,
+   "line": 1203,
+   "gets": 5,
+   "rows": 1
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "c5ms3abas144h",
+   "plan": 1758522210,
+   "line": 626,
+   "gets": 38,
+   "rows": 4
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "8a420v8a7j6v8",
+   "plan": 2744770110,
+   "line": 1225,
+   "gets": 15,
+   "rows": 0
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "69ysvg5bb6bk9",
+   "plan": 4056541509,
+   "line": 59,
+   "gets": 3,
+   "rows": 1
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "azjnd0n1b3d7r",
+   "plan": 3421992235,
+   "line": 1226,
+   "gets": 15,
+   "rows": 0
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "7a0sfaya83rrn",
+   "plan": 1309801901,
+   "line": 605,
+   "gets": 37,
+   "rows": 1
+  }
+ ],
+ "result": {
+  "rows": 1130976,
+  "hash": 2427615048425206,
+  "qtysum": 689321530.3554772,
+  "qty_col": "(result.sql)",
+  "sec": 3.5
+ },
+ "at": "2026-12-15 15:00:24"
+}

@@ -529,7 +529,8 @@ def main():
         # R10(2026-11-28): 계정·주소를 명시해 fetch(원격 이름·PC 전역 자격증명 사용자에 기대지 않음)
         furl = (a.url or git.out('config', '--get', f'remote.{a.remote}.url', check=False)).strip()
         if not furl: print(f'⛔ 공통 저장소 주소 없음(--url 또는 remote.{a.remote}.url)'); finish(2, error='fetch-url')
-        cred = ['-c', f'credential.https://github.com.username={a.cred_user}'] if a.cred_user else []
+        # 2026-12-15: PC 전역 github.com 자격 증명 도우미가 gh(계정 leekc297)로 바뀌어 gyucheollee297 토큰을 못 받음(could not read Password). Windows 자격 증명 관리자(manager)를 이 명령에만 뒤에 붙임. 전역 설정은 바꾸지 않음
+        cred = ['-c', f'credential.https://github.com.username={a.cred_user}', '-c', 'credential.https://github.com.helper=manager'] if a.cred_user else []
         print(f'⬇️ git fetch {furl} (계정 {a.cred_user or "미지정"}) …', flush=True)
         # 2026-12-02 개선안 20261202043219_VISION_2: 3화면 동시 시작 때 같은 refs/remotes 를 받다 'cannot lock ref' 로 실패 → 공용 잠금 안에서 받고, 잠금 충돌이면 원격 최신과 대조 후 1회 다시 받음
         rc = fetch_locked(git, cred, furl, a.branch, a.remote)

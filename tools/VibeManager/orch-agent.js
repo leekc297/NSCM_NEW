@@ -150,25 +150,62 @@ function otherChains(screen, t0, t1, evs, withOwn) {
   } catch (ex) { errlog.note('orch-agent', 'otherChains', ex); return []; }
   return all.filter(c => (c.to ? c.to >= t0 : state.pidAlive(Number(c.pid))));
 }
+// 개선안 20261212211926_SELF: 조치 구간에 겹친 VMA, VMU 대화와 작업 이력 수집(orch-history.js)이 바꾼 파일을 에이전트 범위 밖 변경에서 나눔
+const HIST_MD = 'tools/vibemanager/worklog.md';
+/** 조치 구간(t0~t1)과 겹친 VMA, VMU 대화 [{ screen: 'VMA2', chain: '대화', from, to, log }]. claude.end 기록(실행 로그 경로, ms_run)으로 찾음. 에이전트 자신과 반영(source orch)은 뺌 */
+function otherTalks(t0, t1, evs) {
+  try {
+    if (!evs) { if (!orchEv) return []; orchEv.init(P().vibeDir); evs = orchEv.tail(20 * 1024 * 1024); }
+    return evs.filter(e => e && e.type === 'claude.end' && e.source !== 'orch' && Number(e.wb) > 0 && e.log && e.ms >= t0 && e.ms - (Number(e.ms_run) || 0) <= t1)
+      .map(e => ({ screen: `${e.win === 'vma' ? 'VMA' : 'VMU'}${e.wb}`, chain: '대화', from: e.ms - (Number(e.ms_run) || 0), to: e.ms, log: String(e.log) }));
+  } catch (ex) { errlog.note('orch-agent', 'otherTalks', ex); return []; }
+}
+/** 조치 구간과 겹친 작업 이력 수집(history.collect, 끝 시각 ms, 걸린 시간 sec)이 있는가 */
+function historyRan(t0, t1, evs) {
+  try {
+    if (!evs) { if (!orchEv) return false; orchEv.init(P().vibeDir); evs = orchEv.tail(20 * 1024 * 1024); }
+    return evs.some(e => e && e.type === 'history.collect' && e.ms >= t0 && e.ms - (Number(e.sec) || 0) * 1000 <= t1);
+  } catch (ex) { errlog.note('orch-agent', 'historyRan', ex); return false; }
+}
+/** 명령 글에 그 파일의 폴더와 나머지 경로가 있는가. 이름만 같은 다른 폴더 파일(nscm-fe/CHANGELOG.md)을 거름 */
+function namesPath(cmd, rel) {
+  const c = slash(cmd).toLowerCase(), p = rel.toLowerCase().split('/');
+  return p.some((_, k) => c.includes(p.slice(k).join('/')) && (!k || c.includes(p.slice(0, k).join('/'))));
+}
+/** 대화의 실행 로그에서 그 파일을 쓴 기록(수정 도구 경로, 셸 쓰기 명령)이 있는 첫 대화. 로그를 못 읽으면 없음 */
+function talkWrote(talks, rel, root, cache) {
+  const undo = require('./orch-undo'), low = rel.toLowerCase();
+  return (talks || []).find(t => {
+    if (!cache.has(t.log)) cache.set(t.log, undo.readOps(root, t.log)); const ops = cache.get(t.log);
+    return ops.ok && (ops.ops.some(x => slash(x.file).toLowerCase() === low) || ops.shells.some(c => undo.shellWritesFile(c, rel) && namesPath(c, rel)));
+  }) || null;
+}
 // 개선안 20261201231052_INC: 체인과 E2E 가 쓰는 실행 기록 파일(workbench.js 체인 기록, tools/E2E/lib/langacct.ts 계정 기록)
 const RUN_ACCT = /^Doc\/e2e\/_run\.acct\.\d+\.json$/i, RUN_FULL = /^Doc\/gen\/([^/]+)\/FULLRUN\.md$/i;
 const TEST_RUN = /\b(python3?|py|node|npx)(\.exe)?\s[^\n]*(run_verify|checklist_run|row_run|e2e_suite|eg_chain|playwright\s+test)/i;
-/** 범위 밖 변경을 파일 단위로 나눔. 수정 도구 경로와 명령 글에 없고, 경로에 다른 화면 체인의 ID 가 있는 파일만 others.
- *  runChains(자기 화면 포함 조치 구간 체인)가 1개 이상이고 명령에 시험 실행이 없으면 _run.acct.<숫자>.json, 자기 화면 체인의 FULLRUN.md 는 runlog. 나머지는 mine(사용자 확인) */
+// 개선안 20261214133642_INC: tools/Docs/doc_style.py 가 검사할 때마다 새로 쓰는 문장 검사 보고
+const STYLE_REPORT = /^Doc\/_doc_style\/[^/]+\.style\.csv$/;
+/** 문장 검사 보고(STYLE_REPORT)는 수정 도구로 쓴 것만 mine, 나머지는 명령 글에 이름이 있어도 report.
+ *  범위 밖 변경을 파일 단위로 나눔. 수정 도구 경로와 명령 글에 없고, 경로에 다른 화면 체인의 ID 가 있는 파일만 others.
+ *  runChains(자기 화면 포함 조치 구간 체인)가 1개 이상이고 명령에 시험 실행이 없으면 _run.acct.<숫자>.json, 자기 화면 체인의 FULLRUN.md 는 runlog. 나머지는 mine(사용자 확인).
+ *  talks(otherTalks)의 실행 로그에 쓴 기록이 있는 파일은 화면 ID 가 없어도 others. history(historyRan)가 참이면 tools/VibeManager/WORKLOG.md 1개는 runlog. 에이전트가 건드린 파일은 둘 다 mine */
 function judgeOutside(o) {
   const root = slash(o.root).toLowerCase().replace(/\/+$/, '') + '/'; const writes = (o.writes || []).map(w => slash(w).toLowerCase()).map(w => (w.startsWith(root) ? w.slice(root.length) : w));
-  const cmds = (o.cmds || []).join('\n').toLowerCase(); const own = String(o.screen || '').toUpperCase(); const mine = [], runlog = [], by = new Map(); const KEEP_MINE = keepMineRe(o.root);
+  const cmds = (o.cmds || []).join('\n').toLowerCase(); const own = String(o.screen || '').toUpperCase(); const mine = [], runlog = [], report = [], by = new Map(); const KEEP_MINE = keepMineRe(o.root);
   const run = o.runChains || o.chains || []; const runOk = run.length > 0 && !TEST_RUN.test(cmds); const ownRun = !!own && run.some(x => x.screen === own);
   const isRunLog = g => { if (!runOk || KEEP_MINE.test(g)) return false; if (RUN_ACCT.test(g)) return true; const m = RUN_FULL.exec(g); return !!m && ownRun && m[1].toUpperCase() === own; };
+  const logs = new Map();
   for (const f of o.outside || []) {
     const g = slash(f), low = g.toLowerCase(), base = low.split('/').pop();
-    const touched = !base || writes.some(w => w === low || w.endsWith('/' + low) || low.endsWith('/' + w.replace(/^\.\//, '')) || w.replace(/^\.\//, '') === low) || cmds.includes(base);
-    if (!touched && isRunLog(g)) { runlog.push(g); continue; }
-    const c = touched || KEEP_MINE.test(g) || (own && hasScreen(g, own)) ? null : (o.chains || []).find(x => hasScreen(g, x.screen));
+    const written = writes.some(w => w === low || w.endsWith('/' + low) || low.endsWith('/' + w.replace(/^\.\//, '')) || w.replace(/^\.\//, '') === low);
+    if (!written && STYLE_REPORT.test(g)) { report.push(g); continue; }
+    const touched = !base || written || cmds.includes(base);
+    if (!touched && (isRunLog(g) || (o.history && low === HIST_MD))) { runlog.push(g); continue; }
+    const c = touched ? null : talkWrote(o.talks, g, o.root, logs) || (KEEP_MINE.test(g) || (own && hasScreen(g, own)) ? null : (o.chains || []).find(x => hasScreen(g, x.screen)));
     if (!c) { mine.push(g); continue; }
     const k = `${c.screen} ${c.chain}`; if (!by.has(k)) by.set(k, { screen: c.screen, chain: c.chain, files: [] }); by.get(k).files.push(g);
   }
-  return { mine, others: [...by.values()], runlog };
+  return { mine, others: [...by.values()], runlog, report };
 }
 /** 사건 조치에서 바뀐 tools/Harness·tools/E2E·tools/Docs 파일을 조치 전 사본으로 되돌린다 */
 function revert(incId) {
@@ -256,6 +293,18 @@ function skillNote(ctx) {
 }
 const SKILL_NOTE = skillNote(null);
 function contractNote() { try { return require('./orch-worklist').CONTRACT_NOTE || ''; } catch { return ''; } }
+// 개선안 20261212181926_INC: proposal, followups 의 재발 서명 이벤트 조건 형식. 글로 적은 조건의 칸, 값이 저장되지 않아 S8 이 type 만 세던 결함
+function recurNote() { try { return `[재발 서명] proposal, followups 에 recurSig { rules, funcs, events } 를 적을 때의 형식. ${require('./orch-recursig').EVENT_NOTE}`; } catch (e) { errlog.note('orch-agent', 'recurNote', e); return ''; } }
+// 개선안 20261213000637_SELF: 사용자 지적(S13) 사건은 감지기가 맞게 걸렸는지 결과 JSON 의 detectorVerdict 로 받음. orch-usercheck.js trialStage 가 사건 agent 칸에서 읽음
+function verdictNote(inc) {
+  const k = String((inc && inc.evidence && inc.evidence.key) || ''); if (!/^S13\|/.test(k) || /\|nodet$/.test(k)) return '';
+  return `[감지기 판정] 결과 JSON 에 "detectorVerdict": "real" 또는 "false" 를 적음. real = 걸린 항목이 사용자 지적과 같은 현상, false = 감지기 오판. 원본 기록과 대조하지 못했으면 칸을 적지 않음${/\|trial$/.test(k) ? '. false 면 감지기를 고치는 개선안을 proposal 에 적음' : ''}`;
+}
+/** 결과의 detectorVerdict 를 'real' | 'false' 로 맞춤. 그 밖의 값은 지움. 반환 = 맞춘 값 또는 '' */
+function fixVerdict(out) {
+  if (!out || out.detectorVerdict === undefined) return ''; const v = String(out.detectorVerdict).trim().toLowerCase();
+  if (v === 'real' || v === 'false') { out.detectorVerdict = v; return v; } delete out.detectorVerdict; return '';
+}
 function buildPrompt(inc, extra) {
   const p = P(); const past = watch.list(200).filter(x => x.id !== inc.id && x.sig === inc.sig).slice(0, 5).map(x => ({ id: x.id, at: x.at, screen: x.screen, status: x.status, actions: (x.actions || []).map(a => `${a.by || ''}: ${a.what || ''}`).slice(-4), agent: x.agent ? { cause_class: x.agent.cause_class, cause: x.agent.cause, verify: x.agent.verify } : null }));
   const snap = state.snapshot(); const hj = readJson(require('./vibe-ctx').harnessFileOf(p), {});
@@ -273,6 +322,8 @@ function buildPrompt(inc, extra) {
     `[작업 모드] repairScope = ${hj.repairScope || 'DB_ONLY'} · AI 검토(llmReview) = ${hj.llmReview === true ? '켬' : '끔'}`,
     // 개선안 20261126103110_SELF(L4 단계 원장 20261124000718_VISION 단계 4): need-user 계약을 지시문에 넣음
     ((hj.orch || {}).needUserContract !== false) ? `[need-user 계약] ${contractNote()}` : '',
+    recurNote(),
+    verdictNote(inc),
     '[참고 파일] 실행 사건 .vibe/orch/events.jsonl, 실행 로그 .vibe/logs/, 검사기 결함 유형 Doc/verify/_checker_defects.md, 룰 tools/VibeManager/rules/10_RULES_KEEP.md, 문장 규칙 tools/VibeManager/rules/50_DOC_STYLE.md',
     extra ? `\n[추가 지시] ${extra}` : '',
   ].join('\n');
@@ -496,16 +547,19 @@ async function claudeAction(inc, extra, manual, ro) { ro = ro || {}; // ro.wave 
     return;
   }
   let status = /^(resolved|need-user|proposal)$/.test(out.status) ? out.status : 'need-user';
-  const notes = [];
+  const notes = []; const dv = fixVerdict(out); if (dv) notes.push(`감지기 판정 ${dv === 'real' ? '맞음' : '오판'}(detectorVerdict ${dv})`);
   // 조치 중에 다른 작업(다른 창의 CheckList · 다른 세션)이 파일을 바꿀 수 있다 → 에이전트가 쓰기 도구(Edit·Write·Bash)를 쓴 경우에만 범위 밖 변경으로 보고 사용자 확인을 요구한다
   // 개선안 20261130153320_INC: 파일 단위 판정. 동시에 돌던 다른 화면 체인이 쓴 파일은 빼고 화면, 체인, 파일을 기록에 남김(judgeOutside)
   let outMine = 0; // 허용 범위 밖 파일 변경 수. 있으면 안전 장치라 권장안 자동 진행 안 함(2026-12-04)
   const wrote = (r.tools || []).some(nm => /^(Edit|Write|NotebookEdit|Bash|PowerShell)$/.test(nm));
   if (df.outside && df.outside.length) { if (wrote) {
     const runCh = otherChains(inc.screen, actT0, Date.now(), undefined, true); const ownU = String(inc.screen || '').toUpperCase();
-    const jo = judgeOutside({ outside: df.outside, writes: r.writes, cmds: r.cmds, screen: inc.screen, root: P().root, chains: runCh.filter(c => c.screen !== ownU), runChains: runCh });
+    const jo = judgeOutside({ outside: df.outside, writes: r.writes, cmds: r.cmds, screen: inc.screen, root: P().root, chains: runCh.filter(c => c.screen !== ownU), runChains: runCh, talks: otherTalks(actT0, Date.now()), history: historyRan(actT0, Date.now()) });
     for (const o of jo.others) notes.push(`다른 작업(${o.screen} ${o.chain})이 바꾼 파일 ${o.files.length}개: ${o.files.slice(0, 8).join(', ')}`);
-    if (jo.runlog.length) notes.push(`조치 구간 체인(${[...new Set(runCh.map(c => c.screen))].join(', ')})의 실행 기록 파일 ${jo.runlog.length}개: ${jo.runlog.slice(0, 8).join(', ')}`);
+    const histMd = jo.runlog.filter(f => f.toLowerCase() === HIST_MD), chainLog = jo.runlog.filter(f => !histMd.includes(f));
+    if (chainLog.length) notes.push(`조치 구간 체인(${[...new Set(runCh.map(c => c.screen))].join(', ')})의 실행 기록 파일 ${chainLog.length}개: ${chainLog.slice(0, 8).join(', ')}`);
+    if (histMd.length) notes.push(`작업 이력 수집이 쓴 파일: ${histMd.join(', ')}`);
+    if (jo.report.length) notes.push(`문장 검사 보고 파일 ${jo.report.length}개: ${jo.report.slice(0, 8).join(', ')}`);
     if (ro.wave && jo.mine.length) { const ap = applyingTargets(); const byApply = jo.mine.filter(f => ap.has(normT(f))); if (byApply.length) { jo.mine = jo.mine.filter(f => !ap.has(normT(f))); notes.push(`같이 도는 반영이 바꾼 파일 ${byApply.length}개: ${byApply.slice(0, 8).join(', ')}`); } }
     if (jo.mine.length) { status = 'need-user'; outMine = jo.mine.length; notes.push(`허용 범위 밖 파일 변경 ${jo.mine.length}개: ${jo.mine.slice(0, 8).join(', ')}`); }
   } else notes.push(`조치 중 다른 작업이 바꾼 파일 ${df.outside.length}개(에이전트는 쓰기 도구를 쓰지 않음)`); }
@@ -520,6 +574,17 @@ async function claudeAction(inc, extra, manual, ro) { ro = ro || {}; // ro.wave 
     autoProp = autoPropOk(propId);
     const wn = autoProp.ok ? '자동 반영 순서 대기' : `승인 대기${autoProp.why ? ': ' + autoProp.why : ''}`;
     notes.push(a.id ? `개선안 등록 ${a.id}(${wn})` : `같은 개선안이 이미 있음 ${a.dup}(${a.status}${autoProp.ok ? ', 자동 반영 순서 대기' : ''})`);
+  }
+  // 개선안 20261212210900_SELF: 새 안 없이 dupOf 만 적은 결과는 끝나지 않은 그 안을 사건에 연결. 종전 = 연결이 비어 같은 원인을 다시 진단. 끝난 안, 없는 안은 연결하지 않음
+  const dupId = String(out.dupOf || '').trim();
+  if (!propId && /^\w+$/.test(dupId)) {
+    try {
+      const im = require('./orch-improve'); const dp = im.get(dupId);
+      if (dp && /^(pending|approved|applying|apply-failed)$/.test(String(dp.status || ''))) {
+        propId = dupId; autoProp = autoPropOk(propId); notes.push(`같은 개선안에 연결 ${dupId}(${dp.status})`);
+        dp.history = (dp.history || []).concat([{ at: nowLocal(), by: 'VMO', what: `사건 ${inc.id} 같은 원인` }]); im.save(dp);
+      }
+    } catch (ex) { errlog.note('orch-agent', 'dupOf', ex); }
   }
   // 개선안 20261130142048_INC: 사건 조치 결과의 followups 도 개선안으로 등록(종전 = 사건 파일 안에만 남음). 사건 상태, proposal 연결, 담당은 바꾸지 않음
   try { const fc = { id: inc.id }; require('./orch-batch').takeFollowups(out, fc, require('./orch-improve'), { incident: inc.id }); for (const h of fc.history || []) notes.push(h.what); } catch (ex) { errlog.note('orch-agent', 'followups', ex); }
@@ -904,4 +969,4 @@ function dispose() { started = false; disposed = true; if (needTimer) { clearInt
 
 /** 대기열 다시 보기(BATCH JOB 뒤로 미룬 R12 를 꺼냄). 바쁘거나 비었으면 아무것도 안 함 */
 function kick() { if (queue.length && (!busy || (held && !disposed))) setTimeout(drain, 50); } // 2026-12-10 반영이 자리를 잡은 동안에도 같이 조치할 사건을 다시 봄(parIncTry)
-module.exports = { sameIssueDone, stopScreensOf, stopWave, autoNeedUser, recDenied, kick, saveAnswer, aiLimit, limitNote, SKILL_NOTE, skillNote, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, setPaths, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, bgWaitEnd, BG_CONT_NOTE, buildPrompt, snapshot, diffAfter, otherChains, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, maybePrediag, prediagNote, prediagRunning: () => (prediagRun ? prediagRun.id : ''), say, gitDirty, loadCfg, ALLOWED_TOOLS, LEAN_USED, leanTools, yieldInc, OWN_BATCH_SIG, paths: () => P() };
+module.exports = { sameIssueDone, stopScreensOf, stopWave, autoNeedUser, recDenied, kick, saveAnswer, aiLimit, limitNote, SKILL_NOTE, skillNote, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, setPaths, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, bgWaitEnd, BG_CONT_NOTE, buildPrompt, snapshot, diffAfter, otherChains, otherTalks, historyRan, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, maybePrediag, prediagNote, prediagRunning: () => (prediagRun ? prediagRun.id : ''), say, gitDirty, loadCfg, ALLOWED_TOOLS, LEAN_USED, leanTools, yieldInc, OWN_BATCH_SIG, paths: () => P() };

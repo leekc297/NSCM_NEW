@@ -1,0 +1,11 @@
+// SPMS 공통 — 샘플 화면 좌측 패널 컨테이너 (SDM2010/2020/2030 각 패널의 .container/.panel 통합, 2026-09-09)
+//   width 340px = 고정 폭 (컬럼 수·폭과 무관 — 2026-11-04)
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  flex-shrink: 0;
+  min-height: 0;
+  gap: 8px;
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-03T22:41:06+09:00",
   "ms": 1796305266107,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "tools/harness/verify/ .py n건 원문 줄바꿈 lf crlf 로 바뀜",
   "title": "tools/Harness/verify/*.py 26건 원문 줄바꿈 LF → CRLF 로 바뀜",
   "evidence": "manifest.json 기록 eol LF, 22:17 원문 detect_format eol CRLF 26건(whole_dry.json)",
@@ -18,10 +18,204 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T17:55:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T18:00:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: pkg/SSP0046_PERF_CLOUD_20261214_V3), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1755"
+    },
+    {
+      "at": "2026-12-14T18:00:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14 18:06:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-14T18:10:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14 18:10:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261214181053_SELF"
+    },
+    {
+      "at": "2026-12-14T18:10:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. detect_format 26건: 반영 전 CRLF 24, LF 2 → 반영 뒤 CRLF 0, LF 26(2026-12-14 18:05:25 변경). python -u tools/Harness/verify/engine_selfcheck.py: 반영 전 '[selfcheck] PASS' 63.0초 → 반영 뒤 '[selfcheck] PASS' 45.2초(18:06:14 확인), 항목별 신규 실패 0, selftest JS 49개, PY 112개 실행(DB 필요 4개 미실행). 변환 때 파일마다 ast.dump 가 바꾸기 전과 같은지  · 변경 66개 파일 · 대상 목록 밖 변경 42개: Doc/verify/_engine_selfcheck.json, _artifacts/_diagnostics/SSP0026_PERF_20261214/01_log.py, _artifacts/_diagnostics/SSP0026_PERF_20261214/02_info.py, _artifacts/_diagnostics/SSP0026_PERF_20261214/05_measure.py, _artifacts/_diagnostics/SSP0026_PERF_20261214/PKG_SSP0026.BODY.ASIS.sql, _artifacts/_diagnostics/SSP0026_PERF_20261214/PKG_SSP0026.SPEC.ASIS.sql",
+      "log": ".vibe\\logs\\2026-12-14T18-00-43_claude_orch.log",
+      "sec": 365,
+      "costUsd": 1.3206166000000001,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/asis_live_doc.py",
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/checker_regress.py",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/dbq.py",
+        "tools/Harness/verify/display_sort_check.py",
+        "tools/Harness/verify/engine_audit.py",
+        "tools/Harness/verify/engine_gap_cluster.py",
+        "tools/Harness/verify/engine_gap_merge.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/llm_call.py",
+        "tools/Harness/verify/port_review.py",
+        "tools/Harness/verify/proof_backlog.py",
+        "tools/Harness/verify/repair_plan.py",
+        "tools/Harness/verify/row_probe.py",
+        "tools/Harness/verify/set_auto_improve_scope.py",
+        "tools/Harness/verify/set_llm_review.py",
+        "tools/Harness/verify/set_scope.py",
+        "tools/Harness/verify/set_vmo_rerun.py",
+        "tools/Harness/verify/snap_parallel.py",
+        "tools/Harness/verify/sp_dml_check.py",
+        "tools/Harness/verify/static_gate.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/Harness/verify/weaken_check.py",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/01_log.py",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/02_info.py",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/05_measure.py",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/PKG_SSP0026.BODY.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/PKG_SSP0026.SPEC.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/S.sql",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_C1214_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_C1214_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_C81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_C81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_D1130_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_D1130_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_D1214_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_D1214_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_M1_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_M1_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_M2_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_M2_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_M3_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_M3_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_OPEN_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_OPEN_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1123_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1123_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1130_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1130_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1201L_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1201L_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1214L_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1214L_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1214_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1214_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1Y_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P1Y_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P81_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P81_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P82_RC1.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/out/ASIS_P82_RC2.tsv",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/prev.sql",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/run/asis.txt",
+        "_artifacts/_diagnostics/SSP0026_PERF_20261214/run_sp.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203123303_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797238512689,
+  "autoFp": "1f1d0a2b30",
+  "applyStartMs": 1797238843052,
+  "aiEndMs": 1797239208168,
+  "verifyJudge": {
+    "at": "2026-12-14T18:06:52+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261214_self1755",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797239452234,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "tools/Harness/vibe_merge.py 의 detect_format 으로 whole_dry.json 의 eol LF → CRLF 26건을 잼. 반영 전 'total 26 {CRLF: 24, LF: 2}' → 반영 뒤 'total 26 {LF: 26}'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "제안 때 CRLF 26건, 반영 직전 CRLF 24건(ledger_diff.py, set_harness_flag.py 는 이미 LF) → 반영 뒤 CRLF 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asis_live_doc.py",
+      "tools/Harness/verify/backlog_types.py",
+      "tools/Harness/verify/checker_regress.py",
+      "tools/Harness/verify/chkspeed_scan.py",
+      "tools/Harness/verify/dbq.py",
+      "tools/Harness/verify/display_sort_check.py",
+      "tools/Harness/verify/engine_audit.py",
+      "tools/Harness/verify/engine_gap_cluster.py",
+      "tools/Harness/verify/engine_gap_merge.py",
+      "tools/Harness/verify/improve_discover.py",
+      "tools/Harness/verify/llm_call.py",
+      "tools/Harness/verify/port_review.py",
+      "tools/Harness/verify/proof_backlog.py",
+      "tools/Harness/verify/repair_plan.py",
+      "tools/Harness/verify/row_probe.py",
+      "tools/Harness/verify/set_auto_improve_scope.py",
+      "tools/Harness/verify/set_llm_review.py",
+      "tools/Harness/verify/set_scope.py",
+      "tools/Harness/verify/set_vmo_rerun.py",
+      "tools/Harness/verify/snap_parallel.py",
+      "tools/Harness/verify/sp_dml_check.py",
+      "tools/Harness/verify/static_gate.py",
+      "tools/Harness/verify/toolhealth_scan.py",
+      "tools/Harness/verify/weaken_check.py"
+    ],
+    "verify_result": "detect_format 26건: 반영 전 CRLF 24, LF 2 → 반영 뒤 CRLF 0, LF 26(2026-12-14 18:05:25 변경). python -u tools/Harness/verify/engine_selfcheck.py: 반영 전 '[selfcheck] PASS' 63.0초 → 반영 뒤 '[selfcheck] PASS' 45.2초(18:06:14 확인), 항목별 신규 실패 0, selftest JS 49개, PY 112개 실행(DB 필요 4개 미실행). 변환 때 파일마다 ast.dump 가 바꾸기 전과 같은지 확인함",
+    "note": "원인: 세션 a02a1add 가 2026-12-03 11:59:27 에 git checkout HEAD --pathspec-from-file 을 실행했고 core.autocrlf=true 라 작업 파일이 CRLF 로 써짐. 11:59:29~30 수정 시각의 tools 파일 101개가 전부 CRLF. 26건 중 12건이 이 시각 그대로이고 14건은 뒤에 다시 저장돼 파일별 원인은 미확인. before_after 의 '사본 다시 맞춤'은 하지 않음: Doc/vm_multi_project/p3 가 targets 밖이고 대기 개선안 20261203201717_SELF 가 같은 사본과 manifest.json 을 다시 만듦. 그 안 반영 전까지 26건 사본과 manifest sha256 이 원문과 다름(반영 전 14건). 엔진 수정 잠금 파일은 없었음. CheckList 실행 중 여부는 프로세스 조회가 권한에 막혀 미확인.",
+    "followups": [
+      {
+        "title": "git 이 tools/Harness/verify/*.py 를 다시 쓸 때 CRLF 로 바뀌지 않게 .gitattributes 추가",
+        "evidence": "git config --get core.autocrlf = true, .gitattributes 없음. 세션 a02a1add 의 2026-12-03 11:59:27 git checkout 뒤 tools 파일 101개가 CRLF. 2026-12-14 git diff 경고: 'LF will be replaced by CRLF the next time Git touches it'",
+        "targets": [
+          ".gitattributes"
+        ],
+        "newFiles": [
+          ".gitattributes"
+        ],
+        "deletes": [],
+        "before_after": ".gitattributes 없음 → 'tools/Harness/verify/*.py text eol=lf' 1줄. 작업 폴더에 이미 있는 CRLF 원문은 이 안으로 바뀌지 않음",
+        "verify": "git check-attr eol -- tools/Harness/verify/dbq.py: 반영 전 미측정 → 반영 뒤 'eol: lf'",
+        "rollback": ".gitattributes 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203224106_SELF"
 }

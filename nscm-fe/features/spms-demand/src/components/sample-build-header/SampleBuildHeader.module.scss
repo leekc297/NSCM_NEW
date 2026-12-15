@@ -1,0 +1,176 @@
+// SPMS 공통 — 샘플 빌드 헤더 4행 표 (SDM2020 RequestPlantPanel 에서 승격, 2026-09-08)
+
+.fieldTable {
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  min-height: 30px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+.label {
+  width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: var(--table-header-bg, #f5f6f8);
+  font-size: 12px;
+}
+.btn {
+  width: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.users {
+  width: 173px;
+  height: 30px;
+  padding-top: 5px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  font-size: 12px;
+}
+.users2 {
+  width: 173px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  font-size: 12px;
+}
+
+.value {
+  flex: 1;
+  // min-width:0 — flex 기본 min-width:auto 면 편집 위젯(드롭다운 3개·textarea)의 내용 최소 폭만큼 칸이 커져
+  //   표 밖으로 삐져나간다 (패널 폭이 그리드에 맞춰 좁아진 뒤 재현, 2026-09-09). 칸은 제 몫만 갖고 위젯이 줄어든다.
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+
+  // 빌드 차수 B | 2 | - | 1 칸 구분선
+  & + & {
+    border-left: 1px solid var(--border-color, #e0e0e0);
+  }
+}
+
+// 특이사항 조회 칸 — 높이 고정, 넘치면 세로 스크롤 (신규 모드는 textarea rows=3, 기존 빌드 수정은 .noteEditCell 이 같은 역할)
+//   span 의 margin:auto 가 짧은 글은 가운데에 두고, 넘칠 때는 위에서부터 스크롤되게 한다
+//   (align-items:center 그대로 넘치면 윗부분이 잘려 스크롤로도 못 본다).
+.noteCell {
+  height: 64px;
+  overflow-y: auto;
+
+  > span {
+    margin: auto;
+  }
+}
+
+// 편집 위젯이 들어가는 값 칸 — 가운데 정렬을 풀고 자식이 셀 폭을 꽉 채우게 한다
+//   (조회 텍스트는 가운데, 입력 위젯은 꽉 차게 — 2026-09-08 특이사항 textarea 가 좁게 뜨던 건)
+//   위젯 자체 폭은 `fullWidth` prop 이 잡고, 여기서는 셀 여백만 최소로 준다.
+.editorCell {
+  justify-content: stretch;
+  padding: 2px;
+  overflow: hidden;
+
+  > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  // InputField 내부 래퍼가 제 기본 폭을 갖는 경우까지 눌러 준다 (좌우 여백 사고 방지)
+  textarea,
+  input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+// 기존 빌드 특이사항 수정 칸 — SDM2050 결재의뢰 내용칸과 같은 모양: 편집색 표준(foundation $wj-editable-cell)
+//   셀을 textarea 가 여백 없이 꽉 채운다. 높이는 조회 칸(.noteCell)과 같다.
+.noteEditCell {
+  height: 64px;
+  align-items: stretch;
+  padding: 0;
+  background-color: #fff8cd;
+}
+
+.noteInput {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 0;
+  background-color: transparent;
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-wrap;
+  resize: none;
+}
+
+// 편집 모드(신규 빌드 등록) — 빌드 차수 드롭다운 3개 + 구분자 (SDM2010 SampleBuildPanel 승계)
+.seqEditors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+// 빌드 차수 드롭다운 — CustomDropdown 루트 래퍼가 display:contents 라 `.seqEditors > *` 가 안 닿는다.
+//   className 으로 DropdownField 본체에 직접 준다: 3개가 남은 폭을 균등 분할(flex-basis 0)하고
+//   공용 .customDropdown 의 width:100% / MUI input 의 min-width 가 칸을 넘기지 못하게 0 으로.
+.seqEditor {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+
+  input {
+    min-width: 0;
+  }
+}
+
+.separator {
+  flex-shrink: 0;
+}
+.subRow{
+  padding-top: 10px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+  background: var(--table-header-bg, #f5f6f8);
+}
+
+.subLabel {
+  width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: var(--table-header-bg, #f5f6f8);
+  font-size: 12px;
+}

@@ -1,8 +1,8 @@
 {
- "at": "2026-12-14 15:37:45",
+ "at": "2026-12-14 18:10:52",
  "mode": "full",
- "seconds": 48.3,
- "fingerprint": "846bfa75b7b68baf5f1a05135c36ffc57665d0d0",
+ "seconds": 50.6,
+ "fingerprint": "7c61e09cc34674da1e1d4af68c517c24954c46ab",
  "result": "PASS",
  "counts": {
   "PY_COMPILE": {
@@ -73,9 +73,9 @@
    "toolhealth_scan.py"
   ],
   "gen_smoke": {
-   "at": "2026-12-14 15:37:45",
+   "at": "2026-12-14 18:10:52",
    "result": "PASS",
-   "seconds": 2.4
+   "seconds": 3.8
   }
  },
  "sizes": {
@@ -89,5 +89,5 @@
   "tools/E2E/lib/nscm.ts": 114353,
   "tools/E2E/lib/probe.ts": 56707
  },
- "full_pass_fingerprint": "846bfa75b7b68baf5f1a05135c36ffc57665d0d0"
+ "full_pass_fingerprint": "7c61e09cc34674da1e1d4af68c517c24954c46ab"
 }

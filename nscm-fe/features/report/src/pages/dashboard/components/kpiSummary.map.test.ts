@@ -23,9 +23,24 @@ describe('mapKpi', () => {
       accent: 'blue',
       deltaValue: '—',
       deltaDir: 'none',
+      subValue: '',
     });
     expect(cards[1].accent).toBe('green');
     expect(cards[1].deltaValue).toBe('+2.1억원 (▲ 7.9%)');
+  });
+
+  test('정확도 카드는 SP SUB_VALUE(보증 · 일반)를 싣는다', () => {
+    const [card] = mapKpi([
+      {
+        KPI_KEY: 'mape',
+        KPI_VALUE: '92.6',
+        UNIT: '%',
+        DELTA_VALUE: null,
+        DELTA_DIR: 'none',
+        SUB_VALUE: '보증 84.3% · 일반 89.3%',
+      },
+    ]);
+    expect(card).toMatchObject({ key: 'mape', value: '92.6', subValue: '보증 84.3%  일반 89.3%' });
   });
 
   test('미지 KPI_KEY 는 건너뛴다(FE 메타 없음)', () => {

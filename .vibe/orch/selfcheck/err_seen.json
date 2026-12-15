@@ -51,5 +51,7 @@
  "orch-improve.restoreSkipped | N_REVIEW 되돌리지 않은 파일 tools/VibeManager/test/t_orch_usercheck.js(반영 뒤 다른 쪽이 고침)": "2026-12-14T01:40:49+09:00",
  "orch-improve.restore | N_REVIEW orch-selfcheck.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_N_N / orch-improve.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/orch": "2026-12-14T01:40:49+09:00",
  "orch-selfcheck.engine S9 | 엔진 멈춤": "2026-12-14T10:56:57+09:00",
- "orch-improve.restore | N_SELF workbench.js 복원 실패: UNKNOWN: unknown error, copyfile '<path>' -> '<path>'": "2026-12-14T13:32:23+09:00"
+ "orch-improve.restore | N_SELF workbench.js 복원 실패: UNKNOWN: unknown error, copyfile '<path>' -> '<path>'": "2026-12-14T13:32:23+09:00",
+ "orch-slow.writeSt | UNKNOWN: unknown error, open '<path>'": "2026-12-14T17:31:39+09:00",
+ "orch-selfcheck.engine S1 | 엔진 멈춤": "2026-12-14T20:17:47+09:00"
 }

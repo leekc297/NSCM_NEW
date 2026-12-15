@@ -3,7 +3,7 @@
   "at": "2026-12-12T21:56:25+09:00",
   "ms": 1797080185326,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "flakyrecheck 다시 돌린 문장 미사용 실행마다 바뀌는 값 새 실패 오판",
   "title": "게이트 비교에서 실행마다 바뀌는 값은 같은 코드로 두 번 돌린 실패 문장의 차이로 찾아 빼고, 반영 전부터 있던 실패를 새 실패로 세지 않음",
   "evidence": "orch-improve.js:551-578 gateKey, gateSame, gateNewBad, :620-640 flakyRecheck(rr.failed 만 사용), orch-selfcheck.js:181-190 rerunTests(keyText 반환). 20261210133356_INC 21:05:57, 20261210192343_SELF 21:25:25, 20261203201151_SELF, 20261210082158_SELF 이력. 대기 안 20261212210900_SELF (2)는 개선안 번호 한 종류만 뺌. 그 안이 먼저 들어가도 시각, 프로세스 번호, 임시 폴더 이름처럼 다른 값은 남으므로 일부만 겹침. 20261212152828_SELF 는 200자 잘림을 다룸 · 진단 사다리 묶음 L3|usercheck|U21",
@@ -200,6 +200,39 @@
       "by": "VMO",
       "what": "진단 사다리 묶음 L3|edits|orch-improve.js 같은 원인: 게이트 비교에서 실행마다 바뀌는 값은 같은 코드로 두 번 돌린 실패 문장의 차이로 찾아 빼고, 반영 전부터 있던 실패를 새 실패로 세지 않음",
       "evidence": "12-14 11:27 사용자 지시 수정(N87)이 개선안 번호, 사건 번호, 시각을 가리고 FAIL 건수 증가를 새 실패로 셈(orch-improve.js:616, :630~631). 이 안의 사례로 적힌 번호 차이 되돌림은 그 수정으로 풀림. 프로세스 번호, 임시 폴더 이름, 확인 이름 안의 건수는 아직 가리지 않음. 반영 때 주의: runVals, gateOld 를 지우지 않고 그 뒤에 sameByRerun 을 더함. FAIL 건수 조건은 gateOld 에 이미 있으므로 다시 만들지 않음. 수정 뒤 새 되돌림 사례는 미확인. 진단 사다리 묶음 L3|edits|orch-improve.js"
+    },
+    {
+      "at": "2026-12-15T00:26:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T00:27:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9188, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 00:25:46), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0026"
+    },
+    {
+      "at": "2026-12-15T00:27:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T00:34:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9200, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-15T00:34:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 8건. 반영 전 → 반영 뒤. t_orch_gatekey.js: PASS 26, 'ALL PASS' → PASS 36, 'ALL PASS'. t_gate_flaky_rerun.js: 'ALL PASS' → 새 사례 2개 포함 'ALL PASS', 이력 문구 '반영 전부터 있던 같은 실패 1건 제외(실행마다 바뀌는 값 pid=15332)'. node --check orch-improve.js 오류 없음. doc_style.py: 위반 0 → 'orch-improve.js | 문장 324 | 위반 0'(2026-12-15 00:28:30).  · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-15T00-27-05_claude_orch.log",
+      "sec": 272,
+      "costUsd": 1.017703,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_gate_flaky_rerun.js",
+        "tools/VibeManager/test/t_orch_gatekey.js"
+      ]
     }
   ],
   "plain": {
@@ -298,5 +331,89 @@
   ],
   "autoWaitMs": 1797219856298,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797262007152,
+  "autoFp": "69f09c739a",
+  "applyStartMs": 1797262025460,
+  "aiEndMs": 1797262297431,
+  "verifyJudge": {
+    "at": "2026-12-15T00:31:41+09:00",
+    "verified": true,
+    "text": "실행 통과 8건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9200, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self0026",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797262474202,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_gatekey.js tools/VibeManager: 반영 전 확인 26개 ALL PASS → 반영 뒤 36개 ALL PASS(새 확인 10개, 27~36)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "PASS 27 개선안 번호만 다른 3개(안 잘림) = 같은 실패. 자료는 시험 파일에 있던 12-14 t_orch_agent.js 되돌림 기록 문장"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "PASS 28 프로세스 번호, 임시 폴더 번호만 다른 3개 = 같은 실패. 같은 자료를 gateNewBad 만으로 비교하면 새 실패 1건"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "PASS 29 FAIL 건수 3 → 4 = 새 실패"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "PASS 30 실패 이름이 다름 = 새 실패"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "PASS 31 a 와 b 는 같고 pre 만 숫자가 다름 = 새 실패"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "PASS 32 300자에서 잘린 개선안 번호 문장 = 같은 실패. PASS 33 잘리는 자리 130곳도 같은 실패"
+      },
+      {
+        "n": 8,
+        "result": "pass",
+        "note": "잘린 문장이 ① 과 같은 결과(PASS 32). node tools/VibeManager/test/t_gate_flaky_rerun.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 새 사례 2개 포함 ALL PASS. 반영 전부터 있던 같은 실패 = newBad 0건과 이력 문구, 반영 전 통과하던 시험의 실패 = newBad 1건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_gatekey.js",
+      "tools/VibeManager/test/t_gate_flaky_rerun.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. t_orch_gatekey.js: PASS 26, 'ALL PASS' → PASS 36, 'ALL PASS'. t_gate_flaky_rerun.js: 'ALL PASS' → 새 사례 2개 포함 'ALL PASS', 이력 문구 '반영 전부터 있던 같은 실패 1건 제외(실행마다 바뀌는 값 pid=15332)'. node --check orch-improve.js 오류 없음. doc_style.py: 위반 0 → 'orch-improve.js | 문장 324 | 위반 0'(2026-12-15 00:28:30). run_all.js(00:31:15 끝): 'SOME FAIL 파일 309/310 PASS 9200 FAIL 2', 실패 파일은 반영 전부터 어긋난 t_packs.js 1개. 로그 .vibe/logs/run_all_20261212215625_SELF.log",
+    "note": "개선안에는 gatekey 확인이 18개로 적혀 있으나 반영 전 실측은 26개임. 12-14 변경(개선안 번호, 사건 번호, 시각 치환)이 먼저 들어가 있었고, 이번 반영은 gateKey 가 모르는 값을 처리하는 남은 부분임. 게이트 전체를 다시 돌리는 경로는 (3)의 범위가 rr 분기라 종전 그대로 둠. 숫자가 아닌 무작위 영문자가 바뀌는 값은 (1)의 조건에 따라 새 실패로 남음. 대상 목록의 나머지 시험 파일은 고치지 않음. verify 에 없는 run_all.js 를 1회 추가 실행함.",
+    "followups": []
+  },
+  "snap": "prop_20261212215625_SELF"
 }

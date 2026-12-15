@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T14:17:27+09:00",
+  "end": "2026-12-15T14:19:37+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "실행 시 오류 발생합니다. \n\nOK      실행 계정 SCM_MGR · CURRENT_SCHEMA SCM_MGR · 권한 CREATE PROCEDURE\n\n\nPL/SQL 프로시저가 성공적으로 완료되었습니다.\n\n> SKIP  PACKAGE PKG_SCP0098 — 변경 없음 · 클라우드 원문 = 사내\n\n\nPL/SQL 프로시저가 성공적으로 완료되었습니다.\n\nDECLARE\n*\n오류 발생 행: 1:\nORA-20012: 중단 — PACKAGE BODY PKG_SCP0098 조립 결과가 사내 원문과 다름 → 전체 메뉴 패키지 사용. 원문 무변경\nORA-06512:  334행\n\nhttps://docs.oracle.com/error-help/db/ora-20012/\n\n\nMore Details :\nhttps://docs.oracle.com/error-help/db/ora-20012/\nhttps://docs.oracle.com/error-help/db/ora-06512/\n\nOBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS  LAST_DDL           \n-------------------------------------------------------------------------------------------------------------------------------- ----------------------- ------- -------------------\nPKG_SCP0098                                                                                                                      PACKAGE                 VALID   2026-12-09 17:28:38\nPKG_SCP0098                                                                                                                      PACKAGE BODY            VALID   2026-12-09 17:28:53\n\n선택된 행 없음\n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T14-17-27_claude_wb3.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -2,7 +2,7 @@ import dayjs from '@foundation/dayjs';
 
 import { buildBulkActionPayload, buildBulkSavePayload } from '../../lib/bulk-save';
 
-import type { ProjectRow } from './project-registration.types';
+import type { MyProjectRow, ProjectRow } from './project-registration.types';
 
 const PROJECT_SAVE_KEYS = [
   'CRUD_TYPE',
@@ -63,16 +63,59 @@ export const buildProjectActionPayload = (rows: ProjectRow[]): ProjectRow[] =>
 //   (EditTracker 마킹), 미편집 기존 행은 마킹 없음(빈값 → ' ' 센티널).
 export const buildProjectRequestPayload = buildProjectSavePayload;
 
+// 변경요청(SDM1020 에서 이관, TAB2 나의 프로젝트 현황) — PKG_SDM1020.P_SDM1020_BTN_REQ_PJT_REG IN 13키
+//   (sesUserId BE주입 제외). PROC_M COL_NM 이 camelCase 라 SDM1020 과 동일하게 본문 최상위 키로 보낸다
+//   ({ data: [...] } 아님). 값은 SAVE 13종과 같은 행 컬럼 — N행을 '^' 벌크 1건으로 접는 규칙
+//   (빈 값 ' ' 센티널, SOP_DATE 'YYYY-MM-DD HH:mm:ss')은 lib/bulk-save 그대로 (SDM1020 toBulkReqPayload 동일).
+const MOD_REQUEST_COLUMN_BY_PARAM = {
+  activeFlag: 'CRUD_TYPE',
+  dpjtKey: 'DPJT_KEY',
+  dpjtCode: 'DPJT_CODE',
+  dpjtSeq: 'DPJT_SEQ',
+  divisionId: 'DIVISION_ID',
+  dpjtClass: 'DPJT_CLASS',
+  endCustomer: 'END_CUSTOMER',
+  dpjtName: 'DPJT_NAME',
+  cellType: 'CELL_TYPE',
+  stackMethod: 'STACK_METHOD',
+  bizType: 'BIZ_TYPE',
+  sopDate: 'SOP_DATE',
+  sopPlantId: 'SOP_PLANT_ID',
+} as const;
+
+export const buildMyProjectModRequestPayload = (rows: MyProjectRow[]): Record<string, string> => {
+  const [bulk] = buildBulkSavePayload(rows, PROJECT_SAVE_KEYS, ['SOP_DATE']);
+  return Object.fromEntries(
+    Object.entries(MOD_REQUEST_COLUMN_BY_PARAM).map(([param, column]) => [
+      param,
+      String(bulk[column] ?? ''),
+    ])
+  );
+};
+
 // useCheckbox 그리드에서 체크된 row 를 모은다 — SDM 공통(lib/grid) 재노출 (기존 import 경로 유지)
 export { collectCheckedRows } from '../../lib/grid';
+
+// 'YYYYMMDD' 8자리는 dayjs 가 그대로 못 읽어 'YYYY-MM-DD' 로 펼친다
+const parseGridDate = (value: string | number | Date) =>
+  dayjs(
+    typeof value === 'string' && /^\d{8}$/.test(value)
+      ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`
+      : value
+  );
 
 export const formatSopDate = (value: WijmoPrimitive | undefined): string => {
   if (value == null || value === '') return '';
   if (typeof value === 'boolean') return String(value);
-  const normalized =
-    typeof value === 'string' && /^\d{8}$/.test(value)
-      ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`
-      : value;
-  const parsed = dayjs(normalized);
+  const parsed = parseGridDate(value);
   return parsed.isValid() ? parsed.format('YYYY.MM.DD') : String(value);
+};
+
+// TAB2 등록 완료일이 1주일 이내(오늘 포함 7일, 일 단위)인지 — 행 배경 강조 판정
+export const isRecentRegComplete = (value: string | undefined, today = dayjs()): boolean => {
+  if (!value) return false;
+  const parsed = parseGridDate(value);
+  if (!parsed.isValid()) return false;
+  const days = today.startOf('day').diff(parsed.startOf('day'), 'day');
+  return days >= 0 && days < 7;
 };

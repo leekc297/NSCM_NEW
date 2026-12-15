@@ -1,0 +1,90 @@
+// SDM3010 Sample Ship. Approval — 설계서 레이아웃 시트
+//   [Tree 고정폭] | [ProcessFlow 상단 / 세로 스크롤 1개에 [1.]~[5.]]  (SDM2050/2060 골격 승계)
+
+.content {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+// 우측 스크롤 1개 — [1.]~[5.] = lges Accordion 5개 (영역 구분선은 Accordion 테두리가 그린다)
+.scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+// [1.]/[2.] 그리드 래퍼 — min-height = 기본 높이, 행이 많으면 세로 스크롤 없이 데이터 수만큼 늘어난다.
+//   공용 DataGrid 의 FlexGrid 인라인 style(height:100% / flex:1 1 0% / min-height:0)이 높이 미정 column flex 안에서는
+//   내용 높이로 잡히고 flex-grow 로 min-height 까지 채운다 (wijmo 하네스 실측 2026-10-27 — 20행 전부 렌더, 그리드 세로 스크롤 없음)
+
+// [1.] 출하품의 목록 — 기본 목업 4행 높이
+.listGrid {
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  flex-shrink: 0;
+}
+
+// [2.] 품의대상 — 기본 200px, 관리 No. 행 수만큼 늘어난다 (2단 헤더)
+.targetGrid {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  flex-shrink: 0;
+}
+
+// [4.]와 [5.] 사이 띠 — 우측 [입력정보저장] 버튼 (SDM2050 .saveBar 와 같은 모양).
+//   border-bottom 을 주면 [5.] 상단 선과 겹쳐 두 줄 두께가 된다.
+.saveBar {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 8px 8px 8px 0;
+  border-top: 1px solid var(--border-color, #e0e0e0);
+}
+
+// 하단 버튼 묶음 — 우측 정렬 (목업)
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 4px 0 8px;
+}
+
+// [3.] 샘플 요청정보 하단 출하 정보 그리드 — 상단 고정표와 간격, 관리 No. 행 수만큼 늘어난다 (2단 헤더)
+.shipGrid {
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.pbox {
+  position: relative;
+  top:55px;
+  float: right;
+  margin-left: auto; 
+  margin-right: 0;
+  padding-right:10px;
+}
+.box {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}

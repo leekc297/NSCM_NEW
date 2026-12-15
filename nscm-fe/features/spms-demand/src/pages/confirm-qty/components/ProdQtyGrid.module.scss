@@ -1,0 +1,28 @@
+// SDM2040 [2.] 빌드 생산 총량 그리드 — 설계서 GRID RIGHT 시트
+
+.grid {
+  width: 100%;
+  height: 100%;
+
+  :global {
+    .wj-colheaders .wj-cell {
+      line-height: 14px;
+      padding: 1px 4px;
+      font-size: 11px;
+    }
+  }
+}
+
+// 구분 영역 고정 배경 — ROW_COLOR 구간색보다 우선한다
+.gubunCell {
+  background-color: #F0FAFF !important;
+}
+
+.lineCell {
+  background-color: #CCCCCC !important;
+}
+
+// ROW_COLOR 구간 배경 (배치수 행) — 색 값은 셀 인라인 CSS 변수로 들어온다
+.rangeColor {
+  background-color: var(--qty-row-color);
+}

@@ -39,16 +39,20 @@ export const ProjectListForm = ({ onSearch, onDivisionChange }: ProjectListFormP
   const set = useProjectListStore(s => s.setSearchCondition);
   const openSearchArea = useProjectListStore(s => s.openSearchArea);
 
-  const [divisions] = useTabComboQueries({ filters: ['MyDivision'] });
+  const [divisions] = useTabComboQueries({ filters: ['SpmsMyDivisionFilter'] });
   // ⭐ 고객 콤보 — division 종속(CF-02). BE makeComboQuery 는 raw 치환이라 **따옴표 포함 전달** 계약
   //   (미따옴표 = 식별자 해석 ORA 오류. division 변경 = 쿼리키 변경 = 자동 재적재).
   //   EndCustomerByDivision 은 @sesUserId 주입 필요 콤보 — 단건 `/admin/combo` 경로(useTabComboQueries)
   //   가 세션 주입 (combo-muti 비대칭 주의 계보)
   const [endCustomers] = useTabComboQueries({
-    filters: [{ comboId: 'EndCustomerByDivision', divisionId: `'${sc.divisionId}'` }],
+    filters: [{ comboId: 'SpmsEndCustomerByDivision', divisionId: `'${sc.divisionId}'` }],
   });
-  const [authTypes, regStatuses] = useTabLookupQueries({
-    filters: [{ lookupType: LOOKUP.AUTH_TYPE }, { lookupType: LOOKUP.REG_STATUS }],
+  const [authTypes, regStatuses, disableds] = useTabLookupQueries({
+    filters: [
+      { lookupType: LOOKUP.AUTH_TYPE },
+      { lookupType: LOOKUP.REG_STATUS },
+      { lookupType: LOOKUP.DISABLED },
+    ],
   });
 
   const divisionOptions = useMemo(
@@ -69,7 +73,7 @@ export const ProjectListForm = ({ onSearch, onDivisionChange }: ProjectListFormP
           <Grid size={3}>
             <FormItem
               className={commonStyles.formItem}
-              label={t('LBL00001', '_Div.')}
+              label={t('LBL01232', '_사업부')}
               labelAlign='right'
               required
               render={() => (
@@ -148,7 +152,7 @@ export const ProjectListForm = ({ onSearch, onDivisionChange }: ProjectListFormP
 
           {/* Row2 — 등록 완료일* (yyyymmdd. 기본값 = M-1~Today, 페이지 레벨 주입.
               필수 — 빈 값/역전 = MSG00108 (P-10, validate 차단)) */}
-          <Grid size={6}>
+          <Grid size={3}>
             <FormItem
               className={`${commonStyles.formItem} ${styles.keepWordsFormItem}`}
               label={t('LBL00857', '_Reg Complete Date')}
@@ -186,6 +190,23 @@ export const ProjectListForm = ({ onSearch, onDivisionChange }: ProjectListFormP
                     />
                   </div>
                 </div>
+              )}
+            />
+          </Grid>
+          <Grid size={3}>
+            <FormItem
+              className={`${commonStyles.formItem} ${styles.keepWordsFormItem}`}
+              label={t('LBL01236', '_활성여부')}
+              labelAlign='right'
+              render={() => (
+                <CustomDropdown
+                  allOption
+                  useClearIcon
+                  limitTags={1}
+                  value={sc.disabled}
+                  options={toOptions(disableds as never)}
+                  onChange={(_, options) => set({ disabled: String(options ?? 'ALL') || 'ALL' })}
+                />
               )}
             />
           </Grid>

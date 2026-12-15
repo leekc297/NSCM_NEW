@@ -1,5 +1,5 @@
 import type { FlexGrid as FlexGridType, FormatItemEventArgs } from '@mescius/wijmo.grid';
-import { CellType, Column } from '@mescius/wijmo.grid';
+import { CellType } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import {
   memo,
@@ -20,9 +20,11 @@ import { colorTypeColumnOf, TagLayer, type TagLayerHandle } from '../../../compo
 import { attachComboCascadeAutoFill } from '../../../lib/comboCascadeAutoFill';
 import {
   DataGrid,
+  keepDateFilterDisplay,
   keepDivisionCodeDisplay,
   keepServerComboOrder,
   restoreMultiRangeSelection,
+  renderCheckboxCell,
 } from '../../../lib/grid';
 import {
   LINK_SEALED,
@@ -34,12 +36,7 @@ import {
   TAG_SOURCE,
 } from '../project-list.constants';
 import type { MainRow, ReqCheckOrigin } from '../project-list.types';
-import {
-  canOpenAuthMgmt,
-  canReqAuth,
-  isCellEditable,
-  isReqCheckToggleable,
-} from '../utils/project-list.editLock';
+import { canOpenAuthMgmt, canReqAuth, isReqCheckToggleable } from '../utils/project-list.editLock';
 import { toDisplayDate } from '../utils/project-list.validate';
 import { toText } from '../utils/project-list.value';
 
@@ -63,7 +60,6 @@ const quoteCombo = (value?: string): string => `'${value && value.trim() !== '' 
 //     클릭 토글 + 상호배타 (P-05). 편집기 경유 금지(beginningEdit cancel) — EditTracker 'M' 오염 방지.
 //     토글 최초 1회 서버 원본을 reqCheckOriginsRef 에 기록 (P-12 취소 경로 판정).
 //   - DATE 원형 커서 컬럼(SOP_DATE/REG_COMP_DATE — FPDateText 메타) : 'YYYY.MM.DD' 표시.
-//   - 체크박스 선택(useCheckbox) = 등록요청 대상 수집(row.isSelected).
 
 interface Props {
   rows: MainRow[];
@@ -111,67 +107,32 @@ export const ProjectListGrid = memo(function ProjectListGrid({
   colMetaRef.current = new Map(visibleColumns.map(c => [c.colNm, c]));
 
   const [gridControl, setGridControl] = useState<FlexGridType<MainRow> | null>(null);
-  const handleGridInitialized = useCallback((grid: FlexGridType) => {
-    restoreMultiRangeSelection(grid);
-    // 행 필터(ATTRIBUTE2) 콤보는 그 행으로 좁힌 서버 순서로 복원 (사업부 중복 NAME 섞임 방지)
-    keepServerComboOrder(grid, binding => colMetaRef.current.get(binding)?.attribute2);
-    keepDivisionCodeDisplay(grid);
-    setGridControl(grid as FlexGridType<MainRow>);
-  }, []);
+  const handleGridInitialized = useCallback(
+    (grid: FlexGridType) => {
+      restoreMultiRangeSelection(grid);
+      // 행 필터(ATTRIBUTE2) 콤보는 그 행으로 좁힌 서버 순서로 복원 (사업부 중복 NAME 섞임 방지)
+      keepServerComboOrder(grid, binding => colMetaRef.current.get(binding)?.attribute2);
+      keepDivisionCodeDisplay(grid);
+      // DATE 원형(FPDate* 메타) 컬럼 값 필터 목록도 셀 표시와 같은 'YYYY.MM.DD' (시분초 원문 노출 방지)
+      keepDateFilterDisplay(gridFilterRef?.current, binding =>
+        toText(colMetaRef.current.get(binding)?.cellCtrlObjTpCd).startsWith('FPDate')
+      );
+      setGridControl(grid as FlexGridType<MainRow>);
+    },
+    [gridFilterRef]
+  );
 
   // ===== Grid 콤보 — 공용 DataGrid 가 admin 메타로 생성 (Column param2 = ATTRIBUTE2 계약).
   //   @divisionId 토큰 콤보 해소용 comboParams 만 전달한다 (BE makeComboQuery raw 치환
   //   — 토큰 없는 콤보는 여분 파라미터 무시. CELL_TYPE 좁힘은 ATTRIBUTE2 행 필터 담당) =====
   const comboParams = useMemo(() => ({ divisionId: quoteCombo(divisionId) }), [divisionId]);
 
-  // ⭐ 메타 ref 미러 — 핸들러가 effect 안에서 등록되므로 최신 메타를 ref 로 본다
-  const inputTpRef = useRef<Map<string, string | undefined>>(new Map());
-  inputTpRef.current = new Map(
-    visibleColumns.map(c => [c.colNm, c.inputTpCd as string | undefined])
-  );
-
-  const formatRowHeader = useCallback(
-    (grid: FlexGridType<MainRow>, event: FormatItemEventArgs) => {
-      if (event.panel.cellType === CellType.RowHeader && event.col === 1) {
-        delete event.cell.dataset.status;
-        event.cell.textContent = String(event.row + 1);
-      } else if (event.panel.cellType === CellType.RowHeader && event.col === 2) {
-        delete event.cell.dataset.status;
-        event.cell.textContent = '';
-        const row = grid.rows[event.row]?.dataItem as MainRow | undefined;
-        if (row?.CRUD_TYPE) event.cell.dataset.status = String(row.CRUD_TYPE);
-      } else if (event.panel.cellType === CellType.TopLeft && event.col === 1) {
-        event.cell.textContent = t('LBL00674', '_No');
-        event.cell.style.textAlign = 'center';
-      }
-    },
-    [t]
-  );
-
-  const handleLoadedRows = useCallback(
-    (grid: FlexGridType<MainRow>) => {
-      // loadedRows가 DataGrid initialized 완료 전에 올 수 있어 Selector/상태 컬럼 생성 뒤로 미룬다.
-      globalThis.queueMicrotask(() => {
-        if (!grid.hostElement.isConnected || grid.rowHeaders.columns.length < 2) return;
-        if (grid.rowHeaders.columns.length === 2) {
-          grid.rowHeaders.columns.insert(1, new Column({ align: 'center', width: 40 }));
-        }
-        grid.rowHeaders.columns[1].width = 40;
-        grid.rowHeaders.columns[2].width = 24;
-        grid.formatItem.removeHandler(formatRowHeader);
-        grid.formatItem.addHandler(formatRowHeader);
-        grid.invalidate(true);
-      });
-    },
-    [formatRowHeader]
-  );
-
   // ===== grid 핸들러 =====
   useEffect(() => {
     const g = gridControl;
     if (!g || !g.columnHeaders || !g.columnHeaders.rows) return;
 
-    if (g.alternatingRowStep !== 1) g.alternatingRowStep = 1;
+    if (g.alternatingRowStep !== 1) g.alternatingRowStep = 1; // zebra (#95)
 
     const toggleClass = (el: HTMLElement, cls: string, on: boolean) => {
       if (on) el.classList.add(cls);
@@ -201,7 +162,7 @@ export const ProjectListGrid = memo(function ProjectListGrid({
       const isTagColumn = meta.attribute1 === TAG_ATTR;
       const isCheckboxColumn = (meta.cellCtrlObjTpCd as unknown as string) === 'FPCheckBox';
 
-      // 조회/잠금 셀은 기본 White를 유지한다. 편집 가능 셀의 Yellow만 별도로 표시한다.
+      // 조회/잠금 셀은 기본 White+zebra를 유지한다. 편집 가능 셀의 Yellow만 별도로 표시한다.
       toggleClass(e.cell, 'wj-cell-non-editable', false);
       toggleClass(e.cell, styles.reqCheckboxCell, isCheckboxColumn);
 
@@ -246,16 +207,25 @@ export const ProjectListGrid = memo(function ProjectListGrid({
 
       // ⭐ FPCheckBox 셀 (P-04/P-05) — 서버 3상태 문자열 렌더 (DISABLED=잠금·CHECKED=요청 진행 중)
       if (isCheckboxColumn) {
-        const v = toText(rec[binding]);
-        e.cell.textContent = '';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.className = styles.reqCheckbox;
-        cb.checked = v === REQ_CHECK.CHECKED;
-        cb.disabled = !isReqCheckToggleable(v);
-        cb.tabIndex = -1;
-        e.cell.appendChild(cb);
-        return;
+        if (binding === 'DISABLE_YN') {
+          e.cancel = true;
+          renderCheckboxCell(e.cell, toText(rowItem[binding]), {
+            className: styles.checkbox,
+            enabled: false,
+          });
+          return;
+        } else {
+          const v = toText(rec[binding]);
+          e.cell.textContent = '';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = styles.reqCheckbox;
+          cb.checked = v === REQ_CHECK.CHECKED;
+          cb.disabled = !isReqCheckToggleable(v);
+          cb.tabIndex = -1;
+          e.cell.appendChild(cb);
+          return;
+        }
       }
 
       // ⭐ DATE 원형(ISO 직렬화) 커서 컬럼 표시 — 'YYYY.MM.DD' (FPDate* 메타 — 하드코딩 목록 금지)
@@ -263,36 +233,26 @@ export const ProjectListGrid = memo(function ProjectListGrid({
       if (ctrlType.startsWith('FPDate') && !isEditing) {
         const text = toDisplayDate(rec[binding]);
         if (e.cell.textContent !== text) e.cell.textContent = text;
+        // 공용 setCellTooltip 은 이 핸들러보다 먼저 돌아 원문('YYYY-MM-DD HH:mm:ss')을 title 에
+        //   박는다(useEffect 등록 = initialized 뒤). 툴팁도 표시값과 맞춘다.
+        if (text) e.cell.title = text;
+        else e.cell.removeAttribute('title');
       }
 
-      // 편집 가능한 행의 셀만 Yellow, 나머지는 White.
-      const inputTp = inputTpRef.current.get(binding);
-      const editable = isCellEditable(inputTp, rowItem);
-      toggleClass(e.cell, 'wj-cell-editable', editable);
+      // ⭐ 셀 편집 폐지 (2026-09-18) — 변경요청(REQ) 버튼이 SDM1010 TAB2 로 이관되어 이 화면은 조회 전용.
+      //   Yellow 표시도 함께 제거 (편집 색과 편집 판정은 같은 축 — 아래 beginningEdit 도 전면 차단).
+      toggleClass(e.cell, 'wj-cell-editable', false);
     };
     g.formatItem.addHandler(formatHandler);
 
-    // 편집 시작 — INPUT_TP_CD × MOD_ROW_YN 단일 원천. 링크/체크박스 셀은 편집기 자체 차단
+    // 편집 시작 — 전면 차단 (변경요청 이관으로 조회 전용. FPModal/FPCheckBox/REQ_ACTION 은 클릭 액션만)
     const beginningEditHandler = (
       s: FlexGridType<MainRow>,
       e: { cancel: boolean; row: number; col: number }
     ) => {
       const binding = s.columns[e.col]?.binding ?? '';
       if (!staticBindingSet.has(binding)) return;
-      const row = s.rows[e.row]?.dataItem as MainRow | undefined;
-      const meta = colMetaRef.current.get(binding);
-      const ctrlType = (meta?.cellCtrlObjTpCd as unknown as string) ?? '';
-      // FPModal/FPCheckBox/REQ_ACTION 셀은 편집이 아니라 클릭 액션 (체크 토글이 편집기·EditTracker 를
-      //   타면 CRUD_TYPE 'M' 오염 → 등록요청 대상 오판 — P-06 축 보호)
-      if (
-        ctrlType === 'FPModal' ||
-        ctrlType === 'FPCheckBox' ||
-        meta?.attribute1 === REQ_ACTION_ATTR
-      ) {
-        e.cancel = true;
-        return;
-      }
-      e.cancel = !isCellEditable(inputTpRef.current.get(binding), row);
+      e.cancel = true;
     };
     g.beginningEdit.addHandler(beginningEditHandler);
     g.pastingCell.addHandler(beginningEditHandler as never);
@@ -319,7 +279,7 @@ export const ProjectListGrid = memo(function ProjectListGrid({
         if (canReqAuth(row)) onAuthReqClick?.(row); // P-03 — 봉인('-') 행 무시
         return;
       }
-      if (ctrlType === 'FPCheckBox') {
+      if (ctrlType === 'FPCheckBox' && binding !== 'DISABLE_YN') {
         const rec = row as Record<string, unknown>;
         const v = toText(rec[binding]);
         if (!isReqCheckToggleable(v)) return; // P-04 — DISABLED 잠금
@@ -421,10 +381,10 @@ export const ProjectListGrid = memo(function ProjectListGrid({
         itemsSource={rows as unknown as WijmoRowItem[]}
         autoGenerateColumns={false}
         allowSorting={true}
-        useCheckbox={true}
+        // 조회 전용(셀 편집 폐지) — 공용 DataGrid 가 rowHeader 상태(I/M/D) 컬럼을 만들지 않는다
+        isReadOnly
         comboParams={comboParams}
         initialized={handleGridInitialized}
-        loadedRows={handleLoadedRows}
       />
     </>
   );

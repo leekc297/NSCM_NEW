@@ -1,0 +1,52 @@
+{
+ "proposal": {
+  "id": "20261209062829_SELF",
+  "title": "audit.esign 이 등급 L 에서 켜져 3.9.4 표와 다름",
+  "evidence": "scale_compare.py 출력 '불일치 audit/audit.esign 전자서명·보존 정책 등급 L · 기대 S=False L=False · 실제 S=False L=True · 원인 파일 tools/Harness/generative/g4_db.js'",
+  "targets": [
+   "tools/Harness/generative/g4_db.js"
+  ],
+  "before_after": "전: L 등급 DB 설계에 전자서명·보존 정책이 들어감. 후: 3.9.4 표 대로 regulation 입력이 있을 때만 켬(원인 줄 확인 뒤)",
+  "verify": "python -u Doc/vm_multi_project/p12/scale_compare.py. 지금 check_mismatch 1. 기대 0",
+  "sig": "audit.esign 이 등급 l 에서 켜져 n.n 표와 다름",
+  "check": "FU",
+  "selfKey": "FU|20261209045958_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "resolved_by": "20261209060258_SELF",
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u Doc/vm_multi_project/p12/scale_compare.py 실행. 출력 '3.9.4 항목 10개 · 일치 10 · 불일치 0 (없음)', 0.2초"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "같은 실행의 출력 '기능 점검 38개 · 불일치 0 · 빈 칸 0'. 기대 0 과 일치. 개선안 작성 때 값은 1"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "2026-12-14 16:40 scale_compare.py: 기능 점검 불일치 0. 이번에 파일을 고치지 않아 반영 전과 반영 뒤 값이 같음(0 → 0). 개선안 작성 때 1 → 0 은 20261209060258_SELF 반영 기록(2026-12-09 08:05:56)에서 확인. node tools/Harness/generative/g4_db.js --selftest: ALL PASS 16. run_all.js 는 지시대로 실행하지 않음",
+  "note": "해결 근거 = Doc/vm_multi_project/p12/scale_compare.py:207-212. SYS_RETENTION_POLICY 를 audit.esign 근거에서 빼고 이력·감사 E 일 때만 셈(20261209060258_SELF, 이어서 20261209080103_SELF). g4_db.js:128 서명 칸은 이력·감사 E 에서만 생김. g4_db.js:136-141 의 L 보존 정책 표는 성능·운영 L '보관 정책' 때문에 20261209033122_SELF 가 넣은 것이라 유지함. regulation 조건으로 바꾸면 perf.retention 이 다시 어긋남. scale_compare.py 실행으로 Doc/vm_multi_project/p12/scale_compare.json 이 다시 써짐"
+ },
+ "gate": null,
+ "history": [
+  "15:10:26 VMO 자동(게이트 통과 조건): 승인",
+  "15:10:31 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 304/305개 파일 통과(PASS 8482, FAIL 3)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261213_self1510",
+  "15:10:35 VMO: 반영 시작",
+  "15:11:15 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 해결 근거: Doc/vm_multi_project/p12/scale_compare.py:206-212 가 전자서명을 SIGN_ID 칸 또는 TB_ESIGN 으로 판정하고, 보존 정책 표는 이력·감사 등급 E 일 때만 셈(20261209060258_SELF, 이어서 20261209080103_SELF. tools/VibeManager/CHANGELOG.md:4312-4326). g4_db.js:125 서명 칸은 audit E 에서만 생성. g4_db.js:134 SYS_RETENTION_POLICY 는 audit E 또 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+  "16:39:42 VMO 자동(게이트 통과 조건): 승인",
+  "16:39:49 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:38:53), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1639",
+  "16:39:52 VMO: 반영 시작",
+  "16:40:34 VMO: 반영 실패. 반영 안 됨: 해결 근거 = Doc/vm_multi_project/p12/scale_compare.py:207-212. SYS_RETENTION_POLICY 를 audit.esign 근거에서 빼고 이력·감사 E 일 때만 셈(20261209060258_SELF, 이어서 20261209080103_SELF). g4_db.js:128 서명 칸은 이력·감사 E 에서만 생김. g · 대상 파일 1개 복원 · 대상 밖 변경 Doc/vm_multi_project/p12/scale_compare.json, _artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261214_V3/A_DB/00_PRECHECK.sql, _artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261214_V3/A_DB/05_SOURCE_DUMP.sql, _artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261214_V3/A_DB/10_PATCH.sql, _artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261214_V3/A_DB/90_VERIFY.sql, _artifacts/_deploy_packages/SSP0060_PERF_CLOUD_20261214_V3/A_DB/95_PERF_CHECK.sql 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261209062829_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

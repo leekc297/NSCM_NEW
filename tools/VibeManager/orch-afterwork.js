@@ -19,7 +19,7 @@ const nowLocal = () => { const d = new Date(); const z = n => String(n).padStart
 function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
 function meta() { return readJson(path.join(dir(), 'last.json'), {}); }
 function save(m) {
-  try { fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(path.join(dir(), 'last.json'), JSON.stringify(m, null, 1)); fs.appendFileSync(path.join(dir(), 'history.jsonl'), JSON.stringify(m) + '\n'); } catch (e) { errlog.note('orch-afterwork', 'save', e); }
+  try { fs.mkdirSync(dir(), { recursive: true }); require('./fs-retry').writeFileAtomic(path.join(dir(), 'last.json'), JSON.stringify(m, null, 1), 'utf8'); fs.appendFileSync(path.join(dir(), 'history.jsonl'), JSON.stringify(m) + '\n'); } catch (e) { errlog.note('orch-afterwork', 'save', e); }
 }
 
 /** 종료 사건 → 처리 대상인가(사용자 중지·창 종료는 빼고) */

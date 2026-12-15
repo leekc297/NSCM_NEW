@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T14:45:46+09:00",
+  "end": "2026-12-15T14:50:56+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "81 DIVISON 10초, 40 디비전 18초 정도 소요됩니다. \n병정구간이 어디인지를 점검하는 쿼리를 먼저 생성해서 정확한 병목구간에 대한 진단을 먼저 진행해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T14-45-46_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

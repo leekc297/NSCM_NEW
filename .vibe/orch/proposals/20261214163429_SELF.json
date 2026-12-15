@@ -1,0 +1,30 @@
+{
+  "id": "20261214163429_SELF",
+  "at": "2026-12-14T16:34:29+09:00",
+  "ms": 1797233669005,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn flow_test.py 가 gen.js 실패 원인을 확인하지 않고 gen.js n 경로 키 없음으로 기록함",
+  "title": "P11 flow_test.py 가 gen.js 실패 원인을 확인하지 않고 gen.js:234 경로 키 없음으로 기록함",
+  "evidence": "Doc/vm_multi_project/p11/flow_test.py run_gen 의 'if cfg:' 블록. 2026-12-14 16:31:50 실행에서 gen.js 출력은 '요구 원장(기대값 원천) 없음'인데 gaps 3건 cause 는 'path.join(undefined) TypeError ERR_INVALID_ARG_TYPE'",
+  "targets": [
+    "Doc/vm_multi_project/p11/flow_test.py"
+  ],
+  "before_after": "경로 키가 비어 있으면 원인과 상관없이 --config 보강 실행과 gen.js:234 기록 → 첫 실행 출력에 ERR_INVALID_ARG_TYPE 가 있을 때만 보강 실행과 기록. 그 밖의 실패는 첫 실행 출력을 그대로 실패로 남김",
+  "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 flow_test.json gaps 중 tool 'tools/Harness/gen.js:234' 이고 개발 runs 첫 실행 출력에 ERR_INVALID_ARG_TYPE 가 없는 행 수: 지금 3(2026-12-14 16:31:50) → 기대 0",
+  "rollback": "flow_test.py 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208231857_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797234876349,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

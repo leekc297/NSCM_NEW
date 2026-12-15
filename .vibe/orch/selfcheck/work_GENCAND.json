@@ -1,15 +1,15 @@
 {
- "at": "2026-12-14 15:48:17",
+ "at": "2026-12-15 03:49:51",
  "days": 14,
  "totals": {
-  "G1": 10,
-  "G3": 2
+  "G1": 13,
+  "G3": 3
  },
- "cluster_count": 12,
+ "cluster_count": 16,
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 18,
-  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 4,
-  "VMO 작업 횟수 3회 미만": 1
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 70,
+  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 7,
+  "VMO 작업 횟수 3회 미만": 2
  },
  "generators": [
   {
@@ -24,12 +24,36 @@
    "key": "G1|조회+속도+개선",
    "name": "조회 속도 개선 측정",
    "baseline_sec": 1347.0,
-   "after_n": 0,
-   "after_sec": null,
+   "after_n": 1,
+   "after_sec": 3387,
    "fails": 0
   }
  ],
  "clusters": [
+  {
+   "key": "G1|적용+클라우드+조회+소용+됩니다",
+   "kind": "G1",
+   "what": "요청 작업: 적용 후 클라우드에서 조회 시 8초 소용 됩니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 2869,
+   "sec_total": 2869,
+   "screens": [],
+   "tools": {
+    "Bash": 89,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T16-17-02_claude_wb1.log",
+    ".vibe/logs/2026-12-14T16-34-51_claude_wb1.log",
+    ".vibe/logs/2026-12-14T16-51-07_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 58회"
+   ],
+   "last": "2026-12-14 17:19"
+  },
   {
    "key": "G1|화면+조회+속도+개선+매뉴얼+먼저+읽고+순서",
    "kind": "G1",
@@ -111,6 +135,46 @@
    ],
    "samples": [],
    "last": "2026-12-14 11:32"
+  },
+  {
+   "key": "G1|VMO+NORMAL+모드+에서+상단+부하내역+보이+안보이도록",
+   "kind": "G1",
+   "what": "요청 작업: VMO NORMAL 모드 에서 상단에 부하내역 보이는 것 안보이도록 해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 497,
+   "sec_total": 497,
+   "screens": [],
+   "tools": {
+    "Bash": 10
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T16-23-17_claude_wb2.log"
+   ],
+   "samples": [
+    "즉석 python 4회"
+   ],
+   "last": "2026-12-14 16:31"
+  },
+  {
+   "key": "G1|SCP+에서+BATCH+JOB+수행+PR_SSP_ANL_SHIP_REQ_FG+멈춤+현상",
+   "kind": "G1",
+   "what": "요청 작업: SCP 에서 BATCH JOB 수행 시, PR_SSP_ANL_SHIP_REQ_FG에서 멈춤 현상 발생합니다. 클라우드에서 왜 멈췄는지 로그 확인 할 수 있는 점검",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 485,
+   "sec_total": 485,
+   "screens": [],
+   "tools": {
+    "Bash": 15
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T18-14-24_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 2회"
+   ],
+   "last": "2026-12-14 18:22"
   },
   {
    "key": "G1|이쿼리+폴더+저장하고+저장결과+DASHBOARD+있도록+생성",
@@ -242,10 +306,10 @@
    "key": "G3|VM 자가진단",
    "kind": "G3",
    "what": "VMO AI 작업: VM 자가진단",
-   "count": 3,
-   "runs": 8,
-   "sec_avg": 211,
-   "sec_total": 1689,
+   "count": 10,
+   "runs": 22,
+   "sec_avg": 223,
+   "sec_total": 4906,
    "screens": [],
    "tools": {
     "Skill": 7,
@@ -268,16 +332,16 @@
     "Write u21patch.js",
     "Write tw_probe_1214.js"
    ],
-   "last": "2026-12-14 14:58"
+   "last": "2026-12-15 03:47"
   },
   {
    "key": "G3|진단 사다리",
    "kind": "G3",
    "what": "VMO AI 작업: 진단 사다리",
    "count": 3,
-   "runs": 3,
-   "sec_avg": 179,
-   "sec_total": 538,
+   "runs": 8,
+   "sec_avg": 188,
+   "sec_total": 1503,
    "screens": [],
    "tools": {
     "Skill": 6,
@@ -289,12 +353,42 @@
    "refs": [
     ".vibe/logs/2026-12-14T08-15-46_claude_orch.log",
     ".vibe/logs/2026-12-14T14-38-46_claude_orch.log",
-    ".vibe/logs/2026-12-14T15-18-46_claude_orch.log"
+    ".vibe/logs/2026-12-14T15-18-46_claude_orch.log",
+    ".vibe/logs/2026-12-14T16-00-36_claude_orch.log"
    ],
    "samples": [
     "즉석 python 3회"
    ],
-   "last": "2026-12-14 15:21"
+   "last": "2026-12-14 23:11"
+  },
+  {
+   "key": "G3|반영 실패",
+   "kind": "G3",
+   "what": "VMO AI 작업: 반영 실패",
+   "count": 3,
+   "runs": 3,
+   "sec_avg": 168,
+   "sec_total": 504,
+   "screens": [],
+   "tools": {
+    "Bash": 43,
+    "Read": 12,
+    "PowerShell": 3,
+    "Grep": 30,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Skill": 2,
+    "Glob": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T15-50-01_claude_orch.log",
+    ".vibe/logs/2026-12-14T17-39-40_claude_orch.log",
+    ".vibe/logs/2026-12-14T23-11-36_claude_orch.log"
+   ],
+   "samples": [
+    "즉석 python 4회"
+   ],
+   "last": "2026-12-14 23:14"
   }
  ]
 }

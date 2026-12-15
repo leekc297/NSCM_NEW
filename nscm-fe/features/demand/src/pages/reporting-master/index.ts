@@ -1,0 +1,1 @@
+export { ReportingMaster } from './ReportingMaster';

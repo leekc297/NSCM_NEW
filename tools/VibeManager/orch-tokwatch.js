@@ -42,8 +42,14 @@ function kindOf(first) {
   if (/반영 실패 진단/.test(s)) return 'vmo-faildiag'; if (/개선안 반영|승인한 개선안/.test(s)) return 'vmo-apply';
   if (/BATCH JOB/.test(s)) return 'vmo-batch'; if (/자가진단|점검|진단|학습|재정립/.test(s)) return 'vmo-check'; return 'vmo-other';
 }
-/** 반영 안 id = '이번 일은' 문장 뒤에 처음 나오는 안 id(앞쪽 글머리에는 다른 세션이 고치는 안 목록이 들어 있음, 12-07 기록 확인) */
-function propOf(first) { const t = String(first || ''); const i = t.indexOf('이번 일은'); if (i < 0) return ''; const m = /\d{14}_[A-Z]+(?:_\d+)?/.exec(t.slice(i)); return m ? m[0] : ''; }
+/** 반영 안 id = '이번 일은' 문장 뒤 마지막 줄머리 [개선안] 다음 JSON 의 "id" 값(2026-12-14 안 20261212120851_INC: [개선안] 앞에 먼저 반영된 안 목록이 들어 있음).
+ *  [개선안] 이나 id 가 없으면(반영 실패 진단 글) 문장 뒤에 처음 나오는 안 id(앞쪽 글머리에는 다른 세션이 고치는 안 목록이 들어 있음, 12-07 기록 확인) */
+function propOf(first) {
+  const t = String(first || ''); const i = t.indexOf('이번 일은'); if (i < 0) return '';
+  const s = t.slice(i); const k = s.lastIndexOf('\n[개선안]');
+  const b = k < 0 ? null : /"id"\s*:\s*"(\d{14}_[A-Z]+(?:_\d+)?)"/.exec(s.slice(k)); if (b) return b[1];
+  const m = /\d{14}_[A-Z]+(?:_\d+)?/.exec(s); return m ? m[0] : '';
+}
 
 /** 글의 마지막 json 코드 블록 객체. 없거나 해석 실패면 null. 문자열 값 안에 ``` 가 있어도 되게 닫는 자리를 뒤에서부터 맞춰 봄 */
 function resultJson(text) {
@@ -164,10 +170,10 @@ function scan(o) {
 function ledger(vibeDir, res, now) {
   const d = path.join(vibeDir, 'orch', 'tokwatch'); fs.mkdirSync(d, { recursive: true });
   const at = new Date(now || Date.now()); const pad = x => String(x).padStart(2, '0'); const day = `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
-  fs.writeFileSync(path.join(d, 'latest.json'), JSON.stringify(Object.assign({ at: at.toISOString() }, res), null, 1), 'utf8');
+  require('./fs-retry').writeFileAtomic(path.join(d, 'latest.json'), JSON.stringify(Object.assign({ at: at.toISOString() }, res), null, 1), 'utf8');
   const f = path.join(d, 'daily.jsonl'); let rows = []; try { rows = fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch { rows = []; }
   rows = rows.filter(r => r.day !== day).concat([{ day, at: at.toISOString(), hours: res.info.hours, sessions: res.info.sessions, ctx: res.info.ctx, byKind: res.info.byKind, items: res.items.map(i => `${i.level}:${i.key}`) }]).slice(-120);
-  fs.writeFileSync(f, rows.map(r => JSON.stringify(r)).join('\n') + '\n', 'utf8');
+  require('./fs-retry').writeFileAtomic(f, rows.map(r => JSON.stringify(r)).join('\n') + '\n', 'utf8');
 }
 
 /** 같은 경고가 tokWarnEscalate 번 연속 스캔에 나오면 실패로 올림(2026-12-08). 연속 횟수 = tokwatch/warn_streak.json. 경고가 안 나온 키는 지움 */
@@ -175,7 +181,7 @@ function escalate(vibeDir, res, o) {
   o = Object.assign({}, DEF, o || {}); const f = path.join(vibeDir, 'orch', 'tokwatch', 'warn_streak.json'); let st = {}; try { st = JSON.parse(fs.readFileSync(f, 'utf8')) || {}; } catch { st = {}; }
   const next = {}; const items = res.items.map(it => { if (it.level !== 'warn') return it; const n = ((st[it.key] && st[it.key].n) || 0) + 1; next[it.key] = { n, what: it.what };
     return n >= o.tokWarnEscalate ? Object.assign({}, it, { level: 'fail', what: `${it.what}(경고 ${n}번 연속)`, escalated: n }) : it; });
-  try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(next, null, 1), 'utf8'); } catch { /* 기록 실패 = 이번 판정만 씀 */ }
+  try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileAtomic(f, JSON.stringify(next, null, 1), 'utf8'); } catch (e) { try { require('./orch-errlog').note('orch-tokwatch', 'warnStreak', e); } catch { /* 기록 실패 = 이번 판정만 씀 */ } }
   return Object.assign({}, res, { items });
 }
 

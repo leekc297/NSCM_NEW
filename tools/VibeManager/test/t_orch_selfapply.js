@@ -246,6 +246,23 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     chk('창 종료 끊김: 상태 pending · 끊김 기록 · 반영 실패 기록 없음 · 승인 유지(approvedWait)', r1.interrupted === true && x1.status === 'pending' && x1.history.some(h => /창 종료로 끊김/.test(h.what)) && !x1.history.some(h => /^반영 실패/.test(h.what)) && !!x1.approvedWait, JSON.stringify({ r1, st: x1.status, last: x1.history.slice(-2).map(h => h.what.slice(0, 80)) }));
     chk('창 종료 끊김: AI 편집(value 9) 되돌림 = 반영 전 내용', aNow === A0, JSON.stringify(aNow));
     x1.reason = '시험 정리'; x1.status = 'rejected'; delete x1.approvedWait; im.save(x1);
+    // 개선안 20261214193913_INC: VMO 가 스스로 멈춘 반영(AI 멈춤, 시간 초과 보류) = 실패 아님, 대기 · 보류 안은 승인 대기열이 고르지 않음 · 사용자 중지는 종전대로 실패
+    { const aF = path.join(root, 'tools', 'VibeManager', 'a.js'); const nCall = () => fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length; const failN = x => x.history.filter(h => /^반영 실패/.test(h.what)).length;
+      const end = id => { const x = im.get(id); x.reason = '시험 정리'; x.status = 'rejected'; delete x.approvedWait; im.save(x); fs.writeFileSync(aF, A0); };
+      const mk = (title, sig) => im.add({ title, evidence: 'x', targets: ['tools/VibeManager/a.js'], before_after: '1 → 9', sig }, 'self');
+      const L1 = mk('a.js 값 바꿈(AI 멈춤 시험)', 'limited-test'); { const x = im.get(L1.id); x.autoTries = 1; x.autoTried = true; im.save(x); }
+      const aiGate = require(path.join(dir, 'ai-gate')); const check0 = aiGate.check, gate0 = sc.gate; let gates = 0; const cL = nCall(); setMode('good');
+      sc.gate = async (...a) => { const g = await gate0(...a); gates++; aiGate.check = () => ({ stop: true, why: 'PC 메모리 부족(시험)', pct: 85, lim: 85 }); return g; }; // 반영 전 게이트 도중 AI 멈춤으로 바뀜
+      let rL; try { rL = await im.approve(L1.id, '사용자'); } finally { aiGate.check = check0; sc.gate = gate0; } const xL = im.get(L1.id);
+      chk('AI 멈춤으로 시작 못 함: 게이트 1회 뒤 · 상태 pending · 반영 실패 이력 0건 · Claude 호출 0회 · autoTries 늘지 않음 · 승인 유지', gates === 1 && rL.interrupted === true && xL.status === 'pending' && failN(xL) === 0 && nCall() === cL && (xL.autoTries || 0) <= 1 && xL.autoTried === false && !!xL.approvedWait && xL.history.some(h => h.what === 'AI 호출을 시작하지 못함(PC 메모리 부족(시험)). 다시 대기(실패로 세지 않음)'), JSON.stringify({ gates, rL, st: xL.status, tries: xL.autoTries, last: xL.history.slice(-2).map(h => h.what.slice(0, 80)) })); end(L1.id);
+      const is9 = () => /value: 9/.test(fs.readFileSync(aF, 'utf8'));
+      const hang = async (id, by) => { setMode('hang'); const pr = im.approve(id, '사용자'); for (let i = 0; i < 200 && !is9(); i++) await sleep(100); const seen = is9(); await sleep(500); agent.stop(by); return { r: await pr, x: im.get(id), seen }; };
+      const S1 = mk('a.js 값 바꿈(시간 초과 보류 시험)', 'slow-test'); const t0 = Date.now(); const s = await hang(S1.id, '시간 초과 보류');
+      chk('시간 초과 보류로 끊음: 상태 pending · a.js 반영 전 내용 · 반영 실패 이력 0건 · 사람 승인 유지 · 60초 뒤로', s.seen && s.r.interrupted === true && s.x.status === 'pending' && fs.readFileSync(aF, 'utf8') === A0 && failN(s.x) === 0 && !!s.x.approvedWait && s.x.approvedWait.by === '사용자' && s.x.autoWaitMs >= t0 + 60000 && s.x.history.some(h => h.what === '시간 초과 보류로 끊음. AI 편집만 되돌림 · 다시 대기(실패로 세지 않음)'), JSON.stringify({ r: s.r, st: s.x.status, last: s.x.history.slice(-2).map(h => h.what.slice(0, 80)) }));
+      { const x = im.get(S1.id); x.park = { group: 'slow' }; x.waitNote = '시간 초과 보류(시험)'; x.approvedWait.holdMs = 0; im.save(x); } setMode('good'); const cP = nCall(); const pidP = await im.pumpApprovals(); const xP = im.get(S1.id);
+      chk('시간 초과 보류(park slow) 승인 안 = 승인 대기열이 고르지 않음 · Claude 호출 없음 · 승인과 사유 유지', pidP !== S1.id && nCall() === cP && xP.status === 'pending' && !!xP.approvedWait && xP.approvedWait.why === '시간 초과 보류(시험)', JSON.stringify({ pidP, aw: xP.approvedWait })); end(S1.id);
+      const U1 = mk('a.js 값 바꿈(사용자 중지 시험)', 'userstop-test'); const u = await hang(U1.id, '중지 요청');
+      chk('대조: 사용자 중지(중지 요청) = 종전대로 반영 실패', u.seen && u.x.status === 'apply-failed' && failN(u.x) === 1, JSON.stringify({ r: u.r, st: u.x.status })); end(U1.id); }
     const T172 = ['tools/VibeManager/orch-ladder.js', '.claude/hooks/check-vm-doc-style(신규 실행 hook, 승인)', '.claude/settings.json(hook 등록, 승인)'];
     chk('준비 확인: 20261126172039_SELF 대상(.claude/hooks, settings 괄호 표기) = session', sc.preflight({ targets: T172 }).kind === 'session' && sc.sessionOnly({ targets: T172 }).join() === '.claude/hooks/check-vm-doc-style,.claude/settings.json', JSON.stringify(sc.sessionOnly({ targets: T172 })));
     const s1 = im.add({ title: 'hook 등록 시험', evidence: 'x', targets: T172, before_after: 'b', sig: 'session-test' }, 'review'); calls0 = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;

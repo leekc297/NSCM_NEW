@@ -3,7 +3,7 @@
   "at": "2026-12-12T12:04:25+09:00",
   "ms": 1797044665007,
   "source": "incident",
-  "status": "pending",
+  "status": "superseded",
   "sig": "role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌림 n_inc 와 같음",
   "title": "Role 이 꺼져 있으면 정기 컨설팅을 종전대로 돌림(20261210173840_INC 와 같음)",
   "evidence": "orch-vision.js:41 byRole = improveByRole !== false, orch-vision.js:249 noTimer: o.noTimer || byRole(), orch-afterwork.js:82, orch-roles.js:170, 424. harness.json orch.roleEnabled false, roleBatchPark true, improveByRole 없음. 창 로드 2026-12-12 10:58:32 뒤 consult.* 0건. 사건 20261212_120208_R12_ALL",
@@ -12,7 +12,46 @@
     "tools/VibeManager/orch-afterwork.js",
     "tools/VibeManager/orch-usercheck.js",
     "tools/VibeManager/test/t_improve_by_role.js",
-    "tools/VibeManager/test/t_orch_usercheck.js"
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_afterwork_joblabel.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fail_step_no.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vision_first.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "전: improveByRole 이 켜져 있으면 Role 이 꺼져 있어도 정기 컨설팅과 작업 뒤 컨설팅을 건너뜀. 후: improveByRole !== false, roleEnabled !== false, roleBatchPark 아님이 함께 참일 때만 Role 몫으로 보고 건너뜀. Role 이 꺼져 있으면 정기 컨설팅이 종전대로 돌고, Role 이 맡는 동안 U32 는 판정하지 않음",
   "verify": "t_improve_by_role.js 에 roleEnabled false 면 noTimer false, 둘 다 켜져 있으면 noTimer true 시험 추가. t_orch_usercheck.js 에 Role 이 맡으면 [], Role 이 꺼졌고 consult.* 0건이면 fail 시험 추가. 이어서 run_all.js 실행. 지금 값: 창 로드 뒤 consult.* 0건, U32 fail 63분. 기대값: 반영하고 창을 다시 로드한 뒤 첫 실행(60초)에서 consult.request 또는 consult.hold 1건 이상(AI 한도 멈춤 중이면 제외), U32 fail 0건",
@@ -22,7 +61,33 @@
   "levelWhy": "원인 1건(improveByRole 기본 켬과 Role 꺼짐의 조합). 같은 원인 사건 4건(20261210_173646_R12_ALL_2, 20261210_202327_R12_ALL_2, 20261211_153724_R12_ALL_2, 이번 건)은 개선안 미반영 상태의 반복이며 고친 뒤 재발이 아님",
   "incident": "20261212_120208_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T21:25:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T21:25:49+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 39개 더함: tools/VibeManager/test/t_afterwork_joblabel.js, tools/VibeManager/test/t_ai_gate.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_end_after_running.js, tools/VibeManager/test/t_fail_step_no.js"
+    },
+    {
+      "at": "2026-12-14T21:25:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9098, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 21:25:28), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2125"
+    },
+    {
+      "at": "2026-12-14T21:26:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T21:27:21+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261210173840_INC 으로 이미 해결됨(AI 확인: 해결 근거: tools/VibeManager/orch-vision.js:42(byRole 세 조건), :250(noTimer: o.noTimer || byRole()), tools/VibeManager/orch-afterwork.js:82, tools/VibeManager/orch-usercheck.js:1176, test/t_improve_by_role.). 고치지 않고 대체 처리"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R12|S13|U32"
@@ -40,7 +105,94 @@
     "events": []
   },
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797251147468,
+  "autoFp": "d10b38d6da",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_afterwork_joblabel.js",
+    "tools/VibeManager/test/t_ai_gate.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fail_step_no.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vision_first.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797251163019,
+  "aiEndMs": 1797251236152,
+  "verifyJudge": {
+    "at": "2026-12-14T21:27:19+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 게이트 판정 1건",
+    "why": ""
+  },
+  "supersededBy": "20261210173840_INC",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261210173840_INC",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_improve_by_role.js tools/VibeManager → ALL PASS(10건). 'roleEnabled false = 정기 컨설팅 타이머 띄움(noTimer false)' PASS, 'roleEnabled, improveByRole 켬 = Role 이 맡음(noTimer true)' PASS. 시험은 앞선 안이 이미 추가함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, FAIL 0줄. 'U32 Role 이 컨설팅을 맡음 = 판정 안 함' PASS, 'U32 Role 멈춤 + consult.* 기록 0건 = fail' PASS. 시험은 앞선 안이 이미 추가함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "현재 값을 잼. 안에 적힌 값(consult.* 0건, U32 fail 63분)은 앞선 안 반영 전 값이라 지금은 재현되지 않음. 지금 events.jsonl(2026-12-14 08:04 부터) consult.* 38건, 자가진단 result.json(21:25:59) U32 는 warn 1건"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "창 로드 2026-12-14 21:13:09(activations.jsonl pid 74328) 뒤 77초인 21:14:26 에 consult.hold 1건, 21:25:37 consult.request 1건. result.json(21:25:59) U32 는 warn(BATCH JOB 진행 중 대기), fail 0건. 이 U32 항목은 17:21 창 로드 기준 값임"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-14 21:26 실행. 이번에 고친 파일이 없어 반영 전 값과 반영 뒤 값이 같음. t_improve_by_role.js ALL PASS. t_orch_usercheck.js ALL PASS, FAIL 0줄. doc_style.py: orch-vision.js 위반 0, orch-afterwork.js 위반 0, orch-usercheck.js 위반 0(반영 전 0, 0, 0). 실제 harness.json 값 improveByRole 없음, roleEnabled false, roleBatchPark true → byRole false. run_all.js 는 VMO 게이트 몫이라 실행하지 않음",
+    "note": "해결 근거: tools/VibeManager/orch-vision.js:42(byRole 세 조건), :250(noTimer: o.noTimer || byRole()), tools/VibeManager/orch-afterwork.js:82, tools/VibeManager/orch-usercheck.js:1176, test/t_improve_by_role.js:18-19, test/t_orch_usercheck.js:1357-1362. 앞선 안은 2026-12-12 16:49 반영, 17:05:12 창 로드로 효력 시작. 반영 뒤 사건 20261212_192044_R12_ALL_2 는 U32 감지기가 consult.hold 만 읽는 다른 원인이며(사건 진단 기록) 대기 안 20261212193025_INC 가 다루므로 새 안을 올리지 않음",
+    "followups": []
+  }
 }

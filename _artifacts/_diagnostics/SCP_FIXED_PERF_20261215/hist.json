@@ -1,0 +1,505 @@
+{
+ "at": "2026-12-15 14:19:38",
+ "name": "PR_SCP_ANL_RTF_SIMULATION_FIXED",
+ "object_id": 135920,
+ "days": 14,
+ "batch_log": [
+  {
+   "at": "2026-12-14 14:23:42",
+   "type": "END",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:23:42",
+   "type": "CHECK",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:23:40",
+   "type": "START",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:19:24",
+   "type": "START",
+   "desc": "[40/20270104/PR/93/dmd=GOLD_M12_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:19:24",
+   "type": "END",
+   "desc": "[40/20270104/PR/93/dmd=GOLD_M12_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:19:24",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/93/dmd=GOLD_M12_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:16:28",
+   "type": "START",
+   "desc": "[40/20270104/PR/84/dmd=GOLD_M13B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:16:28",
+   "type": "END",
+   "desc": "[40/20270104/PR/84/dmd=GOLD_M13B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:16:28",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/84/dmd=GOLD_M13B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:16:27",
+   "type": "START",
+   "desc": "[40/20270104/PR/83/dmd=GOLD_M13A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:16:27",
+   "type": "END",
+   "desc": "[40/20270104/PR/83/dmd=GOLD_M13A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:16:27",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/83/dmd=GOLD_M13A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:55",
+   "type": "CHECK",
+   "desc": "[81/20270104/PR/85/dmd=GOLD_M14C_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:55",
+   "type": "END",
+   "desc": "[81/20270104/PR/85/dmd=GOLD_M14C_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:54",
+   "type": "START",
+   "desc": "[81/20270104/PR/85/dmd=GOLD_M14C_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:52",
+   "type": "START",
+   "desc": "[40/20270104/PR/85/dmd=GOLD_M14B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:52",
+   "type": "END",
+   "desc": "[40/20270104/PR/85/dmd=GOLD_M14B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:52",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/85/dmd=GOLD_M14B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:50",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/85/dmd=GOLD_M14A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:50",
+   "type": "END",
+   "desc": "[40/20270104/PR/85/dmd=GOLD_M14A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-14 14:13:46",
+   "type": "START",
+   "desc": "[40/20270104/PR/85/dmd=GOLD_M14A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 16:56:36",
+   "type": "CHECK",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261209_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 16:56:36",
+   "type": "END",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261209_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 16:55:55",
+   "type": "CHECK",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261209_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 16:55:55",
+   "type": "END",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261209_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 16:50:22",
+   "type": "START",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261209_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 16:45:05",
+   "type": "START",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261209_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 15:15:42",
+   "type": "CHECK",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261201_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 15:15:42",
+   "type": "END",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261201_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 15:13:46",
+   "type": "START",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261201_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 15:12:21",
+   "type": "CHECK",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261201_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 15:12:21",
+   "type": "END",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261201_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 15:07:47",
+   "type": "START",
+   "desc": "[81/20261116/FN/3/dmd=SF_W_20261201_V001/stk=20261115/int=20261115/proj=ALL/hrz=595/dmdend=20280611/fcst=N/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 07:51:27",
+   "type": "START",
+   "desc": "[40/20270104/PR/86/dmd=GOLD_M15_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 07:51:27",
+   "type": "END",
+   "desc": "[40/20270104/PR/86/dmd=GOLD_M15_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 07:51:27",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/86/dmd=GOLD_M15_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:19:47",
+   "type": "CHECK",
+   "desc": "[40/20261116/PR/97/dmd=MF_W_20261116_V001/stk=20261116/int=20261116/proj=ALL/hrz=616/dmdend=20280611/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:19:47",
+   "type": "END",
+   "desc": "[40/20261116/PR/97/dmd=MF_W_20261116_V001/stk=20261116/int=20261116/proj=ALL/hrz=616/dmdend=20280611/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:19:23",
+   "type": "START",
+   "desc": "[40/20261116/PR/97/dmd=MF_W_20261116_V001/stk=20261116/int=20261116/proj=ALL/hrz=616/dmdend=20280611/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:16:48",
+   "type": "CHECK",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M10_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:16:48",
+   "type": "END",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M10_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:16:47",
+   "type": "START",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M10_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:15:02",
+   "type": "START",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M9_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:15:02",
+   "type": "END",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M9_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:15:02",
+   "type": "CHECK",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M9_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:12:42",
+   "type": "START",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M8_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:12:42",
+   "type": "END",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M8_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:12:42",
+   "type": "CHECK",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M8_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:11:30",
+   "type": "START",
+   "desc": "[81/20261207/PR/94/dmd=GOLD_M11_V001/stk=20261206/int=20261206/proj=ALL/hrz=630/dmdend=20271207/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:11:30",
+   "type": "END",
+   "desc": "[81/20261207/PR/94/dmd=GOLD_M11_V001/stk=20261206/int=20261206/proj=ALL/hrz=630/dmdend=20271207/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:11:30",
+   "type": "CHECK",
+   "desc": "[81/20261207/PR/94/dmd=GOLD_M11_V001/stk=20261206/int=20261206/proj=ALL/hrz=630/dmdend=20271207/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:09:39",
+   "type": "START",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:09:39",
+   "type": "END",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:09:39",
+   "type": "CHECK",
+   "desc": "[81/20270104/PR/94/dmd=GOLD_M7_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:08:26",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/93/dmd=GOLD_M12_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:08:26",
+   "type": "END",
+   "desc": "[40/20270104/PR/93/dmd=GOLD_M12_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:08:25",
+   "type": "START",
+   "desc": "[40/20270104/PR/93/dmd=GOLD_M12_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:07:11",
+   "type": "CHECK",
+   "desc": "[40/20270104/PR/83/dmd=GOLD_M13A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:07:11",
+   "type": "START",
+   "desc": "[40/20270104/PR/84/dmd=GOLD_M13B_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  },
+  {
+   "at": "2026-12-09 01:07:11",
+   "type": "END",
+   "desc": "[40/20270104/PR/83/dmd=GOLD_M13A_V001/stk=20270103/int=20270103/proj=ALL/hrz=630/dmdend=20280104/fcst=Y/shipreq=N]",
+   "by": "scm_batch"
+  }
+ ],
+ "ash": [
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "6ddvdb03wwgw0",
+   "plan": 4231733984,
+   "sec": 850,
+   "sessions": 2,
+   "from": "2026-12-07 23:05",
+   "to": "2026-12-07 23:27"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "47v7r35r3y2ca",
+   "plan": 1168187536,
+   "sec": 510,
+   "sessions": 6,
+   "from": "2026-12-07 23:09",
+   "to": "2026-12-09 01:19"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "au92cu6q18ys0",
+   "plan": 2377631580,
+   "sec": 320,
+   "sessions": 4,
+   "from": "2026-12-07 23:09",
+   "to": "2026-12-09 01:20"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "24rptqawzj09t",
+   "plan": 2274321097,
+   "sec": 280,
+   "sessions": 4,
+   "from": "2026-12-07 23:09",
+   "to": "2026-12-09 00:22"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "8tx0ch3txru45",
+   "plan": 1037501560,
+   "sec": 60,
+   "sessions": 1,
+   "from": "2026-12-07 23:07",
+   "to": "2026-12-07 23:08"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "7ju0jrtygs8qb",
+   "plan": 1037501560,
+   "sec": 60,
+   "sessions": 1,
+   "from": "2026-12-07 23:08",
+   "to": "2026-12-07 23:08"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "59dgstc0ta22j",
+   "plan": 1113626282,
+   "sec": 40,
+   "sessions": 1,
+   "from": "2026-12-08 23:20",
+   "to": "2026-12-08 23:21"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "1f7s7543wjgtu",
+   "plan": 1668467205,
+   "sec": 30,
+   "sessions": 1,
+   "from": "2026-12-07 23:28",
+   "to": "2026-12-07 23:28"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "dbs7gwvm27j6m",
+   "plan": 2740539278,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-07 23:09",
+   "to": "2026-12-07 23:09"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "55xjjn1q48gfn",
+   "plan": 514182735,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-09 01:19",
+   "to": "2026-12-09 01:19"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "ata6ghhq3b197",
+   "plan": 155695794,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-07 23:08",
+   "to": "2026-12-07 23:08"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "cxd4f72c2bdnw",
+   "plan": 734592396,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-07 23:27",
+   "to": "2026-12-07 23:28"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "6ddvdb03wwgw0",
+   "plan": 1752895819,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-07 23:01",
+   "to": "2026-12-07 23:01"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "a2kq8mv8mht8q",
+   "plan": 194293600,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-07 23:28",
+   "to": "2026-12-07 23:28"
+  },
+  {
+   "module": "C:\\Users\\myeong\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwa",
+   "sql_id": "0nh1vqn4nzzz8",
+   "plan": 2458245605,
+   "sec": 20,
+   "sessions": 1,
+   "from": "2026-12-09 01:19",
+   "to": "2026-12-09 01:19"
+  }
+ ]
+}

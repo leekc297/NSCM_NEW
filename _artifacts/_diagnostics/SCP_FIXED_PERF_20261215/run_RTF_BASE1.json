@@ -1,0 +1,142 @@
+{
+ "label": "RTF_BASE1",
+ "proc": "ZT_RTFS_FIXED_PERF",
+ "object_id": 195153,
+ "args": {
+  "P_DIVISION_ID": "81",
+  "P_PLAN_START_YYYYMMDD": "20261116",
+  "P_PLAN_TYPE": "FN",
+  "P_SEQ": 3
+ },
+ "binds": {},
+ "ds0": false,
+ "elapsed_sec": 154.6,
+ "out": {
+  "O_RESULT_CODE": "S",
+  "O_ERR_MESSAGE": null
+ },
+ "logical_reads": 56678432,
+ "temp_writes": 0,
+ "stmts": [
+  {
+   "sec": 29.17,
+   "sql_id": "8tx0ch3txru45",
+   "plan": 2184151844,
+   "line": 1309,
+   "gets": 13189752,
+   "rows": 81567
+  },
+  {
+   "sec": 29.08,
+   "sql_id": "7ju0jrtygs8qb",
+   "plan": 2184151844,
+   "line": 1299,
+   "gets": 13165544,
+   "rows": 81567
+  },
+  {
+   "sec": 1.79,
+   "sql_id": "8tp157q9t0dfn",
+   "plan": 3672202795,
+   "line": 1116,
+   "gets": 322769,
+   "rows": 163134
+  },
+  {
+   "sec": 1.58,
+   "sql_id": "am7dpvz6shhg4",
+   "plan": 275388851,
+   "line": 1213,
+   "gets": 325806,
+   "rows": 163134
+  },
+  {
+   "sec": 1.58,
+   "sql_id": "830hamftaz1h2",
+   "plan": 1779227217,
+   "line": 1182,
+   "gets": 321515,
+   "rows": 163134
+  },
+  {
+   "sec": 0.89,
+   "sql_id": "6q7c0m8gk0rmg",
+   "plan": 909602025,
+   "line": 1260,
+   "gets": 293335,
+   "rows": 1341
+  },
+  {
+   "sec": 0.72,
+   "sql_id": "7sucxvbyxkf8r",
+   "plan": 1746197017,
+   "line": 1168,
+   "gets": 165131,
+   "rows": 163134
+  },
+  {
+   "sec": 0.71,
+   "sql_id": "3pstvhy0g7bg3",
+   "plan": 1624492347,
+   "line": 1115,
+   "gets": 159896,
+   "rows": 162975
+  },
+  {
+   "sec": 0.7,
+   "sql_id": "77fr32nnpu1hh",
+   "plan": 2258836455,
+   "line": 1167,
+   "gets": 162115,
+   "rows": 162975
+  },
+  {
+   "sec": 0.69,
+   "sql_id": "1101cxw8gw7sb",
+   "plan": 3293692622,
+   "line": 1181,
+   "gets": 163465,
+   "rows": 162975
+  },
+  {
+   "sec": 0.61,
+   "sql_id": "9427yt1xrq80p",
+   "plan": 2462570504,
+   "line": 1212,
+   "gets": 170803,
+   "rows": 162975
+  },
+  {
+   "sec": 0.53,
+   "sql_id": "ata6ghhq3b197",
+   "plan": 155695794,
+   "line": 1247,
+   "gets": 163996,
+   "rows": 3616
+  },
+  {
+   "sec": 0.03,
+   "sql_id": "d1zxfk2b303ju",
+   "plan": 3562838826,
+   "line": 1106,
+   "gets": 2057,
+   "rows": 513
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "axxwwm7m6wz3r",
+   "plan": 1490009690,
+   "line": 269,
+   "gets": 20,
+   "rows": 1
+  }
+ ],
+ "result": {
+  "rows": 1272355,
+  "hash": 2731736673530625,
+  "qtysum": 2703540088.2879176,
+  "qty_col": "(result.sql)",
+  "sec": 3.2
+ },
+ "at": "2026-12-15 14:24:46"
+}

@@ -117,6 +117,12 @@
       "at": "2026-12-12 23:23:07",
       "by": "VMO",
       "what": "앞 차례 20261211194510_VISION 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    },
+    {
+      "at": "2026-12-14T23:11:21+09:00",
+      "by": "VMO",
+      "what": "진단 사다리 묶음 L3|edits|orch-usercheck.js 같은 원인: 대기·보류 사유 공용 기록(orch-waitreg.js)을 두고 생산 모듈은 적기만, 감지기 U3, U32, U43 은 읽기만 함",
+      "evidence": "cl_records.jsonl 위 9행. proposals/20261210001143_SELF.json 은 status pending, park slow-dep(앞 차례 20261211194510_VISION 시간 초과 보류, 12-12 23:23). 그 안을 쓴 뒤 바뀐 자리: orch-usercheck.js:1193-1200(U32 가 consult.* 5종을 읽음), :1421(U43 이 getWaitWhy 를 읽음), :1379-1389(U41 보류 연쇄). 이 때문에 그 안 verify 3)의 '반영 전 0줄' 은 지금 값과 다르므로 반영 직전에 다시 재야 함. U41 은 그 안의 감지기 목록에 없음"
     }
   ],
   "newFiles": [

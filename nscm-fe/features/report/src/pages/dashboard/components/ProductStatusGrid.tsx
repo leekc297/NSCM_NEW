@@ -80,11 +80,11 @@ export const ProductStatusGrid = ({ tabId, filters }: ProductStatusGridProps) =>
       // 헤더 텍스트는 컬럼 메타(COLUMN_LABEL_NAME)에서 — binding·width·align 은 커스텀 유지.
       //   Inventory Cover 헤더가 길어 star 가중치로 넓게, 짧은 컬럼은 좁게 배분(패널 폭에 맞춰 스케일).
       columns: [
-        { header: header('PRODUCT', '_제품'), binding: 'product', width: '0.8*', align: 'center' },
-        { header: header('OEM', '_OEM'), binding: 'oem', width: '0.8*', align: 'center' },
+        { header: header('PRODUCT', '_제품'), binding: 'product', width: '1.2*', align: 'center' },
+        { header: header('OEM', '_OEM'), binding: 'oem', width: '1*', align: 'center' },
         { header: header('BIZTYPE', '_Biz Type'), binding: 'bizType', width: '0.9*', align: 'center' },
         { header: header('STOCK', '_현재 재고 (EA)'), binding: 'stock', width: '1.1*', align: 'right' },
-        { header: header('COVER', '_Inventory Cover (개월)'), binding: 'cover', width: '1.9*', align: 'center' },
+        { header: header('COVER', '_Inventory Cover (개월)'), binding: 'cover', width: '1.6*', align: 'center' },
         { header: header('SHORTAGEMONTH', '_예상 부족월'), binding: 'shortageMonth', width: '1*', align: 'center' },
         { header: header('ACTION', '_권고 Action'), binding: 'action', width: '1.1*', align: 'center' },
         { header: header('STATUS', '_상태'), binding: 'status', width: 56, align: 'center' },

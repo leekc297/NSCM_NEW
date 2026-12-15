@@ -130,6 +130,11 @@
         "tools/VibeManager/test/t_chain_runner.js",
         "tools/VibeManager/workbench.js"
       ]
+    },
+    {
+      "at": "2026-12-14T16:16:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T16:15:36+09:00"
     }
   ],
   "self": true,
@@ -271,5 +276,7 @@
     "note": "진행 기록에 asisDropped(true/false)를 추가함. 값이 없는 옛 기록은 종전 문구를 씀. targets 의 나머지 시험 파일은 고칠 내용이 없어 수정하지 않음. run_all.js 전체는 실행하지 않음(VMO 게이트 S2 가 실행). 창에서 실행한 체인의 거부 문구는 별도 시험 없음.",
     "followups": []
   },
-  "snap": "prop_20261205191702_SELF"
+  "snap": "prop_20261205191702_SELF",
+  "effectiveMs": 1797232536249,
+  "effectiveAt": "2026-12-14T16:15:36+09:00"
 }

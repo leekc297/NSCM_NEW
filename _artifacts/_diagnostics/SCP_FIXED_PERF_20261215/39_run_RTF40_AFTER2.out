@@ -1,0 +1,10 @@
+14:47:51 proc=ZT_RTFS_FIXED_PERF oid=195153 args={'P_DIVISION_ID': '40', 'P_PLAN_START_YYYYMMDD': '20261116', 'P_PLAN_TYPE': 'FN', 'P_SEQ': 2} ds0=False module=PERF_RTF40_AFTER2
+14:48:39 elapsed=47.6 out={'O_RESULT_CODE': 'S', 'O_ERR_MESSAGE': None} gets=19495774 tempwrites=0
+14:48:39   stmt sec=11.92 sql=0qkdr1254qts8 plan=4207247933 line=1740 gets=3258714 rows=1920688
+14:48:39   stmt sec=5.71 sql=3h2pphh8fb12z plan=3756511272 line=1506 gets=1287138 rows=606312
+14:48:39   stmt sec=1.98 sql=bjackkzm1cmdf plan=3756511272 line=1517 gets=605844 rows=195552
+14:48:39   stmt sec=0.0 sql=axxwwm7m6wz3r plan=1490009690 line=269 gets=4 rows=1
+14:48:39   stmt sec=0.0 sql=4wnffj0b72yz9 plan=2739193072 line=1644 gets=2 rows=0
+14:48:45 final rows,hash,qtysum=(1920688, 4126459014460080, -646000755478.9005)
+14:49:55 rollback done
+14:49:55 saved _artifacts/_diagnostics/SCP_FIXED_PERF_20261215\run_RTF40_AFTER2.json

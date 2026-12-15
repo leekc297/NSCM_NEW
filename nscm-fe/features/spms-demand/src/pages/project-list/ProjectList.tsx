@@ -12,16 +12,17 @@ import { useMessageStore } from '@shared/stores';
 
 // ⭐ 권한관리 모달 = SDM1010 공용 승격분 (features/sdm/src/components — 모달 내부 MENU_ID SDM1010 유지)
 import { AuthManagementPopup } from '../../components/auth-management-popup';
-import { collectCheckedRows } from '../../lib/grid';
+import { excelDownloadWithDisplayDates } from '../../lib/grid';
+import { ONE_YEAR_PERIOD_FILTERS } from '../../lib/search';
 
 import { ProjectListForm } from './components/ProjectListForm';
 import { ProjectListGrid } from './components/ProjectListGrid';
-import { BTN, MENU_ID, MSG, REQ_CHECK_BINDINGS, SHEETS } from './project-list.constants';
+import { MENU_ID, MSG, REQ_CHECK_BINDINGS, SHEETS } from './project-list.constants';
 import type { MainRow, ReqCheckOrigin } from './project-list.types';
 import { useProjectListStore } from './useProjectListStore';
-import { callReqProjectAuth, callReqProjectReg } from './utils/project-list.api';
+import { callReqProjectAuth } from './utils/project-list.api';
 import { canOpenAuthMgmt, canReqAuth, hasCheckedReq } from './utils/project-list.editLock';
-import { toBulkReqPayload, validateSearch } from './utils/project-list.validate';
+import { validateSearch } from './utils/project-list.validate';
 import { toText } from './utils/project-list.value';
 
 // SDM1020 Project List (SDM > SDM_Project — ROUTE_PATH 'sdm/project-list').
@@ -83,8 +84,21 @@ export const ProjectList = ({ tabId, title }: PageProps<MENU_ID>) => {
     enabled: !!filters[SHEETS.MAIN],
   });
 
-  // 등록 완료일 기본값 M-1(한 달 전 같은 날)~Today 는 store 초기값/reset 에서 FE dayjs 로 직접
-  // 산출한다 — 이전의 period 시트(PR_GET_DAY_RANGE) 앵커 소비·주입 effect 는 폐기 (P-27 변경).
+  // 등록 완료일 기본 구간 1년 — period 시트(PKG_SDM1010.P_SDM1010_GET_PERIOD 공유) 결과로 채운다.
+  //   두 날짜가 모두 빈 상태(최초 진입·조건 초기화)일 때만 — 저장된 조회조건 복원/사용자 입력은 보존.
+  const { data: periodData } = useTabProcQuery<MENU_ID, SHEETS.PERIOD>({
+    menuId: MENU_ID,
+    sheetName: SHEETS.PERIOD,
+    tabId,
+    filters: ONE_YEAR_PERIOD_FILTERS,
+    enabled: true,
+  });
+  useEffect(() => {
+    const row = periodData?.data?.[0];
+    if (!row || sc.regCompDateFr || sc.regCompDateTo) return;
+    setSearchCondition({ regCompDateFr: String(row.YMD_FR), regCompDateTo: String(row.YMD_TO) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [periodData, sc.regCompDateFr, sc.regCompDateTo]);
 
   // 재조회 = EditTracker clear + 체크박스 원본 스냅샷 폐기 (서버 3상태가 새 단일 원천)
   useEffect(() => {
@@ -152,40 +166,6 @@ export const ProjectList = ({ tabId, title }: PageProps<MENU_ID>) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [divisions, sc.divisionId]);
 
-  // 등록요청(REQ) — Checked 0건(P-07 MSG01019) → 'M' 행 0건(P-06 MSG00004) → confirm(P-08 MSG00710)
-  //   → '^' 벌크 1건 호출 (SPMS 표준 — lib/bulk-save. 변경본 INSERT + 원본 MODIFYING — D3 정정분)
-  //   → EVENT>0 toast MSG00711 / EVENT 0 안내
-  const handleReq = async () => {
-    const checked = collectCheckedRows<MainRow>(gridRef.current);
-    if (checked.length === 0) {
-      alertMsg(MSG.NO_CHECKED, '_선택한 항목이 존재하지 않습니다.');
-      return;
-    }
-    // ⭐ 확정 결정 — Checked 이면서 CRUD_TYPE 'M' 행만 (D4: SP 분기 부재 — 'M' 외 전송 금지)
-    const targets = checked.filter(r => r.CRUD_TYPE === 'M');
-    if (targets.length === 0) {
-      alertMsg(MSG.NO_CHANGES, '_수정된 내용이 없습니다.');
-      return;
-    }
-    if (!(await confirmMsg(MSG.REQ_CONFIRM, '_프로젝트를 등록/변경 하시겠습니까?'))) return;
-    const r = await callReqProjectReg(toBulkReqPayload(targets));
-    if (!r.ok) {
-      void setAlert({
-        type: 'alert',
-        content: r.message || t(MSG.REQ_FAIL, '_등록요청에 실패하였습니다.'),
-      });
-      if (r.event > 0) refreshMain(); // SP 내부 COMMIT — 부분 확정분 정합 재조회
-      return;
-    }
-    if (r.event === 0) {
-      // EVENT 0 — 처리된 행 없음 (허위성공 방지: 성공 토스트 금지, pending 유지)
-      setToast({ type: 'default', message: '처리된 행이 없습니다.' });
-      return;
-    }
-    setToast({ type: 'success', message: t(MSG.REQ_DONE, '_성공적으로 등록요청 되었습니다.') });
-    refreshMain();
-  };
-
   // 권한요청 링크 (E07) — 체크 有 = confirm MSG01003 / 체크 無 + 원래 CHECKED(해제 후) = 취소 confirm
   //   MSG01004 (P-12 — D12: SP 취소 경로는 PKG 정정 대기, FE 는 현재값 그대로 전달) / 체크 無 =
   //   MSG01002 (P-11) → 단건 call-proc → CODE '0'+EVENT>0 = toast MSG01005 + 재조회
@@ -240,6 +220,7 @@ export const ProjectList = ({ tabId, title }: PageProps<MENU_ID>) => {
       openAuthRegModal({
         pjtKey: toText(row.DPJT_KEY),
         projectName: toText(row.DPJT_NAME),
+        mgmtUserId: toText(row.MGMT_USER_ID),
       });
     },
     [openAuthRegModal]
@@ -253,15 +234,10 @@ export const ProjectList = ({ tabId, title }: PageProps<MENU_ID>) => {
     save: false,
     manual: false,
     upload: false,
+    // 날짜 컬럼을 화면 표시('YYYY.MM.DD')대로 내보낸다 (lib/grid excelDownloadWithDisplayDates 주석)
+    excel: () => excelDownloadWithDisplayDates(gridRef.current, 'ProjectList'),
   };
 
-  // 커스텀 버튼 — 등록요청(REQ, LBL00859 — 계약 ③. 텍스트 버튼 — hook #120)
-  const textButton = (label: string, action: () => void) => ({
-    label,
-    title: label,
-    action,
-    buttonLabel: label,
-  });
   const columnSettingButton = {
     label: t('LBL00605', 'Column Setting'),
     title: t('LBL00605', 'Column Setting'),
@@ -269,12 +245,8 @@ export const ProjectList = ({ tabId, title }: PageProps<MENU_ID>) => {
     iconComponent: <IcGridColumnSetup />,
     buttonLabel: '',
   };
-  const customButtons = [
-    columnSettingButton,
-    ...(hasButton(BTN.REQ)
-      ? [textButton(t('LBL01008', '_Mod Request'), () => void handleReq())]
-      : []),
-  ];
+  // 변경요청(REQ) 버튼은 SDM1010 프로젝트 등록 TAB1 의 등록완료 행 버튼으로 이관했다 (2026-09-18).
+  const customButtons = [columnSettingButton];
 
   // ⭐ 페이지 최상위 = fragment (래퍼 div 금지 — hook #132)
 
@@ -369,6 +341,7 @@ export const ProjectList = ({ tabId, title }: PageProps<MENU_ID>) => {
         open={!!authRegTarget}
         pjtKey={authRegTarget?.pjtKey ?? ''}
         projectName={authRegTarget?.projectName ?? ''}
+        mgmtUserId={authRegTarget?.mgmtUserId ?? ''}
         onClose={closeAuthRegModal}
         onSaved={refreshMain}
       />

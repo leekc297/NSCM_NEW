@@ -1,0 +1,35 @@
+{
+  "id": "20261215_132333_R2_ALL",
+  "at": "2026-12-15T13:23:33+09:00",
+  "ms": 1797308613017,
+  "rule": "R2",
+  "ruleName": "같은 오류 반복",
+  "title": "같은 오류 반복 공통 2회: ⬇️🔀 Source Download & Merge 미리보기 실패 (exit 2)",
+  "screen": "",
+  "sig": "⬇️🔀 Source Download & Merge 미리보기 | ⬇️ git fetch http<path> (계정 gyucheolleeN) …",
+  "count": 1,
+  "repeat": {
+    "same": 2,
+    "all": 2,
+    "screens": [],
+    "dup": false
+  },
+  "detail": "⬇️ git fetch https://github.com/eunjoo-hwang/nscm-fe.git (계정 gyucheollee297) …\nfatal: could not read Password for 'https://gyucheollee297@github.com': terminal prompts disabled\n⛔ fetch 실패",
+  "evidence": {
+    "log": ".vibe\\logs\\2026-12-15T13-23-32_wb0_2______Source_Download___Merge_____.log",
+    "exit": 2,
+    "whySrc": "tail",
+    "pid": 80656
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-15T13:23:33+09:00",
+      "by": "VMO",
+      "what": "AI 주간 한도 91%(멈춤 기준 90%), 재설정 2026-12-15 22:59. 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    }
+  ],
+  "waitWhy": "AI 주간 한도 91%(멈춤 기준 90%), 재설정 2026-12-15 22:59",
+  "waitAt": "2026-12-15T13:23:33+09:00"
+}

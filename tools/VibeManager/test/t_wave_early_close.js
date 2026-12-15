@@ -33,7 +33,7 @@ ev.init(vibeDir); watch.init(p, {}); agent.init({ paths: () => p, serverSvc: nul
 let gates = 0; const g0 = sc.gate; sc.gate = o => { gates++; return g0(o); };
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : (x === undefined ? '' : JSON.stringify(x).slice(0, 500))); if (!c) ok = false; };
 const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.stringify(m));
-let seq = 0; const add = (n, extra) => { seq++; const w = 'qwertyuiopasdfgh'[seq].repeat(4); const t = [`tools/VibeManager/${n}.js`, ...(extra || [])]; const r = im.add({ title: `${n} 값 ${w}`, evidence: `근거 ${n} ${w}`, targets: t, before_after: `변경 ${n} ${w}`, sig: `early ${n} ${w}`, check: 'S5' }, 'self'); const q = im.get(r.id); q.targets = t; q.gated = true; im.save(q); return r.id; };
+let seq = 0; const add = (n, extra) => { seq++; const w = 'qwertyuiopasdfghjklzxcvbnm가나다라마바사아자차카타파하'[seq].repeat(4); const t = [`tools/VibeManager/${n}.js`, ...(extra || [])]; const r = im.add({ title: `${n} 값 ${w}`, evidence: `근거 ${n} ${w}`, targets: t, before_after: `변경 ${n} ${w}`, sig: `early ${n} ${w}`, check: 'S5' }, 'self'); const q = im.get(r.id); q.targets = t; q.gated = true; im.save(q); return r.id; };
 const reset = () => { for (const f of ['a', 'b', 'c']) { W(`tools/VibeManager/${f}.js`, A0); fs.copyFileSync(path.join(root, 'tools', 'VibeManager', `${f}.js`), path.join(inst, `${f}.js`)); } try { fs.unlinkSync(path.join(vibeDir, 'runs.txt')); } catch { } gates = 0; };
 const runsOf = () => Object.fromEntries(fs.readFileSync(path.join(vibeDir, 'runs.txt'), 'utf8').trim().split(NL).map(l => { const a = l.split(' '); return [a[0], { s: Number(a[1]), e: Number(a[2]) }]; }));
 const hasLog = (id, re) => (im.get(id).history || []).some(h => re.test(h.what));
@@ -79,6 +79,34 @@ const hasLog = (id, re) => (im.get(id).history || []).some(h => re.test(h.what))
   A7.history = (A7.history || []).concat([1, 2].map(i => ({ at: `2026-12-05T09:0${i}:00+09:00`, by: 'VMO', what: '먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(시험 기록)' }))); im.save(A7);
   await im.approveWave([a7, b7], 'VMO 자동'); const A7b = im.get(a7);
   chk('⑦ 되돌림 3번째 = 1건씩(묶음에서 뺌)', A7b.status === 'pending' && A7b.noWave === true && !A7b.waveMax && im.EARLY_REVERT_MAX === 3, [A7b.status, A7b.noWave, A7b.waveMax]);
+  // ⑧ 개선안 20261212134331_SELF: 실패한 시험과 관련된 안만 되돌리고 게이트 1회 다시 실행
+  const T = (name, body) => W(`tools/VibeManager/test/${name}`, "const path=require('path');const v=n=>require(path.join(process.argv[2],n)).value;" + body + NL);
+  const ONE = cond => `const ok=${cond};console.log(ok?'PASS':'FAIL','값 확인');console.log(ok?'ALL PASS':'SOME FAIL');process.exit(ok?0:1);`;
+  const inInst = f => fs.readFileSync(path.join(inst, f), 'utf8');
+  T('t_a.js', ONE("v('a.js')!==5")); reset(); modes({ a: { v: 5, d: 300 }, b: { v: 3, d: 300 } }); const a8 = add('a'), b8 = add('b');
+  await im.approveWave([a8, b8], 'VMO 자동'); const A8 = im.get(a8), B8 = im.get(b8);
+  chk('⑧ a.js 만 읽는 시험 실패 = a 안은 대기로 되돌림, 근거 파일과 다시 실행 결과 기록', A8.status === 'pending' && R('tools/VibeManager/a.js') === A0 && inInst('a.js') === A0 && hasLog(a8, /관련된 안만 먼저 되돌림.*근거 t_a\.js ← tools\/vibemanager\/a\.js/) && hasLog(a8, /게이트 다시 실행 새로 어긋남 0건\. 나머지 1건 반영 완료 유지/), [A8.status, A8.history.slice(-3)]);
+  chk('⑧ 같은 묶음의 b 안은 반영 완료 유지(저장소, 설치 폴더), 게이트 = 반영 전, 묶음 끝, 다시 실행 1회씩', B8.status === 'applied' && /value: 3/.test(R('tools/VibeManager/b.js')) && /value: 3/.test(inInst('b.js')) && hasLog(b8, /묶음 끝 게이트 통과.*관련 안 1건 먼저 되돌림/) && gates === 3, [B8.status, gates, B8.history.slice(-2)]);
+  // c 는 자기 시험이 실패해 먼저 종료하지 않음. 그 시험이 묶음 끝에서도 실패하면 고르지 않음
+  reset(); modes({ a: { v: 5, d: 300 }, b: { v: 3, d: 300 }, c: { v: 7, d: 3000 } }); const a8c = add('a'), b8c = add('b'), c8 = add('c', ['tools/VibeManager/test/t_c.js']); T('t_c.js', ONE("v('c.js')!==7"));
+  await im.approveWave([a8c, b8c, c8], 'VMO 자동');
+  chk('⑧ 먼저 종료하지 않은 안이 관련된 시험도 실패 = 고르지 않고 전부 되돌림', im.get(a8c).status === 'pending' && im.get(b8c).status === 'pending' && hasLog(b8c, /관련 안만 고르지 않음: t_c\.js 관련 안 \S+ 은 먼저 종료한 안이 아님/), [im.get(a8c).status, im.get(b8c).status, im.get(b8c).history.slice(-2)]);
+  // ⑨ a 를 되돌린 뒤에는 b 때문에 다른 시험이 어긋남(처음에는 a 값 5 에 가려짐) → b 도 되돌림
+  T('t_hid.js', ONE("v('b.js')!==6||v('a.js')===5")); reset(); modes({ a: { v: 5, d: 300 }, b: { v: 6, d: 300 } }); const a9 = add('a'), b9 = add('b');
+  await im.approveWave([a9, b9], 'VMO 자동'); const A9 = im.get(a9), B9 = im.get(b9);
+  chk('⑨ 고른 안을 되돌린 뒤 게이트가 다시 어긋나면 b 안도 되돌림', gates === 3 && A9.status === 'pending' && B9.status === 'pending' && R('tools/VibeManager/b.js') === A0 && hasLog(b9, /새로 어긋남\(어느 안 때문인지 가리지 않음\).*t_hid\.js.*게이트 다시 실행 새로 어긋남 1건/), [gates, A9.status, B9.status, B9.history.slice(-2)]);
+  fs.unlinkSync(path.join(root, 'tools', 'VibeManager', 'test', 't_hid.js'));
+  // ⑩ 실패 문장이 300자에서 잘려 FAIL 줄이 건수보다 적음 → 고르지 않고 전부 되돌림
+  T('t_a.js', "const ok=v('a.js')!==5;for(let i=0;i<4;i++)console.log(ok?'PASS':'FAIL','값 확인 '+i+' '+'가'.repeat(120));process.exit(ok?0:1);"); reset(); modes({ a: { v: 5, d: 300 }, b: { v: 3, d: 300 } }); const a10 = add('a'), b10 = add('b');
+  await im.approveWave([a10, b10], 'VMO 자동'); const B10 = im.get(b10);
+  chk('⑩ 실패 문장의 FAIL 줄 수가 FAIL 건수보다 적으면 전부 되돌림, 다시 실행 안 함', gates === 2 && im.get(a10).status === 'pending' && B10.status === 'pending' && hasLog(b10, /관련 안만 고르지 않음: t_a\.js 실패 줄 \d개만 남음\(FAIL 4\)/), [gates, B10.status, B10.history.slice(-2)]);
+  // ⑪ 고르는 기준: 폴더 이름과 다른 팩 이름, 시험이 아닌 항목, 관련 안 없음
+  W('tools/Packs/domain/scm/pack.json', '{"name":"domain-scm"}'); W('tools/VibeManager/test/t_packs.js', '// 팩' + NL);
+  const rc = (files) => { const ids = files.map(() => add('a')); for (const id of ids) { const q = im.get(id); q.status = 'applied'; im.save(q); } return { ids, isDropped: () => false, filesOf: id => [files[ids.indexOf(id)]], early: new Map(ids.map(id => [id, {}])) }; };
+  const PK = 'S2 t_packs.js 실패: exit 1 · PASS 28 · FAIL 1 · FAIL R1 팩 domain-scm(domain, 새 팩) selftest 종료 코드 0 / SOME FAIL';
+  const x1 = rc(['tools/packs/domain/scm/entities.csv', 'tools/packs/asis-lang/powerbuilder/pack.json']); const y1 = im._relatedEarly([PK], x1);
+  chk('⑪ 실패 줄의 팩 이름 = 그 팩 폴더를 고친 안만 고름', !y1.why && y1.ids.size === 1 && y1.ids.has(x1.ids[0]), [y1.why, [...y1.ids]]);
+  chk('⑪ 시험이 아닌 항목, 관련 안을 못 찾은 실패 = 고르지 않음', /시험 실패가 아닌 항목/.test(im._relatedEarly([PK, 'S1 a.js 구문 오류: x'], x1).why) && /찾지 못함/.test(im._relatedEarly([PK], rc(['tools/vibemanager/b.js'])).why));
   chk('자리를 놓음', agent.status().busy === false);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

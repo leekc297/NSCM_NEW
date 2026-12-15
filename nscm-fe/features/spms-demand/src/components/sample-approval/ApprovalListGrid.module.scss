@@ -1,0 +1,22 @@
+// SDM 샘플 품의 공용 [1.] 품의 목록 그리드 (SDM2050 / SDM2060)
+
+.grid {
+  width: 100%;
+  height: 100%;
+}
+
+// 제목 Link — 클릭은 셀(hostElement click + hitTest)이 받는다. span 이 mousedown 대상이면 선택 refresh 가
+//   셀을 다시 그리며 span 을 갈아끼워 첫 클릭이 유실된다 (lib/grid useCellButtonPress 주석 참고)
+.linkCell {
+  cursor: pointer;
+  text-decoration: underline;
+  color: inherit; // 검정 (2026-09-22 사용자 요청 — 파란 링크색 아님)
+  pointer-events: none;
+  color: #0058fa;
+}
+
+// 현재 조회 중인 품의 행 — 홀수 행은 wijmo .wj-cell.wj-alt 배경이 덮어써 강조가 빠졌다 (2026-11-02)
+.selectedRow,
+:global(.wj-cell.wj-alt).selectedRow {
+  background-color: #eef4fb;
+}

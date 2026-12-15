@@ -1,0 +1,2 @@
+@94_ROOT_CAUSE_CHECK.sql
+EXIT

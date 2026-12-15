@@ -29,8 +29,8 @@ export const ProjectRegistrationForm = ({ hidden, onSearch }: ProjectRegistratio
   //   division 변경 = 쿼리키 변경 = 자동 재적재.
   const [divisions, endCustomers, myAuthTypes, regStatuses] = useTabComboQueries({
     filters: [
-      'MyDivision',
-      { comboId: 'EndCustomerByDivision', divisionId: `'${searchParams.divisionId}'` },
+      'SpmsMyDivisionFilter',
+      { comboId: 'SpmsEndCustomerByDivision', divisionId: `'${searchParams.divisionId}'` },
       'DpjtAuthType',
       'DpjtRegStatus',
     ],
@@ -58,7 +58,7 @@ export const ProjectRegistrationForm = ({ hidden, onSearch }: ProjectRegistratio
           <Grid size={3}>
             <FormItem
               className={commonStyles.formItem}
-              label={t('LBL00001', '_Div.')}
+              label={t('LBL01232', '_사업부')}
               labelAlign='right'
               required
               render={() => (

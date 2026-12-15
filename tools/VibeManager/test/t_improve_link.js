@@ -78,7 +78,74 @@ const tick = () => new Promise(r => setImmediate(r)); const cp = require('child_
   chk('20 resolved_by 없이 시험만 바꾼 반영 = applied, 절 종류 defect', r4.p.status === 'applied' && rec(r4.p.id).kind !== 'dup', show(r4));
   const r5 = await go(4, { [TF]: '// 4\n' }, { applied: true, verified: false, resolved_by: 1 });
   chk('21 검증 실패면 resolved_by 가 있어도 대체하지 않음', r5.p.status !== 'superseded' && r5.p.status !== 'applied', show(r5));
+  // 개선안 20261213193322_SELF: 판정은 앞선 반영 전체로 함. 실패 묶음 applyfail|orch-vision.js 2건의 실제 id, resolved_by, 대상 밖 CSV 2개. 해결한 안은 9건 중 가장 먼저 반영됨
+  { const TV = ['orch-vision', 'orch-afterwork', 'orch-usercheck'].map(n => `tools/VibeManager/${n}.js`), FIX = '20261210173840_INC', now = Date.now(); for (const t of TV) W(t, 'module.exports = 1;\n');
+    const pv = (id, ms, targets, o) => im.save(Object.assign({ id, at: '', ms, source: 'incident', status: 'pending', sig: id, title: id, evidence: 'e', targets, before_after: 'x', verify: '', history: [] }, o));
+    const CS = ['20261211155040_INC', '20261210202703_INC']; for (const id of CS) pv(id, now - 7200000, TV, { title: `Role 이 멈춰 있으면 정기 컨설팅을 종전대로 돌림 ${id}` });
+    const PR = [FIX]; for (let i = 0; i < 8; i++) PR.push(`2026121099980${i}_INC`); PR.forEach((id, i) => pv(id, now - 9000000, i ? [TV[2]] : TV, { status: 'applied', appliedMs: now - 3600000 + i * 1000 }));
+    const OLD = '20261210999810_INC', FAR = '20261210999811_INC'; pv(OLD, now - 9000000, TV, { status: 'applied', appliedMs: now - 7300000 }); pv(FAR, now - 9000000, ['tools/VibeManager/zz-far.js'], { status: 'applied', appliedMs: now - 1000 });
+    const ids = im.laterOnSame(im.get(CS[0])).map(x => x.id); chk('21b 앞선 반영 9건이면 가장 이른 안도 laterOnSame 에 있음', ids.length === 9 && ids[8] === FIX, ids.join());
+    chk('21c 이 안 등록 전에 반영된 안은 없음', !ids.includes(OLD)); chk('21d 다른 파일 안은 없음', !ids.includes(FAR));
+    const CSV = ['Doc/_doc_style/orch-usercheck.js.style.csv', 'Doc/_doc_style/orch-vision.js.style.csv'];
+    for (const id of CS) {
+      agent.runClaude = async () => { for (const f of CSV) W(f, `${id}\n`); return { ok: true, code: 0, ms: 5, costUsd: 0, log: '', text: '```json\n' + JSON.stringify({ applied: false, already_applied: false, verified: true, resolved_by: FIX, changed_files: [], verify_result: 'ok', note: `${FIX} 로 해결됨` }) + '\n```' }; };
+      const r = await im.approve(id, '시험'); const q = im.get(id); const last = q.history.slice(-1)[0].what;
+      chk(`21e ${id}: resolved_by 가 9번째 앞선 반영, 대상 밖 CSV 2개 = superseded`, r.status === 'superseded' && q.supersededBy === FIX && /다른 파일 2개/.test(last) && CSV.every(f => fs.readFileSync(path.join(root, f), 'utf8') === `${id}\n`), JSON.stringify([q.status, q.supersededBy, last]));
+    }
+    for (const id of [...PR, OLD, FAR]) im.save(Object.assign(im.get(id), { status: 'rejected' })); }
   Object.assign(sc, { gate: keep.gate, preflight: keep.pre, syncInstalled: keep.sync }); agent.runClaude = keep.run;
+  // 개선안 20261212213341_SELF: 바꿀 내용 없이 열린 안을 기다리라고만 적은 안은 등록하지 않고 그 안에 근거와 사건을 붙임. 제목, 본문, 대상 = 실제 안 3건 원문(대상의 시험 파일은 비교에 쓰지 않아 1개만 둠)
+  const IMP = 'tools/VibeManager/orch-improve.js', SC = 'tools/VibeManager/orch-selfcheck.js', TL = 'tools/VibeManager/test/t_improve_link.js'; const A = '20261209162457_SELF', B = '20261210164625_INC';
+  const put = (id, title, tg) => im.save({ id, at: '', ms: Date.now(), source: id.split('_')[1] === 'SELF' ? 'self' : 'incident', status: 'pending', sig: 'wait ' + id, title, evidence: 'e', targets: [tg, TL], before_after: 'x', history: [] });
+  put(A, '반영 전 게이트 호출에 안 id 넘김', IMP); put(B, '시험 도중 파일 변경 때 회차 멈춤', SC);
+  const cnt = () => fs.readdirSync(path.join(vibeDir, 'orch', 'proposals')).filter(x => x.endsWith('.json')).length; const hist = id => im.get(id).history;
+  const real = [
+    { title: 'U49 반영 전 게이트 305초, 안 id 없음 = 대기 안 2건과 같은 원인', targets: [IMP, SC, TL], evidence: '근거 하나', before_after: '대기 안 20261209162457_SELF(반영 전 게이트에 안 id 넘김)와 20261210164625_INC(시험 도중 파일 변경 시 그 회차를 멈추고 조용해진 뒤 다시 잼)를 반영하면 이번 사건의 두 원인이 없어짐. 새 변경 없음' },
+    { title: 'U49 반영 전 게이트 351초, 안 id 없음 = 대기 안 20261210173950_INC 와 같은 원인', targets: [IMP, SC, TL], evidence: '근거 둘', before_after: '새 변경 없음. 20261209162457_SELF(반영 전, 반영 뒤 게이트 호출에 propId 넘김)와 20261210164625_INC(시험 도중 파일 변경 시 회차를 멈추고 조용해진 뒤 다시 잼)를 반영하면 이 사건의 두 원인이 없어짐' },
+    { title: '반영 게이트 시험 도중 VM 파일이 바뀌면 그 회차를 바로 멈추고 파일이 조용해진 뒤 다시 잼(기존 안과 같음)', targets: [SC, TL], evidence: '근거 셋', before_after: '대기 안 20261210164625_INC 를 반영하면 됨. 새 변경 없음' }];
+  const n0 = cnt(); const inc = watch.raise('R12', { title: '게이트 오래 걸림', key: 'gate-wait' }); const w = []; const h = [];
+  for (const o of real) { await tick(); w.push(im.add(Object.assign({}, o, w.length ? {} : { incident: inc.id }), 'incident')); h.push([hist(A).length, hist(B).length]); }
+  chk('22 열린 안을 기다리라고만 적은 실제 안 3건 = 새 안 0건, waitOnly', cnt() === n0 && w.every(x => x.waitOnly === true && !x.id && x.status === 'pending') && w.map(x => x.dup).join() === [A, A, B].join(), JSON.stringify([cnt() - n0, w]));
+  chk('23 조건에 맞는 열린 안마다 이력에 제목, 근거, 사건 id 1줄', JSON.stringify(h) === '[[1,1],[2,2],[2,3]]' && [A, B].every(id => hist(id)[0].what.includes(real[0].title) && hist(id)[0].what.includes('근거 하나') && hist(id)[0].what.includes(inc.id)), JSON.stringify(h));
+  const hd = (watch.get(inc.id) || {}).handler || {}; chk('24 사건 담당 = 반환 dup', !!w[0].dup && hd.ref === w[0].dup && hd.by === 'autoapply', JSON.stringify(hd));
+  await tick(); const ne = im.add({ title: '안내 글에 안 번호를 적은 실제 변경', targets: [SC], evidence: 'e', before_after: '전: 안 번호 없음. 후: 안 번호를 적음. 새 변경 없음. ' + B + ' 와 다른 줄임' }, 'incident');
+  const ne2 = im.add({ title: '문구 표시 바꾸기', targets: [SC], evidence: 'e', before_after: B + ' 반영 뒤 화면에 새 변경 없음 문구를 보임' }, 'incident');
+  chk("25 본문에 '전:', '후:' 가 있거나 '새 변경 없음'이 독립된 문장이 아니면 새 안 등록", !!ne.id && !ne.dup && !!ne2.id && !ne2.dup, JSON.stringify([ne, ne2]));
+  await tick(); const no = im.add({ title: '겹치지 않는 대상', targets: ['tools/VibeManager/zz-none.js', TL], evidence: 'e', before_after: real[2].before_after }, 'incident');
+  chk('26 시험 파일만 겹치면 새 안 등록', !!no.id && !no.dup, JSON.stringify(no));
+  for (const id of [A, B]) { const x = im.get(id); x.status = 'applied'; x.appliedMs = Date.now(); im.save(x); }
+  await tick(); const dn = im.add(Object.assign({}, real[0], { sig: '반영된 안만 가리킴' }), 'incident');
+  chk('27 가리킨 안이 이미 반영됐으면 새 안 등록', !!dn.id && !dn.dup, JSON.stringify(dn));
+  // 개선안 20261212215619_SELF: 같은 안 표시(dupOf, '<id> 와 같음'). 제목, 본문, 대상 = 실제 안 원문
+  const UC = 'tools/VibeManager/orch-usercheck.js', O1 = '20261210202522_INC', A2 = '20261210164626_INC'; const setSt = (id, st, ms) => { const x = im.get(id); x.status = st; if (ms) x.appliedMs = ms; im.save(x); }; const mod = (id, o) => im.save(Object.assign(im.get(id), o));
+  put(O1, '반영 실패 원인 판정이 VMO 복원 꼬리 글을 대상 어긋남으로 읽고, 할 일 없던 안(바뀐 파일 0건, resolved_by)을 실패로 셈', UC); mod(O1, { source: 'self' }); put(A2, '시험 도중 바뀐 파일 다루기', SC);
+  const D1 = { title: '반영 실패 원인 판정에서 VMO 복원 꼬리 글 제외(대기 안과 같음)', evidence: '근거 1848', targets: [UC, IMP, TL], before_after: O1 + ' 의 before_after 와 같음', dupOf: O1 };
+  const reg = r => !!r.id && !r.dup; const m0 = cnt(); await tick();
+  const inc2 = watch.raise('R12', { title: '같은 안 표시', key: 'declared-dup' }); const d1 = im.add(Object.assign({}, D1, { incident: inc2.id }), 'self');
+  chk('28 ① 실제 20261211184853_SELF 입력(dupOf, 출처 같음) = 새 안 0건, declared, 원래 안 이력 1줄, 사건 담당', cnt() === m0 && d1.dup === O1 && d1.declared === true && hist(O1).length === 1 && hist(O1)[0].what.includes(D1.title) && hist(O1)[0].what.includes('근거 1848') && /출처 self/.test(hist(O1)[0].what) && ((watch.get(inc2.id) || {}).handler || {}).ref === O1, JSON.stringify([d1, hist(O1)]));
+  const d1b = im.add(Object.assign({}, D1, { dupOf: undefined, sig: '글만 있음' }), 'self'); chk("28b dupOf 없이 before_after 전체가 '<id> 의 before_after 와 같음' = 붙음", d1b.dup === O1 && d1b.declared === true && cnt() === m0, JSON.stringify(d1b));
+  const R2 = { title: real[2].title, targets: [SC, TL], evidence: '근거 2032', before_after: '대기 안 ' + A2 + ' 를 반영하면 됨. 새 변경 없음' };
+  const d2 = im.add(Object.assign({}, R2, { sig: '둘' }), 'incident'); chk('29 ② 실제 20261210203209_INC 입력(dupOf 없음, before_after 글) = 새 안 0건', d2.dup === A2 && !d2.id && cnt() === m0 && hist(A2).length === 1, JSON.stringify(d2));
+  setSt(A2, 'apply-failed'); const d2b = im.add(Object.assign({}, R2, { sig: '둘 실패' }), 'incident'); chk('29b 원래 안이 반영 실패 상태여도 붙음', d2b.dup === A2 && d2b.declared === true && cnt() === m0, JSON.stringify(d2b));
+  const rv = im.add({ title: '고친 안 새 제목', evidence: 'e', targets: [SC], before_after: 'x', dupOf: A2, sig: '고친 안#r1' }, 'self'); chk('29c 고친 안(#r1)은 자기가 고치는 반영 실패 안에 붙지 않음', reg(rv), JSON.stringify(rv)); setSt(A2, 'pending');
+  const tt = im.add({ title: '전혀 다른 글(' + A2 + ' 과 같음)', evidence: 'e', targets: [SC], before_after: '전: 가. 후: 나.' }, 'incident'); chk("29d 제목 끝 괄호 '(<id> 과 같음)' = 붙음", tt.dup === A2 && tt.declared === true, JSON.stringify(tt));
+  const S0 = '20261210999901_INC'; put(S0, '대체된 안', SC); mod(S0, { status: 'superseded', supersededBy: A2 });
+  const ch = im.add({ title: '대체된 안을 가리킴', evidence: 'e', targets: [SC], before_after: 'x', dupOf: S0 }, 'incident'); chk('29e 대체된 안이면 supersededBy 를 따라감', ch.dup === A2 && ch.declared === true, JSON.stringify(ch));
+  setSt(O1, 'applied', Date.now() - 5000); const d3 = im.add(Object.assign({}, D1, { sig: '셋' }), 'self'); chk('30 ③ dupOf 대상이 applied = 등록하고 pr.dupOf 저장', reg(d3) && im.get(d3.id).dupOf === O1, JSON.stringify(d3));
+  setSt(O1, 'pending'); await tick(); const d4 = im.add({ title: '넷째 서로 무관', evidence: 'e', targets: ['tools/VibeManager/zz-four.js', TL], before_after: 'x', dupOf: O1 }, 'self'); chk('31 ④ 시험 아닌 대상이 안 겹침 = 등록', reg(d4), JSON.stringify(d4));
+  const d5 = im.add({ title: '다섯째 없는 번호', evidence: 'e', targets: [UC], before_after: 'x', dupOf: '20200101000000_SELF' }, 'self'); chk('32 ⑤ 없는 id = 등록', reg(d5), JSON.stringify(d5));
+  const d6 = im.add({ title: '여섯째 덧붙인 변경', evidence: 'e', targets: [UC], before_after: O1 + ' 와 같음: 기록 줄에 원인 칸을 더함' }, 'self'); chk("33 ⑥ '<id> 와 같음: <추가 변경>' = 등록", reg(d6), JSON.stringify(d6));
+  const d7 = im.add({ title: '일곱째 다시 올림(' + O1 + ' 와 같음)', evidence: 'e', targets: [UC], before_after: 'x', dupOf: O1, check: 'BQ', selfKey: 'BQ|x' }, 'self'); chk('34 ⑦ check BQ = 등록', reg(d7), JSON.stringify(d7));
+  const fp = im.add({ title: '여덟째 후속', evidence: 'e', targets: [UC], before_after: 'x', dupOf: O1, check: 'FU', selfKey: 'FU|' + O1 }, 'self'); chk('34b 후속 안이 부모를 가리킴 = 등록', reg(fp), JSON.stringify(fp));
+  // ⑧ 이미 등록된 같은 안의 반영
+  let calls = 0, gates = 0; sc.preflight = () => ({ ok: true }); sc.gate = async () => { gates++; return { ok: true, text: '가짜', detail: [] }; }; agent.runClaude = async () => { calls++; return { ok: true, code: 0, ms: 1, text: '' }; };
+  setSt(O1, 'applied', Date.now() + 1000); const a8 = await im.approve(d3.id, '시험'); const p8 = im.get(d3.id);
+  chk('35 ⑧ 원래 안이 뒤에 applied = superseded, Claude 호출 0번, 게이트 0번, 이력 1줄', a8.ok && p8.status === 'superseded' && p8.supersededBy === O1 && calls === 0 && gates === 0 && p8.history.length === 1 && p8.history[0].what.includes(O1) && !p8.applyBy && !p8.approvedWait, JSON.stringify([a8, calls, gates, p8.history]));
+  const e8 = '20261210999902_INC'; put(e8, '이미 등록된 열린 안의 중복', SC); mod(e8, { dupOf: A2, evidence: '근거 열림' }); const hn = hist(A2).length; const b8 = await im.approve(e8, '시험');
+  chk('36 원래 안이 열려 있음 = 근거를 더하고 대체', b8.status === 'superseded' && im.get(e8).supersededBy === A2 && hist(A2).length === hn + 1 && hist(A2).pop().what.includes('근거 열림') && im.get(A2).status === 'pending' && calls === 0, JSON.stringify(b8));
+  mod(d7.id, { ms: Date.now() - 60000 }); await im.approve(d7.id, '시험'); chk('37 check BQ 안은 반영 때도 대체하지 않음(Claude 호출 1번)', calls === 1 && im.get(d7.id).status !== 'superseded', JSON.stringify([calls, im.get(d7.id).status]));
+  const o9 = '20261210999903_INC'; put(o9, '먼저 반영된 뒤 다시 올린 안', UC); mod(o9, { dupOf: O1, ms: Date.now() + 60000 }); await im.approve(o9, '시험'); chk('38 원래 안이 이 안을 만들기 전에 applied = 종전대로 반영 진행', calls === 2 && im.get(o9).status !== 'superseded', JSON.stringify([calls, im.get(o9).status]));
+  Object.assign(sc, { gate: keep.gate, preflight: keep.pre }); agent.runClaude = keep.run;
 })().catch(e => chk('예외 없음', false, e.stack)).then(() => {
 try { agent.dispose && agent.dispose(); watch.dispose && watch.dispose(); im.dispose && im.dispose(); } catch { }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

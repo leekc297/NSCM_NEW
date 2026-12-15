@@ -1,0 +1,67 @@
+{
+ "label": "PP_BASE1",
+ "proc": "ZT_PPF_FIXED_PERF",
+ "object_id": 195154,
+ "args": {
+  "P_PLAN_CYCLE": "WEEKLY",
+  "P_PLAN_START_YYYYMMDD": "20261116",
+  "P_PLAN_ID": "1470",
+  "P_MODELING_ID": "MODELING",
+  "P_SEQ": "99",
+  "P_PLAN_TYPE": "MA",
+  "P_MASTER_ID": "82::WEEKLY",
+  "P_DIVISION_ID": "82",
+  "P_ENGINE_PLAN_ID": "PERF",
+  "P_USER_ID": "PERF1215"
+ },
+ "binds": {},
+ "ds0": false,
+ "elapsed_sec": 105.8,
+ "out": {
+  "O_RETURN": 1.0
+ },
+ "logical_reads": 4885005,
+ "temp_writes": 0,
+ "stmts": [
+  {
+   "sec": 105.78,
+   "sql_id": "ggj2zxyk7pga6",
+   "plan": 1049541443,
+   "line": 160,
+   "gets": 4883834,
+   "rows": 1241853
+  },
+  {
+   "sec": 0.03,
+   "sql_id": "b4kk39hh45x10",
+   "plan": 1962685298,
+   "line": 94,
+   "gets": 1063,
+   "rows": 1
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "69ysvg5bb6bk9",
+   "plan": 4056541509,
+   "line": 59,
+   "gets": 12,
+   "rows": 1
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "13skdwnvvutvc",
+   "plan": 2223517580,
+   "line": 152,
+   "gets": 60,
+   "rows": 0
+  }
+ ],
+ "result": {
+  "rows": 1241853,
+  "hash": 2665217413925444,
+  "qtysum": -20579769927.59709,
+  "qty_col": "(result.sql)",
+  "sec": 2.3
+ },
+ "at": "2026-12-15 14:28:16"
+}

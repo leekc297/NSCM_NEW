@@ -164,6 +164,11 @@
         "tools/DbConn/_scratch/cs_dlg.png",
         "tools/DbConn/_scratch/cs_today.png"
       ]
+    },
+    {
+      "at": "2026-12-14T16:16:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T16:15:36+09:00"
     }
   ],
   "self": true,
@@ -337,5 +342,7 @@
       }
     ]
   },
-  "snap": "prop_20261209030411_SELF"
+  "snap": "prop_20261209030411_SELF",
+  "effectiveMs": 1797232536249,
+  "effectiveAt": "2026-12-14T16:15:36+09:00"
 }

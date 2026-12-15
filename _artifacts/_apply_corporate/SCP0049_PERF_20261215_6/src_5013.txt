@@ -1,0 +1,442 @@
+ 1170       V_MAX_DAY             VARCHAR2(8 CHAR);
+ 1171 
+ 1172       /* 버전별 division, op group 설정 */
+ 1173       V_VER_DIVISION_ID     VARCHAR2(4000);
+ 1174       V_VER_GROUP           VARCHAR2(4000);
+ 1175 
+ 1176    BEGIN
+ 1177       /* ///////////////////////////////////////////////////////////////////////////////// */
+ 1178       /* ///////////////////////////////////////////////////////////////////////////////// */
+ 1179       DELETE FROM GT_SCP0049_LOOKUP;
+ 1180       DELETE FROM GT_SCP0049_STD;
+ 1181       DELETE FROM GT_SCP0049_STD_ITEM;
+ 1182       DELETE FROM GT_SCP0049_STD_ITEM_DATA;
+ 1183       DELETE FROM GT_SCP0049_STD_ITEM_TACT;
+ 1184       DELETE FROM GT_SCP0049_STD_ITEM_YIELD;
+ 1185       DELETE FROM GT_SCP0049_AVG_DATA;
+ 1186       DELETE FROM GT_SCP0049_AVG;
+ 1187       DELETE FROM GT_SCP0049_AVG_MIN_MAX;
+ 1188       DELETE FROM GT_SCP0049_DMY;
+ 1189       DELETE FROM GT_SCP0049_ADD_STD;
+ 1190       DELETE FROM GT_SCP0049_LTY;
+ 1191       DELETE FROM GT_SCP0049_LTY_RESULT;
+ 1192       DELETE FROM GT_SCP0049_ALL;
+ 1193 
+ 1194       V_TODAY              := TO_DATE(P_TODAY_YYYYMMDD, 'YYYYMMDD');
+ 1195       V_CHECK_LINE         := P_CHECK_LINE;
+ 1196 
+ 1197       V_RESULT_TABLE_MONTH := TO_CHAR(ADD_MONTHS(V_TODAY, -V_RESULT_MONTH), 'YYYYMMDD');
+ 1198 
+ 1199       V_BEF_M6_YYYYMM      := TO_CHAR(ADD_MONTHS(V_TODAY, -6), 'YYYYMM');
+ 1200       V_BEF_M5_YYYYMM      := TO_CHAR(ADD_MONTHS(V_TODAY, -5), 'YYYYMM');
+ 4990 ]';
+ 4991          END IF;
+ 4992 
+ 4993          --E20260629-000313 DAILY_CAPA/TACT_TIME 둘다 항상 표시 - CATEGORY_ID, ITEM_ID 정렬하기 위해 추가함, UI sOrderBy 정렬 다시함
+ 4994          V_MEXEC := V_MEXEC || q'[
+ 4995  ORDER BY XA.DIVISION_ID NULLS FIRST
+ 4996         , XA.COMPANY_ID NULLS FIRST
+ 4997         , XA.SITE_ID NULLS FIRST
+ 4998         , XA.PLANT_ID NULLS FIRST
+ 4999         , XA.FACTORY_ID NULLS FIRST
+ 5000         , XA.LINE_ID NULLS FIRST
+ 5001         , XA.OPERATION_ID DESC NULLS LAST
+ 5002         , UPPER(XA.ELECTRODE_ORDER) NULLS FIRST
+ 5003         , UPPER(XA.ELECTRODE_TYPE) NULLS FIRST
+ 5004         , XA.CATEGORY_ORDER NULLS FIRST
+ 5005         , XA.SORT_ORDER NULLS FIRST
+ 5006         , UPPER(XA.CATEGORY_ID) DESC NULLS LAST
+ 5007         , UPPER(XA.ITEM_ID) NULLS FIRST
+ 5008 ]';
+ 5009 
+ 5010          IF P_SEARCH_TYPE = 'EXCEL' THEN
+ 5011             OPEN O_RC FOR V_MEXEC USING P_USER_AUTH, P_USER_ID;
+ 5012          ELSE
+ 5013             OPEN O_RC FOR V_MEXEC;
+ 5014          END IF;
+ 5015 
+ 5016          /* ////////////////////////////////////////////////////////////////////// */
+ 5017          /* PROGRESS 조회                                                          */
+ 5018          /* 현재 조회된 건수는 화면에서 처리 한다                                  */
+ 5019          /* ////////////////////////////////////////////////////////////////////// */
+ 5020          OPEN O_RC2 FOR
+ 5021          SELECT /*+ OPT_PARAM('_push_join_predicate' 'false') */ CASE WHEN ROUND(CAST(TOT_CONFIRM       AS BINARY_DOUBLE) / TOT_CNT       * 100, 2) IS NULL THEN NULL ELSE RTRIM(TO_CHAR(ROUND(CAST(TOT_CONFIRM       AS BINARY_DOUBLE) / TOT_CNT       * 100, 2), 'FM9999999990.99'), '.') || ' %' END AS TOT_PROGRESS
+ 5022               , CASE WHEN ROUND(CAST(AUTO_CONFIRM      AS BINARY_DOUBLE) / AUTO_CNT      * 100, 2) IS NULL THEN NULL ELSE RTRIM(TO_CHAR(ROUND(CAST(AUTO_CONFIRM      AS BINARY_DOUBLE) / AUTO_CNT      * 100, 2), 'FM9999999990.99'), '.') || ' %' END AS AUTO_PROGRESS
+ 5023               , CASE WHEN ROUND(CAST(SMALL_CONFIRM     AS BINARY_DOUBLE) / SMALL_CNT     * 100, 2) IS NULL THEN NULL ELSE RTRIM(TO_CHAR(ROUND(CAST(SMALL_CONFIRM     AS BINARY_DOUBLE) / SMALL_CNT     * 100, 2), 'FM9999999990.99'), '.') || ' %' END AS SMALL_PROGRESS
+ 5024               , CASE WHEN ROUND(CAST(ELECTRODE_CONFIRM AS BINARY_DOUBLE) / ELECTRODE_CNT * 100, 2) IS NULL THEN NULL ELSE CASE WHEN ROUND(CAST(ELECTRODE_CONFIRM AS BINARY_DOUBLE) / ELECTRODE_CNT * 100, 2) IS NULL THEN NULL ELSE RTRIM(TO_CHAR(ROUND(CAST(ELECTRODE_CONFIRM AS BINARY_DOUBLE) / ELECTRODE_CNT * 100, 2), 'FM9999999990.99'), '.') || ' %' END END AS ELECTRODE_PROGRESS
+ 5025            FROM ( SELECT SUM(IA.CNT)                                                                 AS TOT_CNT
+ 5026                        , SUM(IA.CONFIRM_CNT)                                                         AS TOT_CONFIRM
+ 5027                        , SUM(CASE WHEN IA.DIVISION_ID IN ('81', '82') THEN IA.CNT         ELSE 0 END) AS AUTO_CNT
+ 5028                        , SUM(CASE WHEN IA.DIVISION_ID IN ('81', '82') THEN IA.CONFIRM_CNT ELSE 0 END) AS AUTO_CONFIRM
+ 5029                        , SUM(CASE WHEN IA.DIVISION_ID = '40'          THEN IA.CNT         ELSE 0 END) AS SMALL_CNT
+ 5030                        , SUM(CASE WHEN IA.DIVISION_ID = '40'          THEN IA.CONFIRM_CNT ELSE 0 END) AS SMALL_CONFIRM
+ 5031                        , SUM(CASE WHEN IA.OPERATION_GROUP_ID = 'E'    THEN IA.CNT         ELSE 0 END) AS ELECTRODE_CNT
+ 5032                        , SUM(CASE WHEN IA.OPERATION_GROUP_ID = 'E'    THEN IA.CONFIRM_CNT ELSE 0 END) AS ELECTRODE_CONFIRM
+ 5033 --                  FROM ( SELECT XA.DIVISION_ID  --  2026.11.27 AJS
+ 5034                     FROM ( SELECT /*+ NO_MERGE(XA) USE_HASH(B) */ XA.DIVISION_ID  --  2026.11.27 AJS
+ 5035                                 , XA.OPERATION_GROUP_ID
+ 5036                                 , COUNT(1) AS CNT
+ 5037                                 , SUM(CASE WHEN NVL(TRIM(B.CONFIRM_FLAG), 'N') = 'N' THEN 0 ELSE 1 END) AS CONFIRM_CNT
+ 5038 --                           FROM ( SELECT DISTINCT  --  2026.11.27 AJS
+ 5039                              FROM ( SELECT /*+ LEADING(C A B) USE_HASH(A) NO_MERGE(C) */ DISTINCT  --  2026.11.27 AJS
+ 5040                                            A.COMPANY_ID
+ 5041                                          , A.DIVISION_ID
+ 5042                                          , A.SITE_ID
+ 5043                                          , A.PLANT_ID
+ 5044                                          , A.FACTORY_ID
+ 5045                                          , A.LINE_ID
+ 5046                                          , A.OPERATION_ID
+ 5047                                          , A.ELECTRODE_TYPE
+ 5048                                          , B.LOSS_CODE
+ 5049                                          , B.CATEGORY
+ 5050                                          , B.LOSS_NAME
+ 5051                                          , SUBSTR(C.INSTANCE_TYPE, 1, 1) AS OPERATION_GROUP_ID
+ 5052                                       FROM SCM_LINE_M_SN A
+ 5053                                          , ( SELECT A.SEGMENT1   AS LOSS_CODE
+ 5054                                                   , A.ATTRIBUTE1 AS CATEGORY
+ 5055                                                   , A.ATTRIBUTE2 AS LOSS_NAME
+ 5056                                                   , A.SORT_ORDER
+ 5057                                                FROM SCM_SYS_LOOKUP_VALUE_SN A
+ 5058                                               WHERE 1 = 1
+ 5059                                                 AND A.LOOKUP_TYPE_CODE = 'CAPA_UI_LOSS_TYPE_DEFINIT'
+ 5060                                                 AND A.ATTRIBUTE7       = 'Y'
+ 5061                                            ) B
+ 5062                                          --  2026.11.27 AJS (START)
+ 5063                                          , ( SELECT VA.COMPANY_ID
+ 5064                                                   , VA.DIVISION_ID
+ 5065                                                   , VA.SITE_ID
+ 5066                                                   , VA.OPERATION_ID
+ 5067                                                   , VA.INSTANCE_TYPE
+ 5068                                                FROM ( SELECT RA.COMPANY_ID
+ 5069                                                            , RA.DIVISION_ID
+ 5070                                                            , RA.SITE_ID
+ 5071                                                            , RC.OPERATION_ID
+ 5072                                                            , RC.INSTANCE_TYPE
+ 5073                                                            , RC.INSTANCE_TYPE AS ORG_INSTANCE_TYPE
+ 5074                                                         FROM FP_INSTANCE_FACTORY_M_SN RB
+ 5075                                                            , SCM_FACTORY_M_SN         RA
+ 5076                                                            , SCM_OPERATION_M_SN       RC
+ 5077                                                        WHERE RB.FACTORY_ID    = RA.FACTORY_ID
+ 5078                                                          AND RA.COMPANY_ID    = RC.COMPANY_ID
+ 5079                                                          AND RA.DIVISION_ID   = RC.DIVISION_ID
+ 5080                                                          AND RA.SITE_ID       = RC.SITE_ID
+ 5081                                                          AND RB.INSTANCE_TYPE = RC.INSTANCE_TYPE
+ 5082                                                          AND RB.ACTIVE_FLAG   = 'Y'
+ 5083                                                          AND RA.ACTIVE_FLAG   = 'Y'
+ 5084                                                          AND RC.ACTIVE_FLAG   = 'Y'
+ 5085                                                          AND RC.OPERATION_ID <> 'F4500'
+ 5086                                                       UNION ALL
+ 5087                                                       SELECT QI.SEGMENT2   AS COMPANY_ID
+ 5088                                                            , QI.SEGMENT3   AS DIVISION_ID
+ 5089                                                            , QI.SEGMENT4   AS SITE_ID
+ 5090                                                            , QA.SEGMENT4   AS OPERATION_ID
+ 5091                                                            , QA.SEGMENT2   AS INSTANCE_TYPE
+ 5092                                                            , QA.ATTRIBUTE3 AS ORG_INSTANCE_TYPE
+ 5093                                                         FROM SCM_SYS_LOOKUP_VALUE_SN QA
+ 5094                                                            , SCM_SYS_LOOKUP_VALUE_SN QI
+ 5095                                                        WHERE QA.SEGMENT1         = QI.SEGMENT1
+ 5096                                                          AND EXISTS ( SELECT 1
+ 5097                                                                         FROM SCM_SYS_LOOKUP_VALUE_SN QJ
+ 5098                                                                        WHERE QJ.SEGMENT1         = QI.SEGMENT1
+ 5099                                                                          AND QJ.LOOKUP_TYPE_CODE = 'INSTANCE_ID'
+ 5100                                                                          AND QJ.ACTIVE_FLAG      = 'Y' )
+ 5101                                                          AND EXISTS ( SELECT 1
+ 5102                                                                         FROM FP_INSTANCE_FACTORY_M_SN QF
+ 5103                                                                            , SCM_FACTORY_M_SN         QG
+ 5104                                                                        WHERE QF.FACTORY_ID  = QG.FACTORY_ID
+ 5105                                                                          AND QF.INSTANCE_ID = QI.SEGMENT1
+ 5106                                                                          AND QG.PLANT_ID    = QI.SEGMENT5
+ 5107                                                                          AND QF.ACTIVE_FLAG = 'Y'
+ 5108                                                                          AND QG.ACTIVE_FLAG = 'Y' )
+ 5109                                                          AND NOT EXISTS ( SELECT 1
+ 5110                                                                             FROM FP_INSTANCE_FACTORY_M_SN PB
+ 5111                                                                                , SCM_FACTORY_M_SN         PA
+ 5112                                                                                , SCM_OPERATION_M_SN       PC
+ 5113                                                                            WHERE PB.FACTORY_ID    = PA.FACTORY_ID
+ 5114                                                                              AND PA.COMPANY_ID    = PC.COMPANY_ID
+ 5115                                                                              AND PA.DIVISION_ID   = PC.DIVISION_ID
+ 5116                                                                              AND PA.SITE_ID       = PC.SITE_ID
+ 5117                                                                              AND PB.INSTANCE_TYPE = PC.INSTANCE_TYPE
+ 5118                                                                              AND PB.ACTIVE_FLAG   = 'Y'
+ 5119                                                                              AND PA.ACTIVE_FLAG   = 'Y'
+ 5120                                                                              AND PC.ACTIVE_FLAG   = 'Y'
+ 5121                                                                              AND PC.OPERATION_ID <> 'F4500'
+ 5122                                                                              AND PB.INSTANCE_ID   = QA.SEGMENT1
+ 5123                                                                              AND PC.OPERATION_ID  = QA.SEGMENT3
+ 5124                                                                              AND PC.INSTANCE_TYPE = QA.SEGMENT2 )
+ 5125                                                          AND QA.LOOKUP_TYPE_CODE = 'INSTANCE_ADD_OPERATION'
+ 5126                                                          AND QA.ACTIVE_FLAG      = 'Y'
+ 5127                                                          AND QI.LOOKUP_TYPE_CODE = 'INSTANCE_INFO'
+ 5128                                                          AND QI.ACTIVE_FLAG      = 'Y'
+ 5129                                                     ) VA
+ 5130                                                   , ( SELECT SB.COMPANY_ID
+ 5131                                                            , SB.DIVISION_ID
+ 5132                                                            , SB.SITE_ID
+ 5133                                                            , SB.OPERATION_ID
+ 5134                                                            , SB.INSTANCE_TYPE
+ 5135                                                            , CASE WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.PLANT_ID = 'HQ06' THEN 'KR_CELL_M'
+ 5136                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.PLANT_ID = 'HQ10' THEN 'KR_CELL_M2'
+ 5137                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'E1' AND SB.PLANT_ID = 'HQ06' THEN 'KR_E_PRE_M'
+ 5138                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'E1' AND SB.PLANT_ID = 'HQ10' THEN 'KR_E_PRE_M2'
+ 5139                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'E3' AND SB.PLANT_ID = 'HQ10' THEN 'KR_E_PRE_M2'
+ 5140                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'B' AND SB.FACTORY_ID = 'A2' THEN 'KR_FORM_FW'
+ 5141                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'E2' THEN 'KR_E_POST_M'
+ 5142                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'F' THEN 'KR_FORM_M'
+ 5143                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'F0' THEN 'KR_FORM_T'
+ 5144                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'A' AND SB.INSTANCE_ID = 'KR_CELL_A2' THEN 'KR_CELL_A2'
+ 5145                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'A' AND SB.FACTORY_ID = 'AL' THEN 'KR_CELL_A2'
+ 5146                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'A' THEN 'KR_CELL'
+ 5147                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'E3' AND SB.FACTORY_ID != 'EG' THEN 'KR_E_PMIX'
+ 5148                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E3' AND SB.FACTORY_ID != 'EG' THEN 'KR_E_PMIX'
+ 5149                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'E3' AND SB.FACTORY_ID != 'ER' THEN 'KR_E_PMIX'
+ 5150                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E3' AND SB.FACTORY_ID = 'EG' THEN 'KR_E_PRE_A2'
+ 5151                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E3' AND SB.FACTORY_ID != 'ER' THEN 'KR_E_PMIX'
+ 5152                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E1' AND SB.FACTORY_ID != 'EG' THEN 'KR_E_PRE_A'
+ 5153                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E1' AND SB.FACTORY_ID = 'EG' THEN 'KR_E_PRE_A2'
+ 5154                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E1' AND SB.FACTORY_ID = 'EY' THEN 'KR_E_PRE_A2'
+ 5155                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E1' AND SB.FACTORY_ID = 'EZ' THEN 'KR_E_PRE_A2'
+ 5156                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E2' THEN 'KR_E_POST_A'
+ 5157                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'F' THEN 'KR_FORM_A'
+ 5158                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'P' THEN 'KR_PACK'
+ 5159                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'P' THEN 'KR_PACK_M'
+ 5160                                                                   WHEN SB.SITE_ID = 'A001' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'S' THEN 'KR_SRS'
+ 5161                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.MODEL_TYPE IN ('Cylindrical','Prismatic','Subminiature Cylindrical') THEN 'CN_CELL_M'
+ 5162                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.MODEL_TYPE IN ('Pouch','3D') THEN 'CN_CELL_M2'
+ 5163                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.MODEL_TYPE IN ('SF') THEN 'CN_CELL_M3'
+ 5164                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.MODEL_TYPE IN ('EGL') THEN 'CN_CELL_M4'
+ 5165                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'A' AND SB.MODEL_TYPE IN ('2D') THEN 'CN_CELL_M5'
+ 5166                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('40','81','82') AND SB.INSTANCE_TYPE = 'E3' THEN 'CN_E_PMIX'
+ 5167                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('81','82') AND SB.PLANT_ID = 'NA00' AND SB.INSTANCE_TYPE = 'E1' THEN 'CN_E_PRE'
+ 5168                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('81','82') AND SB.PLANT_ID = 'NA00' AND SB.INSTANCE_TYPE = 'E2' THEN 'CN_E_POST'
+ 5169                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('81','82') AND SB.PLANT_ID = 'NB01' AND SB.INSTANCE_TYPE = 'E1' THEN 'CN_E_PRE_AB'
+ 5170                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('81','82') AND SB.PLANT_ID = 'NB01' AND SB.INSTANCE_TYPE = 'E2' THEN 'CN_E_POST_AB'
+ 5171                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('40') AND SB.INSTANCE_TYPE = 'E1' THEN 'CN_E_PRE_M'
+ 5172                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID IN ('40') AND SB.INSTANCE_TYPE = 'E2' THEN 'CN_E_POST_M'
+ 5173                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'F' THEN 'CN_FORM_M'
+ 5174                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'NA00' AND SB.INSTANCE_TYPE = 'F' THEN 'CN_FORM_A'
+ 5175                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'NB01' AND SB.INSTANCE_TYPE = 'F' THEN 'CN_FORM_AB'
+ 5176                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.INSTANCE_TYPE = 'F0' THEN 'CN_FORM_T'
+ 5177                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'NJ02' AND SB.INSTANCE_TYPE = 'A' THEN 'CN_CELL_E'
+ 5178                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'NB02' AND SB.INSTANCE_TYPE = 'A' THEN 'CN_CELL_EB'
+ 5179                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'NA00' AND SB.INSTANCE_TYPE = 'A' THEN 'CN_CELL'
+ 5180                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'NB01' AND SB.INSTANCE_TYPE = 'A' THEN 'CN_CELL_AB'
+ 5181                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'NA00' AND SB.INSTANCE_TYPE = 'P' THEN 'CN_PACK'
+ 5182                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'NB01' AND SB.INSTANCE_TYPE = 'P' THEN 'CN_PACK_AB'
+ 5183                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '40' AND SB.PLANT_ID = 'NJ01' AND SB.INSTANCE_TYPE = 'P' THEN 'CN_PACK_M'
+ 5184                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'NJ02' AND SB.INSTANCE_TYPE = 'F' THEN 'CN_FORM_E'
+ 5185                                                                   WHEN SB.SITE_ID = 'A002' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'NB02' AND SB.INSTANCE_TYPE = 'F' THEN 'CN_FORM_EB'
+ 5186                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'MI00' AND SB.INSTANCE_TYPE = 'A' THEN 'US_CELL'
+ 5187                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'MI00' AND SB.INSTANCE_TYPE = 'E1' THEN 'US_E_PRE'
+ 5188                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E2' THEN 'US_E_POST'
+ 5189                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E3' THEN 'US_E_PMIX'
+ 5190                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'P' THEN 'US_PACK'
+ 5191                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'MI00' AND SB.INSTANCE_TYPE = 'F' THEN 'US_FORM_A'
+ 5192                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'MI02' AND SB.INSTANCE_TYPE = 'A' THEN 'US_CELL_A2'
+ 5193                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'MI02' AND SB.INSTANCE_TYPE = 'E1' THEN 'US_E_PRE_A2'
+ 5194                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81' AND SB.PLANT_ID = 'MI02' AND SB.INSTANCE_TYPE = 'F' THEN 'US_FORM_A2'
+ 5195                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'MI01' AND SB.INSTANCE_TYPE = 'A' THEN 'US_CELL_E'
+ 5196                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'MI01' AND SB.INSTANCE_TYPE = 'F' THEN 'US_FORM_E'
+ 5197                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'MI01' AND SB.INSTANCE_TYPE = 'E1' THEN 'US_E_PRE_E'
+ 5198                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'MI01' AND SB.INSTANCE_TYPE = 'P' THEN 'US_PACK_E'
+ 5199                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_UC' AND SB.PLANT_ID = 'GM00' AND SB.INSTANCE_TYPE = 'A' THEN 'UC_CELL_A'
+ 5200                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_UC' AND SB.PLANT_ID = 'GM00' AND SB.INSTANCE_TYPE = 'E1' THEN 'UC_E_PRE_A'
+ 5201                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_UC' AND SB.PLANT_ID = 'GM00' AND SB.INSTANCE_TYPE = 'F' THEN 'UC_FORM_A'
+ 5202                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_UC' AND SB.PLANT_ID = 'GM01' AND SB.INSTANCE_TYPE = 'A' THEN 'UC_CELL_A2'
+ 5203                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_UC' AND SB.PLANT_ID = 'GM01' AND SB.INSTANCE_TYPE = 'E1' THEN 'UC_E_PRE_A2'
+ 5204                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_UC' AND SB.PLANT_ID = 'GM01' AND SB.INSTANCE_TYPE = 'F' THEN 'UC_FORM_A2'
+ 5205                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HD' AND SB.PLANT_ID = 'HD00' AND SB.INSTANCE_TYPE = 'A' THEN 'HD_CELL_A'
+ 5206                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HD' AND SB.PLANT_ID = 'HD00' AND SB.INSTANCE_TYPE = 'E1' THEN 'HD_E_PRE_A'
+ 5207                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HD' AND SB.PLANT_ID = 'HD00' AND SB.INSTANCE_TYPE = 'F' THEN 'HD_FORM_A'
+ 5208                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HD' AND SB.PLANT_ID = 'HD00' AND SB.INSTANCE_TYPE = 'P' THEN 'HD_PACK_A'
+ 5209                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HG' AND SB.PLANT_ID = 'HG00' AND SB.INSTANCE_TYPE = 'A' THEN 'HG_CELL_A'
+ 5210                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HG' AND SB.PLANT_ID = 'HG00' AND SB.INSTANCE_TYPE = 'E1' THEN 'HG_E_PRE_A'
+ 5211                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '81_HG' AND SB.PLANT_ID = 'HG00' AND SB.INSTANCE_TYPE = 'F' THEN 'HG_FORM_A'
+ 5212                                                                   WHEN SB.SITE_ID = 'A004' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E3' THEN 'PL_E_PMIX'
+ 5213                                                                   WHEN SB.SITE_ID = 'A004' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'A' THEN 'PL_CELL'
+ 5214                                                                   WHEN SB.SITE_ID = 'A004' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'P' THEN 'PL_PACK'
+ 5215                                                                   WHEN SB.SITE_ID = 'A004' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'E1' THEN 'PL_E_PRE'
+ 5216                                                                   WHEN SB.SITE_ID = 'A004' AND SB.DIVISION_ID = '81' AND SB.INSTANCE_TYPE = 'E2' THEN 'PL_E_POST'
+ 5217                                                                   WHEN SB.SITE_ID = 'A004' AND SB.DIVISION_ID IN ('81','82') AND SB.INSTANCE_TYPE = 'F' THEN 'PL_FORM_A'
+ 5218                                                                   WHEN SB.SITE_ID = 'A007' AND SB.DIVISION_ID = '81_HM' AND SB.PLANT_ID = 'HM00' AND SB.INSTANCE_TYPE = 'A' THEN 'ID_CELL_A'
+ 5219                                                                   WHEN SB.SITE_ID = 'A007' AND SB.DIVISION_ID = '81_HM' AND SB.PLANT_ID = 'HM00' AND SB.INSTANCE_TYPE = 'E1' THEN 'ID_E_PRE_A'
+ 5220                                                                   WHEN SB.SITE_ID = 'A007' AND SB.DIVISION_ID = '81_HM' AND SB.PLANT_ID = 'HM00' AND SB.INSTANCE_TYPE = 'F' THEN 'ID_FORM_A'
+ 5221                                                                   WHEN SB.SITE_ID = 'A009' AND SB.DIVISION_ID = '81_ST' AND SB.PLANT_ID = 'ST00' AND SB.INSTANCE_TYPE = 'A' THEN 'ST_CELL_A'
+ 5222                                                                   WHEN SB.SITE_ID = 'A009' AND SB.DIVISION_ID = '81_ST' AND SB.PLANT_ID = 'ST00' AND SB.INSTANCE_TYPE = 'E1' THEN 'ST_E_PRE_A'
+ 5223                                                                   WHEN SB.SITE_ID = 'A009' AND SB.DIVISION_ID = '81_ST' AND SB.PLANT_ID = 'ST00' AND SB.INSTANCE_TYPE = 'F' THEN 'ST_FORM_A'
+ 5224                                                                   WHEN SB.SITE_ID = 'A009' AND SB.DIVISION_ID = '81_ST' AND SB.PLANT_ID = 'ST00' AND SB.INSTANCE_TYPE = 'P' THEN 'ST_PACK_A'
+ 5225                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_GM01' AND SB.INSTANCE_TYPE = 'A' THEN 'VP_GM_CELL_E'
+ 5226                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_HD00' AND SB.INSTANCE_TYPE = 'A' THEN 'VP_HD_CELL_E'
+ 5227                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_HD00' AND SB.INSTANCE_TYPE = 'P' THEN 'VP_HD_PACK_E'
+ 5228                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_HD00' AND SB.INSTANCE_TYPE = 'E' THEN 'VP_HD_E_PRE_E'
+ 5229                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_MI02' AND SB.INSTANCE_TYPE = 'A' THEN 'VP_MI2_CELL_E'
+ 5230                                                                   WHEN SB.SITE_ID = 'A009' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_ST00' AND SB.INSTANCE_TYPE = 'P' THEN 'VP_ST_PACK_E'
+ 5231                                                                   WHEN SB.SITE_ID = 'A009' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'VP_ST00' AND SB.INSTANCE_TYPE = 'A' THEN 'VP_ST_CELL_E'
+ 5232                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '40' AND SB.PLANT_ID = 'AZ00' AND SB.INSTANCE_TYPE = 'A' THEN 'AZ_CELL_M'
+ 5233                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '40' AND SB.PLANT_ID = 'AZ00' AND SB.INSTANCE_TYPE = 'E1' THEN 'AZ_E_PRE_M'
+ 5234                                                                   WHEN SB.SITE_ID = 'A003' AND SB.DIVISION_ID = '82' AND SB.PLANT_ID = 'MI04' AND SB.INSTANCE_TYPE = 'L' THEN 'US_LINK_E'
+ 5235                                                                   ELSE '-' END AS INSTANCE_ID
+ 5236                                                         FROM ( SELECT TA.COMPANY_ID
+ 5237                                                                     , TA.DIVISION_ID
+ 5238                                                                     , TA.SITE_ID
+ 5239                                                                     , TA.PLANT_ID
+ 5240                                                                     , TA.FACTORY_ID
+ 5241                                                                     , TA.OPERATION_ID
+ 5242                                                                     , TA.MODEL_TYPE
+ 5243                                                                     , TC.INSTANCE_TYPE
+ 5244                                                                     , TD.SEGMENT1 AS INSTANCE_ID
+ 5245                                                                  FROM SCM_LINE_M_SN           TA
+ 5246                                                                     , SCM_SYS_LOOKUP_VALUE_SN TD
+ 5247                                                                     , SCM_OPERATION_M_SN      TC
+ 5248                                                                 WHERE TA.LINE_ID             = TD.SEGMENT3(+)
+ 5249                                                                   AND TA.COMPANY_ID          = TC.COMPANY_ID
+ 5250                                                                   AND TA.DIVISION_ID         = TC.DIVISION_ID
+ 5251                                                                   AND TA.SITE_ID             = TC.SITE_ID
+ 5252                                                                   AND TA.OPERATION_ID        = TC.OPERATION_ID
+ 5253                                                                   AND TD.LOOKUP_TYPE_CODE(+) = 'INSTANCE_SPLIT_LINE_DEFINITION'
+ 5254                                                                   AND TD.ACTIVE_FLAG(+)      = 'Y'
+ 5255                                                                   AND TA.ACTIVE_FLAG         = 'Y'
+ 5256                                                                   AND TC.ACTIVE_FLAG         = 'Y'
+ 5257                                                              ) SB
+ 5258                                                        GROUP BY SB.COMPANY_ID
+ 5259                                                               , SB.DIVISION_ID
+ 5260                                                               , SB.SITE_ID
+ 5261                                                               , SB.PLANT_ID
+ 5262                                                               , SB.FACTORY_ID
+ 5263                                                               , SB.OPERATION_ID
+ 5264                                                               , SB.MODEL_TYPE
+ 5265                                                               , SB.INSTANCE_TYPE
+ 5266                                                               , SB.INSTANCE_ID
+ 5267                                                     ) VB
+ 5268                                               WHERE VA.COMPANY_ID        = VB.COMPANY_ID
+ 5269                                                 AND VA.DIVISION_ID       = VB.DIVISION_ID
+ 5270                                                 AND VA.SITE_ID           = VB.SITE_ID
+ 5271                                                 AND VA.OPERATION_ID      = VB.OPERATION_ID
+ 5272                                                 AND VA.ORG_INSTANCE_TYPE = VB.INSTANCE_TYPE
+ 5273                                                 AND VB.INSTANCE_ID      <> '-' ) C
+ 5274                                          --  2026.11.27 AJS (END)
+ 5275                                      WHERE 1 = 1
+ 5276                                        AND A.COMPANY_ID   = C.COMPANY_ID
+ 5277                                        AND A.DIVISION_ID  = C.DIVISION_ID
+ 5278                                        AND A.SITE_ID      = C.SITE_ID
+ 5279                                        AND A.OPERATION_ID = C.OPERATION_ID
+ 5280                                        AND A.ACTIVE_FLAG  = 'Y'
+ 5281                                   ) XA
+ 5282                                 , SCM_MASTER_MANAGER_M_SN B
+ 5283                             WHERE XA.COMPANY_ID     = B.COMPANY_ID(+)
+ 5284                               AND XA.DIVISION_ID    = B.DIVISION_ID(+)
+ 5285                               AND XA.SITE_ID        = B.SITE_ID(+)
+ 5286                               AND XA.PLANT_ID       = B.PLANT_ID(+)
+ 5287                               AND XA.FACTORY_ID     = B.FACTORY_ID(+)
+ 5288                               AND XA.OPERATION_ID   = B.OPERATION_ID(+)
+ 5289                               AND XA.LINE_ID        = B.LINE_ID(+)
+ 5290                               AND UPPER(XA.ELECTRODE_TYPE) = UPPER(B.ELECTRODE_TYPE(+))
+ 5291                               AND XA.LOSS_CODE      = B.LOSS_CODE(+)
+ 5292                          GROUP BY XA.DIVISION_ID
+ 5293                                 , XA.OPERATION_GROUP_ID
+ 5294                          ) IA
+ 5295                 ) SA;
+ 5296 
+ 5297          /* ////////////////////////////////////////////////////////////////////// */
+ 5298          /* ////////////////////////////////////////////////////////////////////// */
+ 5299          OPEN O_RC3 FOR
+ 5300          SELECT CASE WHEN ROUND(CAST(SUM(CONFIRM_CNT) AS BINARY_DOUBLE) / COUNT(1) * 100, 2) IS NULL THEN NULL ELSE RTRIM(TO_CHAR(ROUND(CAST(SUM(CONFIRM_CNT) AS BINARY_DOUBLE) / COUNT(1) * 100, 2), 'FM9999999990.99'), '.') || ' %' END AS FILTER
+ 5301            FROM ( SELECT IA.DIVISION_ID
+ 5302                        , IA.COMPANY_ID
+ 5303                        , IA.SITE_ID
+ 5304                        , IA.PLANT_ID
+ 5305                        , IA.FACTORY_ID
+ 5306                        , IA.LINE_ID
+ 5307                        , IA.OPERATION_ID
+ 5308                        , IA.ELECTRODE_TYPE
+ 5309                        , IA.OPERATION_GROUP_NAME
+ 5310                        , IA.LOSS_CODE
+ 5311                        , MAX(CASE WHEN NVL(TRIM(M.CONFIRM_FLAG), 'N') = 'N' THEN 0 ELSE 1 END) AS CONFIRM_CNT
+ 5312                     FROM ( SELECT T1.DIVISION_ID
+ 5313                                 , T1.COMPANY_ID
+ 5314                                 , T1.SITE_ID
+ 5315                                 , T1.PLANT_ID
+ 5316                                 , T1.FACTORY_ID
+ 5317                                 , T1.LINE_ID
+ 5318                                 , T1.OPERATION_ID
+ 5319                                 , T1.ELECTRODE_TYPE
+ 5320                                 , ST.OPERATION_GROUP_NAME
+ 5321                                 , T1.LOSS_CODE
+ 5322                              FROM GT_SCP0049_ALL           T1
+ 5323                                 , GT_SCP0049_STD           ST
+ 5324                                 , GT_SCP0049_STD_ITEM_TACT SI
+ 5325                                 , SCM_ITEM_M_SN            SIM
+ 5326                             WHERE T1.COMPANY_ID     = ST.COMPANY_ID(+)
+ 5327                               AND T1.DIVISION_ID    = ST.DIVISION_ID(+)
+ 5328                               AND T1.SITE_ID        = ST.SITE_ID(+)
+ 5329                               AND T1.PLANT_ID       = ST.PLANT_ID(+)
+ 5330                               AND T1.FACTORY_ID     = ST.FACTORY_ID(+)
+ 5331                               AND T1.OPERATION_ID   = ST.OPERATION_ID(+)
+ 5332                               AND T1.LINE_ID        = ST.LINE_ID(+)
+ 5333                               AND UPPER(T1.ELECTRODE_TYPE) = UPPER(ST.ELECTRODE_TYPE(+))
+ 5334                               AND T1.COMPANY_ID     = SI.COMPANY_ID(+)
+ 5335                               AND T1.DIVISION_ID    = SI.DIVISION_ID(+)
+ 5336                               AND T1.SITE_ID        = SI.SITE_ID(+)
+ 5337                               AND T1.PLANT_ID       = SI.PLANT_ID(+)
+ 5338                               AND T1.FACTORY_ID     = SI.FACTORY_ID(+)
+ 5339                               AND T1.OPERATION_ID   = SI.OPERATION_ID(+)
+ 5340                               AND T1.LINE_ID        = SI.LINE_ID(+)
+ 5341                               AND UPPER(T1.ELECTRODE_TYPE) = UPPER(SI.ELECTRODE_TYPE(+))
+ 5342                               AND T1.ITEM_ID        = SI.ITEM_ID(+)
+ 5343                               AND T1.COMPANY_ID     = SIM.COMPANY_ID(+)
+ 5344                               AND T1.DIVISION_ID    = SIM.DIVISION_ID(+)
+ 5345                               AND T1.SITE_ID        = SIM.SITE_ID(+)
+ 5346                               AND T1.ITEM_ID        = SIM.ITEM_ID(+)
+ 5347                               AND T1.LOSS_CODE     <> 'LA003'
+ 5348                               AND NVL(TRIM(SIM.ACTIVE_FLAG), 'Y') <> 'N'   -- 2023-06-14 단종된 ITEM 조회되지 않도록 수정
+ 5349 
+ 5350                            UNION ALL
+ 5351 
+ 5352                            SELECT T1.DIVISION_ID
+ 5353                                 , T1.COMPANY_ID
+ 5354                                 , T1.SITE_ID
+ 5355                                 , T1.PLANT_ID
+ 5356                                 , T1.FACTORY_ID
+ 5357                                 , T1.LINE_ID
+ 5358                                 , T1.OPERATION_ID
+ 5359                                 , NVL(TRIM(T1.ELECTRODE_TYPE), '-') AS ELECTRODE_TYPE
+ 5360                                 , SI.OPERATION_GROUP_NAME
+ 5361                                 , T1.LOSS_CODE
+ 5362                              FROM GT_SCP0049_ALL            T1
+ 5363                                 , GT_SCP0049_STD_ITEM_YIELD SI
+ 5364                                 , SCM_ITEM_M_SN             SIM
+ 5365                             WHERE T1.COMPANY_ID   = SI.COMPANY_ID(+)
+ 5366                               AND T1.DIVISION_ID  = SI.DIVISION_ID(+)
+ 5367                               AND T1.SITE_ID      = SI.SITE_ID(+)
+ 5368                               AND T1.PLANT_ID     = SI.PLANT_ID(+)
+ 5369                               AND T1.FACTORY_ID   = SI.FACTORY_ID(+)
+ 5370                               AND T1.OPERATION_ID = SI.OPERATION_ID(+)
+ 5371                               AND T1.LINE_ID      = SI.LINE_ID(+)
+ 5372                               AND T1.ITEM_ID      = SI.ITEM_ID(+)
+ 5373                               AND T1.COMPANY_ID   = SIM.COMPANY_ID(+)
+ 5374                               AND T1.DIVISION_ID  = SIM.DIVISION_ID(+)
+ 5375                               AND T1.SITE_ID      = SIM.SITE_ID(+)
+ 5376                               AND T1.ITEM_ID      = SIM.ITEM_ID(+)
+ 5377                               AND T1.LOSS_CODE    = 'LA003'
+ 5378                               AND NVL(TRIM(SIM.ACTIVE_FLAG), 'Y') <> 'N'   -- 2023-06-14 단종된 ITEM 조회되지 않도록 수정
+ 5379                          ) IA
+ 5380                        , SCM_MASTER_MANAGER_M_SN M
+ 5381                    WHERE IA.COMPANY_ID     = M.COMPANY_ID(+)
+ 5382                      AND IA.DIVISION_ID    = M.DIVISION_ID(+)
+ 5383                      AND IA.SITE_ID        = M.SITE_ID(+)
+ 5384                      AND IA.PLANT_ID       = M.PLANT_ID(+)
+ 5385                      AND IA.FACTORY_ID     = M.FACTORY_ID(+)
+ 5386                      AND IA.OPERATION_ID   = M.OPERATION_ID(+)
+ 5387                      AND IA.LINE_ID        = M.LINE_ID(+)
+ 5388                      AND UPPER(IA.ELECTRODE_TYPE) = UPPER(M.ELECTRODE_TYPE(+))
+ 5389                      AND CASE WHEN IA.LOSS_CODE IN ('LA999', 'LA998') THEN 'LA002' ELSE IA.LOSS_CODE END = M.LOSS_CODE(+)   --E20260629-000313 DAILY_CAPA/TACT_TIME 둘다 항상 표시
+ 5390                      AND IA.LOSS_CODE NOT LIKE 'X%'
+ 5391                      AND IA.LOSS_CODE     <> 'M08'
+ 5392                      AND M.USER_ID_1       = P_USER_ID
+ 5393                 GROUP BY IA.DIVISION_ID
+ 5394                        , IA.COMPANY_ID
+ 5395                        , IA.SITE_ID
+ 5396                        , IA.PLANT_ID
+ 5397                        , IA.FACTORY_ID
+ 5398                        , IA.LINE_ID
+ 5399                        , IA.OPERATION_ID
+ 5400                        , IA.ELECTRODE_TYPE

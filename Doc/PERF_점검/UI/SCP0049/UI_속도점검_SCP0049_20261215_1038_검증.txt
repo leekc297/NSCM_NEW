@@ -1,0 +1,29 @@
+속도 점검 쿼리 로컬 검증 2026-12-15 10:40:49
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-15 10:40:40', 'SCM_MGR')
+[U0-0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[U0-1] 1.0초 · 2행 · 첫 행 ('PKG_SCP0049', 'PACKAGE', 'VALID', '2026-11-17 17:17:12', 208, 208, 'Y')
+[U0] 0.7초 · 1행 · 첫 행 (7032777, 7532776, datetime.datetime(2026, 11, 17, 10, 11, 20, 963476), datetime.datetime(2026, 12, 15, 10, 39, 28, 471984))
+[U1] 0.8초 · 3행 · 첫 행 ('PKG_SCP0049.P_GET_CAPA', 6, 11212, 12581, 13435, 0, datetime.datetime(2026, 12, 13, 15, 6, 21, 512416))
+[U2] 0.8초 · 14행 · 첫 행 (7522008, datetime.datetime(2026, 12, 13, 14, 51, 22, 338236), 13435, 0, 'jaehun_cho', "{call PKG_SCP0049.P_GET_CAPA( '20261213', '202612', '202712', '81', 'A', 'ALL', 'ALL', 'Current', 'ALL', 'ALL', 
+[U3] 0.1초 · 4행 · 첫 행 ('SEARCH', 'capa', 6, 12.2, 14, 11.8, 14, 0, datetime.datetime(2026, 12, 13, 15, 6, 22))
+[U4-0] ALTER SESSION DISABLE COMMIT IN PROCEDURE
+[U4-1] 2.1초 · V_24 ROWS = 13376 , COLS = 65 | V_25 ROWS = 1 , COLS = 4 | V_26 ROWS = 1 , COLS = 1 | V_27 ROWS = 1 , COLS = 3 | PROC_SEC  = 1.29 | FETCH_SEC = 0.72 | TOTAL_SEC = 2.01
+[U4-2] 0.1초 · V_3 ROWS = 1 , COLS = 2 | V_4 ROWS = 1 , COLS = 1 | PROC_SEC  = 0.00 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.00
+[U4-3] 0.1초 · V_5 ROWS = 13 , COLS = 6 | V_6 ROWS = 1 , COLS = 1 | PROC_SEC  = 0.00 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.00
+[U4-4] 0.1초 · V_12 ROWS = 0 , COLS = 1 | V_13 ROWS = 1 , COLS = 2 | PROC_SEC  = 0.00 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.00
+[U4-5] 0.1초 · V_7 ROWS = 0 , COLS = 10 | V_8 ROWS = 1 , COLS = 1 | PROC_SEC  = 0.00 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.00
+[U4-6] 0.1초 · V_2 ROWS = 42 , COLS = 6 | V_3 ROWS = 1 , COLS = 1 | PROC_SEC  = 0.00 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.00
+[U4-7] 0.1초 · V_4 ROWS = 0 , COLS = 26 | V_5 ROWS = 1 , COLS = 1 | PROC_SEC  = 0.01 | FETCH_SEC = 0.00 | TOTAL_SEC = 0.01
+[U4-M1] 0.6초 · 0행
+[U4-M2] 0.9초 · 70행 · 첫 행 ('PKG_SCP0049', 2995, '1s4zbw2ka4uu1', 1, 0, 1.66, 17530, 46074, '2026-12-15 10:38:46', 'INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SITE')
+[U4-M3] 0.5초 · 0행
+[U4-M4] 0.0초 · 0행
+[U5] 0.0초 · 40행 · 첫 행 ('GT_SCP0049', 0)
+[U6] 0.5초 · 20행 · 첫 행 ('PKG_SCP0049', 2995, '1s4zbw2ka4uu1', 0, 1, 1.66, 1.66, 0.46, 17530, 7045, 46074, 1681637704, datetime.datetime(2026, 12, 15, 10, 38, 46), 'INSERT INTO GT_SCP0049_LTY ( DIVISION_ID , COMPANY_ID , SIT
+[U7] 0.8초 · 558행 · 첫 행 ('SQL_ID  1s4zbw2ka4uu1, child number 0',)
+[U8] 0.0초 · 11행 · 첫 행 ('SCM_ADM_EXCEL_UPLOAD', 727129, 21492, datetime.datetime(2026, 12, 14, 11, 3, 4), 'NO')
+[U8-1] 0.0초 · 5행 · 첫 행 ('SCM_ADM_EXCEL_UPLOAD', 'IDX01_SCM_ADM_EXCEL_UPLOAD', 'PROGRAM_ID, SHEET_NAME, UPLOAD_STATUS_CODE, CREATED_BY, CREATION_DATE', 'VALID')
+[U9] ROLLBACK
+[U9-1] ALTER SESSION ENABLE COMMIT IN PROCEDURE
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

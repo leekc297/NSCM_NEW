@@ -70,4 +70,26 @@ chk('효력 시각 0 = 기준선 0, n 그대로', (() => { const r = rs.hits(OLD
 const hc = rs.hits({ events: ['wait.start'] }, { incidents: [], events: [{ type: 'wait.start', ms: 5000 }], sinceMs: 4000, nowMs: 6000 });
 chk('이벤트 조건인데 events 첫 줄이 기준 구간 시작(2000)보다 늦음 = baseCut', hc.baseCut === true && hc.n === 1, JSON.stringify(hc));
 
+// 6) 개선안 20261212181926_INC: 칸=값(where) 저장과 셈, 읽지 못한 글이 남은 조건 = unparsed. 표본 = events.jsonl selfcheck 줄(2026-12-12 17:10~18:09 8줄, 2026-12-10 13:07:05 1줄)
+const GATE = '개선안 반영 게이트';
+const s1212 = [1797063012477, 1797063984134, 1797064077191, 1797064290955, 1797064506849, 1797065285783, 1797065414804, 1797066547221].map(ms => ({ ms, type: 'selfcheck', src: 'vm', pid: 29720, why: GATE, fail: 3, stale: false, staleWhy: '', restaleNo: 0 }));
+const s1210 = { ms: 1796875625346, type: 'selfcheck', src: 'vm', pid: 63848, why: `${GATE}(점검 중 VM 파일 변경, 다시 잼)`, ran: ['S1', 'S2', 'S4'], stale: true, staleWhy: 'VM 파일 변경', restaleNo: 2 };
+const W = { events: [{ type: 'selfcheck', where: { stale: true, restaleNo: 2 } }] }; const cnt = (sig, evs) => rs.hits(sig, { incidents: [], events: evs, sinceMs: 0 }).n;
+chk('12-12 selfcheck 8줄(stale false)에 where stale true, restaleNo 2 = 0건', s1212.length === 8 && cnt(W, s1212) === 0);
+chk('12-10 13:07:05 줄(stale true, restaleNo 2) = 1건', cnt(W, [s1210]) === 1);
+chk('where 없는 종전 서명 = type 만 셈(8건)', cnt({ events: [{ type: 'selfcheck', noRunId: false, running: false }] }, s1212) === 8);
+const RAW = 'selfcheck why 개선안 반영 게이트 restaleNo 2 stale true'; const nr = rs.norm({ rules: ['R14'], events: [RAW] });
+chk('칸 이름과 값을 띄어 쓴 원문 = events 0개, unparsed 1개(원문)', nr.events.length === 0 && nr.unparsed && nr.unparsed.length === 1 && nr.unparsed[0] === RAW, JSON.stringify(nr));
+const nt = rs.norm({ events: [`selfcheck stale=true restaleNo=2 why="${GATE}"`] });
+chk("글 '칸=값' = where 저장(참거짓, 숫자, 따옴표 글자), unparsed 없음", nt && !nt.unparsed && JSON.stringify(nt.events) === JSON.stringify([{ type: 'selfcheck', noRunId: false, running: false, where: { stale: true, restaleNo: 2, why: GATE } }]), JSON.stringify(nt));
+chk('글자 값은 포함 비교 = 1건, 다른 글자 = 0건', cnt(nt, [s1210]) === 1 && cnt({ events: ['selfcheck why=정기'] }, [s1210]) === 0);
+chk('숫자는 같은 값만(restaleNo 22 는 2 아님), 칸 없는 줄 = 0건', cnt(W, [Object.assign({}, s1210, { restaleNo: 22 })]) === 0 && cnt(W, [{ type: 'selfcheck', ms: 1 }]) === 0);
+chk('where 만 다른 조건 2개 = 2개 저장, 칸 순서만 다른 조건 = 1개', rs.norm({ events: ['selfcheck stale=true', 'selfcheck stale=false'] }).events.length === 2 && rs.norm({ events: ['selfcheck stale=true restaleNo=2', 'selfcheck restaleNo=2 stale=true'] }).events.length === 1);
+chk('저장한 서명을 다시 norm 해도 같음', JSON.stringify(rs.norm(nt)) === JSON.stringify(nt));
+const un = rs.norm({ rules: ['R14'], events: [{ type: 'selfcheck', stale: true }, { type: 'selfcheck', where: { ran: ['S1'] } }, { type: 'overtook', kind: 'admit', where: { gave_up: false } }, 'overtook admit 뒤 실패', 'selfcheck why='] });
+chk('where 밖 칸, 읽지 못한 값, 남은 글 = unparsed 5개, events 0개', un.events.length === 0 && un.unparsed.length === 5, JSON.stringify(un));
+chk('runId 없음, 실행 중과 칸=값을 같이 적음', JSON.stringify(rs.norm({ events: ['user.stop runId 없음 실행 중 wb=9'] }).events) === JSON.stringify([{ type: 'user.stop', noRunId: true, running: true, where: { wb: 9 } }]));
+{ const fs = require('fs'); const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  chk('작성 안내에 where 예가 있고 사건 조치, 사다리 진단이 그 안내를 씀', /where:\{stale:true, restaleNo:2\}/.test(rs.EVENT_NOTE) && ['orch-agent.js', 'orch-ladder.js'].every(f => /orch-recursig'\)\.EVENT_NOTE/.test(rd(f)))); }
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

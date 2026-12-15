@@ -1,0 +1,80 @@
+SQL_ID  80q3j3zf8nbxa, child number 0
+-------------------------------------
+SELECT /*+ PSTAT1215 OPT_PARAM('optimizer_dynamic_sampling' 2) */ 
+DIVISION_ID      , PLANT_ID      , FACTORY_ID      , OPERATION_ID      
+, LINE_ID      , MEASURE_UI      , ITEM_ID      , ITEM_NAME      , 
+FACTORY_NAME      , LINE_NAME      , MEASURE_NAME      , SORT_ORDER_NO  
+    , CASE WHEN MEASURE_UI = 'DAILY_CAPA'             THEN 
+XA.OEE_M_202612             ELSE NULL        END AS M_202612      , 
+CASE WHEN MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202701    
+         ELSE NULL        END AS M_202701      , CASE WHEN MEASURE_UI = 
+'DAILY_CAPA'             THEN XA.OEE_M_202702             ELSE NULL     
+   END AS M_202702      , CASE WHEN MEASURE_UI = 'DAILY_CAPA'           
+  THEN XA.OEE_M_202703             ELSE NULL        END AS M_202703     
+ , CASE WHEN MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202704 
+            ELSE NULL        END AS M_202704      , CASE WHEN 
+MEASURE_UI = 'DAILY_CAPA'             THEN XA.OEE_M_202705             
+ELSE NULL        END AS M_202705
+ 
+Plan hash value: 247731904
+ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                 | Name                        | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                          |                             |      1 |        |   1942 |00:00:02.07 |     983 |       |       |          |
+|   1 |  SORT ORDER BY                            |                             |      1 |    131 |   1942 |00:00:02.07 |     983 |  6927K|  1054K| 6157K (0)|
+|   2 |   HASH JOIN OUTER                         |                             |      1 |    131 |   1942 |00:00:01.95 |     983 |  3390K|   920K| 4375K (0)|
+|   3 |    JOIN FILTER CREATE                     | :BF0000                     |      1 |    131 |   1942 |00:00:01.93 |     798 |       |       |          |
+|   4 |     HASH JOIN RIGHT OUTER                 |                             |      1 |    131 |   1942 |00:00:01.93 |     798 |  2920K|  2920K|  312K (0)|
+|   5 |      VIEW                                 | VW_SSQ_1                    |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|   6 |       HASH GROUP BY                       |                             |      1 |      1 |      0 |00:00:00.01 |       3 |   725K|   725K|          |
+|   7 |        TABLE ACCESS FULL                  | GT_SCP0098_PROD_READY_RATE  |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|   8 |      VIEW                                 |                             |      1 |    131 |   1942 |00:00:01.93 |     795 |       |       |          |
+|   9 |       UNION-ALL                           |                             |      1 |  59706 |   1942 |00:00:01.93 |     795 |       |       |          |
+|  10 |        INDEX RANGE SCAN                   | IDX_SCM_SYS_CALENDAR_N3     |    396 |      1 |    396 |00:00:00.01 |     407 |       |       |          |
+|  11 |        INDEX UNIQUE SCAN                  | IX01_SCM_FACTORY_M          |     11 |      1 |     11 |00:00:00.01 |      11 |       |       |          |
+|  12 |        SORT AGGREGATE                     |                             |     11 |      1 |     11 |00:00:00.01 |      15 |       |       |          |
+|  13 |         TABLE ACCESS BY INDEX ROWID       | SCM_FACTORY_M               |     11 |      1 |     11 |00:00:00.01 |      15 |       |       |          |
+|  14 |          INDEX UNIQUE SCAN                | IX01_SCM_FACTORY_M          |     11 |      1 |     11 |00:00:00.01 |       4 |       |       |          |
+|  15 |        TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_CALENDAR_M          |    396 |      1 |    396 |00:00:00.01 |      33 |       |       |          |
+|  16 |         INDEX RANGE SCAN                  | IDX_SCM_SYS_CALENDAR_N3     |    396 |      1 |    396 |00:00:00.01 |      15 |       |       |          |
+|  17 |        HASH JOIN                          |                             |      1 |    130 |   1942 |00:00:01.93 |     792 |  3278K|   921K| 3411K (0)|
+|  18 |         JOIN FILTER CREATE                | :BF0001                     |      1 |    130 |   1942 |00:00:01.91 |     745 |       |       |          |
+|  19 |          VIEW                             |                             |      1 |    130 |   1942 |00:00:01.91 |     745 |       |       |          |
+|  20 |           TRANSPOSE                       |                             |      1 |        |   1942 |00:00:01.91 |     745 |       |       |          |
+|  21 |            SORT GROUP BY PIVOT            |                             |      1 |    130 |    769K|00:00:01.74 |     745 |    89M|  3237K|   79M (0)|
+|  22 |             HASH JOIN RIGHT OUTER         |                             |      1 |    130 |    769K|00:00:01.05 |     719 |  2920K|  2920K|  229K (0)|
+|  23 |              VIEW                         |                             |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  24 |               HASH GROUP BY               |                             |      1 |      1 |      0 |00:00:00.01 |       3 |   725K|   725K|          |
+|  25 |                TABLE ACCESS FULL          | GT_SCP0098_PROD_READY_RATE  |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  26 |              HASH JOIN RIGHT OUTER        |                             |      1 |    130 |    769K|00:00:00.84 |     716 |  2920K|  2920K|  204K (0)|
+|  27 |               VIEW                        |                             |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  28 |                HASH GROUP BY              |                             |      1 |      1 |      0 |00:00:00.01 |       3 |   706K|   706K|          |
+|  29 |                 TABLE ACCESS FULL         | GT_SCP0098_MEAS_WORK        |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  30 |               HASH JOIN RIGHT OUTER       |                             |      1 |    130 |    769K|00:00:00.58 |     713 |  2920K|  2920K|  236K (0)|
+|  31 |                TABLE ACCESS FULL          | GT_SCP0098_MEAS_CAPA_NOWORK |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  32 |                HASH JOIN RIGHT SEMI       |                             |      1 |    130 |    769K|00:00:00.36 |     710 |  1015K|  1015K| 2396K (0)|
+|  33 |                 TABLE ACCESS FULL         | GT_SCP0098_ITEM_MEASURE     |      1 |   1960 |   1960 |00:00:00.01 |      47 |       |       |          |
+|  34 |                 HASH JOIN                 |                             |      1 |    858K|    769K|00:00:00.11 |     663 |  1042K|  1042K| 1009K (0)|
+|  35 |                  HASH JOIN RIGHT OUTER    |                             |      1 |    396 |    396 |00:00:00.01 |     448 |  1449K|  1449K| 1377K (0)|
+|  36 |                   VIEW                    |                             |      1 |    396 |    396 |00:00:00.01 |     444 |       |       |          |
+|  37 |                    TABLE ACCESS FULL      | GT_SCP0098_DAILYCAPA_DAY    |      1 |    396 |    396 |00:00:00.01 |       4 |       |       |          |
+|  38 |                   TABLE ACCESS FULL       | GT_SCP0098_DAILYCAPA_DAY    |      1 |    396 |    396 |00:00:00.01 |       4 |       |       |          |
+|  39 |                  TABLE ACCESS FULL        | GT_SCP0098_MEAS_CAPA        |      1 |  28199 |  25246 |00:00:00.01 |     215 |       |       |          |
+|  40 |         VIEW                              |                             |      1 |   1960 |   1960 |00:00:00.01 |      47 |       |       |          |
+|  41 |          HASH UNIQUE                      |                             |      1 |   1960 |   1960 |00:00:00.01 |      47 |   948K|   948K| 2651K (0)|
+|  42 |           JOIN FILTER USE                 | :BF0001                     |      1 |   1960 |   1960 |00:00:00.01 |      47 |       |       |          |
+|  43 |            TABLE ACCESS FULL              | GT_SCP0098_ITEM_MEASURE     |      1 |   1960 |   1960 |00:00:00.01 |      47 |       |       |          |
+|  44 |        VIEW                               |                             |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  45 |         TRANSPOSE                         |                             |      1 |        |      0 |00:00:00.01 |       3 |       |       |          |
+|  46 |          SORT GROUP BY PIVOT              |                             |      1 |      1 |      0 |00:00:00.01 |       3 |  1024 |  1024 |          |
+|  47 |           VIEW                            |                             |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  48 |            HASH JOIN                      |                             |      1 |      1 |      0 |00:00:00.01 |       3 |   711K|   711K|  188K (0)|
+|  49 |             TABLE ACCESS FULL             | GT_SCP0098_MEAS_WORK        |      1 |      1 |      0 |00:00:00.01 |       3 |       |       |          |
+|  50 |             TABLE ACCESS FULL             | GT_SCP0098_LINE_MEAS_DIST   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  51 |    VIEW                                   |                             |      1 |  28268 |   1942 |00:00:00.01 |     185 |       |       |          |
+|  52 |     HASH GROUP BY                         |                             |      1 |  28268 |   1942 |00:00:00.01 |     185 |  1332K|   969K| 5839K (0)|
+|  53 |      JOIN FILTER USE                      | :BF0000                     |      1 |  28268 |  25246 |00:00:00.01 |     185 |       |       |          |
+|  54 |       TABLE ACCESS FULL                   | GT_SCP0098_OEE_TERM         |      1 |  28268 |  25246 |00:00:00.01 |     185 |       |       |          |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 

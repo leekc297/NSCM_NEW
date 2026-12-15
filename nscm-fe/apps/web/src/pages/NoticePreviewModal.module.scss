@@ -121,6 +121,27 @@
     text-decoration: underline;
   }
 
+  // 굵게/기울임/밑줄 — 에디터는 native <b>/<i>/<u> 대신 자체 span(data-notice-bold 등)으로 토글한다
+  //   (NoticeRichTextEditor.module.scss 정본 규칙과 동일). off 값은 명시적으로 되돌린다.
+  [data-notice-bold='on'] {
+    font-weight: 700;
+  }
+  [data-notice-bold='off'] {
+    font-weight: 400;
+  }
+  [data-notice-italic='on'] {
+    font-style: italic;
+  }
+  [data-notice-italic='off'] {
+    font-style: normal;
+  }
+  [data-notice-underline='on'] {
+    text-decoration-line: underline;
+  }
+  [data-notice-underline='off'] {
+    text-decoration-line: none;
+  }
+
   img {
     max-width: 100%;
     height: auto;

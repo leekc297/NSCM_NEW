@@ -1,70 +1,72 @@
 {
- "at": "2026-12-14T06:48:24.133Z",
+ "at": "2026-12-15T08:41:57.925Z",
  "items": [
   {
    "level": "fail",
-   "what": "같은 개선안 20261204042623_SELF_2 를 5개 세션이 반영(6.7M 토큰)",
-   "detail": "24시간 안 세션 5개(편집 없음 0개), 처음 2026-12-13T14:23, 마지막 2026-12-13T15:14. 세션 01c1d8c2, 41689a32, 41bdef58, 6fed0f5e, 99103ca4. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T1|20261204042623_SELF_2"
+   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/.vibe/orch/selfcheck/diag_in.json(경고 16번 연속)",
+   "detail": "14번, 결과 374K 자, 뒤 응답이 다시 읽은 추정 3.5M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-check. 세션 0988139c, 33bc5b07, 4f081259, 716b9e50, 879bd2eb. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T2|12518ae4f1",
+   "escalated": 16
   },
   {
    "level": "fail",
-   "what": "같은 개선안 20261210164852_INC 를 6개 세션이 반영(5.3M 토큰)",
-   "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T23:25, 마지막 2026-12-13T22:04. 세션 0b4857bf, 1d85d8b5, 259fb7f6, 882c1787, b24e9588, e37e93d1. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T1|20261210164852_INC"
+   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-selfcheck.js(경고 16번 연속)",
+   "detail": "6번, 결과 177K 자, 뒤 응답이 다시 읽은 추정 1.3M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply, vmo-check. 세션 13c8eabf, 2ba14032, 8408f5c6, b1ecbb89, b4561aa8. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T2|06f8386c1c",
+   "escalated": 16
   },
   {
    "level": "fail",
-   "what": "같은 개선안 20261210024501_INC 를 6개 세션이 반영(4.8M 토큰)",
-   "detail": "24시간 안 세션 6개(편집 없음 1개), 처음 2026-12-13T09:47, 마지막 2026-12-13T10:38. 세션 154c21d2, 312200fa, 4189a2ea, 55591ae2, 98599f28, a9c05253. 같은 안이 되풀이되는 원인(되돌림, 재승인, 재수행 상한)을 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T1|20261210024501_INC"
+   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js(경고 19번 연속)",
+   "detail": "6번, 결과 160K 자, 뒤 응답이 다시 읽은 추정 0.7M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-check, vmo-apply. 세션 5e2ad9f1, 8a877328, 99fda99f, b4561aa8. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T2|e7102d28c8",
+   "escalated": 19
   },
   {
    "level": "fail",
-   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-usercheck.js(경고 12번 연속)",
-   "detail": "10번, 결과 260K 자, 뒤 응답이 다시 읽은 추정 1.3M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply. 세션 01c1d8c2, 2a55e148, 41689a32, 41bdef58, 4724686d. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T2|d9ba3d769b",
-   "escalated": 12
+   "what": "VMO 호출 첫 응답 맥락 중앙값 62767 토큰(기준 62000)",
+   "detail": "24시간 안 VMO 세션 95개, 최소 42197, 최대 70179. 호출마다 들어가는 고정 비용(MCP 도구 목록, CLAUDE.md, MEMORY.md, 시작 지침, 스킬 목록)을 줄임. orch-agent runClaude 인자(--strict-mcp-config 등)와 지침 파일 크기를 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T6"
   }
  ],
  "info": {
   "hours": 24,
-  "sessions": 284,
-  "ctx": 550740853,
+  "sessions": 103,
+  "ctx": 429662296,
   "byKind": {
    "vmo-apply": {
-    "sessions": 182,
-    "resp": 1783,
-    "ctx": 188635997
-   },
-   "vmo-other": {
-    "sessions": 45,
-    "resp": 386,
-    "ctx": 40833003
+    "sessions": 61,
+    "resp": 626,
+    "ctx": 74128804
    },
    "vmo-check": {
-    "sessions": 54,
-    "resp": 463,
-    "ctx": 47098795
+    "sessions": 26,
+    "resp": 309,
+    "ctx": 45526931
+   },
+   "vmo-other": {
+    "sessions": 9,
+    "resp": 93,
+    "ctx": 11827023
    },
    "vm": {
-    "sessions": 3,
-    "resp": 1327,
-    "ctx": 274173058
+    "sessions": 7,
+    "resp": 1421,
+    "ctx": 298179538
    }
   },
-  "bigResults": 150,
-  "firstMed": 61291,
-  "firstN": 281,
-  "sameCalls": 7,
+  "bigResults": 131,
+  "firstMed": 62767,
+  "firstN": 95,
+  "sameCalls": 4,
   "cacheBreaks": 0,
-  "cacheExpire": 16,
-  "cacheCompact": 5,
+  "cacheExpire": 2,
+  "cacheCompact": 16,
   "cacheModel": 0,
-  "cacheKept": 8,
+  "cacheKept": 9,
   "skipped": [
-   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 306MB"
+   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 308MB"
   ],
-  "ms": 246
+  "ms": 164
  }
 }

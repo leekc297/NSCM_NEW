@@ -222,7 +222,16 @@ export const ItemByDivisionModal = ({
 
   // 좁은 시트에 실을 Item Type - 호출처 고정값이 없으면 화면 드롭다운의 현재 값(콤보 CODE).
   //   AS-IS 가 clbItemType.ControlValues 를 넘기던 자리다.
-  const smallEffectiveItemType = smallItemType ?? itemType;
+  //   드롭다운이 ALL(빈 값)이면 콤보 CODE 전체를 쉼표로 이어 보낸다. SP 40 분기는 P_ITEM_TYPE 을
+  //   쉼표로 나눠 등호 비교하므로 빈 값이면 0건이고, 종전에는 아래 enabled 조건에 걸려 요청 자체가
+  //   나가지 않았다(2026-12-10 DMF0005 Model 팝업). AS-IS 체크리스트 전체 선택과 같은 값이다.
+  //   81/82 분기는 P_ITEM_TYPE 을 쓰지 않는다. 콤보가 아직 비어 있으면 빈 값이라 조회를 기다린다.
+  const allItemTypeCodes = useMemo(
+    () => itemTypeOptions.map(option => option.value).filter(Boolean).join(','),
+    [itemTypeOptions]
+  );
+  const smallEffectiveItemType =
+    smallItemType ?? (itemType === ITEM_TYPE_ALL ? allItemTypeCodes : itemType);
 
   const queryFilters = useMemo(() => {
     if (!smallMenuId) return searchParam;

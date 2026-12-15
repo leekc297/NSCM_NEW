@@ -1,0 +1,62 @@
+=====L 2465 dkar91m7ud6qn 8 el 14.05 ids 322
+   0<    d0  SELECT STATEMENT                                                st=1 E=0 A=325 t=2.56 buf=182882 self t=-0.00 b=-12 
+   1<  0 d1  TABLE ACCESS BY INDEX ROWID BATCHE SCM_SYS_CALENDAR_M           st=44 E=1 A=44 t=0.00 buf=12 self t=0.00 b=4 
+   2<  1 d2  INDEX RANGE SCAN                   IDX_SCM_SYS_CALENDAR_N3      st=44 E=1 A=44 t=0.00 buf=8 self t=0.00 b=8 
+   3<  0 d1  WINDOW SORT                                                     st=1 E=1 A=325 t=2.56 buf=182882 self t=0.00 b=0 
+   4<  3 d2  NESTED LOOPS OUTER                                              st=1 E=1 A=325 t=2.56 buf=182882 self t=0.00 b=176 
+   5<  4 d3  HASH JOIN OUTER                                                 st=1 E=1 A=325 t=2.56 buf=182706 self t=0.93 b=41905  A:"IA"."CONFIRM_ID"="A"."CONFIRM_ID"
+   6<  5 d4  NESTED LOOPS                                                    st=1 E=1 A=325 t=1.62 buf=140801 self t=0.03 b=9385 
+   7<  6 d5  NESTED LOOPS OUTER                                              st=1 E=2 A=325 t=1.59 buf=131416 self t=0.00 b=349 
+   8<  7 d6  NESTED LOOPS OUTER                                              st=1 E=2 A=325 t=1.59 buf=131067 self t=0.00 b=363 
+   9<  8 d7  NESTED LOOPS OUTER                                              st=1 E=2 A=325 t=1.59 buf=130704 self t=0.00 b=169 
+  10<  9 d8  VIEW                                                            st=1 E=2 A=325 t=1.59 buf=130535 self t=0.00 b=0 
+  11< 10 d9  UNION-ALL                                                       st=1 E=2 A=325 t=1.59 buf=130535 self t=1.49 b=111523 
+  12< 11 d10 HASH UNIQUE                                                     st=1 E=1 A=242 t=0.10 buf=19012 self t=0.00 b=0 
+  13< 12 d11 CONCATENATION                                                   st=1 E=0 A=242 t=0.10 buf=19012 self t=0.00 b=0 
+  14< 13 d12 FILTER                                                          st=1 E=0 A=242 t=0.10 buf=19012 self t=0.00 b=0 
+  15< 14 d13 FILTER                                                          st=1 E=0 A=242 t=0.10 buf=19012 self t=0.00 b=0 
+  16< 15 d14 HASH JOIN OUTER                                                 st=1 E=14 A=242 t=0.10 buf=19012 self t=0.00 b=0 
+  17< 16 d15 HASH JOIN                                                       st=1 E=14 A=242 t=0.08 buf=17900 self t=0.00 b=0 
+  18< 17 d16 TABLE ACCESS BY INDEX ROWID BATCHE SSP_ANL_SHIP_CONFIRM         st=1 E=360 A=756 t=0.00 buf=1160 self t=0.00 b=1133  F:("XA"."FROM_SITE_COMPANY_ID"=:B10 AND "XA"."QTY">0 AND "XA"."CHANGE_TYPE"='C')
+  19< 18 d17 INDEX RANGE SCAN                   IX_SSP_ANL_SHIP_CONFIRM      st=1 E=3248 A=2843 t=0.00 buf=27 self t=0.00 b=27 
+  20< 17 d16 VIEW                               SSP_MST_SITE_ITEM_EE_V       st=1 E=688 A=2415 t=0.07 buf=16740 self t=0.00 b=0 
+  21< 20 d17 HASH GROUP BY                                                   st=1 E=688 A=2415 t=0.07 buf=16740 self t=0.02 b=0 
+  22< 21 d18 HASH JOIN RIGHT OUTER                                           st=1 E=159 A=10486 t=0.05 buf=16740 self t=0.00 b=0 
+  23< 22 d19 INDEX RANGE SCAN                   PK_SCM_ADM_LOOKUP_MASTER_DET st=1 E=18 A=9 t=0.00 buf=3 self t=0.00 b=3 
+  24< 22 d19 HASH JOIN RIGHT OUTER                                           st=1 E=159 A=10486 t=0.05 buf=16737 self t=0.00 b=0 
+  25< 24 d20 TABLE ACCESS BY INDEX ROWID BATCHE SCM_ADM_LOOKUP_MASTER_DETAIL st=1 E=139 A=180 t=0.00 buf=19 self t=0.00 b=14 
+  26< 25 d21 INDEX RANGE SCAN                   PK_SCM_ADM_LOOKUP_MASTER_DET st=1 E=139 A=180 t=0.00 buf=5 self t=0.00 b=5 
+  27< 24 d20 HASH JOIN OUTER                                                 st=1 E=159 A=10486 t=0.05 buf=16718 self t=0.01 b=0  A:"T"."DIVISION_ID"="S"."DIVISION_ID" AND "T"."PLANT_SITE_ID"="S"."SCM_SITE_ID" AND "T"."ITEM_ID"="S
+  28< 27 d21 HASH JOIN RIGHT OUTER                                           st=1 E=159 A=6990 t=0.04 buf=16563 self t=0.00 b=0 
+  29< 28 d22 INDEX RANGE SCAN                   PK_SCM_ADM_LOOKUP_MASTER_DET st=1 E=18 A=3 t=0.00 buf=3 self t=0.00 b=3 
+  30< 28 d22 HASH JOIN RIGHT OUTER                                           st=1 E=159 A=6990 t=0.04 buf=16560 self t=0.00 b=0 
+  31< 30 d23 TABLE ACCESS FULL                  SCM_FACTORY_M                st=1 E=123 A=123 t=0.00 buf=9 self t=0.00 b=9 
+  32< 30 d23 HASH JOIN RIGHT OUTER                                           st=1 E=159 A=6990 t=0.04 buf=16551 self t=0.00 b=0 
+  33< 32 d24 INDEX RANGE SCAN                   PK_SCM_ADM_LOOKUP_MASTER_DET st=1 E=11 A=3 t=0.00 buf=3 self t=0.00 b=3 
+  34< 32 d24 NESTED LOOPS                                                    st=1 E=159 A=6990 t=0.04 buf=16548 self t=0.00 b=0 
+  35< 34 d25 NESTED LOOPS                                                    st=1 E=105 A=3830 t=0.03 buf=10498 self t=0.00 b=0 
+  36< 35 d26 NESTED LOOPS OUTER                                              st=1 E=96 A=3810 t=0.02 buf=5241 self t=0.00 b=0 
+  37< 36 d27 HASH JOIN                                                       st=1 E=96 A=3810 t=0.01 buf=1235 self t=0.00 b=0  A:"F"."DIVISION_ID"="S"."DIVISION_ID" AND "F"."ITEM_ID"="S"."ITEM_ID"
+  38< 37 d28 NESTED LOOPS                                                    st=1 E=440 A=9787 t=0.00 buf=221 self t=0.00 b=0 
+  39< 38 d29 NESTED LOOPS OUTER                                              st=1 E=52 A=40 t=0.00 buf=26 self t=0.00 b=0 
+  40< 39 d30 HASH JOIN OUTER                                                 st=1 E=52 A=40 t=0.00 buf=21 self t=0.00 b=0 
+  41< 40 d31 TABLE ACCESS BY INDEX ROWID BATCHE SCM_MST_SITE                 st=1 E=52 A=38 t=0.00 buf=15 self t=0.00 b=13 
+  42< 41 d32 INDEX RANGE SCAN                   IDX04_SCM_MST_SITE           st=1 E=52 A=38 t=0.00 buf=2 self t=0.00 b=2 
+  43< 40 d31 TABLE ACCESS BY INDEX ROWID BATCHE SCM_ADM_LOOKUP_MASTER_DETAIL st=1 E=1 A=3 t=0.00 buf=6 self t=0.00 b=2 
+  44< 43 d32 INDEX RANGE SCAN                   PK_SCM_ADM_LOOKUP_MASTER_DET st=1 E=1 A=4 t=0.00 buf=4 self t=0.00 b=4 
+  45< 39 d30 TABLE ACCESS BY INDEX ROWID BATCHE SCM_MST_SITE                 st=40 E=1 A=7 t=0.00 buf=5 self t=0.00 b=2 
+  46< 45 d31 INDEX RANGE SCAN                   IDX03_SCM_MST_SITE           st=40 E=1 A=7 t=0.00 buf=3 self t=0.00 b=3 
+  47< 38 d29 INDEX RANGE SCAN                   IDX04_SCM_MST_SITE_ITEM      st=40 E=9 A=9787 t=0.00 buf=195 self t=0.00 b=195 
+  48< 37 d28 TABLE ACCESS FULL                  SCP_MST_FINAL_ITEM           st=1 E=2806 A=7662 t=0.00 buf=1014 self t=0.00 b=1014  F:("F"."CELL_ITEM_ID" IS NOT NULL AND "F"."OPERATION_GROUP"='E' AND "F"."DIVISION_ID"=:B11)
+  49< 36 d27 TABLE ACCESS BY INDEX ROWID        SSP_MST_SHIP_MASTER_EE       st=3810 E=1 A=1027 t=0.00 buf=4006 self t=0.00 b=1027 
+  50< 49 d28 INDEX UNIQUE SCAN                  PK_SSP_MST_SHIP_MASTER_EE    st=3810 E=1 A=1027 t=0.00 buf=2979 self t=0.00 b=2979  A:"M"."DIVISION_ID"=:B11 AND "M"."SCM_SITE_ID"="S"."SCM_SITE_ID" AND "M"."ITEM_ID"="S"."ITEM_ID"
+  51< 35 d26 TABLE ACCESS BY INDEX ROWID BATCHE SCP_MST_FINAL_ITEM           st=3810 E=1 A=3830 t=0.01 buf=5257 self t=0.00 b=1760 
+  52< 51 d27 INDEX RANGE SCAN                   IX01_SCP_MST_FINAL_ITEM      st=3810 E=1 A=3830 t=0.01 buf=3497 self t=0.01 b=3497  A:"CF"."ITEM_ID"="F"."CELL_ITEM_ID"
+  53< 34 d25 TABLE ACCESS BY INDEX ROWID BATCHE SCM_ITEM_M                   st=3830 E=2 A=6990 t=0.01 buf=6050 self t=0.00 b=1700  F:"ITEM_ID"="F"."ITEM_ID"
+  54< 53 d26 INDEX RANGE SCAN                   IX_SCM_ITEM_M_FBI01          st=3830 E=1 A=6990 t=0.01 buf=4350 self t=0.01 b=4350  A:"DIVISION_ID"=:B11 AND "SCM_MST_ITEM_SN"."SYS_NC00079$"=SUBSTR("F"."ITEM_ID",1,12)
+  55< 27 d21 TABLE ACCESS FULL                  SCP_MST_TACT_TIME            st=1 E=6224 A=6224 t=0.00 buf=155 self t=0.00 b=155 
+  56< 16 d15 TABLE ACCESS BY INDEX ROWID BATCHE SSP_ANL_SHIP_PLAN_EE         st=1 E=5392 A=6348 t=0.02 buf=1112 self t=0.01 b=944  F:"XC"."MEASURE"='P_SHIP_PLAN_SIMU_ETD'
+  57< 56 d16 INDEX SKIP SCAN                    IDX01_SSP_ANL_SHIP_PLAN_EE   st=1 E=36108 A=36277 t=0.01 buf=168 self t=0.01 b=168  A:"XC"."PLAN_START_YYYYMMDD"=:B12 AND "XC"."DIVISION_ID"=:B11 F:"XC"."DIVISION_ID"=:B11
+  82< 13 d12 FILTER                                                          st=1 E=0 A=0 t=0.00 buf=0 self t=0.00 b=0 
+  83< 82 d13 FILTER                                                          st=1 E=0 A=0 t=0.00 buf=0 self t=0.00 b=0 
+ 320<  4 d3  TABLE ACCESS BY INDEX ROWID        SCM_ADM_USER_M               st=0 E=1 A=0 t=0.00 buf=0 self t=0.00 b=0 

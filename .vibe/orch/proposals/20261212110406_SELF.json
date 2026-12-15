@@ -3,7 +3,7 @@
   "at": "2026-12-12T11:04:06+09:00",
   "ms": 1797041046555,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gitwriters 조회 시간 초과를 쓰기 작업 없음으로 보고 index.lock 이름 바꿈 rn",
   "title": "Source Backup, git-merge 의 git 쓰기 작업 조회가 시간 초과면 '없음' 으로 보지 않고 다시 조회(index.lock 잘못 치움 방지)",
   "evidence": "workbench.js:277 spawnSync('powershell', Get-CimInstance git.exe, timeout 20000) 뒤 status 와 error 를 보지 않고 278줄에서 빈 stdout 을 [] 로 돌려줌. 279줄 catch 도 []. 287줄은 [] 이면 대기를 끝내고 298줄에서 index.lock 을 stale 이름으로 바꾸며 '실행 중인 git 쓰기 작업 없음' 을 출력함. 호출부는 5311줄(Source Backup), 5467줄(git-merge). 같은 PC 에서 2026-12-11 15:28 powershell.exe 기동 33108~36004ms, 15:38 프로세스 조회 20016ms ETIMEDOUT 이 측정돼 20초 제한을 넘는 때가 있음(사건 20261211_152133_R12_ALL, 개선안 20261211154309_INC). 동기 호출이라 조회하는 동안 확장 메인 스레드도 멈춤. 잠금을 잘못 치운 실제 기록은 미확인. liveDescendants 는 20261210164852_INC, reapOrphans 는 20261211154309_INC, 시험 시간 제한은 20261211153345_INC 가 맡으므로 이 안에서 고치지 않음. (반영 실패한 20261211153347_INC 를 고친 안 · 원인 proposals/20261211153347_INC.json targets 가 '미확인(PC 환경)' 이라 2026-12-12 10:44:47 준비 확인에서 '대상 파일 없음: 미확인' 으로 실패함(Claude 호출 없음, result 와 gate 는 null). 안의 전제인 5.1 기동 33~36초는 계속되는 증상이 아님: 12-10 16:47:59 조회 0.77초, 12-11 15:28 기동 33108~36004ms, 15:38 조회 20016ms ETIMEDOUT, 15:42 조회 746ms. 느렸던 때의 원인은 남은 기록이 없어 미확인. 2026-12-12 기동 시간은 실행 권한에 막혀 미측정. 느릴 때 잘못 동작하는 코드 중 대기 안이 없는 곳은 tools/VibeManager/workbench.js:274~280 gitWriters 임(시간 초과를 '쓰기 작업 없음' 으로 처리).)",
@@ -119,7 +119,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T18:59:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T18:59:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 18:57:45), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1859"
+    },
+    {
+      "at": "2026-12-14T19:00:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T19:03:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 104개 파일 통과, 시험 101개 통과(57.3초), 문장 규칙 위반 2 · 67.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T19:03:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-14 19:00 반영 전: t_git_lock_gate.js 없음('No such file or directory'), gitWriters 안 spawnSync 1건, 문장 규칙 위반 2. 19:01 반영 뒤: t_git_lock_gate.js PASS 5 ALL PASS, gitWriters 안 spawnSync 0건, node --check workbench.js 오류 출력 없음, doc_style.py 'workbench.js | 문장 827 | 위반 2'(2 → 2, 늘지 않음), t_backup_push.js · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-14T19-00-03_20261212110406SELF_claude_orch.log",
+      "sec": 124,
+      "costUsd": 1.1285052,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/vm_multi_project/p9/REPORT.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "Doc/vm_multi_project/p9/gate5_ledger.json",
+        "tools/VibeManager/test/t_git_lock_gate.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T19:06:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9009, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-14T20:07:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T20:06:43+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_git_lock_gate.js"
   ],
@@ -232,5 +279,76 @@
   "repairOf": "20261211153347_INC",
   "repairRoot": "20261211153347_INC",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797242383061,
+  "autoFp": "1f1d0a2b30",
+  "applyStartMs": 1797242403667,
+  "aiEndMs": 1797242528192,
+  "verifyJudge": {
+    "at": "2026-12-14T19:02:12+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 104개 파일 통과, 시험 101개 통과(57.3초), 문장 규칙 위반 2 · 67.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self1859",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1797242602874,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_git_lock_gate.js tools/VibeManager: 반영 전 시험 파일 없음(0건) → 반영 뒤 5건 PASS, ALL PASS. 'PASS 1 조회 실패 1번 뒤 빈 목록 = 2번째 조회 뒤에만 이름 변경, true 조회 2번'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'PASS 2 조회 계속 실패 + index.lock 있음 = 상한 뒤 false, index.lock 그대로 조회 11번'(상한 시험값 300ms)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'PASS 3 조회 실패 + index.lock 없음 = true 조회 1번'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "'PASS 4 첫 조회가 빈 목록 = 이름 변경, true 조회 1번'"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "'PASS 5 쓰기 작업 1건이 사라지면 기다린 뒤 true 조회 2번'. gitWriters 함수 안 spawnSync 1건(반영 전 workbench.js:313) → 0건(반영 뒤 313~324줄은 execFile, Grep 확인)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_git_lock_gate.js"
+    ],
+    "verify_result": "2026-12-14 19:00 반영 전: t_git_lock_gate.js 없음('No such file or directory'), gitWriters 안 spawnSync 1건, 문장 규칙 위반 2. 19:01 반영 뒤: t_git_lock_gate.js PASS 5 ALL PASS, gitWriters 안 spawnSync 0건, node --check workbench.js 오류 출력 없음, doc_style.py 'workbench.js | 문장 827 | 위반 2'(2 → 2, 늘지 않음), t_backup_push.js ALL PASS, t_webview_syntax.js ALL PASS. 실제 PowerShell 조회 1회 'real [] 651 ms', PATH 비움 'why 오류 ENOENT', 'nopath null'.",
+    "note": "targets 의 나머지 시험 파일은 before_after 에 변경 내용이 없어 고치지 않음. 시험용으로 _gitLockGate 외에 _gitWriters 도 내보냄(실제 조회 확인용). 전체 시험 run_all.js 는 지시대로 실행하지 않음. PATH 를 비운 확인 1회가 workbench/gitWriters ENOENT 오류 기록을 남기는 경로를 지남(실제 장애 아님, 기록 파일은 미확인).",
+    "followups": []
+  },
+  "snap": "prop_20261212110406_SELF",
+  "earlyClosed": "2026-12-14T19:03:24+09:00",
+  "effectiveMs": 1797246403129,
+  "effectiveAt": "2026-12-14T20:06:43+09:00"
 }

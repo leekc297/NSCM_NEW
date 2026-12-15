@@ -16,6 +16,7 @@ const PLANT_KEYS = [
   'OPERATION_ID',
   'PLANT_ID',
   'CONFIRM_FLAG',
+  'MTRL_TYPE',
 ] as const;
 
 /** 요청법인 패널 전 행 → SAVEPLANT 벌크 1건 (replace-set — 대상 filter 없이 전 행) */
@@ -31,6 +32,7 @@ export const toSavePlantPayload = (rows: PlantRow[], ctx: Ctx): SavePlantPayload
     plantId: toText(bulk.PLANT_ID),
     confirmFlag: toText(bulk.CONFIRM_FLAG),
     sesDivisionId: ctx.sesDivisionId,
+    mtrlType: toText(bulk.MTRL_TYPE),
   };
 };
 
@@ -60,7 +62,8 @@ export const toConfirmYieldPayload = (
     dpjtBuildNo: ctx.dpjtBuildNo,
     operationGroup: group.operationGroup,
     mgmtType: group.mgmtType,
-    yieldVer: toText(target[0].YIELD_VER),
+    // 버전 = 그리드 전체 1값 (편집 시 전 행에 같은 값 — YieldLossGrid). 첫 입력값을 스칼라로
+    yieldVer: toText(target.find(row => toText(row.YIELD_VER).trim() !== '')?.YIELD_VER).trim(),
     yieldMgmtKey: toText(bulk.YIELD_MGMT_KEY),
     plantId: toText(bulk.PLANT_ID),
     operationId: toText(bulk.OPERATION_ID),

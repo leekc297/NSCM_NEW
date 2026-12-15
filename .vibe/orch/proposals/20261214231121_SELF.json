@@ -1,0 +1,207 @@
+{
+  "id": "20261214231121_SELF",
+  "at": "2026-12-14T23:11:21+09:00",
+  "ms": 1797257481840,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|orch usercheck.js|elapsedpause",
+  "title": "감지기 경과 시간 계산을 elapsed 함수 1개로 모으고, PC 절전, 확장 멈춤, 창이 닫혀 있던 시간을 모든 시간 기준 감지기에서 같은 방식으로 뺌",
+  "evidence": "orch-usercheck.js:83, :1044, :1892, :1957, :2035(빼는 방식 5가지), :326, :1188, :1195, :1261, :1307, :1343, :1353, :1376, :1439, :1444, :1544(빼지 않는 줄). orch-watch.js:49, :587(watch.suspend 는 같은 프로세스에서 틱 공백이 120초와 틱 주기 4배 중 큰 값을 넘을 때만 남아, 짧은 멈춤과 창이 닫혀 있던 시간은 기록되지 않음). events.jsonl 의 12-14 watch.suspend 14건(237~846초). 대기 안 20261212084132_INC 는 U45, U46, U47 만 다루고 watch.suspend 만 빼므로 일부만 같음. 먼저 반영됐으면 그 자리를 elapsed 호출로 바꿈. 진단 사다리 묶음 L3|edits|orch-usercheck.js · 진단 사다리 묶음 L3|edits|orch-usercheck.js",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: 감지기마다 x.now - since 를 그대로 쓰거나 sleptBetween, blockOverlap, csGap, u27Seen 중 하나로 일부 멈춤만 뺌. 후: (1) pauses(x, from, to, pids) 가 세 구간을 합쳐 겹친 시간을 1번만 센 목록을 돌려줌: ① watch.suspend ② host_block.jsonl 중 pids 의 줄 ③ events.jsonl 에 120초 넘게 줄이 없고 앞뒤 pid 가 다른 구간(창이 닫혀 있던 시간). pids 를 주지 않으면 그 구간에 selfcheck, selfcheck.autoapply 를 남긴 pid 를 씀. host_block.jsonl 은 점검 1회에 1번만 읽어 x 에 둠. (2) elapsed(x, from, to, pids) 는 { ms: 뺀 경과, paused: 뺀 시간 } 을 돌려줌. (3) U3 승인 대기, U32, U35, U36, U37, U41, U45, U46 의 기준 비교를 elapsed().ms 로 바꾸고, paused 가 있으면 detail 에 '멈춤 N분 뺌' 을 적음. (4) U3, U43, U52, U67·U68, U90 의 기존 빼기는 elapsed 호출로, U95 의 멈춤 구간 변환은 pauses 호출로 바꿈. U95 의 가장 긴 공백 판정(csGap)은 그대로 둠. U27 의 u27Seen 은 감시 자신이 돌지 않은 회차를 거르는 조건이라 그대로 둠. (5) check() 는 elapsed 를 쓰지 않은 fail 항목에서 ms ~ 지금 구간의 절반 이상이 pauses 이면 이벤트 usercheck.pauseMiss(uid, key, pausedMs)를 key 마다 1번 남김. 판정은 바꾸지 않음. 확장 멈춤 자체는 종전대로 extHostBlock 감지기가 올림",
+  "verify": "1) node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 에 표본 추가(반영 전 표본 없음, 시험 실행 반영 전 미측정): 12-02 U3(멈춤 6건 1952초), 12-11 U67·U68(353초 중 host_block 331.7초와 18.8초), 12-12 U43(멈춤 403초)이 fail 0건. U35, U36, U41, U45, U46 은 기준을 넘는 경과의 대부분이 멈춤이면 fail 0건, 멈춤이 없으면 종전대로 fail 1건. 같은 구간이 watch.suspend 와 host_block 에 함께 있으면 1번만 뺌. 다른 pid 의 host_block 은 빼지 않음. pid 가 바뀐 10분 공백은 뺌. elapsed 를 쓰지 않은 시험용 감지기의 fail 은 usercheck.pauseMiss 1건. 2) Grep 'blockOverlap\\(|sleptBetween\\(' tools/VibeManager/orch-usercheck.js: 반영 전 감지기 안 직접 호출 6줄(113, 294, 1415, 1506, 1894, 2035) → 반영 뒤 0줄. 3) Grep 'elapsed\\(x' 같은 파일: 반영 전 미측정 → 반영 뒤 U3, U32, U35, U36, U37, U41, U43, U45, U46, U52, U67·U68, U90 자리에 각 1줄 이상",
+  "rollback": "orch-usercheck.js, t_orch_usercheck.js 를 반영 전 사본으로 되돌림. usercheck.pauseMiss 이벤트는 읽는 곳이 재발 셈뿐이라 남아도 판정에 영향 없음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(멈춘 시간을 경과에 넣음)의 오판 사건 5건(20261126_214226, 20261202_152237, 20261211_155148, 20261211_155149, 20261212_083736)을 U27, U3, U67·U68, U43 에서 4번 따로 고침. L3 조건 '같은 규칙의 오판 2건 이상' 충족",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-15T03:47:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T03:49:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 315/316개 파일 통과(PASS 9371, FAIL 2)(실행 중이던 점검 결과 사용, 잰 시각 03:49:32), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0347"
+    },
+    {
+      "at": "2026-12-15T03:49:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T04:00:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 315/316개 파일 통과(PASS 9420, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-15T04:00:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-15 03:56 까지 실행. t_orch_usercheck.js: 반영 전 새 표본 없음(기존 시험 출력에서 전체 건수는 세지 않음) → 반영 뒤 'exit 0 PASS 1085 FAIL 0'. 직접 호출 6줄 → 0줄. elapsed(x 0줄 → U3, U32, U35, U36, U37, U41, U43, U45, U46, U52, U67·U68, U90 자리에 각 1줄 이상. node --check orch-usercheck.js 오류 없음. 문장 규칙: orch-usercheck.js 위반 0 → 0('문장 55 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-15T03-49-58_claude_orch.log",
+      "sec": 431,
+      "costUsd": 2.997797400000001,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "PC 가 절전이거나 VS Code 가 멈춰 있던 시간은 '오래 멈춤', '시작 안 됨' 경고의 시간 계산에서 빠집니다.",
+    "risk": "멈춤 기록이 실제보다 길게 남으면 진짜 지연 경고가 그만큼 늦게 뜹니다.",
+    "undo": "고친 파일 2개를 반영 전 사본으로 되돌리면 예전 계산으로 돌아갑니다."
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "elapsed"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "pauses"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "check"
+      }
+    ],
+    "events": [
+      {
+        "type": "usercheck.pauseMiss",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "note": "R12|S13|U43, U45 같은 사건 규칙은 메모리 상한, 우선권 시계처럼 원인이 다른 사건까지 세므로 적지 않음. usercheck.pauseMiss 는 이 안이 새로 만드는 이벤트라 효력 전 건수는 0건임. 항목 ms 가 끝 시각인 감지기(U67, U68)의 재발은 이 이벤트로 잡히지 않음"
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_end_after_running.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797274069993,
+  "autoFp": "be37624ccd",
+  "applyStartMs": 1797274198756,
+  "aiEndMs": 1797274629526,
+  "verifyJudge": {
+    "at": "2026-12-15T03:57:13+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 315/316개 파일 통과(PASS 9420, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self0347",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797274813708,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → exit 0, PASS 1085, FAIL 0. 12-02 U3(1952초)는 기존 15:22 재현 표본이 stuckProp 0건, 12-11 U67(353초 중 331.7초, 18.8초)은 기존 표본이 0건, 12-12 U43(449초 중 403초)은 새 표본이 절전, 확장 멈춤, 창 닫힘 각각 fail 0건. U35, U36, U41, U45, U46 은 멈춤 3종류에서 fail 0건, 멈춤 없으면 fail 1건. 겹친 구간 1번만 뺌, 다른 pid 빼지 않음, pid 바뀐 10분 공백 뺌, usercheck.pauseMiss 1건 확인"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "Grep 'blockOverlap\\(|sleptBetween\\(' orch-usercheck.js: 반영 전 감지기 안 직접 호출 6줄(113, 324, 1447, 1538, 1929, 2070. 개선안의 줄 번호는 앞선 반영으로 밀림) → 반영 뒤 0줄. 두 함수 정의도 지움"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "Grep 'elapsed\\(x': 반영 전 0줄 → 반영 뒤 U3(152, 362, 368, 386, 388), U32(1257, 1264, 1267), U35(1330), U36(1375), U37(1412, 1423), U41(1447), U43(1486), U46(1510, 1516), U52(1579), U45(1617), U90(1969), U67·U68(2110)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-15 03:56 까지 실행. t_orch_usercheck.js: 반영 전 새 표본 없음(기존 시험 출력에서 전체 건수는 세지 않음) → 반영 뒤 'exit 0 PASS 1085 FAIL 0'. 직접 호출 6줄 → 0줄. elapsed(x 0줄 → U3, U32, U35, U36, U37, U41, U43, U45, U46, U52, U67·U68, U90 자리에 각 1줄 이상. node --check orch-usercheck.js 오류 없음. 문장 규칙: orch-usercheck.js 위반 0 → 0('문장 552 | 위반 0'), t_orch_usercheck.js 위반 29 → 29. targets 의 나머지 시험 28개 exit 0. run_all.js 전체는 실행하지 않음(VMO 게이트가 실행)",
+    "note": "1) 창 닫힘 조건을 개선안 문구보다 좁힘: 120초 넘는 공백이고 앞뒤 pid 가 다르며, 앞 pid 는 그 뒤에, 뒤 pid 는 그 앞에 기록이 없을 때만 뺌. 확장과 엔진이 함께 떠서 번갈아 기록하기 때문임. events.jsonl(12-14 08:04 부터) 실측에서 pid 가 다른 공백 4건 20.2분 중 2건 8.7분만 창 닫힘. 2) U52 기존 실패 표본의 뒤쪽 selfcheck 시각을 26분 전에서 27.5분 전으로 바꿈. pid 11 → 12 공백 3분이 새 규칙으로 빠져 28분째가 26분째로 나왔음. 기대 문구는 그대로. 3) U3 승인 대기는 다음 시도 시각(nextMs) 지남 판정도 elapsed 로 바꿈. 4) pauseMiss 대상은 감지기 소스에 elapsed(x, 또는 pauses(x, 호출이 없는 감지기로 정함. 5) 확장 멈춤은 개선안대로 host_block.jsonl 만 읽음. 엔진 멈춤 파일 host_block_engine.jsonl 은 읽지 않음. 6) 실제 .vibe 기록으로 check() 는 실행하지 않음. 창 다시 로드 뒤 적용됨",
+    "followups": []
+  },
+  "snap": "prop_20261214231121_SELF"
+}

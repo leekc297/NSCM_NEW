@@ -1,0 +1,32 @@
+{
+  "id": "20261214230649_VISION",
+  "at": "2026-12-14T23:06:49+09:00",
+  "ms": 1797257209860,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 vmo 사건 목록에서 조치 중 과 개선안 반영 대기 를 나눠 표시하고 기다리는 개선안으로 바로 이동",
+  "title": "컨설팅: VMO 사건 목록에서 '조치 중'과 '개선안 반영 대기'를 나눠 표시하고 기다리는 개선안으로 바로 이동",
+  "evidence": "result.json S7: 24시간 넘은 미해결 사건 65건, 사람 확인 0건. 목록에 나온 10건은 모두 acting 이고 24~37시간째임. 조치 에이전트는 한 번에 1건을 처리함(orch-agent.js status 의 current 1개). orch-agent.js:612, 648 은 개선안 자동 반영으로 넘긴 사건도 acting 으로 두고 handler { by: 'autoapply', ref: 개선안 id } 를 적음. orchestra.js:782, 818 은 acting 을 모두 '조치 중'으로 표시함. workbench.js:4688 postIncidents 가 보내는 칸에 handler 와 개선안 id 가 없어 화면이 둘을 나눌 수 없음",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_inc_wait_label.js"
+  ],
+  "before_after": "전: 개선안 반영을 기다리는 사건도 '조치 중'으로 보임. 후: 1) postIncidents 가 handler.by, handler.ref, 개선안 상태를 함께 보냄. 2) acting 이고 handler.ref 안이 pending, approved, apply-failed 이면 '개선안 반영 대기'와 기다린 시간을 표시함. applying 이거나 에이전트가 지금 잡은 사건이면 종전처럼 '조치 중'으로 표시함. 3) 대기 표시는 button 요소로 두어 마우스, Tab, Enter 로 그 개선안 줄을 엶. 4) 상태 요약 줄은 두 건수를 따로 셈. 저장된 사건 상태 값과 처리 순서는 바꾸지 않음",
+  "verify": "반영할 때: node tools/VibeManager/test/t_inc_wait_label.js(handler 없는 acting = 조치 중, 개선안 pending = 반영 대기, applying = 조치 중, 개선안 파일 없음 = 조치 중, 요약 건수 합이 종전 acting 건수와 같음, 단추에 이름이 있음. 반영 전 미측정), node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager, node tools/VibeManager/test/run_all.js(지금 309/310). 반영 뒤 확인: 창 다시 로드 뒤 VMO 사건 탭에서 두 건수를 incidents 폴더의 acting 건수와 대조하고, 좁은 폭과 어두운 테마에서 글자가 잘리지 않는지 봄",
+  "rollback": "workbench.js, orchestra.js 를 반영 전 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_inc_wait_label.js"
+  ],
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797258451549,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

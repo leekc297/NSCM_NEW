@@ -1,0 +1,148 @@
+{
+  "id": "20261214_182643_R12_ALL",
+  "at": "2026-12-14T18:26:43+09:00",
+  "ms": 1797240403007,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-slow.writeSt 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-slow.writeSt | UNKNOWN: unknown error, open '<path>'",
+  "count": 1,
+  "repeat": null,
+  "detail": "UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\.vibe\\orch\\batch_slow_state.json' · at Object.writeFileSync (node:fs:2484:20) < at writeSt (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-slow.js:32:88) · 마지막 2026-12-14T17:31:39+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-slow.writeSt | UNKNOWN: unknown error, open '<path>'",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-14T18:30:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-14T18:39:03+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: tools/VibeManager/orch-slow.js:32 writeSt 가 fs.writeFileSync 로 batch_slow_state.json 을 한 번만 직접 써서 일시 UNKNOWN 실패 때 기록을 잃음. 재시도 쓰기(fs-retry.js:26 writeFileAtomic)를 쓰지 않고, test/t_fs_retry.js 는 정해 둔 모듈 목록과 writeJson, writeText, writeAll 이름만 검사해 writeSt, writeList 를 놓침. 파일을 잡은 프로세스는 미확인. · 허용 범위 밖 파일 변경 102개: Doc/PERF_점검/BATCH/SCP/BATCH_멈춤분석_PR_SSP_ANL_SHIP_REQ_FG_20261214.md, _artifacts/_apply_corporate/SHIP_REQ_FG_PERF_20261214/APPLIED_OPERATIONS.md, _artifacts/_apply_corporate/SHIP_REQ_FG_PERF_20261214/PR_SSP_ANL_SHIP_REQ_FG.ASIS.sql, _artifacts/_apply_corporate/SHIP_REQ_FG_PERF_20261214/PR_SSP_ANL_SHIP_REQ_FG.TOBE.sql, _artifacts/_deploy_packages/SHIP_REQ_FG_PERF_CLOUD_20261214/A_DB/00_PRECHECK.sql, _artifacts/_deploy_packages/SHIP_REQ_FG_PERF_CLOUD_20261214/A_DB/05_SOURCE_DUMP.sql, _artifacts/_deploy_packages/SHIP_REQ_FG_PERF_CLOUD_20261214/A_DB/10_PATCH.sql, _artifacts/_deploy_packages/SHIP_REQ_FG_PERF_CLOUD_20261214/A_DB/90_VERIFY.sql · 개선안 등록 20261214183903_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-14T18-30-22_claude_orch.log",
+      "sec": 516,
+      "turns": 33,
+      "costUsd": 1.3519354,
+      "files": []
+    },
+    {
+      "at": "2026-12-14T18:39:14+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261214183903_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-14T19:35:51+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라졌지만 개선안 20261214183903_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-14T23:45:08+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 249분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(1번째). need-user 계약(개선안 20261214183903_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-14T23:48:23+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 0분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 2건 등록"
+    },
+    {
+      "at": "2026-12-14T23:50:38+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 빠졌지만 같은 오류가 2026-12-14T22:51:27+09:00 에 또 기록돼 닫지 않음(새 기록이 없는 다음 점검에서 닫음)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-15T00:07:55+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/orch-slow.js:32 writeSt 가 fs.writeFileSync 로 batch_slow_state.json 을 한 번만 직접 써서 일시 UNKNOWN 실패 때 기록을 잃음. 재시도 쓰기(fs-retry.js:26 writeFileAtomic)를 쓰지 않고, test/t_fs_retry.js 는 정해 둔 모듈 목록과 writeJson, writeText, writeAll 이름만 검사해 writeSt, writeList 를 놓침. 파일을 잡은 프로세스는 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 799행에서 UNKNOWN 쓰기 오류를 함수별로 집계",
+        "result": "orch-batch.writeOpen 64건, vma-restore.saveMeta 41건, orch-slow.writeSt 1건 등 14개 함수"
+      },
+      {
+        "grade": "A",
+        "what": "batch_slow_state.json 과 events.jsonl 대조",
+        "result": "20261209131957_SELF 의 마지막 시도 506초가 spent 에 더해지지 않음(seen 1797236592996, counted 1797235411969)"
+      },
+      {
+        "grade": "A",
+        "what": "orch-*.js 의 fs.writeFileSync 직접 호출 조사",
+        "result": "15개 파일 29곳. 임시 파일에 쓰는 줄 포함"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 변경 없음. 반영 전 시험 측정 2026-12-14 18:38: t_fs_retry.js PASS 29, t_batch_slow.js PASS 32, t_orch_afterwork.js PASS 12, t_tokwatch.js PASS 45, FAIL 0",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L3",
+    "levelWhy": "같은 원인(대상 파일 직접 쓰기의 일시 UNKNOWN 실패)이 vm_errors.jsonl 에서 2건 이상임. orch-batch.writeOpen 64건, vma-restore.saveMeta 41건, orch-slow.writeSt 1건. 모듈별로 고친 안(20261126164445_VISION, 20261127212408_SELF, 20261127222932_SELF, 20261130235424_SELF, 20261204122137_INC) 뒤에 다른 모듈에서 다시 남",
+    "proposal": {
+      "title": "orch-slow, orch-tokwatch, orch-afterwork 상태 파일 쓰기를 writeFileAtomic 으로 바꾸고, 시험이 orch-*.js 전체의 직접 쓰기 수를 파일별 상한으로 검사하게 함",
+      "level": "L3",
+      "levelWhy": "모듈마다 고쳤는데 시험의 모듈 목록, 함수 이름 밖에서 같은 오류가 다시 남(orch-slow.writeSt 2026-12-14 17:31:39)",
+      "impact": "fix",
+      "evidence": "vm_errors.jsonl 2026-12-14T17:31:39 orch-slow.writeSt UNKNOWN open batch_slow_state.json. 호출 = orch-slow.js:115 사건 수신 → :89 afterAttempt → :32 writeSt. 그 결과 20261209131957_SELF 의 시도 506초(1797236592996 ~ 1797237099567)가 spent 793 에 더해지지 않음. 같은 직접 쓰기 = orch-slow.js:32, 37, 42, orch-tokwatch.js:167, 170, 178, orch-afterwork.js:22. orch-tokwatch, orch-afterwork 의 UNKNOWN 기록은 0건이고 쓰기 방식이 같아 포함함. orch-tokwatch.js:178 은 catch 가 비어 있어 실패해도 기록이 없음. test/t_fs_retry.js 는 모듈 목록 15개의 writeJson, writeText, writeAll 정의 줄과 orch-*.js 의 const writeJson 만 검사함. 비교: writeFileAtomic 을 쓰는 vma-restore.saveMeta 는 12-09 18:30, orch-improve.writeJson 은 12-01 07:01 뒤 기록 0건",
+      "targets": [
+        "tools/VibeManager/orch-slow.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_batch_slow.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "(1) orch-slow.js:32, 37, 42: 전 = fs.writeFileSync(대상, 내용). 후 = require('./fs-retry').writeFileAtomic(대상, 내용, 'utf8'). 둘레의 try/catch 와 errlog.note 는 그대로 둠. (2) orch-tokwatch.js:167, 170, 178 과 orch-afterwork.js:22 의 last.json 쓰기도 같은 방식으로 바꿈. orch-tokwatch.js:178 의 빈 catch 에는 orch-errlog note('orch-tokwatch', 'warnStreak', e) 를 넣음. orch-afterwork.js:22 의 appendFileSync 는 그대로 둠. (3) t_fs_retry.js: orch-*.js 전체에서 주석 줄을 뺀 fs.writeFileSync( 호출 수를 세고 파일별 상한을 넘으면 FAIL 로 함. 상한 = orch-agent 1, orch-batch 2, orch-decide 1, orch-improve 1, orch-ladder 1, orch-longrun 3, orch-longsess 3, orch-replay 3, orch-roles 3, orch-skills 1, orch-undo 2, orch-voice 1, 목록에 없는 파일 0. 상한보다 적으면 PASS. 반영 직전에 다시 세어 다른 안이 바꾼 값이 있으면 그 값으로 맞춤. (4) t_batch_slow.js: batch_slow_state.json 직접 쓰기가 UNKNOWN 을 던지게 하고 afterAttempt 를 불러 시도 시간이 파일의 spent, counted 에 남는지 확인 1건을 더함. fs.writeFileSync 는 finally 에서 되돌림",
+      "verify": "1) grep -c \"fs.writeFileSync(\" : 반영 전 orch-slow.js 3, orch-tokwatch.js 3, orch-afterwork.js 1 → 반영 뒤 기대 0, 0, 0. 2) node tools/VibeManager/test/t_fs_retry.js : 반영 전 PASS 29, FAIL 0 → 반영 뒤 기대 PASS 30, FAIL 0. 3) node tools/VibeManager/test/t_batch_slow.js : 반영 전 PASS 32, FAIL 0 → 반영 뒤 기대 PASS 33, FAIL 0. 새 확인은 orch-slow.js 를 고치기 전에 먼저 돌려 FAIL 이 나는지 봄. 4) node tools/VibeManager/test/t_tokwatch.js : 반영 전 PASS 45 → 기대 PASS 45. 5) node tools/VibeManager/test/t_orch_afterwork.js : 반영 전 PASS 12 → 기대 PASS 12. 반영 전 값은 2026-12-14 18:38 측정. vm_errors.jsonl 새 기록 여부는 설치 복사와 창 다시 로드 뒤에 보이므로 반영 중 확인 항목에 넣지 않음",
+      "rollback": "VMO 가 반영 전에 만든 백업으로 대상 5개 파일을 되돌림. 상태 파일 형식은 바뀌지 않음",
+      "recurSig": {
+        "rules": [
+          "R12|S5|orch-slow.writeSt",
+          "R12|S5|orch-slow.writeList",
+          "R12|S5|orch-slow.writeMd",
+          "R12|S5|orch-tokwatch.warnStreak"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-slow.js:writeSt",
+          "tools/VibeManager/orch-slow.js:writeList",
+          "tools/VibeManager/orch-tokwatch.js:ledger",
+          "tools/VibeManager/orch-tokwatch.js:escalate"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261214183903_INC",
+  "autoRec": "2026-12-14T18:39:14+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261214183903_INC",
+    "at": "2026-12-14T18:39:14+09:00"
+  },
+  "progressAt": "2026-12-14T23:45:02+09:00",
+  "gone": true,
+  "s5SeenMs": 1797256287952
+}

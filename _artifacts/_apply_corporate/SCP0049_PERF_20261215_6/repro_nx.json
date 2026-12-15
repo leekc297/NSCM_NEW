@@ -1,0 +1,40 @@
+{
+ "nx": [
+  {
+   "div": "81",
+   "rows": 13376,
+   "proc": 1.6,
+   "fetch": 1.97,
+   "session logical reads": 226768,
+   "redo size": 1780344,
+   "undo change vector size": 1178636
+  },
+  {
+   "div": "40",
+   "rows": 26771,
+   "proc": 2.37,
+   "fetch": 2.86,
+   "session logical reads": 321735,
+   "redo size": 35532024,
+   "undo change vector size": 33098688
+  },
+  {
+   "div": "81",
+   "rows": 13376,
+   "proc": 2.09,
+   "fetch": 1.88,
+   "session logical reads": 304496,
+   "redo size": 79964884,
+   "undo change vector size": 77023528
+  },
+  {
+   "div": "40",
+   "rows": 26771,
+   "proc": 2.5,
+   "fetch": 2.92,
+   "session logical reads": 330219,
+   "redo size": 35760780,
+   "undo change vector size": 33247472
+  }
+ ]
+}

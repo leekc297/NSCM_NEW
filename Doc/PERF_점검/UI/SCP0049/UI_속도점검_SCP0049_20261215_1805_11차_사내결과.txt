@@ -1,0 +1,97 @@
+
+===== START UI_SCP0049_20261215_1805
+
+세션이 변경되었습니다.
+
+경   과: 00:00:00.02
+
+===== [R1] 서버 전체 CPU 사용 대 DB CPU 사용(10초 간격 2번 읽음)
+[R1] INST 1 ZIO HOST localhost.localdomain CPU수 8 코어 4 LOAD 1
+[R1] INST 1 10초 동안 서버 CPU 사용 % = 15.7 (USER 1.7, SYS .7, IOWAIT 2.8)
+[R1] INST 1 10초 동안 서버 CPU 사용 초 = 12.6 , 이 DB(PDB) CPU 사용 초 = .4 , DB 밖 사용 초 = 12.2 , DB 몫 % = 2.8
+[R1] INST 1 누적 OS_CPU_WAIT_TIME = 0 , RSRC_MGR_CPU_WAIT_TIME = 2930826
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+경   과: 00:00:10.05
+===== END [R1]
+
+===== [R2] 최근 60분 5분 묶음 이 DB(PDB) CPU 코어 수, 활성 세션 평균, 서버 CPU %(보이면)
+[R2] 12-15 17:05 INST 1 이 DB CPU 코어 평균 .71 최대 .76 | 활성 세션 2.51
+[R2] 12-15 17:10 INST 1 이 DB CPU 코어 평균 .52 최대 .97 | 활성 세션 1.73
+[R2] 12-15 17:15 INST 1 이 DB CPU 코어 평균 .49 최대 .8 | 활성 세션 2.2
+[R2] 12-15 17:20 INST 1 이 DB CPU 코어 평균 .46 최대 .72 | 활성 세션 1.47
+[R2] 12-15 17:25 INST 1 이 DB CPU 코어 평균 .35 최대 .78 | 활성 세션 1.56
+[R2] 12-15 17:30 INST 1 이 DB CPU 코어 평균 .09 최대 .15 | 활성 세션 1.04
+[R2] 12-15 17:35 INST 1 이 DB CPU 코어 평균 .17 최대 .36 | 활성 세션 1.09
+[R2] 12-15 17:40 INST 1 이 DB CPU 코어 평균 .13 최대 .16 | 활성 세션 1
+[R2] 12-15 17:45 INST 1 이 DB CPU 코어 평균 .29 최대 .31 | 활성 세션 1.02
+[R2] 12-15 17:50 INST 1 이 DB CPU 코어 평균 .27 최대 .36 | 활성 세션 .46
+[R2] 12-15 17:55 INST 1 이 DB CPU 코어 평균 .12 최대 .21 | 활성 세션 .72
+[R2] 12-15 18:00 INST 1 이 DB CPU 코어 평균 .17 최대 .31 | 활성 세션 .34
+[R2] 12-15 18:05 INST 1 이 DB CPU 코어 평균 .02 최대 .05 | 활성 세션 .03
+[R2] 이 DB 행 수 = 13
+[R2] 서버 행 수 = 0 (0 이면 PDB 에서 안 보임, [R1] 값으로 판단)
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+경   과: 00:00:00.03
+===== END [R2]
+
+===== [R3] 최근 60분 DB 안 CPU 사용 프로그램 상위 15(ASH 1표본 = 1초)
+[R3] INST 1 CPU 초    429 C:\Python3.11.5\python.exe
+[R3] INST 1 CPU 초    253 DBMS_SCHEDULER
+[R3] INST 1 CPU 초     87 SYS_AUTO_STS_MODULE
+[R3] INST 1 CPU 초     73 dbms_stats: gather table stats
+[R3] INST 1 CPU 초     57 JDBC Thin Client
+[R3] INST 1 CPU 초     46 dbms_stats: gather index stats
+[R3] INST 1 CPU 초     17 C:\Program?Files\Python313\python.exe
+[R3] INST 1 CPU 초     10 PERFHUB
+[R3] INST 1 CPU 초      9 sys$bsg_timeout
+[R3] INST 1 CPU 초      6 MMON_SLAVE
+[R3] INST 1 CPU 초      5 C:\Users\POJ\AppData\Local\Programs\Python\Python312\python.exe
+[R3] INST 1 CPU 초      2 SQL*Plus
+[R3] INST 1 CPU 초      2 C:\Users\LG15\AppData\Local\Programs\Python\Python312\python.exe
+[R3] INST 1 CPU 초      2 KTSJ
+[R3] INST 1 CPU 초      1 oracle@localhost.localdomain (P002)
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+경   과: 00:00:00.04
+===== END [R3]
+
+===== [R4] 최근 3시간 SCP0049 메인 조회 화면 로그 DB_MS, PARAMS 길이
+[R4] 건수 = 0
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+경   과: 00:00:00.32
+===== END [R4]
+
+===== [R5] 최근 3시간 화면 서버 호출 로그 PARAMS 길이 상위 10, 합계
+[R5] 3시간 로그 3067건, PARAMS 합계 442.2MB, 1MB 넘는 건 43
+[R5] 7534891 12-15 15:29:24 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 3360 PARAMS 길이 = 17644184
+[R5] 7536611 12-15 17:10:38 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 1780 PARAMS 길이 = 17644184
+[R5] 7536100 12-15 16:50:03 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 1932 PARAMS 길이 = 17644184
+[R5] 7536011 12-15 16:49:32 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 1846 PARAMS 길이 = 17644184
+[R5] 7536007 12-15 16:49:29 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 1986 PARAMS 길이 = 17644184
+[R5] 7536001 12-15 16:49:26 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 2060 PARAMS 길이 = 17644184
+[R5] 7534933 12-15 15:29:54 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 2759 PARAMS 길이 = 17644184
+[R5] 7534926 12-15 15:29:50 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 2468 PARAMS 길이 = 17644184
+[R5] 7534922 12-15 15:29:47 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 2674 PARAMS 길이 = 17644184
+[R5] 7534899 12-15 15:29:31 PKG_SCP0098.P_GET_CAPA_MOBILITYIT        DB_MS = 2659 PARAMS 길이 = 17644184
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+경   과: 00:00:00.71
+===== END [R5]
+
+===== [R6] 최근 3시간 SCP0049 메인 조회 같은 사용자 2초 안 연속 시작(중복 호출) 건수
+[R6] 메인 조회 0건 중 같은 사용자 2초 안 다른 호출과 겹쳐 시작한 건
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+경   과: 00:00:00.30
+===== END [R6]
+
+===== END UI_SCP0049_20261215_1805

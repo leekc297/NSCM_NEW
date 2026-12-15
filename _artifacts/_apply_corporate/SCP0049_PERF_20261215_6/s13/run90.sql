@@ -1,0 +1,2 @@
+@90_VERIFY_81_DETAIL.sql
+EXIT

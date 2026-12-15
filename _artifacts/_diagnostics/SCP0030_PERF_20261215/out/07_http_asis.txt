@@ -1,0 +1,4 @@
+login 200
+bodItem div=81,40,82,8 27.08s bytes=245,191,547 code=0 {'o_rc1': 303051, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0}
+bodItemExcluded div=81,40,82,8 0.22s bytes=264,417 code=0 {'o_rc1': 581, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0}
+bodItem div=81 9.99s bytes=91,016,382 code=0 {'o_rc1': 112362, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0}

@@ -1,0 +1,1469 @@
+[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·DB 메타는 사내 ZIOUI1 에 직접 수정·적용한다. 화면 FE(nscm-fe)·BE(nscm-be)·공통 컴포넌트는 한 줄도 수정하지 않는다. FE 페이지 폴더 안 파일(대조표 __asis-mapping__.md 포함) 쓰기, FE 실행 확인 목적의 수정도 하지 않는다(실행 hook check-work-mode 가 차단한다). FE/BE 수정이 필요한 항목은 가이드(파일:라인, 변경 전/후, 이유, 검증법)로 Doc/verify/<화면ID>/FE_GUIDE_<YYYYMMDD_HHMM>.md 에 모으고, fixlist.csv 해당 행 status=보류(가이드)·change 에 가이드 파일명을 적는다. 본문에서 FE·BE 를 고치라는 지시와 'FE 수정 승인' 문구는 '가이드로 남긴다' 로 읽는다. 가이드 문장은 tools/VibeManager/rules/50_DOC_STYLE.md 규칙 19(개발 용어 대신 업무 단어)와 'FE·BE 가이드 문서 틀'을 따르고, 작성 뒤 python tools/Docs/doc_style.py <가이드 파일> 로 위반 0 을 확인한다. 보고 끝에 가이드 파일 경로와 항목 수를 적는다. CheckList(run_verify)는 모드와 무관하게 전체를 실행한다. 모드를 이유로 어떤 검사·E2E 도 건너뛰거나 NA 처리하지 않는다.
+
+답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rules/10_RULES_KEEP.md] 누락 0 안에서 가장 빠르게. 요청 항목, 검사, 검증, 보고 항목은 빼지 않음. 1) 시작 때 요청을 하위 문구 목록으로 나누고 끝에 항목마다 결과 또는 하지 않음과 이유, 남은 항목이 1건이라도 있으면 완료라고 쓰지 않고 남은 항목 목록을 적음 2) 요청 밖 조사 금지, 더 볼 곳은 추가 확인 후보로 적음 3) Doc/tobefacts, Doc/asisfacts, Doc/gen/<ID>, Doc/verify/<ID> 를 먼저 읽음 4) 검색은 화면 폴더까지 좁히고, 서로 결과를 기다리지 않는 Read, Grep, Glob, 조회 Bash 는 한 응답에 여러 도구 호출로 묶음(읽는 내용은 같고 응답 수만 줄임) 4-1) 300줄 넘는 소스는 통째로 Read 하지 않음. 함수 위치를 찾거나 쓰는 법을 볼 때는 node tools/VibeManager/code-map.js <파일> [이름] 로 줄 범위를 보고 머리 주석(앞 30줄)과 그 범위만 Read(offset, limit), 범위 밖이 필요하면 더 읽음 4-2) 2만 자 넘는 JSON, CSV, md 원장은 통째로 Read 하지 않고 node -e, python -c 로 필요한 키, 행만 뽑음. 2만 자 넘게 나올 수 있는 명령 출력은 파일로 받고 건수와 필요한 부분만 봄. 이미 받은 결과(시각, 목록, 같은 파일 같은 범위)는 그 사이 편집이 없으면 다시 부르지 않음 5) 30초 넘을 수 있는 실행은 시간 제한, 출력은 파일 또는 python -u, 긴 출력에 tail, grep, head 파이프 금지 6) 100만 행 넘는 테이블은 인덱스 범위, 5초 넘는 쿼리는 EXPLAIN PLAN, 힌트에 기대지 않음 7) 같은 방법 재시도 금지, 원인 확인 뒤 1회 8) 산출물 자체 검증은 보고 전 9) 5분마다 진행 한 줄(지금 하는 일, 남은 일), 전체가 끝날 때까지 멈추지 않고 진행 10) 보고 끝에 걸린 시간과 오래 걸린 단계 11) 결정이 필요한 질문은 작업을 멈추지 않고 권장안으로 진행하고 결정 목록(회신 양식 Doc/verify/_TWO_SCREENS_DECISIONS.md)에 항목, 선택, 근거, 되돌리는 방법을 적음 12) 답변, 보고, 문서 문장은 tools/VibeManager/rules/50_DOC_STYLE.md 문장 규칙 18개를 따름 13) 사용자에게 묻는 질문과 보고에 검사기 내부 이름(CHK, 선택기, 규칙 번호, 판정 코드)을 쓰지 않고 화면ID, 화면 문구, 업무 단어로 씀. 선택지마다 고르면 바뀌는 판정, 파일, 화면을 1줄로 적음. 14) 계획한 구현 항목을 다 끝낸 뒤에 시험함(A-16). 남은 항목이 있으면 화면 측정, 통합 시험(run_verify, checklist_run, row_run, e2e_suite, eg_chain, run-e2e, playwright test)을 하지 않고 구현을 먼저 끝냄. 구현 중에는 컴파일 검사와 자기 시험만. 기록 python tools/Harness/plan_state.py set/done/status 15) 사용자가 받아 쓰거나 실행할 산출물(클라우드 이관 파일, 점검 쿼리, FE 가이드)을 다 만들고 자체 검증을 마치면 다음 일로 넘어가기 전에 Bash 도구로 printf 를 실행해 첫 줄 [산출물 완성] 과 파일 링크([이름](프로젝트 루트 기준 경로))를 바로 내보내고, 최종 보고에도 다시 적음. 회신 결과 분석은 원인, 근거 값, 조치를 본문에 적고 분석 파일 링크를 함께 적음 16) 보고는 이 요청에 필요한 작업(측정, 검증, 백그라운드 작업 포함)이 끝난 뒤 1회만 함. 다른 세션이나 다른 작업 ID 를 지켜보는 감시는 run_in_background 로 띄우지 않고 PowerShell Start-Process 로 따로 띄운 뒤 PID 와 로그 경로를 보고에 적음(10_RULES_KEEP.md H22) 17) 사용자가 실행하지 말라고 하거나 쿼리만 달라고 하면 DB 실행(SELECT, EXPLAIN PLAN, CALL, EXEC, DML 포함) 없이 쿼리만 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 적음. 이때 8) 의 SQL 실행 검증은 하지 않음
+[다른 작업이 지금 고치는 파일(세션 기록, 맡은 개선안, 반영 중 개선안에서 읽음)]
+- 4e9c557c: Doc/PERF_점검/BATCH/SCP/BATCH_속도점검_PR_SCP_ANL_RTF_SIMULATION_FIXED_20261215_1502_회신분석.md
+이 파일에서 같은 내용을 다시 올리거나 되돌리지 않는다. 진단이면 이미 진행 중인 것은 개선안에서 빼고 summary 에 적는다. 반영이면 그 파일을 고치기 직전에 다시 읽고 이번 안의 부분만 고친다(지금 이 요청이 반영 중인 안의 대상이면 그 안은 해당 없음).
+[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md · 문장 규칙(답변과 문서 문장 전부): tools/VibeManager/rules/50_DOC_STYLE.md · 답변에서 파일은 [파일명](프로젝트 루트 기준 경로) 링크로 적고 경로를 백틱으로 감싸지 않는다(tools/VibeManager/rules/10_RULES_KEEP.md A-11) · 최종보고 전에 이번 턴에 띄운 백그라운드 작업을 확인해 보고에 쓰지 않는 것은 멈추고, 멈추지 못하면 보고 첫 줄에 PID·명령을 적는다. 이 요청 결과에 필요한 백그라운드 작업은 끝날 때까지 기다려 최종 보고를 1회만 한다.다른 세션 작업을 지켜보는 감시처럼 이번 턴보다 오래 도는 작업은 run_in_background 로 띄우지 않고 PowerShell Start-Process 로 분리 실행한 뒤 PID 와 로그 경로를 보고한다(10_RULES_KEEP.md H22) — 참고 후: 결과 회신 합니다. 
+
+2. 90 결과 
+
+
+===== START UI_SCP0049_20261215_1630
+
+===== [H0] 스키마 고정, COMMIT 막기, 행 단위 실행 통계 켬
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.018
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.031
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.021
+===== END [H0]
+
+===== [H1] 클라우드 PKG_SCP0049 상태와 이번 변경 표시
+[H1] PACKAGE        VALID LAST_DDL = 2026-11-20 09:39:43
+[H1] PACKAGE BODY   VALID LAST_DDL = 2026-12-15 15:46:26
+[H1] 변경 표시 [E20261215-SCP0049ITEMJOIN] 건수 = 3 (1600 패키지 40번 전 3, 뒤 0)
+[H1] 변경 표시 [E20261215-SCP0049ITEMPK] 건수 = 0 (1600 패키지 40번 뒤 5)
+[H1] 변경 표시 [E20261215-SCP0049TACT1] 건수 = 0 (1630 패키지 40번 전 0, 뒤 2)
+[H1] 인덱스 없는 _NX 표를 쓰는 PKG 줄 수 = 72 (1530 패키지 40번 뒤 72)
+[H1] 변경 표시 [E20261215-SCP0049DS2] 건수 = 1 (1 기대)
+[H1] 임시 표 인덱스 GT_SCP0049_ALL IX01_GT_SCP0049_ALL
+[H1] 임시 표 인덱스 GT_SCP0049_LTY IX01_GT_SCP0049_LTY
+[H1] 임시 표 GT_SCP0049* 인덱스 수 = 2 (원래 표 2개는 남아도 됨)
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:02.227
+===== END [H1]
+
+===== [H2] 최근 3시간 화면 조회 기록(DB 호출 시간). [A1] 호출 시각과 맞춰 사업부를 봄
+[H2] 기준 시각 = 2026-12-15 13:33:16
+[H2] SQL_LOG 3932011 12-15 16:32:35 DB_MS = 5909 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3932010 12-15 16:32:35 DB_MS = 5789 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3931125 12-15 15:54:50 DB_MS = 8002 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930781 12-15 15:48:48 DB_MS = 12515 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930750 12-15 15:48:25 DB_MS = 5007 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930718 12-15 15:48:08 DB_MS = 16271 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930717 12-15 15:48:08 DB_MS = 15929 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930703 12-15 15:47:40 DB_MS = 14487 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930623 12-15 15:47:14 DB_MS = 7999 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930622 12-15 15:47:14 DB_MS = 7802 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930593 12-15 15:46:57 DB_MS = 8302 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930592 12-15 15:46:57 DB_MS = 8306 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927870 12-15 14:44:42 DB_MS = 6598 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927806 12-15 14:42:00 DB_MS = 3829 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927773 12-15 14:41:38 DB_MS = 11433 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927742 12-15 14:41:15 DB_MS = 10806 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927740 12-15 14:41:11 DB_MS = 7425 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927726 12-15 14:40:51 DB_MS = 6874 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927305 12-15 14:19:10 DB_MS = 9517 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = sji.kwon
+[H2] SQL_LOG 3927303 12-15 14:19:06 DB_MS = 5991 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = sji.kwon
+[H2] SQL_LOG 3927223 12-15 14:18:22 DB_MS = 6258 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = sji.kwon
+[H2] SQL_LOG 3926867 12-15 14:06:06 DB_MS = 10058 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926832 12-15 14:05:44 DB_MS = 17581 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926800 12-15 14:05:11 DB_MS = 8531 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926799 12-15 14:05:10 DB_MS = 8323 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926785 12-15 14:04:55 DB_MS = 9170 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926753 12-15 14:04:18 DB_MS = 13797 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926718 12-15 14:03:50 DB_MS = 19964 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926683 12-15 14:02:48 DB_MS = 12705 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 건수 = 29
+[H2] 사업부별 DIV = '40' GRP = 'A' 건수 = 6 DB_MS 최소 11433 평균 15944 최대 19964
+[H2] 사업부별 DIV = '81' GRP = 'A' 건수 = 19 DB_MS 최소 5789 평균 8254 최대 12705
+[H2] 사업부별 DIV = '82' GRP = 'A' 건수 = 4 DB_MS 최소 3829 평균 8173 최대 13797
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:47.972
+===== END [H2]
+
+===== [H7] DB 설정, CPU 수, 지금 부하
+[H7] 설정 cluster_database                   = TRUE
+[H7] 설정 compatible                         = 23.0.0
+[H7] 설정 cpu_count                          = 48
+[H7] 설정 optimizer_dynamic_sampling         = 0
+[H7] 설정 optimizer_features_enable          = 23.1.0
+[H7] 설정 parallel_degree_policy             = MANUAL
+[H7] 설정 pga_aggregate_target               = 4294967296
+[H7] 설정 resource_manager_plan              = 
+[H7] 설정 temp_undo_enabled                  = FALSE
+[H7] 서버 LOAD                               = 33.1396484375
+[H7] 서버 NUM_CPUS                           = 48
+[H7] 서버 NUM_CPU_CORES                      = 24
+[H7] 지금 부하 INST 1 활성 세션 2
+[H7] 지금 부하 INST 2 활성 세션 1
+[H7] 이 세션 INST 1 소비자 그룹 OTHER_GROUPS
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:00.087
+===== END [H7]
+
+===== [A1] 실제 화면 호출의 구간별 소요(세션 표본 기록 ASH). 최근 3시간 V$ 1표본 = 활성 1초, 없으면 최근 24시간 DBA_HIST 1표본 = 10초
+[A1] PKG_SCP0049 OBJECT_ID = 283387,327318 P_GET_CAPA SUBPROGRAM_ID = 3
+[A1] 자료 GV$ACTIVE_SESSION_HISTORY 최근 3시간 표본 479개
+[A1] 찾은 호출 46건, P_GET_CAPA 37건 (최근 30건 출력)
+[A1] 호출 시작 12-15 16:32:29 끝 16:32:34 길이 6초 활성 6초 세션 1:5334,64542 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  17% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  17% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  17% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  17% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 16:32:29 끝 16:32:34 길이 6초 활성 6초 세션 1:10964,31232 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  17% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  17% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  17% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         1초  17% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 16:15:30 끝 16:15:34 길이 5초 활성 5초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         1초  20% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  20% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  20% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초  20% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  20% cell single block physical read: flash cache @ PKG줄 14624 (1fxuazwj43d3g)
+[A1] 호출 시작 12-15 16:13:56 끝 16:13:58 길이 3초 활성 3초 세션 1:5646,19710 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?Script?79?sql?
+[A1]         1초  33% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  33% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  33% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1] 호출 시작 12-15 16:08:00 끝 16:08:04 길이 5초 활성 5초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         1초  20% CPU @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초  20% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  20% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초  20% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  20% cell single block physical read: flash cache @ PKG줄 14868 (2827h4ba2snk0)
+[A1] 호출 시작 12-15 16:01:16 끝 16:01:18 길이 3초 활성 3초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         1초  33% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  33% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  33% CPU @ PKG줄 15016 (bmb7wx9ss6df3)
+[A1] 호출 시작 12-15 15:54:43 끝 15:54:50 길이 8초 활성 8초 세션 1:633,2929 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 3211 (5qcajdwnmu240)
+[A1]         1초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1] 호출 시작 12-15 15:48:38 끝 15:48:44 길이 7초 활성 7초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         2초  29% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  14% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  14% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초  14% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  14% cell single block physical read: flash cache @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초  14% cell single block physical read: flash cache @ PKG줄 15016 (bmb7wx9ss6df3)
+[A1] 호출 시작 12-15 15:48:36 끝 15:48:48 길이 13초 활성 13초 세션 1:4394,9157 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         3초  23% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  15% CPU @ PKG줄 1190 (84j9vmzajty9r)
+[A1]         2초  15% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         1초   8% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   8% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   8% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1] 호출 시작 12-15 15:48:21 끝 15:48:25 길이 5초 활성 5초 세션 1:2825,20942 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         1초  20% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  20% CPU @ PKG줄 3101 (3tk24w32u9spq)
+[A1]         1초  20% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  20% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1]         1초  20% direct path write temp @ PKG줄 2956 (0q0dauvgazrju)
+[A1] 호출 시작 12-15 15:47:52 끝 15:48:07 길이 16초 활성 16초 세션 1:4394,9157 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         4초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초   6% CPU @ PKG줄 1183 (2n1rbcurdz1tb)
+[A1]         1초   6% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   6% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         1초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1] 호출 시작 12-15 15:47:52 끝 15:48:08 길이 17초 활성 16초 세션 1:12840,36091 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         4초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         2초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         1초   6% CPU @ PKG줄 1184 (4rbu9dhfgu2ty)
+[A1]         1초   6% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1] 호출 시작 12-15 15:47:25 끝 15:47:40 길이 15초 활성 15초 세션 1:1889,10622 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         5초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         1초   7% CPU @ PKG줄 1183 (2n1rbcurdz1tb)
+[A1]         1초   7% CPU @ PKG줄 1190 (84j9vmzajty9r)
+[A1]         1초   7% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   7% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1] 호출 시작 12-15 15:47:06 끝 15:47:13 길이 8초 활성 8초 세션 1:11591,53705 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         1초  13% cell smart table scan @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1] 호출 시작 12-15 15:47:06 끝 15:47:13 길이 8초 활성 8초 세션 1:4394,9157 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         3초  38% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  25% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  13% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 15:46:54 끝 15:47:04 길이 11초 활성 11초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         2초  18% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초   9% CPU @ PKG줄 14327 (1humhsf3b8ytt)
+[A1]         1초   9% CPU @ PKG줄 14337 (09nd2cytwk97k)
+[A1]         1초   9% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초   9% cell multiblock physical read @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초   9% cell single block physical read: flash cache @ PKG줄 14510 (21vytgp4txyrv)
+[A1] 호출 시작 12-15 15:46:49 끝 15:46:56 길이 8초 활성 8초 세션 1:12840,36091 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         1초  13% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 15:46:49 끝 15:46:56 길이 8초 활성 8초 세션 1:1889,10622 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         1초  13% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1]         1초  13% cell multiblock physical read @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1] 호출 시작 12-15 15:04:24 끝 15:04:31 길이 8초 활성 8초 세션 1:5646,19710 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?Script?79?sql?
+[A1]         2초  25% CPU @ PKG줄 14624 (1fxuazwj43d3g)
+[A1]         1초  13% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  13% CPU @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초  13% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  13% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  13% cell multiblock physical read @ PKG줄 14868 (2827h4ba2snk0)
+[A1] 호출 시작 12-15 14:53:30 끝 14:53:43 길이 14초 활성 14초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         5초  36% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         2초  14% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         2초  14% gc current grant 2-way @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         1초   7% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   7% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초   7% CPU @ PKG줄 4012 (74h84q8jmykpm)
+[A1] 호출 시작 12-15 14:53:09 끝 14:53:24 길이 16초 활성 16초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         4초  25% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         2초  13% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         2초  13% cell single block physical read: flash cache @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         1초   6% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   6% CPU @ PKG줄 3211 (08zpmt3fu47td)
+[A1] 호출 시작 12-15 14:49:31 끝 14:49:56 길이 26초 활성 26초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         6초  23% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         6초  23% CPU @ PKG줄 14624 (1fxuazwj43d3g)
+[A1]         3초  12% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         2초   8% CPU @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         2초   8% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초   4% CPU @ PKG줄 15016 (bmb7wx9ss6df3)
+[A1] 호출 시작 12-15 14:44:36 끝 14:44:42 길이 7초 활성 7초 세션 1:5330,5358 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  29% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  14% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  14% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  14% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초  14% CPU @ PKG줄 5368 (6kv0aa8hbmhmb)
+[A1]         1초  14% gc current grant 2-way @ PKG줄 4049 (c7r4wrz7d750x)
+[A1] 호출 시작 12-15 14:41:56 끝 14:41:59 길이 4초 활성 4초 세션 1:11276,26795 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         1초  25% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초  25% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초  25% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  25% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 14:41:27 끝 14:41:37 길이 11초 활성 11초 세션 1:8775,50169 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         3초  27% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         3초  27% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         2초  18% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초   9% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초   9% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초   9% CPU @ PKG줄 5368 (6kv0aa8hbmhmb)
+[A1] 호출 시작 12-15 14:41:04 끝 14:41:14 길이 11초 활성 11초 세션 1:10649,29966 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  18% CPU @ PKG줄 1190 (6p72arv87rhqu)
+[A1]         2초  18% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초   9% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   9% CPU @ PKG줄 1192 (cz3xd91b5sh3x)
+[A1]         1초   9% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   9% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1] 호출 시작 12-15 14:41:04 끝 14:41:11 길이 8초 활성 8초 세션 1:4700,50575 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초  13% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  13% CPU @ PKG줄 3151 (4dh584wx0vzwy)
+[A1]         1초  13% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1] 호출 시작 12-15 14:40:44 끝 14:40:49 길이 6초 활성 6초 세션 1:10649,29966 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  33% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  17% CPU @ PKG줄 1390 (bg6c6h7qu1zsu)
+[A1]         1초  17% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초  17% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  17% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1] 호출 시작 12-15 14:23:50 끝 14:23:53 길이 4초 활성 4초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         1초  25% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  25% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  25% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초  25% CPU @ PKG줄 5024 (9hzdx0fbwtkjc)
+[A1] 호출 시작 12-15 14:23:42 끝 14:23:44 길이 3초 활성 3초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         1초  33% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초  33% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  33% CPU @ PKG줄 3739 (7f4n40p7yn99m)
+[A1] ===== P_GET_CAPA 호출 37건 합계 활성 384초 구간별 상위 20
+[A1]        47초  12% CPU @ PKG줄 5024 (9hzdx0fbwtkjc)
+[A1]        32초   8% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]        31초   8% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]        28초   7% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]        22초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]        21초   5% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]        20초   5% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]        15초   4% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]        13초   3% CPU @ PKG줄 1192 (cz3xd91b5sh3x)
+[A1]        12초   3% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1]        11초   3% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]        11초   3% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]        10초   3% CPU @ PKG줄 5368 (6kv0aa8hbmhmb)
+[A1]         9초   2% CPU @ PKG줄 1190 (6p72arv87rhqu)
+[A1]         8초   2% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         5초   1% CPU @ PKG줄 4012 (74h84q8jmykpm)
+[A1]         5초   1% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         5초   1% gc current grant 2-way @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         4초   1% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         4초   1% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:31.859
+===== END [A1]
+
+===== [D81A] 사업부 81 묶음 A 1회째 실행: PKG 줄 순서 문장별 소요, 누적, SQL 밖 처리 시간, 세션 대기, 세션 통계
+[D81A] 사업부 81 묶음 A O_RC ROWS = 13376 , COLS = 72
+[D81A] PROC_SEC  = 5.15
+[D81A] FETCH_SEC = 3.08
+[D81A] GT_SCP0049_ALL               ROWS = 0
+[D81A] GT_SCP0049_ALL_NX            ROWS = 109693
+[D81A] GT_SCP0049_LTY               ROWS = 0
+[D81A] GT_SCP0049_LTY_NX            ROWS = 109693
+[D81A] GT_SCP0049_LTY_RESULT        ROWS = 109693
+[D81A] GT_SCP0049_STD               ROWS = 544
+[D81A] GT_SCP0049_STD_ITEM_TACT     ROWS = 3365
+[D81A] GT_SCP0049_STD_ITEM_YIELD    ROWS = 3287
+[D81A] GT_SCP0049_LOOKUP            ROWS = 38
+[D81A] 세션통계 session logical reads                          = 241687
+[D81A] 세션통계 CPU used by this session                       = 1001
+[D81A] 세션통계 physical reads                                 = 114191
+[D81A] 세션통계 db block changes                               = 29437
+[D81A] 세션통계 physical writes direct temporary tablespace    = 14301
+[D81A] 세션통계 redo size                                      = 1780804
+[D81A] 세션통계 gc cr blocks received                          = 0
+[D81A] 세션통계 gc current blocks received                     = 0
+[D81A] 세션통계 undo change vector size                        = 1179084
+[D81A] 세션통계 workarea executions - onepass                  = 2
+[D81A] 세션통계 workarea executions - multipass                = 0
+[D81A] 세션통계 sorts (disk)                                   = 0
+[D81A] 세션대기 direct path read temp                          초 =    0.14 횟수 = 173
+[D81A] 세션대기 cell multiblock physical read                  초 =    0.11 횟수 = 74
+[D81A] 이번 실행 문장 수 = 71 (PKG 줄 순서, 0.01초 이상)
+[D81A] PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 누적초 | 비율 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+[D81A]     64 | gtdkvy2gq0318:0  |    1 |    0.31 |    0.32 |   4% |    0.18 |    0.12 |    0.03 |    0.00 |     10207 |   10202 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+[D81A]    100 | 16ax48vqkcvf7:0  |    1 |    0.24 |    0.57 |   3% |    0.14 |    0.10 |    0.02 |    0.00 |      7770 |    7765 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY
+[D81A]    100 | 5fvpha9xkrvxd:0  |    1 |    0.04 |    0.60 |   0% |    0.04 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+[D81A]    105 | fjbus90xv3vu9:0  |    1 |    0.02 |    0.62 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL_NX
+[D81A]    105 | amh990kfvvyhs:0  |    1 |    0.02 |    0.65 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1127 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_NX
+[D81A]   1191 | 80z24x42qq6r0:1  |    1 |    0.23 |    0.92 |   3% |    0.13 |    0.09 |    0.02 |    0.00 |      7770 |    7765 |       0 | DELETE FROM GT_SCP0049_LTY_RESULT
+[D81A]   1390 | bg6c6h7qu1zsu:1  |    1 |    0.13 |    1.06 |   1% |    0.13 |    0.00 |    0.00 |    0.00 |      3207 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+[D81A]   1739 | bxp4x8qa35x5g:2  |    1 |    0.73 |    1.79 |   8% |    0.72 |    0.00 |    0.00 |    0.00 |     19860 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81A]   2752 | gjb54hq007zy7:1  |    1 |    0.01 |    1.83 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |        36 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   2810 | ckxfu9b47x0bb:1  |    1 |    0.03 |    1.86 |   0% |    0.03 |    0.00 |    0.00 |    0.01 |       700 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   2906 | 0fjgm6ptaajw5:1  |    1 |    0.01 |    1.87 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |        21 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   2956 | 0q0dauvgazrju:1  |    1 |    0.50 |    2.38 |   6% |    0.49 |    0.00 |    0.01 |    0.00 |     12175 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3005 | 0w42xr0zndn37:1  |    1 |    1.29 |    3.66 |  15% |    1.27 |    0.00 |    0.01 |    0.00 |     17934 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3101 | 3tk24w32u9spq:1  |    1 |    0.27 |    3.94 |   3% |    0.27 |    0.00 |    0.00 |    0.00 |      8361 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3151 | 920wm4r5y6na8:1  |    1 |    0.16 |    4.10 |   2% |    0.16 |    0.00 |    0.00 |    0.00 |      9098 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3211 | 5qcajdwnmu240:1  |    1 |    0.25 |    4.35 |   3% |    0.25 |    0.00 |    0.00 |    0.00 |     14049 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3327 | bkxg40v3zb7cz:1  |    1 |    0.13 |    4.47 |   1% |    0.12 |    0.00 |    0.00 |    0.00 |      6708 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3686 | 1wjy5h4uxb52p:1  |    1 |    0.04 |    4.51 |   0% |    0.04 |    0.00 |    0.00 |    0.00 |      1514 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3739 | 6yj15by9ungpm:1  |    1 |    0.10 |    4.62 |   1% |    0.10 |    0.00 |    0.00 |    0.00 |      2310 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3804 | b9cq10zdkmk4a:1  |    1 |    0.04 |    4.66 |   0% |    0.04 |    0.00 |    0.00 |    0.00 |      1546 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4012 | ab89c75hj5n89:1  |    1 |    0.20 |    4.85 |   2% |    0.20 |    0.00 |    0.00 |    0.00 |      6673 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+[D81A]   4049 | ckkuvzyj05b6x:1  |    1 |    0.43 |    5.28 |   5% |    0.40 |    0.00 |    0.03 |    0.00 |     17722 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4138 | gj15fjrha7fqx:1  |    1 |    0.17 |    5.45 |   2% |    0.17 |    0.00 |    0.00 |    0.00 |      4504 |       2 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4324 | g7knttsz25hz6:1  |    1 |    0.01 |    5.47 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   5024 | gfdyz5xbgcb0f:1  |    1 |    3.27 |    8.75 |  37% |    3.05 |    0.21 |    0.00 |    0.01 |    100724 |  105036 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+[D81A]   5318 | 5yfypsa4t0p4x:1  |    1 |    0.06 |    8.82 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |        18 |       0 |       0 | SELECT CASE WHEN ROUND(CAST(SUM(CONFIRM_CNT) AS BINARY_DOUBLE) / COUNT(1) * 100, 2) IS NUL
+[D81A] 합계 프로시저+읽기 8.23초, 문장 합 8.82초, SQL 밖 처리(PL/SQL, 호출 왕복) -0.59초
+[D81A] ===== 계획 1 PKG줄 5024 gfdyz5xbgcb0f:1 소요 3.27초
+[D81A] Plan hash value: 513261401
+[D81A] | Id  | Operation                                     | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  | Writes |  OMem |  1Mem | Used-Mem | Used-Tmp|
+[D81A] |   0 | SELECT STATEMENT                              |                           |      1 |        |  13376 |00:00:03.02 |   98970 |    105K|  14301 |       |       |          |         |
+[D81A] |   1 |  SORT ORDER BY                                |                           |      1 |    100K|  13376 |00:00:03.02 |   98970 |    105K|  14301 |  7894K|  1777K| 7016K (0)|         |
+[D81A] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    100K|  13376 |00:00:02.97 |   98970 |    105K|  14301 |    26M|  4780K|   25M (0)|         |
+[D81A] |   3 |    VIEW                                       |                           |      1 |    142K|    142K|00:00:00.14 |    3395 |      0 |      0 |       |       |          |         |
+[D81A] |   4 |     HASH JOIN                                 |                           |      1 |    142K|    142K|00:00:00.12 |    3395 |      0 |      0 |  5063K|  2383K| 5397K (0)|         |
+[D81A] |   5 |      TABLE ACCESS STORAGE FULL                | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     752 |      0 |      0 |       |       |          |         |
+[D81A] |   6 |      TABLE ACCESS STORAGE FULL                | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.03 |    2643 |      0 |      0 |       |       |          |         |
+[D81A] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    100K|  13376 |00:00:02.74 |   95575 |    105K|  14301 |    11M|  4921K|   11M (0)|         |
+[D81A] |   8 |     TABLE ACCESS STORAGE FULL                 | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.01 |    1118 |      0 |      0 |       |       |          |         |
+[D81A] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    100K|  13376 |00:00:02.67 |   94457 |    105K|  14301 |    82M|    11M|   61M (1)|      64M|
+[D81A] |  10 |      TABLE ACCESS STORAGE FULL                | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.12 |   30257 |  30245 |      0 |       |       |          |         |
+[D81A] |  11 |      VIEW                                     |                           |      1 |    100K|  13376 |00:00:02.04 |   64200 |  66916 |  13482 |       |       |          |         |
+[D81A] |  12 |       WINDOW SORT                             |                           |      1 |    100K|  13376 |00:00:02.02 |   64200 |  66916 |  13482 |  5081K|  1521K| 4516K (0)|         |
+[D81A] |  13 |        HASH GROUP BY                          |                           |      1 |    100K|  13376 |00:00:01.98 |   64200 |  66916 |  13482 |    17M|  3943K|   67M (0)|         |
+[D81A] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    100K|    109K|00:00:01.55 |   64200 |  66916 |  13482 |  2074K|  2074K| 4774K (0)|         |
+[D81A] |  15 |          VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      13 |      0 |      0 |       |       |          |         |
+[D81A] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      13 |      0 |      0 |  2315K|  2315K| 4759K (0)|         |
+[D81A] |  17 |            TABLE ACCESS STORAGE FULL          | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |      0 |      0 |       |       |          |         |
+[D81A] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      10 |      0 |      0 |       |       |          |         |
+[D81A] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       4 |      0 |      0 |  1028K|  1028K|          |         |
+[D81A] |  20 |          HASH JOIN                            |                           |      1 |    100K|    109K|00:00:01.50 |   64187 |  66916 |  13482 |  2585K|  2585K| 4759K (0)|         |
+[D81A] |  21 |           TABLE ACCESS STORAGE FULL           | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |      0 |      0 |       |       |          |         |
+[D81A] |  22 |           VIEW                                |                           |      1 |    100K|    109K|00:00:01.45 |   64184 |  66916 |  13482 |       |       |          |         |
+[D81A] |  23 |            UNION-ALL                          |                           |      1 |    100K|    109K|00:00:01.43 |   64184 |  66916 |  13482 |       |       |          |         |
+[D81A] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |  77892 |  88564 |00:00:00.90 |   32111 |  36671 |  13482 |  1875K|  1875K| 4823K (0)|         |
+[D81A] |  25 |              TABLE ACCESS STORAGE FULL        | GT_SCP0049_STD            |      1 |    544 |    544 |00:00:00.01 |      22 |      0 |      0 |       |       |          |         |
+[D81A] |  26 |              HASH JOIN RIGHT OUTER            |                           |      1 |  77892 |  88564 |00:00:00.85 |   32089 |  36671 |  13482 |  1982K|  1982K| 8983K (0)|         |
+[D81A] |  27 |               TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD_ITEM_TACT  |      1 |   5339 |   3365 |00:00:00.01 |     337 |      0 |      0 |       |       |          |         |
+[D81A] |  28 |               FILTER                          |                           |      1 |        |  88564 |00:00:00.76 |   31752 |  36671 |   6426 |       |       |          |         |
+[D81A] |  29 |                HASH JOIN RIGHT OUTER          |                           |      1 |  77892 |  88564 |00:00:00.74 |   31752 |  36671 |   6426 |    73M|    12M|   49M (1)|      52M|
+[D81A] |  30 |                 TABLE ACCESS STORAGE FULL     | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.11 |   30257 |  30245 |      0 |       |       |          |         |
+[D81A] |  31 |                 TABLE ACCESS STORAGE FULL     | GT_SCP0049_ALL_NX         |      1 |  77892 |  88564 |00:00:00.02 |    1495 |      0 |      0 |       |       |          |         |
+[D81A] |  32 |             HASH JOIN RIGHT OUTER             |                           |      1 |  23090 |  21129 |00:00:00.48 |   32073 |  30245 |      0 |  1937K|  1937K| 8983K (0)|         |
+[D81A] |  33 |              TABLE ACCESS STORAGE FULL        | GT_SCP0049_STD_ITEM_YIELD |      1 |   2766 |   3287 |00:00:00.01 |     321 |      0 |      0 |       |       |          |         |
+[D81A] |  34 |              FILTER                           |                           |      1 |        |  21129 |00:00:00.47 |   31752 |  30245 |      0 |       |       |          |         |
+[D81A] |  35 |               HASH JOIN OUTER                 |                           |      1 |  23090 |  21129 |00:00:00.47 |   31752 |  30245 |      0 |  5177K|  2367K| 5621K (0)|         |
+[D81A] |  36 |                JOIN FILTER CREATE             | :BF0000                   |      1 |  23090 |  21129 |00:00:00.02 |    1495 |      0 |      0 |       |       |          |         |
+[D81A] |  37 |                 TABLE ACCESS STORAGE FULL     | GT_SCP0049_ALL_NX         |      1 |  23090 |  21129 |00:00:00.01 |    1495 |      0 |      0 |       |       |          |         |
+[D81A] |  38 |                JOIN FILTER USE                | :BF0000                   |      1 |    801K|    801K|00:00:00.19 |   30257 |  30245 |      0 |       |       |          |         |
+[D81A] |  39 |                 TABLE ACCESS STORAGE FULL     | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.11 |   30257 |  30245 |      0 |       |       |          |         |
+[D81A] ===== 계획 2 PKG줄 3005 0w42xr0zndn37:1 소요 1.29초
+[D81A] Plan hash value: 1347420225
+[D81A] | Id  | Operation                                  | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT                           |                          |      1 |        |      0 |00:00:01.26 |   17907 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL                   | GT_SCP0049_LTY_NX        |      1 |        |      0 |00:00:01.26 |   17907 |       |       |          |
+[D81A] |   2 |   UNION-ALL                                |                          |      1 |      2 |  46074 |00:00:01.20 |   14696 |       |       |          |
+[D81A] |   3 |    FILTER                                  |                          |      1 |        |  23037 |00:00:00.59 |    7348 |       |       |          |
+[D81A] |   4 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:00.59 |    7348 |    71M|  9271K|   73M (0)|
+[D81A] |   5 |      JOIN FILTER CREATE                    | :BF0000                  |      1 |    106 |    351K|00:00:00.37 |    7011 |       |       |          |
+[D81A] |   6 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.23 |    7011 |  2058K|  2058K| 4259K (0)|
+[D81A] |   7 |        JOIN FILTER CREATE                  | :BF0001                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |   8 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |   9 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81A] |  10 |        JOIN FILTER USE                     | :BF0001                  |      1 |  15596 |    352K|00:00:00.11 |    7001 |       |       |          |
+[D81A] |  11 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.07 |    7001 |       |       |          |
+[D81A] |  12 |      JOIN FILTER USE                       | :BF0000                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] |  13 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] |  14 |    FILTER                                  |                          |      1 |        |  23037 |00:00:00.59 |    7348 |       |       |          |
+[D81A] |  15 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:00.59 |    7348 |    71M|  9271K|   73M (0)|
+[D81A] |  16 |      JOIN FILTER CREATE                    | :BF0002                  |      1 |    106 |    351K|00:00:00.37 |    7011 |       |       |          |
+[D81A] |  17 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.23 |    7011 |  2058K|  2058K| 4261K (0)|
+[D81A] |  18 |        JOIN FILTER CREATE                  | :BF0003                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |  19 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |  20 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81A] |  21 |        JOIN FILTER USE                     | :BF0003                  |      1 |  15596 |    352K|00:00:00.11 |    7001 |       |       |          |
+[D81A] |  22 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.07 |    7001 |       |       |          |
+[D81A] |  23 |      JOIN FILTER USE                       | :BF0002                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] |  24 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] ===== 계획 3 PKG줄 1739 bxp4x8qa35x5g:2 소요 0.73초
+[D81A] Plan hash value: 2928819293
+[D81A] | Id  | Operation                              | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT                       |                                  |      1 |        |      0 |00:00:00.73 |   19860 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL               | GT_SCP0049_STD_ITEM_DATA         |      1 |        |      0 |00:00:00.73 |   19860 |       |       |          |
+[D81A] |   2 |   HASH UNIQUE                          |                                  |      1 |      1 |   3371 |00:00:00.73 |   19558 |  1954K|  1954K| 5199K (0)|
+[D81A] |   3 |    FILTER                              |                                  |      1 |        |   3398 |00:00:00.72 |   19558 |       |       |          |
+[D81A] |   4 |     FILTER                             |                                  |      1 |        |   3398 |00:00:00.72 |   19558 |       |       |          |
+[D81A] |   5 |      NESTED LOOPS OUTER                |                                  |      1 |      1 |   3398 |00:00:00.72 |   19558 |       |       |          |
+[D81A] |   6 |       NESTED LOOPS OUTER               |                                  |      1 |      1 |   3398 |00:00:00.71 |    9701 |       |       |          |
+[D81A] |   7 |        HASH JOIN                       |                                  |      1 |      1 |   3382 |00:00:00.70 |    9130 |  2050K|  2050K| 4515K (0)|
+[D81A] |   8 |         JOIN FILTER CREATE             | :BF0000                          |      1 |      1 |   3382 |00:00:00.70 |    9108 |       |       |          |
+[D81A] |   9 |          VIEW                          |                                  |      1 |      1 |   3382 |00:00:00.70 |    9108 |       |       |          |
+[D81A] |  10 |           SORT UNIQUE                  |                                  |      1 |      1 |   3382 |00:00:00.70 |    9108 |   407K|   407K|  361K (0)|
+[D81A] |  11 |            FILTER                      |                                  |      1 |        |  41693 |00:00:00.67 |    9108 |       |       |          |
+[D81A] |  12 |             HASH JOIN SEMI             |                                  |      1 |     15 |  41693 |00:00:00.67 |    9108 |    65M|    10M|   69M (0)|
+[D81A] |  13 |              JOIN FILTER CREATE        | :BF0001                          |      1 |   1452 |    505K|00:00:00.35 |    9086 |       |       |          |
+[D81A] |  14 |               TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M           |      1 |   1452 |    505K|00:00:00.15 |    9086 |       |       |          |
+[D81A] |  15 |              JOIN FILTER USE           | :BF0001                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  16 |               TABLE ACCESS STORAGE FULL| GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  17 |         JOIN FILTER USE                | :BF0000                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  18 |          TABLE ACCESS STORAGE FULL     | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  19 |        INDEX RANGE SCAN                | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |   3382 |      1 |    106 |00:00:00.01 |     571 |  1028K|  1028K|          |
+[D81A] |  20 |       TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                       |   3398 |      1 |   3398 |00:00:00.01 |    9857 |       |       |          |
+[D81A] |  21 |        INDEX UNIQUE SCAN               | PK_SCM_ITEM_M                    |   3398 |      1 |   3398 |00:00:00.01 |    6459 |  1028K|  1028K|          |
+[D81A] |  22 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     20 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81A] |  23 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     58 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81A] ===== 계획 4 PKG줄 2956 0q0dauvgazrju:1 소요 0.50초
+[D81A] Plan hash value: 3238856739
+[D81A] | Id  | Operation                    | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT             |                        |      1 |        |      0 |00:00:00.49 |   12160 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX      |      1 |        |      0 |00:00:00.49 |   12160 |       |       |          |
+[D81A] |   2 |   FILTER                     |                        |      1 |        |  39916 |00:00:00.41 |    9429 |       |       |          |
+[D81A] |   3 |    HASH JOIN                 |                        |      1 |      4 |  39916 |00:00:00.41 |    9429 |    62M|    10M|   72M (0)|
+[D81A] |   4 |     TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M |      1 |  13510 |    465K|00:00:00.09 |    9086 |       |       |          |
+[D81A] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM    |      1 |   8168 |   3365 |00:00:00.01 |     343 |       |       |          |
+[D81A] ===== 계획 5 PKG줄 4049 ckkuvzyj05b6x:1 소요 0.43초
+[D81A] Plan hash value: 3264264942
+[D81A] | Id  | Operation                   | Name                  | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+[D81A] |   0 | INSERT STATEMENT            |                       |      1 |        |      0 |00:00:00.42 |   17722 |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0049_ALL_NX     |      1 |        |      0 |00:00:00.42 |   17722 |
+[D81A] |   2 |   UNION-ALL                 |                       |      1 |  16336 |    109K|00:00:00.09 |    7770 |
+[D81A] |   3 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_ADD_STD    |      1 |   8168 |      0 |00:00:00.01 |       0 |
+[D81A] |   4 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_LTY_RESULT |      1 |   8168 |    109K|00:00:00.04 |    7770 |
+[D81A] ===== 계획 6 PKG줄 64 gtdkvy2gq0318:0 소요 0.31초
+[D81A] Plan hash value: 2499823969
+[D81A] | Id  | Operation                  | Name           | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |
+[D81A] |   0 | SELECT STATEMENT           |                |      1 |        |      1 |00:00:00.31 |   10207 |  10202 |
+[D81A] |   1 |  SORT AGGREGATE            |                |      1 |      1 |      1 |00:00:00.31 |   10207 |  10202 |
+[D81A] |   2 |   TABLE ACCESS STORAGE FULL| GT_SCP0049_ALL |      1 |   8168 |      0 |00:00:00.31 |   10207 |  10202 |
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:14.852
+===== END [D81A]
+
+===== [D81B] 사업부 81 묶음 A 2회째 실행(바로 앞 1회째로 데워진 상태): PKG 줄 순서 문장별 소요, 누적, SQL 밖 처리 시간, 세션 대기, 세션 통계
+[D81B] 사업부 81 묶음 A O_RC ROWS = 13376 , COLS = 72
+[D81B] PROC_SEC  = 4.38
+[D81B] FETCH_SEC = 3.42
+[D81B] GT_SCP0049_ALL               ROWS = 0
+[D81B] GT_SCP0049_ALL_NX            ROWS = 109693
+[D81B] GT_SCP0049_LTY               ROWS = 0
+[D81B] GT_SCP0049_LTY_NX            ROWS = 109693
+[D81B] GT_SCP0049_LTY_RESULT        ROWS = 109693
+[D81B] GT_SCP0049_STD               ROWS = 544
+[D81B] GT_SCP0049_STD_ITEM_TACT     ROWS = 3365
+[D81B] GT_SCP0049_STD_ITEM_YIELD    ROWS = 3287
+[D81B] GT_SCP0049_LOOKUP            ROWS = 38
+[D81B] 세션통계 session logical reads                          = 237828
+[D81B] 세션통계 CPU used by this session                       = 1006
+[D81B] 세션통계 physical reads                                 = 97791
+[D81B] 세션통계 db block changes                               = 22840
+[D81B] 세션통계 physical writes direct temporary tablespace    = 7056
+[D81B] 세션통계 redo size                                      = 1778668
+[D81B] 세션통계 gc cr blocks received                          = 0
+[D81B] 세션통계 gc current blocks received                     = 0
+[D81B] 세션통계 undo change vector size                        = 1178188
+[D81B] 세션통계 workarea executions - onepass                  = 1
+[D81B] 세션통계 workarea executions - multipass                = 0
+[D81B] 세션통계 sorts (disk)                                   = 0
+[D81B] 세션대기 cell smart table scan                          초 =    0.08 횟수 = 169
+[D81B] 이번 실행 문장 수 = 62 (PKG 줄 순서, 0.01초 이상)
+[D81B] PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 누적초 | 비율 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+[D81B]     64 | gtdkvy2gq0318:0  |    1 |    0.02 |    0.02 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |     10207 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+[D81B]    100 | 16ax48vqkcvf7:0  |    1 |    0.01 |    0.03 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY
+[D81B]    100 | 5fvpha9xkrvxd:0  |    1 |    0.03 |    0.06 |   0% |    0.03 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+[D81B]    105 | fjbus90xv3vu9:0  |    1 |    0.02 |    0.08 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL_NX
+[D81B]    105 | amh990kfvvyhs:0  |    1 |    0.02 |    0.10 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1127 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_NX
+[D81B]   1191 | 80z24x42qq6r0:1  |    1 |    0.01 |    0.12 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       0 | DELETE FROM GT_SCP0049_LTY_RESULT
+[D81B]   1390 | bg6c6h7qu1zsu:1  |    1 |    0.08 |    0.21 |   1% |    0.08 |    0.00 |    0.00 |    0.00 |      3207 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+[D81B]   1739 | bxp4x8qa35x5g:2  |    1 |    0.77 |    0.97 |  10% |    0.76 |    0.00 |    0.00 |    0.00 |     19860 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81B]   2956 | 0q0dauvgazrju:1  |    1 |    0.45 |    1.46 |   6% |    0.45 |    0.00 |    0.00 |    0.00 |     11433 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3005 | 0w42xr0zndn37:1  |    1 |    1.55 |    3.01 |  20% |    1.53 |    0.00 |    0.00 |    0.00 |     17052 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3101 | 3tk24w32u9spq:1  |    1 |    0.26 |    3.27 |   3% |    0.26 |    0.00 |    0.00 |    0.00 |      8000 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3151 | 920wm4r5y6na8:1  |    1 |    0.09 |    3.36 |   1% |    0.08 |    0.00 |    0.00 |    0.00 |      9086 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3211 | 5qcajdwnmu240:1  |    1 |    0.12 |    3.48 |   2% |    0.12 |    0.00 |    0.00 |    0.00 |     14022 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3327 | bkxg40v3zb7cz:1  |    1 |    0.06 |    3.53 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      6699 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3686 | 1wjy5h4uxb52p:1  |    1 |    0.02 |    3.55 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1530 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3739 | 6yj15by9ungpm:1  |    1 |    0.07 |    3.62 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      2326 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3804 | b9cq10zdkmk4a:1  |    1 |    0.03 |    3.65 |   0% |    0.03 |    0.00 |    0.00 |    0.00 |      1537 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4012 | ab89c75hj5n89:1  |    1 |    0.15 |    3.80 |   2% |    0.15 |    0.00 |    0.00 |    0.00 |      6651 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+[D81B]   4049 | ckkuvzyj05b6x:1  |    1 |    0.44 |    4.24 |   6% |    0.40 |    0.00 |    0.00 |    0.00 |     15090 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4138 | gj15fjrha7fqx:1  |    1 |    0.21 |    4.45 |   3% |    0.20 |    0.00 |    0.00 |    0.00 |      4501 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   5024 | gfdyz5xbgcb0f:1  |    1 |    3.36 |    7.83 |  43% |    3.19 |    0.13 |    0.00 |    0.00 |     98970 |   97791 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+[D81B] 합계 프로시저+읽기 7.80초, 문장 합 7.83초, SQL 밖 처리(PL/SQL, 호출 왕복) -0.03초
+[D81B] ===== 계획 1 PKG줄 5024 gfdyz5xbgcb0f:1 소요 3.36초
+[D81B] Plan hash value: 513261401
+[D81B] | Id  | Operation                                     | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  | Writes |  OMem |  1Mem | Used-Mem | Used-Tmp|
+[D81B] |   0 | SELECT STATEMENT                              |                           |      1 |        |  13376 |00:00:03.36 |   98970 |  97791 |   7056 |       |       |          |         |
+[D81B] |   1 |  SORT ORDER BY                                |                           |      1 |    100K|  13376 |00:00:03.36 |   98970 |  97791 |   7056 |  7894K|  1777K| 7016K (0)|         |
+[D81B] |   2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    100K|  13376 |00:00:03.28 |   98970 |  97791 |   7056 |    26M|  4780K|   29M (0)|         |
+[D81B] |   3 |    VIEW                                       |                           |      1 |    142K|    142K|00:00:00.11 |    3395 |      0 |      0 |       |       |          |         |
+[D81B] |   4 |     HASH JOIN                                 |                           |      1 |    142K|    142K|00:00:00.09 |    3395 |      0 |      0 |  5063K|  2383K| 5397K (0)|         |
+[D81B] |   5 |      TABLE ACCESS STORAGE FULL                | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     752 |      0 |      0 |       |       |          |         |
+[D81B] |   6 |      TABLE ACCESS STORAGE FULL                | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.02 |    2643 |      0 |      0 |       |       |          |         |
+[D81B] |   7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    100K|  13376 |00:00:03.10 |   95575 |  97791 |   7056 |    11M|  4921K|   11M (0)|         |
+[D81B] |   8 |     TABLE ACCESS STORAGE FULL                 | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.02 |    1118 |      0 |      0 |       |       |          |         |
+[D81B] |   9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    100K|  13376 |00:00:03.00 |   94457 |  97791 |   7056 |    82M|    11M|   56M (1)|      56M|
+[D81B] |  10 |      TABLE ACCESS STORAGE FULL                | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.15 |   30257 |  30245 |      0 |       |       |          |         |
+[D81B] |  11 |      VIEW                                     |                           |      1 |    100K|  13376 |00:00:02.26 |   64200 |  60490 |   6552 |       |       |          |         |
+[D81B] |  12 |       WINDOW SORT                             |                           |      1 |    100K|  13376 |00:00:02.22 |   64200 |  60490 |   6552 |  5081K|  1521K| 4516K (0)|         |
+[D81B] |  13 |        HASH GROUP BY                          |                           |      1 |    100K|  13376 |00:00:02.15 |   64200 |  60490 |   6552 |    17M|  3943K|   17M (0)|         |
+[D81B] |  14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    100K|    109K|00:00:01.71 |   64200 |  60490 |   6552 |  2074K|  2074K| 4774K (0)|         |
+[D81B] |  15 |          VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      13 |      0 |      0 |       |       |          |         |
+[D81B] |  16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      13 |      0 |      0 |  2315K|  2315K| 4759K (0)|         |
+[D81B] |  17 |            TABLE ACCESS STORAGE FULL          | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |      0 |      0 |       |       |          |         |
+[D81B] |  18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      10 |      0 |      0 |       |       |          |         |
+[D81B] |  19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       4 |      0 |      0 |  1028K|  1028K|          |         |
+[D81B] |  20 |          HASH JOIN                            |                           |      1 |    100K|    109K|00:00:01.65 |   64187 |  60490 |   6552 |  2585K|  2585K| 5271K (0)|         |
+[D81B] |  21 |           TABLE ACCESS STORAGE FULL           | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |      0 |      0 |       |       |          |         |
+[D81B] |  22 |           VIEW                                |                           |      1 |    100K|    109K|00:00:01.61 |   64184 |  60490 |   6552 |       |       |          |         |
+[D81B] |  23 |            UNION-ALL                          |                           |      1 |    100K|    109K|00:00:01.59 |   64184 |  60490 |   6552 |       |       |          |         |
+[D81B] |  24 |             HASH JOIN RIGHT OUTER             |                           |      1 |  77892 |  88564 |00:00:00.97 |   32111 |  30245 |   6552 |  1875K|  1875K| 4803K (0)|         |
+[D81B] |  25 |              TABLE ACCESS STORAGE FULL        | GT_SCP0049_STD            |      1 |    544 |    544 |00:00:00.01 |      22 |      0 |      0 |       |       |          |         |
+[D81B] |  26 |              HASH JOIN RIGHT OUTER            |                           |      1 |  77892 |  88564 |00:00:00.92 |   32089 |  30245 |   6552 |  1982K|  1982K| 4975K (0)|         |
+[D81B] |  27 |               TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD_ITEM_TACT  |      1 |   5339 |   3365 |00:00:00.01 |     337 |      0 |      0 |       |       |          |         |
+[D81B] |  28 |               FILTER                          |                           |      1 |        |  88564 |00:00:00.87 |   31752 |  30245 |   6552 |       |       |          |         |
+[D81B] |  29 |                HASH JOIN RIGHT OUTER          |                           |      1 |  77892 |  88564 |00:00:00.85 |   31752 |  30245 |   6552 |    73M|    12M|   81M (0)|         |
+[D81B] |  30 |                 TABLE ACCESS STORAGE FULL     | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.17 |   30257 |  30245 |      0 |       |       |          |         |
+[D81B] |  31 |                 TABLE ACCESS STORAGE FULL     | GT_SCP0049_ALL_NX         |      1 |  77892 |  88564 |00:00:00.02 |    1495 |      0 |      0 |       |       |          |         |
+[D81B] |  32 |             HASH JOIN RIGHT OUTER             |                           |      1 |  23090 |  21129 |00:00:00.57 |   32073 |  30245 |      0 |  1937K|  1937K| 4931K (0)|         |
+[D81B] |  33 |              TABLE ACCESS STORAGE FULL        | GT_SCP0049_STD_ITEM_YIELD |      1 |   2766 |   3287 |00:00:00.01 |     321 |      0 |      0 |       |       |          |         |
+[D81B] |  34 |              FILTER                           |                           |      1 |        |  21129 |00:00:00.55 |   31752 |  30245 |      0 |       |       |          |         |
+[D81B] |  35 |               HASH JOIN OUTER                 |                           |      1 |  23090 |  21129 |00:00:00.55 |   31752 |  30245 |      0 |  5177K|  2367K| 5270K (0)|         |
+[D81B] |  36 |                JOIN FILTER CREATE             | :BF0000                   |      1 |  23090 |  21129 |00:00:00.03 |    1495 |      0 |      0 |       |       |          |         |
+[D81B] |  37 |                 TABLE ACCESS STORAGE FULL     | GT_SCP0049_ALL_NX         |      1 |  23090 |  21129 |00:00:00.02 |    1495 |      0 |      0 |       |       |          |         |
+[D81B] |  38 |                JOIN FILTER USE                | :BF0000                   |      1 |    801K|    801K|00:00:00.21 |   30257 |  30245 |      0 |       |       |          |         |
+[D81B] |  39 |                 TABLE ACCESS STORAGE FULL     | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.13 |   30257 |  30245 |      0 |       |       |          |         |
+[D81B] ===== 계획 2 PKG줄 3005 0w42xr0zndn37:1 소요 1.55초
+[D81B] Plan hash value: 1347420225
+[D81B] | Id  | Operation                                  | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT                           |                          |      1 |        |      0 |00:00:01.55 |   17052 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL                   | GT_SCP0049_LTY_NX        |      1 |        |      0 |00:00:01.55 |   17052 |       |       |          |
+[D81B] |   2 |   UNION-ALL                                |                          |      1 |      2 |  46074 |00:00:01.49 |   14696 |       |       |          |
+[D81B] |   3 |    FILTER                                  |                          |      1 |        |  23037 |00:00:00.84 |    7348 |       |       |          |
+[D81B] |   4 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:00.83 |    7348 |    71M|  9271K|   73M (0)|
+[D81B] |   5 |      JOIN FILTER CREATE                    | :BF0000                  |      1 |    106 |    351K|00:00:00.52 |    7011 |       |       |          |
+[D81B] |   6 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.31 |    7011 |  2058K|  2058K| 4260K (0)|
+[D81B] |   7 |        JOIN FILTER CREATE                  | :BF0001                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |   8 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |   9 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81B] |  10 |        JOIN FILTER USE                     | :BF0001                  |      1 |  15596 |    352K|00:00:00.15 |    7001 |       |       |          |
+[D81B] |  11 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.10 |    7001 |       |       |          |
+[D81B] |  12 |      JOIN FILTER USE                       | :BF0000                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  13 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  14 |    FILTER                                  |                          |      1 |        |  23037 |00:00:00.63 |    7348 |       |       |          |
+[D81B] |  15 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:00.63 |    7348 |    71M|  9271K|   73M (0)|
+[D81B] |  16 |      JOIN FILTER CREATE                    | :BF0002                  |      1 |    106 |    351K|00:00:00.39 |    7011 |       |       |          |
+[D81B] |  17 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.24 |    7011 |  2058K|  2058K| 4261K (0)|
+[D81B] |  18 |        JOIN FILTER CREATE                  | :BF0003                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |  19 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |  20 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81B] |  21 |        JOIN FILTER USE                     | :BF0003                  |      1 |  15596 |    352K|00:00:00.11 |    7001 |       |       |          |
+[D81B] |  22 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.07 |    7001 |       |       |          |
+[D81B] |  23 |      JOIN FILTER USE                       | :BF0002                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  24 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] ===== 계획 3 PKG줄 1739 bxp4x8qa35x5g:2 소요 0.77초
+[D81B] Plan hash value: 2928819293
+[D81B] | Id  | Operation                              | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT                       |                                  |      1 |        |      0 |00:00:00.76 |   19860 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL               | GT_SCP0049_STD_ITEM_DATA         |      1 |        |      0 |00:00:00.76 |   19860 |       |       |          |
+[D81B] |   2 |   HASH UNIQUE                          |                                  |      1 |      1 |   3371 |00:00:00.76 |   19558 |  1954K|  1954K| 5026K (0)|
+[D81B] |   3 |    FILTER                              |                                  |      1 |        |   3398 |00:00:00.76 |   19558 |       |       |          |
+[D81B] |   4 |     FILTER                             |                                  |      1 |        |   3398 |00:00:00.76 |   19558 |       |       |          |
+[D81B] |   5 |      NESTED LOOPS OUTER                |                                  |      1 |      1 |   3398 |00:00:00.75 |   19558 |       |       |          |
+[D81B] |   6 |       NESTED LOOPS OUTER               |                                  |      1 |      1 |   3398 |00:00:00.74 |    9701 |       |       |          |
+[D81B] |   7 |        HASH JOIN                       |                                  |      1 |      1 |   3382 |00:00:00.74 |    9130 |  2050K|  2050K| 4515K (0)|
+[D81B] |   8 |         JOIN FILTER CREATE             | :BF0000                          |      1 |      1 |   3382 |00:00:00.74 |    9108 |       |       |          |
+[D81B] |   9 |          VIEW                          |                                  |      1 |      1 |   3382 |00:00:00.73 |    9108 |       |       |          |
+[D81B] |  10 |           SORT UNIQUE                  |                                  |      1 |      1 |   3382 |00:00:00.73 |    9108 |   407K|   407K|  361K (0)|
+[D81B] |  11 |            FILTER                      |                                  |      1 |        |  41693 |00:00:00.71 |    9108 |       |       |          |
+[D81B] |  12 |             HASH JOIN SEMI             |                                  |      1 |     15 |  41693 |00:00:00.71 |    9108 |    65M|    10M|   69M (0)|
+[D81B] |  13 |              JOIN FILTER CREATE        | :BF0001                          |      1 |   1452 |    505K|00:00:00.37 |    9086 |       |       |          |
+[D81B] |  14 |               TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M           |      1 |   1452 |    505K|00:00:00.15 |    9086 |       |       |          |
+[D81B] |  15 |              JOIN FILTER USE           | :BF0001                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  16 |               TABLE ACCESS STORAGE FULL| GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  17 |         JOIN FILTER USE                | :BF0000                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  18 |          TABLE ACCESS STORAGE FULL     | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  19 |        INDEX RANGE SCAN                | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |   3382 |      1 |    106 |00:00:00.01 |     571 |  1028K|  1028K|          |
+[D81B] |  20 |       TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                       |   3398 |      1 |   3398 |00:00:00.01 |    9857 |       |       |          |
+[D81B] |  21 |        INDEX UNIQUE SCAN               | PK_SCM_ITEM_M                    |   3398 |      1 |   3398 |00:00:00.01 |    6459 |  1028K|  1028K|          |
+[D81B] |  22 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     20 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  23 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     58 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81B] ===== 계획 4 PKG줄 2956 0q0dauvgazrju:1 소요 0.45초
+[D81B] Plan hash value: 3238856739
+[D81B] | Id  | Operation                    | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT             |                        |      1 |        |      0 |00:00:00.45 |   11433 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX      |      1 |        |      0 |00:00:00.45 |   11433 |       |       |          |
+[D81B] |   2 |   FILTER                     |                        |      1 |        |  39916 |00:00:00.38 |    9429 |       |       |          |
+[D81B] |   3 |    HASH JOIN                 |                        |      1 |      4 |  39916 |00:00:00.37 |    9429 |    62M|    10M|   74M (0)|
+[D81B] |   4 |     TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M |      1 |  13510 |    465K|00:00:00.08 |    9086 |       |       |          |
+[D81B] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM    |      1 |   8168 |   3365 |00:00:00.01 |     343 |       |       |          |
+[D81B] ===== 계획 5 PKG줄 4049 ckkuvzyj05b6x:1 소요 0.44초
+[D81B] Plan hash value: 3264264942
+[D81B] | Id  | Operation                   | Name                  | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+[D81B] |   0 | INSERT STATEMENT            |                       |      1 |        |      0 |00:00:00.44 |   15090 |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0049_ALL_NX     |      1 |        |      0 |00:00:00.44 |   15090 |
+[D81B] |   2 |   UNION-ALL                 |                       |      1 |  16336 |    109K|00:00:00.11 |    7770 |
+[D81B] |   3 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_ADD_STD    |      1 |   8168 |      0 |00:00:00.01 |       0 |
+[D81B] |   4 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_LTY_RESULT |      1 |   8168 |    109K|00:00:00.05 |    7770 |
+[D81B] ===== 계획 6 PKG줄 3101 3tk24w32u9spq:1 소요 0.26초
+[D81B] Plan hash value: 1818540074
+[D81B] | Id  | Operation                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT             |                           |      1 |        |      0 |00:00:00.26 |    8000 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX         |      1 |        |      0 |00:00:00.26 |    8000 |       |       |          |
+[D81B] |   2 |   FILTER                     |                           |      1 |        |  19735 |00:00:00.24 |    7020 |       |       |          |
+[D81B] |   3 |    HASH JOIN                 |                           |      1 |   8168 |  19735 |00:00:00.24 |    7020 |    48M|    10M|   58M (0)|
+[D81B] |   4 |     TABLE ACCESS STORAGE FULL| SCM_YIELD_M               |      1 |  16115 |    396K|00:00:00.06 |    6699 |       |       |          |
+[D81B] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM_YIELD |      1 |   8168 |   3287 |00:00:00.01 |     321 |       |       |          |
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:14.029
+===== END [D81B]
+
+===== [H9] 되돌림, COMMIT 막기 해제, 실행 통계 원래대로
+롤백 완료.
+경과 시간: 00:00:00.021
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.022
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.021
+===== END [H9]
+
+===== END UI_SCP0049_20261215_1630
+
+3. 40 실행결과 
+
+> APPLY PACKAGE BODY PKG_SCP0049 · 변경 표시 5곳 · VALID · 2026-12-15 16:36:08
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:13.767
+
+OBJECT_NAME                                                                                                                      |~| OBJECT_TYPE             |~| STATUS  |~| LAST_DDL           
+-------------------------------------------------------------------------------------------------------------------------------- |~| ----------------------- |~| ------- |~| -------------------
+PKG_SCP0049                                                                                                                      |~| PACKAGE                 |~| VALID   |~| 2026-11-20 09:39:43
+PKG_SCP0049                                                                                                                      |~| PACKAGE BODY            |~| VALID   |~| 2026-12-15 16:35:56
+
+2개 행이 선택되었습니다. 
+
+경과 시간: 00:00:00.028
+
+0개 행이 선택되었습니다. 
+
+경과 시간: 00:00:00.026
+
+4. 41 실행결과
+
+> APPLY PACKAGE BODY PKG_SCP0049 · 변경 표시 2건 · VALID · 2026-12-15 16:37:01
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:07.151
+
+OBJECT_NAME                                                                                                                      |~| OBJECT_TYPE             |~| STATUS  |~| LAST_DDL           
+-------------------------------------------------------------------------------------------------------------------------------- |~| ----------------------- |~| ------- |~| -------------------
+PKG_SCP0049                                                                                                                      |~| PACKAGE                 |~| VALID   |~| 2026-11-20 09:39:43
+PKG_SCP0049                                                                                                                      |~| PACKAGE BODY            |~| VALID   |~| 2026-12-15 16:36:54
+
+2개 행이 선택되었습니다. 
+
+경과 시간: 00:00:00.022
+
+0개 행이 선택되었습니다. 
+
+경과 시간: 00:00:00.033
+
+6. 90 결과
+
+
+===== START UI_SCP0049_20261215_1630
+
+===== [H0] 스키마 고정, COMMIT 막기, 행 단위 실행 통계 켬
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.021
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.020
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.020
+===== END [H0]
+
+===== [H1] 클라우드 PKG_SCP0049 상태와 이번 변경 표시
+[H1] PACKAGE        VALID LAST_DDL = 2026-11-20 09:39:43
+[H1] PACKAGE BODY   VALID LAST_DDL = 2026-12-15 16:36:54
+[H1] 변경 표시 [E20261215-SCP0049ITEMJOIN] 건수 = 0 (1600 패키지 40번 전 3, 뒤 0)
+[H1] 변경 표시 [E20261215-SCP0049ITEMPK] 건수 = 5 (1600 패키지 40번 뒤 5)
+[H1] 변경 표시 [E20261215-SCP0049TACT1] 건수 = 2 (1630 패키지 40번 전 0, 뒤 2)
+[H1] 인덱스 없는 _NX 표를 쓰는 PKG 줄 수 = 72 (1530 패키지 40번 뒤 72)
+[H1] 변경 표시 [E20261215-SCP0049DS2] 건수 = 1 (1 기대)
+[H1] 임시 표 인덱스 GT_SCP0049_ALL IX01_GT_SCP0049_ALL
+[H1] 임시 표 인덱스 GT_SCP0049_LTY IX01_GT_SCP0049_LTY
+[H1] 임시 표 GT_SCP0049* 인덱스 수 = 2 (원래 표 2개는 남아도 됨)
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:01.226
+===== END [H1]
+
+===== [H2] 최근 3시간 화면 조회 기록(DB 호출 시간). [A1] 호출 시각과 맞춰 사업부를 봄
+[H2] 기준 시각 = 2026-12-15 13:38:14
+[H2] SQL_LOG 3932043 12-15 16:37:42 DB_MS = 11435 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3932042 12-15 16:37:39 DB_MS = 8361 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3932011 12-15 16:32:35 DB_MS = 5909 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3932010 12-15 16:32:35 DB_MS = 5789 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3931125 12-15 15:54:50 DB_MS = 8002 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930781 12-15 15:48:48 DB_MS = 12515 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930750 12-15 15:48:25 DB_MS = 5007 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930718 12-15 15:48:08 DB_MS = 16271 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930717 12-15 15:48:08 DB_MS = 15929 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930703 12-15 15:47:40 DB_MS = 14487 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930623 12-15 15:47:14 DB_MS = 7999 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930622 12-15 15:47:14 DB_MS = 7802 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930593 12-15 15:46:57 DB_MS = 8302 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3930592 12-15 15:46:57 DB_MS = 8306 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927870 12-15 14:44:42 DB_MS = 6598 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927806 12-15 14:42:00 DB_MS = 3829 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927773 12-15 14:41:38 DB_MS = 11433 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927742 12-15 14:41:15 DB_MS = 10806 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927740 12-15 14:41:11 DB_MS = 7425 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927726 12-15 14:40:51 DB_MS = 6874 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3927305 12-15 14:19:10 DB_MS = 9517 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = sji.kwon
+[H2] SQL_LOG 3927303 12-15 14:19:06 DB_MS = 5991 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = sji.kwon
+[H2] SQL_LOG 3927223 12-15 14:18:22 DB_MS = 6258 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = sji.kwon
+[H2] SQL_LOG 3926867 12-15 14:06:06 DB_MS = 10058 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926832 12-15 14:05:44 DB_MS = 17581 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926800 12-15 14:05:11 DB_MS = 8531 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926799 12-15 14:05:10 DB_MS = 8323 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926785 12-15 14:04:55 DB_MS = 9170 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926753 12-15 14:04:18 DB_MS = 13797 ROWS = 0 DIV = '82' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926718 12-15 14:03:50 DB_MS = 19964 ROWS = 0 DIV = '40' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 3926683 12-15 14:02:48 DB_MS = 12705 ROWS = 0 DIV = '81' GRP = 'A' '202612'~'202712' BUCKET = 'M' USER = minyonglee1
+[H2] SQL_LOG 건수 = 31
+[H2] 사업부별 DIV = '40' GRP = 'A' 건수 = 6 DB_MS 최소 11433 평균 15944 최대 19964
+[H2] 사업부별 DIV = '81' GRP = 'A' 건수 = 21 DB_MS 최소 5789 평균 8410 최대 12705
+[H2] 사업부별 DIV = '82' GRP = 'A' 건수 = 4 DB_MS 최소 3829 평균 8173 최대 13797
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:01.103
+===== END [H2]
+
+===== [H7] DB 설정, CPU 수, 지금 부하
+[H7] 설정 cluster_database                   = TRUE
+[H7] 설정 compatible                         = 23.0.0
+[H7] 설정 cpu_count                          = 48
+[H7] 설정 optimizer_dynamic_sampling         = 0
+[H7] 설정 optimizer_features_enable          = 23.1.0
+[H7] 설정 parallel_degree_policy             = MANUAL
+[H7] 설정 pga_aggregate_target               = 4294967296
+[H7] 설정 resource_manager_plan              = 
+[H7] 설정 temp_undo_enabled                  = FALSE
+[H7] 서버 LOAD                               = 44.7392578125
+[H7] 서버 NUM_CPUS                           = 48
+[H7] 서버 NUM_CPU_CORES                      = 24
+[H7] 지금 부하 INST 1 활성 세션 4
+[H7] 지금 부하 INST 2 활성 세션 1
+[H7] 이 세션 INST 1 소비자 그룹 OTHER_GROUPS
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:00.100
+===== END [H7]
+
+===== [A1] 실제 화면 호출의 구간별 소요(세션 표본 기록 ASH). 최근 3시간 V$ 1표본 = 활성 1초, 없으면 최근 24시간 DBA_HIST 1표본 = 10초
+[A1] PKG_SCP0049 OBJECT_ID = 283387,327318 P_GET_CAPA SUBPROGRAM_ID = 3
+[A1] 자료 GV$ACTIVE_SESSION_HISTORY 최근 3시간 표본 513개
+[A1] 찾은 호출 50건, P_GET_CAPA 41건 (최근 30건 출력)
+[A1] 호출 시작 12-15 16:37:31 끝 16:37:41 길이 11초 활성 11초 세션 1:5334,64542 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  18% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         2초  18% CPU @ PKG줄 4987 (43jr5f15xbhv2)
+[A1]         1초   9% CPU @ PKG줄 1190 (84j9vmzajty9r)
+[A1]         1초   9% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   9% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   9% CPU @ PKG줄 3005 (7pwtc560fvb0f)
+[A1] 호출 시작 12-15 16:37:31 끝 16:37:38 길이 8초 활성 7초 세션 1:12217,7531 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  29% CPU @ PKG줄 4987 (43jr5f15xbhv2)
+[A1]         1초  14% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  14% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  14% CPU @ PKG줄 3101 (3tk24w32u9spq)
+[A1]         1초  14% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  14% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1] 호출 시작 12-15 16:34:55 끝 16:35:01 길이 7초 활성 7초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         3초  43% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  29% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  14% CPU @ PKG줄 1883 (atkck7vgctq13)
+[A1]         1초  14% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1] 호출 시작 12-15 16:34:39 끝 16:34:47 길이 9초 활성 9초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         3초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  11% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초  11% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  11% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  11% CPU @ PKG줄 3101 (3tk24w32u9spq)
+[A1]         1초  11% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1] 호출 시작 12-15 16:32:29 끝 16:32:34 길이 6초 활성 6초 세션 1:10964,31232 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  17% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  17% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  17% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         1초  17% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 16:32:29 끝 16:32:34 길이 6초 활성 6초 세션 1:5334,64542 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  17% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  17% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  17% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  17% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 16:15:30 끝 16:15:34 길이 5초 활성 5초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         1초  20% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  20% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  20% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초  20% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  20% cell single block physical read: flash cache @ PKG줄 14624 (1fxuazwj43d3g)
+[A1] 호출 시작 12-15 16:13:56 끝 16:13:58 길이 3초 활성 3초 세션 1:5646,19710 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?Script?79?sql?
+[A1]         1초  33% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  33% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  33% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1] 호출 시작 12-15 16:08:00 끝 16:08:04 길이 5초 활성 5초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         1초  20% CPU @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초  20% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  20% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초  20% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  20% cell single block physical read: flash cache @ PKG줄 14868 (2827h4ba2snk0)
+[A1] 호출 시작 12-15 16:01:16 끝 16:01:18 길이 3초 활성 3초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         1초  33% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  33% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  33% CPU @ PKG줄 15016 (bmb7wx9ss6df3)
+[A1] 호출 시작 12-15 15:54:43 끝 15:54:50 길이 8초 활성 8초 세션 1:633,2929 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 3211 (5qcajdwnmu240)
+[A1]         1초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1] 호출 시작 12-15 15:48:38 끝 15:48:44 길이 7초 활성 7초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         2초  29% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  14% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  14% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초  14% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  14% cell single block physical read: flash cache @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초  14% cell single block physical read: flash cache @ PKG줄 15016 (bmb7wx9ss6df3)
+[A1] 호출 시작 12-15 15:48:36 끝 15:48:48 길이 13초 활성 13초 세션 1:4394,9157 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         3초  23% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  15% CPU @ PKG줄 1190 (84j9vmzajty9r)
+[A1]         2초  15% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         1초   8% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   8% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   8% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1] 호출 시작 12-15 15:48:21 끝 15:48:25 길이 5초 활성 5초 세션 1:2825,20942 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         1초  20% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  20% CPU @ PKG줄 3101 (3tk24w32u9spq)
+[A1]         1초  20% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  20% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1]         1초  20% direct path write temp @ PKG줄 2956 (0q0dauvgazrju)
+[A1] 호출 시작 12-15 15:47:52 끝 15:48:07 길이 16초 활성 16초 세션 1:4394,9157 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         4초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초   6% CPU @ PKG줄 1183 (2n1rbcurdz1tb)
+[A1]         1초   6% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   6% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         1초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1] 호출 시작 12-15 15:47:52 끝 15:48:08 길이 17초 활성 16초 세션 1:12840,36091 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         4초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         2초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         1초   6% CPU @ PKG줄 1184 (4rbu9dhfgu2ty)
+[A1]         1초   6% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1] 호출 시작 12-15 15:47:25 끝 15:47:40 길이 15초 활성 15초 세션 1:1889,10622 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         5초  33% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         1초   7% CPU @ PKG줄 1183 (2n1rbcurdz1tb)
+[A1]         1초   7% CPU @ PKG줄 1190 (84j9vmzajty9r)
+[A1]         1초   7% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   7% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1] 호출 시작 12-15 15:47:06 끝 15:47:13 길이 8초 활성 8초 세션 1:4394,9157 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         3초  38% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         2초  25% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  13% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 15:47:06 끝 15:47:13 길이 8초 활성 8초 세션 1:11591,53705 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         1초  13% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]         1초  13% cell smart table scan @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1] 호출 시작 12-15 15:46:54 끝 15:47:04 길이 11초 활성 11초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         2초  18% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초   9% CPU @ PKG줄 14327 (1humhsf3b8ytt)
+[A1]         1초   9% CPU @ PKG줄 14337 (09nd2cytwk97k)
+[A1]         1초   9% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초   9% cell multiblock physical read @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초   9% cell single block physical read: flash cache @ PKG줄 14510 (21vytgp4txyrv)
+[A1] 호출 시작 12-15 15:46:49 끝 15:46:56 길이 8초 활성 8초 세션 1:12840,36091 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         1초  13% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 15:46:49 끝 15:46:56 길이 8초 활성 8초 세션 1:1889,10622 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]         1초  13% CPU @ PKG줄 2956 (0q0dauvgazrju)
+[A1]         1초  13% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]         1초  13% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         1초  13% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1]         1초  13% cell multiblock physical read @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1] 호출 시작 12-15 15:04:24 끝 15:04:31 길이 8초 활성 8초 세션 1:5646,19710 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?Script?79?sql?
+[A1]         2초  25% CPU @ PKG줄 14624 (1fxuazwj43d3g)
+[A1]         1초  13% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         1초  13% CPU @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         1초  13% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         1초  13% CPU @ PKG줄 15085 (7prsgkc5w42sh)
+[A1]         1초  13% cell multiblock physical read @ PKG줄 14868 (2827h4ba2snk0)
+[A1] 호출 시작 12-15 14:53:30 끝 14:53:43 길이 14초 활성 14초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         5초  36% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         2초  14% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         2초  14% gc current grant 2-way @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         1초   7% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   7% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초   7% CPU @ PKG줄 4012 (74h84q8jmykpm)
+[A1] 호출 시작 12-15 14:53:09 끝 14:53:24 길이 16초 활성 16초 세션 1:13155,57156 구분 P_GET_CAPA 모듈 SQL Developer
+[A1]         4초  25% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         2초  13% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         2초  13% cell single block physical read: flash cache @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         1초   6% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]         1초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초   6% CPU @ PKG줄 3211 (08zpmt3fu47td)
+[A1] 호출 시작 12-15 14:49:31 끝 14:49:56 길이 26초 활성 26초 세션 1:4704,7325 구분 다른 PKG_SCP0049 호출 모듈 DBeaver 25?3?5 ? SQLEditor ?PR?SCM?MST?PLAN call
+[A1]         6초  23% CPU @ PKG줄 14510 (21vytgp4txyrv)
+[A1]         6초  23% CPU @ PKG줄 14624 (1fxuazwj43d3g)
+[A1]         3초  12% CPU @ PKG줄 14736 (2r41bnt8ywcy2)
+[A1]         2초   8% CPU @ PKG줄 14566 (bmqtbf8b00tmp)
+[A1]         2초   8% CPU @ PKG줄 14868 (2827h4ba2snk0)
+[A1]         1초   4% CPU @ PKG줄 15016 (bmb7wx9ss6df3)
+[A1] 호출 시작 12-15 14:44:36 끝 14:44:42 길이 7초 활성 7초 세션 1:5330,5358 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  29% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  14% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  14% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  14% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초  14% CPU @ PKG줄 5368 (6kv0aa8hbmhmb)
+[A1]         1초  14% gc current grant 2-way @ PKG줄 4049 (c7r4wrz7d750x)
+[A1] 호출 시작 12-15 14:41:56 끝 14:41:59 길이 4초 활성 4초 세션 1:11276,26795 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         1초  25% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초  25% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초  25% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  25% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1] 호출 시작 12-15 14:41:27 끝 14:41:37 길이 11초 활성 11초 세션 1:8775,50169 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         3초  27% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]         3초  27% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         2초  18% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초   9% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초   9% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]         1초   9% CPU @ PKG줄 5368 (6kv0aa8hbmhmb)
+[A1] 호출 시작 12-15 14:41:04 끝 14:41:11 길이 8초 활성 8초 세션 1:4700,50575 구분 P_GET_CAPA 모듈 Bootstrap
+[A1]         2초  25% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]         1초  13% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]         1초  13% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]         1초  13% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]         1초  13% CPU @ PKG줄 3151 (4dh584wx0vzwy)
+[A1]         1초  13% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1] ===== P_GET_CAPA 호출 41건 합계 활성 418초 구간별 상위 20
+[A1]        47초  11% CPU @ PKG줄 5024 (9hzdx0fbwtkjc)
+[A1]        38초   9% CPU @ PKG줄 5024 (gfdyz5xbgcb0f)
+[A1]        31초   7% CPU @ PKG줄 3005 (1s4zbw2ka4uu1)
+[A1]        28초   7% CPU @ PKG줄 4049 (c7r4wrz7d750x)
+[A1]        25초   6% CPU @ PKG줄 1739 (bxp4x8qa35x5g)
+[A1]        21초   5% CPU @ PKG줄 5024 (3g70554unu7qw)
+[A1]        20초   5% CPU @ PKG줄 2956 (2370np6r5cv34)
+[A1]        18초   4% CPU @ PKG줄 3005 (0w42xr0zndn37)
+[A1]        13초   3% CPU @ PKG줄 1191 (80z24x42qq6r0)
+[A1]        13초   3% CPU @ PKG줄 1192 (cz3xd91b5sh3x)
+[A1]        12초   3% CPU @ PKG줄 5084 (2w74bsavv33mu)
+[A1]        11초   3% CPU @ PKG줄 3101 (g0j8xm8b7y7ft)
+[A1]        10초   2% CPU @ PKG줄 5318 (5yfypsa4t0p4x)
+[A1]        10초   2% CPU @ PKG줄 5368 (6kv0aa8hbmhmb)
+[A1]         9초   2% CPU @ PKG줄 1190 (6p72arv87rhqu)
+[A1]         7초   2% CPU @ PKG줄 4012 (ab89c75hj5n89)
+[A1]         6초   1% CPU @ PKG줄 1192 (0m8fdvgpvrkxf)
+[A1]         6초   1% CPU @ PKG줄 4049 (ckkuvzyj05b6x)
+[A1]         5초   1% CPU @ PKG줄 3101 (3tk24w32u9spq)
+[A1]         5초   1% CPU @ PKG줄 4012 (74h84q8jmykpm)
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:01:02.610
+===== END [A1]
+
+===== [D81A] 사업부 81 묶음 A 1회째 실행: PKG 줄 순서 문장별 소요, 누적, SQL 밖 처리 시간, 세션 대기, 세션 통계
+[D81A] 사업부 81 묶음 A O_RC ROWS = 13376 , COLS = 72
+[D81A] PROC_SEC  = 6.35
+[D81A] FETCH_SEC = 2.45
+[D81A] GT_SCP0049_ALL               ROWS = 0
+[D81A] GT_SCP0049_ALL_NX            ROWS = 109693
+[D81A] GT_SCP0049_LTY               ROWS = 0
+[D81A] GT_SCP0049_LTY_NX            ROWS = 109693
+[D81A] GT_SCP0049_LTY_RESULT        ROWS = 109693
+[D81A] GT_SCP0049_STD               ROWS = 544
+[D81A] GT_SCP0049_STD_ITEM_TACT     ROWS = 3365
+[D81A] GT_SCP0049_STD_ITEM_YIELD    ROWS = 3287
+[D81A] GT_SCP0049_LOOKUP            ROWS = 38
+[D81A] 세션통계 session logical reads                          = 256227
+[D81A] 세션통계 CPU used by this session                       = 1302
+[D81A] 세션통계 physical reads                                 = 5
+[D81A] 세션통계 db block changes                               = 22850
+[D81A] 세션통계 physical writes direct temporary tablespace    = 0
+[D81A] 세션통계 redo size                                      = 1779336
+[D81A] 세션통계 gc cr blocks received                          = 0
+[D81A] 세션통계 gc current blocks received                     = 0
+[D81A] 세션통계 undo change vector size                        = 1178456
+[D81A] 세션통계 workarea executions - onepass                  = 0
+[D81A] 세션통계 workarea executions - multipass                = 0
+[D81A] 세션통계 sorts (disk)                                   = 0
+[D81A] 세션대기 events in waitclass Other                      초 =    0.05 횟수 = 178
+[D81A] 이번 실행 문장 수 = 71 (PKG 줄 순서, 0.01초 이상)
+[D81A] PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 누적초 | 비율 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+[D81A]     64 | gtdkvy2gq0318:0  |    1 |    0.57 |    0.58 |   6% |    0.15 |    0.43 |    0.05 |    0.00 |     10207 |     994 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+[D81A]    100 | 16ax48vqkcvf7:0  |    1 |    0.02 |    0.61 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY
+[D81A]    100 | 5fvpha9xkrvxd:0  |    1 |    0.04 |    0.65 |   0% |    0.04 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+[D81A]    105 | fjbus90xv3vu9:0  |    1 |    0.03 |    0.68 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL_NX
+[D81A]    105 | amh990kfvvyhs:0  |    1 |    0.02 |    0.70 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1127 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_NX
+[D81A]   1191 | 80z24x42qq6r0:1  |    1 |    0.03 |    0.74 |   0% |    0.02 |    0.00 |    0.00 |    0.01 |      7770 |       0 |       0 | DELETE FROM GT_SCP0049_LTY_RESULT
+[D81A]   1314 | 900bp8ncddjfg:2  |    1 |    0.01 |    0.76 |   0% |    0.00 |    0.00 |    0.00 |    0.00 |         7 |       0 |      38 | INSERT INTO GT_SCP0049_LOOKUP ( LOSS_CODE , CATEGORY_ID , KEY_ID , DATA_TABLE , CATEGORY_O
+[D81A]   1390 | bg6c6h7qu1zsu:1  |    1 |    0.22 |    0.98 |   2% |    0.14 |    0.00 |    0.00 |    0.00 |      3207 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+[D81A]   1739 | bxp4x8qa35x5g:2  |    1 |    1.31 |    2.29 |  14% |    1.27 |    0.00 |    0.00 |    0.00 |     19860 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81A]   1883 | atkck7vgctq13:2  |    1 |    0.02 |    2.31 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |       657 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_I
+[D81A]   1933 | c225nvfwgt56s:2  |    1 |    0.01 |    2.33 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       620 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM_TACT ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81A]   1977 | gm6snhvy4csar:2  |    1 |    0.02 |    2.34 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |       612 |       0 |    3287 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+[D81A]   2810 | ckxfu9b47x0bb:1  |    1 |    0.02 |    2.37 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       676 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   2956 | 0q0dauvgazrju:1  |    1 |    0.70 |    3.08 |   8% |    0.69 |    0.00 |    0.00 |    0.00 |     11433 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3005 | 7pwtc560fvb0f:1  |    1 |    1.36 |    4.44 |  14% |    1.31 |    0.00 |    0.00 |    0.01 |      9731 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3101 | 3tk24w32u9spq:1  |    1 |    0.52 |    4.96 |   6% |    0.49 |    0.00 |    0.00 |    0.00 |      7996 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3151 | 920wm4r5y6na8:1  |    1 |    0.17 |    5.13 |   2% |    0.17 |    0.00 |    0.00 |    0.00 |      9086 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3211 | 5qcajdwnmu240:1  |    1 |    0.26 |    5.38 |   3% |    0.25 |    0.00 |    0.00 |    0.00 |     14022 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3327 | bkxg40v3zb7cz:1  |    1 |    0.13 |    5.52 |   1% |    0.13 |    0.00 |    0.00 |    0.00 |      6699 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3686 | 1wjy5h4uxb52p:1  |    1 |    0.04 |    5.55 |   0% |    0.04 |    0.00 |    0.00 |    0.00 |      1536 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3739 | 6yj15by9ungpm:1  |    1 |    0.11 |    5.66 |   1% |    0.10 |    0.00 |    0.00 |    0.00 |      2324 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   3804 | b9cq10zdkmk4a:1  |    1 |    0.03 |    5.70 |   0% |    0.03 |    0.00 |    0.00 |    0.00 |      1537 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4012 | ab89c75hj5n89:1  |    1 |    0.23 |    5.92 |   2% |    0.22 |    0.00 |    0.00 |    0.00 |      6657 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+[D81A]   4049 | ckkuvzyj05b6x:1  |    1 |    0.51 |    6.43 |   5% |    0.50 |    0.00 |    0.01 |    0.00 |     15088 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4138 | gj15fjrha7fqx:1  |    1 |    0.25 |    6.68 |   3% |    0.25 |    0.00 |    0.00 |    0.00 |      4501 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4324 | g7knttsz25hz6:1  |    1 |    0.01 |    6.70 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81A]   4452 | gv9vknprdvhsj:1  |    1 |    0.01 |    6.71 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | UPDATE GT_SCP0049_ALL_NX SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , B
+[D81A]   4987 | 43jr5f15xbhv2:1  |    1 |    2.69 |    9.39 |  29% |    2.59 |    0.00 |    0.00 |    0.04 |    124687 |       0 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+[D81A] 합계 프로시저+읽기 8.80초, 문장 합 9.40초, SQL 밖 처리(PL/SQL, 호출 왕복) -0.60초
+[D81A] ===== 계획 1 PKG줄 4987 43jr5f15xbhv2:1 소요 2.69초
+[D81A] Plan hash value: 724469062
+[D81A] | Id  | Operation                                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | SELECT STATEMENT                             |                           |      1 |        |  13376 |00:00:02.34 |     123K|       |       |          |
+[D81A] |   1 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |  13005 |      1 |  13005 |00:00:00.06 |   37184 |       |       |          |
+[D81A] |   2 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |  13005 |      1 |  13005 |00:00:00.03 |   24179 |  1028K|  1028K|          |
+[D81A] |   3 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |  13005 |      1 |  13005 |00:00:00.05 |   37188 |       |       |          |
+[D81A] |   4 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |  13005 |      1 |  13005 |00:00:00.03 |   24183 |  1028K|  1028K|          |
+[D81A] |   5 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |   3333 |      1 |   3333 |00:00:00.01 |    9721 |       |       |          |
+[D81A] |   6 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |   3333 |      1 |   3333 |00:00:00.01 |    6388 |  1028K|  1028K|          |
+[D81A] |   7 |  SORT ORDER BY                               |                           |      1 |    101K|  13376 |00:00:02.34 |     123K|  7894K|  1777K| 7016K (0)|
+[D81A] |   8 |   HASH JOIN RIGHT OUTER                      |                           |      1 |    101K|  13376 |00:00:02.10 |   39121 |    26M|  4780K|   25M (0)|
+[D81A] |   9 |    VIEW                                      |                           |      1 |    142K|    142K|00:00:00.15 |    3395 |       |       |          |
+[D81A] |  10 |     HASH JOIN                                |                           |      1 |    142K|    142K|00:00:00.13 |    3395 |  5063K|  2383K| 5397K (0)|
+[D81A] |  11 |      TABLE ACCESS STORAGE FULL               | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     752 |       |       |          |
+[D81A] |  12 |      TABLE ACCESS STORAGE FULL               | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.03 |    2643 |       |       |          |
+[D81A] |  13 |    HASH JOIN RIGHT OUTER                     |                           |      1 |    101K|  13376 |00:00:01.86 |   35726 |    11M|  4921K|   11M (0)|
+[D81A] |  14 |     TABLE ACCESS STORAGE FULL                | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.02 |    1118 |       |       |          |
+[D81A] |  15 |     VIEW                                     |                           |      1 |    101K|  13376 |00:00:01.75 |   34608 |       |       |          |
+[D81A] |  16 |      WINDOW SORT                             |                           |      1 |    101K|  13376 |00:00:01.70 |   34608 |  5081K|  1521K| 4516K (0)|
+[D81A] |  17 |       HASH GROUP BY                          |                           |      1 |    101K|  13376 |00:00:01.62 |   34608 |    17M|  3943K|   67M (0)|
+[D81A] |  18 |        HASH JOIN RIGHT OUTER                 |                           |      1 |    101K|    109K|00:00:00.70 |   34608 |  2074K|  2074K| 4823K (0)|
+[D81A] |  19 |         VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      13 |       |       |          |
+[D81A] |  20 |          HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      13 |  2315K|  2315K| 4759K (0)|
+[D81A] |  21 |           TABLE ACCESS STORAGE FULL          | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+[D81A] |  22 |           TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |  23 |            INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81A] |  24 |         HASH JOIN                            |                           |      1 |    101K|    109K|00:00:00.61 |   34595 |  2585K|  2585K| 4759K (0)|
+[D81A] |  25 |          TABLE ACCESS STORAGE FULL           | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+[D81A] |  26 |          VIEW                                |                           |      1 |    101K|    109K|00:00:00.54 |   34592 |       |       |          |
+[D81A] |  27 |           UNION-ALL                          |                           |      1 |    101K|    109K|00:00:00.50 |   34592 |       |       |          |
+[D81A] |  28 |            FILTER                            |                           |      1 |        |  88564 |00:00:00.34 |   23465 |       |       |          |
+[D81A] |  29 |             HASH JOIN RIGHT OUTER            |                           |      1 |  78200 |  88564 |00:00:00.23 |    1854 |  1875K|  1875K| 4814K (0)|
+[D81A] |  30 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD            |      1 |    544 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  31 |              HASH JOIN RIGHT OUTER           |                           |      1 |  78200 |  88564 |00:00:00.14 |    1832 |  1982K|  1982K| 8983K (0)|
+[D81A] |  32 |               TABLE ACCESS STORAGE FULL      | GT_SCP0049_STD_ITEM_TACT  |      1 |   5339 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] |  33 |               TABLE ACCESS STORAGE FULL      | GT_SCP0049_ALL_NX         |      1 |  78200 |  88564 |00:00:00.05 |    1495 |       |       |          |
+[D81A] |  34 |             TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                |   7203 |      1 |   7203 |00:00:00.05 |   21611 |       |       |          |
+[D81A] |  35 |              INDEX UNIQUE SCAN               | PK_SCM_ITEM_M             |   7203 |      1 |   7203 |00:00:00.03 |   14408 |  1028K|  1028K|          |
+[D81A] |  36 |            FILTER                            |                           |      1 |        |  21129 |00:00:00.08 |   11127 |       |       |          |
+[D81A] |  37 |             HASH JOIN RIGHT OUTER            |                           |      1 |  23067 |  21129 |00:00:00.04 |    1816 |  1937K|  1937K| 9102K (0)|
+[D81A] |  38 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD_ITEM_YIELD |      1 |   2766 |   3287 |00:00:00.01 |     321 |       |       |          |
+[D81A] |  39 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_ALL_NX         |      1 |  23067 |  21129 |00:00:00.02 |    1495 |       |       |          |
+[D81A] |  40 |             TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                |   3103 |      1 |   3103 |00:00:00.02 |    9311 |       |       |          |
+[D81A] |  41 |              INDEX UNIQUE SCAN               | PK_SCM_ITEM_M             |   3103 |      1 |   3103 |00:00:00.01 |    6208 |  1028K|  1028K|          |
+[D81A] ===== 계획 2 PKG줄 3005 7pwtc560fvb0f:1 소요 1.36초
+[D81A] Plan hash value: 1467601831
+[D81A] | Id  | Operation                                  | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT                           |                          |      1 |        |      0 |00:00:01.33 |    9710 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL                   | GT_SCP0049_LTY_NX        |      1 |        |      0 |00:00:01.33 |    9710 |       |       |          |
+[D81A] |   2 |   FILTER                                   |                          |      1 |        |  46074 |00:00:01.22 |    7348 |       |       |          |
+[D81A] |   3 |    MERGE JOIN CARTESIAN                    |                          |      1 |      1 |  46074 |00:00:01.21 |    7348 |       |       |          |
+[D81A] |   4 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:01.17 |    7348 |    71M|  9271K|   73M (0)|
+[D81A] |   5 |      JOIN FILTER CREATE                    | :BF0000                  |      1 |    106 |    351K|00:00:00.73 |    7011 |       |       |          |
+[D81A] |   6 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.44 |    7011 |  2058K|  2058K| 4315K (0)|
+[D81A] |   7 |        JOIN FILTER CREATE                  | :BF0001                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |   8 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81A] |   9 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81A] |  10 |        JOIN FILTER USE                     | :BF0001                  |      1 |  15596 |    352K|00:00:00.21 |    7001 |       |       |          |
+[D81A] |  11 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.14 |    7001 |       |       |          |
+[D81A] |  12 |      JOIN FILTER USE                       | :BF0000                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] |  13 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81A] |  14 |     BUFFER SORT                            |                          |  23037 |      2 |  46074 |00:00:00.02 |       0 | 73728 | 73728 |          |
+[D81A] |  15 |      VIEW                                  |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+[D81A] |  16 |       UNION-ALL                            |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+[D81A] |  17 |        FAST DUAL                           |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+[D81A] |  18 |        FAST DUAL                           |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+[D81A] ===== 계획 3 PKG줄 1739 bxp4x8qa35x5g:2 소요 1.31초
+[D81A] Plan hash value: 2928819293
+[D81A] | Id  | Operation                              | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT                       |                                  |      1 |        |      0 |00:00:01.31 |   19860 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL               | GT_SCP0049_STD_ITEM_DATA         |      1 |        |      0 |00:00:01.31 |   19860 |       |       |          |
+[D81A] |   2 |   HASH UNIQUE                          |                                  |      1 |      1 |   3371 |00:00:01.30 |   19558 |  1954K|  1954K| 5011K (0)|
+[D81A] |   3 |    FILTER                              |                                  |      1 |        |   3398 |00:00:01.30 |   19558 |       |       |          |
+[D81A] |   4 |     FILTER                             |                                  |      1 |        |   3398 |00:00:01.29 |   19558 |       |       |          |
+[D81A] |   5 |      NESTED LOOPS OUTER                |                                  |      1 |      1 |   3398 |00:00:01.29 |   19558 |       |       |          |
+[D81A] |   6 |       NESTED LOOPS OUTER               |                                  |      1 |      1 |   3398 |00:00:01.27 |    9701 |       |       |          |
+[D81A] |   7 |        HASH JOIN                       |                                  |      1 |      1 |   3382 |00:00:01.27 |    9130 |  2050K|  2050K| 4503K (0)|
+[D81A] |   8 |         JOIN FILTER CREATE             | :BF0000                          |      1 |      1 |   3382 |00:00:01.26 |    9108 |       |       |          |
+[D81A] |   9 |          VIEW                          |                                  |      1 |      1 |   3382 |00:00:01.26 |    9108 |       |       |          |
+[D81A] |  10 |           SORT UNIQUE                  |                                  |      1 |      1 |   3382 |00:00:01.26 |    9108 |   407K|   407K|  361K (0)|
+[D81A] |  11 |            FILTER                      |                                  |      1 |        |  41693 |00:00:01.21 |    9108 |       |       |          |
+[D81A] |  12 |             HASH JOIN SEMI             |                                  |      1 |     15 |  41693 |00:00:01.20 |    9108 |    65M|    10M|   69M (0)|
+[D81A] |  13 |              JOIN FILTER CREATE        | :BF0001                          |      1 |   1452 |    505K|00:00:00.64 |    9086 |       |       |          |
+[D81A] |  14 |               TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M           |      1 |   1452 |    505K|00:00:00.27 |    9086 |       |       |          |
+[D81A] |  15 |              JOIN FILTER USE           | :BF0001                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  16 |               TABLE ACCESS STORAGE FULL| GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  17 |         JOIN FILTER USE                | :BF0000                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  18 |          TABLE ACCESS STORAGE FULL     | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81A] |  19 |        INDEX RANGE SCAN                | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |   3382 |      1 |    106 |00:00:00.01 |     571 |  1028K|  1028K|          |
+[D81A] |  20 |       TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                       |   3398 |      1 |   3398 |00:00:00.02 |    9857 |       |       |          |
+[D81A] |  21 |        INDEX UNIQUE SCAN               | PK_SCM_ITEM_M                    |   3398 |      1 |   3398 |00:00:00.01 |    6459 |  1028K|  1028K|          |
+[D81A] |  22 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     20 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81A] |  23 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     58 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81A] ===== 계획 4 PKG줄 2956 0q0dauvgazrju:1 소요 0.70초
+[D81A] Plan hash value: 3238856739
+[D81A] | Id  | Operation                    | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT             |                        |      1 |        |      0 |00:00:00.70 |   11433 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX      |      1 |        |      0 |00:00:00.70 |   11433 |       |       |          |
+[D81A] |   2 |   FILTER                     |                        |      1 |        |  39916 |00:00:00.64 |    9429 |       |       |          |
+[D81A] |   3 |    HASH JOIN                 |                        |      1 |      4 |  39916 |00:00:00.63 |    9429 |    62M|    10M|   74M (0)|
+[D81A] |   4 |     TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M |      1 |  13510 |    465K|00:00:00.15 |    9086 |       |       |          |
+[D81A] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM    |      1 |   8168 |   3365 |00:00:00.01 |     343 |       |       |          |
+[D81A] ===== 계획 5 PKG줄 64 gtdkvy2gq0318:0 소요 0.57초
+[D81A] Plan hash value: 2499823969
+[D81A] | Id  | Operation                  | Name           | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |
+[D81A] |   0 | SELECT STATEMENT           |                |      1 |        |      1 |00:00:00.57 |   10207 |    994 |
+[D81A] |   1 |  SORT AGGREGATE            |                |      1 |      1 |      1 |00:00:00.57 |   10207 |    994 |
+[D81A] |   2 |   TABLE ACCESS STORAGE FULL| GT_SCP0049_ALL |      1 |   8168 |      0 |00:00:00.57 |   10207 |    994 |
+[D81A] ===== 계획 6 PKG줄 3101 3tk24w32u9spq:1 소요 0.52초
+[D81A] Plan hash value: 1818540074
+[D81A] | Id  | Operation                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81A] |   0 | INSERT STATEMENT             |                           |      1 |        |      0 |00:00:00.52 |    7996 |       |       |          |
+[D81A] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX         |      1 |        |      0 |00:00:00.52 |    7996 |       |       |          |
+[D81A] |   2 |   FILTER                     |                           |      1 |        |  19735 |00:00:00.48 |    7020 |       |       |          |
+[D81A] |   3 |    HASH JOIN                 |                           |      1 |   8168 |  19735 |00:00:00.47 |    7020 |    48M|    10M|   58M (0)|
+[D81A] |   4 |     TABLE ACCESS STORAGE FULL| SCM_YIELD_M               |      1 |  16115 |    396K|00:00:00.14 |    6699 |       |       |          |
+[D81A] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM_YIELD |      1 |   8168 |   3287 |00:00:00.01 |     321 |       |       |          |
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:19.892
+===== END [D81A]
+
+===== [D81B] 사업부 81 묶음 A 2회째 실행(바로 앞 1회째로 데워진 상태): PKG 줄 순서 문장별 소요, 누적, SQL 밖 처리 시간, 세션 대기, 세션 통계
+[D81B] 사업부 81 묶음 A O_RC ROWS = 13376 , COLS = 72
+[D81B] PROC_SEC  = 4.71
+[D81B] FETCH_SEC = 1.67
+[D81B] GT_SCP0049_ALL               ROWS = 0
+[D81B] GT_SCP0049_ALL_NX            ROWS = 109693
+[D81B] GT_SCP0049_LTY               ROWS = 0
+[D81B] GT_SCP0049_LTY_NX            ROWS = 109693
+[D81B] GT_SCP0049_LTY_RESULT        ROWS = 109693
+[D81B] GT_SCP0049_STD               ROWS = 544
+[D81B] GT_SCP0049_STD_ITEM_TACT     ROWS = 3365
+[D81B] GT_SCP0049_STD_ITEM_YIELD    ROWS = 3287
+[D81B] GT_SCP0049_LOOKUP            ROWS = 38
+[D81B] 세션통계 session logical reads                          = 254719
+[D81B] 세션통계 CPU used by this session                       = 1070
+[D81B] 세션통계 physical reads                                 = 0
+[D81B] 세션통계 db block changes                               = 22836
+[D81B] 세션통계 physical writes direct temporary tablespace    = 0
+[D81B] 세션통계 redo size                                      = 1778460
+[D81B] 세션통계 gc cr blocks received                          = 0
+[D81B] 세션통계 gc current blocks received                     = 0
+[D81B] 세션통계 undo change vector size                        = 1177964
+[D81B] 세션통계 workarea executions - onepass                  = 0
+[D81B] 세션통계 workarea executions - multipass                = 0
+[D81B] 세션통계 sorts (disk)                                   = 0
+[D81B] 이번 실행 문장 수 = 62 (PKG 줄 순서, 0.01초 이상)
+[D81B] PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 누적초 | 비율 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+[D81B]     64 | gtdkvy2gq0318:0  |    1 |    0.02 |    0.02 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |     10207 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+[D81B]    100 | 16ax48vqkcvf7:0  |    1 |    0.01 |    0.03 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY
+[D81B]    100 | 5fvpha9xkrvxd:0  |    1 |    0.02 |    0.05 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+[D81B]    105 | fjbus90xv3vu9:0  |    1 |    0.01 |    0.07 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL_NX
+[D81B]    105 | amh990kfvvyhs:0  |    1 |    0.01 |    0.08 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1127 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_NX
+[D81B]   1191 | 80z24x42qq6r0:1  |    1 |    0.02 |    0.11 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       0 | DELETE FROM GT_SCP0049_LTY_RESULT
+[D81B]   1390 | bg6c6h7qu1zsu:1  |    1 |    0.14 |    0.25 |   2% |    0.14 |    0.00 |    0.00 |    0.00 |      3207 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+[D81B]   1739 | bxp4x8qa35x5g:2  |    1 |    0.99 |    1.24 |  15% |    0.98 |    0.00 |    0.00 |    0.00 |     19860 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81B]   1883 | atkck7vgctq13:2  |    1 |    0.02 |    1.26 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       655 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_I
+[D81B]   1933 | c225nvfwgt56s:2  |    1 |    0.01 |    1.27 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       622 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM_TACT ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81B]   1977 | gm6snhvy4csar:2  |    1 |    0.02 |    1.29 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |       612 |       0 |    3287 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+[D81B]   2810 | ckxfu9b47x0bb:1  |    1 |    0.01 |    1.30 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       676 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   2956 | 0q0dauvgazrju:1  |    1 |    0.77 |    2.07 |  12% |    0.76 |    0.00 |    0.00 |    0.00 |     11433 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3005 | 7pwtc560fvb0f:1  |    1 |    1.23 |    3.30 |  19% |    1.22 |    0.00 |    0.00 |    0.00 |      9706 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3101 | 3tk24w32u9spq:1  |    1 |    0.34 |    3.64 |   5% |    0.34 |    0.00 |    0.00 |    0.00 |      7996 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3151 | 920wm4r5y6na8:1  |    1 |    0.08 |    3.72 |   1% |    0.08 |    0.00 |    0.00 |    0.00 |      9086 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3211 | 5qcajdwnmu240:1  |    1 |    0.12 |    3.84 |   2% |    0.12 |    0.00 |    0.00 |    0.00 |     14022 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3327 | bkxg40v3zb7cz:1  |    1 |    0.07 |    3.91 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      6699 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3686 | 1wjy5h4uxb52p:1  |    1 |    0.02 |    3.93 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1536 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3739 | 6yj15by9ungpm:1  |    1 |    0.06 |    3.99 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      2324 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3804 | b9cq10zdkmk4a:1  |    1 |    0.02 |    4.01 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1537 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4012 | ab89c75hj5n89:1  |    1 |    0.17 |    4.18 |   3% |    0.16 |    0.00 |    0.00 |    0.00 |      6649 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+[D81B]   4049 | ckkuvzyj05b6x:1  |    1 |    0.33 |    4.51 |   5% |    0.33 |    0.00 |    0.01 |    0.00 |     15086 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4138 | gj15fjrha7fqx:1  |    1 |    0.24 |    4.75 |   4% |    0.24 |    0.00 |    0.00 |    0.00 |      4501 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4324 | g7knttsz25hz6:1  |    1 |    0.01 |    4.77 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4452 | gv9vknprdvhsj:1  |    1 |    0.01 |    4.78 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | UPDATE GT_SCP0049_ALL_NX SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , B
+[D81B]   4987 | 43jr5f15xbhv2:1  |    1 |    1.61 |    6.39 |  25% |    1.61 |    0.00 |    0.00 |    0.00 |    123214 |       0 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+[D81B] 합계 프로시저+읽기 6.38초, 문장 합 6.39초, SQL 밖 처리(PL/SQL, 호출 왕복) -0.01초
+[D81B] ===== 계획 1 PKG줄 4987 43jr5f15xbhv2:1 소요 1.61초
+[D81B] Plan hash value: 724469062
+[D81B] | Id  | Operation                                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | SELECT STATEMENT                             |                           |      1 |        |  13376 |00:00:01.61 |     123K|       |       |          |
+[D81B] |   1 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |  13005 |      1 |  13005 |00:00:00.03 |   37184 |       |       |          |
+[D81B] |   2 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |  13005 |      1 |  13005 |00:00:00.02 |   24179 |  1028K|  1028K|          |
+[D81B] |   3 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |  13005 |      1 |  13005 |00:00:00.03 |   37188 |       |       |          |
+[D81B] |   4 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |  13005 |      1 |  13005 |00:00:00.02 |   24183 |  1028K|  1028K|          |
+[D81B] |   5 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |   3333 |      1 |   3333 |00:00:00.01 |    9721 |       |       |          |
+[D81B] |   6 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |   3333 |      1 |   3333 |00:00:00.01 |    6388 |  1028K|  1028K|          |
+[D81B] |   7 |  SORT ORDER BY                               |                           |      1 |    101K|  13376 |00:00:01.61 |     123K|  7894K|  1777K| 7016K (0)|
+[D81B] |   8 |   HASH JOIN RIGHT OUTER                      |                           |      1 |    101K|  13376 |00:00:01.47 |   39121 |    26M|  4780K|   29M (0)|
+[D81B] |   9 |    VIEW                                      |                           |      1 |    142K|    142K|00:00:00.15 |    3395 |       |       |          |
+[D81B] |  10 |     HASH JOIN                                |                           |      1 |    142K|    142K|00:00:00.13 |    3395 |  5063K|  2383K| 5397K (0)|
+[D81B] |  11 |      TABLE ACCESS STORAGE FULL               | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     752 |       |       |          |
+[D81B] |  12 |      TABLE ACCESS STORAGE FULL               | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.03 |    2643 |       |       |          |
+[D81B] |  13 |    HASH JOIN RIGHT OUTER                     |                           |      1 |    101K|  13376 |00:00:01.23 |   35726 |    11M|  4921K|   11M (0)|
+[D81B] |  14 |     TABLE ACCESS STORAGE FULL                | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.02 |    1118 |       |       |          |
+[D81B] |  15 |     VIEW                                     |                           |      1 |    101K|  13376 |00:00:01.14 |   34608 |       |       |          |
+[D81B] |  16 |      WINDOW SORT                             |                           |      1 |    101K|  13376 |00:00:01.11 |   34608 |  5081K|  1521K| 4516K (0)|
+[D81B] |  17 |       HASH GROUP BY                          |                           |      1 |    101K|  13376 |00:00:01.07 |   34608 |    17M|  3943K|   17M (0)|
+[D81B] |  18 |        HASH JOIN RIGHT OUTER                 |                           |      1 |    101K|    109K|00:00:00.49 |   34608 |  2074K|  2074K| 4836K (0)|
+[D81B] |  19 |         VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      13 |       |       |          |
+[D81B] |  20 |          HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      13 |  2315K|  2315K| 4722K (0)|
+[D81B] |  21 |           TABLE ACCESS STORAGE FULL          | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+[D81B] |  22 |           TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |  23 |            INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81B] |  24 |         HASH JOIN                            |                           |      1 |    101K|    109K|00:00:00.42 |   34595 |  2585K|  2585K| 5235K (0)|
+[D81B] |  25 |          TABLE ACCESS STORAGE FULL           | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+[D81B] |  26 |          VIEW                                |                           |      1 |    101K|    109K|00:00:00.37 |   34592 |       |       |          |
+[D81B] |  27 |           UNION-ALL                          |                           |      1 |    101K|    109K|00:00:00.34 |   34592 |       |       |          |
+[D81B] |  28 |            FILTER                            |                           |      1 |        |  88564 |00:00:00.24 |   23465 |       |       |          |
+[D81B] |  29 |             HASH JOIN RIGHT OUTER            |                           |      1 |  78200 |  88564 |00:00:00.16 |    1854 |  1875K|  1875K| 4778K (0)|
+[D81B] |  30 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD            |      1 |    544 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  31 |              HASH JOIN RIGHT OUTER           |                           |      1 |  78200 |  88564 |00:00:00.10 |    1832 |  1982K|  1982K| 4951K (0)|
+[D81B] |  32 |               TABLE ACCESS STORAGE FULL      | GT_SCP0049_STD_ITEM_TACT  |      1 |   5339 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  33 |               TABLE ACCESS STORAGE FULL      | GT_SCP0049_ALL_NX         |      1 |  78200 |  88564 |00:00:00.03 |    1495 |       |       |          |
+[D81B] |  34 |             TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                |   7203 |      1 |   7203 |00:00:00.03 |   21611 |       |       |          |
+[D81B] |  35 |              INDEX UNIQUE SCAN               | PK_SCM_ITEM_M             |   7203 |      1 |   7203 |00:00:00.02 |   14408 |  1028K|  1028K|          |
+[D81B] |  36 |            FILTER                            |                           |      1 |        |  21129 |00:00:00.05 |   11127 |       |       |          |
+[D81B] |  37 |             HASH JOIN RIGHT OUTER            |                           |      1 |  23067 |  21129 |00:00:00.03 |    1816 |  1937K|  1937K| 4969K (0)|
+[D81B] |  38 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD_ITEM_YIELD |      1 |   2766 |   3287 |00:00:00.01 |     321 |       |       |          |
+[D81B] |  39 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_ALL_NX         |      1 |  23067 |  21129 |00:00:00.01 |    1495 |       |       |          |
+[D81B] |  40 |             TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                |   3103 |      1 |   3103 |00:00:00.01 |    9311 |       |       |          |
+[D81B] |  41 |              INDEX UNIQUE SCAN               | PK_SCM_ITEM_M             |   3103 |      1 |   3103 |00:00:00.01 |    6208 |  1028K|  1028K|          |
+[D81B] ===== 계획 2 PKG줄 3005 7pwtc560fvb0f:1 소요 1.23초
+[D81B] Plan hash value: 1467601831
+[D81B] | Id  | Operation                                  | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT                           |                          |      1 |        |      0 |00:00:01.23 |    9706 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL                   | GT_SCP0049_LTY_NX        |      1 |        |      0 |00:00:01.23 |    9706 |       |       |          |
+[D81B] |   2 |   FILTER                                   |                          |      1 |        |  46074 |00:00:01.13 |    7348 |       |       |          |
+[D81B] |   3 |    MERGE JOIN CARTESIAN                    |                          |      1 |      1 |  46074 |00:00:01.12 |    7348 |       |       |          |
+[D81B] |   4 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:01.08 |    7348 |    71M|  9271K|   73M (0)|
+[D81B] |   5 |      JOIN FILTER CREATE                    | :BF0000                  |      1 |    106 |    351K|00:00:00.68 |    7011 |       |       |          |
+[D81B] |   6 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.41 |    7011 |  2058K|  2058K| 4307K (0)|
+[D81B] |   7 |        JOIN FILTER CREATE                  | :BF0001                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |   8 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |   9 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81B] |  10 |        JOIN FILTER USE                     | :BF0001                  |      1 |  15596 |    352K|00:00:00.19 |    7001 |       |       |          |
+[D81B] |  11 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.13 |    7001 |       |       |          |
+[D81B] |  12 |      JOIN FILTER USE                       | :BF0000                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  13 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  14 |     BUFFER SORT                            |                          |  23037 |      2 |  46074 |00:00:00.02 |       0 | 73728 | 73728 |          |
+[D81B] |  15 |      VIEW                                  |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  16 |       UNION-ALL                            |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  17 |        FAST DUAL                           |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  18 |        FAST DUAL                           |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+[D81B] ===== 계획 3 PKG줄 1739 bxp4x8qa35x5g:2 소요 0.99초
+[D81B] Plan hash value: 2928819293
+[D81B] | Id  | Operation                              | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT                       |                                  |      1 |        |      0 |00:00:00.99 |   19860 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL               | GT_SCP0049_STD_ITEM_DATA         |      1 |        |      0 |00:00:00.99 |   19860 |       |       |          |
+[D81B] |   2 |   HASH UNIQUE                          |                                  |      1 |      1 |   3371 |00:00:00.98 |   19558 |  1954K|  1954K| 5018K (0)|
+[D81B] |   3 |    FILTER                              |                                  |      1 |        |   3398 |00:00:00.97 |   19558 |       |       |          |
+[D81B] |   4 |     FILTER                             |                                  |      1 |        |   3398 |00:00:00.97 |   19558 |       |       |          |
+[D81B] |   5 |      NESTED LOOPS OUTER                |                                  |      1 |      1 |   3398 |00:00:00.97 |   19558 |       |       |          |
+[D81B] |   6 |       NESTED LOOPS OUTER               |                                  |      1 |      1 |   3398 |00:00:00.95 |    9701 |       |       |          |
+[D81B] |   7 |        HASH JOIN                       |                                  |      1 |      1 |   3382 |00:00:00.94 |    9130 |  2050K|  2050K| 4495K (0)|
+[D81B] |   8 |         JOIN FILTER CREATE             | :BF0000                          |      1 |      1 |   3382 |00:00:00.94 |    9108 |       |       |          |
+[D81B] |   9 |          VIEW                          |                                  |      1 |      1 |   3382 |00:00:00.94 |    9108 |       |       |          |
+[D81B] |  10 |           SORT UNIQUE                  |                                  |      1 |      1 |   3382 |00:00:00.94 |    9108 |   407K|   407K|  361K (0)|
+[D81B] |  11 |            FILTER                      |                                  |      1 |        |  41693 |00:00:00.91 |    9108 |       |       |          |
+[D81B] |  12 |             HASH JOIN SEMI             |                                  |      1 |     15 |  41693 |00:00:00.90 |    9108 |    65M|    10M|   69M (0)|
+[D81B] |  13 |              JOIN FILTER CREATE        | :BF0001                          |      1 |   1452 |    505K|00:00:00.48 |    9086 |       |       |          |
+[D81B] |  14 |               TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M           |      1 |   1452 |    505K|00:00:00.20 |    9086 |       |       |          |
+[D81B] |  15 |              JOIN FILTER USE           | :BF0001                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  16 |               TABLE ACCESS STORAGE FULL| GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  17 |         JOIN FILTER USE                | :BF0000                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  18 |          TABLE ACCESS STORAGE FULL     | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  19 |        INDEX RANGE SCAN                | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |   3382 |      1 |    106 |00:00:00.01 |     571 |  1028K|  1028K|          |
+[D81B] |  20 |       TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                       |   3398 |      1 |   3398 |00:00:00.02 |    9857 |       |       |          |
+[D81B] |  21 |        INDEX UNIQUE SCAN               | PK_SCM_ITEM_M                    |   3398 |      1 |   3398 |00:00:00.01 |    6459 |  1028K|  1028K|          |
+[D81B] |  22 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     20 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  23 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     58 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81B] ===== 계획 4 PKG줄 2956 0q0dauvgazrju:1 소요 0.77초
+[D81B] Plan hash value: 3238856739
+[D81B] | Id  | Operation                    | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT             |                        |      1 |        |      0 |00:00:00.77 |   11433 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX      |      1 |        |      0 |00:00:00.77 |   11433 |       |       |          |
+[D81B] |   2 |   FILTER                     |                        |      1 |        |  39916 |00:00:00.66 |    9429 |       |       |          |
+[D81B] |   3 |    HASH JOIN                 |                        |      1 |      4 |  39916 |00:00:00.66 |    9429 |    62M|    10M|   74M (0)|
+[D81B] |   4 |     TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M |      1 |  13510 |    465K|00:00:00.15 |    9086 |       |       |          |
+[D81B] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM    |      1 |   8168 |   3365 |00:00:00.01 |     343 |       |       |          |
+[D81B] ===== 계획 5 PKG줄 3101 3tk24w32u9spq:1 소요 0.34초
+[D81B] Plan hash value: 1818540074
+[D81B] | Id  | Operation                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT             |                           |      1 |        |      0 |00:00:00.34 |    7996 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX         |      1 |        |      0 |00:00:00.34 |    7996 |       |       |          |
+[D81B] |   2 |   FILTER                     |                           |      1 |        |  19735 |00:00:00.32 |    7020 |       |       |          |
+[D81B] |   3 |    HASH JOIN                 |                           |      1 |   8168 |  19735 |00:00:00.32 |    7020 |    48M|    10M|   58M (0)|
+[D81B] |   4 |     TABLE ACCESS STORAGE FULL| SCM_YIELD_M               |      1 |  16115 |    396K|00:00:00.09 |    6699 |       |       |          |
+[D81B] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM_YIELD |      1 |   8168 |   3287 |00:00:00.01 |     321 |       |       |          |
+[D81B] ===== 계획 6 PKG줄 4049 ckkuvzyj05b6x:1 소요 0.33초
+[D81B] Plan hash value: 3264264942
+[D81B] | Id  | Operation                   | Name                  | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+[D81B] |   0 | INSERT STATEMENT            |                       |      1 |        |      0 |00:00:00.33 |   15086 |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0049_ALL_NX     |      1 |        |      0 |00:00:00.33 |   15086 |
+[D81B] |   2 |   UNION-ALL                 |                       |      1 |  16336 |    109K|00:00:00.09 |    7770 |
+[D81B] |   3 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_ADD_STD    |      1 |   8168 |      0 |00:00:00.01 |       0 |
+[D81B] |   4 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_LTY_RESULT |      1 |   8168 |    109K|00:00:00.04 |    7770 |
+
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+경과 시간: 00:00:14.881
+===== END [D81B]
+
+===== [H9] 되돌림, COMMIT 막기 해제, 실행 통계 원래대로
+롤백 완료.
+경과 시간: 00:00:00.027
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.020
+
+Session이(가) 변경되었습니다.
+
+경과 시간: 00:00:00.024
+===== END [H9]
+
+===== END UI_SCP0049_20261215_1630
+
+
+ [검증 쿼리 자동 회신 결과 Doc/verify/_vq/last/COMMON_20261215_164122_890.md. 이 내용은 사용자에게 이미 보임] 이 파일을 먼저 읽는다. 적힌 SQL 파일과 사내 실행 결과를 다시 만들거나 다시 조회하지 않고, 룰 문서를 새로 열지 않는다(10_RULES_KEEP A-12). 요청 가운데 이 결과에 없는 항목만 처리하고, 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크 Doc/verify/_vq/last/COMMON_20261215_164122_890.md 를 함께 적는다.

@@ -1,0 +1,70 @@
+{
+ "label": "RTF40_AFTER2",
+ "proc": "ZT_RTFS_FIXED_PERF",
+ "object_id": 195153,
+ "args": {
+  "P_DIVISION_ID": "40",
+  "P_PLAN_START_YYYYMMDD": "20261116",
+  "P_PLAN_TYPE": "FN",
+  "P_SEQ": 2
+ },
+ "binds": {},
+ "ds0": false,
+ "elapsed_sec": 47.6,
+ "out": {
+  "O_RESULT_CODE": "S",
+  "O_ERR_MESSAGE": null
+ },
+ "logical_reads": 19495774,
+ "temp_writes": 0,
+ "stmts": [
+  {
+   "sec": 11.92,
+   "sql_id": "0qkdr1254qts8",
+   "plan": 4207247933,
+   "line": 1740,
+   "gets": 3258714,
+   "rows": 1920688
+  },
+  {
+   "sec": 5.71,
+   "sql_id": "3h2pphh8fb12z",
+   "plan": 3756511272,
+   "line": 1506,
+   "gets": 1287138,
+   "rows": 606312
+  },
+  {
+   "sec": 1.98,
+   "sql_id": "bjackkzm1cmdf",
+   "plan": 3756511272,
+   "line": 1517,
+   "gets": 605844,
+   "rows": 195552
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "axxwwm7m6wz3r",
+   "plan": 1490009690,
+   "line": 269,
+   "gets": 4,
+   "rows": 1
+  },
+  {
+   "sec": 0.0,
+   "sql_id": "4wnffj0b72yz9",
+   "plan": 2739193072,
+   "line": 1644,
+   "gets": 2,
+   "rows": 0
+  }
+ ],
+ "result": {
+  "rows": 1920688,
+  "hash": 4126459014460080,
+  "qtysum": -646000755478.9005,
+  "qty_col": "(result.sql)",
+  "sec": 5.8
+ },
+ "at": "2026-12-15 14:49:55"
+}

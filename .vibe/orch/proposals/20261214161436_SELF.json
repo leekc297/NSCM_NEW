@@ -1,0 +1,30 @@
+{
+  "id": "20261214161436_SELF",
+  "at": "2026-12-14T16:14:36+09:00",
+  "ms": 1797232476005,
+  "source": "self",
+  "status": "pending",
+  "sig": "마법사 n번 팩 없음 경고 줄 시험 추가",
+  "title": "마법사 3번 '팩 없음' 경고 줄 시험 추가",
+  "evidence": "tools/VibeManager/test/t_wizard_panel.js 의 3번 훑기 시험은 팩이 있는 .cs 폴더의 상태 값만 보고, 추천 팩이 없는 폴더와 웹뷰 경고 줄은 보지 않음",
+  "targets": [
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "추천 팩 없는 폴더 시험 0건 → .vb 폴더 훑기에서 recommend visual-basic-net, exists false 와 웹뷰 경고 문구를 확인하는 시험 1건",
+  "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager. 지금 ALL PASS, 해당 시험 줄 0건. 기대 ALL PASS, 해당 시험 줄 1건",
+  "rollback": "추가한 시험 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204200754_SELF",
+  "kind": "detector",
+  "changeKind": "request",
+  "autoWaitMs": 1797233700702,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,254 @@
+{
+ "40 a0 r1": {
+  "rows": 6623,
+  "sec": 0.3,
+  "gets": 29047,
+  "h_sorted": "3bfea80bcda3"
+ },
+ "40 a0 r2": {
+  "rows": 6623,
+  "sec": 0.27,
+  "gets": 29019,
+  "h_sorted": "3bfea80bcda3"
+ },
+ "40 a0 r3": {
+  "rows": 6623,
+  "sec": 0.26,
+  "gets": 29019,
+  "h_sorted": "3bfea80bcda3"
+ },
+ "40 a2 r1": {
+  "rows": 6623,
+  "sec": 0.26,
+  "gets": 90723,
+  "h_sorted": "3bfea80bcda3"
+ },
+ "40 a2 r2": {
+  "rows": 6623,
+  "sec": 0.29,
+  "gets": 90695,
+  "h_sorted": "3bfea80bcda3"
+ },
+ "40 a2 r3": {
+  "rows": 6623,
+  "sec": 0.28,
+  "gets": 90695,
+  "h_sorted": "3bfea80bcda3"
+ },
+ "40 b0 r1": {
+  "rows": 81896,
+  "sec": 0.56,
+  "gets": 9255,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b0 r2": {
+  "rows": 81896,
+  "sec": 0.55,
+  "gets": 9255,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b0 r3": {
+  "rows": 81896,
+  "sec": 0.54,
+  "gets": 9255,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b2 r1": {
+  "rows": 81896,
+  "sec": 0.44,
+  "gets": 9270,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b2 r2": {
+  "rows": 81896,
+  "sec": 0.44,
+  "gets": 9270,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b2 r3": {
+  "rows": 81896,
+  "sec": 0.44,
+  "gets": 9270,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b3 r1": {
+  "rows": 81896,
+  "sec": 0.42,
+  "gets": 23667,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b3 r2": {
+  "rows": 81896,
+  "sec": 0.44,
+  "gets": 23664,
+  "h_sorted": "898d510fee23"
+ },
+ "40 b3 r3": {
+  "rows": 81896,
+  "sec": 0.45,
+  "gets": 23664,
+  "h_sorted": "898d510fee23"
+ },
+ "40 c0 r1": {
+  "rows": 123378,
+  "sec": 0.74,
+  "gets": 7224,
+  "h_sorted": "d545f55d0383"
+ },
+ "40 c0 r2": {
+  "rows": 123378,
+  "sec": 0.63,
+  "gets": 7203,
+  "h_sorted": "d545f55d0383"
+ },
+ "40 c0 r3": {
+  "rows": 123378,
+  "sec": 0.67,
+  "gets": 7203,
+  "h_sorted": "d545f55d0383"
+ },
+ "40 c3 r1": {
+  "rows": 123378,
+  "sec": 20.59,
+  "gets": 103424,
+  "h_sorted": "d545f55d0383"
+ },
+ "40 c3 r2": {
+  "rows": 123378,
+  "sec": 0.95,
+  "gets": 103403,
+  "h_sorted": "d545f55d0383"
+ },
+ "40 c3 r3": {
+  "rows": 123378,
+  "sec": 0.97,
+  "gets": 103403,
+  "h_sorted": "d545f55d0383"
+ },
+ "82 a0 r1": {
+  "rows": 567,
+  "sec": 0.17,
+  "gets": 10851,
+  "h_sorted": "fcb403150aca"
+ },
+ "82 a0 r2": {
+  "rows": 567,
+  "sec": 0.16,
+  "gets": 10851,
+  "h_sorted": "fcb403150aca"
+ },
+ "82 a0 r3": {
+  "rows": 567,
+  "sec": 0.16,
+  "gets": 10851,
+  "h_sorted": "fcb403150aca"
+ },
+ "82 a2 r1": {
+  "rows": 567,
+  "sec": 0.04,
+  "gets": 6324,
+  "h_sorted": "fcb403150aca"
+ },
+ "82 a2 r2": {
+  "rows": 567,
+  "sec": 0.04,
+  "gets": 6324,
+  "h_sorted": "fcb403150aca"
+ },
+ "82 a2 r3": {
+  "rows": 567,
+  "sec": 0.03,
+  "gets": 6324,
+  "h_sorted": "fcb403150aca"
+ },
+ "82 b0 r1": {
+  "rows": 5449,
+  "sec": 0.3,
+  "gets": 9255,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b0 r2": {
+  "rows": 5449,
+  "sec": 0.27,
+  "gets": 9255,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b0 r3": {
+  "rows": 5449,
+  "sec": 0.27,
+  "gets": 9255,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b2 r1": {
+  "rows": 5449,
+  "sec": 0.17,
+  "gets": 9256,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b2 r2": {
+  "rows": 5449,
+  "sec": 0.17,
+  "gets": 9256,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b2 r3": {
+  "rows": 5449,
+  "sec": 0.16,
+  "gets": 9256,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b3 r1": {
+  "rows": 5449,
+  "sec": 0.06,
+  "gets": 2119,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b3 r2": {
+  "rows": 5449,
+  "sec": 0.05,
+  "gets": 2119,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 b3 r3": {
+  "rows": 5449,
+  "sec": 0.05,
+  "gets": 2119,
+  "h_sorted": "55be47f075a4"
+ },
+ "82 c0 r1": {
+  "rows": 8050,
+  "sec": 0.23,
+  "gets": 7181,
+  "h_sorted": "4e135742f269"
+ },
+ "82 c0 r2": {
+  "rows": 8050,
+  "sec": 0.21,
+  "gets": 7181,
+  "h_sorted": "4e135742f269"
+ },
+ "82 c0 r3": {
+  "rows": 8050,
+  "sec": 0.21,
+  "gets": 7181,
+  "h_sorted": "4e135742f269"
+ },
+ "82 c3 r1": {
+  "rows": 8050,
+  "sec": 1.83,
+  "gets": 2784,
+  "h_sorted": "4e135742f269"
+ },
+ "82 c3 r2": {
+  "rows": 8050,
+  "sec": 0.05,
+  "gets": 2784,
+  "h_sorted": "4e135742f269"
+ },
+ "82 c3 r3": {
+  "rows": 8050,
+  "sec": 0.05,
+  "gets": 2784,
+  "h_sorted": "4e135742f269"
+ }
+}

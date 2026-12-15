@@ -9,14 +9,11 @@ import { useTranslation } from 'react-i18next';
 import { CustomDropdown } from '@shared/components';
 import { useTabComboQueries } from '@shared/hooks';
 
-import {
-  AI_MODEL_ADJ_LABEL,
-  COMBO,
-  FIXED_DIVISION,
-  MENU_ID,
-} from '../demand-as-dashboard.constants';
+import { AI_MODEL_ADJ_LABEL, COMBO, MENU_ID } from '../demand-as-dashboard.constants';
 import { LBL } from '../demand-as-dashboard.labels';
 import styles from '../DemandAsDashboard.module.scss';
+
+import { useDivisionOptions } from './useDivisionOptions';
 
 interface Option {
   label: string;
@@ -43,6 +40,8 @@ interface DashboardHeaderProps {
   // AI 결과 엑셀 — Excel Form(빈 3시트 양식 다운로드) · Excel Upload(3시트 업로드 모달). 권한 없으면 미노출.
   onExcelForm?: () => void;
   onExcelUpload?: () => void;
+  // 과거 주차 선택 시 true — Excel Form·Excel Upload·Sync 를 비활성화한다(당주만 수정 가능).
+  editDisabled?: boolean;
 }
 
 const str = (v: unknown): string =>
@@ -67,6 +66,7 @@ export const DashboardHeader = ({
   lastUpdated,
   onExcelForm,
   onExcelUpload,
+  editDisabled = false,
 }: DashboardHeaderProps) => {
   const { t } = useTranslation();
 
@@ -86,24 +86,15 @@ export const DashboardHeader = ({
     return () => globalThis.window.removeEventListener('keydown', handler, true);
   }, []);
   // 조회조건 콤보 옵션은 콤보 SP 에서 로드(하드코딩 제거). mnuId 필수 — 미전달 시 권한군 ALL.
-  //   Div = MyDivision · Biz Type = DM_AS_FCST_BIZ_TYPE(파라미터 없음)
-  //   · OEM = EndCustomerByDivisionDept(@divisionId=Div 고정, @deptId=ALL).
-  const [divisions, bizTypes, endCustomers] = useTabComboQueries({
+  //   Div = MyDivision(useDivisionOptions — 팝업과 공용) · Biz Type = DM_AS_FCST_BIZ_TYPE(파라미터 없음)
+  //   · OEM = EndCustomerByDivisionDept(@divisionId=선택한 Div, @deptId=ALL).
+  const divOptions = useDivisionOptions();
+  const [bizTypes, endCustomers] = useTabComboQueries({
     filters: [
-      { comboId: COMBO.DIVISION, mnuId: MENU_ID },
       { comboId: COMBO.BIZ_TYPE, mnuId: MENU_ID },
-      { comboId: COMBO.END_CUSTOMER, mnuId: MENU_ID, divisionId: FIXED_DIVISION, deptId: 'ALL' },
+      { comboId: COMBO.END_CUSTOMER, mnuId: MENU_ID, divisionId: div, deptId: 'ALL' },
     ],
   });
-
-  // 81 사업부만 표시(화면설계서). 표시값은 NAME(= '{DIVISION_ID} {DIVISION_NAME}'), value 는 CODE.
-  const divOptions = useMemo<Option[]>(
-    () =>
-      (divisions ?? [])
-        .filter(row => str(row.CODE) === FIXED_DIVISION)
-        .map(row => ({ label: str(row.NAME) || str(row.CODE), value: str(row.CODE) })),
-    [divisions]
-  );
 
   // 콤보 행만. '전체'는 다중 콤보의 allOption(SELECT ALL)이 제공하고, 미선택=ALL(무필터)로 내보낸다.
   //   value 는 CODE(proc 로 보내는 토큰 — 값 계약은 실 proc 확정 시 재점검).
@@ -122,7 +113,7 @@ export const DashboardHeader = ({
       <div className={styles.field}>
         <label>{t(...LBL.div)}</label>
         <div className={styles.control}>
-          {/* 단일 선택. 옵션이 81 하나뿐이라 선택해도 값은 81 그대로다. */}
+          {/* 단일 선택. 선택값이 조회·팝업의 Div 로 쓰인다(권한 없으면 옵션이 비어 공란). */}
           <CustomDropdown
             isInput={false}
             value={div}
@@ -189,6 +180,8 @@ export const DashboardHeader = ({
         appearance='contained'
         priority='normal'
         iconComponent={<FunctionSearchIcon appearance='lined' iconSize={20} />}
+        // 좁은 화면에서 콤보 대신 버튼이 눌려 글자가 잘리지 않게 한다.
+        sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
         onClick={onSearch}
       >
         {t(...LBL.search)}
@@ -208,7 +201,14 @@ export const DashboardHeader = ({
       <div className={styles.updated}>
         {/* AI 결과 엑셀 — Excel Form(빈 3시트 양식) · Excel Upload(3시트 업로드). 권한(UPLOAD) 있을 때만. */}
         {onExcelForm && (
-          <Button size='medium' appearance='outlined' priority='normal' onClick={onExcelForm}>
+          <Button
+            size='medium'
+            appearance='outlined'
+            priority='normal'
+            sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+            disabled={editDisabled}
+            onClick={onExcelForm}
+          >
             {t('LBL00762', 'Excel Form')}
           </Button>
         )}
@@ -218,6 +218,8 @@ export const DashboardHeader = ({
             appearance='outlined'
             priority='normal'
             iconComponent={<FileExceluploadIcon />}
+            sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+            disabled={editDisabled}
             onClick={onExcelUpload}
           >
             {t('LBL00346', 'Excel Upload')}
@@ -229,7 +231,7 @@ export const DashboardHeader = ({
           aria-label={t(...LBL.refresh)}
           title={t(...LBL.refresh)}
           onClick={onSync}
-          disabled={!onSync}
+          disabled={!onSync || editDisabled}
           sx={{
             border: '1px solid #cfd6e0',
             borderRadius: '6px',

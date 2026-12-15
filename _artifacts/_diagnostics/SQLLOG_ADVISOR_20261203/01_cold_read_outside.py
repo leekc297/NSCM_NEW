@@ -1,5 +1,6 @@
 # 읽기 전용(SELECT 만): 11-26 diag_cold_read.py 와 같은 쿼리, 같은 LOG_SEQ 구간을 유지 보수 창 밖에서 다시 잼
-#   python -u 01_cold_read_outside.py <LOG_SEQ 시작> <끝> <표시>
+#   python -u 01_cold_read_outside.py <LOG_SEQ 시작> <끝> <표시> [--need-window]
+#   --need-window: 열린 창이 없으면 큰 PARAMS 조회를 하지 않고 종료 코드 3 으로 끝냄
 # 추가: 측정 시각의 DB 시각, 열린 창(CURRENT_OPEN_WINDOW), 돌고 있는 자동 작업(ORA$AT%) 수
 import sys, time
 sys.path.insert(0, r'C:\Projects\NSCM\tools\DbConn'); import dbconn
@@ -27,6 +28,9 @@ def snap():
 
 
 s0 = state()
+if '--need-window' in sys.argv[4:] and not s0[1]:
+    print(f"[{tag}] DB {s0[0]} · 열린 창 없음, 측정 안 함")
+    sys.exit(3)
 a = snap(); t = time.time()
 c = cx.cursor()
 c.execute(f"""SELECT COUNT(*), SUM(DBMS_LOB.GETLENGTH(params)), SUM(DBMS_LOB.INSTR(params, 'ZZZ_NOT_EXIST'))

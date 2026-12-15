@@ -242,7 +242,7 @@ function changeKindOf(pr, readProposal) {
   const ev = String(p.evidence || '').replace(/\(반영 실패한 \d{14}_[\s\S]*$/, ''); // 실패 뒤 다시 세운 안에 붙는 꼬리 글(orch-selfcheck.js)은 근거로 보지 않음
   return bad || RX_DEFECT_TITLE.test(ev) || /\d{8}_\d{6}_R\d+_|events(?:_\d{8})?\.jsonl|events\s*\d+\s*줄/.test(ev) ? 'defect' : 'request';
 }
-/** 개선안으로 정하는 절 종류: changeKind 칸이 있으면 그 값. 없는 옛 안은 S11 근거 = style, selfKey S13|R<번호>| = propagate, sig sn|newdet = request, BQ 줄기(제목에 결함 낱말 없음) = request, id 종류 INC, SELF = defect, 그 밖 = request. readProposal 없으면 .vibe/orch/proposals 를 읽음 */
+/** 개선안으로 정하는 절 종류: changeKind 칸이 있으면 그 값. 없는 옛 안은 S11 근거 = style, selfKey S13|R<번호>| = propagate, sig sn|newdet = request, BQ 줄기(제목에 결함 낱말 없음) = request, 그 밖의 FU = 등록 때와 같은 changeKindOf 값, id 종류 INC, SELF = defect, 그 밖 = request. readProposal 없으면 .vibe/orch/proposals 를 읽음 */
 function fixKindOfProposal(pr, readProposal) {
   const p = pr || {}; const key = String(p.selfKey || '');
   if (isDupProposal(p)) return 'dup';
@@ -251,6 +251,7 @@ function fixKindOfProposal(pr, readProposal) {
   if (/^S13\|R\d+\|/.test(key)) return 'propagate';
   if (/^sn\|newdet(\||$)/.test(String(p.sig || ''))) return 'request';
   if (!RX_DEFECT_TITLE.test(String(p.title || '')) && /^(?:BQ|FU)\|/.test(key) && bqStemOf(p, readProposal)) return 'request';
+  if (/^FU\|/.test(key)) return changeKindOf(p, readProposal); // 개선안 20261214160357_SELF_2: 칸 없는 옛 후속 항목 안 = 제목에 결함 낱말이 있으면 defect, 부모 안의 칸, 없으면 request
   // 개선안 20261205141504_SELF: 제목에 결함 낱말이 없고 before_after 가 '<무엇> 없음 →' 으로 시작하거나 newFiles 가 targets 전부를 덮으면 새로 만든 것 = request
   if (!RX_DEFECT_TITLE.test(String(p.title || '')) && (RX_NEW_ONLY.test(String(p.before_after || '').trim()) || coveredByNew(p.targets, p.newFiles))) return 'request';
   return /^\d{14}_(?:INC|SELF)(?:_|$)/.test(String(p.id || '')) ? 'defect' : 'request';

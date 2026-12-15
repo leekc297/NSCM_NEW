@@ -9,6 +9,7 @@ export interface SearchCondition {
   dpjtRegStatuses: string; // Multi — lookup SPMS_DPJT_REG_STATUS
   regCompDateFr: string; // yyyymmdd (필수 — 기본 M-1)
   regCompDateTo: string; // yyyymmdd (필수 — 기본 Today)
+  disabled: string;
 }
 
 // GET 커서 row (procedures.d.ts SDM1020 등재 — & { CRUD_TYPE?: string } 자동 부여)

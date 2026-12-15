@@ -53,6 +53,34 @@
   text-decoration: underline;
 }
 
+// 글자 색상 버튼 — 'A' 밑에 색 막대를 둬 색상 도구임을 나타낸다.
+.color {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #e2231a;
+  text-underline-offset: 2px;
+}
+
+// color input 을 버튼 위에 투명하게 겹쳐 둔다. display:none 이면 레이아웃이 없어 OS 색상
+//   다이얼이 화면 좌상단(0,0)에 뜨므로, 버튼과 같은 위치에 box 를 둬 다이얼이 버튼 옆에 열리게 한다.
+//   pointer-events:none 으로 실제 클릭은 뒤의 버튼이 받고, 버튼 onClick 이 input.click() 을 부른다.
+.colorWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.colorInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .editor {
   min-height: 150px;
   max-height: 280px;

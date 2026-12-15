@@ -92,7 +92,7 @@ const tiledWindowStyle = (count: number): CSSProperties => {
 
 export const HomeNscm = () => {
   const { t } = useTranslation();
-  const [id, setId] = useState('minyonglee1');
+  const [id, setId] = useState('');
 
   const isLogin = useSessionStore(state => state.isLogin);
   const login = useSessionStore(state => state.login);
@@ -125,18 +125,21 @@ export const HomeNscm = () => {
   //   mnuId='ALL' 명시 필수: Home 탭은 MenuIdContext 로 mnuId='home' 을 주입(ViewContainer)하는데, 콤보 SQL 이
   //   `NVL(TRIM(@mnuId),'ALL')='ALL' OR (MNU_ID=@mnuId 로 그룹 좁힘)` 구조라 'home' 이면 메뉴-스코프 strict 분기를
   //   타 권한 Division 이 0건이 된다. 'ALL' 을 넘겨 전체 권한 Division 분기를 강제한다(DB 실측: 'home'→0건, 'ALL'→전체).
+  //   추가로 env VITE_PLANX_VISIBLE='true' 일 때만 노출하고, 이동 URL 은 VITE_PLANX_URL 을 쓴다(환경별 .env*).
+  const planXEnabled = import.meta.env.VITE_PLANX_VISIBLE === 'true' && !!import.meta.env.VITE_PLANX_URL;
   const isScpPlanner = (session?.groups ?? []).includes('SCP Planner');
   const [planXDivisions] = useTabComboQueries({
     filters: [{ comboId: 'MyDivisionInEE_SCP', mnuId: 'ALL' }],
-    enabled: isScpPlanner,
+    enabled: planXEnabled && isScpPlanner,
   });
   const showPlanX =
+    planXEnabled &&
     isScpPlanner &&
     (planXDivisions ?? []).some(div => div.CODE === '40' || div.CODE.startsWith('EE'));
 
   const openPlanX = () => {
     window.open(
-      'http://10.99.60.58:8090/login',
+      import.meta.env.VITE_PLANX_URL,
       'planX',
       'width=1280,height=860,resizable=yes,scrollbars=yes'
     );

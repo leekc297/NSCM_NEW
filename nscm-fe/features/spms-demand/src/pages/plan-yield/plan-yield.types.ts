@@ -4,7 +4,7 @@ import type { MENU_ID, RESPONSE_SET, SHEETS } from './plan-yield.constants';
 export type TreeRow = ResponseData<MENU_ID, SHEETS.TREE, RESPONSE_SET.DATA>;
 export type ProcessRow = ResponseData<MENU_ID, SHEETS.PROCESS, RESPONSE_SET.DATA>;
 export type BuildRow = ResponseData<MENU_ID, SHEETS.BUILD, RESPONSE_SET.DATA>;
-export type PlantRow = ResponseData<MENU_ID, SHEETS.BUILD, RESPONSE_SET.PLANT>;
+export type PlantRow = ResponseData<MENU_ID, SHEETS.PLANT, RESPONSE_SET.DATA>;
 export type YieldRow = ResponseData<MENU_ID, SHEETS.YIELD, RESPONSE_SET.DATA>;
 
 /**
@@ -23,4 +23,14 @@ export interface PlantProgress {
   confirmed: number;
   total: number;
   percent: number;
+}
+
+/** [2. 수율/Loss] 첨부 — BE /yield-file 목록 행 (첨부한 순서. 결재 첨부 목록과 같은 컬럼) */
+export interface YieldFileRow {
+  ATCH_FILE_ID: string;
+  ATCH_FILE_SAVE_NM: string;
+  ATCH_FILE_SIZE: number;
+  /** 업로드 일시 'YYYY-MM-DD HH24:MI' */
+  UPLOAD_DTM: string;
+  [key: string]: string | number;
 }

@@ -7,7 +7,7 @@ import type { AuthManagementTarget } from '../../components/auth-management-popu
 
 import { MENU_ID, SHEETS } from './project-list.constants';
 import type { SearchCondition } from './project-list.types';
-import { defaultRegCompDates, toMultiParam, ymdToDash } from './utils/project-list.validate';
+import { toMultiParam, ymdToDash } from './utils/project-list.validate';
 import { toText } from './utils/project-list.value';
 
 // SP filter payload — useTabProcQuery enabled 가드 (store 보관 참조만 전달 — 인라인 객체 금지)
@@ -46,7 +46,7 @@ interface Action {
 }
 
 // 기본 조회조건 (P-27) — Division 은 MyDivision 첫 값 자동 보정(페이지 레벨) / 멀티 3종 = 'ALL' /
-//   등록 완료일 = M-1(한 달 전 같은 날)~Today (FE dayjs 직접 산출 — period 시트 앵커 소비 폐기)
+//   등록 완료일 = 빈 값으로 시작 — 페이지가 period 시트(P_SDM1010_GET_PERIOD) 결과(1년)로 채운다
 const initSearch: SearchCondition = {
   divisionId: '',
   endCustomers: 'ALL',
@@ -54,17 +54,13 @@ const initSearch: SearchCondition = {
   dpjtRegStatuses: 'ALL',
   regCompDateFr: '',
   regCompDateTo: '',
-};
-
-const resetSearch = (): SearchCondition => {
-  const { fr, to } = defaultRegCompDates();
-  return { ...initSearch, regCompDateFr: fr, regCompDateTo: to };
+  disabled: 'UNCHECKED',
 };
 
 const initState: State = {
   initialized: false,
   filters: {},
-  searchCondition: resetSearch(),
+  searchCondition: initSearch,
   openSearchArea: true,
   staticColumns: {},
   authRegTarget: null,
@@ -77,7 +73,7 @@ export const useProjectListStore = createPersistedStoreWithTab<State & Action>(
     reset: () =>
       set(state => {
         state.filters = {};
-        state.searchCondition = resetSearch();
+        state.searchCondition = initSearch;
         state.openSearchArea = true;
         state.authRegTarget = null;
         state.columnSettingOpen = false;
@@ -99,6 +95,7 @@ export const useProjectListStore = createPersistedStoreWithTab<State & Action>(
           dpjtRegStatus: toMultiParam(c.dpjtRegStatuses),
           regCompDateFr: ymdToDash(c.regCompDateFr),
           regCompDateTo: ymdToDash(c.regCompDateTo),
+          disabled: c.disabled,
         };
       });
     },

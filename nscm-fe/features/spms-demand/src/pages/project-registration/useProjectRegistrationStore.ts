@@ -112,24 +112,20 @@ interface ProjectRegistrationAction {
   fetchUserColumnLayout: (sheetName: ColumnSheetName) => Promise<ColumnLayoutSetting[] | null>;
 }
 
-// 등록완료일 기본값(M-1 ~ Today) 계산용 — 화면설계서 §개요 조회조건 F17.
-const fmt = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const normalizeDate = (value: string) =>
   /^\d{8}$/.test(value) ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}` : value;
-const today = new Date();
-const oneMonthBefore = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
 const session = useSessionStore.getState().session;
 const PROJECT_DIVISION_ID = session.div ?? '';
 
-// 사업부는 로그인 세션, 옵션류는 전부 'ALL', 등록완료일은 M-1~Today.
+// 사업부는 로그인 세션, 옵션류는 전부 'ALL'.
+//   등록완료일은 빈 값으로 시작 — 페이지가 period 시트(P_SDM1010_GET_PERIOD) 결과(1년)로 채운다.
 const initSearchParams: SearchParamProps = {
-  divisionId: PROJECT_DIVISION_ID,
+  divisionId: '81',
   endCustomer: 'ALL',
   dpjtAuthType: 'ALL',
   dpjtRegStatus: 'ALL',
-  regCompDateFr: fmt(oneMonthBefore),
-  regCompDateTo: fmt(today),
+  regCompDateFr: '',
+  regCompDateTo: '',
 };
 
 const initState: ProjectRegistrationState = {

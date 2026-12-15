@@ -27,9 +27,9 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   cp.spawnSync('taskkill', ['/PID', String(c.pid), '/F']); await sleep(500); // cmd 만 끝냄(트리 아님)
   chk('준비: cmd 없음 · 자식 고아로 남음', !alive(c.pid) && alive(kpid) && alive(gp));
   // 기록 주인 VM 이 살아 있으면(다른 창이 돌리는 중) 건드리지 않음
-  const live = wb._reapOrphans(p, { runId: 'T_1', screen: 'TST0001', ownerPid: process.ppid || 4, pids: [{ pid: c.pid, ms: t0 }] });
+  const live = await wb._reapOrphans(p, { runId: 'T_1', screen: 'TST0001', ownerPid: process.ppid || 4, pids: [{ pid: c.pid, ms: t0 }] });
   chk('주인 VM 살아 있음 = 정리 안 함', live.length === 0 && alive(kpid));
-  const r = wb._reapOrphans(p, { runId: 'T_1', screen: 'TST0001', ownerPid: 999999, pids: [{ pid: c.pid, ms: t0 }] });
+  const r = await wb._reapOrphans(p, { runId: 'T_1', screen: 'TST0001', ownerPid: 999999, pids: [{ pid: c.pid, ms: t0 }] });
   await sleep(500);
   chk('주인 VM 없음 = 남은 자식·손자 종료', !alive(kpid) && !alive(gp), JSON.stringify(r));
   chk('정리 결과 2개 이상(node)', r.length >= 2 && r.every(x => /node/i.test(x.name)), JSON.stringify(r));
@@ -39,13 +39,13 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   chk('사건 proc.reap 기록', evs().some(e => e.type === 'proc.reap' && e.runId === 'T_1'), whys('T_1'));
   // 기록 시각보다 먼저 생긴 프로세스(PID 재사용)는 건드리지 않음
   const old = cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{},20000)'], { stdio: 'ignore' }); await sleep(300);
-  const r2 = wb._reapOrphans(p, { runId: 'T_2', ownerPid: 999999, pids: [{ pid: old.pid, ms: Date.now() + 60000 }] });
+  const r2 = await wb._reapOrphans(p, { runId: 'T_2', ownerPid: 999999, pids: [{ pid: old.pid, ms: Date.now() + 60000 }] });
   chk('생성 시각이 다르면(PID 재사용) 정리 안 함', r2.length === 0 && alive(old.pid));
   try { old.kill(); } catch { }
-  chk('pids 없는 기록 = 정리 안 함', wb._reapOrphans(p, { runId: 'T_3', ownerPid: 999999 }).length === 0);
+  chk('pids 없는 기록 = 정리 안 함', (await wb._reapOrphans(p, { runId: 'T_3', ownerPid: 999999 })).length === 0);
   // 목록 조회 실패(PATH 를 비워 powershell 을 못 찾음) = [] 와 proc.reap.fail 사건 1건, 오류 기록 1건
   const errs = []; const off = require(path.join(dir, 'orch-errlog')).on(e => errs.push(e)); const PATH0 = process.env.PATH; let r4 = null;
-  process.env.PATH = ''; try { r4 = wb._reapOrphans(p, { runId: 'T_4', screen: 'TST0001', ownerPid: 999999, pids: [{ pid: 999998, ms: Date.now() }] }); } finally { process.env.PATH = PATH0; off(); }
+  process.env.PATH = ''; try { r4 = await wb._reapOrphans(p, { runId: 'T_4', screen: 'TST0001', ownerPid: 999999, pids: [{ pid: 999998, ms: Date.now() }] }); } finally { process.env.PATH = PATH0; off(); }
   const f4 = fails('T_4');
   chk('목록 조회 실패 = [] 와 사건 proc.reap.fail 1건', Array.isArray(r4) && r4.length === 0 && f4.length === 1 && !!f4[0].why && f4[0].screen === 'TST0001' && typeof f4[0].dur === 'number', JSON.stringify(f4));
   chk('목록 조회 실패 = 오류 기록 reapOrphans.list 1건', errs.filter(e => e.fn === 'reapOrphans.list').length === 1, errs.map(e => e.msg).join(' / '));

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14 07:30:25",
+ "at": "2026-12-15 03:49:54",
  "area": {
   "area": "SELFTEST",
   "name": "검증 도구 자가 시험 추가",
@@ -12,7 +12,7 @@
   "since": "2026-12-09 15:58",
   "kinds": ""
  },
- "scanAt": "2026-12-14 00:26:04",
+ "scanAt": "2026-12-15 00:07:50",
  "totals": {
   "S1": 52
  },
@@ -23,9 +23,9 @@
  "items": [
   {
    "key": "S1|tools/Harness/verify/facts_popup_golden.py",
-   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 1(HEAD 뒤 내용 변경)",
+   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 2(최근 커밋 내용 변경)",
    "kind": "S1",
-   "prio": 1,
+   "prio": 2,
    "count": 1,
    "refs": [
     "tools/Harness/verify/facts_popup_golden.py"
@@ -33,12 +33,32 @@
   },
   {
    "key": "S1|tools/Harness/verify/facts_popup_meta.py",
-   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 1(HEAD 뒤 내용 변경)",
+   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 2(최근 커밋 내용 변경)",
    "kind": "S1",
-   "prio": 1,
+   "prio": 2,
    "count": 1,
    "refs": [
     "tools/Harness/verify/facts_popup_meta.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/run_docs_batch.py",
+   "what": "자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 2(최근 커밋 내용 변경)",
+   "kind": "S1",
+   "prio": 2,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/run_docs_batch.py"
+   ]
+  },
+  {
+   "key": "S1|tools/Harness/verify/verify_if_stale.py",
+   "what": "자가 시험 없는 검증 도구 verify_if_stale.py 180줄 · 우선순위 2(최근 커밋 내용 변경)",
+   "kind": "S1",
+   "prio": 2,
+   "count": 1,
+   "refs": [
+    "tools/Harness/verify/verify_if_stale.py"
    ]
   },
   {
@@ -79,26 +99,6 @@
    "count": 1,
    "refs": [
     "tools/Harness/verify/checker_regress.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/checklist_selftest.py",
-   "what": "자가 시험 없는 검증 도구 checklist_selftest.py 130줄 · 우선순위 3(나머지)",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/checklist_selftest.py"
-   ]
-  },
-  {
-   "key": "S1|tools/Harness/verify/cleanup_marker.py",
-   "what": "자가 시험 없는 검증 도구 cleanup_marker.py 223줄 · 우선순위 3(나머지)",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/cleanup_marker.py"
    ]
   }
  ]

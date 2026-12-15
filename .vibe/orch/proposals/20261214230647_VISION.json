@@ -1,0 +1,31 @@
+{
+  "id": "20261214230647_VISION",
+  "at": "2026-12-14T23:06:47+09:00",
+  "ms": 1797257207782,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 vmo 화면 전송 작업 n종의 이름을 확장 멈춤 기록에 남김",
+  "title": "컨설팅: VMO 화면 전송 작업 5종의 이름을 확장 멈춤 기록에 남김",
+  "evidence": "host_block.jsonl 최근 8건(2026-12-14 22:59~23:01) 중 6건은 tasks 빈 배열, 2건은 'VMO 감시 tick' 20ms, 24ms 만 있는데 멈춤은 2.5~13.8초임. 멈춤 기록에 이름을 남기는 host-lag.js 를 쓰는 모듈은 orch-agent, orch-history, orch-selfcheck, orch-vision, orch-watch 이고 workbench.js 에는 호출이 없음. workbench.js 의 postBoard(4681, 3초마다), postBatch(4708, 5초마다), postRoles(4712, 5초마다), postProposals(4702), postIncidents(4688)는 확장 메인 스레드에서 돌지만 이름이 남지 않음. 대기 안 20261212192224_VISION 은 CPU 프로파일이 저장된 멈춤만 다루는데 최근 8건은 profiles 도 비어 있음",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_host_lag_post.js"
+  ],
+  "before_after": "전: 화면 전송 작업이 오래 걸려도 멈춤 기록의 작업 칸이 빔. 후: 5개 함수의 본문을 host-lag.js wrap 으로 감싸 '화면 전송 상황판', '화면 전송 BATCH JOB', '화면 전송 역할', '화면 전송 개선안', '화면 전송 사건' 이름으로 시작과 끝을 남김. host-lag.js 를 읽지 못하면 종전처럼 함수만 실행함. 보내는 값과 주기는 그대로 둠",
+  "verify": "반영할 때: node tools/VibeManager/test/t_host_lag_post.js(5개 함수가 각각 이름을 남김, 함수가 오류를 내도 끝 표시가 남음, 모듈이 없을 때 종전처럼 실행. 반영 전 미측정), node tools/VibeManager/test/t_offthread.js, node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager, node tools/VibeManager/test/run_all.js(지금 309/310). 반영 뒤 확인: 창 다시 로드 뒤 3시간 동안 host_block.jsonl 에서 tasks 가 빈 줄의 비율과 이름별 ms 합계",
+  "rollback": "workbench.js 의 감싼 5곳을 반영 전 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_host_lag_post.js"
+  ],
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797258451549,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,24 @@
+// Biz Plan Exchange Rate 팝업 — 조회조건 / 결과 그리드 / 버튼 영역 배치 (UI-01 popup flex 규칙).
+.dialogContentWrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  gap: 12px;
+}
+
+.gridWrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.buttonWrapper {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 4px;
+}

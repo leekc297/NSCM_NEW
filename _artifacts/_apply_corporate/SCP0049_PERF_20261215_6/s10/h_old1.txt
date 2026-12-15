@@ -1,0 +1,24 @@
+           , ( SELECT /*+ NO_MERGE FULL(IB) */ DISTINCT
+                      IB.COMPANY_ID
+                    , IB.DIVISION_ID
+                    , IB.SITE_ID
+                    , IB.PLANT_ID
+                    , IB.FACTORY_ID
+                    , IB.LINE_ID
+                    , IB.OPERATION_ID
+                    , IB.ELECTRODE_TYPE
+                    , IB.ITEM_ID
+                    , IB.LANE_QTY
+                    , IB.PRIORITY
+                 FROM SCM_MST_ITEM_LINE_ASSIGN_SN IB
+                WHERE EXISTS ( SELECT 1
+                                 FROM GT_SCP0049_STD IA
+                                WHERE IA.DIVISION_ID  = IB.DIVISION_ID
+                                  AND IA.SITE_ID      = IB.SITE_ID
+                                  AND IA.PLANT_ID     = IB.PLANT_ID
+                                  AND IA.FACTORY_ID   = IB.FACTORY_ID
+                                  AND IA.LINE_ID      = IB.LINE_ID
+                                  AND IA.OPERATION_ID = IB.OPERATION_ID
+                                  AND UPPER(IA.ELECTRODE_TYPE) = UPPER(IB.ELECTRODE_TYPE) )
+                  AND IB.MONTH >= V_START_MONTH
+                  AND SUBSTR(IB.MONTH, 1, 4) <= V_END_YEAR ) B

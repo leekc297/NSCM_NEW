@@ -1,0 +1,63 @@
+// SDM2020 Excel Upload 모달 — DMF0014 FcstUploadModal.module.scss 레이아웃 승계 (SDM 은 features/demand import 금지 → 로컬 사본).
+//   dialogCustomContentAreaWrapper 는 overflow:hidden 이라 contentWrap 을 viewport 기준 flex column 으로 bound —
+//   Error Detail 그리드가 남은 공간을 채우고 스크롤바가 잘리지 않는다. position:relative = 스피너 앵커.
+.contentWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 68vh;
+  overflow: hidden;
+}
+
+.inputContainer {
+  // 파일 선택 시 FileUploader 가 2행(클립+용량 / 파일칩)으로 커진다 — 고정 높이 금지, min-height 로 수용
+  min-height: 96px;
+  box-sizing: border-box;
+  background-color: var(--gray-50, #f7f9f8);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-color, #dde0df);
+}
+
+.uploadFile {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statusContainer {
+  background-color: var(--gray-50, #f7f9f8);
+  display: grid;
+  grid-template-columns: auto auto auto;
+  border: 1px solid var(--border-color, #dde0df);
+  margin-bottom: 10px;
+}
+
+.statusInput {
+  & > div {
+    border: none !important;
+  }
+}
+
+.errorGridWrap {
+  flex: 1 1 auto;
+  min-height: 150px;
+  width: 100%;
+
+  & > div {
+    height: 100%;
+  }
+}

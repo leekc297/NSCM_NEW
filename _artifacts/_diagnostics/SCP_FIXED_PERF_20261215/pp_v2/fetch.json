@@ -1,0 +1,197 @@
+{
+ "at": "2026-12-15 14:51:02",
+ "owner": "SCM_MGR",
+ "objects": [
+  {
+   "name": "PR_SCP_ANL_PRODUCTION_PLAN_FIXED",
+   "types": [
+    {
+     "type": "PROCEDURE",
+     "last_ddl": "2026-12-15 14:24:31",
+     "status": "VALID",
+     "lines": 1264,
+     "orahash": 2711682593727,
+     "file": "PR_SCP_ANL_PRODUCTION_PLAN_FIXED.ASIS.sql"
+    }
+   ],
+   "arguments": [
+    {
+     "name": "P_PLAN_CYCLE",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 1
+    },
+    {
+     "name": "P_PLAN_START_YYYYMMDD",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 2
+    },
+    {
+     "name": "P_PLAN_ID",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 3
+    },
+    {
+     "name": "P_MODELING_ID",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 4
+    },
+    {
+     "name": "P_SEQ",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 5
+    },
+    {
+     "name": "P_PLAN_TYPE",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 6
+    },
+    {
+     "name": "P_MASTER_ID",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 7
+    },
+    {
+     "name": "P_DIVISION_ID",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 8
+    },
+    {
+     "name": "P_ENGINE_PLAN_ID",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "N",
+     "position": 9
+    },
+    {
+     "name": "P_USER_ID",
+     "in_out": "IN",
+     "type": "VARCHAR2",
+     "defaulted": "Y",
+     "position": 10
+    },
+    {
+     "name": "O_RETURN",
+     "in_out": "OUT",
+     "type": "NUMBER",
+     "defaulted": "N",
+     "position": 11
+    }
+   ],
+   "references": [
+    {
+     "owner": "SCM_MGR",
+     "name": "PR_SCP_SYS_LOG_BATCH",
+     "type": "PROCEDURE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_MST_ITEM_LINE_ASSIGN_SN",
+     "type": "SYNONYM"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_MST_LINE_SN",
+     "type": "SYNONYM"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "GT_PP_LINESITE",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "GT_PP_PLANSEQ",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "GT_PP_PREV",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "GT_PP_WORK",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_ADM_LOOKUP_MASTER_DETAIL",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_DNM_FP_RELEASE_PROD_PLAN_C",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_DNM_SCS_PROD_PLAN",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_MST_DIVISION",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_MST_PLAN",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_MST_PLAN_DETAIL",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_MST_SITE",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCM_SYS_CALENDAR_M",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCP_ANL_PRODUCTION_PLAN",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCP_MST_FINAL_ITEM",
+     "type": "TABLE"
+    },
+    {
+     "owner": "SCM_MGR",
+     "name": "SCP_MST_FINAL_ITEM_V",
+     "type": "VIEW"
+    }
+   ],
+   "callers": [
+    {
+     "owner": "SCM_MGR",
+     "name": "PR_SCP_ENG_CONTROL",
+     "type": "PROCEDURE"
+    }
+   ]
+  }
+ ]
+}

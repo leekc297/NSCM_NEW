@@ -1,0 +1,31 @@
+{
+ "proposal": {
+  "id": "20261212214759_INC",
+  "title": "지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함",
+  "evidence": "orch-batch.js:39 urgent 는 selfKey 가 S1, S2, S4 로 시작하거나 approvedWait 가 있는 안만 앞당김. 사건 조치에서 나온 안은 selfKey 가 없음. 20261212192641_INC 는 사건 20261212_192044_R12_ALL(sig R12|S2|t_orch_agent.js)의 본 안인데 batch.json deferred 에 있고 waitNote 가 'BATCH JOB B20261212_102540 마무리 뒤 일괄 진행'임. 같은 고침이 든 20261212210900_SELF 는 order 459건 중 458번째. 그 사이 20261210133356_INC(21:05), 20261210192343_SELF(21:25)가 같은 시험에서 반영 실패함. 대기 안 20261211080113_INC 는 대상이 test/*.js 뿐인 안만 앞당기고 orch-*.js 가 섞이면 종전대로 미룸(verify ③). 20261211083346_INC 도 대상이 시험 파일뿐인 안이 조건임. 두 안이 반영돼도 20261212192641_INC 는 앞당겨지지 않아 겹치는 범위가 일부임",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/test/t_orch_batch_gatefix.js"
+  ],
+  "before_after": "전: urgent(p) = selfKey S1, S2, S4 또는 approvedWait. 후: 아래 3가지가 참인 안도 urgent 로 봄(함수 gateFixInc). ① p.incident 사건의 sig 가 'R12|S1|', 'R12|S2|', 'R12|S4|' 로 시작함 ② 그 사건의 proposal 이 p.id 임(같은 사건의 추가 항목은 앞당기지 않음) ③ sig 에서 'R12|' 를 뺀 key 가 최근 .vibe/orch/selfcheck/result.json 의 실패 key 에 있음. 대상에 orch-*.js 코드가 있어도 앞당김. 사건 파일과 result.json 은 tick 1번에 파일마다 1번만 읽음. 이미 미뤄진 안이 urgent 가 되면 tickOnce 의 run 단계에서 release(p, x) 로 batchWait, autoWaitMs 를 지우고 st.deferred 에서 뺌. 20261211080113_INC 가 먼저 반영돼 urgent 에 gateBlockFix 가 있으면 그 조건은 그대로 두고 or 로 더함",
+  "verify": "1) node tools/VibeManager/test/t_orch_batch_gatefix.js: 지금 파일 없음, 기대 ALL PASS. 표본 = 실제 사건 20261212_192044_R12_ALL 과 안 20261212192641_INC, 20261212192644_INC 모양. 본 안 = urgent 참, batchWait 풀림, pick 결과 맨 앞. 추가 항목 20261212192644_INC = 종전대로 미룸. result.json 실패 key 에 없는 시험의 안(20261211154309_INC, S2|t_reap_orphans.js) = 종전대로 미룸. selfKey S2 안과 approvedWait 안 = 종전과 같이 앞. 2) node tools/VibeManager/test/t_orch_batch_park.js tools/VibeManager: 지금 ALL PASS(2026-12-12 21:45), 기대 ALL PASS. 3) node tools/VibeManager/test/t_orch_batch.js: 반영 전 미측정, 기대 새 FAIL 0건",
+  "sig": "지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 batch job 순서 앞에서 반영함"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "01:55:37 VMO: 사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261214_014602_R12_ALL_2): 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함 / 2026-12-14 01:54 batch.json: 20261212192641_INC 와 20261212214759_INC 가 둘 다 deferred, 진행 271/488, deferred 228건. orch-batch.js:39 urgent 는 selfKey S1, S2, S4 또는 approvedWait 만 봄. orch-batch.js:547 은 다시 세운 안을 목록 끝에 넣음",
+  "04:37:11 VMO: 사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261214_043253_R12_ALL): 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함 / 2026-12-14 04:34 batch.json: 20261212192641_INC 와 이 안이 둘 다 deferred. orch-batch.js:39 urgent 는 selfKey S1, S2, S4 또는 approvedWait 만 참. 같은 종류 사건 15건 중 14건이 20261212192641_INC, 1건이 이 안에 연결됐으나 두 안 모두 반영 시작 기록 없음. 사람 확인 사건의 자동 승인도 미룸을 풀지 않음(20261214_030834_R12_ALL 03:11:20 자동 승인 뒤에도 deferred)",
+  "06:34:29 VMO: 진단 사다리 묶음 L3|applyfail|orch-state.js 같은 원인: 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함",
+  "07:01:13 VMO: 사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261214_065754_R12_ALL): 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함 / 2026-12-14 06:59 batch.json: order 497건 중 pending 170건, deferred 234건. 20261212192641_INC 와 이 안이 둘 다 deferred. 같은 U21 사건 14건이 20261212192641_INC 에 연결됐지만 순서가 바뀌지 않음. 이 안도 사건 sig 가 R12|S13 이라 자기 조건으로는 앞당겨지지 않음",
+  "07:33:01 VMO: 사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261214_072424_R12_ALL): 지금 실패 중인 시험을 고치는 안을 BATCH JOB 순서 앞에서 반영함 / 사건 20261214_072424_R12_ALL. orch-batch.js:39 urgent 는 selfKey S1, S2, S4 와 approvedWait 만 봄. 20261212192641_INC, 20261212215625_SELF, 20261212214759_INC 가 batch.json deferred 에 있음. 같은 수정을 담은 순번 안 30건 중 가장 앞이 499건 중 458번째, 대기 170건(2026-12-14 07:32)",
+  "08:18:31 VMO: 진단 사다리 묶음 L3|applyfail|workbench.js 같은 원인: 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함",
+  "08:49:11 VMO: 사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261214_084407_R12_ALL): 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함 / 사건 20261214_084407_R12_ALL. 2026-12-14 08:47 batch.json: order 501건 중 pending 169건, deferred 237건. 20261212192641_INC 와 20261212214759_INC 가 둘 다 deferred. 순서를 옮기는 명령 claim_proposal.js move 가 있으나(63줄) 자동으로 쓰이지 않음",
+  "21:42:39 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/t_orch_batch_gatefix.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261212214759_INC",
+ "heldFollowups": [],
+ "followups": []
+}

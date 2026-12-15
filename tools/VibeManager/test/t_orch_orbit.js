@@ -27,11 +27,9 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: 메뉴 단추 누름은 끌기 회전으로 안 받음`, js.includes("e.target.closest('.jv-n, .jv-m')"));
   chk(`${lang}: 두 번째 은하 회전 = 첫 은하와 반대, 마우스 올림·고름·끌기·칸 열림이면 멈춤`, /if \(MN && !ringHold && armed < 0 && !drag && !sels\.length && t > idleAt\) \{ ringA -= /.test(fnBody(js, 'tick')));
   // 2026-12-03 사용자 지시(13:41): 처음 방식 = 같은 핵 둘레 기울어진 궤도, 같은 카메라, 구와 반대 방향. 두 번째 은하 없음
-  // 2026-12-10 개선안 20261202181543_SELF(R357): 일반 모드 부하 = 상단 칩 #cload 1개, aLoad 가 채움, ORBIT 모드에서는 숨김
-  { const top = (html.match(/<div class="top">[\s\S]*?\n<\/div>/) || [''])[0]; const al = fnBody(js, 'aLoad');
-    chk(`${lang}: 상단 부하 칩 #cload 1개(.top 안)`, (html.match(/id="cload"/g) || []).length === 1 && top.includes('id="cload"'));
-    chk(`${lang}: aLoad 가 #cload 를 채우고 누르면 Overview`, /\$\('cload'\)/.test(al) && /show\('board'\)/.test(al) && /'CPU '/.test(al) && /'TCP '/.test(al) && /'AI '/.test(al));
-    chk(`${lang}: ORBIT 모드에서 #cload 숨김`, html.includes('body.jv .top #cload{display:none!important}')); }
+  // 2026-12-14 사용자 지시(R592): 일반 모드 상단에 부하를 보이지 않음. 부하 = Overview 부하 고리(#bLoad), PULSE 모드 띠(#jvBand)
+  chk(`${lang}: 일반 모드 상단 부하 칩 없음`, !html.includes('cload'));
+  chk(`${lang}: Overview 부하 고리, PULSE 부하 띠는 남음, 띠는 일반 모드에서 숨김`, (html.match(/id="bLoad"/g) || []).length === 1 && (html.match(/id="jvBand"/g) || []).length === 1 && html.includes('#jvStage,#jvBand,#jvHd{display:none}'));
   chk(`${lang}: 핵 1개(#jvCore), 두 번째 핵 없음`, (html.match(/id="jvCore"/g) || []).length === 1 && !html.includes('jvCore2'));
   const lay = fnBody(js, 'layout');
   chk(`${lang}: 궤도 = 같은 핵(cx, cy), 같은 카메라(rotY, rotX), 기울기 RING_TILT 1.12, 반지름 RING_R 1.32`, /RING_TILT = 1\.12, RING_R = 1\.32/.test(js) && /function ringPt\(a\)/.test(js) && /X: cx \+ x1 \* R2 \* f, Y: cy \+ y2 \* R2 \* f/.test(lay) && /pj\(ringPt\(ringA \+ j \* Math\.PI \* 2 \/ MN\)\)/.test(lay) && !/rotY2|cx2|cyB/.test(js));

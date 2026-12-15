@@ -166,6 +166,14 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
     const n4 = J('22:03:52', '22:06:09', [A2, 'Doc/gen/SSP0005/FULLRUN.md', 'tools/VibeManager/_run.acct.1.json']); chk('자기 화면 analysis.json, KEEP 경로 = 사용자 확인 그대로 · 다른 화면 FULLRUN.md = 다른 작업', n4.mine.length === 2 && n4.mine.includes(A2) && n4.runlog.length === 0 && n4.others.length === 1, JSON.stringify(n4));
     const n5 = J('22:03:52', '22:06:09', ['Doc/gen/SCP0028/FULLRUN.md'], ['grep x a.txt']); const n5b = agent.judgeOutside({ outside: ['Doc/gen/SCP0028/FULLRUN.md'], screen: 'SCP0028', root, chains: [{ screen: 'SSP0014', chain: 'c' }], runChains: [{ screen: 'SSP0014', chain: 'c' }] });
     chk('자기 화면 체인이 돌 때만 자기 FULLRUN.md 를 뺌', n5.runlog.length === 1 && n5b.mine.length === 1 && n5b.runlog.length === 0, JSON.stringify([n5, n5b])); }
+  // 개선안 20261214133642_INC: 문장 검사 보고(Doc/_doc_style/*.style.csv) = 검사 산출물(report). 수정 도구로 쓴 것만 사용자 확인
+  { const RP = 'Doc/_doc_style/workbench.js.style.csv', CLG = 'tools/VibeManager/CHANGELOG.md'; const R = o => agent.judgeOutside(Object.assign({ outside: [RP], writes: [], cmds: [], screen: '', root, chains: [], runChains: [] }, o));
+    const is = (j, m, p) => JSON.stringify(j.mine) === JSON.stringify(m) && JSON.stringify(j.report) === JSON.stringify(p); const v = j => `mine ${j.mine.length}, report ${(j.report || []).length}`;
+    const r1 = R(); chk('보고 (1) 12-14 사건 20261214_121042 보고 파일 1개 = 남음 0, 보고 1', is(r1, [], [RP]), v(r1));
+    const r2 = R({ cmds: ['python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet', `cat ${RP}`] }); chk('보고 (2) 명령 글에 보고 파일 이름 있음 = 남음 0, 보고 1', is(r2, [], [RP]), v(r2));
+    const r3 = R({ writes: [path.join(root, RP)] }); chk('보고 (3) 수정 도구로 쓴 보고 파일 = 사용자 확인 그대로', is(r3, [RP], []), v(r3));
+    const r4 = R({ outside: [RP, CLG] }); chk('보고 (4) 보고 파일과 CHANGELOG.md = CHANGELOG.md 만 남음', is(r4, [CLG], [RP]), v(r4));
+    const r5 = R({ outside: ['Doc/_doc_style/a.md'] }); chk('보고 (5) 같은 폴더의 다른 확장자 = 사용자 확인 그대로', is(r5, ['Doc/_doc_style/a.md'], []), v(r5)); }
   // 5) 같은 서명 3번째 = 자동 조치 중단(Claude 호출 없음)
   setMode('ok'); const c0 = calls();
   watch.update(i1.id, { status: 'closed' });

@@ -372,6 +372,13 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     c9.state.cur = 7; await c9.handle({ type: 'skill:approve', name: 'sk-a' });
     const lg9 = path.join(vb9, 'skill_approvals.jsonl');
     chk('opts 승인 기록 = 프로젝트 루트 .vibe/skill_approvals.jsonl 1줄', fs.existsSync(lg9) && fs.readFileSync(lg9, 'utf8').trim().split('\n').length === 1);
+    // 2026-12-14 개선안 20261204225233_SELF: 환경설정 스킬 표 승인 기록 = 맥락(paths())의 vibeDir. 표를 연 채 프로젝트를 바꾸면 바꾼 프로젝트에 남음
+    const vbA = path.join(tmp, 'PA', '.vibe'); const vbB = path.join(tmp, 'PB', 'vibe2'); let curP = { root: path.join(tmp, 'PA'), vibeDir: vbA };
+    const cp9 = wp.createSkillPanelController({ ctx: () => curP, skillsMod: spy, skillOpt: { home: home7, packsDir: pk7 }, approver: () => '시험자' });
+    const lines9 = d => { try { return fs.readFileSync(path.join(d, 'skill_approvals.jsonl'), 'utf8').trim().split('\n').length; } catch { return 0; } };
+    await cp9.handle({ type: 'skill:approve', name: 'sk-c' }); const nA = [lines9(vbA), lines9(vbB)];
+    curP = { root: path.join(tmp, 'PB'), vibeDir: vbB }; await cp9.handle({ type: 'skill:approve', name: 'sk-c' });
+    chk('환경설정 승인 기록 = 지금 프로젝트 vibeDir 1줄, 전환 뒤 바꾼 프로젝트 1줄', nA.join() === '1,0' && lines9(vbA) === 1 && lines9(vbB) === 1, JSON.stringify([nA, lines9(vbA), lines9(vbB)]));
     const m9 = path.join(tmp, 'cwd_mod.js'); fs.writeFileSync(m9, 'exports.cwd = () => process.cwd();');
     const cw9 = await wp.runChild(m9, 'cwd', [], 20000, r9);
     chk('하위 실행 위치 = 넘긴 루트', typeof cw9 === 'string' && path.resolve(cw9).toLowerCase() === path.resolve(r9).toLowerCase(), JSON.stringify(cw9));

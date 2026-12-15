@@ -12,6 +12,17 @@ export type MENU_ID = typeof MENU_ID;
 export enum SHEETS {
   TAB1 = 'TAB1',
   TAB2 = 'TAB2',
+  POPUP_ORG = 'popupOrg',
+  /** 권한관리 팝업 — 선택한 조직 노드에 속한 사용자 목록 */
+  POPUP_USER = 'popupUser',
+  /** 권한관리 팝업 — 쓰기/읽기 권한 목록. 패키지의 WRITE/READ 프로시저를 각각 사용한다. */
+  POPUP_AUTH_WRITE = 'popupAuthWrite',
+  POPUP_AUTH_READ = 'popupAuthRead',
+  /** 권한관리 팝업 — 권한 요청(승인/반려 대상) 리스트 */
+  POPUP_AUTH_REQ = 'popupAuthReq',
+  /** My Work 팝업 — 샘플 일정 상세 (상세 내역은 화면설계서상 "추가 정의 필요") */
+  POPUP_MY_WORK = 'popupMyWork',
+  PERIOD = 'period',
 }
 
 // 커서명 'data' (PROC_M 실등재 — SDM1010/SDM1020 RESPONSE_SET 용법 동일)
@@ -109,3 +120,23 @@ export const DPJT_CODE_LENGTH = 9 as const;
 
 // TAB2 비활성 체크 바인딩 (계약 ⑥ — FPCheckBox 클릭 토글 + CRUD_TYPE 'M' 마킹)
 export const DISABLE_YN_BINDING = 'DISABLE_YN' as const;
+
+export const MGMT_DEPT_BINDING = 'MGMT_DEPT_ID' as const;
+export const MGMT_ID_BINDING = 'MGMT_USER_ID' as const;
+export const MOD_YN_BINDING = 'MOD_YN' as const;
+export const MGMT_USER_BINDING = 'MGMT_USER_NAME' as const;
+export const REG_STR_BINDING = 'DPJT_ATUH_REG_STR' as const;
+
+export const MOD_CELL_COLOR = 'MOD_CELL_COLOR' as const;
+
+export const MODE_TYPE_YN: Record<string, string> = {
+  CELL_TYPE: 'MOD_CELL_TYPE_YN', //셀 유형
+  DIVISION_ID: 'MOD_DIVISION_YN', //사업부
+  DPJT_NAME: 'MOD_DPJT_NAME_YN', //PJT Name
+  END_CUSTOMER: 'MOD_END_CUSTOMER_YN', //고객
+  SOP_DATE: 'MOD_SOP_DATE_YN', //SOP 일정
+  SOP_PLANT_ID: 'MOD_SOP_PLANT_YN', //SOP Site
+  STACK_METHOD: 'MOD_STACK_METHOD_YN', //Stack 공법
+  BIZ_TYPE: 'MOD_BIZ_TYPE_YN', //Biz Type
+};
+export const CHANGE_BINDING = 'CHANGE_COLUMN' as const;

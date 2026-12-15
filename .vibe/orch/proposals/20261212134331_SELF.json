@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:43:31+09:00",
   "ms": 1797050611152,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "wavefinal 실패 시험 관련 안만 되돌림 게이트 다시 확인 rn",
   "title": "묶음 끝 게이트에서 실패한 시험과 관련된 안만 되돌리고 게이트 1회로 다시 확인(waveFinal)",
   "evidence": "orch-improve.js:805~821 은 newBad 가 1건이라도 있으면 ctx.early 의 applied 안을 전부 되돌림. 되돌림 기록 '먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남' = .vibe/orch/proposals 파일 52개, 298줄(2026-12-12 Grep). 20261204230921_SELF 는 t_packs.js 의 powerbuilder, sp-first, express-mssql 팩 실패로 되돌려짐. 실패 문장은 orch-selfcheck.js:167 에서 300자로 잘려 FAIL 6 인데 팩 이름은 3개만 남음. 이름만으로 고르면 관련 안이 빠짐. 같은 내용의 20261205055958_SELF 는 targets 가 파일 경로가 아닌 설명 문구임. (반영 실패한 20261205014838_SELF 를 고친 안 · 원인 대상 파일이 잘못 잡힌 안. 먼저 종료한 안을 되돌리는 판정은 tools/VibeManager/orch-improve.js:798~823 waveFinal 에 있고(805줄 bad 1개 값으로 806줄부터 ctx.early 전부 되돌림, 817줄 기록 '어느 안 때문인지 가리지 않음'), targets 는 게이트가 실행하는 시험 3개뿐이라 고칠 곳이 없었음. 2026-12-12 12:14:04, 13:41:04 두 번 같은 이유로 반영 안 됨. 13:38:02 반영 전 게이트는 시험 301/301 통과라 환경 문제 아님.)",
@@ -90,6 +90,44 @@
       "at": "2026-12-12 13:43:32",
       "by": "VMO",
       "what": "반영 실패한 20261205014838_SELF 의 추가 항목 1건 포함됨: 묶음 끝 게이트에서 실패 시험과 관련된 안만 되돌림(waveFinal)"
+    },
+    {
+      "at": "2026-12-14T19:06:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T19:06:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9009, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 19:06:03), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1906"
+    },
+    {
+      "at": "2026-12-14T19:06:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T19:23:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9017, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T19:23:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. t_wave_early_close.js: 반영 전 PASS 18, FAIL 0 → 반영 뒤 PASS 25, FAIL 0, 'ALL PASS'. run_all.js 전체(2026-12-14 19:20:30 끝): OK 307개, FAIL 1개 = t_packs.js PASS 28(단독 게이트 기록과 같은 domain-scm 실패, 반영 전부터 어긋난 항목). 't_orch_wave.js PASS 56', 't_wave_early_close.js PASS 25'. node --check orch-improve.js 통과. doc_sty · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-14T19-06-33_20261212134331SELF_claude_orch.log",
+      "sec": 852,
+      "costUsd": 2.0728086,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_wave.js",
+        "tools/VibeManager/test/t_wave_early_close.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T20:07:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T20:06:43+09:00"
     }
   ],
   "self": true,
@@ -177,5 +215,66 @@
   "repairOf": "20261205014838_SELF",
   "repairRoot": "20261205014838_SELF",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797242779152,
+  "autoFp": "b3d4579074",
+  "applyStartMs": 1797242792979,
+  "aiEndMs": 1797243645100,
+  "verifyJudge": {
+    "at": "2026-12-14T19:20:49+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9017, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261214_self1906",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797243814127,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wave_early_close.js tools/VibeManager. 반영 전 PASS 18, FAIL 0, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령. 반영 뒤 PASS 25, FAIL 0, ALL PASS. 기존 18개 이름 유지"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "4건 사례 PASS: ⑧ a.js 만 읽는 시험 실패 = a 안은 대기로 되돌림 / ⑧ 같은 묶음의 b 안은 반영 완료 유지 / ⑨ 고른 안을 되돌린 뒤 게이트가 다시 어긋나면 b 안도 되돌림 / ⑩ FAIL 줄 수가 FAIL 건수보다 적으면 전부 되돌림. 먼저 종료하지 않은 관련 안 1건, 팩 이름과 고르지 않는 조건 2건도 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_wave_early_close.js",
+      "tools/VibeManager/test/t_orch_wave.js"
+    ],
+    "verify_result": "t_wave_early_close.js: 반영 전 PASS 18, FAIL 0 → 반영 뒤 PASS 25, FAIL 0, 'ALL PASS'. run_all.js 전체(2026-12-14 19:20:30 끝): OK 307개, FAIL 1개 = t_packs.js PASS 28(단독 게이트 기록과 같은 domain-scm 실패, 반영 전부터 어긋난 항목). 't_orch_wave.js PASS 56', 't_wave_early_close.js PASS 25'. node --check orch-improve.js 통과. doc_style.py: 'orch-improve.js | 문장 295 | 위반 0'(반영 전 0 → 반영 뒤 0)",
+    "note": "orch-improve.js 에 failTouches, relatedEarly 를 더하고 waveFinal 의 되돌림 처리를 함수 1개(revert)로 묶음. 1차 전체 시험에서 t_orch_wave.js 의 '4건 묶음 게이트 어긋남 = 4건 되돌림' 이 실패함. 실패한 t_all.js 는 a, b, c 만 읽어 d 안이 유지된 것이며 승인된 새 동작이라, 기대값을 관련 3건 되돌림과 d 유지로 나눠 고침(대상 목록 안 파일). 먼저 종료한 안 전부가 관련 안이면 남길 안이 없어 게이트를 다시 실행하지 않고 전부 되돌림. 시험이 간접으로 부르는 모듈은 관련 파일로 찾지 못하며, 이때는 전부 되돌림으로 처리됨.",
+    "followups": []
+  },
+  "snap": "prop_20261212134331_SELF",
+  "effectiveMs": 1797246403129,
+  "effectiveAt": "2026-12-14T20:06:43+09:00"
 }

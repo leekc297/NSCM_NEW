@@ -144,6 +144,11 @@
         "tools/Harness/gate_baseline.tsv",
         "Doc/verify/COMMON/SSP_USAGE_CLOUD_20261214.png"
       ]
+    },
+    {
+      "at": "2026-12-14T16:16:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T16:15:36+09:00"
     }
   ],
   "plain": {
@@ -262,5 +267,7 @@
     "verify_items": [],
     "note": "tools/VibeManager/workbench.js:3740~3742 에 before_after 내용이 있음. 3741줄에서 y=e.clientY-c.getBoundingClientRect().top, r=(c.scrollTop+y)/(c.scrollHeight||1) 를 재고, 3742줄에서 stick 이면 chatScroll(stick), 아니면 c.scrollTop=r*c.scrollHeight-y 로 맞춤. 출처는 같은 안의 첫 반영임. events.jsonl 에 apply.start 13:27:35, apply.cut 13:32:23(stage claude)이 있고 파일 수정 시각은 13:28:06 임. workbench.js.bak_20261214_self1327 에는 종전 코드, bak_20261214_self1333 에는 변경된 코드가 있음. 되돌릴 때는 self1327 사본을 써야 함(self1333 사본에는 변경이 이미 들어 있음). 이번 안의 '반영할 때 실행' 항목은 0건이라 verify_items 를 비움. 포인터 위치 고정만 따로 재는 시험은 없고 실제 창 확인은 하지 않음."
   },
-  "snap": "prop_20261204034729_SELF"
+  "snap": "prop_20261204034729_SELF",
+  "effectiveMs": 1797232536249,
+  "effectiveAt": "2026-12-14T16:15:36+09:00"
 }

@@ -1,0 +1,33 @@
+{
+  "id": "20261214230644_VISION",
+  "at": "2026-12-14T23:06:44+09:00",
+  "ms": 1797257204384,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 대기 안에 함께 담긴 고침이 이미 소스에 있으면 그 부분과 대상 파일을 빼서 같은 파일 겹침을 없앰",
+  "title": "컨설팅: 대기 안에 함께 담긴 고침이 이미 소스에 있으면 그 부분과 대상 파일을 빼서 같은 파일 겹침을 없앰",
+  "evidence": "open_proposals.md 505건 중 33건의 제목에 't_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침'이 있고 33건 모두 대상에 tools/VibeManager/orch-improve.js 가 있음. 그 고침(if (i.status === 'acting' && !same) continue;)은 orch-improve.js:218 에 있고 20261212192641_INC 가 2026-12-14 10:50 에 반영함(CHANGELOG.md:453). orch-improve.js 는 CORE_APPLY 라 묶음에 1건만 들어감(orch-batch.js:831, 852, 866). 실례 20261214055503_SELF 는 before_after (1)(2)가 이 고침이고 자기 변경 (3)(4)(5)는 orch-state.js, orch-watch.js, t_orch_watch.js 임. 같은 원인 사례 33건이라 L3",
+  "targets": [
+    "tools/VibeManager/orch-cofix.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_cofix.js"
+  ],
+  "before_after": "전: 함께 담긴 고침이 먼저 반영돼도 대상 파일과 자동으로 더한 시험 목록이 안에 남아 겹침으로 판정됨. 후: 새 모듈 orch-cofix.js 의 함수 trim(p, root)이 before_after 의 번호 항목을 나눠, '이미 있으면 그대로 둠' 표시가 있고 항목에 적힌 코드 줄이 그 파일에 그대로 있으면 끝난 항목으로 봄. 다른 항목이 그 파일을 쓰지 않을 때만 대상에서 파일을 빼고, testsAdded 중 그 파일 때문에 더한 시험도 뺌. 다른 항목이 같은 파일을 쓰면 대상을 그대로 둠. 원래 대상은 targetsTrimmed 칸에, 뺀 사유는 history 에 남김. orch-batch.js tickOnce 가 pending 안에만 부르고 안마다 파일 수정 시각이 바뀐 때만 다시 봄",
+  "verify": "반영할 때: node tools/VibeManager/test/t_orch_cofix.js(표본 4개 = 코드 줄이 있으면 대상에서 빠짐, 코드 줄이 없으면 그대로, 다른 항목이 같은 파일을 쓰면 그대로, 반영 중인 안은 건드리지 않음. 반영 전 미측정), node tools/VibeManager/test/t_orch_batch.js, node tools/VibeManager/test/t_orch_wave.js, node tools/VibeManager/test/run_all.js(지금 309/310, 실패 t_packs.js). 반영 뒤 확인: 창 다시 로드 뒤 위 조건의 안 수가 지금 33건에서 orch-improve.js 를 자기 변경으로도 쓰는 안만 남는지 history 로 대조",
+  "rollback": "orch-batch.js 를 반영 전 사본으로 되돌리고 새 파일 2개를 지움. 안의 대상은 targetsTrimmed 값으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/orch-cofix.js",
+    "tools/VibeManager/test/t_orch_cofix.js"
+  ],
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797258451549,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,125 @@
+// SDM2030 좌측 패널 — 설계서 GRID LEFT 시트 (SDM2020 RequestPlantPanel 골격 승계)
+
+// 컨테이너(세로 골격·폭)는 공용 components/sample-left-panel 이 갖는다 (2026-09-09)
+
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 600;
+}
+
+.buildHeader {
+  flex-shrink: 0;
+}
+
+.grid {
+  height: 400px;
+  min-height: 160px;
+}
+
+// 생산코드 · 관리 No. = 우측 [3.] 조회 트리거 — 링크처럼 보이게 (목업 밑줄). 글자색은 다른 셀과 같은 검정 (2026-09-10 사용자 요청)
+.linkCell {
+  text-decoration: underline;
+  color:#0058fa;
+  cursor: pointer;
+}
+
+// 확인 체크박스 — 조회 전용 표시. 셀을 flex 로 만들어 세로·가로 중앙 (ProjectListGrid .reqCheckboxCell 과 동일 처방)
+.checkbox {
+  pointer-events: none;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.checkboxCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 우측 [3.] 이 보고 있는 행 강조
+.selectedRow {
+  background-color: #eef5fb;
+}
+
+// 진행률 도넛 (Spec 점검 진척률) — SVG stroke-dasharray
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.donut {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg); // 12시 방향 시작
+}
+
+.donutTrack,
+.donutValue {
+  fill: none;
+  stroke-width: 4;
+}
+
+.donutTrack {
+  stroke: #e6e8eb;
+}
+
+.donutValue {
+  stroke: #2e9cb2;
+  stroke-linecap: butt;
+}
+
+.progressText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e9cb2;
+}
+
+// [2. DOE 상세] — 등록여부 + 검색 아이콘
+.doeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.doeRow {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #d9dde1;
+  height: 60px;
+}
+
+.doeLabel {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  min-width: 80px;
+  background-color: #f5f7f9;
+  border-right: 1px solid #d9dde1;
+  font-size: 12px;
+}
+
+.doeValue {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.doeSearch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 0;
+  border-left: 1px solid #d9dde1;
+  background: transparent;
+  cursor: pointer;
+}

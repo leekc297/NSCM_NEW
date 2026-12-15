@@ -3,7 +3,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  width: 220px;
+  width: 240px;
   flex-shrink: 0;
   height: 100%;
   border: 1px solid var(--border-color, #e0e0e0);
@@ -19,13 +19,32 @@
 .progressSwitch {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  justify-content: space-between;
   margin: 0 8px;
-  padding: 6px 8px;
+  padding: 6px 0px;
   border-top: 1px solid var(--border-color, #e0e0e0);
   border-bottom: 1px solid var(--border-color, #e0e0e0);
   font-size: 12px;
+}
+.progressSwitchDiv{
+  display: flex;
+  align-items: left;
+  justify-content: flex-start;
+  width:50px;
+  height: 20px;
+}
+.progressSwitchSpan {
+  display: flex;
+  justify-content: center; /* 가로 중앙 */
+  align-items: center;    /* 세로 중앙 */
+  margin: 0 auto;
+  width: 20px;
+  flex-shrink: 0;
+  height: 20px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
 }
 
 .tree {
@@ -33,3 +52,19 @@
   overflow: auto;
   padding: 8px 4px;
 }
+
+// 프로젝트 노드 = 코드 + 우측 권한 태그 (Tag 는 block div 라 inline-flex 로 한 줄에 둔다)
+.projectLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.subTitle {
+  display:inline-block; 
+  color:#A9A9A9;
+  font-size: 11px;
+  padding:0px;
+  margin: 0px;
+}
+

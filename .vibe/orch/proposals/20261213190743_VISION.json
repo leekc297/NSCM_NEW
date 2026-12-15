@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:07:43+09:00",
   "ms": 1797156463905,
   "source": "vision",
-  "status": "pending",
+  "status": "planned",
   "sig": "concept|recursig|proven sample only",
   "title": "개념 재정립: 진단 사다리의 재발 서명은 원인 사례를 잡고 정상 줄을 잡지 않는다고 표본으로 확인된 때만 세고, 그 밖은 재발 미측정으로 둠",
   "evidence": "orch-recursig.js:26-27 이 조건 글에서 type, noRunId, running 만 저장. 원문 조건은 .vibe/logs/2026-12-11T15-57-16_claude_orch.log:244 \"selfcheck.autoapply ok true 이고 title 에 '와 같음' 또는 '기존 안과 같음'\", 저장값은 proposals/20261211160454_SELF.json:178-184 {type: selfcheck.autoapply}. 이 원문 조건을 events.jsonl:53089~55376 의 46줄에 대면 0건. ladder.json:2069 18:17 33건 ≤ 37건 재발 아님 → ladder.json:3754 19:01 46건 > 39건 L4. 효력 뒤 CHANGELOG 절(1~221줄) 중 orch-selfcheck.js 를 고친 절 0건. orch-recursig.js:40-41 넓은 조건 목록은 R12, R12|S숫자, incident 뿐. proposals 조회: 종류만 있는 조건 57개(56개 안), 그중 incident 14개 밖 43개가 세어짐, events.jsonl 에 0줄인 종류 8개. orch-ladder.js:268 근거 글이 조건과 상관없이 'runId 없음 실행 중' 으로 적힘. 열린 안 20261212181926_INC(where, unparsed), 20261211154921_INC(S8 recur)와 일부만 겹침: 두 안은 이미 저장된 서명과 표본 확인을 다루지 않음 · 진단 사다리 묶음 L4|struct|edits|orch-selfcheck.js · 문서 .vibe/orch/vision/concept_20261213_L4_struct_edits_orch-selfcheck.js.md",
@@ -37,6 +37,11 @@
       "at": "2026-12-14T06:39:29+09:00",
       "by": "VMO",
       "what": "같은 파일, 비슷한 문제를 incident 이(가) 다시 올림(제목 겹침 0.06). 새 안 대신 이 안에 붙임: S8 재발 판정: 종류만 남은 저장 서명을 세지 않음(20261210024501_INC 사례 추가, 대기 안 20261213190743_VISION 과 같음) · 근거 사건 20261214_063701_R12_ALL. 원문 조건 incidents/20261210_010044_R12_ALL_2.json 'claude.result turns 0 isError false win vma' → 저장값 proposals/20261210024501_INC.json {type: claude.result}. orch-recursig.js:27. 재발로 센 줄 events.jsonl 2026-12-14 06:24:10 turns 8. 24시간 창 n 1, base 0, recur true 라 202612111549"
+    },
+    {
+      "at": "2026-12-14T23:08:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "L4 단계 원장으로 진행(단계 5개, 단계마다 하위 안 반영). 원장 .vibe/orch/vision/plans.json"
     }
   ],
   "plain": {
@@ -75,5 +80,12 @@
   "changeKind": "defect",
   "autoWaitMs": 1797221025827,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797257315091,
+  "autoFp": "4de8c2b13f",
+  "plan": "20261213190743_VISION"
 }

@@ -1,0 +1,86 @@
+ASIS ('ZIOUI1', '2026-12-14 18:20:14')
+ASIS P40A #1 CALL 4.66 FETCH 0.21 TOTAL 4.87 374/1b474aa0
+      3.62s L560 8zkguat074tzq phv=2734482473 ex=1 rows=4589 gets=204398 disk=1529
+      0.25s L1289 2j2dhnzx112ht phv=1590356545 ex=1 rows=1870 gets=2231 disk=0
+      0.22s L2414 35g5pr59us1nq phv=3148286981 ex=1 rows=374 gets=1708 disk=1
+      0.22s L518 2pagmxycbg9zd phv=3388676571 ex=1 rows=36 gets=284 disk=161
+      0.21s L1596 1x8x6fp7phxhq phv=300222430 ex=1 rows=1904 gets=2509 disk=0
+      0.18s L1992 1gdrwj6a9ch5x phv=1752733835 ex=1 rows=8703 gets=2020 disk=1
+ASIS P40A #2 CALL 1.57 FETCH 0.19 TOTAL 1.76 374/1b474aa0
+      0.98s L560 8zkguat074tzq phv=2734482473 ex=1 rows=4589 gets=201086 disk=0
+      0.22s L1289 2j2dhnzx112ht phv=1590356545 ex=1 rows=1870 gets=1897 disk=0
+      0.19s L1596 1x8x6fp7phxhq phv=300222430 ex=1 rows=1904 gets=1551 disk=0
+      0.15s L2414 35g5pr59us1nq phv=3148286981 ex=1 rows=374 gets=1501 disk=0
+      0.14s L1992 1gdrwj6a9ch5x phv=1752733835 ex=1 rows=8703 gets=1196 disk=0
+ASIS P81A #1 CALL 0.24 FETCH 0.02 TOTAL 0.26 22/961f6cb4
+      0.19s L560 8zkguat074tzq phv=2734482473 ex=1 rows=136 gets=48166 disk=6
+ASIS P81A #2 CALL 0.22 FETCH 0.02 TOTAL 0.24 22/961f6cb4
+      0.18s L560 8zkguat074tzq phv=2734482473 ex=1 rows=136 gets=48154 disk=0
+ASIS P82A #1 CALL 0.03 FETCH 0.01 TOTAL 0.04 0/89acd6b2
+ASIS P82A #2 CALL 0.03 FETCH 0.01 TOTAL 0.04 0/89acd6b2
+ASIS P40B #1 CALL 1.56 FETCH 0.18 TOTAL 1.74 308/64971e11
+      0.86s L560 8zkguat074tzq phv=2734482473 ex=1 rows=4574 gets=191410 disk=192
+      0.22s L1289 2j2dhnzx112ht phv=1590356545 ex=1 rows=1540 gets=1299 disk=0
+      0.19s L2414 dn2fpg6nat82h phv=2001887012 ex=1 rows=308 gets=1802 disk=0
+      0.19s L1596 1x8x6fp7phxhq phv=300222430 ex=1 rows=1568 gets=1784 disk=0
+      0.13s L1992 1gdrwj6a9ch5x phv=1752733835 ex=1 rows=7953 gets=1121 disk=0
+      0.08s L518 2pagmxycbg9zd phv=3388676571 ex=1 rows=30 gets=376 disk=169
+ASIS P40B #2 CALL 1.41 FETCH 0.18 TOTAL 1.58 308/64971e11
+      0.84s L560 8zkguat074tzq phv=2734482473 ex=1 rows=4574 gets=191194 disk=0
+      0.21s L1289 2j2dhnzx112ht phv=1590356545 ex=1 rows=1540 gets=1298 disk=0
+      0.19s L1596 1x8x6fp7phxhq phv=300222430 ex=1 rows=1568 gets=1188 disk=0
+      0.14s L2414 dn2fpg6nat82h phv=2001887012 ex=1 rows=308 gets=1598 disk=0
+      0.12s L1992 1gdrwj6a9ch5x phv=1752733835 ex=1 rows=7953 gets=1118 disk=0
+ASIS P81B #1 CALL 0.22 FETCH 0.02 TOTAL 0.24 22/e60177b7
+      0.18s L560 8zkguat074tzq phv=2734482473 ex=1 rows=142 gets=47867 disk=8
+ASIS P81B #2 CALL 0.24 FETCH 0.02 TOTAL 0.26 22/e60177b7
+      0.20s L560 8zkguat074tzq phv=2734482473 ex=1 rows=142 gets=47863 disk=0
+ASIS P82B #1 CALL 0.03 FETCH 0.01 TOTAL 0.05 0/dd25df74
+ASIS P82B #2 CALL 0.04 FETCH 0.01 TOTAL 0.06 0/dd25df74
+ASIS P40N #1 CALL 0.16 FETCH 0.01 TOTAL 0.17 0/2b8a4876
+      0.07s L560 8zkguat074tzq phv=2734482473 ex=1 rows=0 gets=17079 disk=0
+      0.05s L2414 d7w1008rsxfg9 phv=1721745453 ex=1 rows=0 gets=384 disk=0
+ASIS P40N #2 CALL 0.20 FETCH 0.01 TOTAL 0.21 0/2b8a4876
+      0.07s L560 8zkguat074tzq phv=2734482473 ex=1 rows=0 gets=17079 disk=0
+ASIS P81N #1 CALL 0.05 FETCH 0.01 TOTAL 0.06 0/2b8a4876
+ASIS P81N #2 CALL 0.05 FETCH 0.01 TOTAL 0.06 0/2b8a4876
+ASIS P82N #1 CALL 0.03 FETCH 0.01 TOTAL 0.04 0/2b8a4876
+ASIS P82N #2 CALL 0.03 FETCH 0.01 TOTAL 0.04 0/2b8a4876
+ASIS P81WA #1 CALL 0.05 FETCH 0.01 TOTAL 0.06 0/89acd6b2
+ASIS P81WA #2 CALL 0.05 FETCH 0.01 TOTAL 0.06 0/89acd6b2
+ASIS P82MI #1 CALL 0.07 FETCH 0.01 TOTAL 0.08 0/89acd6b2
+      0.05s L2414 35g5pr59us1nq phv=1721745453 ex=1 rows=0 gets=384 disk=0
+ASIS P82MI #2 CALL 0.02 FETCH 0.01 TOTAL 0.04 0/89acd6b2
+ASIS P81NB #1 CALL 0.05 FETCH 0.01 TOTAL 0.06 0/89acd6b2
+ASIS P81NB #2 CALL 0.05 FETCH 0.01 TOTAL 0.06 0/89acd6b2
+ASIS P40L #1 CALL 3.29 FETCH 0.94 TOTAL 4.23 374/f5d3e99f
+      1.07s L2414 apqca6tdpzp71 phv=3148286981 ex=1 rows=374 gets=1839 disk=0
+      1.01s L1596 1x8x6fp7phxhq phv=300222430 ex=1 rows=6562 gets=5481 disk=0
+      0.91s L560 8zkguat074tzq phv=2734482473 ex=1 rows=4629 gets=201195 disk=0
+      0.81s L1289 2j2dhnzx112ht phv=1590356545 ex=1 rows=6528 gets=4928 disk=0
+      0.30s L1992 1gdrwj6a9ch5x phv=1752733835 ex=1 rows=18093 gets=2576 disk=0
+ASIS P40L #2 CALL 3.12 FETCH 0.95 TOTAL 4.07 374/f5d3e99f
+      1.02s L1596 1x8x6fp7phxhq phv=300222430 ex=1 rows=6562 gets=4118 disk=0
+      0.92s L560 8zkguat074tzq phv=2734482473 ex=1 rows=4629 gets=201226 disk=0
+      0.87s L2414 apqca6tdpzp71 phv=3148286981 ex=1 rows=374 gets=1689 disk=0
+      0.81s L1289 2j2dhnzx112ht phv=1590356545 ex=1 rows=6528 gets=4012 disk=0
+      0.31s L1992 1gdrwj6a9ch5x phv=1752733835 ex=1 rows=18093 gets=2471 disk=0
+ASIS D40 #1 CALL 0.99 FETCH 2.22 TOTAL 3.21 83/c8e9dc5f
+      3.18s L2465 dkar91m7ud6qn phv=3348964558 ex=1 rows=83 gets=101005 disk=41941
+ASIS D40 #2 CALL 1.09 FETCH 1.16 TOTAL 2.25 83/c8e9dc5f
+      2.22s L2465 dkar91m7ud6qn phv=1186353823 ex=1 rows=83 gets=100899 disk=0
+ASIS D40B #1 CALL 0.96 FETCH 3.24 TOTAL 4.20 325/7a003537
+      4.17s L2465 dkar91m7ud6qn phv=646720590 ex=1 rows=325 gets=229812 disk=699
+ASIS D40B #2 CALL 0.01 FETCH 2.94 TOTAL 2.95 325/7a003537
+      2.93s L2465 dkar91m7ud6qn phv=646720590 ex=1 rows=325 gets=228576 disk=0
+ASIS D81 #1 CALL 0.01 FETCH 0.06 TOTAL 0.07 0/1205cb4e
+      0.05s L2465 dkar91m7ud6qn phv=646720590 ex=1 rows=0 gets=8317 disk=0
+ASIS D81 #2 CALL 0.01 FETCH 0.04 TOTAL 0.05 0/1205cb4e
+ASIS S40 #1 CALL 0.25 FETCH 0.42 TOTAL 0.67 12090/1349c12a
+      0.49s L3627 a5zcnmqq2j527 phv=1114941152 ex=1 rows=12090 gets=27755 disk=1803
+ASIS S40 #2 CALL 0.24 FETCH 0.47 TOTAL 0.70 12090/faf9a7c9
+      0.52s L3627 a5zcnmqq2j527 phv=3217982575 ex=1 rows=12090 gets=41982 disk=0
+ASIS S81 #1 CALL 0.24 FETCH 0.15 TOTAL 0.38 1238/d36cd502
+      0.33s L3627 a5zcnmqq2j527 phv=3426758865 ex=1 rows=1238 gets=25958 disk=221
+ASIS S81 #2 CALL 0.01 FETCH 0.10 TOTAL 0.11 1238/d36cd502
+      0.06s L3627 a5zcnmqq2j527 phv=3426758865 ex=1 rows=1238 gets=25647 disk=0

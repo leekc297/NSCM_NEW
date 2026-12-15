@@ -95,7 +95,14 @@ const cl = require(path.join(dir, 'copilot-lm')); const vset = require(path.join
     const a2 = await tryAsk({}, { source: 'prompt' }, OVER);
     chk('⑤ VMU 사람 입력 + 상한 넘음 = 실행', a2.reached);
     const a3 = await tryAsk({ free: true }, { source: 'prompt' }, MEM);
-    chk('⑤ 사람 입력이라도 PC 메모리 부족 = 멈춤, 화면 끝 신호', !a3.reached && a3.r && a3.r.limited && a3.posts.some(m => m.type === 'claude' && m.state === 'end'));
+    // 2026-12-15 사용자 지시 '부하의 영향을 받아서 멈추는 것은 vmo 의 작업들. vma, vmu, vmw 등 사용자가 지시한 작업은 계속 진행', 'vma 는 ai 주간 사용량이 100%가 아니면 진행'
+    chk('⑤ VMA 사람 입력 + PC 메모리 부족 = 실행(안내 글, 끝 신호 없음)', a3.reached && a3.posts.some(m => m.role === 'meta' && /사용자가 지시한 작업이라 실행/.test(m.text)) && !a3.posts.some(m => m.type === 'claude' && m.state === 'end'), JSON.stringify(a3.posts));
+    const a3u = await tryAsk({}, { source: 'chain' }, MEM); chk('⑤ VMU 체인 단계 + PC 메모리 부족 = 실행', a3u.reached);
+    const a3w = await tryAsk({ headless: true }, { source: 'chain' }, MEM); chk('⑤ 창 없는 실행(VMW) + PC 메모리 부족 = 실행', a3w.reached, JSON.stringify(a3w.r));
+    const a3o = await tryAsk({ orch: true }, { source: 'prompt' }, MEM); chk('⑤ VMO + PC 메모리 부족 = 멈춤, 화면 끝 신호', !a3o.reached && a3o.r && a3o.r.limited && a3o.posts.some(m => m.type === 'claude' && m.state === 'end'));
+    const FULL = { stop: true, pct: 100, lim: 90, why: 'AI 주간 한도 100%(멈춤 기준 90%)' };
+    const a5 = await tryAsk({ free: true }, { source: 'prompt' }, FULL); chk('⑤ VMA 사람 입력 + AI 한도 100% = 멈춤, 화면 끝 신호', !a5.reached && a5.r && a5.r.limited && a5.posts.some(m => m.type === 'claude' && m.state === 'end' && m.by === 'limit'), JSON.stringify(a5.r));
+    const a6 = await tryAsk({ free: true }, { source: 'prompt' }, { stop: true, pct: 99, lim: 90, why: 'AI 주간 한도 99%(멈춤 기준 90%)' }); chk('⑤ VMA 사람 입력 + AI 한도 99% = 실행', a6.reached);
     chk('⑤ 실행 허용 = 끝 신호를 미리 보내지 않음(실행 칸은 실제 실행이 끝낼 때까지 유지)', !a1.posts.some(m => m.type === 'claude' && m.state === 'end'));
     for (const [nm, o, meta] of [['VMU 체인 단계', {}, { source: 'chain' }], ['VMA 메뉴', { free: true }, { source: 'menu' }], ['VMU 이어하기', {}, { source: 'resume' }], ['VMA 재로그인 재전송', { free: true }, { source: 'relogin' }]]) {
       const a = await tryAsk(o, meta, OVER); chk(`⑤ ${nm} + 상한 넘음 = 실행(12-08 '체인 단계, 메뉴 실행, 이어하기 - 실행')`, a.reached, JSON.stringify(a.r));
@@ -112,7 +119,7 @@ const cl = require(path.join(dir, 'copilot-lm')); const vset = require(path.join
   const wbs =fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
   // 2026-12-09 개선안 20261209160405_SELF: 선언 다음 줄 고정 대신 선언부터 Copilot 갈림(+200자) 범위에서 주석 2줄, humanIn, 상한 검사 2줄, Copilot 갈림 순서 검사
   const acr = require('./_src_range').fnBody(wbs, '  askClaudeCore(p, prompt, harness, hmeta = {}) {', 'this.copilotEligible(hmeta)', 200);
-  chk('④ askClaudeCore 상한 검사 다음 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore', acr !== '' && /\n    \/\/ [^\n]*\n    \/\/ [^\n]*\n    const humanIn = !this\.headless && !this\.orch;[^\n]*\n    if \(humanIn\) \{ let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    else \{ let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    if \(this\.copilotEligible\(hmeta\) && require\('\.\/copilot-lm'\)\.provider\(\) === 'copilot'\) return this\.askCopilotCore/.test(acr));
+  chk('④ askClaudeCore 상한 검사 다음 줄(12-07 AI 사용률 상한 검사, 12-08 사람 입력 예외 다음) = 설정 copilot 이면 askCopilotCore', acr !== '' && /\n    \/\/ [^\n]*\n    \/\/ [^\n]*\n    \/\/ 2026-12-15 [^\n]*\n    const humanIn = !this\.headless && !this\.orch;[^\n]*\n    let L = null; try \{ L = require\('\.\/ai-gate'\)\.check\(p\);[^\n]*\n    if \(L && L\.stop && L\.mem && !this\.orch\) \{[^\n]*\n    const full100 = [^\n]*\n    if \(humanIn && L && L\.stop && !full100\) \{[^\n]*\n    else if \(L && L\.stop\) \{[^\n]*limited: true[^\n]*\n    if \(this\.copilotEligible\(hmeta\) && require\('\.\/copilot-lm'\)\.provider\(\) === 'copilot'\) return this\.askCopilotCore/.test(acr));
   chk('④ 새 세션 = Copilot 앞 대화도 비움', /case 'newSession': wb\.claudeSession = null; wb\._cpHist = \[\];/.test(wbs));
   const pn = fs.readFileSync(path.join(dir, 'vm-settings-panel.js'), 'utf8');
   chk('④ 설정 화면 = AI 접속 묶음, Copilot 모델 목록 단추', /'입력', 'AI 접속'/.test(pn) && /id="cpList">Copilot 모델 목록/.test(pn) && /m\.type === 'cpModels'/.test(pn));

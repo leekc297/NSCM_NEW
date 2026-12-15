@@ -27,6 +27,17 @@ const ALLOWED_NOTICE_TAGS = new Set([
 ]);
 
 const ALLOWED_NOTICE_FORMATS = new Set(['p', 'h1', 'h2']);
+// 2026-09-16 관리자(notice-setup.util.ts)에 추가된 굵게/기울임/밑줄 토글용 커스텀 span 속성.
+//   이 미러에 누락돼 홈 팝업에서 해당 속성이 제거되어 스타일이 사라졌다(2026-12-14 사용자 신고).
+const ALLOWED_NOTICE_STYLE_ATTRIBUTES = new Set([
+  'data-notice-bold',
+  'data-notice-italic',
+  'data-notice-underline',
+]);
+const ALLOWED_NOTICE_STYLE_VALUES = new Set(['on', 'off']);
+// 글자 색상 — data-notice-color 는 엄격한 6자리 hex 만 허용하고 그 값으로 inline color 를 재조립한다.
+//   입력 style 은 신뢰하지 않고 계속 제거한다(정본 notice-setup.util.ts 와 동일해야 함).
+const NOTICE_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
 
 const isSafeLink = (href: string) => {
   try {
@@ -68,13 +79,35 @@ export const sanitizeNoticeHtml = (html?: string | null) => {
         tagName === 'span' &&
         attribute.name.toLowerCase() === 'data-notice-format' &&
         ALLOWED_NOTICE_FORMATS.has(attribute.value);
+      const isAllowedStyleAttribute =
+        tagName === 'span' &&
+        ALLOWED_NOTICE_STYLE_ATTRIBUTES.has(attribute.name.toLowerCase()) &&
+        ALLOWED_NOTICE_STYLE_VALUES.has(attribute.value);
+      const isAllowedColorAttribute =
+        tagName === 'span' &&
+        attribute.name.toLowerCase() === 'data-notice-color' &&
+        NOTICE_COLOR_PATTERN.test(attribute.value);
       const isAllowedImageAttribute =
         tagName === 'img' &&
         ['data-notice-image', 'alt'].includes(attribute.name.toLowerCase());
-      if (!isAllowedLinkAttribute && !isAllowedFormatAttribute && !isAllowedImageAttribute) {
+      if (
+        !isAllowedLinkAttribute &&
+        !isAllowedFormatAttribute &&
+        !isAllowedStyleAttribute &&
+        !isAllowedColorAttribute &&
+        !isAllowedImageAttribute
+      ) {
         element.removeAttribute(attribute.name);
       }
     });
+
+    // 검증된 data-notice-color 로 inline color 를 재조립한다(입력 style 은 위 루프에서 제거됨).
+    if (tagName === 'span') {
+      const color = element.getAttribute('data-notice-color');
+      if (color && NOTICE_COLOR_PATTERN.test(color)) {
+        (element as HTMLElement).style.color = color;
+      }
+    }
 
     if (tagName === 'a') {
       const href = element.getAttribute('href') ?? '';

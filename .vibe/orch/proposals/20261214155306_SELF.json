@@ -3,7 +3,7 @@
   "at": "2026-12-14T15:53:06+09:00",
   "ms": 1797231186341,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sqllog_calls 창 안 측정 날짜 고정 제거 열린 창에서 바로 실행 보고서 n절 미측정 행 채움 rn",
   "title": "sqllog_calls 창 안 측정을 날짜 고정 없이 열린 창에서 바로 실행하고 보고서 4절 미측정 2행 채움",
   "evidence": "03_in_window_run.ps1:4 시각 2026-12-10 15:05:00 고정, 대기 프로세스는 12-10 07:18:35 권한 거절로 뜨지 않음. 03_out_in_a~d.txt 없음. 보고서 49, 50행 미측정. 2026-12-14 15:52:04 SUNDAY_WINDOW 열림, 평일 창은 매일 KST 15:00~19:00(화~토) 열림. SCM_COM_SQL_LOG 최대 LOG_SEQ 7531694. 측정 4회는 조회만 실행함. 12-10 창 밖 2회 경과 14.7초, 22.2초 (반영 실패한 20261210071947_SELF 를 고친 안 · 원인 안이 측정일을 2026-12-10 15:00~19:00 로 고정했고 그날 측정이 실행되지 않음. .vibe/logs/2026-12-10T07-16-29_20261203095653SELF_claude_orch.log 133~135행: 15:05 까지 기다리는 Start-Process 가 'launches a nested PowerShell process which cannot be validated' 로 거절됨(2026-12-10 07:18:35 KST). 03_in_window_run.ps1:4 의 시각이 지나 지금 실행하면 바로 측정함. 검증 기대값도 WEDNESDAY_WINDOW 로 고정돼 2026-12-14 15:49 반영에서 SUNDAY_WINDOW 가 열려 있는데도 측정하지 않음. 2026-12-14 15:52:04 DB 조회: CURRENT_OPEN_WINDOW = SUNDAY_WINDOW(2026-12-13 06:00 PST8PDT 시작, 20시간, KST 12-14 19:00 까지), 자동 작업 ORA$AT_OS_OPT_SY_386 실행 중)",
@@ -30,6 +30,55 @@
       "at": "2026-12-14 15:53:06",
       "by": "VMO",
       "what": "추가 항목 1건 포함됨(반영 실패한 20261210071947_SELF 에서): sqllog_calls 창 안 측정을 2026-12-17(목) 15:05 로 다시 잡고 보고서 4절 미측정 행 채움"
+    },
+    {
+      "at": "2026-12-14T16:16:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T16:17:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8996, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:14:30), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1616"
+    },
+    {
+      "at": "2026-12-14T16:17:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T16:21:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14T16:21:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-14 16:17:45 반영 전 → 16:21:29 반영 뒤. 시각 고정 1건 → 0건, need-window 0건 → 3건, 03_out_in 파일 0개 → 4개(열린 창 SUNDAY_WINDOW), 보고서 미측정 행 2건 → 0건, 다시 읽기 행 0건 → 2건, doc_style 위반 0 → 0. 창 없음 시험 출력 'exit 3 big query 0' · 변경 14개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, _artifacts/_diagnostics/SSP0060_PERF_20261214C/20_cold.py, _artifacts/_diagnostics/SSP0060_PERF_20261214C/21_ash.py, _artifacts/_diagnostics/SSP0060_PERF_20261214C/22_owms.py",
+      "log": ".vibe\\logs\\2026-12-14T16-17-32_20261214155306SELF_claude_orch.log",
+      "sec": 253,
+      "costUsd": 0.8599394,
+      "files": [
+        "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_done.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_a.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_b.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_c.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_d.txt",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214C/20_cold.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214C/21_ash.py",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214C/22_owms.py"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:24:53+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
     }
   ],
   "newFiles": [
@@ -46,5 +95,76 @@
   "changeKind": "request",
   "repairOf": "20261210071947_SELF",
   "repairRoot": "20261210071947_SELF",
-  "repairDepth": 1
+  "repairDepth": 1,
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797232609228,
+  "autoFp": "704654c3a6",
+  "applyStartMs": 1797232652657,
+  "aiEndMs": 1797232905415,
+  "verifyJudge": {
+    "at": "2026-12-14T16:21:48+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self1616",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797232908253,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep '2026-12-10 15:05:00' 03_in_window_run.ps1: 반영 전 1건(4행) → 반영 뒤 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "Grep 'need-window' 01_cold_read_outside.py: 반영 전 0건 → 반영 뒤 3건(2, 3, 31행). 가짜 접속으로 열린 창 없음 상태를 시험: 'exit 3 big query 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "03_out_in_a~d.txt 반영 전 0개 → 반영 뒤 4개. 4개 파일 첫 줄 '열린 창 SUNDAY_WINDOW→SUNDAY_WINDOW', 둘째 줄 경과 48.4초, 31.9초, 23.8초, 44.9초"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "보고서 718[05]000 미측정 행 반영 전 2건 → 반영 뒤 0건. 71(70|75)000 창 안 행 반영 전 0건 → 반영 뒤 2건(51, 52행)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py: 반영 전 '문장 34 | 위반 0' → 반영 뒤 '문장 40 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+      "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_a.txt",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_b.txt",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_c.txt",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_d.txt",
+      "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_done.txt"
+    ],
+    "verify_result": "2026-12-14 16:17:45 반영 전 → 16:21:29 반영 뒤. 시각 고정 1건 → 0건, need-window 0건 → 3건, 03_out_in 파일 0개 → 4개(열린 창 SUNDAY_WINDOW), 보고서 미측정 행 2건 → 0건, 다시 읽기 행 0건 → 2건, doc_style 위반 0 → 0. 창 없음 시험 출력 'exit 3 big query 0'",
+    "note": "pwsh -File 03_in_window_run.ps1 은 'Command spawns a nested PowerShell process which cannot be validated' 로 거절되어 개선안 3)의 대체 방법(python 4회 직접 실행)을 씀. ps1 은 실행하지 않았고 구문 확인 명령도 승인 대상이라 구문, 동작은 미확인. 03_in_window_done.txt 는 ps1 이 만든 것이 아니라 직접 적은 것이며 파일 안에 그 사실을 적음. ps1 에 출력 글자 깨짐을 막는 UTF-8 설정 2줄을 더함. 보고서에는 12-14 창 밖 값이 없어 날짜 차이를 빼지 못함을 적음. DB 는 조회만 실행함",
+    "followups": []
+  },
+  "snap": "prop_20261214155306_SELF",
+  "earlyClosed": "2026-12-14T16:21:48+09:00"
 }

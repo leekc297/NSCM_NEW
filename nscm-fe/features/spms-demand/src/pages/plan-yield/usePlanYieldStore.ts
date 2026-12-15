@@ -5,22 +5,23 @@ import { createPersistedStoreWithTab, useSessionStore } from '@shared/stores';
 
 import type { SelectedBuild } from '../../components/sample-status-tree';
 
-import { MENU_ID, SHEETS } from './plan-yield.constants';
+import { MENU_ID, SHEETS, type YIELD_FILE_COLUMN_SHEET } from './plan-yield.constants';
 import type { SelectedOperationGroup } from './plan-yield.types';
 import { isSameOperationGroup } from './utils/plan-yield.payload';
 
 // SP filter payload — useTabProcQuery enabled 가드 (store 보관 참조만 전달 — 인라인 객체 금지).
-//   이 화면은 SearchArea 가 없다 — Tree 빌드 No. 선택이 process/build 필터를(요청법인 패널은 build 의
-//   2번째 커서), 요청법인 패널의 **구분(공정 그룹)** 선택이 yield 필터를 확정한다. 조회 결과 data 는 store 에 저장하지
-//   않는다 (SSOT — 쿼리 캐시).
+//   이 화면은 SearchArea 가 없다 — Tree 빌드 No. 선택이 process/build/plant 필터를(process·build = PKG_SDM2010 공용 SP,
+//   plant = 요청법인 패널 전용 SP — 2026-09-08), 요청법인 패널의 **구분(공정 그룹)** 선택이 yield 필터를 확정한다.
+//   조회 결과 data 는 store 에 저장하지 않는다 (SSOT — 쿼리 캐시).
 type FiltersBySheet = {
   [SHEETS.TREE]?: ProcRequest<MENU_ID, SHEETS.TREE>;
   [SHEETS.PROCESS]?: ProcRequest<MENU_ID, SHEETS.PROCESS>;
   [SHEETS.BUILD]?: ProcRequest<MENU_ID, SHEETS.BUILD>;
+  [SHEETS.PLANT]?: ProcRequest<MENU_ID, SHEETS.PLANT>;
   [SHEETS.YIELD]?: ProcRequest<MENU_ID, SHEETS.YIELD>;
 };
 
-type ColumnSheetName = SHEETS.PLANT | SHEETS.YIELD;
+type ColumnSheetName = SHEETS.PLANT | SHEETS.YIELD | typeof YIELD_FILE_COLUMN_SHEET;
 
 interface State {
   filters: FiltersBySheet;
@@ -40,6 +41,8 @@ interface Action {
   setTreeFilter: () => void;
   /** Tree 빌드 No. 선택 — process/build 필터 확정 + 구분 선택·yield 필터 해제 */
   selectBuild: (selected: SelectedBuild) => void;
+  /** Tree 프로젝트 노드 클릭 — 선택 해제 (Tree 필터만 남기고 우측 전부 미조회 = 초기 상태) */
+  clearBuild: () => void;
   /** 요청법인 패널 구분 선택 — yield 필터 확정 (동일 값이면 set 건너뜀 — 고빈도 selectionChanged 가드) */
   selectOperation: (group: SelectedOperationGroup | null) => void;
   /** 선택 빌드 기준 재조회 — 필터 참조 교체로 invalidate (yield 는 구분 선택 유지 시 함께) */
@@ -60,7 +63,7 @@ const initState: State = {
 
 const sesDivisionId = () => useSessionStore.getState().session.div ?? '';
 
-// 선택 빌드 기준 필터 2종 — selectBuild/refreshSelected 공용 (항상 새 참조 = 쿼리 invalidate)
+// 선택 빌드 기준 필터 3종(process/build/plant) — selectBuild/refreshSelected 공용 (항상 새 참조 = 쿼리 invalidate)
 const buildSelectedFilters = (selected: SelectedBuild) => {
   const base = {
     dpjtCode: selected.dpjtCode,
@@ -70,12 +73,13 @@ const buildSelectedFilters = (selected: SelectedBuild) => {
   return {
     [SHEETS.PROCESS]: { ...base },
     [SHEETS.BUILD]: { ...base },
+    [SHEETS.PLANT]: { ...base },
   };
 };
 
 // ⭐ 조회 단위 = 구분(공정 그룹). 법인·공정으로 좁히지 않는다 — 그 구분에 속한 전 공정의 행이 와야 한다.
-//   ⚠ SP 변경 필요 (2026-09-04): P_SDM2020_GET_PJT_YIELD 에서 P_PLANT_ID/P_OPERATION_ID 조건을 빼고
-//   (P_OPERATION_GROUP + P_MGMT_TYPE) 로만 좁혀 그룹 전 공정을 반환해야 한다.
+//   SP 반영 (2026-09-04, sdm2020/SDM2020_PKG.txt): P_SDM2020_GET_PJT_YIELD 가 P_PLANT_ID/P_OPERATION_ID 를
+//   받지 않고 (P_OPERATION_GROUP + P_MGMT_TYPE) 로 그룹 전 공정을 펼쳐 반환한다. DB 반영 + PROC_M 갱신 필요.
 const buildYieldFilter = (
   selected: SelectedBuild,
   group: SelectedOperationGroup
@@ -104,6 +108,13 @@ export const usePlanYieldStore = createPersistedStoreWithTab<State & Action>(
           [SHEETS.TREE]: state.filters[SHEETS.TREE],
           ...buildSelectedFilters(selected),
         };
+      });
+    },
+    clearBuild: () => {
+      set(state => {
+        state.selected = null;
+        state.selectedOperation = null;
+        state.filters = { [SHEETS.TREE]: state.filters[SHEETS.TREE] };
       });
     },
     selectOperation: group => {

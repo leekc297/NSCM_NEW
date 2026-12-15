@@ -125,6 +125,10 @@ export const MSG = {
   DUPLICATE_NEW: 'MSG00428', // There are duplicate entries among the newly entered data.(AS-IS MSG00260)
   ALREADY_REGISTERED: 'MSG01271', // Production plan for this model is already registered. 뒤에 {0} 이 붙는다(AS-IS MSG00295)
   SAVED_COUNT: 'MSG00672', // {0} data saved.(AS-IS MSG00004 는 TO-BE "No changes to save." 로 다름)
+  // RTF Execution(TO-BE 신규, AS-IS 없음 — 사용자 지시 2026-12-09)
+  CONFIRM_EXECUTE: 'MSG00033', // Would you like to proceed?
+  RTF_EXECUTE_COMPLETED: 'MSG01508', // RTF 실행이 완료되었습니다.
+  RTF_EXECUTE_FAILED: 'MSG01509', // RTF 실행이 실패하였습니다.
 } as const;
 
 // 저장(P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY) 값 범위(design 03 §4.3)
@@ -174,4 +178,6 @@ export const LBL = {
 //   LBL01028(KO='신규')을 쓰지 않는다. `_` 접두 미등록 키라 항상 defaultValue 'New' 로 뜬다.
 export const SCREEN_TEXT = {
   NEW: '_shipmentPlanFg.new',
+  // RTF Execution 버튼 캡션 — 등록 LBL 없음(AS-IS 에 없는 TO-BE 신규 버튼). defaultValue 로 표시.
+  RTF_EXECUTION: '_shipmentPlanFg.rtfExecution',
 } as const;

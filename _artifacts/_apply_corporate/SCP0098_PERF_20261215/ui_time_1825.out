@@ -1,0 +1,6 @@
+login 200
+url http://127.0.0.1:5173/view/home
+url2 http://127.0.0.1:5173/view/SCP0098
+{"run":1,"click_to_resp":2.371,"click_to_drawn":2.7,"after_resp_draw":0.329,"visibleRows":31,"rowsBefore":0,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.093,"sec":2.278,"bytes":346659,"body":"{\"todayYyyymmdd\":\"20261215\",\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271231\",\"divisionId\":\"40\",\"plantId\":\"\",\"lineId\":\"\",\"operationId\":\"\",\"modelId\":\"\",\"itemId\":\"\",\"nickName\":\"\",\"bucket\":\"M\",\"userId\":\"minyonglee1\",\"debugMode\":\"F\"}"}]}
+{"run":2,"click_to_resp":2.57,"click_to_drawn":2.79,"after_resp_draw":0.22,"visibleRows":31,"rowsBefore":36,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.064,"sec":2.203,"bytes":346659},{"url":"SCP0098/main/SEARCH/call-proc","start":0.064,"sec":2.506,"bytes":346683}]}
+{"run":3,"click_to_resp":2.571,"click_to_drawn":2.755,"after_resp_draw":0.184,"visibleRows":31,"rowsBefore":36,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.059,"sec":2.338,"bytes":346683},{"url":"SCP0098/main/SEARCH/call-proc","start":0.059,"sec":2.466,"bytes":346675}]}

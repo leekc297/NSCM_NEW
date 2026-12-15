@@ -19,3 +19,14 @@ export type Tab1Row = ResponseData<MENU_ID, SHEETS.TAB1, RESPONSE_SET.DATA>;
 export type Tab2Row = ResponseData<MENU_ID, SHEETS.TAB2, RESPONSE_SET.DATA>;
 
 export type ValidationResult = { ok: true } | { ok: false; msgId: string; detail?: string };
+
+// 권한관리 팝업 — 선택한 조직 노드 소속 사용자 목록 1행("UI컬럼 및 Measure정의" D=POP1_GRID1).
+export interface PopupUserRow {
+  USER_ID: string;
+  USER_NAME: string;
+  JOB_CODE: string;
+  JOB_NAME: string;
+  DEPT_ID: string;
+  DEPT_NAME: string;
+  [key: string]: WijmoPrimitive;
+}

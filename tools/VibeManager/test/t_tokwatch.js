@@ -38,6 +38,16 @@ try {
   chk('T5 중간 캐시 끊김 5번(기준 낮추면 경고)', r.info.cacheBreaks === 5 && T.scan({ root, home, now, tokCacheBreakWarn: 5 }).items.find(x => x.key === 'S17|T5').level === 'warn');
   chk('종류별 합계', r.info.byKind['vmo-apply'] && r.info.byKind['vmo-apply'].sessions === 8);
   chk('같은 파일 크기, 시각이면 다시 읽지 않음(memo)', T._memo.size >= 9);
+  // 2026-12-14 안 20261212120851_INC: 반영 안 id = [개선안] 본문의 id. 앞에 먼저 반영된 안 목록이 있어도 그 id 를 쓰지 않음(별도 임시 홈)
+  { const prior = '20261204233547_SELF'; const withList = id => `${HEAD}이번 일은 사용자가 승인한 개선안 반영이다.\n- 앞선 반영 ${prior}: 바뀐 파일 a.js\n\n[개선안]\n${JSON.stringify({ id, title: `[개선안] 본문에서 읽음. 앞선 안 ${prior}`, targets: ['a.js'] }, null, 2)}\n\n[반영 전부터 어긋난 항목]\nS2 t_x.js 실패`;
+    const t1 = ids => { const h = fs.mkdtempSync(path.join(os.tmpdir(), 'twp-')); try { ids.forEach((id, k) => W(path.join(h, '.claude', 'projects', key, `p${k}.jsonl`), [u(withList(id), { sessionId: `p${k}` }), a([], 100, { sessionId: `p${k}` })].join('\n') + '\n')); const x = T.scan({ root, home: h, now }); return { n: x.info.sessions, keys: x.items.filter(y => y.key.startsWith('S17|T1')).map(y => y.key) }; } finally { fs.rmSync(h, { recursive: true, force: true }); } };
+    const d = t1([0, 1, 2, 3, 4, 5].map(k => `2026120500210${k}_SELF`)); chk('T1: 앞선 안 목록이 같고 [개선안] id 가 다른 6개 세션 = 0건', d.n === 6 && d.keys.length === 0, JSON.stringify(d));
+    const s = t1(Array(5).fill('20261205054334_SELF')); chk('T1: 앞선 안 목록이 있고 [개선안] id 가 같은 5개 세션 = 그 id 로 1건', s.n === 5 && s.keys.join() === 'S17|T1|20261205054334_SELF', JSON.stringify(s));
+    // 안 20261213023714_INC: 앞선 안 목록의 다른 줄 모양 '- <id> <제목>'(세션 c291cd68 표본)
+    const titled = `${HEAD}이번 일은 사용자가 승인한 개선안 반영이다.\n- ${prior} 앞선 안 제목\n\n[개선안]\n{\n  "id": "20261210192343_SELF",\n  "title": "x"\n}`;
+    chk('propOf: 앞에 - <id> <제목> 줄이 있어도 [개선안] 본문 id', T.propOf(titled) === '20261210192343_SELF', T.propOf(titled));
+    const old = `${HEAD}이번 일은 반영 실패 진단이다.\n대상 안 20261204230921_SELF, 앞선 안 ${prior}`;
+    chk('propOf: [개선안] 이 없거나 그 뒤에 id 가 없으면 이번 일 뒤 첫 id', T.propOf(old) === '20261204230921_SELF' && T.propOf(`${old}\n[개선안]\n{ "title": "x" }`) === '20261204230921_SELF' && T.propOf(`[개선안]\n{ "id": "${prior}" }`) === ''); }
   // 2026-12-10 안 20261209044302_INC: T4 = 입력 전체 일치, 편집 뒤 명령 키 지움(세션 폴더 밖 파일로 summarize 만 부름)
   { const one = (n, lines) => { const f = path.join(root, 'same_' + n + '.jsonl'); W(f, lines.join('\n') + '\n'); return T.summarize(f, T.DEF); };
     const c1 = 'node tools/x.js ' + 'a'.repeat(80) + ' --one'; const c2 = 'node tools/x.js ' + 'a'.repeat(80) + ' --two';

@@ -30,6 +30,9 @@ const ALLOWED_NOTICE_STYLE_ATTRIBUTES = new Set([
   'data-notice-underline',
 ]);
 const ALLOWED_NOTICE_STYLE_VALUES = new Set(['on', 'off']);
+// 글자 색상 — data-notice-color 는 엄격한 6자리 hex 만 허용하고, 그 값으로 inline color 를 재조립한다.
+//   입력 style 속성은 신뢰하지 않고 계속 제거한다(CSS 주입 차단, img src 재조립과 동일한 패턴).
+const NOTICE_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
 const NOTICE_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 const isSafeLink = (href: string) => {
@@ -121,6 +124,10 @@ export const sanitizeNoticeHtml = (html?: string | null) => {
         tagName === 'span' &&
         ALLOWED_NOTICE_STYLE_ATTRIBUTES.has(attribute.name.toLowerCase()) &&
         ALLOWED_NOTICE_STYLE_VALUES.has(attribute.value);
+      const isAllowedColorAttribute =
+        tagName === 'span' &&
+        attribute.name.toLowerCase() === 'data-notice-color' &&
+        NOTICE_COLOR_PATTERN.test(attribute.value);
       const isAllowedImageAttribute =
         tagName === 'img' &&
         ['data-notice-image', 'alt'].includes(attribute.name.toLowerCase());
@@ -128,11 +135,20 @@ export const sanitizeNoticeHtml = (html?: string | null) => {
         !isAllowedLinkAttribute &&
         !isAllowedFormatAttribute &&
         !isAllowedStyleAttribute &&
+        !isAllowedColorAttribute &&
         !isAllowedImageAttribute
       ) {
         element.removeAttribute(attribute.name);
       }
     });
+
+    // 검증된 data-notice-color 로 inline color 를 재조립한다(입력 style 은 위 루프에서 제거됨).
+    if (tagName === 'span') {
+      const color = element.getAttribute('data-notice-color');
+      if (color && NOTICE_COLOR_PATTERN.test(color)) {
+        (element as HTMLElement).style.color = color;
+      }
+    }
 
     if (tagName === 'a') {
       const href = element.getAttribute('href') ?? '';

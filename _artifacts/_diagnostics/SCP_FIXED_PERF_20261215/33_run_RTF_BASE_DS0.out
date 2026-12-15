@@ -1,0 +1,19 @@
+14:33:20 proc=ZT_RTFS_FIXED_PERF oid=195153 args={'P_DIVISION_ID': '81', 'P_PLAN_START_YYYYMMDD': '20261116', 'P_PLAN_TYPE': 'FN', 'P_SEQ': 3} ds0=True module=PERF_RTF_BASE_DS0
+14:35:29 elapsed=129.5 out={'O_RESULT_CODE': 'S', 'O_ERR_MESSAGE': None} gets=53741193 tempwrites=0
+14:35:30   stmt sec=29.79 sql=8tx0ch3txru45 plan=2184151844 line=1309 gets=13189688 rows=81567
+14:35:30   stmt sec=29.73 sql=7ju0jrtygs8qb plan=2184151844 line=1299 gets=13165530 rows=81567
+14:35:30   stmt sec=1.69 sql=8tp157q9t0dfn plan=1117097243 line=1116 gets=322637 rows=163134
+14:35:30   stmt sec=1.56 sql=am7dpvz6shhg4 plan=275388851 line=1213 gets=325738 rows=163134
+14:35:30   stmt sec=1.55 sql=830hamftaz1h2 plan=1779227217 line=1182 gets=321867 rows=163134
+14:35:30   stmt sec=0.91 sql=6q7c0m8gk0rmg plan=909602025 line=1260 gets=293286 rows=1341
+14:35:30   stmt sec=0.7 sql=7sucxvbyxkf8r plan=1746197017 line=1168 gets=164649 rows=163134
+14:35:30   stmt sec=0.69 sql=77fr32nnpu1hh plan=2258836455 line=1167 gets=162350 rows=162975
+14:35:30   stmt sec=0.69 sql=3pstvhy0g7bg3 plan=1624492347 line=1115 gets=159517 rows=162975
+14:35:30   stmt sec=0.67 sql=1101cxw8gw7sb plan=3293692622 line=1181 gets=163489 rows=162975
+14:35:30   stmt sec=0.61 sql=9427yt1xrq80p plan=2462570504 line=1212 gets=170787 rows=162975
+14:35:30   stmt sec=0.54 sql=ata6ghhq3b197 plan=155695794 line=1247 gets=163973 rows=3616
+14:35:30   stmt sec=0.03 sql=d1zxfk2b303ju plan=3562838826 line=1106 gets=2052 rows=513
+14:35:30   stmt sec=0.0 sql=axxwwm7m6wz3r plan=1490009690 line=269 gets=16 rows=1
+14:35:33 final rows,hash,qtysum=(1272355, 2731736673530625, 2703540088.2879176)
+14:36:09 rollback done
+14:36:09 saved _artifacts/_diagnostics/SCP_FIXED_PERF_20261215\run_RTF_BASE_DS0.json

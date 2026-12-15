@@ -255,7 +255,10 @@ try {
   render(items(20)); box.scrollTop = 200; render(items(20)); chk('workbench R303: 다시 그려도 스크롤 위치 유지', top === 200, top);
   render(items(6)); chk('workbench R303: 건수가 줄면 끝 위치', top === 62, top); // 머리 줄과 행 7개 182 - 보이는 높이 120
   chk('workbench R303: 머리 줄에 건수', box.kids[0].className === 'pqh' && box.kids[0].textContent === '대기 (6)', box.kids[0].textContent);
-  const r = box.kids[3].kids; r[2].onclick(); r[3].onclick(); chk('workbench R303: 바로 보내기, 삭제 단추 동작 유지', JSON.stringify(sent) === JSON.stringify([{ type: 'pq:now', qid: 'q2' }, { type: 'pq:del', qid: 'q2' }]), JSON.stringify(sent));
+  const r0 = box.kids[3].kids; const byCls = c => r0.find(k => k.className === c); // 2026-12-15 대기 시간 칸(pqw)이 글과 단추 사이에 들어가 단추를 이름으로 찾음
+  chk('workbench 12-15: 대기 줄 = 번호, 글, 대기 시간, 지금 보내기, 삭제 순서', r0.map(k => k.className).join() === 'pqn,pqt,pqw,pqb,pqx', r0.map(k => k.className).join());
+  render([{ qid: 'w1', text: 'x', at: Date.now() - 75000 }]); const wq = box.kids[1].kids.find(k => k.className === 'pqw'); chk('workbench 12-15: 넣은 시각 at 를 받아 둠(대기 N분 N초는 0.5초마다 갱신)', wq && wq.pqAt > 0, wq && wq.pqAt);
+  render(items(6)); const r = [null, null, byCls('pqb'), byCls('pqx')]; r[2].onclick(); r[3].onclick(); chk('workbench R303: 바로 보내기, 삭제 단추 동작 유지', JSON.stringify(sent) === JSON.stringify([{ type: 'pq:now', qid: 'q2' }, { type: 'pq:del', qid: 'q2' }]), JSON.stringify(sent));
   render([]); chk('workbench R303: 대기 0건이면 빈 칸', box.kids.length === 0);
 } catch (e) { chk('workbench R303 검사', false, e.message); }
 // 2026-12-02 개선안 20261130173535_SELF(사용자 지시 R312): 프로세스와 AI 응답이 없어도 진행 중 체인이 있으면 상단 실행 표시와 중지 단추가 켜짐

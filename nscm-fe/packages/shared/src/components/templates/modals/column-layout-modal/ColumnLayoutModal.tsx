@@ -61,8 +61,8 @@ type DualRow = {
   [key: string]: string | number;
 };
 
-// MEASURE·MEASURE_NAME은 안보이게 처리
-const HIDDEN_FROM_LIST = new Set(['MEASURE', 'MEASURE_NAME']);
+// MEASURE·MEASURE_NAME·MEASURE_LABEL은 안보이게 처리
+const HIDDEN_FROM_LIST = new Set(['MEASURE', 'MEASURE_NAME', 'MEASURE_LABEL']);
 
 // 팝업이 쓰는 두 메타 쿼리의 캐시 정책 — 전역 기본값(staleTime:Infinity, 영속)을 끈다.
 //   staleTime:0 = 팝업이 열려 쿼리가 enabled 되는 순간 항상 재조회.
@@ -131,7 +131,7 @@ export const ColumnLayoutModal = ({
   // 다국어(SCM_ADM_MSG_M) — MSG01028~MSG01031. fallback 은 코드 미로드 시에만 노출.
   const { t } = useTranslation();
 
-  // 목록에서 감출 컬럼 = 공용 고정(MEASURE·MEASURE_NAME) + 화면 전용(hiddenColumns). 둘 다 같은 규칙으로
+  // 목록에서 감출 컬럼 = 공용 고정(MEASURE·MEASURE_NAME·MEASURE_LABEL) + 화면 전용(hiddenColumns). 둘 다 같은 규칙으로
   //   다룬다: 좌/우 목록에서 빼고(아래 leftItems/rightItems), 저장 시 USER_FLAG='Y' 로 고정해
   //   그리드에는 유지(buildSavePayload). AS-IS Height=0 숨김의 TO-BE 대응.
   const hiddenFromList = useMemo(

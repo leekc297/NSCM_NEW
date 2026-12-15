@@ -1,152 +1,4 @@
 {
-  "S8.checklistRun | $ <path> <path> <ID> --asis <ID>": [
-    {
-      "ms": 1795102426091,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795103300642,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795103309771,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795103313944,
-      "screen": "SCP0005"
-    }
-  ],
-  "S8.checklistRun | [FAIL] TO-BE 화면 소스·인덱스 — nscm-fe 에서 <ID> 를 쓰는 화면 폴더를 찾지 못함 — TO-BE 화면 미개발이면 CheckList 대상 아님": [
-    {
-      "ms": 1795102461084,
-      "screen": "SCP0014"
-    },
-    {
-      "ms": 1795103300688,
-      "screen": "SCP0014"
-    },
-    {
-      "ms": 1795103309808,
-      "screen": "SCP0014"
-    },
-    {
-      "ms": 1795103314280,
-      "screen": "SCP0014"
-    }
-  ],
-  "S8.checklistRun | [FAIL] Playwright exit code N - log tail:": [
-    {
-      "ms": 1795103254225,
-      "screen": "SSP0005"
-    },
-    {
-      "ms": 1795103254376,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795103300711,
-      "screen": "SSP0005"
-    },
-    {
-      "ms": 1795103300755,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795103309832,
-      "screen": "SSP0005"
-    },
-    {
-      "ms": 1795103309866,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795103314480,
-      "screen": "SSP0005"
-    },
-    {
-      "ms": 1795103314836,
-      "screen": "SCP0005"
-    },
-    {
-      "ms": 1795115707424,
-      "screen": "SCP0028"
-    },
-    {
-      "ms": 1795119254629,
-      "screen": "SSP0005"
-    },
-    {
-      "ms": 1795119254795,
-      "screen": "SCP0005"
-    }
-  ],
-  "S8.checklistRun | [FAIL] <path> SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N": [
-    {
-      "ms": 1795115708282,
-      "screen": "SSP0014"
-    }
-  ],
-  "⬆️ Source Backup 3/3 push | send-pack: unexpected disconnect while reading sideband packet": [
-    {
-      "ms": 1795400688226,
-      "screen": "",
-      "key": "1795400688215|25624"
-    }
-  ],
-  "S8.checklistRun | [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python <path>": [
-    {
-      "ms": 1795544765254,
-      "screen": "SCP0005",
-      "key": "SCP0005_1795544667372|1"
-    },
-    {
-      "ms": 1796042658446,
-      "screen": "SCP0005",
-      "key": "SCP0005_1796042623786|1"
-    },
-    {
-      "ms": 1796043169305,
-      "screen": "SCP0005",
-      "key": "SCP0005_1796043115309|1"
-    }
-  ],
-  "UD.prep | [FAIL] <ID> UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행": [
-    {
-      "ms": 1796009842439,
-      "screen": "DMF0022",
-      "key": "DMF0022_1796009841815|1"
-    },
-    {
-      "ms": 1796014334283,
-      "screen": "DMF0051",
-      "key": "DMF0051_1796014333659|1"
-    },
-    {
-      "ms": 1796014456497,
-      "screen": "DMF0052",
-      "key": "DMF0052_1796014455480|1"
-    }
-  ],
-  "UD.prep | [FAIL] DMFN_N UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행": [
-    {
-      "ms": 1796012310932,
-      "screen": "DMF0043_02",
-      "key": "DMF0043_02_1796012310413|1"
-    }
-  ],
-  "S8.checklistRun | [FAIL] smoke 결과(<path> · 없으면 공용) — 실행 실패 — smoke 근거 규칙(GN·KN·SCN·KN·KN·IN)을 측정할 수 없어 검증을 중단한다 · rc=N · Ns · s/cjs/loader:N:N) at Module._load (node:internal/modules/cjs/loader:N:N) at wrapModuleLoad (": [
-    {
-      "ms": 1796075925346,
-      "screen": "SSP0005",
-      "key": "SSP0005_1796075851121|1"
-    },
-    {
-      "ms": 1796076072390,
-      "screen": "SCP0028",
-      "key": "SCP0028_1796075851068|1"
-    }
-  ],
   "S8.unverifiedGate | [ERROR] 미검증 해소 전: 열린 행 N — 행마다 시도 횟수와 닫는 방법": [
     {
       "ms": 1796152849508,
@@ -159,6 +11,18 @@
       "ms": 1796187749923,
       "screen": "SSP0046",
       "key": "SSP0046_1796187535792|1"
+    }
+  ],
+  "⬇️🔀 Source Download & Merge 미리보기 | ⬇️ git fetch http<path> (계정 gyucheolleeN) …": [
+    {
+      "ms": 1797308301168,
+      "screen": "",
+      "key": "1797308301148|80656"
+    },
+    {
+      "ms": 1797308613015,
+      "screen": "",
+      "key": "1797308612998|80656"
     }
   ]
 }

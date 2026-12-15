@@ -3,7 +3,7 @@
   "at": "2026-12-09T19:49:54+09:00",
   "ms": 1796813394693,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 에서 뺀 반영할 수 없는 안을 batch job 실행 단계 확인 완료 재진단으로 보냄",
   "title": "U21 에서 뺀 반영할 수 없는 안을 BATCH JOB 실행 단계, 확인 완료, 재진단으로 보냄",
   "evidence": "원장 20261204035043_VISION before_after · 실제 기록 12-03 07:24 뒤 제외 6건(20261202163134_SELF 권한 막힘 3, 20261203024544_SELF, 20261203020147_SELF, 20261201182200_SELF)",
@@ -106,7 +106,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T19:36:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T19:36:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9023, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 19:35:17), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1936"
+    },
+    {
+      "at": "2026-12-14T19:36:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T19:54:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9029, FAIL 2), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T19:54:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-14 19:38~19:51 실행(반영 전 → 반영 뒤). 원장 실측: 12-10 03시 뒤 '변경 없음' 반영 실패 17건, 진단 합계 942초(반영 뒤 실가동 값은 미측정). t_orch_wave.js: 시험 추가 전 ALL PASS, 시험 추가 뒤 코드 수정 전 '확인 완료' ①②③ FAIL → 수정 뒤 FAIL 0건. run_all.js: 반영 전 게이트 기록 307/308 PASS 9023 FAIL 2 → 'SOME FAIL 파일 307/308 PASS 9029 FAIL 2 164.5s', 실패 파일은 t_pa · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-14T19-36-22_20261209194954SELF_claude_orch.log",
+      "sec": 937,
+      "costUsd": 2.8611183999999996,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_followups_failed.js",
+        "tools/VibeManager/test/t_orch_wave.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T20:07:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T20:06:43+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204121911_INC",
@@ -200,5 +240,56 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "앞 차례 대기: 20261211184855_SELF(다시 세운 20261212204450_SELF)"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797244558809,
+  "autoFp": "c52ba6923a",
+  "applyStartMs": 1797244582200,
+  "aiEndMs": 1797245518873,
+  "verifyJudge": {
+    "at": "2026-12-14T19:52:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9029, FAIL 2), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261214_self1936",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797245682841,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "verify 에 명령이 없어 t_orch_wave.js 에 '확인 완료' 시험 6건을 더해 잼. node tools/VibeManager/test/t_orch_wave.js tools/VibeManager: 코드 수정 전 ①②③ FAIL, ④⑤⑥ PASS, SOME FAIL → 수정 뒤 6건 PASS, FAIL 0건. 실행 단계 경로는 t_orch_batch.js 'PASS runStage 안 1건 = 실행 항목 1건 생성', 재진단 앞 준비 확인은 t_orch_usercheck_u21_cause.js 의 20261204031256_SELF(실행 작업), 20261202163134_SELF(권한 막힘) 'PASS 반영 시작 안 함' 으로 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_wave.js",
+      "tools/VibeManager/test/t_followups_failed.js"
+    ],
+    "verify_result": "2026-12-14 19:38~19:51 실행(반영 전 → 반영 뒤). 원장 실측: 12-10 03시 뒤 '변경 없음' 반영 실패 17건, 진단 합계 942초(반영 뒤 실가동 값은 미측정). t_orch_wave.js: 시험 추가 전 ALL PASS, 시험 추가 뒤 코드 수정 전 '확인 완료' ①②③ FAIL → 수정 뒤 FAIL 0건. run_all.js: 반영 전 게이트 기록 307/308 PASS 9023 FAIL 2 → 'SOME FAIL 파일 307/308 PASS 9029 FAIL 2 164.5s', 실패 파일은 t_packs.js 1개로 반영 전부터 어긋난 항목과 같음. node --check orch-improve.js 통과. doc_style.py --quiet: orch-improve.js 위반 0 → 0, orch-selfcheck.js 1 → 1",
+    "note": "before_after 중 실행 단계와 재진단은 20261210025907_SELF, 20261210031714_SELF, 20261212204450_SELF 로 이미 해결돼 있어 남은 확인 완료 경로만 고침. 원인 = orch-improve.js 확인 완료 분기의 조건 !files.length 가 다른 작업 파일과 검사 산출물까지 셈, resolved_by 글 전체를 id 1개로 비교, 앞선 반영 목록을 8건으로 자름. 변경 = aiWroteOf 추가(결과 JSON changed_files, 대상 안 변경, AI 편집 기록만 셈), resolved_by 에서 id 를 뽑아 목록에 있는 첫 id 사용, 8건 제한은 반영 지시문(priorLines)에만 적용, 대체로 닫을 때 보관한 추가 항목 등록(releaseHeld). t_followups_failed.js 의 원문 순서 검사는 새 등록 자리 때문에 어긋나, applied 앞 등록을 확인 완료 자리 1곳으로 제한하는 조건으로 고침. orch-selfcheck.js 는 고칠 부분이 없어 그대로 둠. 해결한 안과 대상 파일이 겹치지 않으면 종전대로 진단으로 감. orch-improve.js 는 창 다시 로드 뒤 적용됨. 임시 출력 파일 %TEMP%/vmo_194954_all.txt 1개 남음",
+    "followups": []
+  },
+  "snap": "prop_20261209194954_SELF",
+  "effectiveMs": 1797246403129,
+  "effectiveAt": "2026-12-14T20:06:43+09:00"
 }

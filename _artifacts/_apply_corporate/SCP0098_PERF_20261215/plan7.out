@@ -1,0 +1,138 @@
+EXPLAINED SQL STATEMENT:
+------------------------
+INSERT INTO GT_SCP0098_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , 
+SITE_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LINE_ID , SITE_NAME , 
+FACTORY_NAME , OPERATION_GROUP_ID , OPERATION_GROUP_NAME , LINE_NAME , 
+OPERATION_NAME , ITEM_ID , ITEM_NAME ) SELECT /*+ 
+OPT_PARAM('_push_join_predicate' 'false') */ A.DIVISION_ID , 
+A.COMPANY_ID , A.SITE_ID , A.PLANT_ID , A.FACTORY_ID , A.OPERATION_ID , 
+A.LINE_ID , NVL(B.SITE_NAME , '-') AS SITE_NAME , NVL(B.FACTORY_NAME , 
+'-') AS FACTORY_NAME , B.OPERATION_GROUP_ID , NVL(B.OPERATION_GROUP, 
+'-') AS OPERATION_GROUP_NAME , NVL(B.LINE_NAME , '-') AS LINE_NAME , 
+NVL(B.OPERATION_NAME , '-') AS OPERATION_NAME , A.ITEM_ID , 
+NVL(NK.NICK_NAME, '-') AS ITEM_NAME FROM GT_SCP0098_ITEM_LIST A , ( 
+SELECT S.ITEM_ID , MAX(S.NICK_NAME) AS NICK_NAME FROM SCM_MST_ITEM_SN S 
+WHERE S.NICK_NAME IS NOT NULL AND S.ITEM_ID IN ( SELECT L.ITEM_ID FROM 
+GT_SCP0098_ITEM_LIST L ) GROUP BY S.ITEM_ID ) NK , ( SELECT 
+HA.COMPANY_ID , HA.DIVISION_ID , HA.SITE_ID , HI.SITE_NAME , HA.PLANT
+ 
+Plan hash value: 207572214
+ 
+------------------------------------------------------------------------
+| Id  | Operation                   | Name                     | Rows  |
+------------------------------------------------------------------------
+|   0 | INSERT STATEMENT            |                          |       |
+|   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0098_STD_ITEM_DATA |       |
+|   2 |   HASH JOIN RIGHT OUTER     |                          |  8168 |
+|   3 |    VIEW                     |                          |     2 |
+|   4 |     HASH JOIN               |                          |     2 |
+|   5 |      NESTED LOOPS           |                          |     2 |
+|   6 |       NESTED LOOPS          |                          |     2 |
+|   7 |        HASH JOIN            |                          |     2 |
+|   8 |         HASH JOIN           |                          |     8 |
+|   9 |          INDEX RANGE SCAN   | PK_SCM_SYS_LOOKUP_VALUE  |     8 |
+|  10 |          HASH JOIN          |                          |    66 |
+|  11 |           HASH JOIN         |                          |     2 |
+|  12 |            INDEX RANGE SCAN | PK_SCM_SYS_LOOKUP_VALUE  |     6 |
+|  13 |            TABLE ACCESS FULL| SCM_OPERATION_M          |   830 |
+|  14 |           TABLE ACCESS FULL | SCM_LINE_M               |    27 |
+|  15 |         TABLE ACCESS FULL   | SCM_SITE_M               |    17 |
+|  16 |        INDEX UNIQUE SCAN    | PK_SCM_COMPANY_M         |     1 |
+|  17 |       INDEX UNIQUE SCAN     | PK_SCM_PLANT_M           |     1 |
+|  18 |      TABLE ACCESS FULL      | SCM_FACTORY_M            |     1 |
+|  19 |    HASH JOIN RIGHT OUTER    |                          |  8168 |
+|  20 |     VIEW                    |                          |     1 |
+|  21 |      SORT GROUP BY          |                          |     1 |
+|  22 |       HASH JOIN             |                          |  4106 |
+|  23 |        TABLE ACCESS FULL    | GT_SCP0098_ITEM_LIST     |  8168 |
+|  24 |        TABLE ACCESS FULL    | SCM_ITEM_M               |   110K|
+|  25 |     TABLE ACCESS FULL       | GT_SCP0098_ITEM_LIST     |  8168 |
+------------------------------------------------------------------------
+ 
+EXPLAINED SQL STATEMENT:
+------------------------
+INSERT INTO GT_SCP0098_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , 
+SITE_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LINE_ID , SITE_NAME , 
+FACTORY_NAME , OPERATION_GROUP_ID , OPERATION_GROUP_NAME , LINE_NAME , 
+OPERATION_NAME , ITEM_ID , ITEM_NAME ) SELECT /*+ 
+OPT_PARAM('_push_join_predicate' 'false') */ A.DIVISION_ID , 
+A.COMPANY_ID , A.SITE_ID , A.PLANT_ID , A.FACTORY_ID , A.OPERATION_ID , 
+A.LINE_ID , NVL(B.SITE_NAME , '-') AS SITE_NAME , NVL(B.FACTORY_NAME , 
+'-') AS FACTORY_NAME , B.OPERATION_GROUP_ID , NVL(B.OPERATION_GROUP, 
+'-') AS OPERATION_GROUP_NAME , NVL(B.LINE_NAME , '-') AS LINE_NAME , 
+NVL(B.OPERATION_NAME , '-') AS OPERATION_NAME , A.ITEM_ID , 
+NVL(NK.NICK_NAME, '-') AS ITEM_NAME FROM GT_SCP0098_ITEM_LIST A , ( 
+SELECT S.ITEM_ID , MAX(S.NICK_NAME) AS NICK_NAME FROM SCM_MST_ITEM_SN S 
+WHERE S.NICK_NAME IS NOT NULL AND S.ITEM_ID IN ( SELECT L.ITEM_ID FROM 
+GT_SCP0098_ITEM_LIST L ) GROUP BY S.ITEM_ID ) NK , ( SELECT 
+HA.COMPANY_ID , HA.DIVISION_ID , HA.SITE_ID , HI.SITE_NAME , HA.PLANT
+ 
+Plan hash value: 207572214
+ 
+------------------------------------------------------------------------
+| Id  | Operation                   | Name                     | Rows  |
+------------------------------------------------------------------------
+|   0 | INSERT STATEMENT            |                          |       |
+|   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0098_STD_ITEM_DATA |       |
+|   2 |   HASH JOIN RIGHT OUTER     |                          |  8168 |
+|   3 |    VIEW                     |                          |     2 |
+|   4 |     HASH JOIN               |                          |     2 |
+|   5 |      NESTED LOOPS           |                          |     2 |
+|   6 |       NESTED LOOPS          |                          |     2 |
+|   7 |        HASH JOIN            |                          |     2 |
+|   8 |         HASH JOIN           |                          |     8 |
+|   9 |          INDEX RANGE SCAN   | PK_SCM_SYS_LOOKUP_VALUE  |     8 |
+|  10 |          HASH JOIN          |                          |    66 |
+|  11 |           HASH JOIN         |                          |     2 |
+|  12 |            INDEX RANGE SCAN | PK_SCM_SYS_LOOKUP_VALUE  |     6 |
+|  13 |            TABLE ACCESS FULL| SCM_OPERATION_M          |   830 |
+|  14 |           TABLE ACCESS FULL | SCM_LINE_M               |    27 |
+|  15 |         TABLE ACCESS FULL   | SCM_SITE_M               |    17 |
+|  16 |        INDEX UNIQUE SCAN    | PK_SCM_COMPANY_M         |     1 |
+|  17 |       INDEX UNIQUE SCAN     | PK_SCM_PLANT_M           |     1 |
+|  18 |      TABLE ACCESS FULL      | SCM_FACTORY_M            |     1 |
+|  19 |    HASH JOIN RIGHT OUTER    |                          |  8168 |
+|  20 |     VIEW                    |                          |     1 |
+|  21 |      SORT GROUP BY          |                          |     1 |
+|  22 |       HASH JOIN             |                          |  4106 |
+|  23 |        TABLE ACCESS FULL    | GT_SCP0098_ITEM_LIST     |  8168 |
+|  24 |        TABLE ACCESS FULL    | SCM_ITEM_M               |   110K|
+|  25 |     TABLE ACCESS FULL       | GT_SCP0098_ITEM_LIST     |  8168 |
+------------------------------------------------------------------------
+ 
+EXPLAINED SQL STATEMENT:
+------------------------
+INSERT INTO GT_SCP0098_ITEM_LIST_TERM ( DIVISION_ID , PLANT_ID , 
+FACTORY_ID , OPERATION_ID , LINE_ID , ITEM_ID , YYYYMM ) SELECT 
+IA.DIVISION_ID , IA.PLANT_ID , IA.FACTORY_ID , IA.OPERATION_ID , 
+IA.LINE_ID , IA.ITEM_ID , XA.YYYYMMDD AS YYYYMM FROM ( SELECT DISTINCT 
+A.DIVISION_ID , A.PLANT_ID , A.FACTORY_ID , A.OPERATION_ID , A.LINE_ID 
+, A.ITEM_ID FROM GT_SCP0098_ITEM_LIST A WHERE EXISTS ( SELECT 1 FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN B WHERE B.COMPANY_ID = A.COMPANY_ID AND 
+B.DIVISION_ID = A.DIVISION_ID AND B.SITE_ID = A.SITE_ID AND B.PLANT_ID 
+= A.PLANT_ID AND B.FACTORY_ID = A.FACTORY_ID AND B.OPERATION_ID = 
+A.OPERATION_ID AND B.LINE_ID = A.LINE_ID AND B.ITEM_ID = A.ITEM_ID AND 
+B.MONTH >= :B2 AND B.MONTH <= :B1 ) ) IA , ( SELECT DISTINCT YYYYMMDD 
+FROM GT_SCP0098_DAILYCAPA_DAY ) XA
+ 
+Plan hash value: 1185059033
+ 
+------------------------------------------------------------------------
+| Id  | Operation                  | Name                      | Rows  |
+------------------------------------------------------------------------
+|   0 | INSERT STATEMENT           |                           |       |
+|   1 |  LOAD TABLE CONVENTIONAL   | GT_SCP0098_ITEM_LIST_TERM |       |
+|   2 |   MERGE JOIN CARTESIAN     |                           |    66M|
+|   3 |    VIEW                    |                           |  8168 |
+|   4 |     SORT UNIQUE            |                           |  8168 |
+|   5 |      FILTER                |                           |       |
+|   6 |       HASH JOIN SEMI       |                           |  8168 |
+|   7 |        TABLE ACCESS FULL   | GT_SCP0098_ITEM_LIST      |  8168 |
+|   8 |        INDEX FAST FULL SCAN| PK_SCM_ITEM_LINE_ASSIGN_M |   465K|
+|   9 |    BUFFER SORT             |                           |  8168 |
+|  10 |     VIEW                   |                           |  8168 |
+|  11 |      SORT UNIQUE           |                           |  8168 |
+|  12 |       TABLE ACCESS FULL    | GT_SCP0098_DAILYCAPA_DAY  |  8168 |
+------------------------------------------------------------------------
+ 
+[('IX01_SCM_ITEM_M', 'DIVISION_ID,ITEM_TYPE'), ('IX02_SCM_ITEM_M', 'ITEM_CLASS,APPLIED_MODEL'), ('IX03_SCM_ITEM_M', 'ACTIVE_FLAG'), ('IX_SCM_ITEM_M_FBI01', 'DIVISION_ID,SYS_NC00079$'), ('PK_SCM_ITEM_M', 'ITEM_ID,COMPANY_ID,DIVISION_ID,SITE_ID')]

@@ -200,13 +200,15 @@ function scanAsis(dir, opt) {
 
 // 상속 미리보기(마법사 6번, 개선안 20261204194539_SELF, 플랜 5.2-6 465줄)
 //   분류표 Doc/vm_multi_project/p0/asset_class.csv 열 class, pack, asis_dep. 요구 원장 판 목록 Doc/vm_multi_project/p3/spec_draft_index.csv
-//   pack 열 낱말 → 팩 폴더 이름 대응 = PACK_TOKENS. 대응 팩이 없는 낱말(playwright 등)은 tokensNoPack 에 적음
+//   pack 열 낱말 → 팩 폴더 이름 대응 = PACK_TOKENS. 대응 팩이 없는 낱말은 tokensNoPack 에 적음
+//   playwright = 그리드 팩(tobeProbe 계약, pack.json requires 에 playwright). 2026-12-14 개선안 20261204202937_SELF
 //   행 키 = 파일 + '#' + item_id(item_id 만으로는 S1~S11 9건 겹침)
 const PACK_TOKENS = {
   'csharp-winforms': ['csharp-winforms', 'farpoint', 'foxquery'],
   mssql: ['mssql'],
   'react18-nscm': ['react', 'react-fe', 'react18-nscm'],
-  'wijmo-flexgrid': ['wijmo', 'wijmo-flexgrid'],
+  'wijmo-flexgrid': ['wijmo', 'wijmo-flexgrid', 'playwright'],
+  'tanstack-table-v8': ['tanstack-table-v8', 'playwright'],
   'springboot35-mybatis': ['spring', 'spring-be', 'springboot3'],
   oracle19c: ['oracle', 'oracle19c'],
   'db-first': ['db-first'],

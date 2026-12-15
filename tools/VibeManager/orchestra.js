@@ -424,7 +424,6 @@ body{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--vscod
 .tab.on{opacity:1;background:linear-gradient(160deg,color-mix(in srgb,var(--fg) 13%,transparent),color-mix(in srgb,var(--fg) 5%,transparent));border-color:var(--gxb);box-shadow:0 3px 10px -5px rgba(0,0,0,.4),var(--gxh)}
 .vscode-light .tab.on{background:linear-gradient(160deg,#fff,color-mix(in srgb,#fff 70%,transparent))}
 .chip{border-radius:999px;border-color:var(--gxb);background:var(--gx0);box-shadow:var(--gxh)}
-#cload{cursor:pointer;font-variant-numeric:tabular-nums;gap:8px}#cload:empty{display:none}#cload .warn{color:var(--warn)}#cload .bad{color:var(--bad);font-weight:600}body.jv .top #cload{display:none!important}
 #cai{background:color-mix(in srgb,var(--acc2) 13%,transparent);border-color:color-mix(in srgb,var(--acc2) 28%,transparent)}
 #cmode{cursor:pointer;background:color-mix(in srgb,var(--acc3) 12%,transparent);border-color:color-mix(in srgb,var(--acc3) 26%,transparent)}
 .tab .chip{background:color-mix(in srgb,var(--acc2) 26%,transparent);border-color:transparent;box-shadow:none;font-weight:700}
@@ -491,7 +490,6 @@ ${require('./orch-orbit').css()}
   <span class="isep"></span><span class="vmi"><button class="ib" id="vmiBtn" aria-haspopup="menu" aria-expanded="false" title="${T('VM 기능', 'VM actions')}" aria-label="${T('VM 기능', 'VM actions')}">${svgI(VMI[1][3], 15)}<svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><span class="vmim" id="vmiMenu" role="menu">${vmIcons}</span></span>
   <span class="sp"></span>
   <span class="chip" id="cbusy" style="display:none"></span>
-  <span class="chip cload" id="cload" role="button" tabindex="0" title="${T('부하(동시 실행 입장 기준). 누르면 Overview', 'Load (admission limits). Click for Overview')}"></span>
   <span class="chip" id="cai"title="${T('AI 검토 = CheckList 수행 중 AI Agent 가 사용자의견 처리, AS-IS 사실 추출 검토, 판정 검토, 설명 작성을 함. 켜고 끄기 = 설정 > 환경설정 > CheckList, AI 검토 · 상한 = AI 주간 한도, 5시간 한도 사용률(harness.json orch.aiWeeklyStopPct, aiSessionStopPct). 상한을 넘으면 감시를 뺀 AI 작업(VMO, VMU, VMA, CheckList AI 검토)을 멈춤', 'AI review inside CheckList')}"></span>
   <span class="chip" id="cmode" role="button" tabindex="0" title="${T('작업 모드. 변경 = 설정 > 환경설정 > 작업 모드. 누르면 VM 설정 화면', 'Work mode. Change it in VM Settings. Click to open')}"></span>
   ${require('./orch-orbit').button(T)}<button class="ib" id="stop" style="display:none" title="${T('이 창에서 실행한 기능 중지(서버는 종료하지 않음)', 'Stop actions started here')}" aria-label="${T('실행 중인 기능 중지', 'Stop')}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6"/></svg></button><button class="tgl" id="vmoTgl" role="switch" aria-checked="true" title="${T('VMO 켜고 끄기. 끄면 감시, 자동 조치, 자동 분석을 멈춤. 서버, 로그, 기능, 직접 지시는 그대로', 'Turn VMO monitoring and auto actions on or off')}"><span class="tk"><i></i></span><span class="tl" id="vmoLbl">ON</span></button>
@@ -1428,10 +1426,7 @@ function aLoad(d){
     +r(L.tcp==null?aRing(0,KO?'미측정':'n/a','',true):aRing(100*L.tcp/16000,L.tcp.toLocaleString(),col(tcpC)),KO?'TCP 연결':'TCP',(KO?'경고 12,000':'warn 12,000'),(KO?'경고 12,000 · E2E 중단 14,000':'warn 12,000 · abort 14,000')+(L.tcpAt?' · '+hm(L.tcpAt):''))
     +(function(){ const w=aiWk(L); return '<div class="a-ring" title="'+esc(w?w.sub+' · '+w.title:(KO?'AI 실행 기록에 한도 정보 없음':'No limit info in AI run logs'))+'">'+(w?aRing(w.pct,w.pct+'%',col(w.cls)):aRing(0,KO?'미측정':'n/a','',true))+'<b>'+(KO?'AI 주간 한도':'AI weekly limit')+'</b><small>'+esc(w?String(w.sub).split(' · ')[0]:(KO?'AI 실행 기록 없음':'no AI run log'))+'</small></div>'; })();
   if(typeof window.jvLoad==='function') window.jvLoad(L); // 2026-12-02 ORBIT 모드 하단 부하 띠(orch-orbit.js)
-  /* 2026-12-10 개선안 20261202181543_SELF(사용자 지시 R357): 부하는 어느 탭에서든 상단 칩 #cload 로 작게 보임. ORBIT 모드는 #jvBand 가 보이므로 칩을 숨김 */
-  const cl=$('cload'); if(cl){ const it=function(c,t){ return '<span class="'+(c==='bad'||c==='warn'?c:'')+'">'+t+'</span>'; }; const w=aiWk(L);
-    cl.innerHTML=it(cpuC,'CPU '+(cm.v==null?(KO?'미측정':'n/a'):cm.v+'%'))+it(memC,(KO?'여유 ':'free ')+(L.memFreeMB==null?(KO?'미측정':'n/a'):L.memFreeMB.toLocaleString()+'MB'))+it(tcpC,'TCP '+(L.tcp==null?(KO?'미측정':'n/a'):L.tcp.toLocaleString()))+it(w?w.cls:'','AI '+(w?w.pct+'%':(KO?'미측정':'n/a')));
-    if(!cl.onclick){ cl.onclick=function(){ show('board'); }; cl.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show('board'); } }; } }
+  // 2026-12-14 사용자 지시 'VMO NORMAL 모드에서 상단 부하내역 안 보이게': 12-10 상단 부하 칩을 뺌. 일반 모드 부하 = Overview 부하 고리, PULSE 모드 = #jvBand
 }
 function aFlow(){
   const ev=[];

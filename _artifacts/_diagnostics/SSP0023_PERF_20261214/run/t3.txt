@@ -1,0 +1,15 @@
+SSP0023 현재 원문 CRLF 3.2s 바꾼 곳 34 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 전체
+SSP0023 이번 적용본 0.2s 바꾼 곳 0 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 0곳
+SSP0023 들여쓰기 바꾼 원문 3.1s 바꾼 곳 34 사내본과 같음=False 띄어쓰기 빼면 같음=True | 기대 띄어쓰기만 다름
+SSP0023 낱말 다른 원문 2.9s ORA-20999: 원문이 기준과 달라 멈춤. 바꾼 객체 0개. 위 [중지] 줄과 05_SOURCE_DUMP 결과 파일을 회신 | 기대 ORA-20999
+    [중지] 바꿀 곳 0건, 기대 1건: , B.LAST_UPDATE_DATE AS LAST_UPDATE_DATE                       FROM GT_0023_PLAN_ITEM A                          , SSP_ANL_SHIP_REQ_EE B             
+    [중지] 바꿀 곳 0건, 기대 1건: END AS SEQ                          , NVL(B.QTY, 0) AS QTY                          , NVL(B.QTY_TO_PCM, 0) AS QTY_TO_PCM                          , N
+    [중지] 바꿀 곳 0건, 기대 1건: , 8 AS SEQ                          , NVL(B.QTY, 0) AS QTY                          , NVL(B.QTY_TO_PCM, 0) AS QTY_TO_PCM                          , N
+    [중지] 바꿀 곳 0건, 기대 1건: AND SA.OPERATION_GROUP = 'E') B                                  , SSP_MST_SITE_ITEM_EE_V C                              WHERE B.DIVISION_ID = A.DIVI
+    [중지] 바꿀 곳 0건, 기대 1건: AND XB.CHANGE_TYPE = 'C'                                        AND XB.ETA_DATE >= P_PLAN_START_YYYYMMDD                                        AND X
+    [중지] 바꿀 곳 0건, 기대 1건: AND XB.CONFIRM_FLAG <> 'Y') B                                  , SSP_MST_SITE_ITEM_EE_V C                              WHERE B.DIVISION_ID = A.DIVISI
+    [중지] 바꿀 곳 0건, 기대 1건: , SSP_DNM_SHIP_RESULT_OWMS_V B                                  , SSP_MST_SITE_ITEM_EE_V C                              WHERE B.DIVISION_ID = A.DIVIS
+    [중지] 바꿀 곳 0건, 기대 1건: , SSP_ANL_SHIP_CONFIRM B                                  , SSP_MST_SITE_ITEM_EE_V C                              WHERE B.DIVISION_ID = A.DIVISION_ID
+    [중지] 바꿀 곳 0건, 기대 1건: , B.ETA_DATE AS ETA_DATE                               FROM GT_0023_PLAN_ITEM A                                  , SSP_ANL_SHIP_REQ_EE B             
+    [중지] 바꿀 곳 0건, 기대 1건: FROM SSP_ANL_SHIP_CONFIRM XA                              , SSP_MST_SITE_ITEM_EE_V XB                              , SSP_ANL_SHIP_PLAN_EE XC         
+    [중지] 바꿀 곳 0건, 기대 1건: , SCP_MST_BOD_N_V XB                                      , SSP_MST_SITE_ITEM_EE_V XC                                      , SSP_ANL_SHIP_PLAN_EE XD 

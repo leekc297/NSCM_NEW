@@ -31,7 +31,45 @@
   min-width: 0;
 }
 
+// ⭐ 우측 [2. 샘플 수요 등록] 헤더 — 제목행 + 툴바행 2행 (SDM2020 PlanYield .yieldHeader 와 같은 값).
+//   좌측 SampleBuildPanel .header(gap 8px) / .title(28px) 와 맞아 두 패널의 제목·버튼·표가 같은 선에 온다.
+//   툴바는 공용 SubTitle 이 그대로 그린다 — title 을 넘기지 않아 제목 없이 버튼 줄만 낸다
+//   (SubTitle 의 title 은 기본값 '' 이라 이 사용법이 정식이다).
+.demandHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.demandTitle {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 600;
+}
+
+// ⭐ 공용 SubTitle 내부 패딩 상쇄 — SubTitle 은 `<TitleArea sx={{ padding: '12px 0 4px 0' }}>` 로
+//   그려서 툴바 줄이 12px 내려가고 그리드 상단이 4px 더 밀린다. 계획수율(PlanYield)은 SubTitle 을
+//   안 쓰고 버튼을 직접 그려 그 패딩이 없다 — 기준이 계획수율이라 여기서 같은 값만큼 끌어올린다.
+//   (좌측 버튼 줄에 패딩을 더해 맞추면 두 패널이 함께 12px 내려가 계획수율과 어긋난다)
+//   ⚠ @shared SubTitle 의 padding 이 바뀌면 이 값도 같이 바꿔야 한다 (2026-09-08).
+.demandToolbar {
+  margin: -12px 0 -4px;
+}
+
+// 버튼 없는 상태(useHotkey=false)의 SubTitle 은 패딩이 `4px 0` 이라 상쇄 값이 다르다
+.demandToolbarPlain {
+  margin: -4px 0;
+}
+
 .demandGrid {
   flex: 1;
   min-height: 0;
+}
+
+.demandGridTop {
+  flex: 1;
+  margin-top: 28px;
 }

@@ -13,6 +13,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 
 try:
@@ -30,6 +31,12 @@ FLAGS = {
     'orch.agentEnabled': ('VMO 에이전트 자동 진단', True),
     'orch.r14Enabled': ('VMO 중지 뒤 계속 실행 감시', True),
     'orch.autoImproveOnStop': ('작업 종료 뒤 대기 개선안 이어 진행(Claude Code Stop hook .claude/hooks/auto-improve-on-stop.js)', True),  # 2026-11-26 개선안 20261126192237_SELF, 사용자 지시 R257
+    'orch.roleEnabled': ('VMO Role 적용(역할 작업 실행, Role BATCH JOB)', True),  # 2026-12-10 사용자 지시 'ROLE 적용 멈춤을 설정에서 켜고 끄기'. 함께 바꾸는 값 = LINKED
+}
+
+# 2026-12-10 키를 켜고 끌 때 같이 반대로 바꾸는 키와 뒤따라 실행할 명령. orch.roleEnabled 켬 = orch.roleBatchPark 끔 + 보관한 Role 요청을 줄로 되돌림, 끔 = 보관 켬 + 줄의 Role 요청 보관
+LINKED = {
+    'orch.roleEnabled': ('orch.roleBatchPark', ['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'VibeManager', 'scripts', 'role_batch_park.js')], 'release', 'park'),
 }
 
 
@@ -100,6 +107,40 @@ def apply_text(text, key, on):
     return rx.sub(lambda x: x.group(1) + val, text, count=1)
 
 
+def get_any(cfg, key):
+    o = cfg.get('orch') if isinstance(cfg.get('orch'), dict) else {}
+    return o.get(key[5:]) if key.startswith('orch.') else cfg.get(key)
+
+
+def run_linked(key, on):
+    """LINKED 키: 짝 키를 반대 값으로 쓰고 뒤따르는 명령 실행. 오류면 3"""
+    pair, cmd, on_arg, off_arg = LINKED[key]
+    raw = open(PATH, encoding='utf-8-sig').read()
+    if get_any(json.loads(raw), pair) is not (not on):
+        out = apply_text(raw, pair, not on)
+        if out is None:
+            print(f'[ERROR] harness.json 에 {pair} 키가 없음')
+            return 3
+        with open(PATH, 'w', encoding='utf-8', newline='') as f:
+            f.write(out)
+    print(f"함께 바꿈: {pair} = {'끔' if on else '켬'}")
+    try:
+        from vibe_ctx import project_root
+        root = project_root()
+    except Exception:
+        root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+    try:
+        r = subprocess.run(cmd + [on_arg if on else off_arg, '--root', root], capture_output=True, text=True, encoding='utf-8', timeout=60)
+        print((r.stdout or '').strip() or (r.stderr or '').strip())
+        if r.returncode != 0:
+            print(f'[ERROR] {os.path.basename(cmd[-1])} 종료 코드 {r.returncode}')
+            return 3
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f'[ERROR] {os.path.basename(cmd[-1])} 실행 실패: {e}')
+        return 3
+    return 0
+
+
 def selftest():
     ok = True
 
@@ -119,6 +160,7 @@ def selftest():
     chk('쓰기 orch 키 orch 절 첫 값만 바뀜', j2['orch']['r14Enabled'] is False and j2['r14Enabled'] is True and j2['orch']['agentEnabled'] is True)
     chk('쓰기 키 없음', apply_text(src, 'dedupGeneral', True) is None and apply_text('{"a": 1}', 'orch.agentEnabled', True) is None)
     chk('읽기 기본값', get({}, 'snapAutoApprove') is False and get({}, 'orch.agentEnabled') is True and get({'orch': {'r14Enabled': False}}, 'orch.r14Enabled') is False)
+    chk('Role 적용 키 = 보관 키와 짝, 기본 켬', find_key('orch.roleEnabled') == 'orch.roleEnabled' and LINKED['orch.roleEnabled'][0] == 'orch.roleBatchPark' and get({}, 'orch.roleEnabled') is True)
     print('SELFTEST ' + ('OK' if ok else 'FAIL'))
     return 0 if ok else 1
 
@@ -157,6 +199,8 @@ def main():
         print(f'[ERROR] harness.json 쓰기 실패: {e}')
         return 3
     print(f"{'끔 → 켬' if on else '켬 → 끔'}. " + describe(json.loads(out), key))
+    if key in LINKED:
+        return run_linked(key, on)
     print('VMO 키(orch.*)는 VM 이 harness.json 을 다시 읽을 때, CheckList 키는 다음 CheckList 실행부터 적용된다.')
     return 0
 

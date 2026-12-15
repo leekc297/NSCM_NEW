@@ -101,6 +101,11 @@
         "_artifacts/_diagnostics/SSP0046_SSP0060_PERF_20261214/pairs.json",
         "tools/VibeManager/test/t_orch_selfcheck_hidden.js"
       ]
+    },
+    {
+      "at": "2026-12-14T16:16:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T16:15:36+09:00"
     }
   ],
   "self": true,
@@ -161,5 +166,7 @@
     "note": ".claude/settings.json 은 targets 밖이라 고치지 않음. 이미 등록된 check-vm-doc-style.py 가 selfcheck-s1.js --undef <파일> 을 부름. 이 검사만 되돌리려면 main 의 undef_lines 호출 줄을 지움(등록 줄을 지우면 문장 규칙 알림도 꺼짐). harness.json orch.selfUndefCheck true 일 때만 검사(사용자 결정 2026-11-27 10:18, CHANGELOG.md:15511). 검사 범위는 Write, Edit, MultiEdit 로 고친 tools/VibeManager 바로 아래 .js. test 폴더, Bash 편집, VS Code 손 편집은 검사하지 않음. 첫 패치 명령은 주석 글 'eslint 가' 가 block-dev-commands 패턴에 걸려 실행되지 않았고, 우회 변수 없이 Edit 도구로 고침. t_offthread.js 는 고칠 내용이 없어 실행만 함",
     "followups": []
   },
-  "snap": "prop_20261210200115_SELF"
+  "snap": "prop_20261210200115_SELF",
+  "effectiveMs": 1797232536249,
+  "effectiveAt": "2026-12-14T16:15:36+09:00"
 }

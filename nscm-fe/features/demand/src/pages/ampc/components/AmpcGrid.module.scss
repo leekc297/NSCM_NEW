@@ -1,0 +1,32 @@
+// AMPC 그리드 — 화면 고유 표시만 둔다.
+
+// 접기 · 펼치기 단추 — formatItem 이 Project Code 칸 맨 앞에 붙인다.
+.foldToggle {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 1px solid #8a8a8a;
+  border-radius: 2px;
+  background-color: #fff;
+  color: #333;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 12px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+}
+
+// 그 달 Model 단위 입력이 있는 칸 — 파란 글자(요청 캡처 2026-12-10, 색은 고객 확인 뒤 확정).
+//   Model 블록 줄과, 아래 Model 중 하나라도 입력이 있는 Project 블록 줄(요청 2026-12-14).
+//   설계서 [개요] I48 은 "배경 연노랑"이었으나 입력 칸 노랑과 구분이 안 돼 글자색으로 바꿨다.
+.grid :global(.wj-cell).modelInput {
+  color: #1565c0;
+}
+
+// Model 블록인데 Project 입력 값을 보여 주는 칸 (설계서 [개요] I48 "빨간 글자 = SRC_TP P").
+.grid :global(.wj-cell).fromProject {
+  color: #d32f2f;
+}

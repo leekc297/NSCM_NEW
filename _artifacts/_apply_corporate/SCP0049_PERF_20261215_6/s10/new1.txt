@@ -1,0 +1,31 @@
+           , ( SELECT /*+ NO_MERGE LEADING(IA IB) USE_NL(IB) INDEX(IB IX01_SCM_ITEM_LINE_ASSIGN_M) */ DISTINCT  /* [E20261215-SCP0049LANL] 기준 키(GT_SCP0049_STD 중복 제거)로 라인 배정 원본을 색인으로 찾음. 예전 = 원본 통째 읽기 + EXISTS */
+                      IB.COMPANY_ID
+                    , IB.DIVISION_ID
+                    , IB.SITE_ID
+                    , IB.PLANT_ID
+                    , IB.FACTORY_ID
+                    , IB.LINE_ID
+                    , IB.OPERATION_ID
+                    , IB.ELECTRODE_TYPE
+                    , IB.ITEM_ID
+                    , IB.LANE_QTY
+                    , IB.PRIORITY
+                 FROM ( SELECT DISTINCT
+                               DIVISION_ID
+                             , SITE_ID
+                             , PLANT_ID
+                             , FACTORY_ID
+                             , LINE_ID
+                             , OPERATION_ID
+                             , UPPER(ELECTRODE_TYPE) AS ELECTRODE_TYPE_U
+                          FROM GT_SCP0049_STD ) IA
+                    , SCM_MST_ITEM_LINE_ASSIGN_SN IB
+                WHERE IA.DIVISION_ID      = IB.DIVISION_ID
+                  AND IA.SITE_ID          = IB.SITE_ID
+                  AND IA.PLANT_ID         = IB.PLANT_ID
+                  AND IA.FACTORY_ID       = IB.FACTORY_ID
+                  AND IA.LINE_ID          = IB.LINE_ID
+                  AND IA.OPERATION_ID     = IB.OPERATION_ID
+                  AND IA.ELECTRODE_TYPE_U = UPPER(IB.ELECTRODE_TYPE)
+                  AND IB.MONTH >= V_START_MONTH
+                  AND SUBSTR(IB.MONTH, 1, 4) <= V_END_YEAR ) B

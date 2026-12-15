@@ -1,0 +1,2 @@
+15:26:00 proc=ZT_RTFS_FIXED_PERF oid=195153 args={'P_DIVISION_ID': '82', 'P_PLAN_START_YYYYMMDD': '20261116', 'P_PLAN_TYPE': 'MA', 'P_SEQ': 1} ds0=False module=PERF_RTF82_BASE1
+실행 오류: DPY-4024: call timeout of 1700000 ms exceeded

@@ -1,0 +1,16 @@
+// SPMS 공통 — 샘플 현황 Process 영역 (Process Area 스위치 + 흐름 바, 2026-09-10)
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+// Process Area 스위치 — MainTitle 의 Search Area 스위치와 같은 모양, 우측 정렬
+.switchRow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 24px;
+}

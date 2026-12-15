@@ -4521,10 +4521,10 @@
    "id": "R357",
    "at": "2026-12-02 17:20",
    "quote": "VMO 의 UI/UX 에 대해서 한가지 제안을 더 해볼게요. \nVMO 의 현재 UI 는 제가 작업하는 입장에서 필요한 것들만 한눈에 잘 보이도록 되어 있습니다. 하지만 다른 사람이 보면 너무 많은 내용이 한눈에 보여서 눈이 피곤할 수도 있을 것 같아요. 그래서 현재의 UI/UX 을 그대로 유지하고 자비스 UI/UX 로 볼 수 있도록 기능을 추가하고자 합니다. 상단의 기능 버턴에서 자비스 모드로 변경가능하도록 하고 자비스 모드에서도 일반 모드로 변경 가능하도록 기능 추가해주세요. 자비스모드에서는 전체가 한눈에 보이는 것이 아니고 3D 로 분산된 각각의 객체를 선택해서 볼때만 자세히 보이도록 해주세요. 부하내역은 사이즈를 줄여서 상단이나 하단이 항상 보이면 좋겠어요. 가능 한지, 가능하다면 먼저 플랜 수립후에 ",
-   "rule": "웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임",
+   "rule": "웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 PULSE 모드에서만 상단에 작게 보임(일반 모드 상단 표시는 2026-12-14 R592 로 뺌)",
    "category": "ui-space",
    "scope": "tools/VibeManager/orchestra.js, orch-orbit.js, 보기 모드를 둘 수 있는 workbench.js, jobs.js",
-   "check": "보기 모드 전환 단추가 양쪽 모드에 모두 있는지, 각 모드 DOM 에 부하 현황 요소가 있는지 확인함",
+   "check": "보기 모드 전환 단추가 양쪽 모드에 모두 있는지, PULSE 모드에 부하 띠(#jvBand)가 있는지 확인함. 일반 모드 상단 표시는 R592 를 따름",
    "fixedIn": "Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md / Claude Code 2026-12-03T10:17 tools/VibeManager/orch-orbit.js",
    "status": "active",
    "also": [
@@ -7355,6 +7355,17 @@
    "scope": "tools/VibeManager/orch-slow.js(orch.batchSlowMin 30, orch.batchSkipMin 60), orch-batch.js, orch-roles.js, job-runner.js(VMW 여러 화면 작업), user_rules.json R589 문장, VM 설정 화면 항목",
    "check": "orch.batchSkipMin 기본값이 60 인지 보고, 120분 또는 2시간으로 남은 상수, 안내 문구, 규칙 문장을 grep 함. SKIP 된 항목이 보류 목록에 올라가는지 확인함",
    "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R592",
+   "at": "2026-12-14 16:23",
+   "quote": "VMO NORMAL 모드 에서 상단에 부하내역 보이는 것 안보이도록 해주세요.",
+   "rule": "VMO 창 일반(NORMAL) 모드 상단에는 부하 내역(CPU, 메모리, TCP, AI 사용률)을 두지 않음. 일반 모드 부하는 Overview 부하 고리로만 봄(R357 의 일반 모드 상단 상시 표시를 바꿈)",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orchestra.js 상단 줄(.top)",
+   "check": "orchestra.js 화면 원문에 cload 가 0건인지, Overview 부하 고리(#bLoad)와 PULSE 부하 띠(#jvBand)가 1개씩 있는지 확인함(test/t_orch_orbit.js)",
+   "fixedIn": "Claude Code 2026-12-14T16:27 tools/VibeManager/orchestra.js",
    "status": "active"
   }
  ],

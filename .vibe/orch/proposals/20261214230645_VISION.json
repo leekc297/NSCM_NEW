@@ -1,0 +1,31 @@
+{
+  "id": "20261214230645_VISION",
+  "at": "2026-12-14T23:06:45+09:00",
+  "ms": 1797257205261,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 반영 실패 진단이 다른 안에서 고치는 공통 실패를 새 안에 함께 담지 않고 그 안이 반영된 뒤 다시 시도하게 함",
+  "title": "컨설팅: 반영 실패 진단이 다른 안에서 고치는 공통 실패를 새 안에 함께 담지 않고, 그 안이 반영된 뒤 다시 시도하게 함",
+  "evidence": "orch-selfcheck.js:1421~1446 repairPrompt 는 revise 때 '원인을 없앤 새 안'을 내라고만 하고, 같은 실패를 고치는 열린 안이 있을 때의 처리를 적지 않음. 그 결과 t_orch_agent.js 실패 1개의 같은 고침이 대기 안 33건에 들어감(open_proposals.md). 원래 고침 안 20261212192641_INC 는 2026-12-12 19:26 에 등록돼 있었음. 24시간 반영 실패 중 게이트 시험이 21건임(result.json U21). 같은 원인 사례 33건이라 L3",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_repair_blocker.js"
+  ],
+  "before_after": "전: 게이트를 막은 시험이 이 안의 대상과 관계없어도 진단이 그 고침을 새 안에 넣음. 후: 1) 진단 입력에 blockers 칸을 더함. gate.newBad 의 시험 파일 이름을 대상이나 근거에 적은 끝나지 않은 안의 id, 제목, 상태를 코드가 찾아 넣음. 2) 지시문에 '실패 원인이 이 안의 변경 밖이고 blockers 에 그 원인을 고치는 안이 있으면 같은 고침을 담지 않고 decision retry, waitFor 에 그 id 를 적음'을 더함. 3) retry 에 waitFor 가 있으면 그 안이 반영되거나 반려될 때까지 다시 시도하지 않고 대기 사유에 id 를 적음. 24시간이 지나면 종전처럼 다시 시도함. 4) waitFor 안이 없거나 자기 자신이면 무시함. blockers 가 비면 종전과 같음",
+  "verify": "반영할 때: node tools/VibeManager/test/t_repair_blocker.js(blockers 찾기, waitFor 대기와 풀림, 24시간 뒤 다시 시도, 자기 자신과 없는 id 무시, 서로 기다리는 두 안이 멈추지 않음. 반영 전 미측정), node tools/VibeManager/test/t_orch_selfapply.js, node tools/VibeManager/test/t_orch_applyfail.js, node tools/VibeManager/test/run_all.js(지금 309/310). 반영 뒤 확인: 새로 다시 세운 안의 제목에서 같은 시험 파일 이름을 '함께 고침'으로 적은 안이 2건 이상 나오는지 open_proposals.md 로 7일 동안 셈",
+  "rollback": "orch-selfcheck.js 를 반영 전 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_repair_blocker.js"
+  ],
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797258451549,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

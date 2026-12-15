@@ -342,5 +342,5 @@
   "repairOf": "20261204192811_INC",
   "repairRoot": "20261204192811_INC",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/extension.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-usercheck.js"
 }

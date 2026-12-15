@@ -1,0 +1,52 @@
+// SDM 샘플 품의 공용 — 고정표 셀 콤보 (SampleDemandForm.module.scss 의 콤보 규칙과 같은 값 사본 — SampleDemandForm 은 아직 자기 것을 쓴다)
+
+// ⭐ 그리드 콤보 셀 모양 (설계서 'DV ▼') — 값 텍스트 + 우측 회색 ▼ 글리프, 테두리 없음.
+//   ▼ 는 foundation _grid.scss 콤보 셀 버튼(wj-glyph-down: border 삼각형, #6b7280)과 같은 모양을 ::after 로 그린다.
+//   편집 가능 때만 배경 #fff8cd + ▼ (조회 전용은 그리드 비편집 셀처럼 값만).
+.comboBox {
+  position: absolute;
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.comboEditing {
+  background-color: #fff8cd;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    margin-top: -3px;
+    border-top: 6px solid #6b7280;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+    pointer-events: none;
+  }
+}
+
+.combo {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 18px 0 6px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+
+  &:disabled {
+    cursor: default;
+    color: inherit;
+    opacity: 1;
+  }
+}

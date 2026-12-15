@@ -28,6 +28,8 @@ import { useProcMutation, useSaveWithValidation, useTabProcQuery } from '@shared
 import { useMessageStore } from '@shared/stores';
 
 import { parseCallProcResult } from '../../lib/call-proc';
+import { excelDownloadWithDisplayDates } from '../../lib/grid';
+import { ONE_YEAR_PERIOD_FILTERS } from '../../lib/search';
 
 import { MyProjectGrid } from './components/MyProjectGrid';
 import { ProjectGrid } from './components/ProjectGrid';
@@ -35,12 +37,18 @@ import { ProjectGrid } from './components/ProjectGrid';
 import { ProjectRegistrationForm } from './components/ProjectRegistrationForm';
 import { MENU_ID, RESPONSE_SET, SHEET_INDEX, SHEETS } from './project-registration.constants';
 import {
+  buildMyProjectModRequestPayload,
   buildProjectActionPayload,
   buildProjectRequestPayload,
   buildProjectSavePayload,
+  collectCheckedRows,
   createProjectIdentifiers,
 } from './project-registration.grid-utils';
-import { isDraftRegStatus, REG_STATUS } from './project-registration.types';
+import {
+  isDraftRegStatus,
+  isModifiableMyProjectRow,
+  REG_STATUS,
+} from './project-registration.types';
 import type { MyProjectRow, ProjectRow } from './project-registration.types';
 import styles from './ProjectRegistration.module.scss';
 import { useProjectRegistrationStore } from './useProjectRegistrationStore';
@@ -66,6 +74,7 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
   const applyColumnLayout = useProjectRegistrationStore(state => state.applyColumnLayout);
   const fetchStaticColumns = useProjectRegistrationStore(state => state.fetchStaticColumns);
   const searchParams = useProjectRegistrationStore(state => state.searchParams);
+  const setSearchParams = useProjectRegistrationStore(state => state.setSearchParams);
   const openSearchArea = useProjectRegistrationStore(state => state.openSearchArea);
   const setOpenSearchArea = useProjectRegistrationStore(state => state.setOpenSearchArea);
   const setAlert = useMessageStore(state => state.setAlert);
@@ -90,13 +99,32 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
     filters: filters[SHEETS.PROJECT],
     enabled: !!filters[SHEETS.PROJECT],
   });
-  const { data: myProjectData } = useTabProcQuery<MENU_ID, SHEETS.MY_PROJECT>({
+  const { data: myProjectData, refetch: refetchMyProject } = useTabProcQuery<
+    MENU_ID,
+    SHEETS.MY_PROJECT
+  >({
     menuId: MENU_ID,
     sheetName: SHEETS.MY_PROJECT,
     tabId,
     filters: filters[SHEETS.MY_PROJECT],
     enabled: !!filters[SHEETS.MY_PROJECT],
   });
+  // 등록 완료일 기본 구간 1년 — period 시트(PKG_SDM1010.P_SDM1010_GET_PERIOD) 결과로 채운다.
+  //   두 날짜가 모두 빈 상태(최초 진입·조건 초기화)일 때만 — 저장된 조회조건 복원/사용자 입력은 보존.
+  const { data: periodData } = useTabProcQuery<MENU_ID, SHEETS.PERIOD>({
+    menuId: MENU_ID,
+    sheetName: SHEETS.PERIOD,
+    tabId,
+    filters: ONE_YEAR_PERIOD_FILTERS,
+    enabled: true,
+  });
+  useEffect(() => {
+    const row = periodData?.data?.[0];
+    if (!row || searchParams.regCompDateFr || searchParams.regCompDateTo) return;
+    setSearchParams({ regCompDateFr: String(row.YMD_FR), regCompDateTo: String(row.YMD_TO) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [periodData, searchParams.regCompDateFr, searchParams.regCompDateTo]);
+
   // PROJECT(TAB1) 저장 전용 — MY_PROJECT(TAB2)는 저장/삭제가 <해당없음>이라 mutation 자체가 없다.
   const { mutate: mutateProject } = useProcMutation<MENU_ID, SHEETS.PROJECT>({
     menuId: MENU_ID,
@@ -158,8 +186,13 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
     [projectData]
   );
   // 참조 고정 — 매 렌더 새 배열이면 DataGrid 가 컬렉션을 리로드해 깜빡인다 (datagrid-rerender-flicker)
+  // TAB2 변경요청(SDM1020 이관) — 등록완료 + ADMIN/WRITE 행만 셀 편집 허용, 나머지 EDIT_FLAG='N'
+  //   (SDM1020 의 MOD_ROW_YN 행 게이트를 FE 커서값으로 대체 — isModifiableMyProjectRow).
   const myProjectRows = useMemo<MyProjectRow[]>(
-    () => (myProjectData?.myProjectList as unknown as MyProjectRow[] | undefined) ?? [],
+    () =>
+      ((myProjectData?.myProjectList as unknown as MyProjectRow[] | undefined) ?? []).map(row =>
+        isModifiableMyProjectRow(row) ? row : { ...row, EDIT_FLAG: 'N' }
+      ),
     [myProjectData]
   );
 
@@ -332,6 +365,50 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
     })();
   };
 
+  // 변경요청(TAB2 상단 버튼, SDM1020 에서 이관) — SDM1020 handleReq 흐름 그대로:
+  //   체크 0건(MSG01019) → 체크 중 CRUD_TYPE 'M' 0건(MSG00004) → confirm(MSG00709) → '^' 벌크 1건 호출.
+  //   SP 는 SDM1020 의 PKG_SDM1020.P_SDM1020_BTN_REQ_PJT_REG 그대로(변경본 신규 INSERT + 원본 MODIFYING)
+  //   — BTN_CD 'REQ' 로 SDM1010/myProject 시트에 배선(sdm1010/sql/13). 성공 판정은 runProjectAction 과 동일.
+  const handleModRequest = () => {
+    void (async () => {
+      const checked = collectCheckedRows<MyProjectRow>(gridRefs[SHEET_INDEX.MY_PROJECT].current);
+      if (checked.length === 0) {
+        void setAlert({
+          type: 'alert',
+          content: t('MSG01019', '_선택한 항목이 존재하지 않습니다.'),
+        });
+        return;
+      }
+      const targets = checked.filter(row => row.CRUD_TYPE === CRUD_TYPE.MODIFY);
+      if (targets.length === 0) {
+        void setAlert({ type: 'alert', content: t('MSG00004', '_수정된 내용이 없습니다.') });
+        return;
+      }
+      const confirmed = await setAlert({
+        type: 'confirm',
+        content: t('MSG00709', '_프로젝트를 등록/변경 하시겠습니까?'),
+      });
+      if (!confirmed) return;
+      const res = await apiClient.post<Record<string, unknown>>(
+        `${MENU_ID}/${SHEETS.MY_PROJECT}/REQ/call-proc`,
+        buildMyProjectModRequestPayload(targets)
+      );
+      const r = parseCallProcResult(res.status, res.data);
+      if (!r.ok || r.event === 0) {
+        void setAlert({
+          type: 'alert',
+          content: t(
+            !r.ok && r.messageId ? r.messageId : 'MSG00711',
+            '_등록요청에 실패하였습니다.'
+          ),
+        });
+        return;
+      }
+      setToast({ type: 'success', message: t('MSG00712', '_성공적으로 등록요청 되었습니다.') });
+      void refetchMyProject();
+    })();
+  };
+
   // [5] useEffect — 최초 진입 시 컬럼을 로드하고, 검색조건이 없는 TAB1은 즉시 조회한다.
   //   TAB1 은 별도 검색 버튼이 없어(폼 hidden), F10(검색조건 초기화)이 filters[PROJECT] 를
   //   비워도 스스로 재조회할 방법이 없다 — filters[PROJECT] 가 비면(최초 진입 포함) 즉시 다시 채운다.
@@ -351,6 +428,9 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
     manual: false,
     upload: false,
   } as const;
+  // 날짜 컬럼을 화면 표시('YYYY.MM.DD')대로 내보낸다 (lib/grid excelDownloadWithDisplayDates 주석)
+  const handleExcel = () =>
+    excelDownloadWithDisplayDates(gridRefs[activeTab].current, 'Project Registration');
   const hotkeyConfig: HotkeyConfig =
     activeTab === SHEET_INDEX.PROJECT
       ? {
@@ -358,6 +438,7 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
           delete: handleDelete,
           save: handleSave,
           search: handleSearch,
+          excel: handleExcel,
           ...hiddenButtons,
         }
       : {
@@ -365,6 +446,7 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
           delete: false,
           save: false,
           search: handleSearch,
+          excel: handleExcel,
           ...hiddenButtons,
         };
 
@@ -383,7 +465,17 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   // 등록요청/요청취소는 TAB1 그리드의 행 버튼(REG_ACTION 컬럼, ProjectGrid)으로 옮겼다.
   // Column Setting 은 두 탭 모두에서 쓸 수 있다(조회 전용 그리드도 컬럼 표시/순서 개인화는 가능).
-  const customButtons = [columnSettingButton];
+  // 변경요청(LBL01008) 은 TAB2(나의 프로젝트 현황) 활성 시에만 — SDM1020 상단 버튼 이관 (2026-09-18).
+  const modRequestButton = {
+    label: t('LBL01008', '_Mod Request'),
+    title: t('LBL01008', '_Mod Request'),
+    action: handleModRequest,
+    buttonLabel: t('LBL01008', '_Mod Request'),
+  };
+  const customButtons =
+    activeTab === SHEET_INDEX.MY_PROJECT
+      ? [columnSettingButton, modRequestButton]
+      : [columnSettingButton];
 
   // [7] JSX — MainTitle → Form(조회조건) → SubTitle(버튼바) → TabWrapper(PROJECT/MY_PROJECT)
   return (
@@ -495,7 +587,7 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
             }
           }}
         >
-          <TabItem label={t('LBL00864', '_Project Registration')}>
+          <TabItem label={t('LBL00864', '_Project Registration/Modification')}>
             <ProjectGrid
               gridRef={gridRefs[SHEET_INDEX.PROJECT]}
               gridFilterRef={gridFilterRefs[SHEET_INDEX.PROJECT]}
@@ -514,7 +606,7 @@ export const ProjectRegistration = ({ tabId, title }: PageProps<MENU_ID>) => {
               }}
             />
           </TabItem>
-          <TabItem label={t('LBL00870', '_My Project Status')}>
+          <TabItem label={t('LBL00870', '_Project Lookup')}>
             <MyProjectGrid
               gridRef={gridRefs[SHEET_INDEX.MY_PROJECT]}
               gridFilterRef={gridFilterRefs[SHEET_INDEX.MY_PROJECT]}

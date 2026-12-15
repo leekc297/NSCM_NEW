@@ -1,0 +1,32 @@
+[D81B] PROC_SEC  = 4.71
+[D81B] FETCH_SEC = 1.67
+[D81B] 이번 실행 문장 수 = 62 (PKG 줄 순서, 0.01초 이상)
+[D81B] PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 누적초 | 비율 | CPU초 | 디스크초 | 클러스터초 | 동시성초 | 읽은블록 | 디스크블록 | 처리행 | 문장 앞부분
+[D81B]     64 | gtdkvy2gq0318:0  |    1 |    0.02 |    0.02 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |     10207 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL
+[D81B]    100 | 16ax48vqkcvf7:0  |    1 |    0.01 |    0.03 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY
+[D81B]    100 | 5fvpha9xkrvxd:0  |    1 |    0.02 |    0.05 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_RESULT
+[D81B]    105 | fjbus90xv3vu9:0  |    1 |    0.01 |    0.07 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_ALL_NX
+[D81B]    105 | amh990kfvvyhs:0  |    1 |    0.01 |    0.08 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1127 |       0 |       1 | SELECT COUNT(*) FROM GT_SCP0049_LTY_NX
+[D81B]   1191 | 80z24x42qq6r0:1  |    1 |    0.02 |    0.11 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      7770 |       0 |       0 | DELETE FROM GT_SCP0049_LTY_RESULT
+[D81B]   1390 | bg6c6h7qu1zsu:1  |    1 |    0.14 |    0.25 |   2% |    0.14 |    0.00 |    0.00 |    0.00 |      3207 |       0 |     544 | INSERT INTO GT_SCP0049_STD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_ID , O
+[D81B]   1739 | bxp4x8qa35x5g:2  |    1 |    0.99 |    1.24 |  15% |    0.98 |    0.00 |    0.00 |    0.00 |     19860 |       0 |    3371 | INSERT INTO GT_SCP0049_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81B]   1883 | atkck7vgctq13:2  |    1 |    0.02 |    1.26 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       655 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PLANT_I
+[D81B]   1933 | c225nvfwgt56s:2  |    1 |    0.01 |    1.27 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       622 |       0 |    3365 | INSERT INTO GT_SCP0049_STD_ITEM_TACT ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , PL
+[D81B]   1977 | gm6snhvy4csar:2  |    1 |    0.02 |    1.29 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |       612 |       0 |    3287 | INSERT INTO GT_SCP0049_STD_ITEM_YIELD ( DIVISION_ID , COMPANY_ID , SITE_ID , SITE_NAME , P
+[D81B]   2810 | ckxfu9b47x0bb:1  |    1 |    0.01 |    1.30 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |       676 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   2956 | 0q0dauvgazrju:1  |    1 |    0.77 |    2.07 |  12% |    0.76 |    0.00 |    0.00 |    0.00 |     11433 |       0 |   39916 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3005 | 7pwtc560fvb0f:1  |    1 |    1.23 |    3.30 |  19% |    1.22 |    0.00 |    0.00 |    0.00 |      9706 |       0 |   46074 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3101 | 3tk24w32u9spq:1  |    1 |    0.34 |    3.64 |   5% |    0.34 |    0.00 |    0.00 |    0.00 |      7996 |       0 |   19735 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3151 | 920wm4r5y6na8:1  |    1 |    0.08 |    3.72 |   1% |    0.08 |    0.00 |    0.00 |    0.00 |      9086 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3211 | 5qcajdwnmu240:1  |    1 |    0.12 |    3.84 |   2% |    0.12 |    0.00 |    0.00 |    0.00 |     14022 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3327 | bkxg40v3zb7cz:1  |    1 |    0.07 |    3.91 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      6699 |       0 |       0 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3686 | 1wjy5h4uxb52p:1  |    1 |    0.02 |    3.93 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1536 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3739 | 6yj15by9ungpm:1  |    1 |    0.06 |    3.99 |   1% |    0.06 |    0.00 |    0.00 |    0.00 |      2324 |       0 |    1287 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   3804 | b9cq10zdkmk4a:1  |    1 |    0.02 |    4.01 |   0% |    0.02 |    0.00 |    0.00 |    0.00 |      1537 |       0 |    1394 | INSERT INTO GT_SCP0049_LTY_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4012 | ab89c75hj5n89:1  |    1 |    0.17 |    4.18 |   3% |    0.16 |    0.00 |    0.00 |    0.00 |      6649 |       0 |  109693 | INSERT INTO GT_SCP0049_LTY_RESULT ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTOR
+[D81B]   4049 | ckkuvzyj05b6x:1  |    1 |    0.33 |    4.51 |   5% |    0.33 |    0.00 |    0.01 |    0.00 |     15086 |       0 |  109693 | INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4138 | gj15fjrha7fqx:1  |    1 |    0.24 |    4.75 |   4% |    0.24 |    0.00 |    0.00 |    0.00 |      4501 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4324 | g7knttsz25hz6:1  |    1 |    0.01 |    4.77 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID
+[D81B]   4452 | gv9vknprdvhsj:1  |    1 |    0.01 |    4.78 |   0% |    0.01 |    0.00 |    0.00 |    0.00 |      1495 |       0 |       0 | UPDATE GT_SCP0049_ALL_NX SET BEF_M6 = :B8 , BEF_M5 = :B7 , BEF_M4 = :B6 , BEF_M3 = :B5 , B
+[D81B]   4987 | 43jr5f15xbhv2:1  |    1 |    1.61 |    6.39 |  25% |    1.61 |    0.00 |    0.00 |    0.00 |    123214 |       0 |   13376 |  SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* [E20261215-SCP0049DS2] 임시 표 추정
+[D81B] 합계 프로시저+읽기 6.38초, 문장 합 6.39초, SQL 밖 처리(PL/SQL, 호출 왕복) -0.01초

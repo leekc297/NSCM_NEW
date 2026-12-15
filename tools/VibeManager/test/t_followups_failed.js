@@ -92,8 +92,10 @@ const failApply = async (id, followups) => { setApply(-5, followups); await im.a
     // 6) 병렬 되돌림(waveBack) 모양: 같은 제목이 2회 = 보관 1건, 등록 0건
     const cw = { id: 'W1' }; const n1 = B.holdFollowups({ followups: [F_OPT] }, cw); const n2 = B.holdFollowups({ followups: [F_OPT] }, cw);
     chk('waveBack 2회 같은 제목 = 보관 1건', n1 === 1 && n2 === 0 && cw.heldFollowups.length === 1);
-    const ord = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const iHold = ord.indexOf('holdFollowups(out, cur)'); const iWave = ord.indexOf('return waveBack(cur, rs,'); const iRel = ord.indexOf("releaseHeld(cur, { add, get, save })"); const iApplied = ord.indexOf("cur.status = 'applied'; cur.result = out;");
-    chk('반영 경로: 보관은 되돌림(waveBack) 앞, 등록은 applied 뒤, 반영 경로에 takeFollowups 직접 호출 없음', iHold > 0 && iHold < iWave && iApplied > 0 && iRel > iApplied && !/takeFollowups\(out, cur/.test(ord), [iHold, iWave, iApplied, iRel]);
+    const ord = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const iHold = ord.indexOf('holdFollowups(out, cur)'); const iWave = ord.indexOf('return waveBack(cur, rs,'); const iApplied = ord.indexOf("cur.status = 'applied'; cur.result = out;");
+    // 개선안 20261209194954_SELF: applied 앞의 등록은 확인 완료(먼저 반영된 안으로 대체) 자리 1곳만
+    const REL = 'releaseHeld(cur, { add, get, save })'; const iRel = ord.indexOf(REL, iApplied); const early = ord.slice(0, iApplied).split(REL); const iDone = ord.indexOf("cur.status = 'superseded'; cur.supersededBy = rb;");
+    chk('반영 경로: 보관은 되돌림(waveBack) 앞, 등록은 applied 뒤와 확인 완료 자리 1곳, 반영 경로에 takeFollowups 직접 호출 없음', iHold > 0 && iHold < iWave && iApplied > 0 && iRel > iApplied && early.length === 2 && iDone > 0 && early[0].length > iDone && early[0].length < iWave &&!/takeFollowups\(out, cur/.test(ord), [iHold, iWave, iApplied, iRel]);
     // 7) covered 가 있어도 고친 안(into)이 없으면 전부 등록(대체, 같은 고친 안이 이미 있음)
     const adds = []; const imp = { add: o => { adds.push(o.title); return { id: `N${adds.length}` }; } }; const c7 = { id: 'C7', heldFollowups: [F_OPT, F_WJ] };
     B.releaseHeld(c7, imp, { covered: [F_OPT.title] }); chk('고친 안 없이 covered = 전부 등록', adds.length === 2 && !c7.heldFollowups, adds);

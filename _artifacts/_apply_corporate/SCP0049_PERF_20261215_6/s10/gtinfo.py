@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0, r'C:/Projects/NSCM/tools/DbConn'); import dbconn
+cx=dbconn.connect('tobe'); c=cx.cursor()
+for r in c.execute("select line,text from all_source where owner='SCM_MGR' and name='PKG_SCP0049' and type='PACKAGE BODY' and line between 1180 and 1200 order by line"): print(r[0], r[1].rstrip())
+print('--GT')
+for r in c.execute("select table_name,duration,temporary from all_tables where owner='SCM_MGR' and table_name like 'GT_SCP0049%' order by 1"): print(r)
+print('--GT idx')
+for r in c.execute("select table_name,index_name from all_indexes where owner='SCM_MGR' and table_name like 'GT_SCP0049%' order by 1"): print(r)
+print('--callers')
+for r in c.execute("select owner,name,type,line,trim(text) from all_source where upper(text) like '%PKG_SCP0049.%' and name<>'PKG_SCP0049' and rownum<20"): print(r)
+for r in c.execute("select count(*) from all_source where owner='SCM_MGR' and name='PKG_SCP0049' and type='PACKAGE BODY' and (upper(text) like '%COMMIT%' or upper(text) like '%TRUNCATE%')"): print('commit/truncate lines',r)

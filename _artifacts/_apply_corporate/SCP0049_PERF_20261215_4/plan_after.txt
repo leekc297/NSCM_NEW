@@ -1,0 +1,103 @@
+SQL_ID  3g70554unu7qw, child number 2
+-------------------------------------
+ SELECT /*+ OPT_PARAM('optimizer_dynamic_sampling' 2) */ /* 
+[E20261215-SCP0049DS2] 임시 표 추정 행 수 보정(클라우드 표본 추정 0) */ XA.DIVISION_ID   
+   , XA.COMPANY_ID      , XA.SITE_ID      , XA.SITE_NAME      , 
+XA.PLANT_ID      , XA.FACTORY_ID      , XA.FACTORY_NAME      , 
+XA.LINE_ID      , XA.LINE_NAME      , XA.ELECTRODE_TYPE      , 
+XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID      , XA.OPERATION_NAME 
+     , XA.CATEGORY_ID      , XA.KEY_ID      , CASE WHEN XA.LOSS_CODE = 
+'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS LOSS_CODE      , 
+XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS      , 
+NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN XA.LOSS_CODE 
+= 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+C.DEPT_NAME_EN                                END
+ 
+Plan hash value: 4186852725
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                     | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                              |                           |      1 |        |  73040 |00:00:05.69 |     120K|       |       |          |
+|   1 |  SORT ORDER BY                                |                           |      1 |    690K|  73040 |00:00:05.69 |     120K|    41M|  2292K|   37M (0)|
+|*  2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |    690K|  73040 |00:00:05.50 |     120K|    25M|  4468K|   32M (0)|
+|   3 |    VIEW                                       |                           |      1 |    142K|    142K|00:00:00.09 |    3395 |       |       |          |
+|*  4 |     HASH JOIN                                 |                           |      1 |    142K|    142K|00:00:00.08 |    3395 |  4429K|  1108K| 6953K (0)|
+|   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     755 |       |       |          |
+|   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.02 |    2640 |       |       |          |
+|*  7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |    690K|  73040 |00:00:05.34 |     116K|    10M|  2300K|   10M (0)|
+|   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.01 |    1103 |       |       |          |
+|*  9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |    690K|  73040 |00:00:05.27 |     115K|    79M|  5435K|   97M (0)|
+|  10 |      TABLE ACCESS FULL                        | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.15 |   31547 |       |       |          |
+|  11 |      VIEW                                     |                           |      1 |    690K|  73040 |00:00:04.84 |   84207 |       |       |          |
+|  12 |       WINDOW SORT                             |                           |      1 |    690K|  73040 |00:00:04.76 |   84207 |    27M|  1899K|   24M (0)|
+|  13 |        HASH GROUP BY                          |                           |      1 |    690K|  73040 |00:00:04.58 |   84207 |    89M|  7368K|  163M (0)|
+|* 14 |         HASH JOIN RIGHT OUTER                 |                           |      1 |    690K|    727K|00:00:02.64 |   84207 |   970K|   970K| 1347K (0)|
+|  15 |          VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      15 |       |       |          |
+|* 16 |           HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      15 |  1042K|  1042K| 1303K (0)|
+|  17 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+|* 18 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      12 |       |       |          |
+|* 19 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       5 |       |       |          |
+|* 20 |          HASH JOIN                            |                           |      1 |    690K|    727K|00:00:02.41 |   84192 |  1209K|  1209K| 1275K (0)|
+|  21 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+|  22 |           VIEW                                |                           |      1 |    690K|    727K|00:00:02.21 |   84189 |       |       |          |
+|  23 |            UNION-ALL                          |                           |      1 |    690K|    727K|00:00:02.10 |   84189 |       |       |          |
+|* 24 |             HASH JOIN RIGHT OUTER             |                           |      1 |    523K|    528K|00:00:01.20 |   42108 |   866K|   866K| 2404K (0)|
+|  25 |              TABLE ACCESS FULL                | GT_SCP0049_STD            |      1 |    685 |    685 |00:00:00.01 |      17 |       |       |          |
+|* 26 |              HASH JOIN RIGHT OUTER            |                           |      1 |    523K|    528K|00:00:01.00 |   42091 |  3041K|  1217K| 5082K (0)|
+|  27 |               TABLE ACCESS FULL               | GT_SCP0049_STD_ITEM_TACT  |      1 |  19344 |  18468 |00:00:00.01 |     333 |       |       |          |
+|* 28 |               FILTER                          |                           |      1 |        |    528K|00:00:00.77 |   41758 |       |       |          |
+|* 29 |                HASH JOIN RIGHT OUTER          |                           |      1 |    523K|    528K|00:00:00.68 |   41758 |    70M|  5810K|   83M (0)|
+|  30 |                 TABLE ACCESS FULL             | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.13 |   31547 |       |       |          |
+|* 31 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |    523K|    528K|00:00:00.10 |   10211 |       |       |          |
+|* 32 |             HASH JOIN RIGHT OUTER             |                           |      1 |    166K|    198K|00:00:00.62 |   42081 |  3934K|  1105K| 8791K (0)|
+|  33 |              TABLE ACCESS FULL                | GT_SCP0049_STD_ITEM_YIELD |      1 |  19154 |  18372 |00:00:00.01 |     323 |       |       |          |
+|* 34 |              FILTER                           |                           |      1 |        |    198K|00:00:00.53 |   41758 |       |       |          |
+|* 35 |               HASH JOIN RIGHT OUTER           |                           |      1 |    166K|    198K|00:00:00.50 |   41758 |    70M|  5810K|   83M (0)|
+|  36 |                TABLE ACCESS FULL              | SCM_ITEM_M                |      1 |    801K|    801K|00:00:00.13 |   31547 |       |       |          |
+|* 37 |                TABLE ACCESS FULL              | GT_SCP0049_ALL            |      1 |    166K|    198K|00:00:00.07 |   10211 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("M"."USER_ID_1"="C"."USER_ID")
+   4 - access("A"."DEPT_ID"="B"."DEPT_ID")
+   7 - access("XA"."COMPANY_ID"="M"."COMPANY_ID" AND "XA"."DIVISION_ID"="M"."DIVISION_ID" AND "XA"."SITE_ID"="M"."SITE_ID" AND 
+              "XA"."PLANT_ID"="M"."PLANT_ID" AND "XA"."FACTORY_ID"="M"."FACTORY_ID" AND "XA"."OPERATION_ID"="M"."OPERATION_ID" AND "XA"."LINE_ID"="M"."LINE_ID" AND 
+              UPPER("XA"."ELECTRODE_TYPE")=UPPER("M"."ELECTRODE_TYPE") AND "M"."LOSS_CODE"=CASE "XA"."LOSS_CODE" WHEN 'LA999' THEN 'LA002' WHEN 'LA998' THEN 'LA002' 
+              ELSE "XA"."LOSS_CODE" END )
+   9 - access("XA"."COMPANY_ID"="UM"."COMPANY_ID" AND "XA"."DIVISION_ID"="UM"."DIVISION_ID" AND "XA"."SITE_ID"="UM"."SITE_ID" AND 
+              "XA"."ITEM_ID"="UM"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("XA"."ITEM_ID",1,12))
+  14 - access("SA"."LOSS_CODE"="IB"."LOSS_CODE" AND "IB"."J_PLANT_ID"=CASE "SA"."LOSS_CODE" WHEN 'LA002' THEN "SA"."PLANT_ID" ELSE '@ALL' END  AND 
+              "IB"."J_OPERATION_ID"=CASE "SA"."LOSS_CODE" WHEN 'LA002' THEN "SA"."OPERATION_ID" ELSE '@ALL' END )
+  16 - access("LU"."LOSS_CODE"="LV"."SEGMENT1")
+  18 - filter("LV"."ACTIVE_FLAG"='Y')
+  19 - access("LV"."LOOKUP_TYPE_CODE"='CAPA_UI_CAPA_DEFINIT')
+  20 - access("LK"."LOSS_CODE"=CASE "SA"."LOSS_CODE" WHEN 'LA999' THEN 'LA002' WHEN 'LA998' THEN 'LA002' ELSE "SA"."LOSS_CODE" END )
+  24 - access("T1"."COMPANY_ID"="ST"."COMPANY_ID" AND "T1"."DIVISION_ID"="ST"."DIVISION_ID" AND "T1"."SITE_ID"="ST"."SITE_ID" AND 
+              "T1"."PLANT_ID"="ST"."PLANT_ID" AND "T1"."FACTORY_ID"="ST"."FACTORY_ID" AND "T1"."OPERATION_ID"="ST"."OPERATION_ID" AND "T1"."LINE_ID"="ST"."LINE_ID" 
+              AND UPPER("T1"."ELECTRODE_TYPE")=UPPER("ST"."ELECTRODE_TYPE"))
+  26 - access("T1"."COMPANY_ID"="SI"."COMPANY_ID" AND "T1"."DIVISION_ID"="SI"."DIVISION_ID" AND "T1"."SITE_ID"="SI"."SITE_ID" AND 
+              "T1"."PLANT_ID"="SI"."PLANT_ID" AND "T1"."FACTORY_ID"="SI"."FACTORY_ID" AND "T1"."OPERATION_ID"="SI"."OPERATION_ID" AND "T1"."LINE_ID"="SI"."LINE_ID" 
+              AND UPPER("T1"."ELECTRODE_TYPE")=UPPER("SI"."ELECTRODE_TYPE") AND "T1"."ITEM_ID"="SI"."ITEM_ID")
+  28 - filter(NVL(TRIM("SIM"."ACTIVE_FLAG"),'Y')<>'N')
+  29 - access("T1"."COMPANY_ID"="SIM"."COMPANY_ID" AND "T1"."DIVISION_ID"="SIM"."DIVISION_ID" AND "T1"."SITE_ID"="SIM"."SITE_ID" AND 
+              "T1"."ITEM_ID"="SIM"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("T1"."ITEM_ID",1,12))
+  31 - filter("T1"."LOSS_CODE"<>'LA003')
+  32 - access("T1"."COMPANY_ID"="SI"."COMPANY_ID" AND "T1"."DIVISION_ID"="SI"."DIVISION_ID" AND "T1"."SITE_ID"="SI"."SITE_ID" AND 
+              "T1"."PLANT_ID"="SI"."PLANT_ID" AND "T1"."FACTORY_ID"="SI"."FACTORY_ID" AND "T1"."OPERATION_ID"="SI"."OPERATION_ID" AND "T1"."LINE_ID"="SI"."LINE_ID" 
+              AND "T1"."ITEM_ID"="SI"."ITEM_ID")
+  34 - filter(NVL(TRIM("SIM"."ACTIVE_FLAG"),'Y')<>'N')
+  35 - access("T1"."COMPANY_ID"="SIM"."COMPANY_ID" AND "T1"."DIVISION_ID"="SIM"."DIVISION_ID" AND "T1"."SITE_ID"="SIM"."SITE_ID" AND 
+              "T1"."ITEM_ID"="SIM"."ITEM_ID" AND SUBSTR("ITEM_ID",1,12)=SUBSTR("T1"."ITEM_ID",1,12))
+  37 - filter("T1"."LOSS_CODE"='LA003')
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+   - this is an adaptive plan
+ 

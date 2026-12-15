@@ -1,0 +1,273 @@
+접속: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 · 문장 11 · DEFINE {}
+[1] OK  ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[2] OK  ALTER SESSION DISABLE COMMIT IN PROCEDURE
+[3] OK  ALTER SESSION SET STATISTICS_LEVEL = ALL
+[4] OK  DECLARE V_24 SYS_REFCURSOR; V_25 SYS_REFCURSOR; V_26 SYS_REFCURSOR; V_27 SYS_REFCURSOR; V_
+     > [F1] O_RC ROWS = 13376 , COLS = 65
+     > [F1] PROC_SEC  = 2.78
+     > [F1] FETCH_SEC = 0.92
+     > [F1] GT_SCP0049_ALL               ROWS = 54938
+     > [F1] GT_SCP0049_STD               ROWS = 544
+     > [F1] GT_SCP0049_STD_ITEM_TACT     ROWS = 3365
+     > [F1] GT_SCP0049_STD_ITEM_YIELD    ROWS = 3287
+     > [F1] GT_SCP0049_LOOKUP            ROWS = 38
+[5] OK  DECLARE V_SQL_ID VARCHAR2(13); V_CHILD NUMBER; V_ELA NUMBER; V_GETS NUMBER; V_READS NUMBER
+     > [F2] SQL_ID = fddq65va54pw8 , CHILD = 1 , 누적 ELAPSED_SEC = 1.15 , BUFFER_GETS = 30438 , DISK_READS = 0
+     > [F2] SQL_ID  fddq65va54pw8, child number 1
+     > [F2] -------------------------------------
+     > [F2]  SELECT XA.DIVISION_ID      , XA.COMPANY_ID      , XA.SITE_ID      , 
+     > [F2] XA.SITE_NAME      , XA.PLANT_ID      , XA.FACTORY_ID      , 
+     > [F2] XA.FACTORY_NAME      , XA.LINE_ID      , XA.LINE_NAME      , 
+     > [F2] XA.ELECTRODE_TYPE      , XA.OPERATION_GROUP_NAME      , XA.OPERATION_ID 
+     > [F2]      , XA.OPERATION_NAME      , XA.CATEGORY_ID      , XA.KEY_ID      , 
+     > [F2] CASE WHEN XA.LOSS_CODE = 'LA998' THEN 'LA999' ELSE XA.LOSS_CODE END AS 
+     > [F2] LOSS_CODE      , XA.EDITORBLE_YN      , XA.ITEM_ID      , UM.ITEM_CLASS 
+     > [F2]      , NVL(TRIM(UM.CELL_TYPE), '-') AS CELL_TYPE      , CASE WHEN 
+     > [F2] XA.LOSS_CODE = 'LA001' THEN XA.LANE_QTY ELSE '-' END AS LANE_QTY      , 
+     > [F2] NVL(TRIM(M.DEPARTMENT), CASE WHEN XA.SITE_ID = 'A001' THEN 
+     > [F2] C.DEPT_NAME_KO                                     WHEN XA.SITE_ID = 
+     > [F2] 'A002' THEN C.DEPT_NAME_CN                                     ELSE 
+     > [F2] C.DEPT_NAME_EN                                END) AS DEPARTMENT      , 
+     > [F2] M.USER_ID_1      , M.USER_ID_2      , M.USER_ID_3      , M.USER_ID_4    
+     > [F2]   , M.USER_ID_5      , M.USER_ID_6      , M.US
+     > [F2]  
+     > [F2] Plan hash value: 3810909966
+     > [F2]  
+     > [F2] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [F2] | Id  | Operation                                     | Name                      | Starts | E-Rows | Cost (%CPU)| A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+     > [F2] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [F2] |   0 | SELECT STATEMENT                              |                           |      1 |        |   702K(100)|  13376 |00:00:00.85 |   25477 |       |       |          |
+     > [F2] |   1 |  SORT ORDER BY                                |                           |      1 |  48317 |   702K  (1)|  13376 |00:00:00.85 |   25477 |  7468K|  1086K| 6638K (0)|
+     > [F2] |*  2 |   HASH JOIN RIGHT OUTER                       |                           |      1 |  48317 |   566K  (1)|  13376 |00:00:00.80 |   25477 |    25M|  4468K|   32M (0)|
+     > [F2] |   3 |    VIEW                                       |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.12 |    3395 |       |       |          |
+     > [F2] |*  4 |     HASH JOIN                                 |                           |      1 |    142K|  1374   (1)|    142K|00:00:00.10 |    3395 |  4429K|  1108K| 6953K (0)|
+     > [F2] |   5 |      TABLE ACCESS FULL                        | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |   214   (0)|  21518 |00:00:00.01 |     755 |       |       |          |
+     > [F2] |   6 |      TABLE ACCESS FULL                        | SCM_MST_SSO_USER_INFO     |      1 |    142K|   733   (1)|    142K|00:00:00.03 |    2640 |       |       |          |
+     > [F2] |*  7 |    HASH JOIN RIGHT OUTER                      |                           |      1 |  48317 |   531K  (1)|  13376 |00:00:00.61 |   22082 |    10M|  2300K|   10M (0)|
+     > [F2] |   8 |     TABLE ACCESS FULL                         | SCM_MASTER_MANAGER_M      |      1 |  60746 |   310   (1)|  60746 |00:00:00.01 |    1103 |       |       |          |
+     > [F2] |*  9 |     HASH JOIN RIGHT OUTER                     |                           |      1 |  48317 |   501K  (1)|  13376 |00:00:00.56 |   20979 |  1075K|  1075K| 1807K (0)|
+     > [F2] |  10 |      VIEW                                     |                           |      1 |  47980 | 53529   (1)|   1896 |00:00:00.02 |    6442 |       |       |          |
+     > [F2] |  11 |       NESTED LOOPS                            |                           |      1 |  47980 | 53529   (1)|   1896 |00:00:00.02 |    6442 |       |       |          |
+     > [F2] |  12 |        NESTED LOOPS                           |                           |      1 |  48316 | 53529   (1)|   1896 |00:00:00.01 |    4546 |       |       |          |
+     > [F2] |  13 |         VIEW                                  |                           |      1 |  48316 |  5199   (1)|   1896 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |  14 |          HASH UNIQUE                          |                           |      1 |  48316 |  5199   (1)|   1896 |00:00:00.01 |     752 |  1116K|  1116K| 5803K (0)|
+     > [F2] |  15 |           TABLE ACCESS FULL                   | GT_SCP0049_ALL            |      1 |  48316 |   205   (0)|  54938 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |* 16 |         INDEX UNIQUE SCAN                     | PK_SCM_ITEM_M             |   1896 |      1 |     1   (0)|   1896 |00:00:00.01 |    3794 |       |       |          |
+     > [F2] |  17 |        TABLE ACCESS BY INDEX ROWID            | SCM_ITEM_M                |   1896 |      1 |     2   (0)|   1896 |00:00:00.01 |    1896 |       |       |          |
+     > [F2] |  18 |      VIEW                                     |                           |      1 |  48317 |   418K  (1)|  13376 |00:00:00.54 |   14537 |       |       |          |
+     > [F2] |  19 |       WINDOW SORT                             |                           |      1 |  48317 |   418K  (1)|  13376 |00:00:00.51 |   14537 |  4656K|   904K| 4138K (0)|
+     > [F2] |  20 |        HASH GROUP BY                          |                           |      1 |  48317 |   418K  (1)|  13376 |00:00:00.47 |   14537 |    14M|  1851K|   31M (0)|
+     > [F2] |* 21 |         HASH JOIN RIGHT OUTER                 |                           |      1 |  48317 |   111K  (1)|  54938 |00:00:00.24 |   14537 |   970K|   970K| 1367K (0)|
+     > [F2] |  22 |          VIEW                                 |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |       |       |          |
+     > [F2] |* 23 |           HASH JOIN OUTER                     |                           |      1 |     43 |    21   (0)|    375 |00:00:00.01 |      15 |  1042K|  1042K| 1349K (0)|
+     > [F2] |  24 |            TABLE ACCESS FULL                  | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [F2] |* 25 |            TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    19   (0)|    338 |00:00:00.01 |      12 |       |       |          |
+     > [F2] |* 26 |             INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |     5   (0)|    341 |00:00:00.01 |       5 |       |       |          |
+     > [F2] |* 27 |          HASH JOIN                            |                           |      1 |  48317 |   111K  (1)|  54938 |00:00:00.21 |   14522 |  1209K|  1209K| 1306K (0)|
+     > [F2] |  28 |           TABLE ACCESS FULL                   | GT_SCP0049_LOOKUP         |      1 |     38 |     2   (0)|     38 |00:00:00.01 |       3 |       |       |          |
+     > [F2] |  29 |           VIEW                                |                           |      1 |  48317 |   111K  (1)|  54938 |00:00:00.19 |   14519 |       |       |          |
+     > [F2] |  30 |            UNION-ALL                          |                           |      1 |  48317 |            |  54938 |00:00:00.18 |   14519 |       |       |          |
+     > [F2] |* 31 |             FILTER                            |                           |      1 |        |            |  43792 |00:00:00.12 |    7268 |       |       |          |
+     > [F2] |* 32 |              HASH JOIN RIGHT OUTER            |                           |      1 |  38461 | 56465   (1)|  43792 |00:00:00.11 |    7268 |  1209K|  1209K| 2699K (0)|
+     > [F2] |  33 |               VIEW                            |                           |      1 |  47980 | 53529   (1)|   1896 |00:00:00.02 |    6442 |       |       |          |
+     > [F2] |  34 |                NESTED LOOPS                   |                           |      1 |  47980 | 53529   (1)|   1896 |00:00:00.02 |    6442 |       |       |          |
+     > [F2] |  35 |                 NESTED LOOPS                  |                           |      1 |  48316 | 53529   (1)|   1896 |00:00:00.02 |    4546 |       |       |          |
+     > [F2] |  36 |                  VIEW                         |                           |      1 |  48316 |  5199   (1)|   1896 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |  37 |                   HASH UNIQUE                 |                           |      1 |  48316 |  5199   (1)|   1896 |00:00:00.01 |     752 |  1116K|  1116K| 5805K (0)|
+     > [F2] |  38 |                    TABLE ACCESS FULL          | GT_SCP0049_ALL            |      1 |  48316 |   205   (0)|  54938 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |* 39 |                  INDEX UNIQUE SCAN            | PK_SCM_ITEM_M             |   1896 |      1 |     1   (0)|   1896 |00:00:00.01 |    3794 |       |       |          |
+     > [F2] |  40 |                 TABLE ACCESS BY INDEX ROWID   | SCM_ITEM_M                |   1896 |      1 |     2   (0)|   1896 |00:00:00.01 |    1896 |       |       |          |
+     > [F2] |* 41 |               HASH JOIN RIGHT OUTER           |                           |      1 |  38461 |  2936   (1)|  43792 |00:00:00.07 |     826 |   877K|   877K| 2439K (0)|
+     > [F2] |  42 |                TABLE ACCESS FULL              | GT_SCP0049_STD            |      1 |    544 |     4   (0)|    544 |00:00:00.01 |      12 |       |       |          |
+     > [F2] |* 43 |                HASH JOIN RIGHT OUTER          |                           |      1 |  38461 |  2932   (1)|  43792 |00:00:00.04 |     814 |  1158K|  1158K| 2725K (0)|
+     > [F2] |  44 |                 TABLE ACCESS FULL             | GT_SCP0049_STD_ITEM_TACT  |      1 |   3365 |    18   (0)|   3365 |00:00:00.01 |      62 |       |       |          |
+     > [F2] |* 45 |                 TABLE ACCESS FULL             | GT_SCP0049_ALL            |      1 |  38461 |   206   (1)|  43792 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |* 46 |             FILTER                            |                           |      1 |        |            |  11146 |00:00:00.04 |    7251 |       |       |          |
+     > [F2] |* 47 |              HASH JOIN RIGHT OUTER            |                           |      1 |   9856 | 54758   (1)|  11146 |00:00:00.04 |    7251 |  1209K|  1209K| 2714K (0)|
+     > [F2] |  48 |               VIEW                            |                           |      1 |  47980 | 53529   (1)|   1896 |00:00:00.02 |    6442 |       |       |          |
+     > [F2] |  49 |                NESTED LOOPS                   |                           |      1 |  47980 | 53529   (1)|   1896 |00:00:00.02 |    6442 |       |       |          |
+     > [F2] |  50 |                 NESTED LOOPS                  |                           |      1 |  48316 | 53529   (1)|   1896 |00:00:00.01 |    4546 |       |       |          |
+     > [F2] |  51 |                  VIEW                         |                           |      1 |  48316 |  5199   (1)|   1896 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |  52 |                   HASH UNIQUE                 |                           |      1 |  48316 |  5199   (1)|   1896 |00:00:00.01 |     752 |  1116K|  1116K| 5803K (0)|
+     > [F2] |  53 |                    TABLE ACCESS FULL          | GT_SCP0049_ALL            |      1 |  48316 |   205   (0)|  54938 |00:00:00.01 |     752 |       |       |          |
+     > [F2] |* 54 |                  INDEX UNIQUE SCAN            | PK_SCM_ITEM_M             |   1896 |      1 |     1   (0)|   1896 |00:00:00.01 |    3794 |       |       |          |
+     > [F2] |  55 |                 TABLE ACCESS BY INDEX ROWID   | SCM_ITEM_M                |   1896 |      1 |     2   (0)|   1896 |00:00:00.01 |    1896 |       |       |          |
+     > [F2] |* 56 |               HASH JOIN RIGHT OUTER           |                           |      1 |   9856 |  1229   (1)|  11146 |00:00:00.01 |     809 |  1253K|  1114K| 2056K (0)|
+     > [F2] |  57 |                TABLE ACCESS FULL              | GT_SCP0049_STD_ITEM_YIELD |      1 |   3287 |    17   (0)|   3287 |00:00:00.01 |      57 |       |       |          |
+     > [F2] |* 58 |                TABLE ACCESS FULL              | GT_SCP0049_ALL            |      1 |   9856 |   206   (1)|  11146 |00:00:00.01 |     752 |       |       |          |
+     > [F2] -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     > [F2]  
+     > [F2] Outline Data
+     > [F2] -------------
+     > [F2]  
+     > [F2]   /*+
+     > [F2]       BEGIN_OUTLINE_DATA
+     > [F2]       IGNORE_OPTIM_EMBEDDED_HINTS
+     > [F2]       OPTIMIZER_FEATURES_ENABLE('23.1.0')
+     > [F2]       DB_VERSION('23.1.0')
+     > [F2]       ALL_ROWS
+     > [F2]       OUTLINE_LEAF(@"SEL$6")
+     > [F2]       OUTLINE_LEAF(@"SEL$5")
+     > [F2]       OUTLINE_LEAF(@"SEL$4")
+     > [F2]       OUTLINE_LEAF(@"SEL$9")
+     > [F2]       OUTLINE_LEAF(@"SEL$8")
+     > [F2]       OUTLINE_LEAF(@"SEL$7")
+     > [F2]       OUTLINE_LEAF(@"SET$1")
+     > [F2]       OUTLINE_LEAF(@"SEL$10")
+     > [F2]       OUTLINE_LEAF(@"SEL$335DD26A")
+     > [F2]       MERGE(@"SEL$3" >"SEL$2")
+     > [F2]       OUTLINE_LEAF(@"SEL$11")
+     > [F2]       OUTLINE_LEAF(@"SEL$13")
+     > [F2]       OUTLINE_LEAF(@"SEL$12")
+     > [F2]       OUTLINE_LEAF(@"SEL$1")
+     > [F2]       OUTLINE(@"SEL$2")
+     > [F2]       OUTLINE(@"SEL$3")
+     > [F2]       NO_ACCESS(@"SEL$1" "XA"@"SEL$1")
+     > [F2]       NO_ACCESS(@"SEL$1" "UM"@"SEL$1")
+     > [F2]       FULL(@"SEL$1" "M"@"SEL$1")
+     > [F2]       NO_ACCESS(@"SEL$1" "C"@"SEL$1")
+     > [F2]       LEADING(@"SEL$1" "XA"@"SEL$1" "UM"@"SEL$1" "M"@"SEL$1" "C"@"SEL$1")
+     > [F2]       USE_HASH(@"SEL$1" "UM"@"SEL$1")
+     > [F2]       USE_HASH(@"SEL$1" "M"@"SEL$1")
+     > [F2]       USE_HASH(@"SEL$1" "C"@"SEL$1")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$1" "UM"@"SEL$1")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$1" "M"@"SEL$1")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$1" "C"@"SEL$1")
+     > [F2]       FULL(@"SEL$335DD26A" "LK"@"SEL$2")
+     > [F2]       NO_ACCESS(@"SEL$335DD26A" "SA"@"SEL$3")
+     > [F2]       NO_ACCESS(@"SEL$335DD26A" "IB"@"SEL$3")
+     > [F2]       LEADING(@"SEL$335DD26A" "LK"@"SEL$2" "SA"@"SEL$3" "IB"@"SEL$3")
+     > [F2]       USE_HASH(@"SEL$335DD26A" "SA"@"SEL$3")
+     > [F2]       USE_HASH(@"SEL$335DD26A" "IB"@"SEL$3")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$335DD26A" "IB"@"SEL$3")
+     > [F2]       USE_HASH_AGGREGATION(@"SEL$335DD26A" GROUP_BY)
+     > [F2]       FULL(@"SEL$11" "B"@"SEL$11")
+     > [F2]       FULL(@"SEL$11" "A"@"SEL$11")
+     > [F2]       LEADING(@"SEL$11" "B"@"SEL$11" "A"@"SEL$11")
+     > [F2]       USE_HASH(@"SEL$11" "A"@"SEL$11")
+     > [F2]       NO_ACCESS(@"SEL$12" "KT"@"SEL$12")
+     > [F2]       INDEX(@"SEL$12" "KM"@"SEL$12" ("SCM_ITEM_M_SN"."ITEM_ID" "SCM_ITEM_M_SN"."COMPANY_ID" "SCM_ITEM_M_SN"."DIVISION_ID" "SCM_ITEM_M_SN"."SITE_ID"))
+     > [F2]       LEADING(@"SEL$12" "KT"@"SEL$12" "KM"@"SEL$12")
+     > [F2]       USE_NL(@"SEL$12" "KM"@"SEL$12")
+     > [F2]       NLJ_BATCHING(@"SEL$12" "KM"@"SEL$12")
+     > [F2]       FULL(@"SEL$13" "GT_SCP0049_ALL"@"SEL$13")
+     > [F2]       USE_HASH_AGGREGATION(@"SEL$13" UNIQUE)
+     > [F2]       FULL(@"SEL$10" "LU"@"SEL$10")
+     > [F2]       INDEX_RS_ASC(@"SEL$10" "LV"@"SEL$10" ("SCM_SYS_LOOKUP_VALUE_SN"."LOOKUP_TYPE_CODE" "SCM_SYS_LOOKUP_VALUE_SN"."SEGMENT1" "SCM_SYS_LOOKUP_VALUE_SN"."SEGMENT2" 
+     > [F2]               "SCM_SYS_LOOKUP_VALUE_SN"."SEGMENT3" "SCM_SYS_LOOKUP_VALUE_SN"."SEGMENT4" "SCM_SYS_LOOKUP_VALUE_SN"."SEGMENT5"))
+     > [F2]       BATCH_TABLE_ACCESS_BY_ROWID(@"SEL$10" "LV"@"SEL$10")
+     > [F2]       LEADING(@"SEL$10" "LU"@"SEL$10" "LV"@"SEL$10")
+     > [F2]       USE_HASH(@"SEL$10" "LV"@"SEL$10")
+     > [F2]       FULL(@"SEL$7" "T1"@"SEL$7")
+     > [F2]       FULL(@"SEL$7" "SI"@"SEL$7")
+     > [F2]       NO_ACCESS(@"SEL$7" "SIM"@"SEL$7")
+     > [F2]       LEADING(@"SEL$7" "T1"@"SEL$7" "SI"@"SEL$7" "SIM"@"SEL$7")
+     > [F2]       USE_HASH(@"SEL$7" "SI"@"SEL$7")
+     > [F2]       USE_HASH(@"SEL$7" "SIM"@"SEL$7")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$7" "SI"@"SEL$7")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$7" "SIM"@"SEL$7")
+     > [F2]       FULL(@"SEL$4" "T1"@"SEL$4")
+     > [F2]       FULL(@"SEL$4" "SI"@"SEL$4")
+     > [F2]       FULL(@"SEL$4" "ST"@"SEL$4")
+     > [F2]       NO_ACCESS(@"SEL$4" "SIM"@"SEL$4")
+     > [F2]       LEADING(@"SEL$4" "T1"@"SEL$4" "SI"@"SEL$4" "ST"@"SEL$4" "SIM"@"SEL$4")
+     > [F2]       USE_HASH(@"SEL$4" "SI"@"SEL$4")
+     > [F2]       USE_HASH(@"SEL$4" "ST"@"SEL$4")
+     > [F2]       USE_HASH(@"SEL$4" "SIM"@"SEL$4")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$4" "SI"@"SEL$4")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$4" "ST"@"SEL$4")
+     > [F2]       SWAP_JOIN_INPUTS(@"SEL$4" "SIM"@"SEL$4")
+     > [F2]       NO_ACCESS(@"SEL$5" "IT"@"SEL$5")
+     > [F2]       INDEX(@"SEL$5" "IM"@"SEL$5" ("SCM_ITEM_M_SN"."ITEM_ID" "SCM_ITEM_M_SN"."COMPANY_ID" "SCM_ITEM_M_SN"."DIVISION_ID" "SCM_ITEM_M_SN"."SITE_ID"))
+     > [F2]       LEADING(@"SEL$5" "IT"@"SEL$5" "IM"@"SEL$5")
+     > [F2]       USE_NL(@"SEL$5" "IM"@"SEL$5")
+     > [F2]       NLJ_BATCHING(@"SEL$5" "IM"@"SEL$5")
+     > [F2]       FULL(@"SEL$6" "GT_SCP0049_ALL"@"SEL$6")
+     > [F2]       USE_HASH_AGGREGATION(@"SEL$6" UNIQUE)
+     > [F2]       NO_ACCESS(@"SEL$8" "JT"@"SEL$8")
+     > [F2]       INDEX(@"SEL$8" "JM"@"SEL$8" ("SCM_ITEM_M_SN"."ITEM_ID" "SCM_ITEM_M_SN"."COMPANY_ID" "SCM_ITEM_M_SN"."DIVISION_ID" "SCM_ITEM_M_SN"."SITE_ID"))
+     > [F2]       LEADING(@"SEL$8" "JT"@"SEL$8" "JM"@"SEL$8")
+     > [F2]       USE_NL(@"SEL$8" "JM"@"SEL$8")
+     > [F2]       NLJ_BATCHING(@"SEL$8" "JM"@"SEL$8")
+     > [F2]       FULL(@"SEL$9" "GT_SCP0049_ALL"@"SEL$9")
+     > [F2]       USE_HASH_AGGREGATION(@"SEL$9" UNIQUE)
+     > [F2]       END_OUTLINE_DATA
+     > [F2]   */
+     > [F2]  
+     > [F2] Predicate Information (identified by operation id):
+     > [F2] ---------------------------------------------------
+     > [F2]  
+     > [F2]    2 - access("M"."USER_ID_1"="C"."USER_ID")
+     > [F2]    4 - access("A"."DEPT_ID"="B"."DEPT_ID")
+     > [F2]    7 - access("XA"."COMPANY_ID"="M"."COMPANY_ID" AND "XA"."DIVISION_ID"="M"."DIVISION_ID" AND "XA"."SITE_ID"="M"."SITE_ID" AND "XA"."PLANT_ID"="M"."PLANT_ID" AND 
+     > [F2]               "XA"."FACTORY_ID"="M"."FACTORY_ID" AND "XA"."OPERATION_ID"="M"."OPERATION_ID" AND "XA"."LINE_ID"="M"."LINE_ID" AND 
+     > [F2]               UPPER("XA"."ELECTRODE_TYPE")=UPPER("M"."ELECTRODE_TYPE") AND "M"."LOSS_CODE"=CASE "XA"."LOSS_CODE" WHEN 'LA999' THEN 'LA002' WHEN 'LA998' THEN 'LA002' ELSE 
+     > [F2]               "XA"."LOSS_CODE" END )
+     > [F2]    9 - access("XA"."COMPANY_ID"="UM"."COMPANY_ID" AND "XA"."DIVISION_ID"="UM"."DIVISION_ID" AND "XA"."SITE_ID"="UM"."SITE_ID" AND "XA"."ITEM_ID"="UM"."ITEM_ID")
+     > [F2]   16 - access("KM"."ITEM_ID"="KT"."ITEM_ID" AND "KM"."COMPANY_ID"="KT"."COMPANY_ID" AND "KM"."DIVISION_ID"="KT"."DIVISION_ID" AND "KM"."SITE_ID"="KT"."SITE_ID")
+     > [F2]   21 - access("SA"."LOSS_CODE"="IB"."LOSS_CODE" AND "IB"."J_PLANT_ID"=CASE "SA"."LOSS_CODE" WHEN 'LA002' THEN "SA"."PLANT_ID" ELSE '@ALL' END  AND 
+     > [F2]               "IB"."J_OPERATION_ID"=CASE "SA"."LOSS_CODE" WHEN 'LA002' THEN "SA"."OPERATION_ID" ELSE '@ALL' END )
+     > [F2]   23 - access("LU"."LOSS_CODE"="LV"."SEGMENT1")
+     > [F2]   25 - filter("LV"."ACTIVE_FLAG"='Y')
+     > [F2]   26 - access("LV"."LOOKUP_TYPE_CODE"='CAPA_UI_CAPA_DEFINIT')
+     > [F2]   27 - access("LK"."LOSS_CODE"=CASE "SA"."LOSS_CODE" WHEN 'LA999' THEN 'LA002' WHEN 'LA998' THEN 'LA002' ELSE "SA"."LOSS_CODE" END )
+     > [F2]   31 - filter(NVL(TRIM("SIM"."ACTIVE_FLAG"),'Y')<>'N')
+     > [F2]   32 - access("T1"."COMPANY_ID"="SIM"."COMPANY_ID" AND "T1"."DIVISION_ID"="SIM"."DIVISION_ID" AND "T1"."SITE_ID"="SIM"."SITE_ID" AND "T1"."ITEM_ID"="SIM"."ITEM_ID")
+     > [F2]   39 - access("IM"."ITEM_ID"="IT"."ITEM_ID" AND "IM"."COMPANY_ID"="IT"."COMPANY_ID" AND "IM"."DIVISION_ID"="IT"."DIVISION_ID" AND "IM"."SITE_ID"="IT"."SITE_ID")
+     > [F2]   41 - access("T1"."COMPANY_ID"="ST"."COMPANY_ID" AND "T1"."DIVISION_ID"="ST"."DIVISION_ID" AND "T1"."SITE_ID"="ST"."SITE_ID" AND "T1"."PLANT_ID"="ST"."PLANT_ID" 
+     > [F2]               AND "T1"."FACTORY_ID"="ST"."FACTORY_ID" AND "T1"."OPERATION_ID"="ST"."OPERATION_ID" AND "T1"."LINE_ID"="ST"."LINE_ID" AND 
+     > [F2]               UPPER("T1"."ELECTRODE_TYPE")=UPPER("ST"."ELECTRODE_TYPE"))
+     > [F2]   43 - access("T1"."COMPANY_ID"="SI"."COMPANY_ID" AND "T1"."DIVISION_ID"="SI"."DIVISION_ID" AND "T1"."SITE_ID"="SI"."SITE_ID" AND "T1"."PLANT_ID"="SI"."PLANT_ID" 
+     > [F2]               AND "T1"."FACTORY_ID"="SI"."FACTORY_ID" AND "T1"."OPERATION_ID"="SI"."OPERATION_ID" AND "T1"."LINE_ID"="SI"."LINE_ID" AND 
+     > [F2]               UPPER("T1"."ELECTRODE_TYPE")=UPPER("SI"."ELECTRODE_TYPE") AND "T1"."ITEM_ID"="SI"."ITEM_ID")
+     > [F2]   45 - filter("T1"."LOSS_CODE"<>'LA003')
+     > [F2]   46 - filter(NVL(TRIM("SIM"."ACTIVE_FLAG"),'Y')<>'N')
+     > [F2]   47 - access("T1"."COMPANY_ID"="SIM"."COMPANY_ID" AND "T1"."DIVISION_ID"="SIM"."DIVISION_ID" AND "T1"."SITE_ID"="SIM"."SITE_ID" AND "T1"."ITEM_ID"="SIM"."ITEM_ID")
+     > [F2]   54 - access("JM"."ITEM_ID"="JT"."ITEM_ID" AND "JM"."COMPANY_ID"="JT"."COMPANY_ID" AND "JM"."DIVISION_ID"="JT"."DIVISION_ID" AND "JM"."SITE_ID"="JT"."SITE_ID")
+     > [F2]   56 - access("T1"."COMPANY_ID"="SI"."COMPANY_ID" AND "T1"."DIVISION_ID"="SI"."DIVISION_ID" AND "T1"."SITE_ID"="SI"."SITE_ID" AND "T1"."PLANT_ID"="SI"."PLANT_ID" 
+     > [F2]               AND "T1"."FACTORY_ID"="SI"."FACTORY_ID" AND "T1"."OPERATION_ID"="SI"."OPERATION_ID" AND "T1"."LINE_ID"="SI"."LINE_ID" AND "T1"."ITEM_ID"="SI"."ITEM_ID")
+     > [F2]   58 - filter("T1"."LOSS_CODE"='LA003')
+     > [F2]  
+     > [F2] Note
+     > [F2] -----
+     > [F2]    - dynamic statistics used: dynamic sampling (level=2)
+     > [F2]    - this is an adaptive plan
+     > [F2]  
+[6] OK  DECLARE BEGIN FOR R IN ( SELECT NAME, VALUE FROM V$PARAMETER WHERE NAME IN ('optimizer_dyn
+     > [F3] optimizer_adaptive_plans           = TRUE
+     > [F3] optimizer_adaptive_statistics      = FALSE
+     > [F3] optimizer_dynamic_sampling         = 2
+     > [F3] optimizer_features_enable          = 23.1.0
+     > [F3] optimizer_index_cost_adj           = 100
+     > [F3] optimizer_mode                     = ALL_ROWS
+     > [F3] optimizer_use_sql_plan_baselines   = TRUE
+     > [F3] statistics_level                   = ALL
+     > [F3] GLOBAL_TEMP_TABLE_STATS(GT_SCP0049_ALL) = SESSION
+[7] OK  BEGIN FOR R IN ( SELECT OWNER, TABLE_NAME, NUM_ROWS, BLOCKS , TO_CHAR(LAST_ANALYZED, 'YYYY
+     > [F4] FP_MGR.SCM_ITEM_M                   NUM_ROWS = 801588 , BLOCKS = 32656 , LAST_ANALYZED = 2026-11-29 15:14 , STALE = NO , LOCKED = - , SCOPE = SHARED
+     > [F4] FP_MGR.SCM_MASTER_MANAGER_M         NUM_ROWS = 60746 , BLOCKS = 1136 , LAST_ANALYZED = 2026-12-03 17:03 , STALE = NO , LOCKED = - , SCOPE = SHARED
+     > [F4] FP_MGR.SCM_SYS_LOOKUP_VALUE         NUM_ROWS = 16541 , BLOCKS = 320 , LAST_ANALYZED = 2026-11-22 12:45 , STALE = NO , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.GT_SCP0049_ALL               NUM_ROWS = (없음) , BLOCKS = (없음) , LAST_ANALYZED = (없음) , STALE = - , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.GT_SCP0049_LOOKUP            NUM_ROWS = (없음) , BLOCKS = (없음) , LAST_ANALYZED = (없음) , STALE = - , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.GT_SCP0049_STD               NUM_ROWS = (없음) , BLOCKS = (없음) , LAST_ANALYZED = (없음) , STALE = - , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.GT_SCP0049_STD_ITEM_TACT     NUM_ROWS = (없음) , BLOCKS = (없음) , LAST_ANALYZED = (없음) , STALE = - , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.GT_SCP0049_STD_ITEM_YIELD    NUM_ROWS = (없음) , BLOCKS = (없음) , LAST_ANALYZED = (없음) , STALE = - , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.SCM_MST_SSO_DEPT_INFO        NUM_ROWS = 21518 , BLOCKS = 784 , LAST_ANALYZED = 2026-11-25 00:19 , STALE = NO , LOCKED = - , SCOPE = SHARED
+     > [F4] SCM_MGR.SCM_MST_SSO_USER_INFO        NUM_ROWS = 142673 , BLOCKS = 2696 , LAST_ANALYZED = 2026-11-25 00:04 , STALE = NO , LOCKED = - , SCOPE = SHARED
+[8] OK  BEGIN FOR R IN ( SELECT I.TABLE_OWNER, I.TABLE_NAME, I.INDEX_NAME, I.STATUS , LISTAGG(C.CO
+     > [F5] FP_MGR.SCM_ITEM_M             IX01_SCM_ITEM_M                  VALID (DIVISION_ID, ITEM_TYPE)
+     > [F5] FP_MGR.SCM_ITEM_M             IX02_SCM_ITEM_M                  VALID (ITEM_CLASS, APPLIED_MODEL)
+     > [F5] FP_MGR.SCM_ITEM_M             IX03_SCM_ITEM_M                  VALID (ACTIVE_FLAG)
+     > [F5] FP_MGR.SCM_ITEM_M             IX_SCM_ITEM_M_FBI01              VALID (DIVISION_ID, SYS_NC00079$)
+     > [F5] FP_MGR.SCM_ITEM_M             PK_SCM_ITEM_M                    VALID (ITEM_ID, COMPANY_ID, DIVISION_ID, SITE_ID)
+     > [F5] FP_MGR.SCM_MASTER_MANAGER_M   PK_SCM_MASTER_MANAGER_M          VALID (COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, LINE_ID, ELECTRODE_TYPE, LOSS_CODE)
+     > [F5] FP_MGR.SCM_SYS_LOOKUP_VALUE   PK_SCM_SYS_LOOKUP_VALUE          VALID (LOOKUP_TYPE_CODE, SEGMENT1, SEGMENT2, SEGMENT3, SEGMENT4, SEGMENT5)
+     > [F5] SCM_MGR.SCM_MST_SSO_DEPT_INFO  IDX_SCM_MST_SSO_DEPT_INFO_N1     VALID (UPPER_DEPT_ID)
+     > [F5] SCM_MGR.SCM_MST_SSO_DEPT_INFO  PK_SCM_MST_SSO_DEPT_INFO         VALID (DEPT_ID)
+     > [F5] SCM_MGR.SCM_MST_SSO_USER_INFO  IDX01_SCM_MST_SSO_USER_INFO      VALID (DEPT_ID)
+     > [F5] SCM_MGR.SCM_MST_SSO_USER_INFO  IDX02_SCM_MST_SSO_USER_INFO      VALID (SYS_NC00026$)
+     > [F5] SCM_MGR.SCM_MST_SSO_USER_INFO  PK_SCM_MST_SSO_USER_INFO         VALID (USER_ID)
+[9] OK  ROLLBACK
+[10] OK  ALTER SESSION ENABLE COMMIT IN PROCEDURE
+[11] OK  ALTER SESSION SET STATISTICS_LEVEL = TYPICAL
+ROLLBACK (--commit 없음)

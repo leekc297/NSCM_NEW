@@ -1,0 +1,11 @@
+import sys,time; sys.path.insert(0,r"C:/Projects/NSCM/_artifacts/_diagnostics"); import ora,oracledb
+u,p,d=ora.conn_info(); c=oracledb.connect(user=u,password=p,dsn=d); c.call_timeout=90000; k=c.cursor(); k.execute("ALTER SESSION SET CURRENT_SCHEMA=SCM_MGR")
+k.execute("select object_name,object_id from all_objects where owner='SCM_MGR' and object_name='PKG_SSP0026' and object_type='PACKAGE BODY'"); oid=k.fetchone()[1]
+k.execute("select table_name,duration,num_rows,blocks from all_tables where owner='SCM_MGR' and table_name like 'GT_0026%'"); print(k.fetchall())
+k.execute("select line,text from all_source where owner='SCM_MGR' and name='PKG_SSP0026' and type='PACKAGE BODY' and line between 826 and 905 order by line"); print(''.join(f'{a} {b}' for a,b in k.fetchall()))
+def snap(): k.execute("SELECT PROGRAM_LINE#,SQL_ID,SUM(ELAPSED_TIME),SUM(BUFFER_GETS),SUM(EXECUTIONS) FROM V$SQL WHERE PROGRAM_ID=:o GROUP BY PROGRAM_LINE#,SQL_ID",o=oid); return {r[:2]:r[2:] for r in k.fetchall()}
+def go(div,n=''):
+    a=snap(); t=time.time(); rc=[k.var(oracledb.CURSOR) for _ in range(2)]
+    k.callproc('PKG_SSP0026.P_SSP0026_GET_SHIPMENT_REQUEST_PACK',['pack',div,'ALL','ALL','ALL','ALL',None,None,'20261214','20270211','perfchk',None]+rc); v=rc[0].getvalue(); r=len(v.fetchall()); t=time.time()-t; c.rollback(); b=snap()
+    z=sorted(((b[q][0]-a.get(q,(0,0,0))[0],b[q][1]-a.get(q,(0,0,0))[1],q[0]) for q in b),reverse=True)[:6]; print(div,n,round(t,2),r,[(q[2],round(q[0]/1e6,3),q[1]) for q in z if q[0]>3000],flush=True)
+go('81','새 세션'); go('81'); go('82'); go('40'); go('81','40 다음'); c.commit(); go('81','커밋 뒤')

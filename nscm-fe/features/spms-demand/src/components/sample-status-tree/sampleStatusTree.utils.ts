@@ -1,9 +1,13 @@
 // SPMS 공통 — 샘플 현황 Tree 커서 → LGES Tree 데이터 변환 순수함수.
-//   SDM2010(생산요청)/SDM2020(계획수율)이 같은 Tree 를 공유한다 (PKG_SDM2010/PKG_SDM2020
-//   P_SDMxxxx_GET_PJT_SAMPLE_TREE — 커서 계약 동일, 사내 DB 실측 2026-08-31):
+//   SDM2010(생산요청)/SDM2020(계획수율)이 같은 Tree 와 같은 SP(PKG_SDM2010.P_SDM2010_GET_PJT_SAMPLE_TREE —
+//   2026-09-08 SDM2020 도 이 SP 로 전환)를 공유한다:
 //   LEVEL_NO(1 고객 / 2 프로젝트 코드 / 3 빌드 No.) + ITEM_ID(표시·키) + UPPER_ITEM_ID(부모 키)
-//   + IN_PROGRESS('PROGRESS' = 진행 중 빌드 보유) + DPJT_BUILD_NO(레벨 3 만 — 실키, 예 '26VW01-A1-N1').
+//   + IN_PROGRESS(진행 중 빌드 보유 — SP 는 DPJT_BUILD_STATUS 'INPROGRESS' 를 집계해 내린다. 구 SDM2020 SP 표기
+//   'PROGRESS' 도 허용) + DPJT_BUILD_NO(레벨 3 만 — 실키, 예 '26VW01-A1-N1').
 //   레벨 3 의 ITEM_ID 는 코드 접두를 뗀 표시값('A1-N1') 이라 조회 키는 DPJT_BUILD_NO 를 쓴다.
+//   빌드가 없는 프로젝트는 레벨 3 행의 DPJT_BUILD_NO 가 비어 오므로 프로젝트 노드만 남는다.
+//   + DPJT_AUTH_TYPE(ADMIN/WRITE/READ — 레벨 2·3) / DPJT_AUTH_TYPE_DISP(태그 텍스트) · COLOR_TYPE(Tag colorType) — 레벨 2 만
+//   (2026-09-17 SP 추가분 — 프로젝트 권한 태그).
 import type { TreeData } from '@shared/lges';
 
 import { toText } from '../../lib/call-proc';
@@ -22,12 +26,15 @@ export interface SampleTreeRow {
 export interface SelectedBuild {
   dpjtCode: string;
   dpjtBuildNo: string;
+  aprId?: string;
 }
 
 const LEVEL = { CUSTOMER: 1, PROJECT: 2, BUILD: 3 } as const;
-const IN_PROGRESS = 'PROGRESS' as const;
+// 진행 중 표기 — PKG_SDM2010 = 'INPROGRESS'(DPJT_BUILD_STATUS 도메인), 구 PKG_SDM2020 = 'PROGRESS'
+const IN_PROGRESS_MARKS = new Set(['INPROGRESS', 'PROGRESS']);
 const SEP = '|';
 const BUILD_PREFIX = `build${SEP}`;
+const PROJECT_PREFIX = `project${SEP}`;
 
 const levelOf = (row: SampleTreeRow): number => Number(toText(row.LEVEL_NO) || '0');
 
@@ -43,15 +50,37 @@ export const parseBuildNodeId = (id: string): SelectedBuild | null => {
   return { dpjtCode, dpjtBuildNo };
 };
 
-/** 진행 샘플 현황 스위치 — On 이면 IN_PROGRESS='PROGRESS' 행만 (커서가 상위 레벨까지 집계해 내려준다) */
+/**
+ * 프로젝트(레벨 2) 노드 id → 프로젝트 코드. 그 외(고객/빌드) 노드면 null.
+ * 빌드가 아직 없는 프로젝트에서 새 빌드를 등록하려면 이 선택이 필요하다 (SDM2010 생산요청).
+ * 소비하지 않는 화면은 onSelectProject 를 넘기지 않으면 그만이라 기존 동작은 그대로다.
+ */
+export const parseProjectNodeId = (id: string): string | null => {
+  if (!id.startsWith(PROJECT_PREFIX)) return null;
+  return id.slice(PROJECT_PREFIX.length) || null;
+};
+
+/** 진행 샘플 현황 스위치 — On 이면 IN_PROGRESS 가 진행 표기(INPROGRESS/PROGRESS)인 행만 (커서가 상위 레벨까지 집계해 내려준다) */
 export const filterProgressRows = (
   rows: SampleTreeRow[],
   inProgressOnly: boolean
 ): SampleTreeRow[] =>
-  inProgressOnly ? rows.filter(row => toText(row.IN_PROGRESS) === IN_PROGRESS) : rows;
+  inProgressOnly
+    ? rows.filter(row => IN_PROGRESS_MARKS.has(toText(row.IN_PROGRESS).trim().toUpperCase()))
+    : rows;
+
+/**
+ * 프로젝트(레벨 2) 노드 표시 치환 — 컴포넌트가 프로젝트 권한 태그를 붙일 때 쓴다.
+ * 이 파일은 순수함수(.ts)라 JSX 를 모른다. 넘기지 않으면 프로젝트 코드 그대로 (기존 동작).
+ */
+export type ProjectLabelRenderer = (row: SampleTreeRow, name: string) => TreeData['nodeName'];
 
 /** flat 커서 행 → 고객 > 프로젝트 > 빌드 No. 3-level TreeData (커서 순서 유지, 부모 없는 행은 버린다) */
-export const toTreeData = (rows: SampleTreeRow[], selected?: SelectedBuild): TreeData[] => {
+export const toTreeData = (
+  rows: SampleTreeRow[],
+  selected?: SelectedBuild,
+  projectLabel?: ProjectLabelRenderer
+): TreeData[] => {
   const customers: TreeData[] = [];
   const customerByKey = new Map<string, TreeData>();
   const projectByKey = new Map<string, TreeData>();
@@ -67,7 +96,11 @@ export const toTreeData = (rows: SampleTreeRow[], selected?: SelectedBuild): Tre
     const key = toText(row.ITEM_ID);
     const customer = customerByKey.get(toText(row.UPPER_ITEM_ID));
     if (!key || !customer || projectByKey.has(key)) continue;
-    const node: TreeData = { id: `project${SEP}${key}`, nodeName: key, childrens: [] };
+    const node: TreeData = {
+      id: `${PROJECT_PREFIX}${key}`,
+      nodeName: projectLabel ? projectLabel(row, key) : key,
+      childrens: [],
+    };
     projectByKey.set(key, node);
     customer.childrens?.push(node);
   }
@@ -88,14 +121,58 @@ export const toTreeData = (rows: SampleTreeRow[], selected?: SelectedBuild): Tre
   return customers;
 };
 
+export const collectExpandedIdsProject = (nodes: TreeData[], project: string): string[] => {
+  const ids: string[] = [];
+  const walk = (list: TreeData[]) => {
+    for (const node of list) {
+      if (node.childrens && node.childrens.length > 0) {
+        if (node.id.indexOf('project') > -1 || node.id === project) {
+          ids.push(node.id);
+          walk(node.childrens);
+        }
+      }
+    }
+  };
+  walk(nodes);
+  return ids;
+};
+
 /** 전 노드 기본 펼침 — 설계서 레이아웃(전 레벨 펼친 상태) 기준. 자식 있는 노드 id 만 모은다 */
-export const collectExpandedIds = (nodes: TreeData[]): string[] => {
+export const collectExpandedIdsAll = (nodes: TreeData[]): string[] => {
   const ids: string[] = [];
   const walk = (list: TreeData[]) => {
     for (const node of list) {
       if (node.childrens && node.childrens.length > 0) {
         ids.push(node.id);
         walk(node.childrens);
+      }
+    }
+  };
+  walk(nodes);
+  return ids;
+};
+
+export const collectExpandedIds = (nodes: TreeData[]): string[] => {
+  const ids: string[] = [];
+  const walk = (list: TreeData[]) => {
+    for (const node of list) {
+      if (node.childrens && node.childrens.length > 0) {
+        if (node.id.indexOf('customer') > -1 || node.isSelected) {
+          ids.push(node.id);
+          walk(node.childrens);
+        }
+        if (node.id.indexOf('project') > -1) {
+          let test = false;
+          node.childrens.forEach(row => {
+            if (row.isSelected) {
+              test = true;
+            }
+          });
+          if (test) {
+            ids.push(node.id);
+            walk(node.childrens);
+          }
+        }
       }
     }
   };

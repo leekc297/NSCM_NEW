@@ -7,7 +7,7 @@
   "title": "VM 자가진단 S13 사용자 지적: U45 BATCH JOB 병렬 0/10건 실행 64분 B20261212_102540",
   "screen": "",
   "sig": "R12|S13|U45|B20261212_102540",
-  "count": 1,
+  "count": 2,
   "repeat": null,
   "detail": "BATCH JOB B20261212_102540 단계 run, 동시 수 10, 반영 중 0건, 시작할 수 있는 항목 20261205124736_SELF, 20261210203209_INC, 20261211224115_SELF, 20261210015831_SELF, 20261209155907_SELF, 20261210222930_SELF, 20261211083341_INC, 20261211080121_INC, 20261211155419_INC, 20261209212034_ · 64분째(기준 2분) · 자가진단 2026-12-12 12:35~2026-12-12 12:35 개선안 반영 게이트, 2026-12-12 12:58~2026-12-12 13:00 개선안 반영 게이트, 2026-12-12 13:01~2026-12-12 13:01 개선안 반영 게이트 · 부하 CPU null%, 여유 메모리 6548MB · 대기 사유 기록 없음 · 대기 요청 4건 · 기록 .vibe/orch/batches/B20261212_102540.md",
   "evidence": {
@@ -40,72 +40,120 @@
       "by": "VMO",
       "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212131316_INC 대기라 닫지 않음(개선안 대기)",
       "grade": "A"
+    },
+    {
+      "at": "2026-12-14T23:02:49+09:00",
+      "by": "VMO",
+      "what": "S13 항목 다시 나옴. 개선안 20261212131316_INC 처리 전이라 새 사건 없이 횟수만 올림",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-15T02:40:49+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 218분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-15T02:41:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-15T02:45:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 1) 지금 경보(0/10건, 219분)는 U45 감지기 오판. orch-usercheck.js batchParallelUnderrun 의 항목 고르기는 status pending 만 보고, 반영 차례 판정 orch-batch.js:135 waiting 이 빼는 park, userHold, autoTried, 원인 안 대기를 빼지 않음. 2026-12-15 02:44 같은 조건 재계산: 지금 방식 10건 중 9건이 park(slow 5, slow-skip 4), park 를 빼면 1건(20261209070612_INC)이라 can < · 개선안 등록 20261215024507_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261212131316_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-15T02-41-09_inc20261212130606R12ALL_claude_orch.log",
+      "sec": 233,
+      "turns": 26,
+      "costUsd": 1.5247727999999998,
+      "files": []
     }
   ],
   "waitWhy": "",
   "waitAt": "",
   "agent": {
     "cause_class": "engine",
-    "cause": "1) 동시 건수 상한이 여유 메모리로 1건이 됨. orch-selfcheck.js:1734 waveCap = 1 + (여유 메모리 - 6144) / 600 이라 2건은 6744MB 이상 필요. 12:05~13:07 mem.jsonl 13회 중 6744MB 이상 1회. U45 감지기(orch-usercheck.js:1420~1455)는 이 상한을 보지 않아 0/10 으로 판정함. 2) 사건 조치, 규칙 점검이 AI 자리를 쓰는 동안 orch-selfcheck.js:1744 applyIdle 은 반영 시작을 허용하지만 orch-agent.js:816 reserve 가 busy 면 null 을 돌려주어 orch-improve.js:701 에서 busy 로 돌아옴. 12-12 에 반영 아닌 일이 자리를 쓰는 중 난 selfcheck.solo 13회.",
+    "cause": "1) 지금 경보(0/10건, 219분)는 U45 감지기 오판. orch-usercheck.js batchParallelUnderrun 의 항목 고르기는 status pending 만 보고, 반영 차례 판정 orch-batch.js:135 waiting 이 빼는 park, userHold, autoTried, 원인 안 대기를 빼지 않음. 2026-12-15 02:44 같은 조건 재계산: 지금 방식 10건 중 9건이 park(slow 5, slow-skip 4), park 를 빼면 1건(20261209070612_INC)이라 can < 2 로 실패가 나지 않음. 2) 12-12 원인(AI 자리 사용 중 reserve 가 null)은 그대로 남음. orch-agent.js:864 첫 문장 if (busy) return null. 3) 목록 밖 급한 안이 맨 앞이면 orch-batch.js:926 wave 가 null 을 돌려 1건씩 반영함.",
     "actions": [
       {
         "grade": "A",
-        "what": "events.jsonl, mem.jsonl, batch.json, 개선안, 소스 대조",
-        "result": "사건 구간 64분 중 자리 점유는 반영 3181초, 사건 조치 315초(끝난 자리 기준). 상한 1건과 자리 거절 2개 원인 확인"
+        "what": "사건, 개선안, batch.json, events.jsonl, mem.jsonl, 소스 대조",
+        "result": "20261212131316_INC 는 pending 이고 batch.json deferred 에 있음. 담당으로 적힌 20261215023415_SELF 는 대상 파일 겹침을 다루는 안이라 감지기 오판은 다루지 않음"
+      },
+      {
+        "grade": "A",
+        "what": "U45 항목 고르기를 실제 batch.json, proposals 로 재계산(읽기만)",
+        "result": "지금 방식 10건, park 제외 1건, park·원인 안 대기·autoTried·userHold 제외 1건"
       },
       {
         "grade": "A",
         "what": "관련 시험의 반영 전 값 측정",
-        "result": "t_apply_with_agent, t_orch_agent_parinc, t_orch_agent_prediag, t_orch_wave 4개 ALL PASS. 지금 시험에는 자리를 다른 일이 쓰는 중 reserve 를 부르는 표본이 없음"
+        "result": "t_orch_agent_parinc, t_apply_with_agent, t_orch_wave, t_orch_usercheck 각각 ALL PASS. U45 시험에 park 표본 없음"
       }
     ],
     "changed_files": [],
-    "verify": "수정 없음. 2026-12-12 13:10~13:12 node tools/VibeManager/test/t_apply_with_agent.js(7건), t_orch_agent_parinc.js(8건), t_orch_agent_prediag.js, t_orch_wave.js 각각 ALL PASS. 개선안의 새 표본은 반영 전 미측정",
+    "verify": "코드 수정 없음. 2026-12-15 02:42~02:44 node tools/VibeManager/test/ 의 t_orch_agent_parinc.js, t_apply_with_agent.js, t_orch_wave.js, t_orch_usercheck.js 를 tools/VibeManager 인자로 실행해 각각 ALL PASS. t_orch_agent_prediag.js 는 이번에 미실행. 개선안의 새 표본은 반영 전 미측정",
     "status": "proposal",
     "next_for_user": "",
     "proposal": {
-      "title": "사건 조치나 점검이 AI 자리를 쓰는 동안에도 부하 기준 안이면 BATCH JOB 반영이 자리를 따로 잡고 시작",
-      "evidence": "orch-selfcheck.js:1744 applyIdle 은 busy 여도 loadOk 면 true. orch-agent.js:816 reserve 첫 문장 if (busy) return null. orch-improve.js:701 why busy, :838 approveWave 도 같은 reserve. events.jsonl 2026-12-12 반영 아닌 자리 점유 중 selfcheck.solo 13회: 11:00:08~11:03:34 20261210184011_INC 4회(repair_*), 12:03:58~12:08:29 20261205052131_SELF 4회(R12 사건 조치 2건), 13:06:12~13:10:38 20261205124736_SELF 5회(userrule, 이 사건). 자리가 빈 뒤 12:09:41 prop_20261205052131_SELF 시작. CHANGELOG.md:931 의 12-10 변경 의도와 다름. t_apply_with_agent.js 는 applyIdle 반환값만 시험함",
+      "title": "U45 감지기가 반영 차례 판정 함수를 같이 써서 보류(park)한 안과 원인 안을 기다리는 안을 시작할 수 있는 항목으로 세지 않음",
+      "evidence": "사건 20261212_130606_R12_ALL 다시 나옴(2026-12-15 02:41 자가진단 결과 0/10건 219분). detail 의 대기 사유가 '시간 초과 보류(따로 보완)'임. 2026-12-15 02:44 재계산: 지금 방식 10건(park 9건: 20261212033656_SELF, 20261210042104_SELF, 20261210070424_SELF, 20261203201151_SELF, 20261205180028_SELF, 20261205182829_SELF, 20261205181802_SELF, 20261205184304_SELF, 20261205174117_SELF), park 제외 1건(20261209070612_INC). orch-usercheck.js batchParallelUnderrun 은 p.status !== 'pending' 만 거르고 orch-batch.js:135 waiting 은 autoTried, userHold, park, claimed, blocked 를 거름. U45 오판 대조: 20261210_202327_R12_ALL_3 과 20261212_130606_R12_ALL 첫 회차 = 메모리 상한을 안 봄(20261210203111_INC 가 다룸), 이번 = 보류를 안 봄. 공통 = 감지기가 반영 쪽 판정을 따로 계산함",
       "targets": [
-        "tools/VibeManager/orch-agent.js",
-        "tools/VibeManager/orch-improve.js",
-        "tools/VibeManager/orch-selfcheck.js",
-        "tools/VibeManager/test/t_orch_agent_parinc.js",
-        "tools/VibeManager/test/t_apply_with_agent.js"
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
       ],
-      "before_after": "전: 자리 1개를 다른 일이 쓰면 reserve 가 null. 자동 반영은 매 주기 골랐다가 busy 로 돌아오고 selfcheck.solo 에 '같이 할 수 있는 안 없음'이 남음. 후: 1) reserve 는 자동 반영(prop_*)이고 held 가 없고 현재 점유가 대화가 아니며 orch.applyWithAgent 가 false 가 아니고 loadOk 일 때 held 만 따로 잡음(side 표시). current 와 busy 는 앞 일의 값을 그대로 둠. 한도 멈춤(aiLimit) 판정은 종전대로 먼저 봄. 2) withLock 은 held.id 가 같으면 side 자리에서도 바로 실행. 다른 id 는 busy 또는 held 면 거절. 3) 앞 일이 끝나 busy 가 풀려도 held 가 있으면 drain, ask, reserve, status().busy 는 자리 사용 중으로 봄. 사건은 종전 parIncTry 길로 감. 4) release 는 side 면 held 만 비우고 앞 일의 busy, current 를 지우지 않음. 5) side 자리의 단독 반영(orch-improve.js:925 wave 빈 값)은 wave 에 안 id 를 넘겨 앞 일의 current.child 를 덮지 않게 함. 6) selfcheck.solo 는 자리 거절이면 사유를 'AI 자리 사용 중(점유 id)'로 남김. 동시에 도는 AI 는 종전 parIncTry 와 같은 조합(반영 1묶음 + 다른 일 1건)까지. 같은 파일을 다루는 20261211160727_SELF, 20261211160456_SELF 가 먼저 반영됐으면 고치기 직전에 다시 읽음",
-      "verify": "node tools/VibeManager/test/t_orch_agent_parinc.js 에 표본 추가: 사건 조치 중 + 부하 기준 안 = reserve 가 표를 줌, 부하 초과 = null, 대화 중 = null, applyWithAgent false = null, 앞 일이 먼저 끝나도 held 유지이고 새 사건이 주 자리를 잡지 않음, 반영이 먼저 끝나도 앞 일의 current 유지, 단독 반영 실행이 current.child 를 바꾸지 않음. 새 표본은 반영 전 미측정, 기대 PASS. 기존 값 2026-12-12 13:11 t_orch_agent_parinc 8건, t_apply_with_agent 7건, t_orch_agent_prediag, t_orch_wave ALL PASS 유지. 반영 뒤 events.jsonl 에서 ai.slot 점유 kind 가 incident 또는 other 인 동안 난 selfcheck.solo 뒤 prop_* 자리 잡기 없이 같은 id 가 되풀이된 횟수: 지금 12-12 13회 → 부하 기준 안, 대화 아님 구간 기대 0회",
-      "rollback": "대상 파일을 .bak_20261212_orch 로 되돌림. 코드는 두고 끄려면 harness.json orch.applyWithAgent false",
+      "before_after": "전: 감지기는 status pending 이면 시작할 수 있는 항목 후보로 셈. waiting 은 export 되지 않아 감지기가 부를 수 없음. 후: 1) orch-batch.js 에 standable(p, x) 를 두고 waiting 의 조건 중 eligible 을 뺀 나머지(pending, autoTried, userHold, park, claimed, blocked, autoWaitMs)를 옮김. waiting 은 standable(p, x) && !!x.eligible(p) 로 바꾸고 결과는 종전과 같음. standable 을 export 함. 2) batchParallelUnderrun 의 항목 고르기에서 bt.standable 이 있으면 standable(p, { get, now: x.now }) 가 false 인 항목을 건너뜀. 함수가 없으면(창 다시 로드 전) p.park, p.userHold, p.autoTried 만 직접 거름. 3) 반영 중 수, 동시 수 N, 겹침, 선후, coreClash, 2분 기준은 바꾸지 않음. 메모리 상한은 20261210203111_INC 가 다루므로 넣지 않음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 에 U45 표본 추가: (1) pending 3건 중 2건이 park slow, slow-skip 이고 3분째 = 실패 0 (2) 3건 중 1건만 park 이고 3분째 = 실패 1(병렬 0/2) (3) userHold 2건 = 실패 0 (4) 원인 안을 기다리는 안(blockedBy) 2건 = 실패 0 (5) standable 이 없는 예전 orch-batch 에서도 (1) 이 실패 0. 새 표본은 반영 전 미측정. 기존 값 2026-12-15 02:43 t_orch_usercheck, t_orch_wave ALL PASS 유지. 실제 자료 재계산(batch.json B20261212_102540): 지금 10건 → 같은 자료에서 1건, U45 실패 1건 → 0건",
+      "rollback": "대상 3개 파일을 반영 전 사본으로 되돌림",
       "impact": "fix",
-      "level": "L2",
-      "levelWhy": "12-10 변경 1건에서 시작 판정과 자리 잡기가 어긋난 결함 1개. 같은 서명 과거 사건 0건이라 재발 2건 조건 미충족. 자리 거절 13회는 같은 결함의 반복 기록임"
+      "level": "L3",
+      "levelWhy": "같은 규칙 U45 오판 2건 이상 조건 충족. 12-10, 12-12 는 메모리 상한, 12-15 는 보류를 감지기가 보지 않음. 공통 원인 = 반영 차례 판정을 감지기가 따로 계산함",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U45"
+        ],
+        "funcs": [
+          "orch-usercheck.js:batchParallelUnderrun",
+          "orch-batch.js:waiting"
+        ],
+        "events": []
+      },
+      "newFiles": [],
+      "deletes": []
     },
     "followups": [
       {
-        "title": "U45 감지기가 여유 메모리로 정한 동시 건수 상한을 기준으로 쓰고, 단독 반영 사유에 상한을 남김",
-        "evidence": "이 사건 20261212_130606_R12_ALL: 여유 6548MB 이면 waveCap 1건인데 U45 는 0/10 으로 올림. 12:05~13:07 mem.jsonl 13회 중 6744MB 이상 1회. 사건 구간 64분 중 반영 자리 점유 3181초",
+        "title": "사건 조치나 점검이 AI 자리를 쓰는 동안에도 부하 기준 안이면 BATCH JOB 반영이 자리를 따로 잡고 시작(근거 추가)",
+        "evidence": "events.jsonl 2026-12-15 00:00~02:41 반영 아닌 일(selfdiag, repair_*, userrule)이 자리를 쓰는 중 난 selfcheck.solo 10회: 00:03:32, 00:53:07, 00:57:54, 00:58:12, 01:13:15, 01:23:18, 02:08:30, 02:09:32, 02:29:35, 02:34:00. orch-agent.js:864 reserve 첫 문장 if (busy) return null 그대로임. 이 안은 pending 이고 batch.json deferred 에 있음",
         "targets": [
-          "tools/VibeManager/orch-batch.js",
-          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/orch-improve.js",
           "tools/VibeManager/orch-selfcheck.js",
-          "tools/VibeManager/test/t_orch_usercheck.js"
+          "tools/VibeManager/test/t_orch_agent_parinc.js",
+          "tools/VibeManager/test/t_apply_with_agent.js"
         ],
-        "before_after": "20261210203111_INC 와 같음. 상한 = min(병렬 설정, 같이 할 수 있는 수, waveCap)",
-        "verify": "20261210203111_INC 의 verify 와 같음. 반영 전 미측정",
-        "rollback": "20261210203111_INC 의 rollback 과 같음",
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "20261212131316_INC 와 같음",
+        "verify": "20261212131316_INC 의 verify 와 같음. 기존 값 2026-12-15 02:42 t_orch_agent_parinc, t_apply_with_agent ALL PASS. 새 표본은 반영 전 미측정",
+        "rollback": "20261212131316_INC 의 rollback 과 같음",
         "impact": "fix",
         "level": "L2",
-        "levelWhy": "20261210_202327_R12_ALL_3 과 같은 원인의 U45 오판 2번째. 이미 올린 안이 아직 반영 전이라 고친 뒤 재발이 아님",
-        "dupOf": "20261210203111_INC"
+        "levelWhy": "시작 판정과 자리 잡기가 어긋난 결함 1개. 안이 반영 전이라 고친 뒤 재발이 아님",
+        "dupOf": "20261212131316_INC"
       }
     ]
   },
-  "proposal": "20261212131316_INC",
+  "proposal": "20261215024507_INC",
   "handler": {
     "by": "autoapply",
-    "ref": "20261212131316_INC",
-    "at": "2026-12-12T13:13:19+09:00"
+    "ref": "20261215024507_INC",
+    "at": "2026-12-15T02:45:07+09:00"
   },
-  "progressAt": "2026-12-12T13:13:19+09:00",
-  "gone": true
+  "progressAt": "2026-12-15T02:45:07+09:00",
+  "gone": false,
+  "lastAt": "2026-12-14T14:02:49.596Z",
+  "lastMs": 1797256969596
 }

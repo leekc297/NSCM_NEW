@@ -1,0 +1,62 @@
+{
+  "id": "20261215011508_SELF",
+  "at": "2026-12-15T01:15:08+09:00",
+  "ms": 1797264908016,
+  "source": "self",
+  "status": "pending",
+  "sig": "worklist 시한 기준 개선안 효력 시각 planned 대기",
+  "title": "열린 일 장부가 개선안이 막 반영된 사건을 시한 초과로 보고 진단에 다시 넘기지 않게, 시한을 개선안 효력 시각부터 세고 단계 진행(planned) 안과 창 다시 로드 대기 안은 기다리는 사유로 둠",
+  "evidence": "원인: orch-worklist.js:58 needUserContract 는 안 상태가 pending, approved, applying, apply-failed 가 아니면 wait 를 빈칸으로 돌려줌. orch-worklist.js:96, 120 은 시한을 사건의 마지막 조치 기록 + 60분으로 셈. 개선안을 기다린 시간이 그대로 남아 있어 반영이 끝난 순간 시한 초과가 되고 :296 이 진단에 넘김. 사례 1: 20261213023714_INC 반영 완료 2026-12-15 01:11:36(appliedMs 1797264695941), 이 안을 기다리던 사건 4건을 01:12:13~01:12:14 에 '마지막 기록 뒤 136~1486분'으로 넘김. 사례 2: 20261213022554_INC 반영 완료 01:06:27(appliedMs 1797264387781, needsReload true), 사건 3건을 01:12:13~01:12:15 에 넘김. 사례 3: 20261214183903_INC 반영 완료 12-14 23:37:30(appliedMs 1797259050829, needsReload true), 사건 20261214_182643_R12_ALL 을 23:45:08 에 넘김. 사례 4: 20261213190743_VISION 은 planned(단계 원장 진행 중)인데 사건 20261214_063701_R12_ALL 을 12-14 23:45:09, 12-15 00:58:08 에 '개선안 결과 확인 뒤 사건 닫기'로 넘김. 사건을 닫는 코드는 따로 있음: orch-selfcheck.js:958 이 다음 점검에서 항목이 없고 기다리는 안이 없으면 닫음. 01:12 의 7건은 마지막 정기 점검(00:57:51) 뒤에 반영이 끝나 닫을 차례가 오기 전에 넘어감. 비용: events.jsonl 에 01:12:15 worklist handed 8, 01:12:16 claude.start 'VM 자가진단'. 12-14 23:45:09 에도 handed 2 뒤 같은 진단이 시작됨. 대기 안 대조: 20261213004643_INC 는 :101~107 분기(담당 칸이 다른 안으로 바뀐 사건)만 고치고 '자기 안 applied = 시한 뒤 다시 넘김'을 유지하므로 이 결함이 남음. 20261213134526_INC 는 orch-selfcheck.js waitProp 만 고침",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_agent_dupof.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "before_after": "변경 전 = needUserContract 가 applied, planned 안을 모두 '기다리는 사유 없음'으로 돌려주고, build 의 시한은 사건 마지막 기록 + worklistDueMin. 변경 후 = (1) 안 상태가 planned 이면 wait '개선안 <id> 단계 진행', next '개선안 <id> 남은 단계'. 단계 자체의 시한은 종전대로 planItems 가 맡음. (2) 안 상태가 applied 이고 needsReload 이며 orch-improve effectiveMsOf(안)가 null 이면 wait '개선안 <id> 창 다시 로드 대기'. (3) applied 이고 효력이 시작됐으면 반환값에 sinceMs(effectiveMsOf 값, 함수가 없으면 appliedMs)를 넣고, build 가 시한을 max(사건 마지막 기록, sinceMs) + worklistDueMin 으로 셈. 그 60분 안에 정기 점검이 사건을 닫고, 남으면 종전대로 다시 넘김. (4) sinceMs 를 읽지 못하는 안(appliedMs 없음), rejected, 안 없음은 종전 동작. 사건 닫기 규칙(orch-selfcheck.js)과 다시 넘김 상한 3번은 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager (--contract 구역 포함). 반영 전 미측정(이 진단 세션에서 명령 승인 막힘). 반영 세션이 코드 수정 전에 1번 재고, 아래 사례 6개를 시험에 먼저 더해 1, 2, 3, 4 가 FAIL 인 것을 확인한 뒤 코드를 고침. 사례: 1) 마지막 기록 1486분 전, 안 applied, appliedMs 38초 전, needsReload false = 다시 넘김 0건, diagIds 에 없음. 2) 마지막 기록 1324분 전, 안 applied, appliedMs 6분 전, needsReload true, 창 로드 기록 없음 = wait '창 다시 로드 대기', 다시 넘김 0건. 3) 안 planned, 마지막 기록 831분 전 = wait '단계 진행', 다시 넘김 0건. 4) 안 applied, 효력 8분 전 = 다시 넘김 0건. 5) 안 applied, 효력 61분 전, 사건 그대로 열림 = 종전대로 1번 다시 넘김. 6) 안 rejected = 종전대로 시한 뒤 다시 넘김. 기존 사례 'contract: 붙은 개선안 반영 끝(applied) = VMO, 기다리는 사유 없음'(appliedMs 없는 표본)은 그대로 PASS 여야 함",
+  "rollback": "orch-worklist.js, t_orch_worklist.js 를 반영 전 사본으로 되돌리고 설치 폴더의 orch-worklist.js 를 다시 복사",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인으로 다시 넘어간 기록 10건(기준 2건 이상). 개선안 반영 뒤 60분 안에 넘긴 사건 8건, planned 안을 끝난 안으로 본 넘김 2번. 장부가 기다림 사유를 놓쳐 다시 넘기는 결함은 12-10 04:05, 12-12 14:17, 12-12 19:07 에 경우마다 따로 고쳤음(CHANGELOG.md:4588, 2200, 1721)",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S7",
+  "selfKey": "openIncidents 7건(20261214_095356_R12_ALL, 20261214_014602_R12_ALL, 20261214_014601_R12_ALL, 20261214_002612_R12_ALL_2, 20261213_210344_R12_ALL_2, 20261213_021828_R12_ALL, 20261213_021824_R12_ALL), S7|stale|20261214_002612_R12_ALL_2, S7|stale|20261213_210344_R12_ALL_2",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-worklist.js",
+        "fn": "needUserContract"
+      },
+      {
+        "file": "orch-worklist.js",
+        "fn": "build"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_agent_dupof.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "autoTried": false
+}

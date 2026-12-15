@@ -1,0 +1,26 @@
+// SDM2060 [4. 샘플 제작 정보] 하단 공정표 (공용 SampleDemandForm 표 스타일 승계 — 라벨 칸 회색, 값 칸 가운데 정렬)
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+
+.label,
+.value {
+  border: 1px solid #d9dde1;
+  padding: 2px 6px;
+  height: 26px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.label {
+  background-color: #f5f7f9;
+  font-weight: 400;
+}

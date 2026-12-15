@@ -23,7 +23,20 @@
 
 .authRegistrationLink {
   cursor: pointer;
+  color:#0058fa;
   text-decoration: underline;
+}
+
+// TAB2 등록 완료일 1주일 이내 행 — 전체 셀 배경 (MyProjectGrid formatItem 토글).
+//   .wj-flexgrid .wj-cells .wj-cell 접두로 wijmo 기본/alt/frozen 배경(최대 0,3,0)보다 무겁게.
+//   편집 Yellow(.wj-cell-editable, $wj-editable-cell)가 우선 — 한 단계 더 무겁게 되돌린다.
+//   선택색은 공용이 !important 라 그대로 이긴다.
+:global(.wj-flexgrid) :global(.wj-cells) :global(.wj-cell).recentRegRow {
+  background: #e3f0ff;
+
+  &:global(.wj-cell-editable) {
+    background: #fff8cd;
+  }
 }
 
 .myWorkIcon {
@@ -35,5 +48,20 @@
   :global(svg) {
     width: 20px;
     height: 20px;
+    // 클릭은 셀(hostElement click + hitTest)이 받는다 — svg 가 mousedown 대상이면 선택 refresh 가
+    // 셀을 다시 그리며 svg 를 갈아끼워 첫 클릭이 유실된다 (lib/grid useCellButtonPress 주석 참고)
+    pointer-events: none;
   }
+}
+
+.checkbox {
+  pointer-events: none;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  color:#707070;
 }

@@ -1,0 +1,39 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Adjust based on actual page height */
+}
+
+.header {
+  flex-shrink: 0;
+  padding-bottom: 20px;
+}
+
+.mainContent {
+  flex-grow: 1;
+}
+
+.regButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.authRegistrationLink {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.myWorkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+}

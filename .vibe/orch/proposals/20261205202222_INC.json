@@ -3,13 +3,42 @@
   "at": "2026-12-05T20:22:22+09:00",
   "ms": 1796469742832,
   "source": "incident",
-  "status": "pending",
+  "status": "rejected",
   "sig": "batch job 양보와 대기열 기아를 고치는 안을 재취합 보류 focuspark 에서 빼서 batch job 중에도 반영 차례에 세움",
   "title": "BATCH JOB 양보와 대기열 기아를 고치는 안을 재취합 보류(focusPark)에서 빼서 BATCH JOB 중에도 반영 차례에 세움",
   "evidence": "orch-batch.js:183 BATCH JOB 장치 파일 = orch-batch.js, orch-improve.js 2개만 / orch-selfcheck.js:1207-1222 batchYield 와 orch-agent.js:630 yieldInc 는 BATCH JOB 이 쓰는 양보 코드인데 분류에서 빠짐 / orch-batch.js:194 보류 시 autoWaitMs = now + 60일 / 사건 20261205_161125_R4_ALL, 161126_R4_ALL, 161246_R12_ALL, 161247_R12_ALL 16:11~20:12 조치 0건 / events.jsonl claude.start 59건이 모두 BATCH JOB",
   "targets": [
     "tools/VibeManager/orch-batch.js",
-    "tools/VibeManager/test/t_orch_batch.js"
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "전: focusClass 가 대상 파일 orch-batch.js, orch-improve.js 만 BATCH JOB 장치('P')로 봄. batchYield, yieldInc 를 고치는 안은 'R' 로 분류돼 60일 보류됨. 후: 대상에 orch-selfcheck.js 의 batchYield 나 orch-agent.js 의 yieldInc, drain 을 고치는 안, 그리고 근거나 제목에 'BATCH JOB 양보', 'yieldInc', 'batchYield' 가 있는 안은 'P' 로 분류해 보류하지 않음. 이미 보류된 안은 다음 focusPark 호출 때 같은 기준으로 park 를 풀고 autoWaitMs 를 지움(대상 20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF). 다른 보완 안의 보류는 그대로 둠",
   "verify": "node tools/VibeManager/test/t_orch_batch.js 에 표본 추가: (1) 대기 안 20261204191531_INC JSON 을 넣으면 focusClass = 'P'. (2) 대상 orch-usercheck.js 만 있는 U32 안 20261204085704_INC 는 종전대로 'R'. (3) park 된 3건이 focusPark 1회 뒤 park 없음. 지금 값: 3건 park 있음, autoWaitMs 2027-02-02. 기대값: 3건 park 없음, 반영 차례 진입. 효력 뒤 확인: BATCH JOB run 중 2시간 넘게 사건 조치 0건인 U3 idleInc 재발 없음(events.jsonl incident sig R12|S13|U3|idleInc)",
@@ -19,7 +48,48 @@
   "levelWhy": "같은 서명 R12|S13|U3|idleInc 가 12-05 10:50 resolved 뒤 19:24 에 다시 남(재발 2건). 같은 원인의 대기 안 3건(20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF)이 12-04 03:10, 19:23 부터 보류됨",
   "incident": "20261205_192457_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T21:42:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T21:42:43+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 29개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_consult_batch.js"
+    },
+    {
+      "at": "2026-12-14T21:43:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9104, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 21:40:24), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2142"
+    },
+    {
+      "at": "2026-12-14T21:43:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T21:47:02+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v2). 2026-12-14 21:46 실행. 실제 JSON focusClass 반영 전 → 반영 뒤: 20261204191531_INC R → P, 20261204030244_SELF R → P, 20261204030245_SELF R → P, 20261204085704_INC F → F(기대 R 과 다름). node tools/VibeManager/test/t_ · 대상 파일 31개 복원(orch-batch.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const V='C:/Projects/NSCM/tools/VibeManager/';cons). 덮기 전 파일 tools/VibeManager/orch-batch.js.bak_prerestore_20261214_214701 / t_orch_batch.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: node -e \"const fs=require('fs');const f='C:/Projects/NSCM/tools/VibeManager/test/t_orch_batch.js';let s=fs.readFileSync(). 덮기 전 파일 tools/VibeManager/test/t_orch_batch.js.bak_prerestore_20261214_214702) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-14T21-43-09_claude_orch.log",
+      "sec": 229,
+      "costUsd": 1.4946486000000003,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T21:50:31+09:00",
+      "by": "VMO 권장안",
+      "what": "반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 보완 안을 60일 미루던 재취합 묶음이 2026-12-12 07:16 에 끝나 지금 이 규칙으로 미뤄진 안이 0건이고, 풀어 주려던 3건은 반영이 끝나 할 일이 없음. 실패한 검증 1건은 기대값을 잘못 적은 것임. 원인 반영 실패 직접 원인 = 검증 2번 기대값 오류. 20261204085704_INC 는 kind detector 라 orch-batch.js:325-326 이 F 로 분류하는데 안은 R 을 기대함(21:46 기록 F → F, 검증 1번과 3번은 통과). 다시 세우지 않는 이유 = 고칠 동작이 지금 돌지 않음. orch-batch.js:353 focusPark 는 origin regroup 이고 group '보완' 또는 '기능 추가'인 요청이 없으면 바로 돌아감. batch_history.js"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R12"
@@ -43,5 +113,91 @@
     ]
   },
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209043731_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797252160666,
+  "autoFp": "b419079036",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797252189413,
+  "aiEndMs": 1797252418092,
+  "verifyJudge": {
+    "at": "2026-12-14T21:47:01+09:00",
+    "verified": false,
+    "text": "실행 통과 2건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "실제 20261204191531_INC JSON 의 focusClass: 반영 전 R → 반영 뒤 P. t_orch_batch.js 'PASS 양보 (1) 양보, 대기열을 고치는 안 3건 = P'"
+      },
+      {
+        "n": 2,
+        "result": "fail",
+        "note": "실제 20261204085704_INC JSON 의 focusClass: 반영 전 F → 반영 뒤 F. 종전 분류는 유지됐으나 적힌 기대값 R 과 다름. 이 안은 kind 가 detector 라 이번에 고치지 않은 기존 조건(orch-ladder.js proposalKind)이 F 로 분류함. 기대값을 F 로 고치면 맞음. 새 시험의 기대값은 측정값 F 로 적음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "실제 3건은 반영 전부터 applied, park 없음이라 원장에서는 전후 차이를 잴 수 없음. 3건 JSON 사본을 임시 폴더에서 pending, park(VMO(재취합 규칙)), autoWaitMs 2027-02-02 로 되돌리고 level, recurSig, evidence 를 비워 사다리 조건을 뺀 뒤 focusPark 1회 실행: 3건 park 없음, autoWaitMs 없음. t_orch_batch.js '양보 (3)' PASS. 효력 뒤 확인(U3 idleInc 재발 없음)은 시간 경과가 필요해 미확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-14 21:46 실행. 실제 JSON focusClass 반영 전 → 반영 뒤: 20261204191531_INC R → P, 20261204030244_SELF R → P, 20261204030245_SELF R → P, 20261204085704_INC F → F(기대 R 과 다름). node tools/VibeManager/test/t_orch_batch.js: 반영 전 ALL PASS → 반영 뒤 exit 0, PASS 179, FAIL 0, ALL PASS(새 시험 4건 포함. 처음 2회는 대조 표본의 제목, id 형식 문제로 1건 실패해 표본을 고침). t_orch_batch_park.js ALL PASS. t_batch_close_release, t_batch_dep_stall, t_batch_start_fast, t_consult_batch, t_orch_batch_retry, t_orch_batch_stuck, t_orch_batch_proj, t_orch_batch_rolepark, t_orch_wave, t_orch_hotreload, t_orch_usercheck 11개 exit 0. node --check orch-batch.js 오류 없음. doc_style.py orch-batch.js: 반영 전 위반 2 → 반영 뒤 위반 2. run_all.js 전체는 미실행(VMO 게이트 몫)",
+    "note": "verified false 사유는 2번의 기대값 R 이 현재 코드의 종전 값 F 와 다른 것 1건임. unparkLadder 는 사다리 안과 양보 안을 함께 풀어 unparkFix 로 이름을 바꿈. 사다리 안의 ladder.unpark 이벤트는 유지하고 양보 안은 yield.unpark 이벤트로 남김. 대기 안 20261204042035_SELF 는 이제 P 로 분류되지만 보류 사유가 'VMO(시간 초과 보류)'라 풀지 않음. 사다리 구조 안이나 재발 안이 아닌 양보 안은 보류되지 않아도 BATCH JOB 마무리까지 기다리며, before_after 에 없어 고치지 않음.",
+    "followups": []
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-14T21:50:31+09:00",
+    "decision": "reject",
+    "cause": "반영 실패 직접 원인 = 검증 2번 기대값 오류. 20261204085704_INC 는 kind detector 라 orch-batch.js:325-326 이 F 로 분류하는데 안은 R 을 기대함(21:46 기록 F → F, 검증 1번과 3번은 통과). 다시 세우지 않는 이유 = 고칠 동작이 지금 돌지 않음. orch-batch.js:353 focusPark 는 origin regroup 이고 group '보완' 또는 '기능 추가'인 요청이 없으면 바로 돌아감. batch_history.jsonl:30 REGROUP_F 는 2026-12-10 03:17:22, :31 REGROUP_R 은 2026-12-12 07:16:17 에 끝남. batch_requests.json 의 regroup 요청은 BQ20261205_SAMWON_PB(group 'SAMWON·PB 상세') 1건뿐임. 요청 등록 함수 orch-batch.js:217-226 은 group 을 적지 않음. proposals/*.json 에서 보류 주체 'VMO(재취합 규칙)' 0건, 대상 3건(20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF",
+    "reason": "보완 안을 60일 미루던 재취합 묶음이 2026-12-12 07:16 에 끝나 지금 이 규칙으로 미뤄진 안이 0건이고, 풀어 주려던 3건은 반영이 끝나 할 일이 없음. 실패한 검증 1건은 기대값을 잘못 적은 것임.",
+    "log": ".vibe\\logs\\2026-12-14T21-49-25_claude_orch.log",
+    "costUsd": 1.1643236000000001,
+    "sec": 65
+  },
+  "reason": "VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): 보완 안을 60일 미루던 재취합 묶음이 2026-12-12 07:16 에 끝나 지금 이 규칙으로 미뤄진 안이 0건이고, 풀어 주려던 3건은 반영이 끝나 할 일이 없음. 실패한 검증 1건은 기대값을 잘못 적은 것임. 원인 반영 실패 직접 원인 = 검증 2번 기대값 오류. 20261204085704_INC 는 kind detector 라 orch-batch.js:325-326 이 F 로 분류하는데 안은 R 을 기대함(21:46 기록 F → F, 검증 1번과 3번은 통과). 다시 세우지 않는 이유 = 고칠 동작이 지금 돌지 않음. orch-batch.js:353 focusPark 는 origin regroup 이고 group '보완' 또는 '기능 추가'인 요청이 없으면 바로 돌아감. batch_history.js"
 }

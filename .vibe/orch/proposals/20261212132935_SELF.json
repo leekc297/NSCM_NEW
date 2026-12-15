@@ -3,14 +3,14 @@
   "at": "2026-12-12T13:29:35+09:00",
   "ms": 1797049775479,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_packs.js 에 선택 계약 null 함수의 미검증 표시 사례 추가",
   "title": "t_packs.js 에 선택 계약 null 함수의 미검증 표시 사례 추가",
   "evidence": "tools/VibeManager/test/t_packs.js:53~55 F3 은 필수 계약 dbConvert 만 시험함. 선택 계약 asisLive 사례 없음",
   "targets": [
     "tools/VibeManager/test/t_packs.js"
   ],
-  "before_after": "F3 필수 계약 1건 → 선택 계약 2건 추가(asisLang 축 asisLive 함수 null 이면 unverified 에 적힘, asisLive 를 적지 않으면 오류 0, unverified 0)",
+  "before_after": "F3 필수 계약 1건 → 선택 계약 2건 추가(asisLang 축 asisLive 함수 null 이면 unverified 에 적힘, asisLive 를 적지 않으면 오류 0, unverified 0)\n[합친 안 20261212133714_SELF] t_packs.js 에 provides 에 있는 계약의 null 함수 표본 추가: F3 시험 1건 → provides 에 계약 이름이 있고 contracts 에 null 함수가 있는 표본이 unverified 에 나오는지 보는 시험 1건 추가. F3 가 이미 그 표본이면 추가하지 않음 / 검증: node tools/VibeManager/test/t_packs.js tools/VibeManager 지금 'PASS 28 FAIL 0' → 기대 'PASS 29 FAIL 0'",
   "verify": "node tools/VibeManager/test/t_packs.js : 지금 '결과 PASS 28 FAIL 0'. 반영 뒤 기대 '결과 PASS 30 FAIL 0'",
   "rollback": "파일 되돌림",
   "impact": "fix",
@@ -18,12 +18,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14 21:14:05",
+      "by": "VMO",
+      "what": "같은 시험 파일 t_packs.js 을 고치는 대기 안 1건을 합침: 20261212133714_SELF"
+    },
+    {
+      "at": "2026-12-14T21:35:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T21:35:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9101, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 21:34:43), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2135"
+    },
+    {
+      "at": "2026-12-14T21:35:10+09:00",
+      "by": "VMO",
+      "what": "대상 시험 t_packs.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 0건), 원인 미확인"
+    },
+    {
+      "at": "2026-12-14T21:35:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T21:40:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9104, FAIL 2), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-14T21:40:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. node tools/VibeManager/test/t_packs.js: 반영 전 '결과 PASS 28 FAIL 2' → 반영 뒤 '결과 PASS 31 FAIL 2'(2026-12-14 21:37 이전 실행, 로그 .vibe/logs/t_packs_20261212132935.log). 추가된 줄: 'PASS F3 선택 계약 asisLive null 함수 = 미검증 계약(오류 0, asisLive.open,query)', 'PASS F3 선택 계약 asisLive 적지 않음 = 오류 0, 미검증 0', 'PASS F3 provides  · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-14T21-35-13_claude_orch.log",
+      "sec": 138,
+      "costUsd": 0.7575278000000001,
+      "files": [
+        "tools/VibeManager/test/t_packs.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205015537_SELF",
   "kind": "detector",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797251698419,
+  "autoFp": "a2b08dfb34",
+  "applyStartMs": 1797251713062,
+  "aiEndMs": 1797251851868,
+  "verifyJudge": {
+    "at": "2026-12-14T21:37:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9104, FAIL 2), 정의 정합 통과",
+    "preFail": [
+      {
+        "file": "t_packs.js",
+        "checked": 0,
+        "causes": []
+      }
+    ]
+  },
+  "selfTag": "20261214_self2135",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797252025786,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_packs.js 편집 전 실행: '결과 PASS 28 FAIL 2'. 안에 적힌 값은 PASS 28 FAIL 0. FAIL 2건은 반영 전부터 어긋난 항목(R1 domain-scm, R1 팩 15/16)으로 안내된 것과 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "편집 뒤 실행: '결과 PASS 31 FAIL 2', 종료 코드 1. 기대 문구 'PASS 30 FAIL 0' 과 글자 그대로는 다름. PASS 는 선택 계약 2건 + 합친 안 1건 = 3건 증가. FAIL 2건은 반영 전과 같은 항목이라 지시대로 판정에서 뺌. 새 FAIL 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_packs.js"
+    ],
+    "verify_result": "node tools/VibeManager/test/t_packs.js: 반영 전 '결과 PASS 28 FAIL 2' → 반영 뒤 '결과 PASS 31 FAIL 2'(2026-12-14 21:37 이전 실행, 로그 .vibe/logs/t_packs_20261212132935.log). 추가된 줄: 'PASS F3 선택 계약 asisLive null 함수 = 미검증 계약(오류 0, asisLive.open,query)', 'PASS F3 선택 계약 asisLive 적지 않음 = 오류 0, 미검증 0', 'PASS F3 provides 에 있는 계약의 null 함수 = 미검증 계약(dbConvert.convert)'. node --check 출력 없음(통과). selftest_all.js 처리 줄을 메모리에서 뺀 확인: 선택 계약 줄을 빼면 optional=[], 필수 계약 줄을 빼면 provides=[]",
+    "note": "남은 FAIL 2건은 tools/packs/domain/scm/glossary.csv 에 칸 이름 약어가 없어서 남. 대기 개선안 20261213164846_SELF(SCM 팩 glossary.csv 에 칸 이름 약어 34종 등록)가 다루는 대상이라 새 안을 올리지 않음. 반영 전후 종료 코드는 둘 다 1",
+    "followups": []
+  },
+  "snap": "prop_20261212132935_SELF"
 }

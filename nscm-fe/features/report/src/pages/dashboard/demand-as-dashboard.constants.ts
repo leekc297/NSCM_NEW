@@ -20,10 +20,14 @@ export const COMBO = {
   // 수요 예측 추이 제품 — 화면설계서 DM_AS_FCST_NICK_NAME(관리품목대상 LOOKUP DMF0084_TARGET_ITEM), 단일.
   //   토큰 @divisionId(DB 실측 2026-12-03). CODE=NAME=NickName.
   NICK_NAME: 'DM_AS_FCST_NICK_NAME',
+  // AI Model 조정 사유 — LOOKUP DMF0084_ADJ_REASON(SEGMENT1 CODE, SEGMENT2 NAME, DISPLAY_SEQ 순 — 기타 ETC 가 마지막).
+  //   토큰 없음(DB 실측 2026-12-11).
+  ADJ_REASON: 'DM_AS_FCST_ADJ_REASON',
 } as const;
 
-// 현재 대시보드는 Div=81(Automotive Battery)로만 조회한다(화면설계서: '81' 사업부만 표시).
-//   콤보는 선택 가능하지만 옵션을 81 하나로 한정한다. 사업부 확장 시 한정 필터를 풀고 값을 조회조건으로 옮긴다.
+// Div 콤보 옵션 한정값(화면설계서: '81' 사업부만 표시) — useDivisionOptions 가 MyDivision 결과를 이 값으로 거른다.
+//   조회·팝업은 이 상수가 아니라 콤보에서 선택한 값을 쓴다(권한이 없으면 옵션이 비어 조회하지 않는다).
+//   사업부 확장 시 이 한정 필터만 풀면 된다.
 export const FIXED_DIVISION = '81';
 
 // AI 결과 엑셀 업로드 — 한 파일의 3시트를 '순서대로' 처리한다(파일 내 시트 라벨은 신뢰하지 않는다,

@@ -1,0 +1,85 @@
+접속: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 · 문장 1 · DEFINE {}
+[1] OK  DECLARE V_N NUMBER; V_TXT VARCHAR2(400 CHAR); BEGIN FOR R IN (SELECT I.TABLE_NAME, I.INDEX
+     > [H6] SCM_ITEM_M                   IX01_SCM_ITEM_M                  NONUNIQUE VALID (DIVISION_ID, ITEM_TYPE)
+     > [H6]     실행계획 사용 문장 수 = 164
+     > [H6]     dmtuhw0x680cg SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(SUM(C1),0) FROM (SELECT /*
+     > [H6]     150nd7qf780kz SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     2x2k2uhzzc1tp SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     fkb4atar3c1xx SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     4b7x3tmy9s3g2 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     cnnyj52sb452d SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     fk3f9qswhh5ha SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     58g438z47h6p2 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     714pmr11m8884 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     3x13y06hcw919 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     34xtab42g4aqm SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     c89rkm3m98at9 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     1j68ms0kwhbqs SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     cmyttgqun0cv2 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     4y5hdxavp8cxk SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     36ux0ahtvcdf5 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     fktu6f4h0cdvk SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     gjcsc840v0f11 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     2c6719jwa8g9d SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(SUM(C1),0) FROM (SELECT /*
+     > [H6]     3u75y3cy38hgb SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     gyapfr1jjwksq SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     80j45hbcx4mm6 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     1h9dmj7y84ngg SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     521htf98xnnqs SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     bg35v8qrvwp6n SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     5m0pbc7ushq97 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     227rm6bjvhqnu SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     7pdhj73a14r55 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     gaucss5pp0rzc SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     asfk3jdrghvk3 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     11bk0n10ywvtk SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     dgg97f70ucwu9 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     g99nfr06x0xgu SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     48277nff2d07z SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ SUM(C1) FROM (SELECT /*+ qb_na
+     > [H6]     49ggzr961x29m SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     3q1krd333134s SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     fqszckn0bt38d SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     3c5yj9pb453u5 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     a4yu858ssd4fg SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     7j20ng142j608 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     9u7zjydw91754 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     80vavtq5ut8tf INSERT INTO GT_0026_ROWDATA ( DIVISION_ID, ITEM_ID, FROM_SITE, TO_SITE, MEASURE, YYYYMMDD, BOD_ID, QTY , INCOTERMS, TRANSPORT_MODE, FCST_TYPE, SEQ, LA
+     > [H6]     1prj3hvy3xat5 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     2m8vb8dd8jazg SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     a2x8p49fg9cmf SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(C1,0), NVL(C2,0), NVL(C3,0
+     > [H6]     a9u8cxuq9xh58 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     9k9sjv5r2jhwf SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6]     3bhjn0w879hxt SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ SUM(C1) FROM (SELECT /*+ qb_na
+     > [H6]     cyyj8usd6tj21 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     7t2v7jgx35j3m SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", INDEX
+     > [H6] SCM_ITEM_M                   IX02_SCM_ITEM_M                  NONUNIQUE VALID (ITEM_CLASS, APPLIED_MODEL)
+     > [H6]     실행계획 사용 문장 수 = 506
+     > [H6]     c7fhcptn8h0bw SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(SUM(C1),0) FROM (SELECT /*
+     > [H6]     315x3uj53c0mh SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     7ru15x5gx80t9 MERGE INTO SCP_XLS_PSI_GLOBAL_ESS X USING ( SELECT A.ROWID AS RID , B.CELL_QTY_PACK FROM SCP_XLS_PSI_GLOBAL_ESS A , ( SELECT V.DIVISION_ID , V.MODEL_I
+     > [H6]     gj6m9gb75010w SELECT COUNT(X.ITEM_ID) FROM ( SELECT DISTINCT ITEM_ID FROM SCM_MST_FINAL_ITEM_V WHERE DIVISION_ID = :B1 AND OPERATION_GROUP_ID = 'P' AND DC_YN = 'Y' 
+     > [H6] SCM_ITEM_M                   IX03_SCM_ITEM_M                  NONUNIQUE VALID (ACTIVE_FLAG)
+     > [H6]     실행계획 사용 문장 수 = 8
+     > [H6]     2nf33c8zkdtrg SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(C1,0), NVL(C2,0), NVL(C3,0
+     > [H6]     g12hkpd6ptu9n SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ SUM(C1) FROM (SELECT /*+ qb_na
+     > [H6]     ghugm4qgf23g9 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(C1,0), NVL(C2,0), NVL(C3,0
+     > [H6]     1td2gv2wcug2a SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ SUM(C1) FROM (SELECT /*+ qb_na
+     > [H6]     37xmbkyqaav5j SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(C1,0), NVL(C2,0), NVL(C3,0
+     > [H6]     2cru7xm4f343v SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(C1,0), NVL(C2,0), NVL(C3,0
+     > [H6]     7pp3muma3750t SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(C1,0), NVL(C2,0), NVL(C3,0
+     > [H6]     2hp2fpjrfguj3 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6] SCM_ITEM_M                   IX_SCM_ITEM_M_FBI01              NONUNIQUE VALID (DIVISION_ID, SYS_NC00079$)
+     > [H6]     실행계획 사용 문장 수 = 163
+     > [H6]     ggc95g5w1n0b6 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(SUM(C1),0) FROM (SELECT /*
+     > [H6]     aa9k2nxjk00j8 INSERT INTO GT_PSIP_TMP ( DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ, OPERATION_GROUP, FROM_SITE, ITEM_ID , PSI_TYPE, PSI_VALUE, TO_SITE, PROD_L
+     > [H6] SCM_ITEM_M                   PK_SCM_ITEM_M                    UNIQUE VALID (ITEM_ID, COMPANY_ID, DIVISION_ID, SITE_ID)
+     > [H6]     실행계획 사용 문장 수 = 708
+     > [H6]     25z8mnwjqw041 SELECT A.DIVISION_ID , A.PLANT_ID , NVL(A.SCM_SITE_ID, '-') AS SCM_SITE_ID , A.MODEL_ID , A.ITEM_ID , NVL(A.FROM_SITE, '-') AS FROM_SITE , NVL(A.TO_SI
+     > [H6]     91zux0grun07d SELECT A.DIVISION_ID , A.PLANT_ID , NVL(A.SCM_SITE_ID, '-') AS SCM_SITE_ID , A.MODEL_ID , A.ITEM_ID , NVL(A.FROM_SITE, '-') AS FROM_SITE , NVL(A.TO_SI
+     > [H6]     2ryzbmppxc0ac SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(SUM(C1),0) FROM (SELECT /*
+     > [H6]     ggc95g5w1n0b6 SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel */ NVL(SUM(C1),0) FROM (SELECT /*
+     > [H6]     aa9k2nxjk00j8 INSERT INTO GT_PSIP_TMP ( DIVISION_ID, PLAN_START_YYYYMMDD, PLAN_TYPE, SEQ, OPERATION_GROUP, FROM_SITE, ITEM_ID , PSI_TYPE, PSI_VALUE, TO_SITE, PROD_L
+     > [H6]     7ru15x5gx80t9 MERGE INTO SCP_XLS_PSI_GLOBAL_ESS X USING ( SELECT A.ROWID AS RID , B.CELL_QTY_PACK FROM SCP_XLS_PSI_GLOBAL_ESS A , ( SELECT V.DIVISION_ID , V.MODEL_I
+     > [H6]     698bh8xfsh0tt SELECT /* DS_SVC */ /*+ dynamic_sampling(0) no_sql_tune no_monitoring optimizer_features_enable(default) no_parallel OPT_ESTIMATE(@"innerQuery", TABLE
+     > [H6]     gj6m9gb75010w SELECT COUNT(X.ITEM_ID) FROM ( SELECT DISTINCT ITEM_ID FROM SCM_MST_FINAL_ITEM_V WHERE DIVISION_ID = :B1 AND OPERATION_GROUP_ID = 'P' AND DC_YN = 'Y' 
+ROLLBACK (--commit 없음)

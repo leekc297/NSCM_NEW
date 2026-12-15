@@ -1,0 +1,11 @@
+compile 0.5s VALID ERR 0 DB==TO True
+INVALID 전/후 45 45
+r00 rc 0 3.7s 오류줄 0 []
+r05 rc 0 6.0s 오류줄 0 []
+r10 rc 0 3.7s 오류줄 0 []
+r10b rc 0 0.5s 오류줄 0 []
+r90 rc 0 5.4s 오류줄 0 []
+r95 rc 0 9.1s 오류줄 0 []
+r99 rc 0 0.9s 오류줄 0 []
+compile 0.5s VALID ERR 0 DB==TO True
+INVALID 전/후 45 45

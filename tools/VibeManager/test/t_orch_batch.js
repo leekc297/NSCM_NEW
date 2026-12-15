@@ -79,6 +79,10 @@ const min = m => { t += m * 60000; };
   chk('요청 글에 절차와 followups 규칙', /전체 범위 확정/.test(B.note()) && /followups/.test(B.note()));
   // 개선안 20261201162150_SELF: followups 의 verify 작성 문장
   chk('VERIFY_RULE followups 설명에 verify 작성 문장(지금 잰 값, 기대값, 반영 전 미측정)', /verify 에는 확인 명령과 지금 잰 값, 이 안의 변경만으로 달라지는 기대값을 적고 지금 재지 못했으면 반영 전 미측정으로 적는다/.test(B.note()));
+  // 개선안 20261212110135_SELF: followups 작성 안내에 새 파일, 지울 파일 칸(없으면 반영 준비 확인이 '대상 파일 없음'으로 멈춤)
+  chk('followups 안내에 newFiles, deletes 칸과 뜻 문장', /"followups": \[\{[^}]*"newFiles","deletes"[^}]*\}\]/.test(B.note()) && B.note().includes(require(path.join(dir, 'orch-proptarget')).FIELDS_RULE), B.note());
+  const nf = []; B.takeFollowups({ followups: [Object.assign(FU(1)[0], { targets: ['tools/new.js'], newFiles: ['tools/new.js'] })] }, { id: 'P2' }, { add: o => { nf.push(o.newFiles); return { id: 'NF' }; } });
+  chk('추가 항목의 newFiles 를 imp.add 로 그대로 넘김', JSON.stringify(nf) === '[["tools/new.js"]]', JSON.stringify(nf));
   // ── 사용자 일괄 작업
   db = {}; t = Date.now(); let seq = 0; const imp = { add: (o, src) => { const id = `Q${++seq}`; if (o.title === '중복') return { dup: 'old1', status: 'pending' }; mk(id, { title: o.title, selfKey: o.selfKey, targets: o.targets, work: o.work }); return { id }; } };
   chk('빈 요청은 받지 않음', !!B.request({}).error);
@@ -270,6 +274,25 @@ const min = m => { t += m * 60000; };
     set(); await g3({ agent: Object.assign({}, ag3, { runClaude: async () => { B.control('pause'); return res; } }) }); chk('실행 중 사람이 누른 멈춤이 지워지지 않음', B.state().paused === true && db.r1.status === 'applied');
     set(); chk('병렬 묶음에 넣지 않음', B.noPar(db.r1) === '실행 단계 항목' && B.noPar(db.k1) === '');
     B.init({ paths: () => ({ root, vibeDir }) }); fs.rmSync(r3, { recursive: true, force: true }); db = {}; plan = null;
+  }
+  { // 개선안 20261205143003_INC: 재발 서명의 사건이 등록 뒤 다시 난 안은 마무리 뒤로 미루지 않음. 실제 사건 2건의 id, sig, ms 로 재현
+    const r4 = fs.mkdtempSync(path.join(os.tmpdir(), 'recur-')); const v4 = path.join(r4, '.vibe'); const o4 = path.join(v4, 'orch'); const i4 = path.join(o4, 'incidents'); fs.mkdirSync(i4, { recursive: true });
+    B.init({ paths: () => ({ root: r4, vibeDir: v4 }) }); const t0 = t; t = 1796445700000; const RID = '20261204192319_INC'; const SIG = 'R12|S13|U3|stuckProp'; const RMS = 1796379799091;
+    const inc = (id, ms, sig) => fs.writeFileSync(path.join(i4, `${id}.json`), JSON.stringify({ id, ms, rule: 'R12', sig: sig || SIG }));
+    const set4 = o => { db = {}; mk('w1', { targets: ['tools/w.py'] }); mk(RID, Object.assign({ ms: RMS, recurSig: { rules: [SIG], funcs: [], events: [] } }, o)); mk('n1', { ms: RMS });
+      fs.writeFileSync(path.join(o4, 'batch.json'), JSON.stringify({ id: 'B4', topic: '보완', phase: 'run', at: '2026-12-05 10:00:00', ids: ['w1'], order: ['w1'], deferred: [], runMs: t, lastEndMs: t, endedN: 0 })); };
+    const put4 = () => B.state().deferred.includes(RID); const waits = () => db[RID].batchWait === 'B4' && db[RID].autoWaitMs > t && /마무리 뒤 일괄/.test(db[RID].waitNote);
+    inc('20261204_150322_R12_ALL', RMS - 15597000); inc('20261205_120000_R12_ALL', RMS + 60000000, 'R12|S13|U4|x');
+    set4(); await go(); chk('재발 (2) 등록 뒤 같은 서명 사건 0건(등록 전 1건, 다른 서명 1건) = 종전대로 미룸', !B.urgent(db[RID]) && put4() && waits() && ids() === 'w1', db[RID]);
+    inc('20261205_112542_R12_ALL', 1796437542571); inc('20261205_134058_R12_ALL_2', 1796445658925);
+    chk('재발: 사건 목록은 tick 에서만 다시 읽음', !B.urgent(db[RID])); await go();
+    chk('재발 (1) 이미 미룬 안도 다음 tick 에서 풀리고 deferred 에서 빠짐', B.urgent(db[RID]) && !put4() && !db[RID].batchWait && !db[RID].autoWaitMs && !db[RID].waitNote, [db[RID], B.state().deferred]);
+    chk('재발 (1) 반영 차례 맨 앞', ids() === `${RID},w1`, ids());
+    set4(); await go(); chk('재발 (1) 처음부터 미루지 않음', B.urgent(db[RID]) && !put4() && !db[RID].batchWait && ids() === `${RID},w1`, db[RID]);
+    chk('재발 (3) 서명 없는 안 = 종전처럼 미룸', !B.urgent(db.n1) && db.n1.batchWait === 'B4' && B.state().deferred.join() === 'n1', db.n1);
+    set4({ recurSig: { rules: ['R12', 'R12|S13'], funcs: [], events: [] } }); await go(); chk('재발: 넓은 조건뿐인 서명은 세지 않음', !B.urgent(db[RID]) && put4());
+    set4({ batchWait: 'B4', autoWaitMs: t + 9e6, waitNote: '시간 초과 보류', park: { group: 'slow-dep' } }); await go(); chk('재발: 보류(park)된 안의 보류는 풀지 않음', db[RID].autoWaitMs === t + 9e6 && !!db[RID].park, db[RID]);
+    t = t0; B.init({ paths: () => ({ root, vibeDir }) }); fs.rmSync(r4, { recursive: true, force: true }); db = {}; plan = null;
   }
   // ── 진행 상황 표시
   db = {}; t = Date.now(); const X2 = o => Object.assign({ list: () => Object.values(db), get: id => db[id] ? JSON.parse(JSON.stringify(db[id])) : null, save: p => { db[p.id] = p; }, eligible: () => true, now: t }, o);

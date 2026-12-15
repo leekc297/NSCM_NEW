@@ -41,12 +41,15 @@ export const ProjectMasterForm = ({
   const set = useProjectMasterStore(s => s.setSearchCondition);
   const openSearchArea = useProjectMasterStore(s => s.openSearchArea);
 
-  const [divisions] = useTabComboQueries({ filters: ['MyDivision'] });
+  const [divisions] = useTabComboQueries({ filters: ['SpmsMyDivisionFilter'] });
   // ⭐ 고객 콤보 — division 종속(CF-02). BE makeComboQuery 는 raw 치환이라 **따옴표 포함 전달** 계약
   //   (미따옴표 = 식별자 해석 ORA 오류. division 변경 = 쿼리키 변경 = 자동 재적재).
   //   Biz Type = DmBizType (무토큰 — 비종속. 그리드 셀 콤보 BizTypeByDivision 과 별개 축)
   const [endCustomers, bizTypes] = useTabComboQueries({
-    filters: [{ comboId: 'EndCustomerByDivision', divisionId: `'${sc.divisionId}'` }, 'DmBizType'],
+    filters: [
+      { comboId: 'SpmsEndCustomerByDivision', divisionId: `'${sc.divisionId}'` },
+      'DmBizType',
+    ],
   });
   const [cellTypes, developStatuses] = useTabLookupQueries({
     filters: [{ lookupType: LOOKUP.CELL_TYPE }, { lookupType: LOOKUP.DEVELOP_STATUS }],
@@ -81,7 +84,7 @@ export const ProjectMasterForm = ({
           <Grid size={3}>
             <FormItem
               className={commonStyles.formItem}
-              label={t(LBL.DIV, '_Div.')}
+              label={t('LBL01232', '_사업부')}
               labelAlign='right'
               required
               render={() => (

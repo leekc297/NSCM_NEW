@@ -1,0 +1,167 @@
+{
+ "unusable_ddl": "ORA-14451: unsupported feature with temporary table",
+ "ix_state": [
+  [
+   "ZZ_GT49_I_X",
+   "VALID",
+   "INVISIBLE"
+  ],
+  [
+   "ZZ_GT49_U_X",
+   "VALID",
+   "VISIBLE"
+  ],
+  [
+   "ZZ_GT49_V_X",
+   "VALID",
+   "VISIBLE"
+  ]
+ ],
+ "skip_unusable": "TRUE",
+ "src_rows": 279662,
+ "R1_VISIBLE": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 1.02,
+   "session logical reads": 213849,
+   "redo size": 59015120,
+   "undo change vector size": 52520912,
+   "CPU used by this session": 84
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 1.09,
+   "session logical reads": 877787,
+   "redo size": 89708468,
+   "undo change vector size": 66813688,
+   "CPU used by this session": 106
+  }
+ },
+ "R1_INVISIBLE": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.97,
+   "session logical reads": 214235,
+   "redo size": 59093652,
+   "undo change vector size": 52591424,
+   "CPU used by this session": 91
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 1.17,
+   "session logical reads": 878454,
+   "redo size": 89729756,
+   "undo change vector size": 66945136,
+   "CPU used by this session": 114
+  }
+ },
+ "R1_UNUSABLE": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.99,
+   "session logical reads": 214869,
+   "redo size": 59250028,
+   "undo change vector size": 52737680,
+   "CPU used by this session": 93
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 1.21,
+   "session logical reads": 877813,
+   "redo size": 89709936,
+   "undo change vector size": 66814064,
+   "CPU used by this session": 118
+  }
+ },
+ "R1_NOIX": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.25,
+   "session logical reads": 28833,
+   "redo size": 1601880,
+   "undo change vector size": 1029156,
+   "CPU used by this session": 22
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 0.19,
+   "session logical reads": 19084,
+   "redo size": 29492324,
+   "undo change vector size": 28648044,
+   "CPU used by this session": 15
+  }
+ },
+ "R2_VISIBLE": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.93,
+   "session logical reads": 226447,
+   "redo size": 59216100,
+   "undo change vector size": 52680912,
+   "CPU used by this session": 88
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 1.12,
+   "session logical reads": 876406,
+   "redo size": 89675288,
+   "undo change vector size": 66812452,
+   "CPU used by this session": 109
+  }
+ },
+ "R2_INVISIBLE": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.94,
+   "session logical reads": 226768,
+   "redo size": 59273100,
+   "undo change vector size": 52730232,
+   "CPU used by this session": 90
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 1.15,
+   "session logical reads": 876389,
+   "redo size": 89676204,
+   "undo change vector size": 66841216,
+   "CPU used by this session": 112
+  }
+ },
+ "R2_UNUSABLE": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.97,
+   "session logical reads": 226856,
+   "redo size": 59469588,
+   "undo change vector size": 52896480,
+   "CPU used by this session": 91
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 1.17,
+   "session logical reads": 876417,
+   "redo size": 89678884,
+   "undo change vector size": 66828176,
+   "CPU used by this session": 114
+  }
+ },
+ "R2_NOIX": {
+  "INSERT": {
+   "rows": 279662,
+   "sec": 0.23,
+   "session logical reads": 27160,
+   "redo size": 1655364,
+   "undo change vector size": 1069704,
+   "CPU used by this session": 21
+  },
+  "DELETE": {
+   "rows": 279662,
+   "sec": 0.17,
+   "session logical reads": 19759,
+   "redo size": 29554160,
+   "undo change vector size": 28653288,
+   "CPU used by this session": 15
+  }
+ },
+ "drop": "OK"
+}

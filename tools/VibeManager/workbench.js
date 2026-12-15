@@ -62,26 +62,26 @@ function progDel(p, runId, why) {
 /** 2026-11-20 19:08 실측: 창 다시 로드(18:56:53) 뒤에도 18:47 실행의 checklist_run(43504) → run_verify(30288) → Playwright 가 살아 남아, 재개 실행이 그 시험 데이터 잠금을 기다렸다(Workbench 에 대기 줄 1줄만 보임).
  *  재개 기록의 pids(단계 프로세스 PID · 시작 ms)에서 끊긴 실행이 남긴 프로세스를 찾아 트리째 끝낸다. 기록 주인 VM 이 살아 있으면(다른 창이 돌리는 중) 건드리지 않는다.
  *  찾는 법: 기록 PID 가 살아 있고 생성 시각이 시작 ms 와 5초 안이면 그 PID, 부모가 집합 안이고 생성 시각이 시작 ms 뒤면 자손(PID 재사용 방지). 반환 = 끝낸 [{ pid, name }] */
-function reapOrphans(p, rec) {
-  try {
-    const pids = (rec && Array.isArray(rec.pids) ? rec.pids : []).filter(x => x && Number(x.pid) > 0 && Number(x.ms) > 0);
-    if (!pids.length || process.platform !== 'win32') return [];
-    if (rec.ownerPid && rec.ownerPid !== process.pid && pidAlive(rec.ownerPid)) return [];
-    // 개선안 20261211154309_INC: 실행 시작 6초 전 뒤에 생긴 프로세스만 조회(기록 PID 는 5초 안, 자손은 1초 전 뒤 조건이라 정리 대상은 같음). 조회 실패는 오류 기록과 proc.reap.fail 사건으로 남김
-    const ps = procListCmd(pids);
-    const q0 = Date.now(); const r = cp.spawnSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 20000 });
-    if (r.error || r.status !== 0) {
-      const ms = Date.now() - q0; const why = r.error ? String(r.error.code || r.error.message) : `종료코드 ${r.status} ${String(r.stderr || '').trim().split(/\r?\n/)[0].slice(0, 200)}`.trim();
-      require('./orch-errlog').note('workbench', 'reapOrphans.list', `프로세스 목록 조회 실패: ${why} (${ms}ms)`, { runId: rec.runId || '', screen: rec.screen || '' });
-      evt(p, 'proc.reap.fail', { screen: rec.screen || '', runId: rec.runId || '', why, dur: ms }); return []; // 사건의 ms 는 기록 시각이라 조회 소요는 dur
-    }
-    const set = leftoverSet(r.stdout, pids);
-    if (!set.size) return [];
-    const top = [...set.values()].filter(a => !set.has(a.ppid)); const done = [];
-    for (const a of top) { const k = cp.spawnSync('taskkill', ['/PID', String(a.pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: 15000 }); if (k.status === 0) done.push(...[...set.values()].filter(x => x === a || isUnder(x, a, set))); }
-    if (done.length) evt(p, 'proc.reap', { screen: rec.screen || '', runId: rec.runId || '', ownerPid: rec.ownerPid || null, pids: done.map(x => x.pid), names: done.map(x => x.name) });
-    return done.map(x => ({ pid: x.pid, name: x.name }));
-  } catch (e) { require('./orch-errlog').note('workbench', 'reapOrphans', e); return []; }
+async function reapOrphans(p, rec) {
+  if (rec && rec.ownerPid && rec.ownerPid !== process.pid && pidAlive(rec.ownerPid)) return [];
+  return reapList(p, rec, 'reapOrphans');
+}
+/** 개선안 20261214160357_SELF: 프로세스 목록 조회는 이 함수 1개로 함(powershell 명령 1개, 비동기라 확장 메인 스레드를 막지 않음). 시한 8초, 시간 초과면 1번 다시 조회.
+ *  o = { p, by, runId, screen }. 반환 { ok, out, why, dur }. 실패(ok false)를 빈 목록으로 보지 않음. 실패면 사건 proc.list.fail(by, why, dur)과 오류 기록 1줄(<by>.list)을 남김. 예외를 던지지 않음 */
+const PROC_LIST_MS = 8000;
+async function procList(cmd, o = {}) {
+  const q0 = Date.now(); let why = '';
+  for (let left = 1; ; left--) {
+    const r = await new Promise(res => { try { cp.execFile('powershell', ['-NoProfile', '-Command', cmd], { encoding: 'utf8', windowsHide: true, timeout: PROC_LIST_MS, maxBuffer: 8 * 1024 * 1024 }, (err, out, se) => res({ err, out, se })); } catch (err) { res({ err }); } });
+    if (!r.err) return { ok: true, out: String(r.out || ''), why: '', dur: Date.now() - q0 };
+    const late = r.err.killed && r.err.code !== 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER';
+    why = (late ? 'ETIMEDOUT' : typeof r.err.code === 'number' ? `종료코드 ${r.err.code} ${String(r.se || '').trim().split(/\r?\n/)[0]}`.trim() : String(r.err.code || r.err.message || r.err)).slice(0, 200);
+    if (!late || left <= 0) break;
+  }
+  const dur = Date.now() - q0; const at = { runId: o.runId || '', screen: o.screen || '' }; // 사건의 ms 는 기록 시각이라 조회 소요는 dur
+  try { require('./orch-errlog').note('workbench', `${o.by || 'procList'}.list`, `프로세스 목록 조회 실패: ${why} (${dur}ms)`, at); } catch { /* 기록 실패 */ }
+  evt(o.p, 'proc.list.fail', Object.assign({ by: o.by || '', why, dur }, at));
+  return { ok: false, out: '', why, dur };
 }
 /** 실행 시작 6초 전 뒤에 생긴 프로세스 목록 명령. 줄 = PID|부모 PID|생성 ms|이름 */
 function procListCmd(pids) {
@@ -102,22 +102,21 @@ function leftoverSet(text, pids) {
 }
 /** 개선안 20261210001447_SELF(R463): 중지한 실행이 남긴 프로세스 정리. taskkill /T 는 부모가 먼저 끝난 자손을 찾지 못함.
  *  rec = { runId, screen, pids: [{ pid, ms, end }] }. 확장 호스트를 멈추지 않게 비동기로 조회하고 끝냄. 반환 Promise<[{ pid, name }]> */
-async function reapStopped(p, rec) {
+async function reapStopped(p, rec) { return reapList(p, rec, 'reapStopped'); }
+/** reapOrphans, reapStopped 공용 본문: 실행 시작 6초 전 뒤에 생긴 프로세스만 조회(개선안 20261211154309_INC)하고 기록 PID 와 자손을 트리째 끝냄. 조회 실패 = [] 와 사건 proc.reap.fail */
+async function reapList(p, rec, by) {
   try {
-    const pids = (rec.pids || []).filter(x => x && Number(x.pid) > 0 && Number(x.ms) > 0);
+    const pids = (rec && Array.isArray(rec.pids) ? rec.pids : []).filter(x => x && Number(x.pid) > 0 && Number(x.ms) > 0);
     if (!pids.length || process.platform !== 'win32') return [];
-    const run = (cmd, args, timeout) => new Promise(res => cp.execFile(cmd, args, { encoding: 'utf8', windowsHide: true, timeout, maxBuffer: 8 * 1024 * 1024 }, (err, out) => res({ err, out })));
-    const q0 = Date.now(); const r = await run('powershell', ['-NoProfile', '-Command', procListCmd(pids)], 20000);
-    if (r.err) {
-      const ms = Date.now() - q0; const why = String(r.err.killed ? 'ETIMEDOUT' : r.err.code != null ? r.err.code : r.err.message).slice(0, 200);
-      require('./orch-errlog').note('workbench', 'reapStopped.list', `프로세스 목록 조회 실패: ${why} (${ms}ms)`, { runId: rec.runId || '', screen: rec.screen || '' });
-      evt(p, 'proc.reap.fail', { screen: rec.screen || '', runId: rec.runId || '', why, dur: ms, by: 'stop' }); return [];
-    }
+    const stop = by === 'reapStopped'; const at = { screen: rec.screen || '', runId: rec.runId || '' }; const tag = stop ? { by: 'stop' } : {};
+    const r = await procList(procListCmd(pids), Object.assign({ p, by }, at));
+    if (!r.ok) { evt(p, 'proc.reap.fail', Object.assign({ why: r.why, dur: r.dur }, at, tag)); return []; }
     const set = leftoverSet(r.out, pids); const done = [];
-    for (const a of [...set.values()].filter(x => !set.has(x.ppid))) { const k = await run('taskkill', ['/PID', String(a.pid), '/T', '/F'], 15000); if (!k.err) done.push(...[...set.values()].filter(x => x === a || isUnder(x, a, set))); }
-    if (done.length) evt(p, 'proc.reap', { screen: rec.screen || '', runId: rec.runId || '', ownerPid: process.pid, pids: done.map(x => x.pid), names: done.map(x => x.name), by: 'stop' });
+    const kill = pid => new Promise(res => cp.execFile('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: 15000 }, err => res(!err)));
+    for (const a of [...set.values()].filter(x => !set.has(x.ppid))) if (await kill(a.pid)) done.push(...[...set.values()].filter(x => x === a || isUnder(x, a, set)));
+    if (done.length) evt(p, 'proc.reap', Object.assign({ ownerPid: stop ? process.pid : rec.ownerPid || null, pids: done.map(x => x.pid), names: done.map(x => x.name) }, at, tag));
     return done.map(x => ({ pid: x.pid, name: x.name }));
-  } catch (e) { require('./orch-errlog').note('workbench', 'reapStopped', e); return []; }
+  } catch (e) { require('./orch-errlog').note('workbench', by, e); return []; }
 }
 function isUnder(x, top, set) { let c = x; for (let i = 0; i < 20 && c; i++) { if (c.ppid === top.pid) return true; c = set.get(c.ppid); } return false; }
 // 2026-11-20 사용자 지시 '작업재개는 중단된 시점이나 그 바로 이전단계부터 … 처음부터 시작하는 것이면 재시작': 단계 안 재개 표시와 신호
@@ -264,7 +263,7 @@ function vmBackupTarget(item, conf) {
   else if (!/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\.git$/.test(url)) err = `VM 백업 원격 URL 이 비었거나 형식이 다름(${url || '빈 값'})`;
   const branch = String(c.branch || (item && item.branch) || 'main').trim();
   if (!err && !/^[A-Za-z0-9._\/-]{1,100}$/.test(branch)) err = `VM 백업 브랜치 형식이 다름(${branch})`;
-  return { user, url, branch, err, credArg: err ? '' : `-c credential.https://github.com.username=${user} ` };
+  return { user, url, branch, err, credArg: err ? '' : `-c credential.https://github.com.username=${user} -c credential.https://github.com.helper=manager ` }; // 2026-12-15: PC 전역 github.com 자격 증명 도우미가 gh(계정 leekc297)로 바뀌어 gyucheollee297 토큰을 못 받음(could not read Password). Windows 자격 증명 관리자(manager)를 이 명령에만 뒤에 붙임. 전역 설정은 바꾸지 않음
 }
 // 2026-12-07 사용자 지시 '설정에 SOURCE BACKUP 주소 및 계정': VM 설정 화면 연결, 계정 묶음이 쓰는 vibe/project.json git.backup 의 url, branch 를 씀(없으면 VM_BACKUP).
 //   계정은 VM_BACKUP.user(leekc297) 고정. project.json credUser 가 다르면 vmBackupTarget 이 멈춤(2026-12-02 사용자 지시 'VM 소스 백업 = leekc297 만')
@@ -307,24 +306,32 @@ const backupCommitArgs = msg => `-c core.safecrlf=false -c maintenance.auto=fals
 //   없는데 남은 index.lock 이 있으면 강제 종료 잔재로 보고 index.lock.stale_<생성시각> 로 이름을 바꿔 보존한 뒤 진행한다.
 //   반환 true = 진행 가능 · false = 중단(30분 대기 초과 · 잠금 정리 실패). 종전 Source Backup 안의 clearLock 을 공용으로 뺀 것.
 const GIT_WRITE_RE = /\s(add|commit|merge|rebase|reset|checkout|switch|stash|pull|am|cherry-pick|revert|rm|mv|restore)(\s|$)/;
-function gitWriters() {
-  try {
-    const ps = "Get-CimInstance Win32_Process -Filter \"Name='git.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }";
-    const r = cp.spawnSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 20000 });
-    return String(r.stdout || '').split(/\r?\n/).filter(Boolean).filter(l => GIT_WRITE_RE.test(l) && !/update-index\b.*--stdin/.test(l));
-  } catch { return []; }
+//   2026-12-14 개선안 20261212110406_SELF: 조회를 비동기로 바꿈. 성공 = 쓰기 작업 줄 배열, 실패(procList ok false) = null.
+//   null 을 '쓰기 작업 없음'으로 보지 않음: index.lock 이 있으면 그대로 두고 다시 조회, 30분 넘으면 중단. onFail 은 실패 사유를 받음
+async function gitWriters(onFail, p) {
+  const r = await procList("Get-CimInstance Win32_Process -Filter \"Name='git.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }", { p, by: 'gitWriters' });
+  if (!r.ok) { if (onFail) onFail(r.why === 'ETIMEDOUT' ? `시간 초과 ${Math.round(r.dur / 1000)}초` : r.why); return null; }
+  return r.out.split(/\r?\n/).filter(Boolean).filter(l => GIT_WRITE_RE.test(l) && !/update-index\b.*--stdin/.test(l));
 }
 async function gitLockGate(wb, cwd, label, opt = {}) {
   const gitDir = (() => { const r = cp.spawnSync('git', ['rev-parse', '--absolute-git-dir'], { cwd, encoding: 'utf8', windowsHide: true }); return r.status === 0 ? r.stdout.trim() : path.join(cwd, '.git'); })();
   const lockF = path.join(gitDir, 'index.lock');
-  const maxMs = opt.maxWaitMs || 30 * 60000; const t0 = Date.now(); let lastOut = 0;
+  const maxMs = opt.maxWaitMs || 30 * 60000; const t0 = Date.now(); let lastOut = 0; let lastNull = 0;
+  const writers = opt.writers || gitWriters; const pollMs = opt.pollMs || 3000; // 시험용 값(없으면 종전 동작)
+  let p = null; try { p = wb.api.paths(); } catch { p = null; } // 사건 proc.list.fail 기록 위치
   for (;;) {
-    const live = gitWriters();
-    if (!live.length) break;
+    let why = ''; const live = await writers(w => { why = w; }, p);
     const el = Date.now() - t0;
+    if (!live) { // 조회 실패 = 쓰기 작업이 있는지 모름
+      if (!fs.existsSync(lockF)) return true;
+      if (el > maxMs) { wb.out('task', `⛔ ${label} 중단. git 쓰기 작업 조회가 ${Math.round(el / 60000)}분 넘게 실패함(${why || '사유 없음'}). index.lock 은 그대로 둠: ${lockF}\n`, 'bad'); try { vscode.window.showErrorMessage(`VIMAESTRO ⛔ ${label}: git 쓰기 작업 조회 실패(${why || '사유 없음'}). index.lock 은 그대로 둠`); } catch { } return false; }
+      if (!lastNull || Date.now() - lastNull >= 30000) { lastNull = Date.now(); wb.out('task', `⏳ ${label}: git 쓰기 작업 조회 실패(${why || '사유 없음'}), 다시 조회 (${Math.round(el / 1000)}s). index.lock 은 그대로 둠\n`, 'warn'); }
+      await new Promise(rs => setTimeout(rs, pollMs)); continue;
+    }
+    if (!live.length) break;
     if (el > maxMs) { wb.out('task', `⛔ ${label} 중단. 다른 git 작업 ${live.length}개가 ${Math.round(el / 60000)}분 넘게 끝나지 않음:\n${live.map(l => '   ' + l.slice(0, 200)).join('\n')}\n`, 'bad'); try { vscode.window.showErrorMessage(`VIMAESTRO ⛔ ${label}: 다른 git 작업이 끝나지 않음(${Math.round(el / 60000)}분)`); } catch { } return false; }
     if (!lastOut || Date.now() - lastOut >= 30000) { lastOut = Date.now(); wb.out('task', `⏳ ${label}: 다른 git 작업 ${live.length}개가 끝날 때까지 대기 (${Math.round(el / 1000)}s)\n${live.map(l => '   ' + l.slice(0, 200)).join('\n')}\n`, 'warn'); }
-    await new Promise(rs => setTimeout(rs, 3000));
+    await new Promise(rs => setTimeout(rs, pollMs));
   }
   if (!fs.existsSync(lockF)) return true;
   let st; try { st = fs.statSync(lockF); } catch { return true; } // 확인 사이에 사라짐
@@ -1014,34 +1021,23 @@ const BG_WATCH_RE = /cap_watch|\bwatch|monitor|tail\s+-f|감시|모니터/i;
 const BG_OTHER_ID_RE = /\b(J\d{8}_\d{6}|B\d{8}_[A-Za-z0-9_]+)\b/;
 function bgKind(desc, cmd) { const s = `${desc || ''} ${cmd || ''}`; return BG_WATCH_RE.test(s) || BG_OTHER_ID_RE.test(s) ? 'watch' : 'own'; }
 function vmaOwnerSplit(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h.vma && h.vma.ownerSplit === false); } catch { return true; } }
-// 개선안 20261210164852_INC: 보고 뒤 조회(settle)는 확장 메인 스레드를 막지 않게 비동기. 시한 8초를 넘기면 1번 다시 조회하고, 또 넘기면 null(확인 불가)
-const DESC_MS = 8000;
-function liveDescendantsAsync(pid, cb, left = 1) {
+// 개선안 20261210164852_INC: 조회는 확장 메인 스레드를 막지 않게 비동기(procList). cb 는 자손 배열 또는 null(조회 실패 = 확인 불가)을 받음. o = procList 의 { p, by, runId, screen }
+function liveDescendantsAsync(pid, cb, o = {}) {
   if (!pid) return cb([]);
   if (process.env.VM_TEST_NO_DESC === '1') return cb([]);
-  if (process.platform !== 'win32') return cb(liveDescendants(pid));
-  try {
-    cp.execFile('powershell', ['-NoProfile', '-Command', descScript(pid)], { encoding: 'utf8', windowsHide: true, timeout: DESC_MS, maxBuffer: 8 * 1024 * 1024 }, (err, out) => {
-      if (err && err.killed && err.code !== 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' && left > 0) return liveDescendantsAsync(pid, cb, left - 1);
-      cb(err ? null : descParse(out));
-    });
-  } catch { cb(null); }
+  if (process.platform !== 'win32') return cb(descPgrep(pid));
+  procList(descScript(pid), Object.assign({ by: 'liveDescendants' }, o)).then(r => cb(r.ok ? descParse(r.out) : null)).catch(e => require('./orch-errlog').note('workbench', 'liveDescendants', e));
 }
+const STOP_LIST_MS = 2000; // 중지, 감시 인계 때 조회를 기다리는 상한
 const descScript = pid => `$all=Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine; $q=@(${pid}); $seen=@{}; $out=@(); while($q.Count){ $p=$q[0]; $q=@($q | Select-Object -Skip 1); foreach($c in ($all | Where-Object { $_.ParentProcessId -eq $p })){ if(-not $seen.ContainsKey($c.ProcessId)){ $seen[$c.ProcessId]=1; $q+=$c.ProcessId; $out+=$c } } }; $out | ForEach-Object { '{0}|{1}|{2}' -f $_.ProcessId,$_.Name,((([string]$_.CommandLine) -replace '\\s+',' ') -replace '^(.{0,160}).*','$1') }`;
 const descParse = s => String(s || '').split(/\r?\n/).map(l => l.split('|')).filter(a => a.length >= 2 && /^\d+$/.test(a[0].trim()))
   .map(a => ({ pid: Number(a[0]), name: a[1].trim(), cmd: a.slice(2).join('|').trim() }))
   .filter(x => !/^(cmd|conhost|claude)(\.exe)?$/i.test(x.name));
 // 2026-12-03 사용자 지시 '게이트 시간이 너무 길어요': 시험 실행기(test/run_all.js)가 VM_TEST_NO_DESC=1 을 주면 후속 프로세스 조회를 건너뜀.
 //   시험의 가짜 Claude 는 자식 프로세스를 띄우지 않음. 11:12 전체 시험 실측 = 이 조회 70회 69.2초, 그중 58.3초가 가장 오래 걸리는 시험 3개(t_chain_runner, t_job_par, t_resume_inner)
-function liveDescendants(pid) {
-  if (!pid) return [];
-  if (process.env.VM_TEST_NO_DESC === '1') return [];
+/** win32 밖의 자손 조회(pgrep) */
+function descPgrep(pid) {
   try {
-    if (process.platform === 'win32') {
-      const r = cp.spawnSync('powershell', ['-NoProfile', '-Command', descScript(pid)], { encoding: 'utf8', windowsHide: true, timeout: 20000 });
-      if (r.status !== 0) return null;
-      return descParse(r.stdout);
-    }
     const out = []; const walk = (p, depth) => { if (depth > 12) return; const r = cp.spawnSync('pgrep', ['-P', String(p)], { encoding: 'utf8', timeout: 5000 }); for (const c of String(r.stdout || '').split(/\s+/).filter(Boolean)) { const cm = cp.spawnSync('ps', ['-o', 'comm=,args=', '-p', c], { encoding: 'utf8', timeout: 5000 }); const ln = String(cm.stdout || '').trim(); out.push({ pid: Number(c), name: ln.split(/\s+/)[0] || '', cmd: ln.slice(0, 160) }); walk(c, depth + 1); } };
     walk(pid, 0); return out.filter(x => !/^(sh|bash|claude)$/i.test(x.name));
   } catch { return null; }
@@ -1403,16 +1399,27 @@ class WB {
     this.stopReq = Date.now(); // 2026-11-20 사용자 중지(09:57 J20261120_060728): 지금 프로세스만 끊고 체인이 실패로 받아 보완·다음 단계를 계속 띄우던 결함 → 체인 루프가 이 표시를 보고 멈춘다
     // 1.9.30: 중지 전에 Claude 가 띄운 후속 작업을 보여 준다 — 함께 종료되어 결과가 소실되는 것을 사용자가 알 수 있게
     if (this.claudeProc && this.claudeProc.vmCopilot) { if (!this.claudeProc.vmStopBy) this.claudeProc.vmStopBy = this.stopBy || ''; try { this.claudeProc.vmCancel(); } catch { } } // 2026-12-07 Copilot 요청 = 프로세스 없음, 요청 취소
-    else if (this.claudeProc) { try { const ds = liveDescendants(this.claudeProc.pid); if (ds && ds.length) this.post({ type: 'chat', role: 'meta', text: `⏹ 중지: 함께 종료되는 후속 작업 ${ds.length}개 (${procSummary(ds)})`, detail: procDetail(ds) }); } catch { } }
     // 개선안 20261210001447_SELF(R463): 이 실행이 띄운 PID(끝난 단계 포함)를 종료 전에 모아 둠
     const lvS = runIdOf(this) ? this._lv : null; const left = { runId: runIdOf(this), screen: this.titleId || '', pids: [...new Set([...((lvS && lvS.pids) || []), ...[...this.procs.values()].map(x => x.pidRec), this.claudeProc && this.claudeProc.vmPidRec])].filter(x => x && x.pid) };
     const logged = !!(opts && opts.logged); // 개선안 20261122000646_SELF: endRun 이 user.stop 을 이미 남김 = 종료 처리에서 다시 남기지 않음
     for (const [, pr] of this.procs) try { pr.stopped = true; if (logged) pr.stopLogged = true; if (process.platform === 'win32') tk(pr.child.pid); else pr.child.kill('SIGTERM'); } catch { } // 개선안 20261120042556_INC: stopped = 종료 처리에서 '중지됨'으로 표시
     if (this.claudeProc && !this.claudeProc.vmStopBy) this.claudeProc.vmStopBy = this.stopBy || ''; // 개선안 20261130114223_SELF: 중지 주체를 이 AI 프로세스에 달아 둠(claude.end stoppedBy). 먼저 부른 주체 유지
-    if (this.claudeProc && !this.claudeProc.vmCopilot) try { if (process.platform === 'win32') tk(this.claudeProc.pid); else this.claudeProc.kill(); } catch { }
+    // 개선안 20261214160357_SELF: 후속 작업 조회는 2초까지만 기다린 뒤 AI Agent 를 종료. VS Code 종료(sync)는 조회 없이 바로 종료. 기다리는 동안 새 입력은 이 프로세스에 넣지 않음(vmStopping → 대기열)
+    let aiEnd = Promise.resolve();
+    if (this.claudeProc && !this.claudeProc.vmCopilot) {
+      const ai = this.claudeProc; const kill = () => { if (ai.exitCode != null) return; try { if (process.platform === 'win32') tk(ai.pid); else ai.kill(); } catch { } };
+      if (sync) { ai.vmStopping = ai.vmStopping || aiEnd; kill(); }
+      else if (ai.vmStopping) aiEnd = ai.vmStopping; // 두 번째 중지 = 이미 기다리는 중
+      else {
+        let pq = null; try { pq = this.api.paths(); } catch { pq = null; }
+        aiEnd = ai.vmStopping = new Promise(r => { const t = setTimeout(() => r(null), STOP_LIST_MS); liveDescendantsAsync(ai.pid, ds => { clearTimeout(t); r(ds); }, { p: pq, by: 'stopAll', runId: runIdOf(this) || '', screen: this.titleId || '' }); })
+          .then(ds => { kill(); if (ds && ds.length) this.post({ type: 'chat', role: 'meta', text: `⏹ 중지: 함께 종료되는 후속 작업 ${ds.length}개 (${procSummary(ds)})`, detail: procDetail(ds) }); })
+          .catch(e => { require('./orch-errlog').note('workbench', 'stopAll.list', e); });
+      }
+    }
     // sync(VS Code 종료)는 조회를 기다릴 시간이 없어 하지 않음. 그 실행은 재개 때 reapOrphans 가 정리
     if (!sync && left.pids.length && this.api && this.api.paths) { let p = null; try { p = this.api.paths(); } catch { p = null; }
-      if (p) this._reaping = new Promise(r => setTimeout(r, 1000)).then(() => reapStopped(p, left)).then(rp => { if (rp.length) this.out('task', `⏹ 중지한 실행이 남긴 프로세스 ${rp.length}개 종료(${rp.map(x => `${x.name} ${x.pid}`).join(', ').slice(0, 300)})\n`, 'warn'); return rp; }).catch(e => { require('./orch-errlog').note('workbench', 'stopAll.reap', e); return []; }); }
+      if (p) this._reaping = aiEnd.then(() => new Promise(r => setTimeout(r, 1000))).then(() => reapStopped(p, left)).then(rp => { if (rp.length) this.out('task', `⏹ 중지한 실행이 남긴 프로세스 ${rp.length}개 종료(${rp.map(x => `${x.name} ${x.pid}`).join(', ').slice(0, 300)})\n`, 'warn'); return rp; }).catch(e => { require('./orch-errlog').note('workbench', 'stopAll.reap', e); return []; }); }
   }
 
   // 1.8.8: Promise 반환 — 체인(runChain)이 Claude 단계의 종료(코드·is_error)를 기다릴 수 있게. 바쁘면 null
@@ -1539,9 +1546,13 @@ class WB {
       return this.askClaudeCore(p, '/compact', harness, { source: 'autocompact', label: `${nm} 자동 압축`, text: '/compact', noCompact: true }).then(r => { if (r && r.error) this.post({ type: 'chat', role: 'meta', text: '자동 압축이 끝나지 않았습니다. 압축 없이 글을 보냅니다' }); return r && r.limited ? r : next(); }, () => next()); } }
     // 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': VMU, VMA 대화와 체인 단계(Claude, Copilot 둘 다)를 상한에서 멈춤
     // 2026-12-08 사용자 지시 'vma, vmu 에서 사용자가 프롬프트를 입력해서 요청할때는 진행. 90% 넘어 실행 불가는 vmo 의 자가진단 및 자기보완, batch job 등': 창(VMA, VMU)에서 사람이 입력한 글은 상한을 넘어도 실행하고 넘었다는 안내만. 같은 날 '체인 단계, 메뉴 실행, 이어하기 - 실행 입니다' = 창에서 시작한 실행 전부(입력, 체인, 메뉴, 이어하기, 재로그인 재전송) 실행. 창 없는 실행(VMW, BATCH JOB 러너), VMO 는 멈춤. PC 메모리 부족 멈춤은 창 실행도 그대로. 같은 날 'vma 창에서 실행중인 프롬프트의 경우에도 지금 멈춰있으면 그대로 중지되도록': 멈출 때 화면 실행 칸 끝 신호(claude end, code 없음 = 중지 표시)를 보냄. 전에는 사용자 글(chat user)이 실행 칸을 열고 끝 신호가 없어 실행 시간이 계속 올라감
-    const humanIn = !this.headless && !this.orch; const winNm = `${this.free ? 'VMA' : 'VMU'}#${this.inst}`;
-    if (humanIn) { let L = null; try { L = require('./ai-gate').check(p); } catch { L = null; } if (L && L.stop && !L.mem) { this.post({ type: 'chat', role: 'meta', text: `${L.why}. ${winNm.slice(0, 3)} 창에서 요청한 작업이라 실행합니다(VMO 자동 작업, BATCH JOB 은 멈춤 유지)` }); evt(p, 'ai.limit', { pct: L.pct, lim: L.lim, what: `${winNm} ${hmeta.source || 'prompt'} ${String(hmeta.label || '').slice(0, 60)}`.trim(), allowed: true }); } else if (L && L.stop) { const msg = require('./ai-gate').blockText(L, 'AI 작업'); this.post({ type: 'chat', role: 'user', text: String(prompt || '').slice(0, 2000) }); this.post({ type: 'chat', role: 'meta', text: msg }); evt(p, 'ai.limit', { pct: L.pct, lim: L.lim, what: `${winNm} ${hmeta.source || 'prompt'} ${String(hmeta.label || '').slice(0, 60)}`.trim() }); this.post({ type: 'claude', state: 'end', by: 'limit' }); return Promise.resolve({ code: -1, ok: false, error: true, resumeFail: false, limited: true, why: L.why }); } }
-    else { let L = null; try { L = require('./ai-gate').check(p); } catch { L = null; } if (L && L.stop) { const msg = require('./ai-gate').blockText(L, 'AI 작업'); this.post({ type: 'chat', role: 'user', text: String(prompt || '').slice(0, 2000) }); this.post({ type: 'chat', role: 'meta', text: msg }); evt(p, 'ai.limit', { pct: L.pct, lim: L.lim, what: `${winNm} ${String(hmeta.label || '').slice(0, 60)}`.trim() }); this.post({ type: 'claude', state: 'end', by: 'limit' }); return Promise.resolve({ code: -1, ok: false, error: true, resumeFail: false, limited: true, why: L.why }); } }
+    // 2026-12-15 사용자 지시 '부하의 영향을 받아서 멈추는 것은 vmo 의 작업들. vma, vmu, vmw 등 사용자가 지시한 작업은 계속 진행', 'vma 는 ai 주간 사용량이 100%가 아니면 진행': PC 메모리 부족 멈춤은 VMO(this.orch)만. 창(VMA, VMU), 창 없는 실행(VMW)은 메모리 부족이어도 실행하고 안내 1줄. 창 실행은 AI 한도 100% 부터 멈춤(종전 = 상한을 넘어도 끝없이 실행). 12-08 'PC 메모리 부족 멈춤은 창 실행도 그대로' 는 이 지시로 바뀜
+    const humanIn = !this.headless && !this.orch; const winNm = `${this.free ? 'VMA' : 'VMU'}#${this.inst}`; const aiGate = require('./ai-gate');
+    let L = null; try { L = require('./ai-gate').check(p); } catch { L = null; }
+    if (L && L.stop && L.mem && !this.orch) { this.post({ type: 'chat', role: 'meta', text: `${L.why}. 사용자가 지시한 작업이라 실행합니다(메모리 부족 멈춤은 VMO 자동 작업만)` }); evt(p, 'ai.limit', { pct: L.pct, lim: L.lim, what: `${winNm} ${hmeta.source || 'prompt'} ${String(hmeta.label || '').slice(0, 60)}`.trim(), allowed: true }); try { L = aiGate.check(p, { noMem: true }); } catch { L = null; } if (L && L.mem) L = null; }
+    const full100 = L && typeof L.pct === 'number' && L.pct >= 100;
+    if (humanIn && L && L.stop && !full100) { this.post({ type: 'chat', role: 'meta', text: `${L.why}. ${winNm.slice(0, 3)} 창에서 요청한 작업이라 실행합니다(VMO 자동 작업, BATCH JOB 은 멈춤 유지)` }); evt(p, 'ai.limit', { pct: L.pct, lim: L.lim, what: `${winNm} ${hmeta.source || 'prompt'} ${String(hmeta.label || '').slice(0, 60)}`.trim(), allowed: true }); }
+    else if (L && L.stop) { const msg = aiGate.blockText(L, 'AI 작업'); this.post({ type: 'chat', role: 'user', text: String(prompt || '').slice(0, 2000) }); this.post({ type: 'chat', role: 'meta', text: msg }); evt(p, 'ai.limit', { pct: L.pct, lim: L.lim, what: `${winNm} ${humanIn ? (hmeta.source || 'prompt') + ' ' : ''}${String(hmeta.label || '').slice(0, 60)}`.trim() }); this.post({ type: 'claude', state: 'end', by: 'limit' }); return Promise.resolve({ code: -1, ok: false, error: true, resumeFail: false, limited: true, why: L.why }); }
     if (this.copilotEligible(hmeta) && require('./copilot-lm').provider() === 'copilot') return this.askCopilotCore(p, prompt, harness, hmeta);
     if (this.claudeProc) { vscode.window.showWarningMessage(`VMU#${this.inst}: AI Agent 가 아직 응답 중입니다. 중지 후 다시 보내세요.`); return Promise.resolve(null); }
     return new Promise(resolveDone => { let resultError = false; this._htmlSeen = new Set(); const aiLinks = []; // 2026-11-26 R193(개선안 20261124232610_SELF): AI 가 돌린 도구 출력의 '@@LINK 라벨|경로' 줄
@@ -1574,7 +1585,7 @@ class WB {
     const descText = procDetail;
     const finish = (ok, text) => { if (finished) return; finished = true; if (pendTimer) { clearInterval(pendTimer); pendTimer = null; } this.post({ type: 'run', state: 'done', ok, text }); doneMark(this); };
     // 개선안 20261210164852_INC: 조회는 비동기. 조회 중에 새 입력이나 새 보고가 오면(doneMsg 바뀜) 그 조회 결과는 버린다. after = 조회가 끝난 뒤 할 일(close 뒤처리)
-    let settleQ = null;
+    let settleQ = null; const descAt = { p, by: 'liveDescendants', runId: evRun || '', screen: evCB.screen };
     const settle = after => {
       if (finished || !doneMsg) { if (after) after(); return; }
       if (settleQ && settleQ.dm === doneMsg) { if (after) settleQ.after.push(after); return; }
@@ -1582,7 +1593,7 @@ class WB {
       liveDescendantsAsync(child.pid, ds => {
         if (settleQ === q) settleQ = null;
         try { if (!finished && doneMsg === q.dm) settleWith(ds); } finally { for (const f of q.after) f(); }
-      });
+      }, descAt);
     };
     const settleWith = ds => {
       if (ds === null) { finish(doneMsg.ok, doneMsg.text + ' · 후속 작업 확인 불가(프로세스 조회 실패). 검증을 띄웠다면 로그로 종료를 확인하세요'); return; }
@@ -1606,13 +1617,19 @@ class WB {
     const BG_END_IDLE_MS = Number(process.env.VM_TEST_CLAUDE_BGEND_MS) > 0 ? Number(process.env.VM_TEST_CLAUDE_BGEND_MS) : 30000; const bgOpen = new Map(); this.claudeBgOnly = false; // 2026-12-03 백그라운드 작업 task_id → 설명
     const bgOwn = new Map(); const bgCmd = new Map(); const ownerSplit = this.free && vmaOwnerSplit(p); let watchDone = false; // 2026-12-09 개선안 20261205150853_VISION: task_id → own|watch, tool_use_id → 명령
     const bgIds = k => [...bgOpen.keys()].filter(id => bgOwn.get(id) === k);
-    const watchHandoff = (tasks, ds, why) => { // watch 만 남음 = 감시 원장에 넘기고 실행 끝냄(입력 닫기 → 2초 뒤 남았으면 트리 종료)
-      if (watchDone) return; watchDone = true;
-      try { const f = path.join(p.vibeDir, 'orch', 'vma_watch.jsonl'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.appendFileSync(f, JSON.stringify({ at: history.nowLocal(), ms: Date.now(), wb: this.inst, win: 'vma', session: this.claudeSession || '', why, tasks, pids: ds.map(x => x.pid) }) + '\n'); } catch (ex) { require('./orch-errlog').note('workbench', 'vmaWatch', ex); }
-      evt(p, 'claude.watchHandoff', Object.assign({ tasks, pids: ds.map(x => x.pid), why }, evCB));
-      finish(doneMsg.ok, `${doneMsg.text} · 다른 작업 감시 ${tasks.length || ds.length}개는 VMO 감시 원장으로 넘기고 종료`);
-      this.post({ type: 'chat', role: 'meta', text: `보고 완료. 남은 작업 ${tasks.length || ds.length}개(${tasks.map(x => x.desc || x.cmd || '(설명 없음)').concat(ds.map(x => x.cmd)).join(', ').slice(0, 200)})는 다른 작업을 지켜보는 감시라 이 요청에 묶지 않고 끝냈습니다. 기록 = .vibe/orch/vma_watch.jsonl. 다시 지켜봐야 하면 PowerShell Start-Process 로 따로 띄웁니다`, detail: ds.length ? procDetail(ds) : '' });
-      closeInput(); setTimeout(() => { if (child.exitCode == null && !child.killed) { child.vmStopBy = 'VMA 감시 인계'; try { cp.spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true }); } catch { } } }, 2000);
+    // 개선안 20261214160357_SELF: ds0 가 없으면(보고 시점) 마감을 먼저 하고 조회 결과를 받은 뒤 원장, 사건, 안내 글에 씀. 입력 닫기는 조회를 2초까지만 기다림. 조회 실패(null) = '후속 작업 확인 불가'
+    const watchHandoff = (tasks, ds0, why) => { // watch 만 남음 = 감시 원장에 넘기고 실행 끝냄(입력 닫기 → 2초 뒤 남았으면 트리 종료)
+      if (watchDone) return; watchDone = true; const session = this.claudeSession || '';
+      finish(doneMsg.ok, `${doneMsg.text} · 다른 작업 감시 ${tasks.length || (ds0 || []).length}개는 VMO 감시 원장으로 넘기고 종료`);
+      const record = got => {
+        const ds = got || []; const unk = got ? {} : { note: '후속 작업 확인 불가' };
+        try { const f = path.join(p.vibeDir, 'orch', 'vma_watch.jsonl'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.appendFileSync(f, JSON.stringify(Object.assign({ at: history.nowLocal(), ms: Date.now(), wb: this.inst, win: 'vma', session, why, tasks, pids: ds.map(x => x.pid) }, unk)) + '\n'); } catch (ex) { require('./orch-errlog').note('workbench', 'vmaWatch', ex); }
+        evt(p, 'claude.watchHandoff', Object.assign({ tasks, pids: ds.map(x => x.pid), why }, unk, evCB));
+        this.post({ type: 'chat', role: 'meta', text: `보고 완료. 남은 작업 ${tasks.length || ds.length}개(${tasks.map(x => x.desc || x.cmd || '(설명 없음)').concat(ds.map(x => x.cmd)).join(', ').slice(0, 200)})는 다른 작업을 지켜보는 감시라 이 요청에 묶지 않고 끝냈습니다${got ? '' : '. 후속 작업 확인 불가(프로세스 조회 실패)'}. 기록 = .vibe/orch/vma_watch.jsonl. 다시 지켜봐야 하면 PowerShell Start-Process 로 따로 띄웁니다`, detail: ds.length ? procDetail(ds) : '' });
+      };
+      let closing = false; const close = () => { if (closing) return; closing = true; closeInput(); setTimeout(() => { if (child.exitCode == null && !child.killed) { child.vmStopBy = child.vmStopBy || 'VMA 감시 인계'; try { cp.spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true }); } catch { } } }, 2000); };
+      if (ds0) { record(ds0); close(); return; }
+      const t = setTimeout(close, STOP_LIST_MS); liveDescendantsAsync(child.pid, ds => { clearTimeout(t); try { record(ds); } finally { close(); } }, descAt);
     };
     const IDLE_MS = Number(process.env.VM_TEST_CLAUDE_IDLE_MS) > 0 ? Number(process.env.VM_TEST_CLAUDE_IDLE_MS) : 2500; let idleTimer = null; let inputOpen = true; let afterResult = false; // 2026-12-03 IDLE_MS 는 시험 실행기(test/run_all.js)만 짧게
     // 2026-11-18 사용자 '숫자 답은 DASHBOARD 로 — 표현되지 않음': 같은 프로세스에 이어 넣은 질문(claudeInject)은 close 때 검사하던 첫 질문(prompt)과 달라 현황판 조건을 못 탔다
@@ -1621,7 +1638,7 @@ class WB {
     const closeInput = () => { if (!inputOpen) return; inputOpen = false; if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } try { child.stdin.end(); } catch { } };
     const writeUser = text => { this._inputMs = Date.now(); try { child.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text }] } }) + '\n'); return true; } catch { return false; } };
     this.claudeInject = (text, o = {}) => { // o.pre = AI 에 보내는 글 앞에만 붙는 지시(Console 에는 입력한 글만)
-      if (!inputOpen || child.exitCode != null || child.killed) return false;
+      if (!inputOpen || watchDone || child.vmStopping || child.exitCode != null || child.killed) return false;
       if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
       const ap = this.attached.length ? this.attached.map(f => `@${f.path.replace(/\\/g, '/')}`).join(' ') + '\n' : '';
       if (!writeUser(ap + (afterResult ? '' : (o.pre || '')) + text)) return false; // 2026-12-03 보고 뒤(백그라운드 작업만 남음)에 넣는 글 = 새 요청이라 합침 지시를 붙이지 않음
@@ -1711,15 +1728,17 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
           if (midRep) { // own 남음 = 마감하지 않고 끝날 때까지 기다림. 알림 턴 보고가 최종 보고
             this.post({ type: 'run', state: 'pending', text: `${doneMsg.text} · 중간 보고. 이 요청 작업 ${own.length}개 진행 중(끝나면 최종 보고)` });
             this.post({ type: 'chat', role: 'meta', text: `중간 보고. 이 요청에 필요한 백그라운드 작업 ${own.length}개(${own.map(id => bgOpen.get(id) || '(설명 없음)').join(', ').slice(0, 200)})가 끝나면 AI 가 결과를 정리해 최종 보고합니다${watch.length ? `. 다른 작업 감시 ${watch.length}개는 최종 보고 때 VMO 감시 원장으로 넘깁니다` : ''}` });
-          } else if (!own.length) watchHandoff(watch.map(id => ({ id, desc: bgOpen.get(id) || '', cmd: bgCmd.get(`task:${id}`) || '' })), liveDescendants(child.pid) || [], '보고 때 다른 작업 감시만 남음');
+          } else if (!own.length) watchHandoff(watch.map(id => ({ id, desc: bgOpen.get(id) || '', cmd: bgCmd.get(`task:${id}`) || '' })), null, '보고 때 다른 작업 감시만 남음');
           else { finish(doneMsg.ok, `${doneMsg.text} · 오류 보고. 이 요청 작업 ${own.length}개 남음`); setTimeout(closeInput, IDLE_MS); }
           this.updateBusy();
         } else if (this.free && bgOpen.size) { // 2026-12-03 VMA: 백그라운드 작업만 남음 = 완료 마감, 남은 작업과 PID 표시, 입력 열어 둠
-          const ds = liveDescendants(child.pid) || []; const names = [...bgOpen.values()].map(x => x || '(설명 없음)');
+          const tasks = [...bgOpen.entries()].map(([id, d]) => ({ id, desc: d })); const names = tasks.map(x => x.desc || '(설명 없음)'); // 보고 시점 값(조회 중에 작업이 끝나도 그대로)
           this.claudeBgOnly = true;
           finish(doneMsg.ok, `${doneMsg.text} · 백그라운드 작업 ${bgOpen.size}개 계속 실행(완료 판정에 넣지 않음)`);
-          this.post({ type: 'chat', role: 'meta', text: `보고 완료. AI 가 띄운 백그라운드 작업 ${bgOpen.size}개(${names.join(', ').slice(0, 200)})는 이 창 작업과 따로 계속 돕니다. 다음 프롬프트는 기다리지 않고 바로 넣습니다. ⏹ 중지를 누르면 이 작업도 함께 끝납니다${ds.length ? ` (${procSummary(ds)})` : ''}`, detail: ds.length ? procDetail(ds) : '' });
-          evt(p, 'claude.bgOnly', Object.assign({ tasks: [...bgOpen.entries()].map(([id, d]) => ({ id, desc: d })), pids: ds.map(x => x.pid) }, evCB));
+          liveDescendantsAsync(child.pid, got => { const ds = got || []; // 개선안 20261214160357_SELF: 마감 뒤 목록을 받아 안내 글과 사건에 넣음
+            this.post({ type: 'chat', role: 'meta', text: `보고 완료. AI 가 띄운 백그라운드 작업 ${tasks.length}개(${names.join(', ').slice(0, 200)})는 이 창 작업과 따로 계속 돕니다. 다음 프롬프트는 기다리지 않고 바로 넣습니다. ⏹ 중지를 누르면 이 작업도 함께 끝납니다${ds.length ? ` (${procSummary(ds)})` : got ? '' : ' · 후속 작업 확인 불가(프로세스 조회 실패)'}`, detail: ds.length ? procDetail(ds) : '' });
+            evt(p, 'claude.bgOnly', Object.assign({ tasks, pids: ds.map(x => x.pid) }, got ? {} : { note: '후속 작업 확인 불가' }, evCB));
+          }, descAt);
           this.updateBusy(); setTimeout(() => this.drainQueue(), 500);
         } else settle();
       }
@@ -1825,13 +1844,13 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
   // 2026-11-13 사용자: 실행 중에도 프롬프트를 보낼 수 있게 — Claude 응답 중이거나 일괄 작업(체인) 중이면 대기열에 넣고, 끝나면 순서대로 같은 세션에 이어 보낸다.
   //   '지금 보내기' = 진행 중인 Claude 응답을 멈추고 그 프롬프트를 바로 보낸다(같은 세션 이어받기). 일괄 작업 중에는 단계가 깨지지 않게 '지금 보내기' 를 받지 않는다.
   //   claude -p 는 프롬프트 1건마다 프로세스 1개(입력 닫힘)라, 도는 중인 응답에 글을 끼워 넣을 수는 없다 → 대기열·중지 후 전송 두 가지로 처리.
-  postQueue() { this.post({ type: 'pq', items: (this.pq || []).map(x => ({ qid: x.qid, text: x.text })), chain: (this.chainN || 0) > 0 }); }
+  postQueue() { this.post({ type: 'pq', items: (this.pq || []).map(x => ({ qid: x.qid, text: x.text, at: x.at || 0 })), chain: (this.chainN || 0) > 0 }); }
   /** 2026-11-23 작업 중 입력 관련 판정 자료: 현재 화면 ID · 현재 AI 지시문 · 체인 이름 · 단계 이름 */
   relateCtx(id) { const c = this.chainCtx || {}; return { screens: [id, this.titleId, c.id].filter(Boolean), texts: [this.claudeProc ? this.curAsk : '', c.label, c.step].filter(Boolean) }; }
   /** 체인에서 지금 단계 뒤에 AI 단계가 남았는가 */
   chainAiLeft() { const c = this.chainCtx; return !!(c && Array.isArray(c.steps) && c.steps.slice(c.i + 1).some(st => st && (st.claude || st.claudeOf))); }
   enqueuePrompt(text, run, o = {}) {
-    this.pq = this.pq || []; this.pqSeq = (this.pqSeq || 0) + 1; const qit = { qid: this.pqSeq, text, run, mk: o.mk || null }; if (o.front) this.pq.unshift(qit); else this.pq.push(qit);
+    this.pq = this.pq || []; this.pqSeq = (this.pqSeq || 0) + 1; const qit = { qid: this.pqSeq, text, run, mk: o.mk || null, at: Date.now() }; // 2026-12-15 사용자 지시 '프롬프트 입력 후 실제 실행까지 대기 메세지와 대기 시간': 넣은 시각(대기 칸에 대기 N초) if (o.front) this.pq.unshift(qit); else this.pq.push(qit);
     this.post({ type: 'chat', role: 'meta', text: `⏳ 대기열에 넣음(${o.front ? '맨 앞' : `${this.pq.length}번째`}${o.why ? `, ${o.why}` : ''}). ${(this.chainN || 0) > 0 ? '일괄 작업' : '진행 중인 응답'}이 끝나면 자동으로 보냅니다: ${text.replace(/\s+/g, ' ').slice(0, 80)}` });
     this.postQueue();
   }
@@ -1942,8 +1961,9 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
     lvRef.view = () => ({ label: item.label, done: res.filter((r, k) => shown.has(k) && /^(OK|WARN|HOLD|SKIP)$/.test(r.status)).length, total: shownN(), step: lvRef.stepNow || '' }); this.updateBusy(); // R312: 체인 시작부터 실행 표시
     lvRef.prog = { runId: evCh.runId, screen: id, chainId: item.chainId || '', label: item.label, kind: item.kind || 'chain', wb: this.inst, job: this.jobId || '', t0: fresh0, startedAt: history.nowLocal ? history.nowLocal(new Date(t0)) : '', steps: steps.length, sig: baseSig, asisDropped, res: [], shown: [], cur: resumeIdx, harness: harness !== false, ownerPid: process.pid, updatedMs: Date.now(), resumedFrom: resume ? resume.runId : '' };
     if (resume) lvRef.prog.resumeN = (Number(resume.resumeN) || 0) + (resume.failedAt ? 1 : 0); // 개선안 20261202043220_VISION: 실패 단계부터 이어서 실행한 횟수
-    if (resume) { const rp = reapOrphans(p, resume); if (rp.length) this.out('task', `⏹ 끊긴 실행이 남긴 프로세스 ${rp.length}개 종료(${rp.map(x => `${x.name} ${x.pid}`).join(', ').slice(0, 300)}) · 시험 데이터 잠금 대기 방지\n`, 'warn'); }
-    if (resume) { progDel(p, resume.runId, 'resume'); this.out('task', resume.failedAt ? `↻ 실패 단계부터 이어서 실행: ${resume.resumeFrom}단계부터(실패 시각 ${resume.failedAt} · 앞 단계 ${resumeIdx}개는 이전 실행 결과 사용 · 이어서 실행 ${lvRef.prog.resumeN}번째)\n` : `↻ 작업 재개: ${resume.resumeFrom}단계부터(끊긴 시각 ${resume.interruptedAt || '-'} · 앞 단계 ${resumeIdx}개는 이전 실행 결과 사용)\n`, 'warn'); }
+    if (resume) progDel(p, resume.runId, 'resume'); // 개선안 20261214160357_SELF: 정리가 비동기라 옛 재개 기록을 먼저 지움(조회 중 창을 다시 로드하면 재개 기록이 2개 남는 것 방지)
+    if (resume) { lvRef.prog.pids = (resume.pids || []).slice(-6); const rp = await reapOrphans(p, resume); lvRef.prog.pids = []; if (rp.length) this.out('task', `⏹ 끊긴 실행이 남긴 프로세스 ${rp.length}개 종료(${rp.map(x => `${x.name} ${x.pid}`).join(', ').slice(0, 300)}) · 시험 데이터 잠금 대기 방지\n`, 'warn'); }
+    if (resume) { this.out('task', resume.failedAt ? `↻ 실패 단계부터 이어서 실행: ${resume.resumeFrom}단계부터(실패 시각 ${resume.failedAt} · 앞 단계 ${resumeIdx}개는 이전 실행 결과 사용 · 이어서 실행 ${lvRef.prog.resumeN}번째)\n` : `↻ 작업 재개: ${resume.resumeFrom}단계부터(끊긴 시각 ${resume.interruptedAt || '-'} · 앞 단계 ${resumeIdx}개는 이전 실행 결과 사용)\n`, 'warn'); }
     // 2026-11-20 반복 묶음(사용자 지시 'CheckList 한 번 실행에서 미검증이 없어질 때까지'): quick.json 체인 loops { <묶음>: { while: { file, key, gt }, max } } + 단계 loop: '<묶음>'.
     //   회차 첫 단계에서 조건(JSON 값 > gt · 파일이 이번 체인에서 쓰였고 직전 회차 뒤 갱신됨)을 한 번 보고, 참이면 그 회차를 실행하면서 다음 회차 단계를 바로 뒤에 덧붙인다.
     //   거짓이면 그 회차 단계를 모두 건너뛰고 더 덧붙이지 않는다(반복 끝). max 0 또는 없음 = 회차 상한 없음(끝은 조건이 정함 · unverified_triage.json continue = 처리 대상이 남고 줄어드는 동안)
@@ -2955,6 +2975,7 @@ details.bfinal .ft.md{white-space:normal}
 #pq .pqi{flex:none;display:flex;align-items:center;gap:6px;padding:3px 6px 3px 8px;border:1px solid var(--b);border-radius:6px;font-size:11.5px;background:var(--vscode-editorWidget-background,transparent)}
 #pq .pqn{flex:none;color:var(--vscode-descriptionForeground);font-variant-numeric:tabular-nums}
 #pq .pqt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pq .pqw{flex:none;font-size:10.5px;color:var(--vscode-descriptionForeground);font-variant-numeric:tabular-nums}
 #pq .pqb{flex:none;margin:0;padding:1px 8px;height:20px;border-radius:10px;font-size:10.5px;cursor:pointer;border:1px solid var(--vm);background:transparent;color:var(--vm)}
 #pq .pqb:hover{background:var(--vm);color:var(--vscode-editor-background)}#pq .pqb[disabled]{opacity:.4;cursor:not-allowed}
 #pq .pqx{flex:none;margin:0;padding:0 5px;height:20px;border:0;background:transparent;color:var(--vscode-descriptionForeground);cursor:pointer;font-size:12px}#pq .pqx:hover{color:var(--vscode-foreground)}
@@ -3312,7 +3333,7 @@ body.vma #chat .cci.fin :is(b,strong,th,.mdh),body.vma #chat details.bfinal .ft 
   <div id="pq" aria-live="polite"></div>
 </div>
 <script>
-const PQ_L=${JSON.stringify(p.language === 'en' ? { head: 'Queued — sent in order when the current run ends', now: 'Send now', nowTip: 'Add this prompt to the running response now (no stop)', del: 'Remove', chain: 'Batch run in progress — queued prompts are sent after it ends' } : { head: '대기 중. 현재 작업이 끝나면 순서대로 자동 전송', now: '지금 보내기', nowTip: '진행 중인 응답을 멈추지 않고 이 프롬프트를 추가 지시로 바로 넣습니다', del: '삭제', chain: '일괄 작업 중. 끝난 뒤 대기열을 보냅니다' })};
+const PQ_L=${JSON.stringify(p.language === 'en' ? { head: 'Queued — sent in order when the current run ends', now: 'Send now', nowTip: 'Add this prompt to the running response now (no stop)', del: 'Remove', wait: 'waiting', chain: 'Batch run in progress — queued prompts are sent after it ends' } : { head: '대기 중. 현재 작업이 끝나면 순서대로 자동 전송', now: '지금 보내기', nowTip: '진행 중인 응답을 멈추지 않고 이 프롬프트를 추가 지시로 바로 넣습니다', del: '삭제', wait: '대기', chain: '일괄 작업 중. 끝난 뒤 대기열을 보냅니다' })};
 const vscode=acquireVsCodeApi();${require('./orch-errlog').webviewSnippet('vscode')}const $=i=>document.getElementById(i);
 const UI_SEND=${JSON.stringify(t(p, 'send'))},UI_SENDING=${JSON.stringify(t(p, 'sending'))},UI_SESS=${JSON.stringify(t(p, 'sess'))},UI_NOSESS=${JSON.stringify(t(p, 'nosess'))},UI_NOID=${JSON.stringify(t(p, 'noid'))},UI_AFTERSEND=${JSON.stringify(t(p, 'after_send'))},UI_BD=${JSON.stringify(t(p, 'bd'))},UI_TB=${JSON.stringify(t(p, 'tb'))};
 const UI_KO=${JSON.stringify(p.language === 'ko')};const FREE=${JSON.stringify(FREE)};const VMA_KEY=${JSON.stringify(String((wb && wb.vmaKey) || ''))};if(VMA_KEY){try{vscode.setState(Object.assign({},vscode.getState()||{},{vmaKey:VMA_KEY}));}catch(_){}}const CCV=${JSON.stringify(CCV)};let CUR_ID=${JSON.stringify(FREE ? '' : String(state.id || ''))};
@@ -3624,22 +3645,32 @@ function suggAi(m){const ta=$('t');if(!ta||m.seq!==SUGG_SEQ||!SUGG_REC||ta.value
 /* 2026-12-10 사용자 지시 'VM 이 잠깐 멈춘 상태 표시(A, B)': VM 확장이 멈춰도 이 화면은 따로 돎. VM 이 1초마다 hb 를 보내고, 10초 넘게 어떤 메시지도 없으면 맨 위 띠(A).
    전송, 첨부, 이미지 붙여넣기는 누른 즉시 칩을 붙이고 VM 메시지가 오면 지움. 1.5초 넘게 답이 없으면 칩을 'VM 대기 N초'로 바꿈(B, 12-10 'VM 멈춤' 에서 바꿈). 창이 가려진 동안은 판정 안 함 */
 let HB=Date.now(),FZ=false,PEND=null;const FZ_MS=10000,PEND_MS=1500; /* 12-10 11:18 사용자 지시 '2.5초 기준 늘림': 12-10 확장 멈춤 1,199건 중 2.5초 초과 715건, 5초 초과 389건, 10초 초과 216건. 같은 날 사용자 지시로 10초 */
-function vmAlive(m){HB=Date.now();if(FZ){FZ=false;document.body.classList.remove('vmfz');const b=$('vmfz');if(b)b.hidden=true;}if(PEND&&m&&PEND_REPLY.has(m.type)){PEND.el.remove();PEND=null;}}
+function vmAlive(m){HB=Date.now();if(FZ){FZ=false;document.body.classList.remove('vmfz');const b=$('vmfz');if(b)b.hidden=true;}if(!PEND||!m)return;const k=pendAi(m);if(k==='ai'||k==='keep'){PEND.ai=true;pendAiText(Date.now());const p0=PEND;setTimeout(()=>{const c=$('chat');if(PEND===p0&&c&&c.lastChild!==p0.el){c.appendChild(p0.el);c.scrollTop=c.scrollHeight;}},0);}else if(k!=='keep'&&PEND_REPLY.has(m.type)){PEND.el.remove();PEND=null;}}
+/* 2026-12-15 사용자 지시 'VMA 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간이 보여야 하는데 보이지 않음'. 원인 = 전송 직후 VM 이 보낸 글을 돌려보내는 chat(role user), 실행 시작(claude start), busy, attached 가 칩을 지움.
+   그 뒤 Claude 첫 출력까지 빈 화면(12-15 14:12~17:01 VMA 세 세션 34번 중 30초 이상 6번, 최대 447초). 지금 = 보내는 중 칩은 이 메시지와 hook 출력에서 'AI 응답 대기 N초'(보낸 시각부터)로 바뀌어 맨 아래로 감.
+   AI 첫 출력(답, 도구, 생각, 결과, 도구 진행), 안내(meta), 실행 끝, 대기열, 오류에서 지움. AI 응답 대기는 30분까지 보임. VMA, VMU 같은 웹뷰 */
+function pendAi(m){if(!PEND||PEND.kind!=='보내는 중')return '';if(m.type==='chat'){if(m.role==='user'||(m.role==='cc'&&m.k==='hook'))return 'ai';if(m.role==='meta'&&/\\/compact/.test(String(m.text||'')))return 'ai';return '';}
+  if(m.type==='claude')return m.state==='start'?'ai':'';if(PEND_AI_KEEP.has(m.type))return PEND.ai?'keep':'ai';return '';}
+const PEND_AI_KEEP=new Set(['busy','attached']);
+function pendAiText(now){if(PEND&&PEND.ai)PEND.el.textContent='AI 응답 대기 '+Math.round((now-PEND.t0)/1000)+'초';}
 /* 2026-12-10 사용자 지시 '프롬프트 입력 후 반응 없을 때 Console 에 VM 대기가 나와야 하는데 안 나옴': 원인 = 1초 살아 있음 신호(hb)도 칩을 지워 응답 전에 칩이 사라짐. 지금 = 전송, 첨부, 붙여넣기에 대한 응답(PEND_REPLY)이 와야 지움. 1.5초 넘으면 hb 와 관계없이 'VM 대기 N초', 300초 넘으면 지움 */
 const PEND_REPLY=new Set(['chat','attached','claude','out','run','busy','pq','freeBatchSent','prefill']);
 function vmPend(kind){if(PEND)PEND.el.remove();const c=$('chat');if(!c)return;const d=el('div','vmpend',kind);c.appendChild(d);c.scrollTop=c.scrollHeight;PEND={el:d,t0:Date.now(),kind};}
 function vmFzTick(now){now=now||Date.now();if(document.visibilityState==='hidden'){HB=now;return;}const g=now-HB;
   /* 12-10 11:2x 사용자 지시 '멈춤 띠(A) 적용 제외, 입력 칩(B)만': 띠, 전송 단추 흐림 표시 안 함. 살아 있음 신호(hb)는 칩 판정에 씀 */
-  if(PEND){const w=now-PEND.t0;if(w>300000){PEND.el.remove();PEND=null;}else if(w>PEND_MS)PEND.el.textContent=PEND.kind+' · VM 대기 '+Math.round(w/1000)+'초';}} /* 2026-12-10 사용자 지시: 입력 반응 없을 때 'VM 멈춤' → 'VM 대기' */
+  if(PEND){const w=now-PEND.t0;if(w>(PEND.ai?1800000:300000)){PEND.el.remove();PEND=null;}else if(PEND.ai)pendAiText(now);else if(w>PEND_MS)PEND.el.textContent=PEND.kind+' · VM 대기 '+Math.round(w/1000)+'초';}} /* 2026-12-10 사용자 지시: 입력 반응 없을 때 'VM 멈춤' → 'VM 대기' */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')HB=Date.now();});setInterval(()=>vmFzTick(),500);
 function send(){const text=$('t').value;if(!text.trim())return;if(SUGG)suggSet([]);phPush(text);vscode.postMessage(Object.assign({type:'prompt',text},st()));vmPend('보내는 중');$('t').value='';taFit($('t'));showTab('chat');}
 $('send').onclick=send;
 function chainText(c){return c.label+(c.total?' '+c.done+'/'+c.total:'')+(c.step?' '+c.step:'')+(c.wait?' ('+c.wait+')':'');}
+/* 2026-12-15 사용자 지시 'VMA 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간': 대기 칸 줄마다 넣은 뒤 지난 시간(0.5초마다 갱신) */
+function pqWait(w,now){const a=Number(w.pqAt)||0;if(!a){w.textContent='';return;}const s=Math.max(0,Math.round((now-a)/1000));w.textContent=PQ_L.wait+' '+(s<60?s+'초':Math.floor(s/60)+'분 '+(s%60)+'초');}
+setInterval(()=>{const now=Date.now();document.querySelectorAll('#pq .pqw').forEach(w=>pqWait(w,now));},500);
 function renderPQ(items,chain){const h=$('pq');const top=h.scrollTop;h.textContent='';if(!items||!items.length)return;const hd=document.createElement('div');hd.className='pqh';hd.textContent=(chain?PQ_L.chain:PQ_L.head)+' ('+items.length+')';h.appendChild(hd);
   items.forEach((it,i)=>{const r=document.createElement('div');r.className='pqi';const n=document.createElement('span');n.className='pqn';n.textContent=(i+1)+'.';const t=document.createElement('span');t.className='pqt';t.textContent=String(it.text||'').replace(/\\s+/g,' ');t.title=it.text||'';
     const b=document.createElement('button');b.className='pqb';b.textContent=PQ_L.now;b.title=chain?PQ_L.chain:PQ_L.nowTip;b.disabled=!!chain;b.onclick=()=>vscode.postMessage({type:'pq:now',qid:it.qid});
     const x=document.createElement('button');x.className='pqx';x.textContent='✕';x.title=PQ_L.del;x.setAttribute('aria-label',PQ_L.del);x.onclick=()=>vscode.postMessage({type:'pq:del',qid:it.qid});
-    r.appendChild(n);r.appendChild(t);r.appendChild(b);r.appendChild(x);h.appendChild(r);});h.scrollTop=top;}
+    const w=document.createElement('span');w.className='pqw';w.pqAt=Number(it.at)||0;if(typeof pqWait==='function')pqWait(w,Date.now());r.appendChild(n);r.appendChild(t);r.appendChild(w);r.appendChild(b);r.appendChild(x);h.appendChild(r);});h.scrollTop=top;}
 vscode.postMessage({type:'pq:get'});
 // 1.9.30: Claude 와 같이 Enter = 전송 · Shift+Enter = 줄바꿈 · 한글 IME 조합 중 Enter(isComposing·229)는 조합 확정만
 $('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.altKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send();return;}if(suggTake(e))return;phKey(e);});
@@ -5383,7 +5414,8 @@ function open(api, opts) {
             // 2026-11-24 R10: 계정·원격 주소를 명시해 실행(PC 로컬 원격 설정·전역 git 계정에 기대지 않음). 기준 = 사용자 지시 2026-11-05 (Upload = gyucheollee297 · eunjoo-hwang/nscm-fe.git). quick.json url·credUser 가 있으면 그 값.
             //   개선안 20261202111246_SELF: 기본값 = 현재 프로젝트 설정(projConf feRepoUrl, feCredUser). 없으면 다른 프로젝트 주소로 대체하지 않고 멈춤
             const url = String(item.url || pcU.feRepoUrl || '').trim(); if (!url) { wb.out('task', `⛔ 화면 소스 올리기 중단: 프로젝트 ${pcU.id || '(id 없음)'} 의 FE 저장소 주소 설정 없음(vibe/project.json git.uploadUi.url 또는 harness.json project.feRepoUrl)\n`, 'bad'); vscode.window.showErrorMessage(`VIMAESTRO ⛔ Source Upload(UI): 프로젝트 ${pcU.id || ''} FE 저장소 주소 설정 없음`); return; } if (!/^(https?:\/\/|ssh:\/\/|git@|file:\/\/|[A-Za-z]:[\\/]|\/)/.test(url)) { wb.out('task', `업로드 원격 URL 형식 오류: ${url}\n`, 'bad'); return; }
-            const credUser = String(item.credUser || pcU.feCredUser || '').trim(); const credArgs = credUser ? ['-c', `credential.https://github.com.username=${credUser}`] : [];
+            const credUser = String(item.credUser || pcU.feCredUser || '').trim(); const credArgs = credUser ? ['-c', `credential.https://github.com.username=${credUser}`, '-c', 'credential.https://github.com.helper=manager'] : []; // 2026-12-15: PC 전역 github.com 자격 증명 도우미가 gh(계정 leekc297)로 바뀌어 gyucheollee297 토큰을 못 받음(could not read Password). Windows 자격 증명 관리자(manager)를 이 명령에만 뒤에 붙임. 전역 설정은 바꾸지 않음
+           
             // 2026-12-07 VM 설정 화면 연결, 계정 묶음: 기준 브랜치 = vibe/project.json git.uploadUi.baseBranch 먼저(설정 화면에서 바꾼 값), 없으면 quick.json, 그다음 main
             const upB = String(require('./vm-settings-conn').gitConf(p, 'uploadUi').baseBranch || '').trim();
             const base = (upB && /^[A-Za-z0-9._\/-]{1,100}$/.test(upB) ? upB : '') || item.baseBranch || 'main'; const d = history.nowLocal().slice(0, 10).replace(/-/g, '');
@@ -5814,6 +5846,7 @@ module.exports.abortRunningChains = abortRunningChains;
 module.exports.endRun = endRun; module.exports.runIdOf = runIdOf; // 개선안 20261122000646_SELF: 실행 끝 기록 단일화(chain-runner.stop 이 부름)
 module.exports.abortCounts = abortCounts;
 module.exports._reapOrphans = reapOrphans; module.exports._leftoverSet = leftoverSet; module.exports.planPending = planPending; module.exports.resumable = resumable; module.exports.resumePlan = resumePlan; module.exports._resumePrompt = resumePrompt; module.exports.chainSig = chainSig; module.exports._progDel = progDel; module.exports.ledgerView = ledgerView; module.exports._progWrite = progWrite; // 2026-11-20 작업 재개 · 개선안 20261125000907_VISION 재개 원장 조회·쓰기 // 개선안 20261120005942_INC: extension.deactivate 가 부른다
+module.exports._gitLockGate = gitLockGate; module.exports._gitWriters = gitWriters; module.exports._procList = procList; // 시험용(test/t_git_lock_gate.js · 개선안 20261212110406_SELF)
 module.exports._liveChains = liveChains; // 시험용(test/t_chain_abort.js)
 module.exports._stopMarkOf = stopMarkOf; // 시험용(test/t_wb_stopmark.js · 개선안 20261120042556_INC)
 module.exports._visionHistory = visionHistory; module.exports._VISION_FILE_RE = VISION_FILE_RE; module.exports._prePushCheck = prePushCheck; module.exports._backupCommitArgs = backupCommitArgs; module.exports._vmBackupTarget = vmBackupTarget; module.exports._vmBackupConf = vmBackupConf; module.exports._VM_BACKUP = VM_BACKUP; // 시험용(test/t_backup_push.js)

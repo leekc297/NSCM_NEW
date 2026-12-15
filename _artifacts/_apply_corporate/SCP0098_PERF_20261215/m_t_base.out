@@ -1,0 +1,2 @@
+proc_s 1.19 fetch_s 0.9 rows 1942 cols 422
+    0.89s exe=1     bg=48320      rows=769032   line=1350  dxzmhtqa6a7v6 INSERT INTO GT_SCP0098_CAPA_YMD_CALC ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID 

@@ -1,0 +1,17 @@
+            INSERT INTO GT_SCP0049_LTY_NX  /* 여기부터 */
+                      ( DIVISION_ID
+                      , COMPANY_ID
+                      , SITE_ID
+                      , PLANT_ID
+                      , FACTORY_ID
+                      , LINE_ID
+                      , ELECTRODE_TYPE
+                      , OPERATION_ID
+                      , LOSS_CODE
+                      , ITEM_ID
+                      , LANE_QTY
+                      , YYYYMMDD
+                      , YYYYMM
+                      , YYYY
+                      , ITEM_VALUE )
+            SELECT /*+ LEADING(I LE) USE_HASH(LE) FULL(LE) */ LE.DIVISION_ID  /* [E20261215-SCP0049HJS] 해시 표를 기준 품목(GT_SCP0049_STD_ITEM) 쪽으로 만듦. 예전 = 라인 배정 원본 46만 행으로 해시 표를 만듦 */

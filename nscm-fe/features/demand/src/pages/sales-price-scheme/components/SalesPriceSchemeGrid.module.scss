@@ -1,0 +1,6 @@
+// Sales Price Scheme 그리드 — 화면 고유 표시만 둔다.
+
+// Match w/ Sales Price(C) 가 FALSE 인 칸 — 빨간 글자(설계서 [개요] C76).
+.grid :global(.wj-cell).mismatch {
+  color: #d32f2f;
+}

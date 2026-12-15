@@ -161,6 +161,33 @@ export const ColumnSelectDualList = <T extends Record<string, string | number>>(
     </>
   );
 
+  // Shift 범위 선택 기준점 — side 별로 마지막에 Shift 없이 클릭한 행 key.
+  const anchorRef = useRef<Record<DualSide, string | null>>({ left: null, right: null });
+
+  // 행/체크박스 클릭 — Shift 를 누르고 클릭하면 기준점~클릭 행 사이를 모두 체크한다(이미 체크된 행은 유지).
+  //   onToggle 을 미체크 행마다 부르므로 사용처의 선택 가능 여부 검사(isSelectable 등)가 그대로 적용된다.
+  const handleRowClick = (
+    side: DualSide,
+    items: T[],
+    checked: Set<string>,
+    onToggle: (key: string) => void,
+    rowKey: string,
+    shiftKey: boolean
+  ) => {
+    const keys = items.map(r => String(r[itemKey] ?? ''));
+    const anchor = anchorRef.current[side];
+    const from = anchor === null ? -1 : keys.indexOf(anchor);
+    const to = keys.indexOf(rowKey);
+    if (shiftKey && from >= 0 && to >= 0) {
+      keys.slice(Math.min(from, to), Math.max(from, to) + 1).forEach(key => {
+        if (!checked.has(key)) onToggle(key);
+      });
+      return;
+    }
+    onToggle(rowKey);
+    anchorRef.current[side] = rowKey;
+  };
+
   const handleDrop = (targetKey: string) => {
     const dk = dragKey;
     setDragKey(null);
@@ -255,7 +282,11 @@ export const ColumnSelectDualList = <T extends Record<string, string | number>>(
                   key={rowKey || `row-${i}`}
                   className={cls}
                   draggable={dnd}
-                  onClick={() => onToggle(rowKey)}
+                  // Shift 클릭 시 브라우저 텍스트 범위 선택이 같이 생기지 않게 막는다.
+                  onMouseDown={e => {
+                    if (e.shiftKey) e.preventDefault();
+                  }}
+                  onClick={e => handleRowClick(side, items, checked, onToggle, rowKey, e.shiftKey)}
                   onDoubleClick={onRowDoubleClick ? () => onRowDoubleClick(rowKey) : undefined}
                   onDragStart={dnd ? () => setDragKey(rowKey) : undefined}
                   onDragOver={
@@ -288,8 +319,12 @@ export const ColumnSelectDualList = <T extends Record<string, string | number>>(
                       type='checkbox'
                       className={styles.checkbox}
                       checked={isChecked}
-                      onChange={() => onToggle(rowKey)}
-                      onClick={e => e.stopPropagation()}
+                      // 체크 상태는 checked prop 이 결정하므로 토글은 onClick 에서 한다(Shift 여부를 받기 위해).
+                      onChange={() => undefined}
+                      onClick={e => {
+                        e.stopPropagation();
+                        handleRowClick(side, items, checked, onToggle, rowKey, e.shiftKey);
+                      }}
                     />
                   </td>
                   <td className={styles.noCell}>{i + 1}</td>

@@ -62,11 +62,68 @@ export const toProcessMenuId = (row: SampleProcessRow | undefined): string =>
   toText(row?.ATTRIBUTE1).trim();
 
 /** 현재 화면 단계 코드 → 선택 인덱스 (없으면 undefined) */
-export const findProcessIndex = (
-  rows: SampleProcessRow[],
-  currentProcess?: string
-): number | undefined => {
-  if (!currentProcess) return undefined;
-  const index = rows.findIndex(row => toText(row.DPJT_BUILD_PROCESS) === currentProcess);
+export const findProcessIndex = (rows: SampleProcessRow[], menuId?: string): number | undefined => {
+  if (!menuId) return undefined;
+  const index = rows.findIndex(row => toText(row.ATTRIBUTE1) === menuId);
   return index >= 0 ? index : undefined;
 };
+
+// ⭐ 진입 직후 껍데기(빈 흐름 바, 2026-09-10 사용자 요청) — 빌드를 고르기 전에는 process SP 를 부를 수 없다
+//   (P_SDM2010_GET_PJT_SAMPLE_PROCESS 는 빌드 필수 — 없으면 NO_DATA_FOUND). 단계 정의의 원천은 그 SP 와
+//   같은 lookup SPMS_DPJT_BUILD_PROCESS(LOOKUP_MASTER_DETAIL SEGMENT1=코드, SEGMENT2=단계명)라 admin/lookup
+//   으로 직접 읽어 전 단계를 대기(STANDBY)·0건으로 그린다. 메뉴(ATTRIBUTE1)는 싣지 않는다 — 빌드 없는
+//   단계 클릭은 이동 없음(toProcessMenuId '' → 호출부 무시).
+//   ⚠ admin/lookup 은 LOOKUP_MASTER 에 적힌 이름으로 SEGMENT 를 피벗해 내려준다(production-request.constants
+//   DEMAND_LOOKUP_COMBOS 주석). 이 타입의 피벗 이름은 CODE/NAME 으로 가정 — DB 실측과 다르면 여기 키만 바꾼다.
+export const PROCESS_LOOKUP = {
+  type: 'SPMS_DPJT_BUILD_PROCESS',
+  codeKey: 'CODE',
+  nameKey: 'NAME',
+  /** 단계 묶음 키 — 같은 값끼리 흐름 바에서 테두리로 묶는다 (2026-10-06, admin/lookup 실측 피벗명) */
+  groupKey: 'PROCESS_GROUP',
+  url: 'URL',
+} as const;
+
+/**
+ * 단계 묶음 구간 — 같은 PROCESS_GROUP 이 연속된 단계 [시작, 끝] index (빈 그룹은 묶지 않음).
+ * 그룹 원천 = 커서 행 PROCESS_GROUP 이 있으면 그 값, 없으면 lookup SPMS_DPJT_BUILD_PROCESS 의 같은 코드 행
+ * (process SP 커서는 현재 PROCESS_GROUP 을 안 내린다).
+ */
+export const toProcessGroupRanges = (
+  rows: SampleProcessRow[],
+  lookupRows: Record<string, unknown>[] | undefined
+): [number, number][] => {
+  const groupByCode = new Map(
+    (lookupRows ?? []).map(row => [
+      toText(row[PROCESS_LOOKUP.codeKey]),
+      toText(row[PROCESS_LOOKUP.groupKey]).trim(),
+    ])
+  );
+  const groups = rows.map(
+    row =>
+      toText(row[PROCESS_LOOKUP.groupKey]).trim() ||
+      groupByCode.get(toText(row.DPJT_BUILD_PROCESS)) ||
+      ''
+  );
+  const ranges: [number, number][] = [];
+  groups.forEach((group, index) => {
+    if (!group) return;
+    const last = ranges[ranges.length - 1];
+    if (last && last[1] === index - 1 && groups[last[0]] === group) last[1] = index;
+    else ranges.push([index, index]);
+  });
+  return ranges;
+};
+
+/** lookup 행 → 껍데기 커서 행 (전 단계 STANDBY / 0건 / 메뉴 없음) */
+export const toShellProcessRows = (
+  lookupRows: Record<string, unknown>[] | undefined
+): SampleProcessRow[] =>
+  (lookupRows ?? []).map(row => ({
+    DPJT_BUILD_PROCESS: toText(row[PROCESS_LOOKUP.codeKey]),
+    DPJT_BUILD_PROCESS_NAME: toText(row[PROCESS_LOOKUP.nameKey]),
+    PROCESS_STATUS: 'STANDBY',
+    PROGRESS_CNT: 0,
+    TARGET_CNT: 0,
+    ATTRIBUTE1: toText(row[PROCESS_LOOKUP.url]),
+  }));

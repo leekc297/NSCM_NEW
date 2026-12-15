@@ -1,0 +1,5 @@
+login /user/login 200 {"result":{"userId":"minyonglee1","userNm":"이민용","userEngNm":"MINYONG LEE","lang
+call-proc 200 sec 4.41 bytes 17643154 rows 1942 
+call-proc-stream 200 sec 2.95 bytes 17643138 rows 1942 
+call-proc 200 sec 3.31 bytes 17643154 rows 1942 
+call-proc-stream 200 sec 2.85 bytes 17643138 rows 1942 

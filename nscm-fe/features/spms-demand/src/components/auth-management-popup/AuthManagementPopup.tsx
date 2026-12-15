@@ -11,7 +11,7 @@ import { Button, InputField, ProgressIndicator } from '@shared/lges';
 import { FunctionSearchIcon } from '@shared/lges-icons';
 import { useMessageStore, useSessionStore, useTabid } from '@shared/stores';
 
-import { DataGrid, restoreMultiRangeSelection } from '../../lib/grid';
+import { DataGrid, restoreMultiRangeSelection, useCellButtonPress } from '../../lib/grid';
 import {
   MENU_ID,
   RESPONSE_SET,
@@ -34,6 +34,9 @@ import { useAuthManagementPopupStore } from './useAuthManagementPopupStore';
 export interface AuthManagementTarget {
   pjtKey: string;
   projectName: string;
+  /** 프로젝트 관리자(MGMT_USER_ID) — 사용자 목록에서 제외한다. 빈 값(미등록 프로젝트 등)이면
+   *  세션 사용자를 관리자로 본다 (SDM1010 프로젝트 등록 탭 — 관리자 미세팅 상태). */
+  mgmtUserId: string;
 }
 
 interface AuthManagementPopupProps extends AuthManagementTarget {
@@ -53,6 +56,7 @@ export const AuthManagementPopup = ({
   open,
   pjtKey,
   projectName,
+  mgmtUserId,
   onClose,
   onSaved,
 }: AuthManagementPopupProps) => {
@@ -83,9 +87,19 @@ export const AuthManagementPopup = ({
   // 조직/사용자 프로시저의 실제 IN 파라미터와 동일한 필터 구조다.
   // 요청 4: P_SES_DIVISION_ID/P_SES_USER_ID는 팝업 대상 행이 아니라 로그인 세션에서 전달한다.
   const orgFilters = useMemo(() => ({ sesDivisionId, sesUserId }), [sesDivisionId, sesUserId]);
+  // 관리자 제외 — P_SDM1010_GET_POP_USER_BY_DEPT2 (2026-09-07): P_ADMIN_USER_ID + P_INCLUDE_ADMIN_YN='N'
+  //   둘 다 NOT NULL 일 때만 CASE 가 제외한다. 관리자 미세팅(빈 값)이면 세션 사용자 = 관리자.
+  const adminUserId = mgmtUserId.trim() || sesUserId;
   const userFilters = useMemo(
-    () => ({ userInfo: appliedUserKeyword, deptId, sesDivisionId, sesUserId }),
-    [appliedUserKeyword, deptId, sesDivisionId, sesUserId]
+    () => ({
+      userInfo: appliedUserKeyword,
+      deptId,
+      adminUserId,
+      includeAdminYn: 'N',
+      sesDivisionId,
+      sesUserId,
+    }),
+    [appliedUserKeyword, deptId, adminUserId, sesDivisionId, sesUserId]
   );
   const hasUserCondition = !!deptId || !!appliedUserKeyword;
   // 요청 4: 프로젝트별 권한/요청 조회의 P_SES_* 값도 동일한 세션 키로 전달한다.
@@ -516,6 +530,8 @@ export const AuthManagementPopup = ({
   // React 렌더 밖)에서 동기적으로 채우고, 실제 포탈 렌더는 setPortalTick 으로 리렌더를 걸어 수행한다.
   const processPortalsRef = useRef<Map<string, HTMLDivElement>>(new Map());
   const [, setPortalTick] = useState(0);
+  // 셀 버튼은 onClick 대신 pointer 핸들러 — 첫 클릭 유실 방지 (lib/grid useCellButtonPress 주석)
+  const processPressHandlers = useCellButtonPress();
 
   // useCallback 참조 고정 — 아래 요청 그리드 element memo 의존성. requestHandled 변경 때만 재생성.
 
@@ -620,6 +636,81 @@ export const AuthManagementPopup = ({
     }
   };
 
+  const handleUserGridInitialized = useCallback((grid: FlexGrid<PopupUserRow>) => {
+    restoreMultiRangeSelection(grid);
+    grid.hostElement.addEventListener('click', function (e) {
+      const ht = grid.hitTest(e);
+      if (ht.cellType === CellType.Cell) {
+        const rowNum = Number(grid.selectedRanges[0].row);
+        const rowNum2 = Number(grid.selectedRanges[0].row2);
+        if (rowNum > rowNum2) {
+          for (let i = rowNum2; i <= rowNum; i++) {
+            const rowItem = grid.rows[i];
+            rowItem.isSelected = !rowItem.isSelected;
+          }
+        } else if (rowNum2 > rowNum) {
+          for (let i = rowNum; i <= rowNum2; i++) {
+            const rowItem = grid.rows[i];
+            rowItem.isSelected = !rowItem.isSelected;
+          }
+        } else {
+          const rowItem = grid.rows[ht.row];
+          rowItem.isSelected = !rowItem.isSelected;
+        }
+      }
+    });
+  }, []);
+
+  const handleAuthMgmtUserGridInitialized = useCallback((grid: FlexGrid<AuthMgmtUserRow>) => {
+    restoreMultiRangeSelection(grid);
+    grid.hostElement.addEventListener('click', function (e) {
+      const ht = grid.hitTest(e);
+      if (ht.cellType === CellType.Cell) {
+        const rowNum = Number(grid.selectedRanges[0].row);
+        const rowNum2 = Number(grid.selectedRanges[0].row2);
+        if (rowNum > rowNum2) {
+          for (let i = rowNum2; i <= rowNum; i++) {
+            const rowItem = grid.rows[i];
+            rowItem.isSelected = !rowItem.isSelected;
+          }
+        } else if (rowNum2 > rowNum) {
+          for (let i = rowNum; i <= rowNum2; i++) {
+            const rowItem = grid.rows[i];
+            rowItem.isSelected = !rowItem.isSelected;
+          }
+        } else {
+          const rowItem = grid.rows[ht.row];
+          rowItem.isSelected = !rowItem.isSelected;
+        }
+      }
+    });
+  }, []);
+
+  const handleAuthMgmtUserGridInitializedTwo = useCallback((grid: FlexGrid<AuthMgmtUserRow>) => {
+    restoreMultiRangeSelection(grid);
+    grid.hostElement.addEventListener('click', function (e) {
+      const ht = grid.hitTest(e);
+      if (ht.cellType === CellType.Cell) {
+        const rowNum = Number(grid.selectedRanges[0].row);
+        const rowNum2 = Number(grid.selectedRanges[0].row2);
+        if (rowNum > rowNum2) {
+          for (let i = rowNum2; i <= rowNum; i++) {
+            const rowItem = grid.rows[i];
+            rowItem.isSelected = !rowItem.isSelected;
+          }
+        } else if (rowNum2 > rowNum) {
+          for (let i = rowNum; i <= rowNum2; i++) {
+            const rowItem = grid.rows[i];
+            rowItem.isSelected = !rowItem.isSelected;
+          }
+        } else {
+          const rowItem = grid.rows[ht.row];
+          rowItem.isSelected = !rowItem.isSelected;
+        }
+      }
+    });
+  }, []);
+
   return (
     <CustomDialog
       open={open}
@@ -652,6 +743,7 @@ export const AuthManagementPopup = ({
               <span>{t('LBL00339', '_User ID(Name)')}</span>
               <InputField
                 value={userKeyword}
+                allowHangul
                 onChange={event => setUserKeyword(event.target.value)}
                 onKeyDown={event => {
                   if (event.key === 'Enter') handleSearchUser();
@@ -687,7 +779,7 @@ export const AuthManagementPopup = ({
                 staticColumns={staticColumns[RESPONSE_SET.POPUP_USER]}
                 useCheckbox
                 isReadOnly
-                initialized={restoreMultiRangeSelection}
+                initialized={handleUserGridInitialized}
               />
             </div>
             {/* (+) 버튼 2개 — 위: 체크된 사용자를 입력 권한 리스트로, 아래: 조회 권한 리스트로 추가.
@@ -741,7 +833,7 @@ export const AuthManagementPopup = ({
                 useCheckbox
                 isReadOnly
                 excludeFromDirtyCheck
-                initialized={restoreMultiRangeSelection}
+                initialized={handleAuthMgmtUserGridInitialized}
               />
             </div>
             <div className={styles.authorityMoveButtons}>
@@ -786,7 +878,7 @@ export const AuthManagementPopup = ({
                 useCheckbox
                 isReadOnly
                 excludeFromDirtyCheck
-                initialized={restoreMultiRangeSelection}
+                initialized={handleAuthMgmtUserGridInitializedTwo}
               />
             </div>
             {/* 권한 요청 리스트 — 입력/조회 승인은 위 권한 리스트로 이동한 뒤 OK에서 저장한다.
@@ -813,21 +905,25 @@ export const AuthManagementPopup = ({
                         priority='primary'
                         size='small'
                         buttonLabel={t('LBL00872', '_입력')}
-                        onClick={() => handleApproveRequest(AUTH_TYPE.INPUT, [row])}
+                        {...processPressHandlers(`${key}:input`, () =>
+                          handleApproveRequest(AUTH_TYPE.INPUT, [row])
+                        )}
                       />
                       <Button
                         appearance='contained'
                         priority='primary'
                         size='small'
                         buttonLabel={t('LBL00867', '_조회')}
-                        onClick={() => handleApproveRequest(AUTH_TYPE.VIEW, [row])}
+                        {...processPressHandlers(`${key}:view`, () =>
+                          handleApproveRequest(AUTH_TYPE.VIEW, [row])
+                        )}
                       />
                       <Button
                         appearance='outlined'
                         priority='normal'
                         size='small'
                         buttonLabel={t('LBL00863', '_반려')}
-                        onClick={() => handleRejectRequest([row])}
+                        {...processPressHandlers(`${key}:reject`, () => handleRejectRequest([row]))}
                       />
                     </>,
                     container,

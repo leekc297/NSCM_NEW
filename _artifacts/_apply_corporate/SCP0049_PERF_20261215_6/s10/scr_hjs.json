@@ -1,0 +1,48 @@
+[
+ {
+  "call": 1,
+  "rows": 13376,
+  "proc": 1.09,
+  "fetch": 2.19,
+  "stmt": {
+   "INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , ": 0.033,
+   "INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID ,": 0.132
+  }
+ },
+ {
+  "call": 2,
+  "rows": 13376,
+  "proc": 1.2,
+  "fetch": 2.14,
+  "stmt": {
+   "DELETE FROM GT_SCP0049_ALL_NX": 0.061,
+   "DELETE FROM GT_SCP0049_LTY_NX": 0.046,
+   "INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , ": 0.04,
+   "INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID ,": 0.133
+  }
+ },
+ {
+  "call": 3,
+  "rows": 13376,
+  "proc": 1.23,
+  "fetch": 2.14,
+  "stmt": {
+   "DELETE FROM GT_SCP0049_ALL_NX": 0.062,
+   "DELETE FROM GT_SCP0049_LTY_NX": 0.047,
+   "INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , ": 0.039,
+   "INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID ,": 0.152
+  }
+ },
+ {
+  "call": 4,
+  "rows": 13376,
+  "proc": 1.23,
+  "fetch": 2.1,
+  "stmt": {
+   "DELETE FROM GT_SCP0049_ALL_NX": 0.063,
+   "DELETE FROM GT_SCP0049_LTY_NX": 0.047,
+   "INSERT INTO GT_SCP0049_ALL_NX ( COMPANY_ID , ": 0.044,
+   "INSERT INTO GT_SCP0049_ALL_NX ( DIVISION_ID ,": 0.139
+  }
+ }
+]

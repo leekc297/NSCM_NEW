@@ -1,0 +1,54 @@
+// SDM2030 Confirm Spec. — 설계서 레이아웃 시트
+//   [Tree 고정폭] | [ProcessFlow 상단 / (샘플 요청 리스트 + DOE 패널 | Spec.·생산량) 하단]  (SDM2020 골격 승계)
+
+.content {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.panels {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.qtySection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: 8px;
+}
+
+// 관리 No. 헤더 아래 — 스크롤 1개로 [3.] Spec. 표 + [4.] 생산량 그리드를 함께 담는다
+//   (그리드·표 각자 스크롤 금지 — 2026-09-10 사용자 요청. 그리드는 내용 높이만큼 — ProdQtyGrid.tsx)
+.scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  gap: 8px;
+}
+
+// 영역 제목 — 구분선 없음 (선은 관리 No. 헤더 아래 1개만 — 2026-09-10 사용자 요청)
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 600;
+  flex-shrink: 0;
+}

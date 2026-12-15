@@ -1,0 +1,26 @@
+proc_s 3.85 fetch_s 0.85 rows 1942 cols 422
+    1.16s exe=1     bg=9674       rows=24309    line=749   bxkytt43y2hnr INSERT INTO GT_SCP0098_ITEM_LIST_YYYYMM ( DIVISION_ID , SITE_ID , PLANT_ID , FACTORY_ID , 
+    0.92s exe=1     bg=7792       rows=1942     line=1785  9sv28aub6mnar SELECT DIVISION_ID      , PLANT_ID      , FACTORY_ID      , OPERATION_ID      , LINE_ID   
+    0.76s exe=1     bg=66000      rows=769032   line=1472  67w18zwzunuxq INSERT INTO GT_SCP0098_CAPA_YMD_CALC ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID 
+    0.43s exe=1     bg=27730      rows=1960     line=398   3rcyfhkcaqj5v INSERT INTO GT_SCP0098_ITEM_LIST ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , OPERATI
+    0.38s exe=1     bg=2449       rows=25246    line=1249  g50p108v47sab INSERT INTO GT_SCP0098_MEAS_CAPA ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LI
+    0.35s exe=1     bg=57860      rows=769032   line=1350  cpyabd12up6yn INSERT INTO GT_SCP0098_CAPA_YMD ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LIN
+    0.18s exe=1     bg=2224       rows=0        line=1167  95p7m1fn2gvh6 INSERT INTO GT_SCP0098_MEAS_WORK ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LI
+    0.05s exe=1     bg=1177       rows=99       line=782   3g9d2dxc8awuj INSERT INTO GT_SCP0098_STD_LINE_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FAC
+    0.04s exe=1     bg=1329       rows=1960     line=864   83ufmtd13g5gx INSERT INTO GT_SCP0098_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , SITE_ID , PLANT_ID , FAC
+    0.03s exe=1     bg=358        rows=0        line=1143  2zcrrm0cqhpfa INSERT INTO GT_SCP0098_PROD_READY_RATE ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_I
+    0.02s exe=1     bg=2205       rows=25246    line=1316  fa4wzbsqn97gj INSERT INTO GT_SCP0098_OEE_TERM ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LIN
+    0.02s exe=1     bg=1455       rows=25246    line=1218  606g0vfb3fqun INSERT INTO GT_SCP0098_ITEM_LIST_TERM ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_ID
+    0.01s exe=1     bg=89         rows=0        line=1375  7sqs31wa70v8s UPDATE GT_SCP0098_CAPA_YMD A SET A.NO_WORK = ( SELECT MAX(CA.VALUE) FROM GT_SCP0098_MEAS_W
+    0.01s exe=1     bg=89         rows=0        line=1439  dvadbsbsmzwb1 UPDATE GT_SCP0098_CAPA_YMD A SET A.PROD_RATE = ( SELECT MAX(CA.PROD_READY_RATE) FROM GT_SC
+    0.01s exe=1     bg=53         rows=1        line=950   6nycz0fwywg5x INSERT INTO GT_SCP0098_TARGET_MEASURE ( MEASURE_UI , MEASURE_NAME , MEASURE_DB , COL_DIV ,
+    0.01s exe=1     bg=459        rows=1960     line=1091  fbq6stc4sf2k0 INSERT INTO GT_SCP0098_ITEM_MEASURE ( DIVISION_ID , COMPANY_ID , SCM_SITE , SITE_NAME , PL
+    0.01s exe=1     bg=86         rows=0        line=1457  6njz6nxqv31zh UPDATE GT_SCP0098_CAPA_YMD A SET A.NO_WORK_NEXTDAY = 1 WHERE EXISTS ( SELECT 1 FROM GT_SCP
+    0.01s exe=1     bg=89         rows=0        line=1396  0608z7btsdu5w UPDATE GT_SCP0098_CAPA_YMD A SET A.LOAD_RATE = ( SELECT MAX(CA.VALUE) FROM GT_SCP0098_MEAS
+    0.01s exe=1     bg=89         rows=0        line=1417  f9avvjh48r814 UPDATE GT_SCP0098_CAPA_YMD A SET A.RAMP_UP = ( SELECT MAX(CA.VALUE) FROM GT_SCP0098_MEAS_W
+    0.00s exe=1     bg=25         rows=0        line=1002  d7b9qx9sr509w INSERT INTO GT_SCP0098_LINE_MEASURE ( DIVISION_ID , COMPANY_ID , SCM_SITE , SITE_NAME , PL
+    0.00s exe=1     bg=36         rows=0        line=363   f2vkuvfcxx7cn DELETE FROM GT_SCP0098_ITEM_LIST
+    0.00s exe=1     bg=17         rows=0        line=1288  97pntavhn6unu INSERT INTO GT_SCP0098_MEAS_CAPA_NOWORK ( DIVISION_ID , PLANT_ID , FACTORY_ID , OPERATION_
+    0.00s exe=1     bg=45         rows=0        line=376   6cttb9askrzwb DELETE FROM GT_SCP0098_MEAS_CAPA_NOWORK
+    0.00s exe=1     bg=24         rows=13       line=1538  4f5txasmr7djp SELECT YYYYMMDD FROM ( SELECT 'M_' || A.BASIS_YYYYMM AS YYYYMMDD , MIN(A.BASIS_START_DATE)
+    0.00s exe=1     bg=27         rows=396      line=1202  4h0z5g9zh7128 INSERT INTO GT_SCP0098_DAILYCAPA_DAY ( BASIS_YYYYMMDD , MEASURE , YYYYMMDD ) SELECT 'D_' |

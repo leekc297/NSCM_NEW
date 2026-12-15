@@ -265,6 +265,38 @@ def t6_check(src):
         if len(taint) == before:
             break
 
+    def opt(n):
+        """'--옵션' in argv 가지(본문이 return·종료로 끝남)"""
+        t = n.test if isinstance(n, ast.If) else None
+        return (isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.In) and isinstance(t.left, ast.Constant)
+                and isinstance(t.left.value, str) and t.left.value.startswith('-') and has(t.comparators[0]) and exits(n.body))
+
+    def reach_wl(prune):
+        """실행 블록(__main__)에서 닿는 함수 묶음 안 첫 쓰기 줄. 실행 블록이 없으면 파일 전체(종전). prune = 옵션 가지 안 쓰기 뺌"""
+        mains = [g for g in tree.body if isinstance(g, ast.If) and '__name__' in ast.unparse(g.test) and '__main__' in ast.unparse(g.test)]
+        if not mains:
+            return wl
+        DEF = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+        defs = {g.name: g for g in tree.body if isinstance(g, DEF)}
+        seen, got, cut = set(), [], set(); todo = [(g, None) for g in tree.body if not isinstance(g, DEF)]
+        while todo:
+            n, own = todo.pop()
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and 'selftest' in n.name:
+                continue
+            if prune and opt(n):
+                cut.add(own); todo += [(c, own) for c in n.orelse]; continue
+            got.append(n)
+            if isinstance(n, ast.Name) and n.id in defs and n.id not in seen:
+                seen.add(n.id); d = defs[n.id]; todo += [(c, d) for c in ast.iter_child_nodes(d)]
+            own2 = n if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) or n in mains else own
+            todo += [(c, own2) for c in ast.iter_child_nodes(n)]
+        if prune and not all(o is not None and o.body and exits(o.body[-1:]) for o in cut):   # 가지를 지나면 return·종료로 끝나야 함
+            return reach_wl(False)
+        return write_line(got)
+    wl = reach_wl(True)
+    if not wl:
+        return None
+
     def unknown(e):
         """모르는 인자만 남기는 식"""
         pred = lambda x: starts_dash(x) or not_in(x)
@@ -313,6 +345,22 @@ def rc_table(root):
         return {}
     with open(p, encoding='utf-8-sig', newline='') as f:
         return {(r['tool'].strip(), r['rc'].strip()): r['meaning'].strip() for r in csv.DictReader(f)}
+
+
+def t6_ok_table(root):
+    """{도구 경로: ((argv 줄 번호, 원문), (첫 쓰기 줄 번호, 원문), 사유)} — 원문 확인으로 결함 아님이 된 T6 도구.
+    칸 형식 'N: 원문'. 표가 없으면 빈 표(종전대로 묶음). 형식이 틀리면 ValueError·KeyError"""
+    p = os.path.join(root, 'tools', 'Harness', 'rules', 'toolhealth_t6_ok.csv')
+    if not os.path.exists(p):
+        return {}
+
+    def cell(s):
+        n, sep, t = s.partition(':')
+        if not sep or not n.strip().isdigit() or not t.strip():
+            raise ValueError(f'칸 형식 {s[:40]}')
+        return int(n), t.strip()
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        return {r['tool'].strip(): (cell(r['argv_line']), cell(r['write_line']), r['reason'].strip()) for r in csv.DictReader(f)}
 
 
 def scan(root=ROOT, top=0, run_tests=True, watch=None, use_static=True):
@@ -382,14 +430,23 @@ def scan(root=ROOT, top=0, run_tests=True, watch=None, use_static=True):
                     except subprocess.TimeoutExpired:
                         add('T4', rp, 'selftest', '--selftest 90초 초과', rp, rp)
         # T6
+        try:
+            t6ok = t6_ok_table(root)
+        except (OSError, csv.Error, KeyError, AttributeError, ValueError, UnicodeDecodeError) as ex:
+            t6ok = {}; ign[f'T6 결함 아님 표 읽기 실패 {type(ex).__name__}'] += 1
         for p in src_files(root, T6_DIRS):
             rp = os.path.relpath(p, root).replace('\\', '/'); area = t6_area(ar, rp)
             if not p.endswith('.py') or not area:
                 continue
             try:
-                hit = t6_check(open(p, encoding='utf-8-sig').read())
+                src = open(p, encoding='utf-8-sig').read(); hit = t6_check(src)
             except (OSError, UnicodeDecodeError, SyntaxError, ValueError) as ex:
                 ign[f'T6 읽기 실패 {rp} {type(ex).__name__}'] += 1; continue
+            if hit and rp in t6ok:   # 표의 argv 줄과 첫 쓰기 줄이 번호, 원문 모두 같을 때만 뺌. 하나라도 바뀌면 다시 묶음
+                lines = src.splitlines(); txt = lambda n: lines[n - 1].strip() if 0 < n <= len(lines) else ''
+                (an, at), (wn, wt), why = t6ok[rp]
+                if (hit[0], txt(hit[0]), hit[1], txt(hit[1])) == (an, at, wn, wt):
+                    ign[f'결함 아님 {rp}: {why}'] += 1; continue
             if hit:
                 add('T6', rp, 'argv', '모르는 옵션을 막는 분기 없이 쓰기', f'{rp}:{hit[0]}', f'argv {rp}:{hit[0]}, 쓰기 {rp}:{hit[1]}')
                 cl[f'T6|{rp}|argv'[:120]]['area'] = area
@@ -425,7 +482,7 @@ def fingerprint(root=ROOT):
     h = hashlib.sha1()
     for p, mt, size in logs(root):
         h.update(f'{os.path.basename(p)}:{size}'.encode())
-    for p in src_files(root, T6_DIRS) + sorted(glob.glob(os.path.join(root, 'Doc', 'verify', '*', '_timing.csv'))) + [os.path.join(root, 'tools', 'Harness', 'rules', n) for n in ('vmo_work_areas.csv', 'toolhealth_rc.csv')]:
+    for p in src_files(root, T6_DIRS) + sorted(glob.glob(os.path.join(root, 'Doc', 'verify', '*', '_timing.csv'))) + [os.path.join(root, 'tools', 'Harness', 'rules', n) for n in ('vmo_work_areas.csv', 'toolhealth_rc.csv', 'toolhealth_t6_ok.csv')]:
         try:
             st = os.stat(p); h.update(f'{os.path.relpath(p, root)}:{st.st_size}:{st.st_mtime_ns}'.encode())
         except OSError:
@@ -510,10 +567,29 @@ def selftest():
         got = {k for k, v in sco.items() if t6_check(v)}
         chk('T6 다른 함수의 같은 이름(한 함수 안 대입과 If, 두 함수로 나뉨, 반복문, 중첩 함수) = 나옴', {'hit_one', 'hit_two', 'hit_loop', 'hit_nested'} <= got)
         chk('T6 main, 중첩 함수, 바깥 함수, 모듈 맨 위, global 이름 검사 = 안 나옴', not got & {'main_bad', 'closure_bad', 'closure_outer', 'module_bad', 'global_bad'})
+        ent = "if __name__ == '__main__':\n    sys.exit(main())\n"; pos = "    args = [x for x in sys.argv[1:] if not x.startswith('--')]\n    if not args:\n        return 2\n"
+        rch = {'unreach': "import sys\ndef save():\n" + wr + "def main():\n" + pos + "    print(args)\n    return 0\n" + ent,
+               'optmark': "import sys\ndef mark(m):\n" + wr + "def main():\n" + pos + "    if '--mark' in sys.argv:\n        mark(args[0]); return 0\n    print(args)\n    return 2\n" + ent,
+               'reach': "import sys\ndef save():\n" + wr + "def main():\n" + pos + "    save()\n    return 0\n" + ent,
+               'optfall': "import sys\ndef mark(m):\n" + wr + "def main():\n" + pos + "    if '--mark' in sys.argv:\n        mark(args[0]); return 0\n    mark(args[0])\n    return 2\n" + ent,
+               'optnoend': "import sys\ndef mark(m):\n" + wr + "def main():\n" + pos + "    if '--mark' in sys.argv:\n        mark(args[0]); return 0\n    print(args)\n" + ent}
+        got = {k for k, v in rch.items() if t6_check(v)}
+        chk('T6 main 밖 함수에만 쓰기, --mark 가지 안에만 쓰기 + 끝 return = 안 나옴', not got & {'unreach', 'optmark'})
+        chk('T6 main 에서 부르는 쓰기, 가지 밖에도 쓰기, 가지 뒤 return 없음 = 나옴', {'reach', 'optfall', 'optnoend'} <= got)
         w('tools/Harness/rules/vmo_work_areas.csv', 'area,name,path_regex,status\nVERIFY,v,^tools/Harness/verify/,covered\nHOOKS,k,^tools/Harness/hooks/,human\nDOCS_TOOL,d,^tools/Docs/,human\n')
         w('tools/Docs/none.py', smp['none']); w('tools/Harness/verify/pa.py', smp['argparse']); w('tools/Harness/verify/al.py', smp['allow']); w('tools/Harness/hooks/hk.py', smp['none'])
         c6 = [c for c in scan(tmp, run_tests=False, watch=(set(), set()))['clusters'] if c['kind'] == 'T6']
         chk('T6 검사 없음 1건, argparse, 허용 목록, 실행 hook 0건', [(c['key'], c['area'], c['count']) for c in c6] == [('T6|tools/Docs/none.py|argv', 'DOCS_TOOL', 1)])
+        t6 = lambda: (lambda r: ([c['key'] for c in r['clusters'] if c['kind'] == 'T6'], r['ignored']))(scan(tmp, run_tests=False, watch=(set(), set())))
+        ok_csv = 'tools/Harness/rules/toolhealth_t6_ok.csv'; f3 = fingerprint(tmp)
+        w(ok_csv, 'tool,argv_line,write_line,reason\ntools/Docs/none.py,3: a = sys.argv[1:],"5: open(\'o.csv\', \'w\').write(\'x\')",폴더 없음 종료\n')
+        k6, ig = t6()
+        chk('T6 결함 아님 표에 있고 두 줄 같음 = 묶음에서 빼고 ignored 에 사유와 건수, 표 바꾸면 지문 바뀜', k6 == [] and ig.get('결함 아님 tools/Docs/none.py: 폴더 없음 종료') == 1 and f3 != fingerprint(tmp))
+        w('tools/Docs/none.py', smp['none'].replace("open('o.csv'", "open('p.csv'")); k6, ig = t6()
+        chk('T6 결함 아님 표에 있어도 쓰기 줄 원문이 바뀌면 다시 묶음', k6 == ['T6|tools/Docs/none.py|argv'] and not any(k.startswith('결함 아님') for k in ig))
+        w('tools/Docs/none.py', smp['none']); w(ok_csv, 'tool,argv\ntools/Docs/none.py,3\n'); k6, ig = t6()
+        chk('T6 결함 아님 표 형식이 틀리면 종전대로 묶고 ignored 에 표 읽기 실패', k6 == ['T6|tools/Docs/none.py|argv'] and any('표 읽기 실패' in k for k in ig))
+        os.remove(os.path.join(tmp, ok_csv))
         f2 = fingerprint(tmp); w('tools/Docs/none.py', smp['allow']); chk('T6 tools/Docs 파일이 바뀌면 지문 바뀜', f2 != fingerprint(tmp))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

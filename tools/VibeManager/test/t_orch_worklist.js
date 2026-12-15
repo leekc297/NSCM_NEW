@@ -83,6 +83,31 @@ if (process.argv[3] === '--ref') { // 개선안 20261201120856_SELF: 자가진�
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 }
 
+if (process.argv[3] === '--own') { // 개선안 20261213004643_INC: 에이전트, 코드 조치 담당 사건의 자기 개선안(inc.proposal)이 열려 있으면 handler 가 다른 안으로 바뀌어도 다시 넘기지 않음
+  //   표본 = 20261212_212917_R12_ALL(자기 안 20261212144520_INC, handler 가 20261212215625_SELF 로 바뀐 뒤 다시 넘김)
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-own-')); const vibeDir = path.join(root, '.vibe');
+  fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { worklistDueMin: 60, selfDiagGapMin: 60, agentAllIncidents: true } }));
+  const MIN = 60000; const T = Date.parse('2026-12-12T23:52:00+09:00');
+  const props = [{ id: 'P_PEND', status: 'pending' }, { id: 'P_DONE', status: 'applied' }, { id: 'P_REJ', status: 'rejected' }, { id: 'P_OTHER', status: 'pending' }, { id: 'S_OLD', status: 'superseded', supersededBy: 'P_PEND' }];
+  const mk = (id, proposal, ref, o) => Object.assign({ id, rule: 'R12', status: 'open', title: id, ms: T - 300 * MIN, proposal, handler: ref === null ? undefined : { by: 'selfdiag', ref, at: '' }, actions: [{ at: new Date(T - 120 * MIN).toISOString(), by: 'VMO', what: '개선안 연결' }] }, o);
+  const incs = [mk('I_OWN', 'P_PEND', 'P_OTHER'), mk('I_SUP', 'S_OLD', 'P_DONE'), mk('I_DONE', 'P_DONE', 'P_OTHER'), mk('I_REJ', 'P_REJ', 'P_OTHER'), mk('I_REF', '', 'P_OTHER'), mk('I_NONE', '', null), mk('I_CODE', 'P_PEND', 'P_OTHER', { rule: 'R7' }), mk('I_CUR', 'P_PEND', 'P_OTHER')];
+  const enq = []; const watch = { list: () => incs, get: id => incs.find(i => i.id === id) || null, update: () => true };
+  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => ({ root, vibeDir }), mods: { 'orch-watch': watch, 'orch-improve': { list: () => [], get: id => props.find(q => q.id === id) || null }, 'orch-agent': { status: () => ({ busy: true, on: true, enabled: true, current: 'I_CUR' }), enqueue: id => { enq.push(id); return true; } }, 'orch-ledger': null, 'orch-ladder': null } });
+  const r = WL.tick({ now: T, lastDiagMs: 0 }); const it = id => r.items.find(i => i.id === id) || {};
+  const held = (id, w) => it(id).overdue === true && it(id).wait === w && !enq.includes(id); const again = id => it(id).overdue === true && !it(id).wait && enq.includes(id);
+  chk('own: 자기 안 pending, handler 는 다른 안 = 시한이 지나도 다시 넘기지 않음', it('I_OWN').owner === 'agent' && held('I_OWN', '개선안 P_PEND 진행'), JSON.stringify(it('I_OWN')));
+  chk('own: 자기 안 superseded, 이어진 안 pending = 다시 넘기지 않음', held('I_SUP', '개선안 P_PEND 진행'), it('I_SUP').wait);
+  chk('own: 자기 안 applied = handler.ref 안이 열려 있어도 시한 뒤 다시 넘김', again('I_DONE'), JSON.stringify(it('I_DONE')));
+  chk('own: 자기 안 rejected = 시한 뒤 다시 넘김', again('I_REJ'), it('I_REJ').wait);
+  chk('own: 자기 안 없음, handler.ref 안 pending = 다시 넘기지 않음', held('I_REF', '개선안 P_OTHER 진행'), it('I_REF').wait);
+  chk('own: 자기 안과 ref 없음 = 시한 뒤 다시 넘김', again('I_NONE'), it('I_NONE').wait);
+  chk('own: 코드 조치 담당(R7)도 같은 기준', it('I_CODE').owner === 'code' && held('I_CODE', '개선안 P_PEND 진행'), it('I_CODE').wait);
+  chk('own: 조치 중 표시가 먼저', held('I_CUR', '조치 중'), it('I_CUR').wait);
+  try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+}
+
 if (process.argv[3] === '--contract') { // need-user 계약(개선안 20261126103110_SELF, L4 단계 원장 20261124000718_VISION 단계 4). 사건 4건 = 2026-11-24 S7 need-user 4건 표본(원인 글은 사건 파일 발췌)
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-contract-')); const vibeDir = path.join(root, '.vibe');
   fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
@@ -278,4 +303,7 @@ chk('승인한 안 대기 자식 시험 통과', av.status === 0, String(av.stde
 const rf = cp.spawnSync(process.execPath, [__filename, dir, '--ref'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
 for (const ln of String(rf.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
 chk('자가진단 사건 처리 중 개선안 대기 자식 시험 통과', rf.status === 0, String(rf.stderr || '').slice(-400));
+const ow = cp.spawnSync(process.execPath, [__filename, dir, '--own'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+for (const ln of String(ow.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
+chk('자기 개선안 대기 자식 시험 통과', ow.status === 0, String(ow.stderr || '').slice(-400));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

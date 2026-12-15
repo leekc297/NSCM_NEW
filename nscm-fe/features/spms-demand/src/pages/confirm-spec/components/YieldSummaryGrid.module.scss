@@ -1,0 +1,35 @@
+// SDM2030 예상수율 그리드 — [3.] 생산량 그리드 아래 (2026-12-01)
+
+// 폭 = 부모 전체 (컬럼 폭 합으로 고정하면 스크롤바·테두리 몇 px 에 가로·세로 스크롤이 생겼다 — 2026-12-01)
+.wrap {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.grid {
+  width: 100%;
+}
+
+// 구분 셀 = 컬럼 헤더 배경색 (foundation wijmo $wj-hdr-bkg)
+.catCell {
+  background-color: #f7f7f8 !important;
+}
+
+// 진행률 막대 — LG 디자인 토큰 legendStatus Confirmed 계열
+//   (BgConfirmedLight #56D8AA → BgConfirmedBright #DCFBEA, 테두리 = BgConfirmedLight)
+//   폭은 셀 인라인 style (값 % 만큼). 셀 클릭(hitTest)을 가리지 않게 pointer-events 차단
+.bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  box-sizing: border-box;
+  border: 1px solid #56d8aa;
+  background: linear-gradient(to right, #56d8aa, #dcfbea);
+  pointer-events: none;
+}
+
+.barText {
+  position: relative;
+  pointer-events: none;
+}

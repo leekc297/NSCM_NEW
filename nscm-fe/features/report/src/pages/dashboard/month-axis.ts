@@ -19,13 +19,18 @@ export const buildMonths = (yyyymmdd: string, from: number, to: number): string[
   return months;
 };
 
-// X축 라벨을 기준월(anchor)에서 3개월 간격인 달만 'YY-MM' 으로 표시하는 axisX.itemFormatter.
-//   anchor 가 null 이면 라벨을 모두 숨긴다.
+// X축 라벨을 시작 달(first)부터 3개월 간격인 달과 끝 달(last)만 'YY-MM' 으로 표시하는 axisX.itemFormatter.
+//   끝 달과 1개월 차이인 3개월 간격 라벨은 겹치므로 숨긴다. first·last 가 null 이면 라벨을 모두 숨긴다.
 export const quarterLabelFormatter =
-  (anchor: number | null) =>
+  (first: number | null, last: number | null) =>
   (_engine: unknown, label: { text: string }) => {
     const m = monthIndex(label.text);
-    if (m === null || anchor === null || (m - anchor) % 3 !== 0) label.text = '';
+    const show =
+      m !== null &&
+      first !== null &&
+      last !== null &&
+      (m === first || m === last || ((m - first) % 3 === 0 && last - m > 1));
+    if (!show) label.text = '';
     // 라벨이 겹치지 않도록 'YYYY-MM' → 'YY-MM' 으로 줄인다.
     else label.text = label.text.slice(2);
     return label;

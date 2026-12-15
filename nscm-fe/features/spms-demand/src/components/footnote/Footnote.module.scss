@@ -1,0 +1,45 @@
+// SPMS 각주 ⓘ — lges Label tooltipIcon 과 같은 StatusInfoIcon(lined) path, 색 #5B5C5B (commonTextLight)
+//   React 아이콘(Footnote)·wijmo 셀 아이콘(GridFootnotes)이 같은 마스크를 쓴다
+
+$info-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 20.8C16.8601 20.8 20.8 16.8601 20.8 12C20.8 7.13989 16.8601 3.2 12 3.2C7.13989 3.2 3.2 7.13989 3.2 12C3.2 16.8601 7.13989 20.8 12 20.8ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/><path d="M11.25 11.25C11.25 10.8358 11.5858 10.5 12 10.5C12.4142 10.5 12.75 10.8358 12.75 11.25V15.75C12.75 16.1642 12.4142 16.5 12 16.5C11.5858 16.5 11.25 16.1642 11.25 15.75V11.25Z"/><path d="M13 8C13 8.55228 12.5523 9 12 9C11.4477 9 11 8.55228 11 8C11 7.44772 11.4477 7 12 7C12.5523 7 13 7.44772 13 8Z"/></svg>');
+
+@mixin info-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  background-color: #5b5c5b;
+  -webkit-mask: $info-mask no-repeat center / contain;
+  mask: $info-mask no-repeat center / contain;
+  cursor: pointer;
+}
+
+// 그리드 밖 라벨 옆 ⓘ (Footnote)
+.icon {
+  @include info-icon;
+  margin-left: 2px;
+}
+
+// wijmo 셀 안 ⓘ (GridFootnotes) — 툴팁 hover/클릭 범위 = 이 아이콘
+.gridIcon {
+  @include info-icon;
+  margin-left: 4px;
+}
+
+// 제어형 Tooltip 의 자리 표시 자식 — 레이아웃에 끼지 않는다 (위치는 popper anchorEl 이 정한다)
+.anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// 영역 아래 가이드 문단 (FootnoteGuide) — 다국어 1개 문구의 줄바꿈·들여쓰기 공백을 그대로 보인다
+.guide {
+  font-size: 12px;
+  line-height: 18px;
+  color: #5b5c5b;
+  white-space: pre-wrap;
+}

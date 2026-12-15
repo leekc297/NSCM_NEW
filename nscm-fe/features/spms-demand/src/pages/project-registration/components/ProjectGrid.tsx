@@ -19,8 +19,16 @@ import { useMessageStore } from '@shared/stores';
 import { AuthManagementPopup } from '../../../components/auth-management-popup';
 import { TagLayer, type TagLayerHandle } from '../../../components/tag-layer';
 import { attachComboCascadeAutoFill } from '../../../lib/comboCascadeAutoFill';
-import { DataGrid, keepDivisionCodeDisplay, keepServerComboOrder } from '../../../lib/grid';
+import {
+  DataGrid,
+  keepDateFilterDisplay,
+  keepDivisionCodeDisplay,
+  keepServerComboOrder,
+  requireComboParent,
+  useCellButtonPress,
+} from '../../../lib/grid';
 import { RESPONSE_SET, SHEET_INDEX } from '../project-registration.constants';
+import { allowFreeTextCombo } from '../project-registration.free-text-combo';
 import { formatSopDate, getProjectComboIdBinding } from '../project-registration.grid-utils';
 import {
   isDraftRegStatus,
@@ -88,6 +96,9 @@ export const ProjectGrid = ({
   const actionPortalsRef = useRef<Map<string, HTMLDivElement>>(new Map());
   const [, setPortalTick] = useState(0);
 
+  // 행 버튼은 onClick 대신 pointer 핸들러 — 첫 클릭 유실 방지 (lib/grid useCellButtonPress 주석)
+  const actionPressHandlers = useCellButtonPress();
+
   // ⭐ SDM 공통 — 상위 셀 변경 시 종속 콤보(ATTRIBUTE2) 첫 후보 자동 입력 (CELL_TYPE→STACK_METHOD 등).
   //   DataGrid 는 initialized 를 내부 핸들러(EditTracker/stale clear) 등록이 끝난 뒤 마지막에
   //   호출하므로 여기 등록이 항상 공용 정리보다 뒤에 돈다. 그리드 폐기 시 핸들러도 함께 사라져
@@ -99,14 +110,23 @@ export const ProjectGrid = ({
         grid,
         binding => columnsRef.current?.find(c => c.colNm === binding)?.attribute2
       );
+      // 셀 유형을 골라야 Stack 공법 후보가 뜬다
+      requireComboParent(grid, 'STACK_METHOD', 'CELL_TYPE');
       keepDivisionCodeDisplay(grid);
+      // 날짜 컬럼(formatItem 이 'YYYY.MM.DD' 로 그리는 것과 동일 집합) 값 필터 목록도 같은 표시로
+      keepDateFilterDisplay(
+        gridFilterRef.current,
+        binding => binding === 'SOP_DATE' || binding === 'REG_REQ_DATE'
+      );
       attachComboCascadeAutoFill({
         grid,
         getColumns: () => columnsRef.current,
         getEditTracker: () => editTrackerRef.current,
       });
+      // 고객(END_CUSTOMER) 콤보 — 후보에 없는 값도 타이핑 그대로 남긴다
+      allowFreeTextCombo(grid, () => editTrackerRef.current);
     },
-    [editTrackerRef]
+    [editTrackerRef, gridFilterRef]
   );
 
   /* =====================================================
@@ -118,6 +138,9 @@ export const ProjectGrid = ({
   const [authPopupPjtKey, setAuthPopupPjtKey] = useState('');
 
   const [authPopupProjectName, setAuthPopupProjectName] = useState('');
+
+  // 프로젝트 관리자 — 등록 단계엔 미세팅(빈 값)이라 팝업이 세션 사용자를 관리자로 본다
+  const [authPopupMgmtUserId, setAuthPopupMgmtUserId] = useState('');
 
   /* =====================================================
    * Focus
@@ -341,6 +364,8 @@ export const ProjectGrid = ({
 
     setAuthPopupProjectName(dataItem.DPJT_NAME);
 
+    setAuthPopupMgmtUserId(String(dataItem.MGMT_USER_ID ?? ''));
+
     setAuthPopupOpen(true);
   };
 
@@ -392,7 +417,7 @@ export const ProjectGrid = ({
                   priority='primary'
                   size='small'
                   buttonLabel={t('LBL00865', '_등록요청')}
-                  onClick={() => onRequest(row)}
+                  {...actionPressHandlers(key, () => onRequest(row))}
                 />
               )}
               {isPendingRegStatus(row.DPJT_REG_STATUS) && (
@@ -401,7 +426,7 @@ export const ProjectGrid = ({
                   priority='primary'
                   size='small'
                   buttonLabel={t('LBL00422', '_요청취소')}
-                  onClick={() => onCancelRequest(row)}
+                  {...actionPressHandlers(key, () => onCancelRequest(row))}
                 />
               )}
             </>,
@@ -415,6 +440,7 @@ export const ProjectGrid = ({
         open={authPopupOpen}
         pjtKey={authPopupPjtKey}
         projectName={authPopupProjectName}
+        mgmtUserId={authPopupMgmtUserId}
         onClose={() => setAuthPopupOpen(false)}
         onSaved={onAuthSaved}
       />

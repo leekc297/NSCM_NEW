@@ -31,6 +31,29 @@ doc.visibilityState = 'hidden'; api.setHB(n); api.vmFzTick(n + 60000); chk('창�
 chk('확장 쪽 1초 신호와 정리', /setInterval\(\(\) => \{ try \{ if \(panel\.visible\) panel\.webview\.postMessage\(\{ type: 'hb' \}\); \} catch \{ \} \}, 1000\); panel\.onDidDispose\(\(\) => clearInterval\(hbT\)\)/.test(src));
 chk('메시지 받으면 살아 있음 처리, hb 는 여기서 끝', /const m=e\.data;vmAlive\(m\);if\(m&&m\.type==='hb'\)return;/.test(src));
 chk('전송, 첨부, 이미지 붙여넣기 = 즉시 칩', /vmPend\('보내는 중'\)/.test(src) && /vmPend\('첨부 창 여는 중'\)/.test(src) && /vmPend\('이미지 붙이는 중'\)/.test(src));
+// 2026-12-15 사용자 지시 'VMA 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간이 보여야 함'
+(async () => {
+  const tick = () => new Promise(r => setTimeout(r, 5));
+  api.vmPend('보내는 중'); const c4 = chat.kids[chat.kids.length - 1]; const t4 = api.get().PEND.t0;
+  api.vmAlive({ type: 'chat', role: 'user', text: '보낸 글' }); const echo = { cls: 'ccu' }; chat.kids.push(echo); await tick();
+  chk('12-15 보낸 글 되돌림(chat user) = 칩 남고 AI 응답 대기', !c4.removed && api.get().PEND && api.get().PEND.ai === true && /^AI 응답 대기 \d+초$/.test(c4.textContent), c4.textContent);
+  chk('12-15 칩이 보낸 글 아래(맨 아래)', chat.kids[chat.kids.length - 1] === c4);
+  api.vmAlive({ type: 'attached', files: [] }); api.vmAlive({ type: 'claude', state: 'start' }); api.vmAlive({ type: 'busy' }); api.vmAlive({ type: 'chat', role: 'cc', k: 'hook' }); await tick();
+  chk('12-15 실행 시작, busy, 첨부 비움, hook 출력 = 칩 그대로', !c4.removed && api.get().PEND !== null);
+  api.vmFzTick(t4 + 109000); chk('12-15 109초 = AI 응답 대기 109초(보낸 시각부터)', c4.textContent === 'AI 응답 대기 109초', c4.textContent);
+  api.vmFzTick(t4 + 447000); chk('12-15 300초 넘어도 AI 응답 대기 표시(447초)', !c4.removed && c4.textContent === 'AI 응답 대기 447초', c4.textContent);
+  api.vmAlive({ type: 'chat', role: 'assistant', text: '답' }); chk('12-15 AI 첫 출력 = 칩 지움', c4.removed && api.get().PEND === null);
+  for (const [nm, m] of [['도구', { type: 'chat', role: 'tool' }], ['생각', { type: 'chat', role: 'thinking' }], ['도구 진행', { type: 'chat', role: 'cc', k: 'prog' }], ['안내(meta)', { type: 'chat', role: 'meta', text: '➕ 진행 중인 작업에 추가' }], ['실행 끝', { type: 'claude', state: 'end' }], ['실행 결과', { type: 'run', state: 'done' }], ['대기열', { type: 'pq' }]]) {
+    api.vmPend('보내는 중'); const c = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'chat', role: 'user' }); api.vmAlive(m); chk(`12-15 AI 응답 대기 중 ${nm} = 칩 지움`, c.removed && api.get().PEND === null);
+  }
+  api.vmPend('보내는 중'); const c5 = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'chat', role: 'meta', text: '맥락 400,000 토큰 … 먼저 압축합니다(/compact)' }); chk('12-15 자동 압축 안내 = 칩 남김', !c5.removed && api.get().PEND.ai === true);
+  const t5 = api.get().PEND.t0; api.vmFzTick(t5 + 1801000); chk('12-15 AI 응답 대기 30분 넘음 = 칩 지움', c5.removed && api.get().PEND === null);
+  api.vmPend('첨부 창 여는 중'); const c6 = chat.kids[chat.kids.length - 1]; api.vmAlive({ type: 'busy' }); chk('12-15 첨부 칩은 종전대로 busy 에서 지움', c6.removed);
+  chk('12-15 웹뷰 템플릿 안 정규식 역슬래시 2개', src.includes("/\\\\/compact/.test("));
+  fin();
+})();
+function fin() {
 chk('띠 자리(Console 위)', /<div id="vmfz" class="vmfz" role="status" aria-live="polite" hidden><\/div>\n  <div id="chat"/.test(src));
 chk('전송 단추 흐림 양식 없음', !/body\.vmfz #send/.test(src));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+}

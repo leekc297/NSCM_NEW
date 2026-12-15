@@ -1,0 +1,7 @@
+SSP0026 현재 원문 CRLF 1.6s 바꾼 곳 13 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 전체
+SSP0026 이번 적용본 0.1s 바꾼 곳 0 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 0곳
+SSP0026 12-09 전 원문 1.5s 바꾼 곳 14 사내본과 같음=True 띄어쓰기 빼면 같음=True | 기대 전체+1
+SSP0026 들여쓰기 바꾼 원문 1.5s 바꾼 곳 13 사내본과 같음=False 띄어쓰기 빼면 같음=True | 기대 띄어쓰기만 다름
+SSP0026 낱말 다른 원문 1.8s ORA-20999: 원문이 기준과 달라 멈춤. 바꾼 객체 0개. 위 [중지] 줄과 05_SOURCE_DUMP 결과 파일을 회신 | 기대 ORA-20999
+    [중지] 바꿀 곳 0건, 기대 1건: , A.LAST_UPDATE_DATE                             FROM SCP_OPT_SHIPMENT_PLAN_V           A                                , SCP_OPT_SHIPMENT_PLAN_PEGG
+    [중지] 바꿀 곳 0건, 기대 1건: , B.LAST_UPDATE_DATE                             FROM SCP_OPT_SHIPMENT_PLAN_V           B                                , SCP_OPT_SHIPMENT_PLAN_PEGG

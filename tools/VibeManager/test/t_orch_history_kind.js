@@ -284,9 +284,9 @@ chk("'파일 없음.' = 빈 목록", JSON.stringify(h.parseChangelog('## a (2026
   chk('BQ ① BQ 안 = request(종전 defect)', k('20261204194552_SELF') === 'request', k('20261204194552_SELF'));
   chk('BQ ② 부모가 BQ 인 FU 안, FU 의 FU 안 = request', k('20261202190358_SELF') === 'request' && k('20261210000001_SELF') === 'request', [k('20261202190358_SELF'), k('20261210000001_SELF')].join(','));
   chk('BQ ③ BQ 안이라도 제목에 결함 = defect', h.fixKindOfProposal(Object.assign({}, PR['20261204194552_SELF'], { title: '전환 판정 결함 수정' }), rd) === 'defect' && h.fixKindOfProposal(Object.assign({}, PR['20261202190358_SELF'], { title: '연결 오류 수정' }), rd) === 'defect');
-  chk('BQ ④ selfKey 없는 SELF, BQ 와 무관한 SELF, 부모를 못 읽은 FU, 부모가 S9 인 FU, repairOf 만 BQ 인 S9 안 = defect(종전)', h.fixKindOfProposal({ id: '20261210000009_SELF', title: '연결' }, rd) === 'defect' && k('20261210000005_SELF') === 'defect' && k('20261210000003_SELF') === 'defect' && k('20261210000004_SELF') === 'defect' && k('20261210000002_SELF') === 'defect',
+  chk('BQ ④ selfKey 없는 SELF, BQ 와 무관한 SELF, repairOf 만 BQ 인 S9 안 = defect(종전). 부모를 못 읽은 FU, 부모가 S9 인 FU = request(개선안 20261214160357_SELF_2 전 defect)', h.fixKindOfProposal({ id: '20261210000009_SELF', title: '연결' }, rd) === 'defect' && k('20261210000005_SELF') === 'defect' && k('20261210000003_SELF') === 'request' && k('20261210000004_SELF') === 'request' && k('20261210000002_SELF') === 'defect',
     [k('20261210000005_SELF'), k('20261210000003_SELF'), k('20261210000004_SELF'), k('20261210000002_SELF')].join(','));
-  chk('BQ ⑤ repairOf 사슬: FU 부모가 다시 세운 안이고 그 원래 안이 BQ = request, 원래 안이 없으면 defect', h.fixKindOfProposal({ id: '20261210000006_SELF', selfKey: 'FU|20261210000007_SELF', title: 'x' }, id => (id === '20261210000007_SELF' ? { id, selfKey: 'S9|z', repairOf: '20261210009999_SELF' } : rd(id))) === 'defect'
+  chk('BQ ⑤ repairOf 사슬: FU 부모가 다시 세운 안이고 그 원래 안이 BQ = request, 원래 안이 없으면 부모 칸(defect), 칸도 없으면 request', ['defect', undefined].map(changeKind => h.fixKindOfProposal({ id: '20261210000006_SELF', selfKey: 'FU|20261210000007_SELF', title: 'x' }, id => (id === '20261210000007_SELF' ? { id, selfKey: 'S9|z', repairOf: '20261210009999_SELF', changeKind } : rd(id)))).join() === 'defect,request'
     && h.fixKindOfProposal({ id: '20261210000006_SELF', selfKey: 'FU|20261210000008_SELF', title: 'x' }, id => (id === '20261210000008_SELF' ? { id, selfKey: 'S9|y', repairOf: '20261204194552_SELF' } : rd(id))) === 'request');
   // 옛 기록(kind defect)도 기록 id 의 개선안이 BQ 줄기면 request. '- 원인' 줄이 있는 절, 절 제목에 결함이 있는 절, BQ 와 무관한 안은 defect 그대로
   const sec = (title, id, extra) => ['## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ' + title + ' (2026-12-04 15:15)', `- 사용자(2026-12-04 15:15): 개선안 ${id} 승인(VM 자가진단 FU x). 근거 = a`, ...(extra || []), '- 변경: 전: a. 후: b. 파일 tools/VibeManager/extension.js.', ''].join('\n');
@@ -332,5 +332,25 @@ chk("'파일 없음.' = 빈 목록", JSON.stringify(h.parseChangelog('## a (2026
   chk('중복 ③ 파일 집계: 결함 2, 중복 1(결함 일자 수에 안 들어감)', v.kinds.defect === 2 && v.kinds.dup === 1 && v.kindDays.defect['2026-12-10'] === 2, JSON.stringify(v.kinds));
   chk('중복 ④ 안 종류: resolved_by 목록 형식도 dup, changeKind 보다 먼저. 빈 값은 종전', h.fixKindOfProposal({ id: '20261204191531_INC', changeKind: 'defect', result: { resolved_by: ['20261205141940_INC'] } }) === 'dup' && h.fixKindOfProposal({ id: '20261204191531_INC', result: { resolved_by: '' } }) === 'defect');
   chk("중복 ⑤ '- 원인' 줄이 있는 절, 'id 와 같은 안인데' 제목 = defect", h.parseChangelog(s60 + '- 원인: 비교 누락\n')[0].fix === 'defect' && h.parseChangelog(S('개선안 20261204075340_INC 가 20261204071809_SELF 와 같은 안인데 dupOf 없이 따로 pending', '2026-12-10 10:00', '20261204085859_INC', 'a. 파일 x.js.'))[0].fix === 'defect');
+}
+// 개선안 20261214160357_SELF_2: 변경 종류 칸이 없는 옛 후속 항목(FU) 안 = 등록 때와 같은 changeKindOf 값. 표본 = CHANGELOG.md 2026-12-12 ~ 12-14 절 7개의 제목, 안 번호, 부모 번호(부모에 칸 없음)
+{
+  const L = [['20261203175431_SELF', '20261201112957_SELF_2', 'WORKBENCH 상태 타일, 메뉴 트리가 chkCounts 의 처리대상, 결정, 집계, 분류 미갱신을 표시', '2026-12-14 14:09'],
+    ['20261204181243_SELF', '20261202111246_SELF', 'vibe/project.json 에 dbAlias 키 기록 뒤 workbench.js projConf 의 NSCM 대체값 제거', '2026-12-14 13:49'],
+    ['20261210040944_SELF', '20261204092415_SELF', 'Console 다시 보기(replay)에서 원문 줄(raw)을 workbench Console 카드 렌더(ccTool, ccResult)로 그림', '2026-12-14 12:38'],
+    ['20261210171306_SELF', '20261201090237_SELF_2', 'R319 FLOW 칸과 VMU 창 대시보드 탭 실행 단추 잠금', '2026-12-14 11:24'],
+    ['20261210171308_SELF', '20261201090237_SELF_2', 'R319 실행 중 키 목록을 workbench 와 extension 에서 하나로', '2026-12-14 11:07'],
+    ['20261209204222_SELF', '20261209073723_SELF', 'workbench.js 웹뷰 메시지 수신·송신 기록에 noteWv 호출 추가(U70 판정 자료)', '2026-12-13 21:09'],
+    ['20261212085717_SELF', '20261211204345_SELF', '조회 속도 요청 지시문에 pkg_perf_bench.py plan 과 run 새 옵션 안내 추가', '2026-12-12 10:17']];
+  const run = (row, o) => { // 옛 기록(kind defect)이 있는 절을 취합과 같은 순서로 판정
+    const [id, up, title, dt] = row; const x = o || {}; const tt = x.title || title;
+    const rd = q => (q === id ? Object.assign({ id, selfKey: 'FU|' + up, title: tt }, x.pr) : q === up ? { id: up, selfKey: 'S9|x', title: '부모', changeKind: x.parentKind } : null);
+    const t = ['## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ' + tt + ' (' + dt + ')', `- 사용자(${dt}): 개선안 ${id} 승인(VM 자가진단 FU FU|${up}). 근거 = a`, ...(x.extra || []), '- 변경: 전: a. 후: b. 파일 tools/VibeManager/workbench.js.', ''].join('\n');
+    return h.applyRecords(h.applyProposalKind(h.parseChangelog(t), rd), [{ head: t.split('\n')[0].slice(3), id, kind: 'defect', files: ['tools/VibeManager/workbench.js'], open: [] }], rd)[0].fix; };
+  const all = o => L.map(r => run(r, o)).join(); const seven = v => Array(7).fill(v).join();
+  chk('옛 FU ① 칸 없는 FU 안 7개 절 = request(종전 defect)', all() === seven('request'), all());
+  const c = all({ extra: ['- 원인: 값 비교 누락'] }); chk("옛 FU ② 같은 7개 절에 '- 원인' 줄 = defect", c === seven('defect'), c);
+  const d = [run(L[0], { title: '상태 타일 집계 오류 수정' }), run(L[0], { parentKind: 'defect' }), run(L[0], { pr: { selfKey: 'S9|x' } }), run(L[0], { pr: { selfKey: undefined } })].join();
+  chk('옛 FU ③ 제목에 오류, 부모 칸 defect, FU 가 아닌 안(S9, selfKey 없음) = defect', d === 'defect,defect,defect,defect', d);
 }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

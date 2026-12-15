@@ -3,7 +3,7 @@
   "at": "2026-12-12T21:19:26+09:00",
   "ms": 1797077966325,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사건 조치 중 vma vmu 대화와 작업 이력 수집이 바꾼 파일을 에이전트 범위 밖 변경으로 셈 rn",
   "title": "사건 조치 중 VMA, VMU 대화가 바꾼 파일과 작업 이력 수집이 쓴 WORKLOG.md 를 에이전트 범위 밖 변경에서 나눔",
   "evidence": "orch-agent.js:139-152 otherChains 는 화면ID 있는 체인 기록만 모으고, :158-172 judgeOutside 는 주인을 못 찾은 파일을 mine 으로 두며, :510 이 mine 1개 이상이면 status 를 need-user 로 바꿈. 사건 20261209_220930_R12_ALL_5 의 13:30 조치는 에이전트 수정 도구 0건, changed_files 빈 목록인데 CHANGELOG.md, WORKLOG.md, orchestra.js, test/t_need_act.js 4개가 mine 으로 잡힘. 쓴 쪽은 둘임. 1) VMA2 대화(claude.end 13:33:03, ms_run 40258, runId VMA2_1796877142831_ai) = WORKLOG.md 를 뺀 3개(반영 세션 판정 others 3). 2) 작업 이력 수집(orch-history.js:643, history.collect 13:33:27) = WORKLOG.md. 에이전트 로그의 셸 명령 10개와 VMA2 로그의 셸 명령 3개에 WORKLOG.md 없음. 앞 안 20261210135828_INC 는 1)만 처리하고 기대값을 mine 0 으로 적어 검증 실패함. 1)의 구현은 tools/VibeManager/orch-agent.js.bak_prerestore_20261212_211559 에 남아 있음(otherTalks, namesPath, talkWrote, judgeOutside talks 인자). level L2, 확인한 사례 1건 (반영 실패한 20261210135828_INC 를 고친 안 · 원인 개선안 기대값 오류. 20261210135828_INC 는 13:30 조치의 파일 4개를 전부 VMA2 대화가 바꿨다고 보고 mine 0, others 4 를 기대함. .vibe/logs/2026-12-10T13-32-22_claude_wb2.log 에는 수정 도구 0건, 셸 명령 3개가 있고 WORKLOG.md 가 든 명령은 0개임. WORKLOG.md 는 tools/VibeManager/orch-history.js:643 의 작업 이력 수집이 쓰는 파일이고, events.jsonl 의 history.collect(2026-12-10 13:33:27, sec 9.5, pid 73260)가 조치 구간 13:30:03~13:33:57 안에 있음. 같은 안의 before_after 는 로그에서 경로를 확인하지 못한 파일을 mine 으로 두라고 적어 기대값과 서로 어긋남. 반영 세션 측정(2026-12-12 21:14~21:15)은 mine 4 → 1(WORKLOG.md), others 0 → 3 이고 v1, v2 가 실패해 21:15:59 에 복원됨. 게이트 결과는 없음(gate null). 진단 중 node 실행은 승인이 필요해 시험을 다시 돌리지 못함)",
@@ -99,6 +99,63 @@
       "at": "2026-12-12 21:19:27",
       "by": "VMO",
       "what": "반영 실패한 20261210135828_INC 의 추가 항목 1건 포함됨: 사건 조치 중 VM 작업 이력 수집이 다시 만든 WORKLOG.md 를 에이전트 범위 밖 변경으로 셈"
+    },
+    {
+      "at": "2026-12-14T20:03:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T20:03:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 308/309개 파일 통과(PASS 9052, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 20:02:47), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2003"
+    },
+    {
+      "at": "2026-12-14T20:03:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T20:06:45+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 77개(orch-agent.js AI 편집 7건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-14T20:07:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T20:11:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 308/309개 파일 통과(PASS 9052, FAIL 2)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2007"
+    },
+    {
+      "at": "2026-12-14T20:11:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T20:17:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9068, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T20:17:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 2026-12-14 20:11~20:13 실행, 반영 전 → 반영 뒤. t_orch_agent_outside.js: FAILED(mine 4, others 0, runlog 0, need-user) → ALL PASS(mine 0, others 3, runlog 1, acting). t_orch_agent.js: ALL PASS → ALL PASS. t_orch_agent_dupof.js: 반영 뒤 ALL PASS(앞선 반영 20261212210900_SELF 동작 유지, 반영 전 미측정). node --check orch-agen · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-14T20-11-08_20261212211926SELF_claude_orch.log",
+      "sec": 172,
+      "costUsd": 1.6986736,
+      "files": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_orch_agent_outside.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T20:18:39+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T20:17:50+09:00"
     }
   ],
   "newFiles": [
@@ -188,5 +245,86 @@
   "repairOf": "20261210135828_INC",
   "repairRoot": "20261210135828_INC",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-agent.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-agent.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797246464604,
+  "autoFp": "7e3d1c477d",
+  "applyStartMs": 1797246668237,
+  "aiEndMs": 1797246839972,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-14T20:14:03+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9068, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261214_self2007",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1797247046981,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent_outside.js: 반영 전 시험 파일 없음. 시험을 먼저 만들어 반영 전 코드로 돌리면 FAILED(exit 1), 반영 뒤 ALL PASS. 표본은 시험 파일 안에 넣음(셸 명령은 쓰는 부분만 줄여 옮김)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 mine 4, others 0, runlog 0 → 반영 뒤 mine 0, others 3(CHANGELOG.md, orchestra.js, test/t_need_act.js), runlog 1(WORKLOG.md). 원본 로그와 events_20261214_080455.jsonl 을 넣은 측정(2026-12-14 20:13:43)도 같은 값"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "history.collect 를 뺀 입력: 반영 전 mine 4 → 반영 뒤 mine 1(WORKLOG.md), others 3, runlog 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "명령 글에 WORKLOG.md 를 넣은 입력: 반영 뒤 WORKLOG.md 는 mine, runlog 0"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "가짜 claude 로 사건 조치 흐름 실행: 반영 전 need-user(허용 범위 밖 파일 변경 4개) → 반영 뒤 acting, 담당 autoapply, 기록에 '다른 작업(VMA2 대화)이 바꾼 파일 3개', '작업 이력 수집이 쓴 파일: tools/VibeManager/WORKLOG.md'"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js: 이번 반영 전 측정 ALL PASS(FAIL 0) → 반영 뒤 ALL PASS(FAIL 0). 개선안에 적힌 FAIL 3 은 이번 반영 전 측정에서 나오지 않음"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "t_orch_agent.js 반영 전후 출력 비교: 새로 실패한 항목 이름 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_agent_outside.js"
+    ],
+    "verify_result": "2026-12-14 20:11~20:13 실행, 반영 전 → 반영 뒤. t_orch_agent_outside.js: FAILED(mine 4, others 0, runlog 0, need-user) → ALL PASS(mine 0, others 3, runlog 1, acting). t_orch_agent.js: ALL PASS → ALL PASS. t_orch_agent_dupof.js: 반영 뒤 ALL PASS(앞선 반영 20261212210900_SELF 동작 유지, 반영 전 미측정). node --check orch-agent.js: 반영 뒤 오류 없음. python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet: '문장 178 | 위반 0' → '문장 179 | 위반 0'. run_all.js 전체 시험은 미실행(반영 뒤 게이트가 실행)",
+    "note": "orch-agent.js 에 otherTalks, historyRan, namesPath, talkWrote 를 더하고 judgeOutside 에 talks, history 인자를 더함. 종전 백업 파일은 통째로 덮지 않고 해당 줄만 옮김. 조치가 끝날 때까지 돌고 있는 대화는 claude.end 기록이 없어 종전처럼 mine 으로 남음(개선안이 정한 claude.end 기준 그대로). targets 의 나머지 시험 파일은 고칠 내용이 없어 바꾸지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261212211926_SELF",
+  "effectiveMs": 1797247070517,
+  "effectiveAt": "2026-12-14T20:17:50+09:00"
 }

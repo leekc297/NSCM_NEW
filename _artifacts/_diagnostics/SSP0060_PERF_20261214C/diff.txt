@@ -1,0 +1,173 @@
+--- 
++++ 
+@@ -44,4 +44,94 @@
+ 
+     END FN_SSP0060_ITEM_TAB;
++
++    FUNCTION FN_SSP0060_STOCK_SITE_TAB
++    (
++        P_DIVISION_ID           IN  VARCHAR2
++       ,P_COMPANY_ID            IN  VARCHAR2
++       ,P_FROM_SITE             IN  VARCHAR2
++    )
++    RETURN T_STR_TAB
++    IS
++/*
++ * Program ID   : FN_SSP0060_STOCK_SITE_TAB
++ * Description  : [E20261214-SSP0060MES] SSP_DNM_GMES_STOCK_81_82 에 있는 출하 사이트 목록. PK 에서 사이트마다 1번만 읽음
++ *                목록을 조건에 넣으면 PK(사업부, 회사, 사이트, 일자)를 일자까지 좁혀 읽음
++ */
++        V_SITE_TAB              T_STR_TAB := T_STR_TAB();
++        V_SITE                  VARCHAR2(4000);
++        V_CNT                   NUMBER;
++    BEGIN
++        SELECT MIN(FROM_SITE)
++          INTO V_SITE
++          FROM SSP_DNM_GMES_STOCK_81_82
++         WHERE DIVISION_ID = P_DIVISION_ID
++           AND COMPANY_ID = P_COMPANY_ID;
++
++        WHILE V_SITE IS NOT NULL LOOP
++            V_CNT := 1;
++            IF TRIM(P_FROM_SITE) IS NOT NULL THEN
++                SELECT COUNT(*)
++                  INTO V_CNT
++                  FROM TABLE(STRING_SPLIT(P_FROM_SITE, ','))
++                 WHERE COLUMN_VALUE = V_SITE;
++            END IF;
++            IF V_CNT > 0 THEN
++                V_SITE_TAB.EXTEND;
++                V_SITE_TAB(V_SITE_TAB.COUNT) := V_SITE;
++            END IF;
++
++            SELECT MIN(FROM_SITE)
++              INTO V_SITE
++              FROM SSP_DNM_GMES_STOCK_81_82
++             WHERE DIVISION_ID = P_DIVISION_ID
++               AND COMPANY_ID = P_COMPANY_ID
++               AND FROM_SITE > V_SITE;
++        END LOOP;
++
++        RETURN V_SITE_TAB;
++
++    END FN_SSP0060_STOCK_SITE_TAB;
++
++    FUNCTION FN_SSP0060_ESS_OPGRP_TAB
++    (
++        P_PLAN_START_YYYYMMDD   IN  VARCHAR2
++       ,P_PLAN_TYPE             IN  VARCHAR2
++       ,P_SEQ                   IN  NUMBER
++    )
++    RETURN T_STR_TAB
++    IS
++/*
++ * Program ID   : FN_SSP0060_ESS_OPGRP_TAB
++ * Description  : [E20261214-SSP0060OPG] ESS(82) 생산계획 버전 1개에 있는 공정 그룹 목록. PK 에서 그룹마다 1번만 읽음
++ *                목록을 조건에 넣으면 PK(사업부, 버전, 공정 그룹, 사이트)를 사이트까지 좁혀 읽음
++ */
++        V_OPGRP_TAB             T_STR_TAB := T_STR_TAB();
++        V_OPGRP                 VARCHAR2(4000);
++    BEGIN
++        SELECT MIN(OPERATION_GROUP)
++          INTO V_OPGRP
++          FROM SCP_ANL_PRODUCTION_PLAN
++         WHERE DIVISION_ID = '82'
++           AND PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
++           AND PLAN_TYPE = P_PLAN_TYPE
++           AND SEQ = P_SEQ;
++
++        WHILE V_OPGRP IS NOT NULL LOOP
++            V_OPGRP_TAB.EXTEND;
++            V_OPGRP_TAB(V_OPGRP_TAB.COUNT) := V_OPGRP;
++
++            SELECT MIN(OPERATION_GROUP)
++              INTO V_OPGRP
++              FROM SCP_ANL_PRODUCTION_PLAN
++             WHERE DIVISION_ID = '82'
++               AND PLAN_START_YYYYMMDD = P_PLAN_START_YYYYMMDD
++               AND PLAN_TYPE = P_PLAN_TYPE
++               AND SEQ = P_SEQ
++               AND OPERATION_GROUP > V_OPGRP;
++        END LOOP;
++
++        RETURN V_OPGRP_TAB;
++
++    END FN_SSP0060_ESS_OPGRP_TAB;
+     PROCEDURE P_SSP0060_GET_SHIPMENT_DIVISION
+     (
+@@ -561,6 +651,8 @@
+  */
+         V_ITEM_TAB              T_STR_TAB := T_STR_TAB();
++        V_STOCK_SITE_TAB        T_STR_TAB := T_STR_TAB();                       /* [E20261214-SSP0060MES] 재고가 있는 출하 사이트 */
+     BEGIN
+         V_ITEM_TAB := FN_SSP0060_ITEM_TAB(P_DIVISION_ID, P_ITEM_ID);
++        V_STOCK_SITE_TAB := FN_SSP0060_STOCK_SITE_TAB(P_DIVISION_ID, P_COMPANY_ID, P_FROM_SITE);
+ 
+         /* 더블클릭 - W/H Stock Detail */
+@@ -593,4 +685,5 @@
+                            AND A.COMPANY_ID = P_COMPANY_ID
+                            AND A.YYYYMMDD = P_PLAN_START_YYYYMMDD
++                           AND A.FROM_SITE IN (SELECT COLUMN_VALUE FROM TABLE(V_STOCK_SITE_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060MES] */
+ --                           AND A.ATTRIBUTE5 = P_ITEM_ID                         /* jilee 23091 */
+ --                           AND A.ATTRIBUTE5 MEMBER OF V_ITEM_TAB  /* jilee 23091 */
+@@ -632,4 +725,5 @@
+                            AND A.COMPANY_ID = P_COMPANY_ID
+                            AND A.YYYYMMDD = P_PLAN_START_YYYYMMDD
++                           AND A.FROM_SITE IN (SELECT COLUMN_VALUE FROM TABLE(V_STOCK_SITE_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060MES] */
+                            AND (TRIM(P_FROM_SITE) IS NULL
+                             OR A.FROM_SITE IN (SELECT COLUMN_VALUE
+@@ -686,6 +780,8 @@
+  */
+         V_ITEM_TAB              T_STR_TAB := T_STR_TAB();
++        V_STOCK_SITE_TAB        T_STR_TAB := T_STR_TAB();                       /* [E20261214-SSP0060MES] 재고가 있는 출하 사이트 */
+     BEGIN
+         V_ITEM_TAB := FN_SSP0060_ITEM_TAB(P_DIVISION_ID, P_ITEM_ID);
++        V_STOCK_SITE_TAB := FN_SSP0060_STOCK_SITE_TAB(P_DIVISION_ID, P_COMPANY_ID, P_FROM_SITE);
+ 
+         /* 더블클릭 - W/H Stock Detail */
+@@ -713,4 +809,5 @@
+                    AND A.COMPANY_ID = P_COMPANY_ID
+                    AND A.YYYYMMDD = P_PLAN_START_YYYYMMDD
++                   AND A.FROM_SITE IN (SELECT COLUMN_VALUE FROM TABLE(V_STOCK_SITE_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060MES] */
+ --                   AND A.ATTRIBUTE5 = P_ITEM_ID                                 /* jilee 0901 */
+ --                   AND A.ATTRIBUTE5 MEMBER OF V_ITEM_TAB  /* jilee 0901 */
+@@ -746,4 +843,5 @@
+                    AND A.COMPANY_ID = P_COMPANY_ID
+                    AND A.YYYYMMDD = P_PLAN_START_YYYYMMDD
++                   AND A.FROM_SITE IN (SELECT COLUMN_VALUE FROM TABLE(V_STOCK_SITE_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060MES] */
+                    AND (TRIM(P_FROM_SITE) IS NULL
+                     OR A.FROM_SITE IN (SELECT COLUMN_VALUE
+@@ -1999,6 +2097,9 @@
+         V_ESS_PLAN_SEQ          NUMBER;
+         V_ITEM_TAB              T_STR_TAB := T_STR_TAB();
++        V_STOCK_SITE_TAB        T_STR_TAB := T_STR_TAB();                       /* [E20261214-SSP0060MES] 재고가 있는 출하 사이트 */
++        V_ESS_OPGRP_TAB         T_STR_TAB := T_STR_TAB();                       /* [E20261214-SSP0060OPG] ESS(82) 생산계획 공정 그룹 */
+     BEGIN
+         V_ITEM_TAB := FN_SSP0060_ITEM_TAB(P_DIVISION_ID, P_ITEM_ID);
++        V_STOCK_SITE_TAB := FN_SSP0060_STOCK_SITE_TAB(P_DIVISION_ID, P_COMPANY_ID, P_FROM_SITE);
+ 
+         V_FROM_YYYYMMDD := TO_CHAR(TO_DATE(SUBSTR(REPLACE(P_FROM_YYYYMMDD, '-', ''), 1, 8), 'YYYYMMDD'), 'YYYYMMDD');
+@@ -2100,4 +2201,5 @@
+                                    AND COMPANY_ID = P_COMPANY_ID
+                                    AND YYYYMMDD = P_PLAN_START_YYYYMMDD
++                                   AND FROM_SITE IN (SELECT COLUMN_VALUE FROM TABLE(V_STOCK_SITE_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060MES] */
+                                    AND (TRIM(P_FROM_SITE) IS NULL
+                                     OR FROM_SITE IN (SELECT COLUMN_VALUE
+@@ -2281,4 +2383,5 @@
+                            AND COMPANY_ID = P_COMPANY_ID
+                            AND YYYYMMDD = P_PLAN_START_YYYYMMDD
++                           AND FROM_SITE IN (SELECT COLUMN_VALUE FROM TABLE(V_STOCK_SITE_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060MES] */
+                            AND (TRIM(P_FROM_SITE) IS NULL
+                             OR FROM_SITE IN (SELECT COLUMN_VALUE
+@@ -2722,4 +2825,5 @@
+                     V_ESS_PLAN_SEQ := NULL;
+             END;
++            V_ESS_OPGRP_TAB := FN_SSP0060_ESS_OPGRP_TAB(V_ESS_PLAN_START, V_ESS_PLAN_TYPE, V_ESS_PLAN_SEQ);
+ 
+             INSERT INTO GT_0060_ROWDATA
+@@ -2957,4 +3061,5 @@
+                        AND XA.PLAN_TYPE = V_ESS_PLAN_TYPE
+                        AND XA.SEQ = V_ESS_PLAN_SEQ
++                       AND XA.OPERATION_GROUP IN (SELECT COLUMN_VALUE FROM TABLE(V_ESS_OPGRP_TAB) WHERE ROWNUM <= 100)    /* [E20261214-SSP0060OPG] */
+                        AND XC.DIVISION_ID = XA.DIVISION_ID
+                        AND XC.SCM_SITE_ID = XA.SCM_SITE_ID

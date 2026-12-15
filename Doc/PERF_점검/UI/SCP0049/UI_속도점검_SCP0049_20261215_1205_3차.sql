@@ -1,0 +1,512 @@
+-- UI_속도점검_SCP0049_20261215_1205_3차 (3차 점검. 20번 V2 적용 뒤 사업부 81 10~40초, 40 20~25초 회신)
+-- ==============================================================================================================
+-- 목적 : SCP0049 메인 조회(PKG_SCP0049.P_GET_CAPA) 단계별 병목 확인
+--   [H1] 클라우드 PKG_SCP0049 상태, 이번 변경 표시 건수
+--   [H2] PKG 적용 뒤 화면 조회 기록. DB 호출 시간과 화면 전체 시간 비교
+--   [H3]~[H5] 사업부 81(A), 81(ALL), 40(ALL) 1회씩 실행. 프로시저 시간, 결과 읽기 시간, 문장별 소요(실행 전후 차이), 상위 3문장 실행계획, 임시 테이블 행 수
+-- 실행 : SQL Developer F5 또는 SQL*Plus @파일. 결과는 전부 DBMS_OUTPUT 으로 나옴(질의 결과 탭 없음)
+-- 결과 : 실행 폴더의 UI_SCP0049_20261215_1205_RESULT.log 파일 1개를 회신
+-- DB 변경 없음 : 프로시저 COMMIT 막기 + 사례마다 ROLLBACK. 임시 테이블 행은 세션 종료 때 사라짐
+-- 사례 조건 = 화면 로그 조건(기준일 20261213, 202612~202712, 월 단위, 라인·택트·수율 Y). 사업부, 묶음만 바꿈
+-- ==============================================================================================================
+SET DEFINE OFF
+SET ECHO OFF
+SET FEEDBACK ON
+SET TIMING ON
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 32767
+SET PAGESIZE 50000
+SET TAB OFF
+SET TRIMSPOOL ON
+SET SQLBLANKLINES ON
+SET AUTOCOMMIT OFF
+SET EXITCOMMIT OFF
+WHENEVER SQLERROR CONTINUE
+SPOOL UI_SCP0049_20261215_1205_RESULT.log APPEND
+PROMPT
+PROMPT ===== START UI_SCP0049_20261215_1205
+
+PROMPT
+PROMPT ===== [H0] 스키마 고정, COMMIT 막기, 행 단위 실행 통계 켬
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+ALTER SESSION DISABLE COMMIT IN PROCEDURE;
+ALTER SESSION SET STATISTICS_LEVEL = ALL;
+PROMPT ===== END [H0]
+
+PROMPT
+PROMPT ===== [H1] 클라우드 PKG_SCP0049 상태와 이번 변경 표시
+DECLARE
+    V_CNT NUMBER;
+BEGIN
+    FOR R IN (SELECT OBJECT_TYPE, STATUS, TO_CHAR(LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI:SS') AS LAST_DDL
+                FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' ORDER BY OBJECT_TYPE) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H1] ' || RPAD(R.OBJECT_TYPE, 14) || ' ' || R.STATUS || ' LAST_DDL = ' || R.LAST_DDL);
+    END LOOP;
+    SELECT COUNT(*) INTO V_CNT FROM ALL_SOURCE
+     WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SCP0049' AND TYPE = 'PACKAGE BODY' AND INSTR(TEXT, '[E20261215-SCP0049ITEMJOIN]') > 0;
+    DBMS_OUTPUT.PUT_LINE('[H1] 변경 표시 [E20261215-SCP0049ITEMJOIN] 건수 = ' || V_CNT || ' (3 기대)');
+EXCEPTION
+    WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[H1] 오류 ' || SQLERRM);
+END;
+/
+PROMPT ===== END [H1]
+
+PROMPT
+PROMPT ===== [H2] PKG 적용 뒤 화면 조회 기록(DB 호출 시간, 화면 전체 시간)
+-- SCM_COM_SQL_LOG 는 최근 300,000행 안에서만 찾음(LOG_SEQ 범위)
+DECLARE
+    V_DDL  DATE;
+    V_MAX  NUMBER;
+    V_N    NUMBER := 0;
+BEGIN
+    SELECT LAST_DDL_TIME INTO V_DDL FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' AND OBJECT_TYPE = 'PACKAGE BODY';
+    DBMS_OUTPUT.PUT_LINE('[H2] 기준 시각(PKG 본문 LAST_DDL) = ' || TO_CHAR(V_DDL, 'YYYY-MM-DD HH24:MI:SS'));
+    SELECT MAX(LOG_SEQ) INTO V_MAX FROM SCM_COM_SQL_LOG;
+    FOR R IN (SELECT L.LOG_SEQ, TO_CHAR(L.EXECUTE_TIME, 'MM-DD HH24:MI:SS') AS T, L.ELAPSED_MS, L.RESULT_COUNT, L.CREATED_BY
+                   , REGEXP_SUBSTR(DBMS_LOB.SUBSTR(L.SQL_TEXT, 400, 1), '''[^'']*''', 1, 2) AS P_FROM
+                   , REGEXP_SUBSTR(DBMS_LOB.SUBSTR(L.SQL_TEXT, 400, 1), '''[^'']*''', 1, 3) AS P_TO
+                   , REGEXP_SUBSTR(DBMS_LOB.SUBSTR(L.SQL_TEXT, 400, 1), '''[^'']*''', 1, 4) AS P_DIV
+                   , REGEXP_SUBSTR(DBMS_LOB.SUBSTR(L.SQL_TEXT, 400, 1), '''[^'']*''', 1, 5) AS P_GRP
+                   , REGEXP_SUBSTR(DBMS_LOB.SUBSTR(L.SQL_TEXT, 400, 1), '''[^'']*''', 1, 14) AS P_BUCKET
+                   , DBMS_LOB.SUBSTR(L.EXCEPTION, 120, 1) AS EXC
+                FROM SCM_COM_SQL_LOG L
+               WHERE L.LOG_SEQ > V_MAX - 300000
+                 AND L.SQL_ID = 'com.lgcns.nscm.callProc'
+                 AND L.EXECUTE_TIME >= CAST(V_DDL AS TIMESTAMP)
+                 AND DBMS_LOB.SUBSTR(L.SQL_TEXT, 200, 1) LIKE '%PKG\_SCP0049.P\_GET\_CAPA%' ESCAPE '\'
+               ORDER BY L.LOG_SEQ DESC
+               FETCH FIRST 40 ROWS ONLY) LOOP
+        V_N := V_N + 1;
+        DBMS_OUTPUT.PUT_LINE('[H2] SQL_LOG ' || R.LOG_SEQ || ' ' || R.T || ' DB_MS = ' || R.ELAPSED_MS || ' ROWS = ' || R.RESULT_COUNT
+                             || ' DIV = ' || R.P_DIV || ' GRP = ' || R.P_GRP || ' ' || R.P_FROM || '~' || R.P_TO || ' BUCKET = ' || R.P_BUCKET
+                             || ' USER = ' || R.CREATED_BY || CASE WHEN R.EXC IS NOT NULL THEN ' EXC = ' || R.EXC END);
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('[H2] SQL_LOG 건수 = ' || V_N);
+    V_N := 0;
+    FOR R IN (SELECT TO_CHAR(L.CREATION_DATE, 'MM-DD HH24:MI:SS') AS T, L.MNU_BTN_CD, L.SHT_NM, L.CREATED_BY
+                   , ROUND((CAST(L.TRNM_END_DTM AS DATE) - CAST(L.TRNM_ST_DTM AS DATE)) * 86400, 1) AS TOTAL_SEC
+                   , ROUND((CAST(L.DB_TRNM_END_DTM AS DATE) - CAST(L.DB_TRNM_ST_DTM AS DATE)) * 86400, 1) AS DB_SEC
+                   , SUBSTR(TRIM(L.EXCT_MSG_CTN), 1, 120) AS EXC
+                FROM SCM_COM_SYS_LOG L
+               WHERE L.MNU_ID = 'SCP0049'
+                 AND L.CREATION_DATE >= V_DDL
+               ORDER BY L.CREATION_DATE DESC
+               FETCH FIRST 40 ROWS ONLY) LOOP
+        V_N := V_N + 1;
+        DBMS_OUTPUT.PUT_LINE('[H2] SYS_LOG ' || R.T || ' BTN = ' || R.MNU_BTN_CD || ' SHEET = ' || R.SHT_NM
+                             || ' TOTAL_SEC = ' || R.TOTAL_SEC || ' DB_SEC = ' || R.DB_SEC || ' USER = ' || R.CREATED_BY
+                             || CASE WHEN R.EXC IS NOT NULL THEN ' EXC = ' || R.EXC END);
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('[H2] SYS_LOG 건수 = ' || V_N);
+EXCEPTION
+    WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[H2] 오류 ' || SQLERRM);
+END;
+/
+PROMPT ===== END [H2]
+
+PROMPT
+PROMPT ===== [H3] 사업부 81 묶음 A 1회 실행: 단계 시간, 문장별 소요, 상위 3문장 실행계획
+DECLARE
+    TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(40);
+    B_ELA  T_NUM; B_EXE T_NUM; B_GET T_NUM; B_ROW T_NUM;
+    TYPE T_REC IS RECORD (K VARCHAR2(40), SQL_ID VARCHAR2(13), CHILD NUMBER, LINE NUMBER, D_ELA NUMBER, D_EXE NUMBER, D_GET NUMBER, D_ROW NUMBER, TXT VARCHAR2(100));
+    TYPE T_TAB IS TABLE OF T_REC INDEX BY PLS_INTEGER;
+    V_T      T_TAB;
+    V_TMP    T_REC;
+    V_OID    NUMBER;
+    V_24     SYS_REFCURSOR;
+    V_25     SYS_REFCURSOR;
+    V_26     SYS_REFCURSOR;
+    V_27     SYS_REFCURSOR;
+    V_CUR    INTEGER;
+    V_COLS   INTEGER;
+    V_DESC   DBMS_SQL.DESC_TAB2;
+    V_ROWS   NUMBER;
+    V_CNT    NUMBER;
+    V_T0     NUMBER;
+    V_T1     NUMBER;
+    V_T2     NUMBER;
+    V_N      PLS_INTEGER := 0;
+    TYPE T_NAMES IS TABLE OF VARCHAR2(30);
+    V_GT     T_NAMES := T_NAMES('GT_SCP0049_ALL', 'GT_SCP0049_STD', 'GT_SCP0049_STD_ITEM_TACT', 'GT_SCP0049_STD_ITEM_YIELD', 'GT_SCP0049_LOOKUP');
+    CURSOR C_SQL IS
+        SELECT S.SQL_ID || ':' || S.CHILD_NUMBER AS K, S.SQL_ID, S.CHILD_NUMBER, S.PROGRAM_LINE#, S.ELAPSED_TIME, S.EXECUTIONS, S.BUFFER_GETS, S.ROWS_PROCESSED
+             , SUBSTR(REPLACE(REPLACE(S.SQL_TEXT, CHR(10), ' '), CHR(13), ' '), 1, 100) AS TXT
+          FROM V$SQL S
+         WHERE S.PARSING_SCHEMA_NAME = 'SCM_MGR'
+           AND (S.PROGRAM_ID = V_OID OR S.SQL_TEXT LIKE '%GT\_SCP0049%' ESCAPE '\')
+           AND S.SQL_TEXT NOT LIKE '%V$SQL%'
+           AND S.SQL_TEXT NOT LIKE 'DECLARE%';
+BEGIN
+    SELECT OBJECT_ID INTO V_OID FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' AND OBJECT_TYPE = 'PACKAGE BODY';
+    FOR S IN C_SQL LOOP
+        B_ELA(S.K) := S.ELAPSED_TIME; B_EXE(S.K) := S.EXECUTIONS; B_GET(S.K) := S.BUFFER_GETS; B_ROW(S.K) := S.ROWS_PROCESSED;
+    END LOOP;
+    V_T0 := DBMS_UTILITY.GET_TIME;
+    PKG_SCP0049.P_GET_CAPA(
+        P_TODAY_YYYYMMDD => '20261213'
+      , P_FROM_YYYYMM => '202612'
+      , P_TO_YYYYMM => '202712'
+      , P_DIVISION_ID => '81'
+      , P_GROUP => 'A'
+      , P_PLANT_ID => 'ALL'
+      , P_FACTORY_ID => 'ALL'
+      , P_VERSION_ID => 'Current'
+      , P_LINE_ID => 'ALL'
+      , P_OPERATION_ID => 'ALL'
+      , P_MODEL_ID => 'ALL'
+      , P_ITEM_ID => 'ALL'
+      , P_NICK_NAME => 'ALL'
+      , P_BUCKET => 'M'
+      , P_CHECK_LOSS => 'N'
+      , P_CHECK_LINE => 'Y'
+      , P_CHECK_TACT => 'Y'
+      , P_CHECK_YIELD => 'Y'
+      , P_CHECK_EMPTY => 'N'
+      , P_USER_ID => NULL
+      , P_USER_AUTH => 'ADMIN'
+      , P_SEARCH_TYPE => 'CAPA'
+      , P_DEBUG_MODE => 'F'
+      , O_RC => V_24
+      , O_RC2 => V_25
+      , O_RC3 => V_26
+      , O_RESULT_CURSOR => V_27
+    );
+    V_T1 := DBMS_UTILITY.GET_TIME;
+    V_ROWS := 0;
+    V_CUR := DBMS_SQL.TO_CURSOR_NUMBER(V_24);
+    DBMS_SQL.DESCRIBE_COLUMNS2(V_CUR, V_COLS, V_DESC);
+    WHILE DBMS_SQL.FETCH_ROWS(V_CUR) > 0 LOOP
+        V_ROWS := V_ROWS + 1;
+    END LOOP;
+    DBMS_SQL.CLOSE_CURSOR(V_CUR);
+    V_T2 := DBMS_UTILITY.GET_TIME;
+    BEGIN CLOSE V_25; EXCEPTION WHEN OTHERS THEN NULL; END;
+    BEGIN CLOSE V_26; EXCEPTION WHEN OTHERS THEN NULL; END;
+    BEGIN CLOSE V_27; EXCEPTION WHEN OTHERS THEN NULL; END;
+    DBMS_OUTPUT.PUT_LINE('[H3] 사업부 81 묶음 A O_RC ROWS = ' || V_ROWS || ' , COLS = ' || V_COLS);
+    DBMS_OUTPUT.PUT_LINE('[H3] PROC_SEC  = ' || TO_CHAR((V_T1 - V_T0) / 100, 'FM9999990.00'));
+    DBMS_OUTPUT.PUT_LINE('[H3] FETCH_SEC = ' || TO_CHAR((V_T2 - V_T1) / 100, 'FM9999990.00'));
+    FOR I IN 1 .. V_GT.COUNT LOOP
+        EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || V_GT(I) INTO V_CNT;
+        DBMS_OUTPUT.PUT_LINE('[H3] ' || RPAD(V_GT(I), 28) || ' ROWS = ' || V_CNT);
+    END LOOP;
+    FOR S IN C_SQL LOOP
+        V_TMP.D_ELA := S.ELAPSED_TIME - CASE WHEN B_ELA.EXISTS(S.K) THEN B_ELA(S.K) ELSE 0 END;
+        V_TMP.D_EXE := S.EXECUTIONS   - CASE WHEN B_EXE.EXISTS(S.K) THEN B_EXE(S.K) ELSE 0 END;
+        IF V_TMP.D_EXE > 0 OR V_TMP.D_ELA > 0 THEN
+            V_N := V_N + 1;
+            V_TMP.K := S.K; V_TMP.SQL_ID := S.SQL_ID; V_TMP.CHILD := S.CHILD_NUMBER; V_TMP.LINE := S.PROGRAM_LINE#;
+            V_TMP.D_GET := S.BUFFER_GETS - CASE WHEN B_GET.EXISTS(S.K) THEN B_GET(S.K) ELSE 0 END;
+            V_TMP.D_ROW := S.ROWS_PROCESSED - CASE WHEN B_ROW.EXISTS(S.K) THEN B_ROW(S.K) ELSE 0 END;
+            V_TMP.TXT := S.TXT;
+            V_T(V_N) := V_TMP;
+        END IF;
+    END LOOP;
+    /* 소요 큰 순 정렬 */
+    FOR I IN 1 .. V_N LOOP
+        FOR J IN I + 1 .. V_N LOOP
+            IF V_T(J).D_ELA > V_T(I).D_ELA THEN V_TMP := V_T(I); V_T(I) := V_T(J); V_T(J) := V_TMP; END IF;
+        END LOOP;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('[H3] 이번 실행 문장 수 = ' || V_N || ' (소요 큰 순 상위 25)');
+    DBMS_OUTPUT.PUT_LINE('[H3] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 읽은블록 | 처리행 | 문장 앞부분');
+    FOR I IN 1 .. LEAST(V_N, 25) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H3] ' || LPAD(I, 2) || ' | ' || LPAD(NVL(TO_CHAR(V_T(I).LINE), '-'), 6) || ' | ' || RPAD(V_T(I).K, 16)
+                             || ' | ' || LPAD(V_T(I).D_EXE, 5) || ' | ' || LPAD(TO_CHAR(V_T(I).D_ELA / 1000000, 'FM99990.00'), 8)
+                             || ' | ' || LPAD(V_T(I).D_GET, 10) || ' | ' || LPAD(V_T(I).D_ROW, 8) || ' | ' || V_T(I).TXT);
+    END LOOP;
+    FOR I IN 1 .. LEAST(V_N, 3) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H3] ===== 실행계획 ' || I || '위 ' || V_T(I).K || ' PKG줄 ' || V_T(I).LINE);
+        BEGIN
+            FOR P IN (SELECT PLAN_TABLE_OUTPUT AS T FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(V_T(I).SQL_ID, V_T(I).CHILD, 'ALLSTATS LAST +COST -NOTE'))) LOOP
+                DBMS_OUTPUT.PUT_LINE('[H3] ' || P.T);
+            END LOOP;
+        EXCEPTION
+            WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[H3] 실행계획 오류 ' || SQLERRM);
+        END;
+    END LOOP;
+    ROLLBACK;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('[H3] 오류 ' || SQLERRM);
+        DBMS_OUTPUT.PUT_LINE(DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);
+        ROLLBACK;
+END;
+/
+PROMPT ===== END [H3]
+
+PROMPT
+PROMPT ===== [H4] 사업부 81 묶음 ALL 1회 실행: 단계 시간, 문장별 소요, 상위 3문장 실행계획
+DECLARE
+    TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(40);
+    B_ELA  T_NUM; B_EXE T_NUM; B_GET T_NUM; B_ROW T_NUM;
+    TYPE T_REC IS RECORD (K VARCHAR2(40), SQL_ID VARCHAR2(13), CHILD NUMBER, LINE NUMBER, D_ELA NUMBER, D_EXE NUMBER, D_GET NUMBER, D_ROW NUMBER, TXT VARCHAR2(100));
+    TYPE T_TAB IS TABLE OF T_REC INDEX BY PLS_INTEGER;
+    V_T      T_TAB;
+    V_TMP    T_REC;
+    V_OID    NUMBER;
+    V_24     SYS_REFCURSOR;
+    V_25     SYS_REFCURSOR;
+    V_26     SYS_REFCURSOR;
+    V_27     SYS_REFCURSOR;
+    V_CUR    INTEGER;
+    V_COLS   INTEGER;
+    V_DESC   DBMS_SQL.DESC_TAB2;
+    V_ROWS   NUMBER;
+    V_CNT    NUMBER;
+    V_T0     NUMBER;
+    V_T1     NUMBER;
+    V_T2     NUMBER;
+    V_N      PLS_INTEGER := 0;
+    TYPE T_NAMES IS TABLE OF VARCHAR2(30);
+    V_GT     T_NAMES := T_NAMES('GT_SCP0049_ALL', 'GT_SCP0049_STD', 'GT_SCP0049_STD_ITEM_TACT', 'GT_SCP0049_STD_ITEM_YIELD', 'GT_SCP0049_LOOKUP');
+    CURSOR C_SQL IS
+        SELECT S.SQL_ID || ':' || S.CHILD_NUMBER AS K, S.SQL_ID, S.CHILD_NUMBER, S.PROGRAM_LINE#, S.ELAPSED_TIME, S.EXECUTIONS, S.BUFFER_GETS, S.ROWS_PROCESSED
+             , SUBSTR(REPLACE(REPLACE(S.SQL_TEXT, CHR(10), ' '), CHR(13), ' '), 1, 100) AS TXT
+          FROM V$SQL S
+         WHERE S.PARSING_SCHEMA_NAME = 'SCM_MGR'
+           AND (S.PROGRAM_ID = V_OID OR S.SQL_TEXT LIKE '%GT\_SCP0049%' ESCAPE '\')
+           AND S.SQL_TEXT NOT LIKE '%V$SQL%'
+           AND S.SQL_TEXT NOT LIKE 'DECLARE%';
+BEGIN
+    SELECT OBJECT_ID INTO V_OID FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' AND OBJECT_TYPE = 'PACKAGE BODY';
+    FOR S IN C_SQL LOOP
+        B_ELA(S.K) := S.ELAPSED_TIME; B_EXE(S.K) := S.EXECUTIONS; B_GET(S.K) := S.BUFFER_GETS; B_ROW(S.K) := S.ROWS_PROCESSED;
+    END LOOP;
+    V_T0 := DBMS_UTILITY.GET_TIME;
+    PKG_SCP0049.P_GET_CAPA(
+        P_TODAY_YYYYMMDD => '20261213'
+      , P_FROM_YYYYMM => '202612'
+      , P_TO_YYYYMM => '202712'
+      , P_DIVISION_ID => '81'
+      , P_GROUP => 'ALL'
+      , P_PLANT_ID => 'ALL'
+      , P_FACTORY_ID => 'ALL'
+      , P_VERSION_ID => 'Current'
+      , P_LINE_ID => 'ALL'
+      , P_OPERATION_ID => 'ALL'
+      , P_MODEL_ID => 'ALL'
+      , P_ITEM_ID => 'ALL'
+      , P_NICK_NAME => 'ALL'
+      , P_BUCKET => 'M'
+      , P_CHECK_LOSS => 'N'
+      , P_CHECK_LINE => 'Y'
+      , P_CHECK_TACT => 'Y'
+      , P_CHECK_YIELD => 'Y'
+      , P_CHECK_EMPTY => 'N'
+      , P_USER_ID => NULL
+      , P_USER_AUTH => 'ADMIN'
+      , P_SEARCH_TYPE => 'CAPA'
+      , P_DEBUG_MODE => 'F'
+      , O_RC => V_24
+      , O_RC2 => V_25
+      , O_RC3 => V_26
+      , O_RESULT_CURSOR => V_27
+    );
+    V_T1 := DBMS_UTILITY.GET_TIME;
+    V_ROWS := 0;
+    V_CUR := DBMS_SQL.TO_CURSOR_NUMBER(V_24);
+    DBMS_SQL.DESCRIBE_COLUMNS2(V_CUR, V_COLS, V_DESC);
+    WHILE DBMS_SQL.FETCH_ROWS(V_CUR) > 0 LOOP
+        V_ROWS := V_ROWS + 1;
+    END LOOP;
+    DBMS_SQL.CLOSE_CURSOR(V_CUR);
+    V_T2 := DBMS_UTILITY.GET_TIME;
+    BEGIN CLOSE V_25; EXCEPTION WHEN OTHERS THEN NULL; END;
+    BEGIN CLOSE V_26; EXCEPTION WHEN OTHERS THEN NULL; END;
+    BEGIN CLOSE V_27; EXCEPTION WHEN OTHERS THEN NULL; END;
+    DBMS_OUTPUT.PUT_LINE('[H4] 사업부 81 묶음 ALL O_RC ROWS = ' || V_ROWS || ' , COLS = ' || V_COLS);
+    DBMS_OUTPUT.PUT_LINE('[H4] PROC_SEC  = ' || TO_CHAR((V_T1 - V_T0) / 100, 'FM9999990.00'));
+    DBMS_OUTPUT.PUT_LINE('[H4] FETCH_SEC = ' || TO_CHAR((V_T2 - V_T1) / 100, 'FM9999990.00'));
+    FOR I IN 1 .. V_GT.COUNT LOOP
+        EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || V_GT(I) INTO V_CNT;
+        DBMS_OUTPUT.PUT_LINE('[H4] ' || RPAD(V_GT(I), 28) || ' ROWS = ' || V_CNT);
+    END LOOP;
+    FOR S IN C_SQL LOOP
+        V_TMP.D_ELA := S.ELAPSED_TIME - CASE WHEN B_ELA.EXISTS(S.K) THEN B_ELA(S.K) ELSE 0 END;
+        V_TMP.D_EXE := S.EXECUTIONS   - CASE WHEN B_EXE.EXISTS(S.K) THEN B_EXE(S.K) ELSE 0 END;
+        IF V_TMP.D_EXE > 0 OR V_TMP.D_ELA > 0 THEN
+            V_N := V_N + 1;
+            V_TMP.K := S.K; V_TMP.SQL_ID := S.SQL_ID; V_TMP.CHILD := S.CHILD_NUMBER; V_TMP.LINE := S.PROGRAM_LINE#;
+            V_TMP.D_GET := S.BUFFER_GETS - CASE WHEN B_GET.EXISTS(S.K) THEN B_GET(S.K) ELSE 0 END;
+            V_TMP.D_ROW := S.ROWS_PROCESSED - CASE WHEN B_ROW.EXISTS(S.K) THEN B_ROW(S.K) ELSE 0 END;
+            V_TMP.TXT := S.TXT;
+            V_T(V_N) := V_TMP;
+        END IF;
+    END LOOP;
+    /* 소요 큰 순 정렬 */
+    FOR I IN 1 .. V_N LOOP
+        FOR J IN I + 1 .. V_N LOOP
+            IF V_T(J).D_ELA > V_T(I).D_ELA THEN V_TMP := V_T(I); V_T(I) := V_T(J); V_T(J) := V_TMP; END IF;
+        END LOOP;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('[H4] 이번 실행 문장 수 = ' || V_N || ' (소요 큰 순 상위 25)');
+    DBMS_OUTPUT.PUT_LINE('[H4] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 읽은블록 | 처리행 | 문장 앞부분');
+    FOR I IN 1 .. LEAST(V_N, 25) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H4] ' || LPAD(I, 2) || ' | ' || LPAD(NVL(TO_CHAR(V_T(I).LINE), '-'), 6) || ' | ' || RPAD(V_T(I).K, 16)
+                             || ' | ' || LPAD(V_T(I).D_EXE, 5) || ' | ' || LPAD(TO_CHAR(V_T(I).D_ELA / 1000000, 'FM99990.00'), 8)
+                             || ' | ' || LPAD(V_T(I).D_GET, 10) || ' | ' || LPAD(V_T(I).D_ROW, 8) || ' | ' || V_T(I).TXT);
+    END LOOP;
+    FOR I IN 1 .. LEAST(V_N, 3) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H4] ===== 실행계획 ' || I || '위 ' || V_T(I).K || ' PKG줄 ' || V_T(I).LINE);
+        BEGIN
+            FOR P IN (SELECT PLAN_TABLE_OUTPUT AS T FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(V_T(I).SQL_ID, V_T(I).CHILD, 'ALLSTATS LAST +COST -NOTE'))) LOOP
+                DBMS_OUTPUT.PUT_LINE('[H4] ' || P.T);
+            END LOOP;
+        EXCEPTION
+            WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[H4] 실행계획 오류 ' || SQLERRM);
+        END;
+    END LOOP;
+    ROLLBACK;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('[H4] 오류 ' || SQLERRM);
+        DBMS_OUTPUT.PUT_LINE(DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);
+        ROLLBACK;
+END;
+/
+PROMPT ===== END [H4]
+
+PROMPT
+PROMPT ===== [H5] 사업부 40 묶음 ALL 1회 실행: 단계 시간, 문장별 소요, 상위 3문장 실행계획
+DECLARE
+    TYPE T_NUM IS TABLE OF NUMBER INDEX BY VARCHAR2(40);
+    B_ELA  T_NUM; B_EXE T_NUM; B_GET T_NUM; B_ROW T_NUM;
+    TYPE T_REC IS RECORD (K VARCHAR2(40), SQL_ID VARCHAR2(13), CHILD NUMBER, LINE NUMBER, D_ELA NUMBER, D_EXE NUMBER, D_GET NUMBER, D_ROW NUMBER, TXT VARCHAR2(100));
+    TYPE T_TAB IS TABLE OF T_REC INDEX BY PLS_INTEGER;
+    V_T      T_TAB;
+    V_TMP    T_REC;
+    V_OID    NUMBER;
+    V_24     SYS_REFCURSOR;
+    V_25     SYS_REFCURSOR;
+    V_26     SYS_REFCURSOR;
+    V_27     SYS_REFCURSOR;
+    V_CUR    INTEGER;
+    V_COLS   INTEGER;
+    V_DESC   DBMS_SQL.DESC_TAB2;
+    V_ROWS   NUMBER;
+    V_CNT    NUMBER;
+    V_T0     NUMBER;
+    V_T1     NUMBER;
+    V_T2     NUMBER;
+    V_N      PLS_INTEGER := 0;
+    TYPE T_NAMES IS TABLE OF VARCHAR2(30);
+    V_GT     T_NAMES := T_NAMES('GT_SCP0049_ALL', 'GT_SCP0049_STD', 'GT_SCP0049_STD_ITEM_TACT', 'GT_SCP0049_STD_ITEM_YIELD', 'GT_SCP0049_LOOKUP');
+    CURSOR C_SQL IS
+        SELECT S.SQL_ID || ':' || S.CHILD_NUMBER AS K, S.SQL_ID, S.CHILD_NUMBER, S.PROGRAM_LINE#, S.ELAPSED_TIME, S.EXECUTIONS, S.BUFFER_GETS, S.ROWS_PROCESSED
+             , SUBSTR(REPLACE(REPLACE(S.SQL_TEXT, CHR(10), ' '), CHR(13), ' '), 1, 100) AS TXT
+          FROM V$SQL S
+         WHERE S.PARSING_SCHEMA_NAME = 'SCM_MGR'
+           AND (S.PROGRAM_ID = V_OID OR S.SQL_TEXT LIKE '%GT\_SCP0049%' ESCAPE '\')
+           AND S.SQL_TEXT NOT LIKE '%V$SQL%'
+           AND S.SQL_TEXT NOT LIKE 'DECLARE%';
+BEGIN
+    SELECT OBJECT_ID INTO V_OID FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = 'PKG_SCP0049' AND OBJECT_TYPE = 'PACKAGE BODY';
+    FOR S IN C_SQL LOOP
+        B_ELA(S.K) := S.ELAPSED_TIME; B_EXE(S.K) := S.EXECUTIONS; B_GET(S.K) := S.BUFFER_GETS; B_ROW(S.K) := S.ROWS_PROCESSED;
+    END LOOP;
+    V_T0 := DBMS_UTILITY.GET_TIME;
+    PKG_SCP0049.P_GET_CAPA(
+        P_TODAY_YYYYMMDD => '20261213'
+      , P_FROM_YYYYMM => '202612'
+      , P_TO_YYYYMM => '202712'
+      , P_DIVISION_ID => '40'
+      , P_GROUP => 'ALL'
+      , P_PLANT_ID => 'ALL'
+      , P_FACTORY_ID => 'ALL'
+      , P_VERSION_ID => 'Current'
+      , P_LINE_ID => 'ALL'
+      , P_OPERATION_ID => 'ALL'
+      , P_MODEL_ID => 'ALL'
+      , P_ITEM_ID => 'ALL'
+      , P_NICK_NAME => 'ALL'
+      , P_BUCKET => 'M'
+      , P_CHECK_LOSS => 'N'
+      , P_CHECK_LINE => 'Y'
+      , P_CHECK_TACT => 'Y'
+      , P_CHECK_YIELD => 'Y'
+      , P_CHECK_EMPTY => 'N'
+      , P_USER_ID => NULL
+      , P_USER_AUTH => 'ADMIN'
+      , P_SEARCH_TYPE => 'CAPA'
+      , P_DEBUG_MODE => 'F'
+      , O_RC => V_24
+      , O_RC2 => V_25
+      , O_RC3 => V_26
+      , O_RESULT_CURSOR => V_27
+    );
+    V_T1 := DBMS_UTILITY.GET_TIME;
+    V_ROWS := 0;
+    V_CUR := DBMS_SQL.TO_CURSOR_NUMBER(V_24);
+    DBMS_SQL.DESCRIBE_COLUMNS2(V_CUR, V_COLS, V_DESC);
+    WHILE DBMS_SQL.FETCH_ROWS(V_CUR) > 0 LOOP
+        V_ROWS := V_ROWS + 1;
+    END LOOP;
+    DBMS_SQL.CLOSE_CURSOR(V_CUR);
+    V_T2 := DBMS_UTILITY.GET_TIME;
+    BEGIN CLOSE V_25; EXCEPTION WHEN OTHERS THEN NULL; END;
+    BEGIN CLOSE V_26; EXCEPTION WHEN OTHERS THEN NULL; END;
+    BEGIN CLOSE V_27; EXCEPTION WHEN OTHERS THEN NULL; END;
+    DBMS_OUTPUT.PUT_LINE('[H5] 사업부 40 묶음 ALL O_RC ROWS = ' || V_ROWS || ' , COLS = ' || V_COLS);
+    DBMS_OUTPUT.PUT_LINE('[H5] PROC_SEC  = ' || TO_CHAR((V_T1 - V_T0) / 100, 'FM9999990.00'));
+    DBMS_OUTPUT.PUT_LINE('[H5] FETCH_SEC = ' || TO_CHAR((V_T2 - V_T1) / 100, 'FM9999990.00'));
+    FOR I IN 1 .. V_GT.COUNT LOOP
+        EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || V_GT(I) INTO V_CNT;
+        DBMS_OUTPUT.PUT_LINE('[H5] ' || RPAD(V_GT(I), 28) || ' ROWS = ' || V_CNT);
+    END LOOP;
+    FOR S IN C_SQL LOOP
+        V_TMP.D_ELA := S.ELAPSED_TIME - CASE WHEN B_ELA.EXISTS(S.K) THEN B_ELA(S.K) ELSE 0 END;
+        V_TMP.D_EXE := S.EXECUTIONS   - CASE WHEN B_EXE.EXISTS(S.K) THEN B_EXE(S.K) ELSE 0 END;
+        IF V_TMP.D_EXE > 0 OR V_TMP.D_ELA > 0 THEN
+            V_N := V_N + 1;
+            V_TMP.K := S.K; V_TMP.SQL_ID := S.SQL_ID; V_TMP.CHILD := S.CHILD_NUMBER; V_TMP.LINE := S.PROGRAM_LINE#;
+            V_TMP.D_GET := S.BUFFER_GETS - CASE WHEN B_GET.EXISTS(S.K) THEN B_GET(S.K) ELSE 0 END;
+            V_TMP.D_ROW := S.ROWS_PROCESSED - CASE WHEN B_ROW.EXISTS(S.K) THEN B_ROW(S.K) ELSE 0 END;
+            V_TMP.TXT := S.TXT;
+            V_T(V_N) := V_TMP;
+        END IF;
+    END LOOP;
+    /* 소요 큰 순 정렬 */
+    FOR I IN 1 .. V_N LOOP
+        FOR J IN I + 1 .. V_N LOOP
+            IF V_T(J).D_ELA > V_T(I).D_ELA THEN V_TMP := V_T(I); V_T(I) := V_T(J); V_T(J) := V_TMP; END IF;
+        END LOOP;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('[H5] 이번 실행 문장 수 = ' || V_N || ' (소요 큰 순 상위 25)');
+    DBMS_OUTPUT.PUT_LINE('[H5] 순위 | PKG줄 | SQL_ID:CHILD | 실행 | 소요초 | 읽은블록 | 처리행 | 문장 앞부분');
+    FOR I IN 1 .. LEAST(V_N, 25) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H5] ' || LPAD(I, 2) || ' | ' || LPAD(NVL(TO_CHAR(V_T(I).LINE), '-'), 6) || ' | ' || RPAD(V_T(I).K, 16)
+                             || ' | ' || LPAD(V_T(I).D_EXE, 5) || ' | ' || LPAD(TO_CHAR(V_T(I).D_ELA / 1000000, 'FM99990.00'), 8)
+                             || ' | ' || LPAD(V_T(I).D_GET, 10) || ' | ' || LPAD(V_T(I).D_ROW, 8) || ' | ' || V_T(I).TXT);
+    END LOOP;
+    FOR I IN 1 .. LEAST(V_N, 3) LOOP
+        DBMS_OUTPUT.PUT_LINE('[H5] ===== 실행계획 ' || I || '위 ' || V_T(I).K || ' PKG줄 ' || V_T(I).LINE);
+        BEGIN
+            FOR P IN (SELECT PLAN_TABLE_OUTPUT AS T FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(V_T(I).SQL_ID, V_T(I).CHILD, 'ALLSTATS LAST +COST -NOTE'))) LOOP
+                DBMS_OUTPUT.PUT_LINE('[H5] ' || P.T);
+            END LOOP;
+        EXCEPTION
+            WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('[H5] 실행계획 오류 ' || SQLERRM);
+        END;
+    END LOOP;
+    ROLLBACK;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('[H5] 오류 ' || SQLERRM);
+        DBMS_OUTPUT.PUT_LINE(DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);
+        ROLLBACK;
+END;
+/
+PROMPT ===== END [H5]
+
+PROMPT
+PROMPT ===== [H9] 되돌림, COMMIT 막기 해제, 실행 통계 원래대로
+ROLLBACK;
+ALTER SESSION ENABLE COMMIT IN PROCEDURE;
+ALTER SESSION SET STATISTICS_LEVEL = TYPICAL;
+PROMPT ===== END [H9]
+
+PROMPT
+PROMPT ===== END UI_SCP0049_20261215_1205
+SPOOL OFF

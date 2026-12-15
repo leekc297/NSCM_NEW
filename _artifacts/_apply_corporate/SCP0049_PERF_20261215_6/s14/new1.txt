@@ -1,0 +1,13 @@
+            SELECT /*+ LEADING(I YE) USE_HASH(YE) FULL(YE) */ YE.DIVISION_ID  /* [E20261215-SCP0049LOC3] 수율 원본 해시 표를 기준 품목 쪽으로 만듦 */
+                 , YE.COMPANY_ID
+                 , YE.SITE_ID
+                 , YE.PLANT_ID
+                 , YE.FACTORY_ID
+                 , YE.LINE_ID
+                 , '-'                                     /* ELECTRODE_TYPE */   --I.ELECTRODE_TYPE
+                 , YE.OPERATION_ID
+                 , 'LA003'                                 /* LOSS_CODE */
+                 , YE.ITEM_ID
+                 , 0                                       /* LANE_QTY */
+                 , NULL                                    /* YYYYMMDD */
+                 , YE.MONTH                                /* YYYYMM */

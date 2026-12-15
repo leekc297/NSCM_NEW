@@ -372,9 +372,16 @@ export const ConstraintMgmt = ({ tabId, title }: PageProps<MENU_ID>) => {
     // 필수검증은 동적 라벨이 얹힌 detailColumns 로 한다 — 정적 메타를 넘기면 SEGMENT1~9 가
     // inputTpCd='O' + 라벨 `*` 없음이라 필수검증이 통째로 무발동된다.
     saveWithValidation(rows.map(sanitizeDetailRow), detailColumns, payload => {
-      // 모집단은 하단 그리드에 실린 전 행(detailRows). sanitizeDetailRow 가 만든 복사본도
-      // 11키 값은 원본과 같아 키 카운트 비교가 그대로 성립한다(saveMaster 주석 참조).
-      if (findDuplicateRow(payload, detailRows)) return alertDuplicate();
+      // 중복 비교 모집단은 **라이브 그리드 소스**(collectionView.sourceCollection)다. detailRows 는
+      // 조회결과(detailData.o_rc) 파생 memo 라 GridAction.addRow 가 splice 한 신규행을 담지 못하고
+      // (handleSave 주석 — 응답 데이터로 읽으면 신규행이 빠진다) planGroup 필터까지 타므로, 그걸
+      // 모집단으로 쓰면 신규행(기존행과 동일 키)·신규끼리 동일 키가 count<2 로 빠져 중복이 검증 없이
+      // 저장됐다(사용자 신고 2026-12-10). targets(payload)와 같은 소스에서 읽어야 findDuplicateRow 의
+      // 전제(targets ⊆ population)가 성립한다. 삭제(D)행은 AS-IS removeRow 처럼 시트에서 빠지므로 제외.
+      const detailLiveRows = (
+        detailGridRef.current?.collectionView?.sourceCollection ?? []
+      ).filter(r => r.CRUD_TYPE !== 'D');
+      if (findDuplicateRow(payload, detailLiveRows)) return alertDuplicate();
       // SP 가 비정수·범위밖 DISPLAY_SEQ 에 ORA-20002 를 던진다 — 원문 노출 전에 FE 가 막는다.
       if (payload.some(row => !isValidDisplaySeq(row.DISPLAY_SEQ))) {
         void setAlert({

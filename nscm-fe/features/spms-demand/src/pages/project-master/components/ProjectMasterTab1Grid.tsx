@@ -1,4 +1,8 @@
-import type { FlexGrid as FlexGridType, FormatItemEventArgs } from '@mescius/wijmo.grid';
+import type {
+  FlexGrid as FlexGridType,
+  FormatItemEventArgs,
+  CellRangeEventArgs,
+} from '@mescius/wijmo.grid';
 import { CellType } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import {
@@ -18,11 +22,25 @@ import { Button } from '@shared/lges';
 
 import { colorTypeColumnOf, TagLayer, type TagLayerHandle } from '../../../components/tag-layer';
 import { attachComboCascadeAutoFill } from '../../../lib/comboCascadeAutoFill';
-import { DataGrid, keepDivisionCodeDisplay, keepServerComboOrder } from '../../../lib/grid';
-import { MODAL_ATTR, REG_ACTION_ATTR, TAG_ATTR, TAG_SOURCE } from '../project-master.constants';
+import {
+  DataGrid,
+  keepDateFilterDisplay,
+  keepDivisionCodeDisplay,
+  keepServerComboOrder,
+  requireComboParent,
+  useCellButtonPress,
+} from '../../../lib/grid';
+import {
+  MODAL_ATTR,
+  REG_ACTION_ATTR,
+  TAG_ATTR,
+  TAG_SOURCE,
+  MOD_CELL_COLOR,
+  MODE_TYPE_YN,
+} from '../project-master.constants';
 import type { Tab1Row } from '../project-master.types';
 import styles from '../ProjectMaster.module.scss';
-import { isCellEditableTab1, isModRow } from '../utils/project-master.editLock';
+import { isCellEditableTab1 } from '../utils/project-master.editLock';
 import { toDisplayDate } from '../utils/project-master.validate';
 import { toText } from '../utils/project-master.value';
 
@@ -78,6 +96,8 @@ export const ProjectMasterTab1Grid = ({
   const tagLayerRef = useRef<TagLayerHandle>(null);
   const actionPortalsRef = useRef<Map<string, HTMLDivElement>>(new Map());
   const [, setPortalTick] = useState(0);
+  // 행 버튼은 onClick 대신 pointer 핸들러 — 첫 클릭 유실 방지 (lib/grid useCellButtonPress 주석)
+  const actionPressHandlers = useCellButtonPress();
 
   // ⭐ wijmo react 는 initialized 를 setTimeout 으로 비동기 호출한다 — 컬럼 메타 도착으로 key 가
   //   바뀌어 그리드가 재생성된 렌더에서는 gridRef.current 가 아직 비어 있다(구 DataGrid cleanup 이
@@ -96,12 +116,21 @@ export const ProjectMasterTab1Grid = ({
   colMetaRef.current = new Map(visibleColumns.map(c => [c.colNm, c]));
 
   const [gridControl, setGridControl] = useState<FlexGridType<Tab1Row> | null>(null);
-  const handleGridInitialized = useCallback((grid: FlexGridType) => {
-    // 행 필터(ATTRIBUTE2) 콤보는 그 행으로 좁힌 서버 순서로 복원 (사업부 중복 NAME 섞임 방지)
-    keepServerComboOrder(grid, binding => colMetaRef.current.get(binding)?.attribute2);
-    keepDivisionCodeDisplay(grid);
-    setGridControl(grid as FlexGridType<Tab1Row>);
-  }, []);
+  const handleGridInitialized = useCallback(
+    (grid: FlexGridType) => {
+      // 행 필터(ATTRIBUTE2) 콤보는 그 행으로 좁힌 서버 순서로 복원 (사업부 중복 NAME 섞임 방지)
+      keepServerComboOrder(grid, binding => colMetaRef.current.get(binding)?.attribute2);
+      // 셀 유형을 골라야 Stack 공법 후보가 뜬다
+      requireComboParent(grid, 'STACK_METHOD', 'CELL_TYPE');
+      keepDivisionCodeDisplay(grid);
+      // DATE 원형(FPDate* 메타) 컬럼 값 필터 목록도 셀 표시와 같은 'YYYY.MM.DD' (시분초 원문 노출 방지)
+      keepDateFilterDisplay(gridFilterRef?.current, binding =>
+        toText(colMetaRef.current.get(binding)?.cellCtrlObjTpCd).startsWith('FPDate')
+      );
+      setGridControl(grid as FlexGridType<Tab1Row>);
+    },
+    [gridFilterRef]
+  );
 
   // ⭐ 페이지 콜백 ref 미러 — effect 의존성에서 빼 클릭→페이지 리렌더마다 핸들러 재등록 +
   //   invalidate(true) 전체 재그리기(깜빡임)가 나는 것을 막는다 (datagrid-rerender-flicker)
@@ -130,7 +159,7 @@ export const ProjectMasterTab1Grid = ({
     const g = gridControl;
     if (!g || !g.hostElement?.isConnected || !g.columnHeaders || !g.columnHeaders.rows) return;
 
-    if (g.alternatingRowStep !== 1) g.alternatingRowStep = 1;
+    if (g.alternatingRowStep !== 1) g.alternatingRowStep = 1; // zebra (#95)
 
     const toggleClass = (el: HTMLElement, cls: string, on: boolean) => {
       if (on) el.classList.add(cls);
@@ -151,7 +180,7 @@ export const ProjectMasterTab1Grid = ({
 
       // ⭐ '수정' 구분 행 색상 (P-05/F-10 — DPJT_REG_CAT='MOD' 행 단위. 색상 토큰 미기재(T-7)라
       //   공통 warning 계열 임시 — 편집 Yellow(.wj-cell-editable)가 최종 우선)
-      toggleClass(e.cell, styles.rowMod, isModRow(rowItem) && editable);
+      // toggleClass(e.cell, styles.rowMod, isModRow(rowItem) && editable);
 
       // ⚠ 편집 중 셀은 건드리지 않는다 — 삽입된 편집기 <input> 이 지워지는 사고 방어 (DMF0044 계보)
       const isEditing = g.editRange?.contains(e.row, e.col) ?? false;
@@ -208,13 +237,21 @@ export const ProjectMasterTab1Grid = ({
       if (ctrlType.startsWith('FPDate') && !isEditing) {
         const text = toDisplayDate(rec[binding]);
         if (e.cell.textContent !== text) e.cell.textContent = text;
+        // 공용 setCellTooltip 은 이 핸들러보다 먼저 돌아 원문('YYYY-MM-DD HH:mm:ss')을 title 에
+        //   박는다(useEffect 등록 = initialized 뒤). 툴팁도 표시값과 맞춘다 (SDM1020 동일 처방).
+        if (text) e.cell.title = text;
+        else e.cell.removeAttribute('title');
       }
-
-      // ⭐ 편집 색 — 편집 게이트와 **같은 함수**(isCellEditableTab1) 사용 (#95 — 편집 Yellow /
-      //   잠금 Gray). 공용 formatEditableColumns 보다 뒤에 걸려 본 판정이 최종
-      toggleClass(e.cell, 'wj-cell-editable', editable);
-      // TAB1의 수정 불가 셀은 별도 배경색 없이 기본 White를 유지한다.
-      toggleClass(e.cell, 'wj-cell-non-editable', false);
+      const typeYn = String(MODE_TYPE_YN[binding]);
+      if (toText(rec?.[typeYn]) === 'Y') {
+        e.cell.style.backgroundColor = toText(rec?.[MOD_CELL_COLOR]);
+      } else {
+        // ⭐ 편집 색 — 편집 게이트와 **같은 함수**(isCellEditableTab1) 사용 (#95 — 편집 Yellow /
+        //   잠금 Gray). 공용 formatEditableColumns 보다 뒤에 걸려 본 판정이 최종
+        toggleClass(e.cell, 'wj-cell-editable', editable);
+        // TAB1의 수정 불가 셀은 별도 배경색 없이 기본 White+zebra를 유지한다.
+        toggleClass(e.cell, 'wj-cell-non-editable', false);
+      }
     };
     g.formatItem.addHandler(formatHandler);
 
@@ -265,6 +302,19 @@ export const ProjectMasterTab1Grid = ({
     };
     g.formatItem.addHandler(cornerHandler);
 
+    const editChangeHandler = (s: FlexGridType<Tab1Row>, e: CellRangeEventArgs) => {
+      const binding = s.columns[e.col]?.binding ?? '';
+      const dataItem = g.rows[e.row]?.dataItem as Tab1Row | undefined;
+      if (!dataItem) return;
+      const newResult = s.activeEditor.value;
+      const oldVal = s.getCellData(e.row, e.col, false) as WijmoPrimitive;
+      const typeYn = String(MODE_TYPE_YN[binding]);
+      if (toText(dataItem?.CRUD_TYPE) !== 'I' && oldVal !== newResult) {
+        (dataItem as Record<string, unknown>)[typeYn] = 'Y';
+      }
+    };
+
+    //g.cellEditEnding.addHandler(editChangeHandler);
     g.invalidate(true);
 
     return () => {
@@ -274,6 +324,7 @@ export const ProjectMasterTab1Grid = ({
         g.beginningEdit?.removeHandler(beginningEditHandler);
         g.pastingCell?.removeHandler(beginningEditHandler as never);
         g.hostElement?.removeEventListener('click', clickHandler);
+        //g.cellEditEnding.removeHandler(editChangeHandler as never);
       } catch {
         /* unmount race */
       }
@@ -364,7 +415,7 @@ export const ProjectMasterTab1Grid = ({
                   priority='primary'
                   size='small'
                   buttonLabel={approveLabel}
-                  onClick={() => onConfirmClick?.(row)}
+                  {...actionPressHandlers(`${key}:confirm`, () => onConfirmClick?.(row))}
                 />
               )}
               {canCancel && (
@@ -373,7 +424,7 @@ export const ProjectMasterTab1Grid = ({
                   priority='normal'
                   size='small'
                   buttonLabel={rejectLabel}
-                  onClick={() => onCancelClick?.(row)}
+                  {...actionPressHandlers(`${key}:cancel`, () => onCancelClick?.(row))}
                 />
               )}
             </>,

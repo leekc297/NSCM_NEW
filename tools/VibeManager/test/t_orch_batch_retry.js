@@ -71,6 +71,9 @@ const go = () => B.tick(Object.assign({ chainNext: false }, x()));
   { const s2 = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'batch.json'), 'utf8')); s2.order.push('g', 'h'); fs.writeFileSync(path.join(vibeDir, 'orch', 'batch.json'), JSON.stringify(s2)); }
   t += 60000; fail('g', '반영 실패: 시험 t_g 실패', t - 1000); db.h.status = 'applied'; db.h.appliedMs = t; t += 1000; await go();
   chk('rerunMax 1 + 진단 재시도 1회 = 재시도 안 하고 사람 확인', db.g.status === 'apply-failed' && !db.g.batchRetryN && db.g.needsUser === true && /재시도 1\/1 뒤 2번째 실패/.test(db.g.waitNote), db.g);
+  // 개선안 20261212220032_SELF: orch-selfcheck.js batchRetryLimit 가 쓰는 두 이름을 내보냄
+  chk('retryMax = orch.rerunMax 설정값(1)', typeof B.retryMax === 'function' && B.retryMax() === 1, typeof B.retryMax);
+  chk('retriesOf = batchRetryN + retryN', typeof B.retriesOf === 'function' && B.retriesOf({ batchRetryN: 1, retryN: 2 }) === 3 && B.retriesOf({}) === 0, typeof B.retriesOf);
   // 끄기
   fs.writeFileSync(HJ, JSON.stringify({ orch: { busyCheck: false, batchRetryMax: 0 } })); t += 60000; fail('d', '반영 실패: 게이트 S2 다시', t - 1000); db.e.appliedMs = t; t += 1000; await go();
   chk('batchRetryMax 0 = 끔', db.d.status === 'apply-failed' && db.d.batchRetryN === 1);

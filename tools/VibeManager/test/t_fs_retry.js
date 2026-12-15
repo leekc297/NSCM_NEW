@@ -64,4 +64,13 @@ for (const [m, key, old] of [['orch-history.js', 'WORKLOG.md', "writeFileSyncRet
   }
   chk('orch-*.js writeJson 정의가 대상 파일을 바로 쓰지 않음', seen > 0 && bad.length === 0, `정의 ${seen}개${bad.length ? ' · 바로 쓰기 ' + bad.join(', ') : ''}`);
 }
+{ // 2026-12-14 개선안 20261214183903_INC: orch-*.js 의 fs.writeFileSync( 호출 수(주석 줄 제외)가 파일별 상한을 넘으면 FAIL. 새 쓰기는 fs-retry 의 writeFileAtomic 을 씀. 목록에 없는 파일 상한 0
+  const CAP = { 'orch-agent.js': 1, 'orch-batch.js': 2, 'orch-decide.js': 1, 'orch-improve.js': 1, 'orch-ladder.js': 1, 'orch-longrun.js': 3, 'orch-longsess.js': 3, 'orch-replay.js': 3, 'orch-roles.js': 3, 'orch-skills.js': 1, 'orch-undo.js': 2, 'orch-voice.js': 1 };
+  const over = []; let files = 0;
+  for (const m of fs.readdirSync(dir).filter(x => /^orch-.*\.js$/.test(x)).sort()) {
+    files++; const n = fs.readFileSync(path.join(dir, m), 'utf8').split(/\r?\n/).filter(l => !/^\s*(\/\/|\/\*|\*)/.test(l)).reduce((s, l) => s + (l.match(/\bfs\.writeFileSync\(/g) || []).length, 0);
+    if (n > (CAP[m] || 0)) over.push(`${m} ${n}(상한 ${CAP[m] || 0})`);
+  }
+  chk('orch-*.js 직접 쓰기 수가 파일별 상한 안', files > 0 && over.length === 0, `파일 ${files}개${over.length ? ' · 넘음 ' + over.join(', ') : ''}`);
+}
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -14,6 +14,9 @@ export interface CallProcResult {
   event: number;
   /** SP 실패 시 EVENT 에 담긴 다국어 메시지 코드 (예: 'MSG00060' 또는 'MSG00060^상세') */
   messageId?: string;
+
+  dpjtBuildNo?: string;
+  aprId?: string;
 }
 
 // 커서 셀 값 문자열 정규화 — string 외 스칼라(number/boolean/bigint)만 문자열화, 그 외 ''.
@@ -27,7 +30,8 @@ export const toText = (value: unknown): string => {
 };
 
 // 결과커서 rows 추출 — result 가 배열(단일 커서) 또는 {커서명: rows[]} 객체 양쪽 대응
-const extractRows = (data: unknown): Record<string, unknown>[] | undefined => {
+//   (CODE/MSG/EVENT 외 SP 가 결과커서에 얹은 컬럼을 화면이 직접 읽을 때도 쓴다)
+export const extractRows = (data: unknown): Record<string, unknown>[] | undefined => {
   const result = (data as { result?: unknown })?.result;
   if (Array.isArray(result)) return result as Record<string, unknown>[];
   if (result && typeof result === 'object') {
@@ -45,6 +49,7 @@ export const parseCallProcResult = (status: number, data: unknown): CallProcResu
       ok: false,
       event: 0,
       message: (data as { message?: string })?.message?.trim(),
+      aprId: '',
     };
   }
   const first = extractRows(data)?.[0];
@@ -55,6 +60,8 @@ export const parseCallProcResult = (status: number, data: unknown): CallProcResu
   const code = toText(first.CODE).trim();
   const msg = typeof first.MSG === 'string' ? first.MSG.trim() : undefined;
   const rawEvent = toText(first.EVENT).trim();
+  const dpjtBuildNo = toText(first.DPJT_BUILD_NO).trim();
+  const aprId = toText(first.APR_ID).trim();
   const event = Number(rawEvent || '0');
   const messageId = rawEvent
     .split('^')
@@ -66,6 +73,8 @@ export const parseCallProcResult = (status: number, data: unknown): CallProcResu
     message: msg,
     event: Number.isFinite(event) ? event : 0,
     messageId: messageId?.toUpperCase(),
+    dpjtBuildNo,
+    aprId,
   };
 };
 
@@ -74,11 +83,13 @@ export const parseCallProcResult = (status: number, data: unknown): CallProcResu
 //   재조회로 원장 상태와 정합시킨다 (totalEvent > 0 이면 재조회)
 export const runPerRowProc = async (
   calls: Array<() => Promise<CallProcResult>>
-): Promise<{ ok: boolean; totalEvent: number; message?: string }> => {
+): Promise<{ ok: boolean; totalEvent: number; message?: string; messageId?: string }> => {
   let totalEvent = 0;
   for (const call of calls) {
     const res = await call();
-    if (!res.ok) return { ok: false, totalEvent, message: res.message };
+    // messageId 도 함께 올린다 — SP 검증 실패는 EVENT 의 다국어 코드(MSG#####)로 오고,
+    //   MSG 원문은 개발용 문구라 화면이 그대로 띄우면 안 된다 (2026-09-08)
+    if (!res.ok) return { ok: false, totalEvent, message: res.message, messageId: res.messageId };
     totalEvent += res.event;
   }
   return { ok: true, totalEvent };

@@ -187,5 +187,5 @@
   "repairOf": "20261212072307_SELF",
   "repairRoot": "20261212072307_SELF",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-improve.js"
 }

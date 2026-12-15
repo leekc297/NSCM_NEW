@@ -21,7 +21,11 @@
 // SDM1010 Project Registration의 권한관리 링크와 동일한 스타일.
 .linkCell {
   cursor: pointer;
+  color:#0058fa;
   text-decoration: underline;
+  // 클릭은 셀(hostElement click + hitTest)이 받는다 — span 이 mousedown 대상이면 선택 refresh 가
+  // 셀을 다시 그리며 span 을 갈아끼워 첫 클릭이 유실된다 (lib/grid useCellButtonPress 주석 참고)
+  pointer-events: none;
 }
 
 // 권한요청 입력/조회 체크박스 (P-04/P-05 — 서버 3상태. 클릭은 셀 핸들러가 처리)
@@ -37,3 +41,12 @@
   align-items: center;
   justify-content: center;
 }
+
+
+.checkbox {
+  pointer-events: none;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+

@@ -82,7 +82,7 @@ interface RawProcedureMap extends Base {
         divisionId: string; // P_DIVISION_ID
         yyyymmdd: string; // P_YYYYMMDD
         bizType: string; // P_BIZ_TYPE ('ALL' | 콤마 CODE MA01·MA02·MA03)
-        nickName: string; // P_NICK_NAME ('ALL' | 콤마 NickName)
+        endCustomer: string; // P_END_CUSTOMER ('ALL' | 콤마 End Customer CODE)
         fromYyyymm: string; // P_FROM_YYYYMM
         toYyyymm: string; // P_TO_YYYYMM
       };
@@ -4072,6 +4072,333 @@ interface RawProcedureMap extends Base {
           EDIT_YN: string;
           IF_EXCHANGE_PRICE: string | number | null;
           USER_EXCHANGE_PRICE: string | number | null;
+        };
+      };
+    };
+  };
+  /**
+   * DMF0085 — Reporting Master (82 사업부 모델 속성 조회 + Applied Cell 입력)
+   *
+   * 패키지 PKG_DMF0085 (SCM_ADM_PROC_M 19행, 2026-12-09 등록). 시트별 버튼과 프로시저:
+   *   main / SEARCH     : P_DMF0085_GET_RPOT_MST
+   *   main / SAVE       : P_DMF0085_SAVE_RPOT_MST
+   *   titleSet / SEARCH : DMF0002_GET_TITLESET_POPUP (공용)
+   * 한 시트를 두 버튼이 쓰므로 request 는 버튼별 인자의 합집합이고 모두 선택 키다.
+   * sesUserId 는 BE 가 세션 값으로 채운다. 저장 인자는 CLOB 이라 BE 가 행 배열을 접어 주지 않는다 —
+   * 화면이 칸마다 '^' 로 이은 문자열을 만들어 보낸다.
+   */
+  DMF0085: {
+    main: {
+      request: {
+        divisionId?: string;
+        fromYyyymmdd?: string;
+        toYyyymmdd?: string;
+        deptId?: string;
+        endCustomer?: string;
+        projectCode?: string;
+        itemId?: string;
+        aplCel?: string;
+      };
+      response: {
+        o_rc1: {
+          DIVISION_ID: string;
+          PROJECT_CODE: string;
+          PROJECT_NAME: string | null;
+          DEPT_ID: string;
+          DEPT_NAME: string | null;
+          END_CUSTOMER: string;
+          ITEM_ID: string;
+          NICK_NAME: string | null;
+          ENERGY: number | null;
+          CELL_QUANTITY: number | null;
+          CELL_PRJ_NAME: string | null;
+          CELL_SITE: string | null;
+          PACK_SITE: string | null;
+          LINK_SITE: string | null;
+          PRODUCT_TYPE: string | null;
+          CP_RATE: string | null;
+          APL_CEL: string | null;
+          LAST_UPDATED_BY: string | null;
+          LAST_UPDATE_DATE: string | null;
+          [key: string]: string | number | null;
+        };
+      };
+    };
+    titleSet: {
+      request: {
+        programId: string;
+        sheetName: string;
+        columnType: string;
+        divisionId: string;
+      };
+      response: { o_rc1: { COLUMN_NAME: string; [key: string]: string } };
+    };
+  };
+  /**
+   * DMF0086 — AMPC (82 사업부 AMPC 수령금액 · Share 금액 입력, 월별 매출용량 · Share 금액 Total 조회)
+   *
+   * 패키지 PKG_DMF0086 (SCM_ADM_PROC_M 31행, 2026-12-09 등록). 시트별 버튼과 프로시저:
+   *   main / SEARCH            : P_DMF0086_GET_AMPC (블록 x Measure x 월 세로형)
+   *   main / SPREAD_TITLE_DATE : P_DMF0086_GET_PERIOD (월 칸 · Year Sum 칸 목록)
+   *   main / SAVE              : P_DMF0086_SAVE_AMPC
+   *   version / SEARCH         : P_DMF0086_GET_VERSION (82 SP_W 버전 목록)
+   *   titleSet / SEARCH        : DMF0002_GET_TITLESET_POPUP (공용)
+   * main 시트를 세 버튼이 쓰므로 request 는 버튼별 인자의 합집합이고 모두 선택 키다.
+   * sesUserId 는 BE 가 세션 값으로 채운다. 저장 인자는 CLOB 이라 화면이 칸마다 '^' 로 이은 문자열을 보낸다.
+   */
+  DMF0086: {
+    main: {
+      request: {
+        divisionId?: string;
+        versionNo?: string;
+        fromYyyymm?: string;
+        toYyyymm?: string;
+        deptId?: string;
+        endCustomer?: string;
+        projectCode?: string;
+        aplCel?: string;
+        itemType?: string;
+        bizType?: string;
+        levelTp?: string;
+        itemId?: string;
+        measure?: string;
+        yyyymm?: string;
+        qty?: string;
+      };
+      response: {
+        // SEARCH 결과와 SPREAD_TITLE_DATE 결과(YYYYMM · COL_LABEL · COL_TP · COLUMN_WIDTH)가 같은 커서 키로 온다.
+        o_rc1: {
+          ROW_ID?: string;
+          BLOCK_ID?: string;
+          PARENT_BLOCK_ID?: string | null;
+          ROW_LEVEL?: number;
+          ROW_TP?: string;
+          DIVISION_ID?: string;
+          DEPT_ID?: string;
+          DEPT_NAME?: string | null;
+          END_CUSTOMER?: string;
+          PROJECT_CODE?: string;
+          PROJECT_NAME?: string | null;
+          ITEM_ID?: string | null;
+          APL_CEL?: string | null;
+          ENERGY_KWH?: number | null;
+          MEASURE?: string;
+          MEASURE_NAME?: string;
+          MEASURE_SEQ?: number;
+          YYYYMM?: string;
+          PRD_TP?: string;
+          QTY?: number | null;
+          EDIT_YN?: string;
+          MDL_INPUT_YN?: string | null;
+          SRC_TP?: string | null;
+          COL_LABEL?: string;
+          COL_TP?: string;
+          COLUMN_WIDTH?: number;
+          [key: string]: string | number | null | undefined;
+        };
+      };
+    };
+    version: {
+      request: { divisionId: string };
+      response: {
+        o_rc1: {
+          VERSION_NO: string;
+          VERSION_DESCRIPTION: string | null;
+          CUTOFF_YYYYMMDD: string | null;
+        };
+      };
+    };
+    titleSet: {
+      request: {
+        programId: string;
+        sheetName: string;
+        columnType: string;
+        divisionId: string;
+      };
+      response: { o_rc1: { COLUMN_NAME: string; [key: string]: string } };
+    };
+  };
+  /**
+   * DMF0087 — Sales Price Scheme (82 사업부 시스템 판가 대비 판가 구성 입력 · 일치 여부 조회)
+   *
+   * 패키지 PKG_DMF0087 (SCM_ADM_PROC_M 44행, 2026-12-14 등록). 시트별 버튼과 프로시저:
+   *   main / SEARCH     : P_DMF0087_GET_SCMA (한 행 = Project · Sales Site · Model · Incoterms · Currency · FCST Type)
+   *   main / SAVE       : P_DMF0087_SAVE_SCMA
+   *   version / SEARCH  : P_DMF0087_GET_VERSION (첫 행 Current + 82 SP_W 버전)
+   *   titleSet / SEARCH : DMF0002_GET_TITLESET_POPUP (공용)
+   * main 시트를 두 버튼이 쓰므로 request 는 버튼별 인자의 합집합이고 모두 선택 키다.
+   * sesUserId 는 BE 가 세션 값으로 채운다. 저장 인자는 CLOB 이라 화면이 칸마다 '^' 로 이은 문자열을 보낸다.
+   */
+  DMF0087: {
+    main: {
+      request: {
+        divisionId?: string;
+        versionNo?: string;
+        deptId?: string;
+        endCustomer?: string;
+        projectCode?: string;
+        itemId?: string;
+        aplCel?: string;
+        scmSiteId?: string;
+        incoterms?: string;
+        fcstType?: string;
+        currency?: string;
+        domExp?: string;
+        bsPrc?: string;
+        prcIcr?: string;
+        ampcShrAmt?: string;
+        sw?: string;
+        metalItpr?: string;
+        dutyItpr?: string;
+        whCst?: string;
+        dtbnCst?: string;
+        etcCst?: string;
+        etcRsn?: string;
+        camrDty1?: string;
+        camrDty2?: string;
+        camrDty3?: string;
+        camrDty4?: string;
+        camrDty5?: string;
+        camrDty6?: string;
+        camrDty7?: string;
+        camrDty8?: string;
+        camrDty9?: string;
+        camrDty10?: string;
+      };
+      response: {
+        // BE 는 NULL 칸을 응답에서 뺀다 — 값 칸은 모두 선택 키다.
+        o_rc1: {
+          DIVISION_ID?: string;
+          DEPT_ID?: string | null;
+          DEPT_NAME?: string | null;
+          END_CUSTOMER?: string | null;
+          PROJECT_CODE?: string;
+          PROJECT_NAME?: string | null;
+          ITEM_ID?: string;
+          APL_CEL?: string | null;
+          CURRENCY?: string | null;
+          INCOTERMS?: string;
+          PRICE?: number | null;
+          SLS_RPC_CNCD_YN?: string | null;
+          DIF_DSTM?: number | null;
+          BS_PRC?: number | null;
+          PRC_ICR?: number | null;
+          AMPC_SHR_AMT?: number | null;
+          CTRT_PRC?: number | null;
+          SW?: number | null;
+          METAL_ITPR?: number | null;
+          DUTY_ITPR?: number | null;
+          WH_CST?: number | null;
+          DTBN_CST?: number | null;
+          ETC_CST?: number | null;
+          ETC_RSN?: string | null;
+          SLS_PRC?: number | null;
+          SCM_SITE_ID?: string;
+          PLANT_SITE_ID?: string;
+          FCST_TYPE?: string;
+          DOM_EXP?: string;
+          NEW_YN?: string;
+          EDIT_YN?: string;
+          [key: string]: string | number | null | undefined;
+        };
+      };
+    };
+    version: {
+      request: { divisionId: string };
+      response: {
+        o_rc1: {
+          VERSION_NO: string;
+          VERSION_DESCRIPTION: string | null;
+          CUTOFF_YYYYMMDD: string | null;
+          SCMA_YN: string | null;
+        };
+      };
+    };
+    titleSet: {
+      request: {
+        programId: string;
+        sheetName: string;
+        columnType: string;
+        divisionId: string;
+      };
+      response: { o_rc1: { COLUMN_NAME: string; [key: string]: string } };
+    };
+  };
+  /**
+   * DMF0088 — Exchange Rate Report (82 사업부 환율 사업계획 · 이동계획 · 실적 비교 조회 + 사업계획 환율 입력)
+   *
+   * 패키지 PKG_DMF0088 (SCM_ADM_PROC_M 23행, 2026-12-14 등록). 시트별 버튼과 프로시저:
+   *   base / SEARCH · comp / SEARCH : P_DMF0088_GET_EXRT (같은 프로시저, 그리드 위 Type · Version 만 다름)
+   *   bizPlan / SEARCH              : P_DMF0088_GET_BIZ_PLN (팝업 — 통화 x 달)
+   *   bizPlan / SAVE                : P_DMF0088_SAVE_BIZ_PLN
+   *   version / SEARCH              : P_DMF0088_GET_VERSION (첫 행 Current + 82 SP_W 환율 컷오프 버전)
+   * sesUserId 는 BE 가 세션 값으로 채운다. 저장 인자는 CLOB 이라 화면이 칸마다 '^' 로 이은 문자열을 보낸다.
+   */
+  DMF0088: {
+    base: {
+      request: {
+        divisionId: string;
+        fromYyyymmdd: string;
+        toYyyymmdd: string;
+        exrtType: string;
+        versionNo: string;
+      };
+      response: {
+        o_rc1: {
+          CURRENCY: string;
+          YYYY: string;
+          PERIOD_TYPE: string;
+          PERIOD_KEY: string;
+          PERIOD_NAME: string;
+          EXCHANGE_PRICE?: number | null;
+          ACT_YN: string;
+        };
+      };
+    };
+    comp: {
+      request: {
+        divisionId: string;
+        fromYyyymmdd: string;
+        toYyyymmdd: string;
+        exrtType: string;
+        versionNo: string;
+      };
+      response: {
+        o_rc1: {
+          CURRENCY: string;
+          YYYY: string;
+          PERIOD_TYPE: string;
+          PERIOD_KEY: string;
+          PERIOD_NAME: string;
+          EXCHANGE_PRICE?: number | null;
+          ACT_YN: string;
+        };
+      };
+    };
+    bizPlan: {
+      request: {
+        divisionId?: string;
+        fromYyyymm?: string;
+        toYyyymm?: string;
+        yyyymm?: string;
+        currency?: string;
+        exchangePrice?: string;
+      };
+      response: {
+        o_rc1: {
+          CURRENCY: string;
+          YYYYMM: string;
+          EXCHANGE_PRICE?: number | null;
+        };
+      };
+    };
+    version: {
+      request: { divisionId: string };
+      response: {
+        o_rc1: {
+          VERSION_NO: string;
+          VERSION_DESCRIPTION: string | null;
+          CUTOFF_YYYYMMDD: string | null;
         };
       };
     };

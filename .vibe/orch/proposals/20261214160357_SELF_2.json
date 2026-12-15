@@ -1,0 +1,180 @@
+{
+  "id": "20261214160357_SELF_2",
+  "at": "2026-12-14T16:03:57+09:00",
+  "ms": 1797231837869,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|workbench.js|fukindold",
+  "title": "변경 종류 칸이 없는 옛 후속 항목 안도 등록 때와 같은 함수(changeKindOf)로 종류를 정함",
+  "evidence": "orch-history.js:236 과 253, 256 의 판정이 다름. orch-improve.js:177 은 새로 등록하는 안에만 칸을 저장함. CHANGELOG.md 의 12-14 14:09, 13:49, 12:38, 11:24, 11:07, 12-13 21:09, 12-12 10:17 절은 승인 줄이 FU 이고 '- 원인' 줄이 없음. 부모 6건에 changeKind 없음. 대기 목록 3~373줄 371건이 효력 전 등록 · 진단 사다리 묶음 L3|edits|workbench.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "before_after": "전: fixKindOfProposal 은 칸 없는 FU 안을 BQ 줄기일 때만 request, 그 밖은 _SELF 번호로 defect. 후: 칸이 없고 selfKey 가 'FU|' 이고 BQ 줄기가 아니면 changeKindOf(p, readProposal) 값을 씀(제목에 결함 낱말이 있으면 defect, 부모 칸이 있으면 그 값, 없으면 request). 옛 기록(kind defect)은 applyRecords 273~276줄이 같은 함수를 불러 request 로 바뀜. '- 원인' 줄이 있는 절, 제목에 결함, 오판, 사고, 오류가 있는 절, FU 가 아닌 안은 종전 값. t_orch_history_kind.js BQ ④ 의 기대값 2개(부모를 못 읽은 FU, 부모가 S9 인 FU)를 defect → request 로 바꾸고, 이번 7개 절의 제목과 id 를 표본으로 더함. 결함 수가 줄어 L3 올림 입력이 바뀌므로 core",
+  "verify": "1) node tools/VibeManager/test/t_orch_history_kind.js: 반영 전 미측정(이번 세션 node 실행 승인 없음) → 반영 뒤 기대 ALL PASS, 새 표본 7개 절 = request, 같은 표본에 '- 원인' 줄을 넣은 것 = defect. 2) 작업 이력을 다시 취합한 뒤 worklog.jsonl 에서 개선안 20261203175431_SELF, 20261204181243_SELF, 20261210040944_SELF, 20261210171306_SELF, 20261210171308_SELF, 20261209204222_SELF, 20261212085717_SELF 절의 fix: 반영 전 defect 7건(2026-12-14 Grep 측정) → 반영 뒤 기대 request 7건. 3) 남아야 할 값: 20261210164852_INC, 20261211154309_INC, 20261209044358_INC 절은 defect 3건 그대로",
+  "rollback": "VMO 창 개선안 탭의 되돌리기 버튼, 또는 orch-history.js, t_orch_history_kind.js 의 .bak 사본 복원 뒤 작업 이력 다시 취합",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 원인 오분류 7건 ≥ 2. 20261204193557_SELF 효력(2026-12-13 14:42) 뒤 반영된 후속 항목 절 6건이 결함으로 셈",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-14T23:15:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T23:15:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9139, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 22:54:35), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self2315"
+    },
+    {
+      "at": "2026-12-14T23:15:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T23:22:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9142, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T23:22:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-14 23:15:29~23:19:02 실행. v1 t_orch_history_kind.js ALL PASS → ALL PASS(PASS 97, 새 표본 포함). v2 worklog.jsonl 7개 절 defect 7건 → request 7건. v3 3개 절 defect 3건 → defect 3건. CHANGELOG 3026절 집계 defect 851 → 659, request 1772 → 1964, style 28, propagate 363, dup 12 는 같음. 바뀐 192절 중 제목에 결함 낱말이 있는 절 0건. · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-14T23-15-22_claude_orch.log",
+      "sec": 235,
+      "costUsd": 1.4333271999999997,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history_kind.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "앞 작업에서 이어진 추가 작업을 고장 수리로 세지 않아, 같은 파일을 되풀이 진단하는 일이 줄어듦",
+    "risk": "잘못되면 고장 수리로 세야 할 추가 작업이 빠져 되풀이 고장 알림이 늦게 뜸",
+    "undo": "VMO 창 개선안 탭에서 되돌리기를 누르고 작업 이력을 다시 모음"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S9|file|workbench.js"
+    ],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "fixKindOfProposal"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "applyRecords"
+      }
+    ],
+    "events": [],
+    "note": "S9 사건은 다른 원인의 결함 수정으로도 올라옴. 이 원인의 재발 여부는 사건이 가리키는 절 중 selfKey FU 이고 '- 원인' 줄 없는 defect 절 수로 확인함"
+  },
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_vm_settings_env.js",
+    "tools/VibeManager/test/t_vmo_engine.js"
+  ],
+  "autoWaitMs": 1797233046048,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797257701443,
+  "autoFp": "4de8c2b13f",
+  "applyStartMs": 1797257722331,
+  "aiEndMs": 1797257957515,
+  "verifyJudge": {
+    "at": "2026-12-14T23:19:21+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 309/310개 파일 통과(PASS 9142, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261214_self2315",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1797258137300,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history_kind.js: 반영 전 ALL PASS(종전 기대값) → 반영 뒤 ALL PASS, PASS 97, 종료 코드 0. '옛 FU ① 칸 없는 FU 안 7개 절 = request' 와 '옛 FU ② 같은 7개 절에 - 원인 줄 = defect' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "collectHere 로 다시 취합(13초, changelog 3026절, 오류 없음) 뒤 worklog.jsonl 에서 7개 안 절의 fix: 반영 전 defect 7건 → 반영 뒤 request 7건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 worklog.jsonl 에서 20261210164852_INC, 20261211154309_INC, 20261209044358_INC 절: 반영 전 defect 3건 → 반영 뒤 defect 3건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "2026-12-14 23:15:29~23:19:02 실행. v1 t_orch_history_kind.js ALL PASS → ALL PASS(PASS 97, 새 표본 포함). v2 worklog.jsonl 7개 절 defect 7건 → request 7건. v3 3개 절 defect 3건 → defect 3건. CHANGELOG 3026절 집계 defect 851 → 659, request 1772 → 1964, style 28, propagate 363, dup 12 는 같음. 바뀐 192절 중 제목에 결함 낱말이 있는 절 0건. node --check orch-history.js: SYNTAX_OK. doc_style.py orch-history.js --quiet: '문장 47 | 위반 0' → '문장 47 | 위반 0'. targets 시험 18개 파일 종료 코드 0, FAIL 0. run_all.js 전체는 미실행(반영 뒤 게이트가 실행).",
+    "note": "개선안이 적은 BQ ④ 기대값 2개 외에 BQ ⑤ 기대값 1개(원래 안을 찾지 못하는 FU 부모, 칸 없음)도 같은 규칙으로 request 가 되어 바꾸고, 부모 칸이 defect 이면 defect 인 표본을 더함. targets 의 나머지 시험 파일 17개는 고칠 것이 없어 바꾸지 않음. 바뀐 192절 = FU 안 절 183개, 승인 번호 없이 기록으로 판정된 되돌림 절 9개. v2 확인용 취합은 writeMd false 로 돌려 WORKLOG.md 는 쓰지 않았고 worklog.jsonl, stats.json 은 갱신됨. 설치 폴더의 옛 코드가 복사 전에 다시 취합하면 7개 절이 defect 로 돌아가고, 복사 뒤 취합에서 request 가 됨.",
+    "followups": []
+  },
+  "snap": "prop_20261214160357_SELF_2"
+}

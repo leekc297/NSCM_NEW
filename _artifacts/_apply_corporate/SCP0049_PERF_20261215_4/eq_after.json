@@ -1,0 +1,92 @@
+{
+ "base:C1_log_202612_202712": {
+  "rows": 13376,
+  "cols": 72,
+  "hash_order": "2d25fbd504257edbb8f202026d6a8017d95daa22",
+  "hash_sorted": "20f11c450bd9ab2b8151233a5d5c861b980c7632",
+  "proc_s": 1.63,
+  "fetch_s": 1.77,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C2_202612_202705": {
+  "rows": 13376,
+  "cols": 65,
+  "hash_order": "320ff296c5e11476a77696aa6fa74d4e23a43c8e",
+  "hash_sorted": "bc4d6ca3c68c9528ade5f97da3063dd4745dc766",
+  "proc_s": 1.15,
+  "fetch_s": 1.34,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C3_EXCEL_admin": {
+  "rows": 10011,
+  "cols": 72,
+  "hash_order": "0f704efc7c56d335b744ecc453cb16b869380811",
+  "hash_sorted": "432c414838b306b25f53aa6efae84c9a1825bd88",
+  "proc_s": 1.6,
+  "fetch_s": 1.42,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C4_EXCEL_DAY": {
+  "rows": 0,
+  "cols": 72,
+  "hash_order": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+  "hash_sorted": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+  "proc_s": 1.61,
+  "fetch_s": 0.5,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C5_loss_empty": {
+  "rows": 28326,
+  "cols": 72,
+  "hash_order": "fe5180aedacc4f137f52e81e70973e1915b07194",
+  "hash_sorted": "af89c451eac02ab9f9563229af6c1616879b8ab3",
+  "proc_s": 3.55,
+  "fetch_s": 2.32,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C6_81_ALL": {
+  "rows": 47917,
+  "cols": 72,
+  "hash_order": "aaa27b037f45a0cd6fb080de15fd57a62e3e0b48",
+  "hash_sorted": "2e9f2dcf115359238ceb21adacb999b4e48e9531",
+  "proc_s": 2.86,
+  "fetch_s": 3.68,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "base:C7_40_ALL": {
+  "rows": 73040,
+  "cols": 72,
+  "hash_order": "e8732fa65a6c664e2b51383d7b6526c07841ca3d",
+  "hash_sorted": "6b8b49a9718320e6611c7f8c06365180e9af15b2",
+  "proc_s": 3.75,
+  "fetch_s": 5.89,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "ds0:C1_log_202612_202712": {
+  "rows": 13376,
+  "cols": 72,
+  "hash_order": "2d25fbd504257edbb8f202026d6a8017d95daa22",
+  "hash_sorted": "20f11c450bd9ab2b8151233a5d5c861b980c7632",
+  "proc_s": 1.84,
+  "fetch_s": 1.62,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "ds0:C6_81_ALL": {
+  "rows": 47917,
+  "cols": 72,
+  "hash_order": "4f64e2ab0329c3839501f07f4779382148948896",
+  "hash_sorted": "2e9f2dcf115359238ceb21adacb999b4e48e9531",
+  "proc_s": 2.77,
+  "fetch_s": 3.33,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ },
+ "ds0:C7_40_ALL": {
+  "rows": 73040,
+  "cols": 72,
+  "hash_order": "1012c8ebd241326ea7d682e187114645af9dd617",
+  "hash_sorted": "6b8b49a9718320e6611c7f8c06365180e9af15b2",
+  "proc_s": 3.82,
+  "fetch_s": 5.13,
+  "other": "a5f17f85ba8efdc2892bb7404299d9305072c01a"
+ }
+}

@@ -12,7 +12,9 @@ const PROJ_ROOT = (() => { try { const r = require(path.join(__dirname, '..', 'V
 const { readCsv } = require('../TobeFacts/src/util');
 const VARIANT = require('./lib/variant');  // 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
+// 2026-12-14 VMO 20261209022934_SELF: harness.json 없음 = 안내와 종료 코드 2(종전 ENOENT 원문, 종료 코드 1)
+const CFG_FILE = opt('--config', HARNESS_JSON); if (!fs.existsSync(CFG_FILE)) { console.error(`프로젝트 harness.json 없음: ${CFG_FILE}`); process.exit(2); }
+const cfg = JSON.parse(fs.readFileSync(CFG_FILE, 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 // 2026-12-05 VMO 20261205162010_SELF: 맥락 해석기(vibe-ctx resolve) 값. 기대값 원천 = 신규(greenfield, generative) 면 project.expectDir, 그 밖 = 종전 cfg.asisOutDir
 //   금지 목록 = forbidden.csv + project.tobeRules(TO-BE RULE 등록부) detect_rules 'forbid.*' 중 forbidden.csv 에 같은 패턴이 없는 것. 해석 실패 = 종전 값

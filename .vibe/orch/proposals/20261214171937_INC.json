@@ -1,0 +1,28 @@
+{
+  "id": "20261214171937_INC",
+  "at": "2026-12-14T17:19:37+09:00",
+  "ms": 1797236377658,
+  "source": "incident",
+  "status": "pending",
+  "sig": "시험 입력 지문에 시험이 읽는 마지막 클라우드 패키지만 넣어 다른 패키지 작성 중 반영 게이트가 시험을 다시 재지 않게 함",
+  "title": "시험 입력 지문에 시험이 읽는 마지막 클라우드 패키지만 넣어, 다른 패키지 작성 중 반영 게이트가 시험을 다시 재지 않게 함",
+  "evidence": "orch-selfcheck.js:835~838 이 모든 패키지의 README, A_DB 를 지문에 넣음 · t_cloud_reveal.js:24~26 은 00_README.md 있는 패키지 중 이름순 마지막 1개만 읽음 · events.jsonl 2000, 2002줄 staleWhy 'VM 밖 파일 변경: pkg/SSP0060_PERF_CLOUD_20261214_V2', 2011줄 195초 통과 · history.jsonl 같은 사유 8줄(12-03 14:46, 12-04 18:12, 18:15, 12-09 16:14, 18:30, 12-14 16:08, 16:10, 16:44, 17:16 중 pkg 단독 사유) · 대기 안 20261212213649_SELF 는 gate() 의 다시 재는 조건을 고치고 extFp() 지문 범위와 S2 재사용 조건은 고치지 않아 일부만 겹침",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_gate_reuse.js"
+  ],
+  "before_after": "전: extFp() 가 _deploy_packages 아래 모든 폴더를 pkg/<이름> 항목(README 내용 해시 + A_DB 폴더 수정 시각)으로 넣음. 후: 1) t_cloud_reveal.js 와 같은 방법(fs.readdirSync 순서, 00_README.md 있는 폴더)으로 마지막 패키지 1개를 골라 pkg/<이름> 항목 1개만 넣음. 정렬 방법도 시험과 같게 함. 2) 이름순으로 더 뒤인 새 패키지에 README 가 생기면 항목 이름이 바뀌어 종전처럼 시험을 다시 잼. 3) README 있는 패키지가 없으면 pkg 항목을 넣지 않음. 폴더를 못 읽으면 종전처럼 지문 ''. 4) t_gate_reuse.js 의 P1/A_DB/00.sql 변경 사례는 P2 가 마지막 패키지이므로 P2/A_DB/00.sql 로 바꾸고, 마지막이 아닌 P1 의 README, A_DB 변경 = 재사용(시험 0회) 사례와 게이트 시험 도중 P1 변경 = 다시 잼 0번 사례를 더함. 시험 목록, 통과 판정, 다른 VM 밖 파일의 지문은 그대로 둠",
+  "verify": "1) node tools/VibeManager/test/t_gate_reuse.js tools/VibeManager: 반영 전 17:19 ALL PASS(새 사례 없음) → 반영 뒤 새 사례 포함 ALL PASS. 2) 새 사례만 먼저 넣고 종전 코드로 실행하면 P1 변경 사례가 FAIL 이어야 함(반영 전 미측정). 3) node tools/VibeManager/test/t_orch_selfcheck_stale.js tools/VibeManager, node tools/VibeManager/test/t_cloud_reveal.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 통과. 4) 반영 뒤 events.jsonl selfcheck 의 staleWhy 에 이름순 마지막이 아닌 pkg/ 이름 0건(반영 전 12-14 하루 3줄: 16:08, 16:10, 17:16)",
+  "rollback": "orch-selfcheck.js, t_gate_reuse.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "extFp() 패키지 항목 범위 1곳의 결함. 같은 사유가 history.jsonl 에 8줄 있으나 이 원인을 고친 뒤 다시 난 기록은 확인하지 못해 L3 로 올리지 않음",
+  "incident": "20261214_171732_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797237758465,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}

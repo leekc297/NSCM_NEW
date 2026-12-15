@@ -63,12 +63,12 @@ describe('P-01 행 편집 게이트 — MOD_ROW_YN이 Y인 행만 (isModifiableR
 });
 
 describe('P-02 권한관리 링크 — SP 산출값 단일 원천 (canOpenAuthMgmt)', () => {
-  it('ADMIN 행 = \'\'(NULL 직렬화) → 링크 노출', () => {
+  it("ADMIN 행 = ''(NULL 직렬화) → 링크 노출", () => {
     expect(canOpenAuthMgmt(adminRow())).toBe(true);
     expect(canOpenAuthMgmt(row({ DPJT_AUTH_MGMT: '' }))).toBe(true);
   });
 
-  it('비관리자 행 = \'-\' 봉인 · 행 부재 = 차단', () => {
+  it("비관리자 행 = '-' 봉인 · 행 부재 = 차단", () => {
     expect(canOpenAuthMgmt(row())).toBe(false);
     expect(canOpenAuthMgmt(undefined)).toBe(false);
   });

@@ -1,0 +1,113 @@
+bxkytt43y2hnr [(5, 11, 0.098, 9581.454545454546), (2, 68, 0.078, 8910.367647058823), (4, 4, 0.001, 87)]
+SQL_ID  bxkytt43y2hnr, child number 5
+-------------------------------------
+INSERT INTO GT_SCP0098_ITEM_LIST_YYYYMM ( DIVISION_ID , SITE_ID , 
+PLANT_ID , FACTORY_ID , OPERATION_ID , LINE_ID , ITEM_ID , YYYYMM ) 
+SELECT A.DIVISION_ID , A.SITE_ID , A.PLANT_ID , A.FACTORY_ID , 
+A.OPERATION_ID , A.LINE_ID , A.ITEM_ID , B.MONTH AS YYYYMM FROM 
+SCM_MST_ITEM_LINE_ASSIGN_SN B , GT_SCP0098_ITEM_LIST A WHERE 
+A.COMPANY_ID = B.COMPANY_ID AND A.DIVISION_ID = B.DIVISION_ID AND 
+A.SITE_ID = B.SITE_ID AND A.PLANT_ID = B.PLANT_ID AND A.FACTORY_ID = 
+B.FACTORY_ID AND A.OPERATION_ID = B.OPERATION_ID AND A.LINE_ID = 
+B.LINE_ID AND A.ITEM_ID = B.ITEM_ID AND B.MONTH >= :B2 AND B.MONTH <= 
+:B1
+ 
+Plan hash value: 3563729421
+ 
+--------------------------------------------------------------------------------------------------------
+| Id  | Operation                | Name                        | Rows  | Bytes | Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT         |                             |       |       |  2472 (100)|          |
+|   1 |  LOAD TABLE CONVENTIONAL | GT_SCP0098_ITEM_LIST_YYYYMM |       |       |            |          |
+|*  2 |   FILTER                 |                             |       |       |            |          |
+|*  3 |    HASH JOIN             |                             |  1960 |  1519K|  2472   (1)| 00:00:01 |
+|   4 |     TABLE ACCESS FULL    | GT_SCP0098_ITEM_LIST        |  1960 |  1408K|     7   (0)| 00:00:01 |
+|*  5 |     INDEX FAST FULL SCAN | PK_SCM_ITEM_LINE_ASSIGN_M   |   465K|    25M|  2464   (1)| 00:00:01 |
+--------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(:B1>=:B2)
+   3 - access("A"."COMPANY_ID"="B"."COMPANY_ID" AND "A"."DIVISION_ID"="B"."DIVISION_ID" AND 
+              "A"."SITE_ID"="B"."SITE_ID" AND "A"."PLANT_ID"="B"."PLANT_ID" AND 
+              "A"."FACTORY_ID"="B"."FACTORY_ID" AND "A"."OPERATION_ID"="B"."OPERATION_ID" AND 
+              "A"."LINE_ID"="B"."LINE_ID" AND "A"."ITEM_ID"="B"."ITEM_ID")
+   5 - filter(("B"."MONTH">=:B2 AND "B"."MONTH"<=:B1))
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+ 
+83ufmtd13g5gx [(2, 11, 0.023, 1218.3636363636363), (0, 79, 0.016, 1093.7974683544303), (1, 24, 0.019, 1146.5416666666667)]
+SQL_ID  83ufmtd13g5gx, child number 2
+-------------------------------------
+INSERT INTO GT_SCP0098_STD_ITEM_DATA ( DIVISION_ID , COMPANY_ID , 
+SITE_ID , PLANT_ID , FACTORY_ID , OPERATION_ID , LINE_ID , SITE_NAME , 
+FACTORY_NAME , OPERATION_GROUP_ID , OPERATION_GROUP_NAME , LINE_NAME , 
+OPERATION_NAME , ITEM_ID , ITEM_NAME ) SELECT /*+ 
+OPT_PARAM('_push_join_predicate' 'false') */ A.DIVISION_ID , 
+A.COMPANY_ID , A.SITE_ID , A.PLANT_ID , A.FACTORY_ID , A.OPERATION_ID , 
+A.LINE_ID , NVL(B.SITE_NAME , '-') AS SITE_NAME , NVL(B.FACTORY_NAME , 
+'-') AS FACTORY_NAME , B.OPERATION_GROUP_ID , NVL(B.OPERATION_GROUP, 
+'-') AS OPERATION_GROUP_NAME , NVL(B.LINE_NAME , '-') AS LINE_NAME , 
+NVL(B.OPERATION_NAME , '-') AS OPERATION_NAME , A.ITEM_ID , 
+NVL(FN_GET_ITEM_NICKNAME(A.DIVISION_ID, A.ITEM_ID), '-') AS ITEM_NAME 
+FROM GT_SCP0098_ITEM_LIST A , ( SELECT HA.COMPANY_ID , HA.DIVISION_ID , 
+HA.SITE_ID , HI.SITE_NAME , HA.PLANT_ID , CASE WHEN HA.OPERATION_ID 
+LIKE 'P%' THEN 'P' ELSE HE.OPERATION_GROUP_ID END AS OPERATION_GROUP_ID 
+, HF.SEGMENT2 AS OPERATION_GROUP , HA.FACTORY_ID , HD.FACT
+ 
+Plan hash value: 1511872237
+ 
+--------------------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name                     | Rows  | Bytes | Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT            |                          |       |       |    34 (100)|          |
+|   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0098_STD_ITEM_DATA |       |       |            |          |
+|*  2 |   HASH JOIN RIGHT OUTER     |                          |  1960 |  4134K|    34   (3)| 00:00:01 |
+|   3 |    VIEW                     |                          |     2 |  2848 |    26   (0)| 00:00:01 |
+|*  4 |     HASH JOIN               |                          |     2 |   434 |    26   (0)| 00:00:01 |
+|   5 |      NESTED LOOPS           |                          |     2 |   398 |    24   (0)| 00:00:01 |
+|   6 |       NESTED LOOPS          |                          |     2 |   358 |    24   (0)| 00:00:01 |
+|*  7 |        HASH JOIN            |                          |     2 |   348 |    24   (0)| 00:00:01 |
+|*  8 |         HASH JOIN           |                          |     8 |  1224 |    19   (0)| 00:00:01 |
+|*  9 |          INDEX RANGE SCAN   | PK_SCM_SYS_LOOKUP_VALUE  |     8 |   216 |     2   (0)| 00:00:01 |
+|* 10 |          HASH JOIN          |                          |    66 |  8316 |    17   (0)| 00:00:01 |
+|* 11 |           HASH JOIN         |                          |     2 |   146 |    12   (0)| 00:00:01 |
+|* 12 |            INDEX RANGE SCAN | PK_SCM_SYS_LOOKUP_VALUE  |     6 |   204 |     2   (0)| 00:00:01 |
+|* 13 |            TABLE ACCESS FULL| SCM_OPERATION_M          |   830 | 32370 |    10   (0)| 00:00:01 |
+|* 14 |           TABLE ACCESS FULL | SCM_LINE_M               |    27 |  1431 |     3   (0)| 00:00:01 |
+|  15 |         TABLE ACCESS FULL   | SCM_SITE_M               |    17 |   357 |     5   (0)| 00:00:01 |
+|* 16 |        INDEX UNIQUE SCAN    | PK_SCM_COMPANY_M         |     1 |     5 |     0   (0)|          |
+|* 17 |       INDEX UNIQUE SCAN     | PK_SCM_PLANT_M           |     1 |    20 |     0   (0)|          |
+|  18 |      TABLE ACCESS FULL      | SCM_FACTORY_M            |     1 |    18 |     1   (0)| 00:00:01 |
+|  19 |    TABLE ACCESS FULL        | GT_SCP0098_ITEM_LIST     |  1960 |  1408K|     7   (0)| 00:00:01 |
+--------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("A"."COMPANY_ID"="B"."COMPANY_ID" AND "A"."DIVISION_ID"="B"."DIVISION_ID" AND 
+              "A"."SITE_ID"="B"."SITE_ID" AND "A"."PLANT_ID"="B"."PLANT_ID" AND 
+              "A"."FACTORY_ID"="B"."FACTORY_ID" AND "A"."OPERATION_ID"="B"."OPERATION_ID" AND 
+              "A"."LINE_ID"="B"."LINE_ID")
+   4 - access("HA"."FACTORY_ID"="HD"."FACTORY_ID" AND "HA"."COMPANY_ID"="HD"."COMPANY_ID")
+   7 - access("HA"."SITE_ID"="HI"."SITE_ID" AND "HA"."COMPANY_ID"="HI"."COMPANY_ID")
+   8 - access("HA"."DIVISION_ID"="HB"."SEGMENT1")
+   9 - access("HB"."LOOKUP_TYPE_CODE"='DIVISION_NAME')
+  10 - access("HA"."COMPANY_ID"="HE"."COMPANY_ID" AND "HA"."DIVISION_ID"="HE"."DIVISION_ID" AND 
+              "HA"."SITE_ID"="HE"."SITE_ID" AND "HA"."OPERATION_ID"="HE"."OPERATION_ID")
+  11 - access("HE"."OPERATION_GROUP_ID"="HF"."SEGMENT1")
+  12 - access("HF"."LOOKUP_TYPE_CODE"='SHOP_GROUP_ID')
+  13 - filter("HE"."ACTIVE_FLAG"='Y')
+  14 - filter("HA"."ACTIVE_FLAG"='Y')
+  16 - access("HA"."COMPANY_ID"="HH"."COMPANY_ID")
+  17 - access("HA"."COMPANY_ID"="HC"."COMPANY_ID" AND "HA"."DIVISION_ID"="HC"."DIVISION_ID" AND 
+              "HA"."SITE_ID"="HC"."SITE_ID" AND "HA"."PLANT_ID"="HC"."PLANT_ID")
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+   - this is an adaptive plan
+ 

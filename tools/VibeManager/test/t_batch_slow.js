@@ -44,6 +44,11 @@ try {
   // ⑥ 반영 성공 = 보류 안 함
   mk('G', { status: 'applying', autoMs: T0 }); st.order.push('G'); S.check(T0 + M); imp.save(Object.assign(imp.get('G'), { status: 'applied' }));
   a = S.afterAttempt('G', null, T0 + 45 * M); chk('6 반영됨 = 그대로', !a.parked && imp.get('G').status === 'applied' && !imp.get('G').park);
+  // ⑥-2 개선안 20261214183903_INC: 감시 기록 파일을 다른 프로세스가 잡아 직접 쓰기가 UNKNOWN 이어도 시도 시간이 파일에 남음
+  { const sf = path.join(vibeDir, 'orch', 'batch_slow_state.json'); mk('U', { status: 'applying', autoMs: T0 }); st.order.push('U'); S.check(T0 + M); imp.save(Object.assign(imp.get('U'), { status: 'apply-failed' }));
+    const orig = fs.writeFileSync;
+    try { fs.writeFileSync = (p, ...rest) => { if (String(p) === sf) { const e = new Error('UNKNOWN: unknown error, open'); e.code = 'UNKNOWN'; throw e; } return orig(p, ...rest); }; S.afterAttempt('U', null, T0 + 8 * M); } finally { fs.writeFileSync = orig; }
+    const u = JSON.parse(fs.readFileSync(sf, 'utf8')).U || {}; chk('6b 직접 쓰기 UNKNOWN = 시도 시간이 파일에 남음', u.spent === 480 && u.counted === T0, JSON.stringify(u)); }
   // ⑦ 목록, 풀기
   const L = S.list(); const md = fs.readFileSync(path.join(vibeDir, 'orch', 'batch_slow.md'), 'utf8');
   chk('7a 목록 5건(A B C D E)', L.length === 5 && ['A', 'B', 'C', 'D', 'E'].every(x => L.some(y => y.id === x)), L.map(x => x.id).join(','));

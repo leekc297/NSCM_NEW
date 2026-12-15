@@ -3,7 +3,7 @@
   "at": "2026-12-14T14:42:32+09:00",
   "ms": 1797226952104,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gateverdict 판정 경로 통합 laterfix 직접 적은 시험만 넘긴 시험 실패 추적",
   "title": "반영 뒤 게이트 합격 판정을 함수 1개로 모아 먼저 종료한 안, 묶음에 남은 안, 1건 반영이 같은 결과를 쓰고, 뒤 차례로 넘긴 시험 실패는 넘겨받은 안이 끝날 때까지 추적",
   "evidence": "orch-improve.js:1014~1023 laterFix, :1031~1034 waveFinal, :1217~1226 approveHeld, :102 addTestTargets. 20261204085857_INC 이력 104, 165줄(FAIL 0 → FAIL 3 인데 합격), 20261203201151_SELF 이력 58~60줄(같은 묶음, 같은 실패로 되돌림), 20261211184855_SELF 이력 136, 151줄과 supersededBy(넘겨받은 안이 고치지 않고 끝남). 겹침: 20261212192644_INC 는 testsAdded 제외만, 20261212134331_SELF 는 되돌릴 안 고르기만 다룸. 둘 다 일부만 같아 별도 안으로 올림. 먼저 반영돼 있으면 그 줄을 새 함수 안으로 옮기고 다시 만들지 않음 · 진단 사다리 묶음 L3|edits|orch-improve.js",
@@ -89,7 +89,42 @@
   "levelWhy": "orch-improve.js 7일 결함 수정 18건(기준 4). 같은 게이트 실패가 경로에 따라 합격과 되돌림으로 갈린 사례 12-12 19:11 묶음 1건 확인, 뒤 차례로 넘긴 이력 파일 158개",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-15T02:11:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T02:14:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 312/313개 파일 통과(PASS 9277, FAIL 2)(실행 중이던 점검 결과 사용, 잰 시각 02:13:37), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261215_self0211"
+    },
+    {
+      "at": "2026-12-15T02:14:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T02:27:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 313/314개 파일 통과(PASS 9288, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-15T02:27:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 반영 전(2026-12-15 02:14:48): t_gate_verdict.js 없음, t_wave_early_close.js PASS 25 ALL PASS, laterFix( 3줄. 반영 뒤: node --check orch-improve.js 통과, t_gate_verdict.js PASS 11 'ALL PASS'(02:24:33), t_wave_early_close.js PASS 25 'ALL PASS', laterFix( 2줄. 관련 시험 run_all.js --only 25개: 'ALL OK 파일 25/25 PASS 116 · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/WORKLOG.md, Doc/_doc_style/t_gate_verdict.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-15T02-14-39_claude_orch.log",
+      "sec": 611,
+      "costUsd": 2.1901993999999996,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "Doc/_doc_style/t_gate_verdict.js.style.csv",
+        "tools/VibeManager/test/t_gate_verdict.js"
+      ]
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_gate_verdict.js"
   ],
@@ -205,5 +240,83 @@
   ],
   "autoWaitMs": 1797228198898,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797268305198,
+  "autoFp": "a08daf3300",
+  "applyStartMs": 1797268479859,
+  "aiEndMs": 1797269090714,
+  "verifyJudge": {
+    "at": "2026-12-15T02:24:55+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 313/314개 파일 통과(PASS 9288, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self0211",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797269275369,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_gate_verdict.js . : 반영 전 파일 없음 → 반영 뒤 PASS 11, FAIL 0, ALL PASS(02:24:33)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_orch_agent.js FAIL 3, 뒤 차례 안의 testsAdded 에만 있음: 1건과 묶음 판정 둘 다 covered 0건, bad 참. 게이트 결과는 시험용 값으로 넣음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "먼저 종료한 a 와 묶음에 남은 c 가 둘 다 applied. 넘겨받을 안이 없으면 c 는 대기로 되돌림"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "묶음(t_c.js)과 1건 반영(t_a.js) 모두 covered 1건, 합격"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "넘겨받을 안이 같은 묶음이거나 판정 중인 안 자신이면 covered 0건, bad 참"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "superseded 로 끝나고 t_a.js 계속 실패: gate.coverlost 1건, 두 안 이력 1줄씩. 다음 게이트 뒤에도 1건 그대로"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "시험 통과 뒤 coveredFails 비움, gate.coverlost 0건. t_wave_early_close.js 반영 전 PASS 25 → 반영 뒤 PASS 25, 확인 이름 같음(시험 파일 안 고침). laterFix( 줄 수 반영 전 3(정의 1137, 호출 1188, 1216) → 반영 뒤 2(정의 1138, 호출 1160 = gateVerdict 안)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_gate_verdict.js"
+    ],
+    "verify_result": "반영 전(2026-12-15 02:14:48): t_gate_verdict.js 없음, t_wave_early_close.js PASS 25 ALL PASS, laterFix( 3줄. 반영 뒤: node --check orch-improve.js 통과, t_gate_verdict.js PASS 11 'ALL PASS'(02:24:33), t_wave_early_close.js PASS 25 'ALL PASS', laterFix( 2줄. 관련 시험 run_all.js --only 25개: 'ALL OK 파일 25/25 PASS 1165 FAIL 0 재실행 0 75.3s'(02:24:09 이전). 그 뒤 t_gate_verdict.js 의 확인 이름 1곳만 고치고 다시 실행함. 문장 규칙: 'orch-improve.js | 문장 330 | 위반 0'(반영 전 0 → 반영 뒤 0), 't_gate_verdict.js | 문장 13 | 위반 0'. run_all 전체는 미실행(VMO 게이트 몫)",
+    "note": "개선안 작성 뒤 20261212134331_SELF 가 waveFinal 에 laterFix 호출을 1곳 더 넣어 반영 전 줄 수가 개선안의 2줄과 다른 3줄이었음. 그 호출도 gateVerdict(again)로 옮겼고, 관련 안을 되돌린 뒤 다시 실행한 게이트에서도 실패한 시험을 한 번 더 돌림. coveredFails 는 합격한 판정에서만 남김(되돌린 반영의 실패는 넘기지 않음). 묶음의 from 은 편집이 남은 안 id 를 쉼표로 이은 값임. 반영 전 게이트에 시험 결과가 없으면 넘긴 실패를 판정하지 않음. 대기 안 20261212192644_INC 의 변경(testsAdded 제외)이 이번 반영에 들어감. t_wave_early_close.js 와 나머지 시험 대상은 고칠 것이 없어 그대로 둠",
+    "followups": []
+  },
+  "snap": "prop_20261214144232_SELF"
 }

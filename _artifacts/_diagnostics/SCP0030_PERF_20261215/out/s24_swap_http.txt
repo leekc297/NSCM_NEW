@@ -1,0 +1,12 @@
+현재 원문 46143 474cb4d77bbd8dc4493d30df936a144e ('VALID', '2026-12-15 10:45:46')
+바꿈 ('VALID', '2026-12-15 11:57:20')
+ERR 0
+call-proc login 200 | bodItem div=81,40,82,8 28.51s bytes=245,191,547 code=0 {'o_rc1': 303051, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0} | bodItemExcluded div=81,40,82,8 0.16s bytes=264,417 code=0 {'o_rc1': 581, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0} | bodItem div=81 9.51s bytes=91,016,382 code=0 {'o_rc1': 112362, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0} 
+call-proc login 200 | bodItem div=81,40,82,8 22.71s bytes=245,191,547 code=0 {'o_rc1': 303051, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0} | bodItemExcluded div=81,40,82,8 0.21s bytes=264,417 code=0 {'o_rc1': 581, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0} | bodItem div=81 8.84s bytes=91,016,382 code=0 {'o_rc1': 112362, 'O_RESULT_CURSOR': 1, 'DATARESULT': 0} 
+call-proc-stream login 200 | bodItem div=81,40,82,8 21.54s bytes=245,191,531 code=0 {'o_rc1': 303051, 'O_RESULT_CURSOR': 1} | bodItemExcluded div=81,40,82,8 0.18s bytes=264,401 code=0 {'o_rc1': 581, 'O_RESULT_CURSOR': 1} | bodItem div=81 7.67s bytes=91,016,366 code=0 {'o_rc1': 112362, 'O_RESULT_CURSOR': 1} 
+되돌림 ('VALID', '2026-12-15 11:59:07') 원문 같음 False
+ERR 0
+같음 True 46143 474cb4d77bbd8dc4493d30df936a144e
+[('PACKAGE', 'VALID', '13:52:53'), ('PACKAGE BODY', 'VALID', '11:59:23')]
+ERR 0
+INVALID 46

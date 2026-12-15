@@ -26,6 +26,8 @@ export enum SHEETS {
   POPUP_AUTH_REQ = 'popupAuthReq',
   /** My Work 팝업 — 샘플 일정 상세 (상세 내역은 화면설계서상 "추가 정의 필요") */
   POPUP_MY_WORK = 'popupMyWork',
+  /** 조회조건 등록 완료일 기본 구간 — PKG_SDM1010.P_SDM1010_GET_PERIOD (커서 'data') */
+  PERIOD = 'period',
 }
 
 // 서버 응답 result 안의 데이터 키(응답). 요청명(SHEETS)과 다를 수 있다.

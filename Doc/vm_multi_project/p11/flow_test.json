@@ -1,9 +1,9 @@
 {
  "proposal": "20261205162011_SELF",
  "generator": "Doc/vm_multi_project/p11/flow_test.py",
- "started_at": "2026-12-13 14:15:49",
- "finished_at": "2026-12-13 14:15:54",
- "sec": 5.3,
+ "started_at": "2026-12-14 16:31:50",
+ "finished_at": "2026-12-14 16:31:57",
+ "sec": 6.8,
  "project": {
   "root": "%TEMP%\\vm_p11_project",
   "copy": "%TEMP%\\vmo_flow_run",
@@ -382,7 +382,7 @@
       "cmd": "python.exe -u judge.py TST0001 --no-db",
       "rc": 0,
       "timeout": false,
-      "sec": 0.3,
+      "sec": 0.4,
       "tail": [
        "[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀",
        "TST0001: 판정 반영 E2E 0 · META 2 · STATIC 0 · DEFECT 0 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 0 · SIMILAR_VERDICT 0 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 1 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 1 ",
@@ -423,7 +423,7 @@
       "cmd": "python.exe -u make_verify_docs.py TST0001",
       "rc": 0,
       "timeout": false,
-      "sec": 0.8,
+      "sec": 1.5,
       "tail": [
        "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0001_TST0001_ActionItemList_v1.xlsx (설정 DB_ONLY)",
        "UI 테스트 Sheet: 대상 아님(TST0001 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
@@ -665,7 +665,7 @@
       "cmd": "python.exe -u make_verify_docs.py TST0002",
       "rc": 0,
       "timeout": false,
-      "sec": 0.8,
+      "sec": 0.9,
       "tail": [
        "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0002_TST0002_ActionItemList_v1.xlsx (설정 DB_ONLY)",
        "UI 테스트 Sheet: 대상 아님(TST0002 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",

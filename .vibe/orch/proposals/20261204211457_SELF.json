@@ -68,6 +68,11 @@
         "tools/VibeManager/extension.js",
         "tools/VibeManager/test/t_wb_load.js"
       ]
+    },
+    {
+      "at": "2026-12-14T16:16:40+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T16:15:36+09:00"
     }
   ],
   "self": true,
@@ -148,5 +153,7 @@
     "verify_result": "2026-12-14 14:32:13 시작. newProject(dir) 호출 0건 → 1건. node --check extension.js: SYNTAX_OK. t_wb_load.js: FAIL 0, 새 시험 5건 PASS. t_wizard_panel.js: ALL PASS. doc_style extension.js 위반 0 → 0. run_all.js: 반영 전 게이트 기록 305/306 PASS 8978 FAIL 2 → 반영 뒤 305/306 PASS 8983 FAIL 2(종료 코드 1). 실패 파일은 반영 전부터 어긋난 t_packs.js 1개임",
     "note": "명령 등록과 마법사 열기는 20261204194552_SELF 로 이미 들어 있어 남은 부분(project.json 없는 폴더 추가)만 고침. 고른 폴더는 마법사를 연 뒤 1번 '루트 폴더' 입력 값으로 채움. package.json 과 나머지 시험 대상 파일은 변경 없음."
   },
-  "snap": "prop_20261204211457_SELF"
+  "snap": "prop_20261204211457_SELF",
+  "effectiveMs": 1797232536249,
+  "effectiveAt": "2026-12-14T16:15:36+09:00"
 }

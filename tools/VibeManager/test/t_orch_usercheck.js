@@ -1054,7 +1054,17 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       bm.setWaitWhy(''); v = det(); chk('U43 waitWhy 없음 = 대기 사유 기록 없음', /대기 사유 기록 없음/.test(v), v); PROP[1] = p0; }
     B({ endedN: 1, lastEndMs: now - 30 * M, paused: true }); chk('U43 멈춤 = 0', fails('U43').length === 0);
     B({ endedN: 2, lastEndMs: now - 30 * M }); chk('U43 항목 다 끝남(U46 이 봄) = 0', fails('U43').length === 0);
-    B({ endedN: 1, lastEndMs: now - 30 * M, phase: 'plan' }); chk('U43 단계 plan = 0', fails('U43').length === 0); PROP = [];
+    B({ endedN: 1, lastEndMs: now - 30 * M, phase: 'plan' }); chk('U43 단계 plan = 0', fails('U43').length === 0);
+    // 개선안 20261212193542_INC: 목록 안 반영 실패 진단(selfcheck.repair)도 진행으로 셈, 다음 항목 = 앞 차례 대기, 준비 확인이 아닌 첫 안. 실례 12-12 19:20 B20261212_102540
+    { const rep = (id, a) => ({ type: 'selfcheck.repair', ms: now - a * M, id, decision: 'revise' });
+      PROP = [{ id: 'a1', status: 'pending', title: 'a1', waitNote: '앞 차례 대기: z1' }, { id: 'a2', status: 'pending', title: 'a2', waitNote: '' }]; B({ endedN: 0, lastEndMs: now - 8 * M });
+      EV = [rep('a2', 4)]; v = fails('U43'); chk('U43 마지막 끝 8분 + 목록 안 진단 4분 전 = 0', v.length === 0, J(v));
+      EV = [rep('a2', 6)]; v = fails('U43'); chk('U43 목록 안 진단 6분 전 = 실패 1(6분)', v.length === 1 && /시작 안 됨 6분/.test(v[0].what), J(v));
+      EV = [rep('z9', 4)]; v = fails('U43'); chk('U43 목록 밖 진단은 세지 않음 = 실패 1(8분)', v.length === 1 && /시작 안 됨 8분/.test(v[0].what), J(v)); EV = [];
+      v = fails('U43'); chk('U43 첫 안 앞 차례 대기 = 다음 항목은 둘째 안, 사유 없는 안 1건', v.length === 1 && /다음 항목 a2 상태 pending/.test(v[0].detail) && /사유 없는 안 1건/.test(v[0].detail), J(v));
+      PROP[0] = Object.assign({}, PROP[0], { waitNote: '준비 확인 next' }); v = fails('U43'); chk('U43 첫 안 준비 확인 = 다음 항목은 둘째 안', v.length === 1 && /다음 항목 a2 /.test(v[0].detail), J(v));
+      PROP[1] = Object.assign({}, PROP[1], { waitNote: '앞 차례 대기: a1' }); v = fails('U43'); chk('U43 남은 안이 앞 차례 대기, 준비 확인뿐 = 종전대로 첫 안, 사유 없는 안 0건', v.length === 1 && /다음 항목 a1 /.test(v[0].detail) && /사유 없는 안 0건/.test(v[0].detail), J(v)); }
+    PROP = [];
     // U47 같은 id 반영 실패 되풀이
     B({}); const F = (id, ago, o) => Object.assign({ type: 'selfcheck.autoapply', ms: now - ago * M, id, ok: false, status: 'apply-failed', title: 'GATE_PASS 판정' }, o);
     EV = [F('a2', 30), F('a2', 20)]; v = fails('U47'); chk('U47 같은 id 반영 실패 2회 = 실패 1', v.length === 1 && v[0].key === 'S13|U47|a2' && /2회 실패 a2/.test(v[0].what), J(v));
@@ -1106,7 +1116,7 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
       PROP = [Q('q1', 9 * M), Q('q2', 5 * M)]; chk('U52 통과 표본: 시작이 4분 다른 2건 = 따로 셈, 0', fails('U52').length === 0, J(fails('U52')));
       PROP = [Q('zz', 30 * M)]; chk('U52 통과 표본: 목록 밖 항목 = 0', fails('U52').length === 0);
       PROP = [Q('q1', 30 * M, { status: 'approved', history: [{ at: new Date(n52 - 1 * M).toISOString(), by: '사용자', what: '승인' }] })]; chk('U52 통과 표본: 앞 시도 30분 전, 1분 전 승인 = 0', fails('U52').length === 0, J(fails('U52')));
-      PROP = [Q('q1', 28 * M), Q('q2', 28 * M - 2000), Q('q3', 28 * M - 5000)]; EV = [{ type: 'selfcheck', ms: n52 - 29 * M, sec: 20, why: '정기', pid: 11 }, { type: 'selfcheck', ms: n52 - 26 * M, sec: 90, why: '개선안 반영 게이트', pid: 12 }];
+      PROP = [Q('q1', 28 * M), Q('q2', 28 * M - 2000), Q('q3', 28 * M - 5000)]; EV = [{ type: 'selfcheck', ms: n52 - 29 * M, sec: 20, why: '정기', pid: 11 }, { type: 'selfcheck', ms: n52 - 27.5 * M, sec: 90, why: '개선안 반영 게이트', pid: 12 }];
       v = fails('U52'); chk('U52 실패 표본: 같은 시각에 시작한 3건 28분째 = 묶음 1건(창 다시 로드, 자가진단 표시)', v.length === 1 && v[0].key === `S13|U52|${ID}|${n52 - 28 * M}` && /항목 3건 반영 전 점검 28분째\(기준 8분\)/.test(v[0].what) && /1번 q1\(pending\)/.test(v[0].detail) && /3번 q3/.test(v[0].detail) && !/창 다시 로드 기록 없음/.test(v[0].detail) && /개선안 반영 게이트 90초/.test(v[0].detail), J(v));
       EV = [{ type: 'watch.suspend', ms: n52 - 2 * M, from_ms: n52 - 27 * M, to_ms: n52 - 2 * M }]; chk('U52 통과 표본: 28분 중 25분 PC 멈춤 = 0', fails('U52').length === 0, J(fails('U52'))); EV = [];
       PROP = [Q('q1', 9 * M), Q('q2', 9 * M - 3000)]; v = fails('U52'); chk('U52 실패 표본: 함께 시작한 2건 9분째 = 실패 1(기준 8분)', v.length === 1 && /항목 2건/.test(v[0].what), J(v));
@@ -1219,6 +1229,10 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('U49 같은 안 이어진 회차 3개 묶음 = 실패 1, 다시 잼 표시', v.length === 1 && /회차 3개/.test(v[0].detail) && /다시 잼 1\(VM 파일 변경\)/.test(v[0].detail), J(v));
     EV = [G(t0, 200, ['S1', 'S2', 'S4'], 'P_C'), G(t0 + 400000, 200, ['S1', 'S2', 'S4'], 'P_C')]; chk('U49 간격 200초 떨어진 회차 = 따로 판정, 0', fails().length === 0, J(fails()));
     EV = [G(t0, 200, ['S1', 'S2', 'S4'], 'P_D'), G(t0 + 150000, 150, ['S1', 'S2', 'S4'], 'P_E')]; chk('U49 다른 안 id = 묶지 않음, 0', fails().length === 0, J(fails()));
+    // 개선안 20261213100521_INC: 2026-12-13 08:47 반영 전 게이트 195초, 08:51 반영 뒤 게이트 187초(같은 안, 간격 42초, restaleNo 0)는 게이트 2회
+    EV = [G(t0, 195, ['S1', 'S2', 'S4'], 'P_H'), G(t0 + 229000, 187, ['S1', 'S2', 'S4'], 'P_H')]; chk('U49 같은 안 반영 전, 반영 뒤 게이트(간격 42초, 다시 잼 없음) = 따로 판정, 0', fails().length === 0, J(fails()));
+    EV = [G(t0, 208, ['S1', 'S2', 'S4'], ''), G(t0 + 149000, 149, ['S1', 'S2', 'S4'], '', { why: '개선안 반영 게이트(점검 중 VM 파일 변경, 다시 잼)' })]; v = fails();
+    chk("U49 why 에 '다시 잼' 있는 회차 = 앞 회차와 묶음, 실패 1(357초)", v.length === 1 && /게이트 357초/.test(v[0].what), J(v));
     EV = [Object.assign(G(t0, 900, ['S1', 'S2', 'S4'], 'P_F'), { why: 'VM 파일 변경' })]; chk('U49 게이트 아닌 점검 900초 = 0', fails().length === 0);
     EV = [G(now - 25 * 60 * M, 900, ['S1', 'S2', 'S4'], 'P_G')]; chk('U49 24시간 지난 기록 = 0', fails().length === 0);
     W('.vibe/orch/selfcheck/result.json', { checks: { S1: { ms: 2700, at: new Date(t0 - 600000).toISOString() }, S2: { ms: 610000, at: new Date(t0 - 2000).toISOString() }, S4: { ms: 450, at: new Date(t0).toISOString() }, S13: { ms: 13000, at: new Date(t0 - 5 * 3600000).toISOString() } } });
@@ -1244,6 +1258,15 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     { const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const h0 = fs.readFileSync(hj, 'utf8'); const h = JSON.parse(h0); h.repairScope = 'DB_FE'; fs.writeFileSync(hj, J(h)); PROP = [RJ('Z2', ['nscm-fe/src/a.tsx'], t1, 'VMO')]; v = u50(); chk('U50 UI/DB MODE(DB_FE) FE 대상 반려 = 실패 1', v.length === 1 && /Z2/.test(v[0].detail), J(v)); fs.writeFileSync(hj, h0); }
     PROP = [HD('Z3', ['tools/VibeManager/a.js'], t1, { userHold: false, repair: { decision: 'stop', at: t2 }, history: [{ at: t1, by: 'VMO', what: '반영 실패. 검증 실패' }] })]; v = u50();
     chk('U50 재진단 stop(사람 판단 대기) = 실패 1', v.length === 1 && /Z3 사람 판단 대기/.test(v[0].detail), J(v));
+    // 개선안 20261210122129_INC, 20261212144709_INC: 할 일 없음으로 진단해 반려한 안은 셈에서 뺌(실례 20261203090808_SELF, 20261210174116_INC), 포기로 끝난 반려는 셈
+    const rj = { decision: 'reject', at: t1, cause: '대상 4건이 status applied', reason: '할 일이 없음' };
+    PROP = [RJ('V1', ['.vibe/orch/proposals/a.json'], t1, 'VMO 권장안', { repair: rj }), RJ('V2', ['tools/VibeManager/a.js'], t2, 'VMO 권장안', { repair: J(rj) })];
+    chk('U50 진단 reject + cause 있음(객체, 문자열) = 0', u50().length === 0, J(u50()));
+    const GV = (id, why, x) => Object.assign(RJ(id, ['tools/VibeManager/a.js'], t1, 'VMO 권장안', x), { history: [{ at: t1, by: 'VMO 권장안', what: `반려 — VMO 권장안 반려(사람 판단 없이 진행, 사용자 지시 2026-12-03): ${why}` }] });
+    PROP = [GV('V3', '실패 원인 진단이 2번 결과를 내지 못함', { repair: null, repairErr: 2 })]; v = u50();
+    chk('U50 진단 결과 없음 2번 반려 = 실패 1', v.length === 1 && /1건/.test(v[0].what) && /V3 반려/.test(v[0].detail), J(v));
+    PROP = [GV('V4', '같은 원래 안(V0)에서 3번 고쳐도 반영 실패'), GV('V5', '고친 안 내용이 비어 있음', { repair: { decision: 'revise', cause: '원인' } }), GV('V6', '사유 미기록', { repair: { decision: 'reject', cause: '' } }), GV('V7', '사유', { repair: '{깨진 JSON' })]; v = u50();
+    chk('U50 포기 반려(반복 실패, 고친 안 내용 빔), cause 없음, repair 읽기 실패 = 실패 1(4건)', v.length === 1 && /4건/.test(v[0].what), J(v));
     { const l50 = (JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')).items || []).find(i => i.id === 'U50'); chk('원장 U50 humanWaitOverReject active + 감지기 함수 있음', !!l50 && l50.detector === 'humanWaitOverReject' && l50.status === 'active' && typeof uc.DETECTORS.humanWaitOverReject === 'function'); }
     [INC, PROP, EV] = keep; }
   // U71 VMA, VMU 실행 중 상황판 프롬프트 칸 '-'(개선안 20261209073724_SELF · 2026-12-04 07:06 지적)
@@ -1383,6 +1406,26 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     act(now - 43 * M); EV = [{ type: 'consult.hold', ms: now - 18 * M, why: 'BATCH JOB B20261202_110738 진행 중', queued: 0 }];
     r = run(); { const u = r.filter(i => i.uid === 'U32'); chk('U32 12-04 표본 창 로드 08:08, 미룸 08:33, now 08:51 = fail 아님(warn 1건)', u.length === 1 && u[0].level === 'warn' && /컨설팅 대기\(BATCH JOB B20261202_110738 진행 중\) 43분/.test(u[0].what), JSON.stringify(u)); }
     EV = []; act(now - 40 * M);
+    // 개선안 20261212193025_INC 사건 2026-12-12 19:20:44 표본(events.jsonl 시각 그대로). 엔진에서는 orch-consult ready() 거짓이라 기록으로만 판정
+    { const keep = mods['orch-consult']; mods['orch-consult'] = { ready: () => false, meta: () => ({ running: true }) };
+      const BUSY = '에이전트가 다른 일 중'; const END = '에이전트 자리를 60분 기다려도 나지 않음(다른 일 진행 중)'; const tm = s => { const [h, m, q] = s.split(':').map(Number); return (h * 3600 + m * 60 + q) * 1000; };
+      const all = [['18:05:14', 'hold', { why: 'BATCH JOB B20261212_102540(보완) 진행 중' }], ['18:10:48', 'request'], ['18:10:48', 'wait', { why: BUSY }], ['19:08:57', 'wait', { why: BUSY }], ['19:11:10', 'end', { ok: false, why: END }], ['19:12:51', 'request'], ['19:12:51', 'wait', { why: BUSY }], ['19:15:58', 'start'], ['19:22:27', 'end', { ok: true }]];
+      const at = cur => { const z = now - tm(cur); act(z + tm('17:05:12')); EV = all.filter(e => tm(e[0]) <= tm(cur)).map(([t, k, o]) => Object.assign({ type: `consult.${k}`, ms: z + tm(t) }, o || {})); return run().filter(i => i.uid === 'U32'); };
+      let u = at('19:20:44'); chk('U32 12-12 표본 19:15:58 시작, now 19:20:44, ready() 거짓 = 0건', u.length === 0, JSON.stringify(u));
+      u = at('19:14:00'); chk('U32 12-12 표본 now 19:14:00, 마지막 자리 대기 = warn 1건(사유, 마지막 시각)', u.length === 1 && u[0].level === 'warn' && u[0].what.includes(`컨설팅 대기(${BUSY})`) && /마지막 자리 대기 \d\d:\d\d$/.test(u[0].what), JSON.stringify(u));
+      u = at('19:12:00'); chk('U32 12-12 표본 now 19:12:00, 마지막 끝(실패) = warn 1건(사유 표시)', u.length === 1 && u[0].level === 'warn' && u[0].what.includes(END), JSON.stringify(u));
+      const one = (age, k, o) => { act(now - 29 * 60 * M); EV = [Object.assign({ type: `consult.${k}`, ms: now - age * M }, o || {})]; return run().filter(i => i.uid === 'U32'); };
+      for (const [k, o, lb] of [['wait', { why: BUSY }, '자리 대기'], ['request', {}, '요청'], ['end', { ok: false, why: END }, '끝(실패)']]) {
+        u = one(69, k, o); chk(`U32 마지막 ${lb} 뒤 69분(60분 + 10분 안) = warn 1건`, u.length === 1 && u[0].level === 'warn' && u[0].what.includes(`마지막 ${lb} `), JSON.stringify(u));
+        u = one(71, k, o); chk(`U32 마지막 ${lb} 뒤 71분 = fail 1건(종류, 시각 표시)`, u.length === 1 && u[0].level === 'fail' && u[0].detail.includes(`마지막 ${lb} `) && /뒤 71분 새 기록 없음/.test(u[0].detail), JSON.stringify(u)); }
+      u = one(69, 'start'); chk('U32 시작 뒤 69분, 끝 없음 = 0건', u.length === 0, JSON.stringify(u));
+      u = one(71, 'start'); chk('U32 시작 뒤 71분, 끝 없음 = fail 1건', u.length === 1 && u[0].level === 'fail' && /마지막 시작 .* 뒤 71분 새 기록 없음/.test(u[0].detail), JSON.stringify(u));
+      const long = (h, last) => { act(now - 29 * 60 * M); EV = [{ type: 'consult.wait', ms: now - h * 60 * M, why: BUSY }, Object.assign({ ms: now - 3 * M, why: BUSY }, last)]; return run().filter(i => i.uid === 'U32'); };
+      for (const last of [{ type: 'consult.wait' }, { type: 'consult.request' }, { type: 'consult.end', ok: false }]) { u = long(25, last); chk(`U32 첫 자리 대기 뒤 25시간, 마지막 ${last.type} 3분 전 = fail 1건(상한 24시간)`, u.length === 1 && u[0].level === 'fail' && /상한 24시간 넘음/.test(u[0].detail), JSON.stringify(u)); }
+      u = long(23, { type: 'consult.wait' }); chk('U32 첫 자리 대기 뒤 23시간, 마지막 대기 3분 전 = warn 1건', u.length === 1 && u[0].level === 'warn', JSON.stringify(u));
+      u = long(25, { type: 'consult.start' }); chk('U32 첫 자리 대기 뒤 25시간, 3분 전 시작 = 0건', u.length === 0, JSON.stringify(u));
+      hjR({ roleEnabled: false, roleBatchPark: true, consultHoldMaxHours: 10 }); u = long(11, { type: 'consult.wait' }); chk('U32 consultHoldMaxHours 10, 첫 자리 대기 뒤 11시간 = fail 1건', u.length === 1 && u[0].level === 'fail' && /상한 10시간 넘음/.test(u[0].detail), JSON.stringify(u));
+      hjR({ roleEnabled: false, roleBatchPark: true }); mods['orch-consult'] = keep; EV = []; act(now - 40 * M); }
     W(mf, {}); chk('U32 컨설팅 실행 기록 없음(기능 신설) + 창 로드 40분 = fail', has(run(), 'U32'));
     act(now - 5 * M); chk('U32 창 로드 5분(graceMin 10 안) = 통과', !has(run(), 'U32'));
     act(now - 40 * M); running = true; chk('U32 컨설팅 실행 중 = 통과', !has(run(), 'U32')); running = false;
@@ -2064,6 +2107,59 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     EV = [{ type: 'ai.slot', ms: now - 3 * M, state: 'take', owner: '20261210_114536_R5_ALL', kind: 'incident' }]; clrSt();
     r = run(); chk('U3 ai.slot take 뒤 free 없음 = 자리 사용 중(slotUse warn, 사건 에이전트), 첫 기록 3분 전 = 단계 2', k3(r, 'slotIdle').length === 0 && /점유 사건 에이전트 20261210_114536_R5_ALL 3분째/.test((k3(r, 'slotUse')[0] || {}).detail || '') && k3(r, 'stuckProp').length === 1, J(r));
     stage(0); clrSt(); if (agent0) mods['orch-agent'] = agent0; else delete mods['orch-agent']; [INC, PROP, EV, review] = keep; }
+  // 개선안 20261214231121_SELF: 경과 시간 = elapsed 하나. 절전(watch.suspend), 확장 멈춤(host_block.jsonl), 창이 닫혀 있던 시간을 같은 방식으로 뺌
+  { const keep = [INC, PROP, EV]; INC = []; PROP = []; EV = []; const J = v => JSON.stringify(v); const S = 1000; const T = Date.now(); const iso = ms => new Date(ms).toISOString(); const od = path.join(vibeDir, 'orch');
+    const hbF = path.join(od, 'host_block.jsonl'); const bf = path.join(od, 'batch.json'); const rqF = path.join(od, 'batch_requests.json'); const opF = path.join(od, 'batch_opts.json'); const evF = path.join(od, 'events.jsonl'); const jd = path.join(vibeDir, 'jobs'); const jk = jd + '_elkeep';
+    const files = [hbF, bf, rqF, opF, evF, stF, ucF].map(p => [p, fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null]); for (const p of [hbF, bf, rqF, opF, evF, ucF]) fs.rmSync(p, { force: true }); if (fs.existsSync(jd)) fs.renameSync(jd, jk);
+    const hb = rows => fs.writeFileSync(hbF, rows.map(([a, b, pid]) => J({ from: iso(a), to: iso(b), ms: b - a, pid })).join('\n') + '\n'); const sus = (a, b) => ({ type: 'watch.suspend', ms: b, pid: 7, from_ms: a, to_ms: b }); const sc = (ms, pid) => ({ type: 'selfcheck', ms, pid, why: '정기', sec: 1 });
+    const el = (evs, from, to, pids) => uc.elapsed({ now: T, events: evs }, from, to, pids); const is = (v, ms, paused) => Math.abs(v.ms - ms) < 2 && Math.abs(v.paused - paused) < 2; let v;
+    // ① 구간 합치기
+    v = el([], T - 20 * M, T); chk('elapsed 멈춤 없음 = 경과 그대로', is(v, 20 * M, 0), J(v));
+    hb([[T - 15 * M, T - 5 * M, 7]]); v = el([sus(T - 15 * M, T - 5 * M)], T - 20 * M, T, 7); chk('elapsed 같은 구간이 watch.suspend, host_block 에 함께 있음 = 1번만 뺌(10분)', is(v, 10 * M, 10 * M), J(v));
+    v = el([sus(T - 12 * M, T - 2 * M)], T - 20 * M, T, 7); chk('elapsed 일부만 겹친 구간 = 합친 13분 뺌', is(v, 7 * M, 13 * M), J(v));
+    v = el([], T - 20 * M, T, 8); chk('elapsed 다른 pid 의 host_block = 빼지 않음', is(v, 20 * M, 0), J(v));
+    v = el([sc(T - 4 * M, 7)], T - 20 * M, T); chk('elapsed pids 없음 = 구간 안 자가진단 기록의 pid 로 봄', is(v, 10 * M, 10 * M), J(v));
+    v = el([sc(T - 30 * M, 7)], T - 20 * M, T); chk('elapsed pids 없음, 구간 안 자가진단 기록 없음 = host_block 빼지 않음', is(v, 20 * M, 0), J(v));
+    v = el([], T - 10 * M, T, 7); chk('elapsed 구간 밖 멈춤은 잘라 냄(5분)', is(v, 5 * M, 5 * M), J(v)); fs.rmSync(hbF);
+    // ② 창이 닫혀 있던 시간
+    const ln = (ms, pid) => ({ type: 'proc.start', ms, pid });
+    v = el([ln(T - 19 * M, 1), ln(T - 15 * M, 1), ln(T - 5 * M, 2), ln(T - M, 2)], T - 20 * M, T); chk('elapsed pid 가 바뀐 10분 공백 = 뺌', is(v, 10 * M, 10 * M), J(v));
+    v = el([ln(T - 15 * M, 1), ln(T - 5 * M, 1)], T - 20 * M, T); chk('elapsed 같은 pid 10분 공백 = 빼지 않음', is(v, 20 * M, 0), J(v));
+    v = el([ln(T - 15 * M, 1), ln(T - 13.1 * M, 2)], T - 20 * M, T); chk('elapsed pid 가 바뀐 114초 공백 = 빼지 않음', is(v, 20 * M, 0), J(v));
+    v = el([ln(T - 18 * M, 2), ln(T - 15 * M, 1), ln(T - 5 * M, 2), ln(T - M, 1)], T - 20 * M, T); chk('elapsed 확장과 엔진이 번갈아 적는 공백(pid 가 앞뒤에 또 나옴) = 빼지 않음', is(v, 20 * M, 0), J(v));
+    // ③ 감지기: 멈춤이 대부분 = fail 0건, 멈춤 없음 = 종전대로 fail 1건. 멈춤은 세 종류로 나눠 봄
+    const fails = id => run().filter(i => i.uid === id && i.level === 'fail'); const setSt = o => { const q = JSON.parse(fs.readFileSync(stF, 'utf8')); Object.assign(q, o); fs.writeFileSync(stF, J(q)); };
+    const kinds = { '절전': (a, b) => { EV = [sus(a, b)]; }, '확장 멈춤': (a, b) => { EV = [sc(b + 1000, 7)]; hb([[a, b, 7]]); }, '창 닫힘': (a, b) => { EV = [ln(a, 1), ln(b, 2)]; } };
+    const both = (id, ago, set, n0) => { const a = T - ago + 30 * S, b = T - 20 * S; for (const [k, put] of Object.entries(kinds)) { EV = []; fs.rmSync(hbF, { force: true }); set(); put(a, b); const r = fails(id); chk(id + ' 경과 대부분이 ' + k + ' = fail 0건', r.length === 0, J(r)); }
+      EV = []; fs.rmSync(hbF, { force: true }); set(); const r = fails(id); chk(id + ' 멈춤 없음 = 종전대로 fail ' + (n0 || 1) + '건, 멈춤 문구 없음', r.length === (n0 || 1) && r.every(i => !/멈춤 [\d.]+분 뺌/.test(i.detail)), J(r)); };
+    const B = o => fs.writeFileSync(bf, J(Object.assign({ id: 'B20261214_000000', topic: '보완', phase: 'run', ids: ['a1', 'a2'], order: ['a1', 'a2'], runMs: T - 90 * M, lastEndMs: T - 5 * M, endedN: 1 }, o))); const PP = (id, o) => Object.assign({ id, status: 'pending', ms: T - 300 * M, title: id, targets: ['.claude/settings.json'] }, o);
+    both('U35', 45 * M, () => { PROP = [PP('A1', { history: [{ at: iso(T - 45 * M), by: '사용자', what: '승인' }] })]; });
+    PROP = []; const job = () => W('.vibe/jobs/J20261214_000000/job.json', { id: 'J20261214_000000', status: 'running', kind: 'chain', screens: [{ id: 'DMF0004', status: 'run', actor: 'script', startedAt: iso(T - 10 * M), prog: '', flow: { steps: [] } }] });
+    both('U36', 10 * M, job); fs.rmSync(jd, { recursive: true, force: true });
+    both('U41', 30 * M, () => { fs.writeFileSync(rqF, J([{ id: 'BQ1', at: locT(T - 60 * M), after: 'Doc/none/GATE_PASS', title: 'P5' }])); setSt({ u41: { BQ1: T - 30 * M } }); });
+    both('U46', 30 * M, () => fs.writeFileSync(rqF, J([{ id: 'BQ1', at: locT(T - 30 * M), after: '', title: 'P1' }]))); fs.rmSync(rqF, { force: true });
+    both('U46', 30 * M, () => B({ endedN: 2, lastEndMs: T - 30 * M }));
+    fs.writeFileSync(opF, J({ par: 3 })); both('U45', 10 * M, () => { PROP = ['p1', 'p2', 'p3'].map((id, i) => PP(id, { targets: ['tools/VibeManager/' + 'abc'[i] + '.js'] })); B({ ids: ['p1', 'p2', 'p3'], order: ['p1', 'p2', 'p3'], deps: {}, endedN: 0, lastEndMs: T - M }); setSt({ u45: { id: 'B20261214_000000', since: T - 10 * M } }); }); fs.rmSync(opF, { force: true }); PROP = [];
+    // 12-12 U43 사례: 끝 08:30:07, 판정 08:37:36(449초), 그중 멈춤 403초
+    for (const [k, put] of Object.entries(kinds)) { EV = []; fs.rmSync(hbF, { force: true }); PROP = [PP('a1', { status: 'applied' }), PP('a2')]; const t1 = Date.now(); B({ endedN: 1, lastEndMs: t1 - 449 * S }); put(t1 - 420 * S, t1 - 17 * S); v = fails('U43'); chk('U43 12-12 사례(449초 중 ' + k + ' 403초) = fail 0건', v.length === 0, J(v)); }
+    fs.rmSync(hbF, { force: true }); EV = []; B({ endedN: 1, lastEndMs: Date.now() - 449 * S }); chk('U43 같은 449초에 멈춤 없음 = fail 1건', fails('U43').length === 1);
+    // U37 진행 없음, 완료 수(warn)
+    const w37 = () => run().filter(i => i.uid === 'U37' && i.level === 'warn' && /진행 없음/.test(i.what)); B({ lastEndMs: T - 70 * M, runMs: T - 200 * M }); chk('U37 70분 진행 없음 = warn 1건', w37().length === 1); EV = [sus(T - 60 * M, T - 20 * M)]; chk('U37 70분 중 40분 절전 = 0건', w37().length === 0, J(w37())); fs.rmSync(bf, { force: true }); EV = [];
+    // U3 승인 대기: 승인 뒤 45분, 다음 시도 시각 지남
+    const ap = () => run().filter(i => i.key === 'S13|U3|approvedWait'); PROP = [PP('C1', { approvedWait: { by: '사용자', ms: T - 45 * M } })]; chk('U3 승인 대기 45분, 멈춤 없음 = fail 1건', ap().length === 1 && /승인 뒤 45분 /.test(ap()[0].detail), J(ap())); EV = [sus(T - 40 * M, T - 5 * M)]; chk('U3 승인 대기 45분 중 35분 절전 = fail 0건', ap().length === 0, J(ap()));
+    PROP = [PP('C2', { approvedWait: { by: '사용자', ms: T - 90 * M, why: '에이전트가 다른 조치 중', nextMs: T - 39 * M } })]; EV = [sus(T - 39 * M, T - 10 * S)]; chk('U3 다음 시도 시각이 절전 중에 지남 = fail 0건', ap().length === 0, J(ap())); EV = []; chk('U3 다음 시도 시각 39분 지남, 멈춤 없음 = fail 1건', ap().length === 1); PROP = [];
+    // 멈춤을 빼도 기준을 넘으면 fail, detail 에 뺀 시간
+    EV = [sus(T - 80 * M, T - 60 * M)]; PROP = [PP('A2', { history: [{ at: iso(T - 90 * M), by: '사용자', what: '승인' }] })]; v = fails('U35'); chk('U35 90분 중 20분 절전 = fail 1건, 70분째, 멈춤 20분 뺌', v.length === 1 && /70분째/.test(v[0].what) && /멈춤 20분 뺌/.test(v[0].detail), J(v)); PROP = []; EV = [];
+    // ④ elapsed 를 쓰지 않은 감지기 = usercheck.pauseMiss 를 key 마다 1번, 판정은 그대로
+    const lf = path.join(vmd, 'user_checks.json'); const l0 = fs.readFileSync(lf, 'utf8'); const L = JSON.parse(l0); L.items = L.items.concat([{ id: 'U9001', status: 'active', detector: 'elTestA', quote: 'a' }, { id: 'U9002', status: 'active', detector: 'elTestB', quote: 'b' }]); fs.writeFileSync(lf, J(L));
+    uc.DETECTORS.elTestA = () => [{ level: 'fail', what: 'a', detail: '', key: 'S13|U9001|half', ms: T - 20 * M }, { level: 'fail', what: 'a', detail: '', key: 'S13|U9001|less', ms: T - 60 * M }, { level: 'warn', what: 'a', detail: '', key: 'S13|U9001|warn', ms: T - 20 * M }, { level: 'fail', what: 'a', detail: '', key: 'S13|U9001|noms' }];
+    uc.DETECTORS.elTestB = (u, x) => { uc.elapsed(x, T - 20 * M, x.now); return [{ level: 'fail', what: 'b', detail: '', key: 'S13|U9002|el', ms: T - 20 * M }]; };
+    { const q = JSON.parse(fs.readFileSync(stF, 'utf8')); q.trial = Object.assign({}, q.trial, { elTestA: { born: T, since: T, stage: 'done', hits: [] }, elTestB: { born: T, since: T, stage: 'done', hits: [] } }); fs.writeFileSync(stF, J(q)); }
+    EV = [sus(T - 18 * M, T - 4 * M)]; run(); v = run().filter(i => i.uid === 'U9001'); const pm = fs.existsSync(evF) ? fs.readFileSync(evF, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(e => e.type === 'usercheck.pauseMiss' && /^U900/.test(e.uid)) : [];
+    chk('pauseMiss: 절반 이상 멈춤인 fail 1건만, 두 번 점검해도 1번(절반 미만, warn, 시각 없음, elapsed 쓴 감지기 제외)', pm.length === 1 && pm[0].uid === 'U9001' && pm[0].key === 'S13|U9001|half' && pm[0].pausedMs === 14 * M, J(pm)); chk('pauseMiss 를 남겨도 판정은 그대로 fail', v.filter(i => i.level === 'fail').length === 3, J(v));
+    delete uc.DETECTORS.elTestA; delete uc.DETECTORS.elTestB; fs.writeFileSync(lf, l0);
+    { const src = fs.readFileSync(path.join(dir, 'orch-usercheck.js'), 'utf8'); chk('감지기 소스에 예전 빼기 함수(sleptBetween, blockOverlap) 호출 없음', !/(?:blockOverlap|sleptBetween)\(/.test(src)); }
+    for (const [p, t] of files) if (t == null) fs.rmSync(p, { force: true }); else fs.writeFileSync(p, t); fs.rmSync(jd, { recursive: true, force: true }); if (fs.existsSync(jk)) fs.renameSync(jk, jd); [INC, PROP, EV] = keep; }
   // 개선안 20261210125021_VISION 단계 1: orch-agent.js 자리 잡기, 놓기 기록(ai.slot)과 반영 Claude 시작 기록(apply.start = claude.start '개선안 반영')
   { const AS = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
     chk('orch-agent.js reserve, release, withLock, drain, 대화 = ai.slot take/free 기록', (AS.match(/slotEv\('take'/g) || []).length === 4 && (AS.match(/slotEv\('free'/g) || []).length === 4, `take ${(AS.match(/slotEv\('take'/g) || []).length} free ${(AS.match(/slotEv\('free'/g) || []).length}`);

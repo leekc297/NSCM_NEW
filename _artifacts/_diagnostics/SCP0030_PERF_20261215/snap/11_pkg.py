@@ -1,0 +1,50 @@
+"""시험 PKG_SCP0030_SN 생성(drop 인자 = 삭제). 원본 PKG_SCP0030 의 함수 F_SPLIT_LIST, F_USE_LIST 를 그대로 가져와 결과 표 ZT_SCP0030_SNAP 을 읽음"""
+import sys,re,pathlib,oracledb
+sys.path.insert(0,r"C:/Projects/NSCM/_artifacts/_diagnostics"); import ora
+H=pathlib.Path(__file__).resolve().parent; R=H.parent
+u,p,d=ora.conn_info(); c=oracledb.connect(user=u,password=p,dsn=d); k=c.cursor()
+k.execute("SELECT SYS_CONTEXT('USERENV','DB_NAME') FROM DUAL"); assert k.fetchone()[0]=='ZIOUI1'
+if sys.argv[1:]==['drop']:
+    k.execute("SELECT COUNT(*) FROM ALL_OBJECTS WHERE OWNER='SCM_MGR' AND OBJECT_NAME='PKG_SCP0030_SN'")
+    if k.fetchone()[0]: k.execute("DROP PACKAGE SCM_MGR.PKG_SCP0030_SN")
+    for t in ('ZT_SCP0030_SNAP','ZT_SCP0030_EXC'):
+        k.execute("SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER='SCM_MGR' AND TABLE_NAME=:t",t=t)
+        if k.fetchone()[0]: k.execute(f"DROP TABLE SCM_MGR.{t} PURGE")
+    k.execute("SELECT OBJECT_NAME FROM ALL_OBJECTS WHERE OWNER='SCM_MGR' AND (OBJECT_NAME LIKE 'ZT_SCP0030%' OR OBJECT_NAME='PKG_SCP0030_SN')"); print('남은 객체',k.fetchall()); sys.exit()
+body=(R/'PKG_SCP0030.BODY.TOBE.sql').read_text(encoding='utf-8')
+L=body.split('\n'); s=next(i for i,l in enumerate(L) if re.match(r'\s*PROCEDURE P_SCP0030_GET_BOD_ITEM',l))
+head=re.sub(r'^\s*(IS|AS)\s*\n','','\n'.join(L[:s]).split('PACKAGE BODY',1)[1].split('\n',1)[1])   # IS 아래 공용 함수
+spec=f'''CREATE OR REPLACE PACKAGE SCM_MGR.PKG_SCP0030_SN AUTHID DEFINER AS
+    PROCEDURE P_SCP0030_GET_BOD_ITEM(P_DIVISION_ID IN VARCHAR2, P_FROM_SITE IN VARCHAR2, P_TO_SITE IN VARCHAR2, P_INCOTERMS IN VARCHAR2, P_TRANS_MODE IN VARCHAR2, P_ITEM_ID IN VARCHAR2, P_NICK_NAME IN VARCHAR2, P_VALID IN VARCHAR2, P_USER_ID IN VARCHAR2, P_MENU_ID IN VARCHAR2, O_RC1 OUT SYS_REFCURSOR, O_RESULT_CURSOR OUT SYS_REFCURSOR);
+END PKG_SCP0030_SN;'''
+e=next(i for i in range(s,len(L)) if 'OPEN O_RC1 FOR' in L[i])
+proc_head='\n'.join(L[s:e])
+COLS="SEQ, DIVISION_ID, CUSTOMER, FROM_SITE_CODE, FROM_CITY, TO_SITE_CODE, TO_CITY, INCOTERMS, SAFETY_STOCK, TRANSPORT_MODE, ITEM_ID, NICK_NAME, FROM_YYYYMMDD, TO_YYYYMMDD, PRIORITY, BOD_ITEM_VALID, BOD_VALID, ROUTE_VALID, ROUTE_ID, DAYS_MON, DAYS_TUE, DAYS_WED, DAYS_THU, DAYS_FRI, DAYS_SAT, DAYS_SUN, LEAD_TIME, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, BOD_ID, ORG_FROM_YYYYMMDD, ORG_TO_YYYYMMDD, MERGE_DATE, Y, COMPANY_ID"
+q=f'''        OPEN O_RC1 FOR
+        SELECT {", ".join("S."+x for x in COLS.split(", "))}
+          FROM ZT_SCP0030_SNAP S
+         WHERE EXISTS (SELECT 1 FROM TABLE(V_ITEM_TAB) SE
+                        WHERE UPPER(S.ITEM_ID)  LIKE '%' || SE.COLUMN_VALUE || '%'
+                           OR UPPER(S.NICK_RAW) LIKE '%' || SE.COLUMN_VALUE || '%')
+           AND (V_EXC_MODE = 'N'
+                OR NOT EXISTS (SELECT 1 FROM ZT_SCP0030_EXC X
+                                WHERE X.ITEM_ID = S.ITEM_ID
+                                  AND (V_EXC_MODE = 'A' OR X.DIVISION_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_DIV_TAB)))))
+           AND (V_DIV_USE = 'N' OR S.DIVISION_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_DIV_TAB)))
+           AND (V_VALID IS NULL OR UPPER(S.BOD_ITEM_VALID) = V_VALID)
+           AND (V_FROM_USE = 'N' OR UPPER(S.FROM_SITE_CODE) IN (SELECT COLUMN_VALUE FROM TABLE(V_FROM_TAB)))
+           AND (V_TO_USE = 'N' OR UPPER(S.TO_SITE_CODE) IN (SELECT COLUMN_VALUE FROM TABLE(V_TO_TAB)))
+           AND (V_INCO_USE = 'N' OR UPPER(S.INCOTERMS) IN (SELECT COLUMN_VALUE FROM TABLE(V_INCO_TAB)))
+           AND (V_TRANS_USE = 'N' OR UPPER(S.TRANSPORT_MODE) IN (SELECT COLUMN_VALUE FROM TABLE(V_TRANS_TAB)))
+           AND (V_NICK_NAME IS NULL OR UPPER(S.NICK_NAME) LIKE '%' || V_NICK_NAME || '%')
+         ORDER BY S.SORT_NO;
+
+        OPEN O_RESULT_CURSOR FOR
+        SELECT '0' AS CODE, 'SUCCESS' AS MSG, '0' AS EVENT FROM DUAL;
+    END P_SCP0030_GET_BOD_ITEM;'''
+bd='CREATE OR REPLACE PACKAGE BODY SCM_MGR.PKG_SCP0030_SN AS\n'+head+'\n'+proc_head+'\n'+q+'\nEND PKG_SCP0030_SN;'
+(H/'PKG_SCP0030_SN.BODY.sql').write_text(bd,encoding='utf-8',newline='')
+k.execute("ALTER SESSION SET CURRENT_SCHEMA=SCM_MGR")
+k.execute(spec); k.execute(bd)
+k.execute("SELECT TYPE,LINE,TEXT FROM ALL_ERRORS WHERE OWNER='SCM_MGR' AND NAME='PKG_SCP0030_SN'"); print('ERR',k.fetchall())
+k.execute("SELECT OBJECT_TYPE,STATUS FROM ALL_OBJECTS WHERE OWNER='SCM_MGR' AND OBJECT_NAME='PKG_SCP0030_SN'"); print(k.fetchall())

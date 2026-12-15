@@ -1,0 +1,2 @@
+@95_CPU_SPEED_CHECK.sql
+EXIT

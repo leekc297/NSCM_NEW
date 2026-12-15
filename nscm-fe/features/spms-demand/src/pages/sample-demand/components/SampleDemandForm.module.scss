@@ -1,0 +1,30 @@
+// SDM4020 조회조건 — 화면 고유 스타일만 (폼 레이아웃은 공용 클래스)
+
+.keepWordsFormItem > div:first-of-type {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+// All Version / 결재 Version 스위치 — 라벨 없는 칸, 우측 정렬 (SDM4010 My Team 스위치와 동일 위치)
+.switchCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 36px;
+  padding-right: 8px;
+}
+
+// 두 스위치 폭 통일 — lges contained-label Switch 는 라벨 글자폭(canvas measureText)으로 루트 width 를 정해
+//   라벨이 다르면 폭이 달라진다. 루트 폭을 고정하고, 라벨 pseudo(::before 체크 문구 / ::after 해제 문구) 폭을
+//   트랙 전체(루트 − 썸 19px)로 넓혀 가운데 정렬을 유지한다. 라벨이 이 폭을 넘으면 잘린다 — 문구 길어지면 값 조정.
+$switch-width: 120px;
+$switch-thumb-width: 19px;
+
+.switchCell :global(.MuiSwitch-root) {
+  width: $switch-width;
+}
+
+.switchCell :global(.MuiSwitch-root .MuiSwitch-track)::before,
+.switchCell :global(.MuiSwitch-root .MuiSwitch-track)::after {
+  width: calc(100% - #{$switch-thumb-width});
+}

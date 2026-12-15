@@ -38,6 +38,14 @@
 2. packs.diff 는 이동 뒤 배치(`VibeCore/packs/...`) 기준 상대 위치로 만듦. 이동 전에 적용해도 되지만 packs 아래 도구는 이동 뒤에 실행함.
 3. NSCM 지금 배치에서 바꾼 식 값 = 종전 값(2026-12-09 확인: project_root `C:\Projects\NSCM`, tools_root `C:\Projects\NSCM\tools`, JS projectRoot 같음).
 
+## 사본 시험 3건 실패 원인(2026-12-14, 개선안 20261209134434_SELF)
+
+| 시험 | 원인 | 처리 | 사본 실행 값(2026-12-14 17:43 → 17:44) |
+|---|---|---|---|
+| t_unv_gate.js | 12-09 12:53 판 harness.diff 가 vibe_ctx.py 44줄 대체값을 자기 import 로 바꿈 | 생성기 RESOLVER_SELF 로 해결돼 있음(20261209132118_SELF). 지금 harness.diff 의 vibe_ctx.py 절은 머리 주석 1줄만 바꿈 | 통과 → 통과 |
+| t_ops_struct.js | 같은 순환 import 로 project_root() 가 실패해 대체값 줄 RuntimeError 가 남 | 위와 같음 | 통과 → 통과 |
+| t_vm_intro.js | 순환 import 해결 뒤에도 FAIL 4줄. vm_intro.py 98줄이 NSCM 에 남는 tobe_rule_registry.csv(stay_list.csv 2줄)를 tools_root() 에서 찾음 | [수동 절](manual/docs/vm_intro.py.diff) 추가, docs.diff 갱신. 프로젝트 루트 tools/Harness/rules 에서 읽음 | FAIL 4줄 → ALL PASS |
+
 ## 남은 일
 
 | 번호 | 대상 | 행 수 | 내용 |

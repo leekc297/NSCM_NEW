@@ -58,6 +58,18 @@ const NEGATIVE_RED_COLOR = 'rgb(255, 0, 0)';
 // 잠금/읽기전용 셀 배경 흰색 — rgb 표기(가드 readback 일치, 위 NEGATIVE_RED_COLOR 주석).
 const LOCKED_WHITE = 'rgb(255, 255, 255)';
 
+// formatItem 행단위 서식 플래그 — 한 행의 **모든 pivot 셀(최대 120개월)에 대해 같은 값**이라 셀마다
+//   재계산하지 않고 행당 1회 계산해 캐시한다(2026-12-10 성능 수정). isPivotCellLocked/isBohCellEditable/
+//   isEssGreenCell/권한 판정은 measure/seqFlag/division/valueType/itemId 만 보고 **월 바인딩과 무관**하다.
+//   월값에 따라 달라지는 것(음수색·빈값잠금)만 formatItem 에서 셀 단위로 남긴다 — 분기·시각은 원본 1:1.
+interface RowFmt {
+  adminInsert: boolean; // CRUD_TYPE='I' && isAdmin — admin 신규행(전열 편집가능 노랑)
+  canSave: boolean; // 편집 자격(AS-IS U=SAVE)
+  bohEditable: boolean; // isBohCellEditable(row, ctx)
+  essGreen: boolean; // canSave && !isAdmin && isEssGreenCell(row, division, prodPlanItemIds) — C1/C2 연두
+  pivotRowLocked: boolean; // !isAdmin && isPivotCellLocked(row, ctx) — measure/seqFlag/division 행 잠금
+}
+
 // 셀 서식 쓰기 가드 — 값이 그대로면 쓰지 않아 불필요한 스타일 무효화(Recalculate style)를 줄인다.
 //   읽기(style/classList)는 리플로우를 강제하지 않으므로 가드 자체는 저렴하다(2026-11-17 프로파일 대응).
 const setStyle = (
@@ -156,6 +168,8 @@ export const IntegrationPsiGrid = ({
   // admin 신규행 Model/Nick Name Item 팝업(MaterialByDivisionModal) — 더블클릭한 그리드 행을 기억해 채운다.
   const [openItemModal, setOpenItemModal] = useState(false);
   const [itemModalRow, setItemModalRow] = useState(-1);
+  // 팝업 초기 검색어 — 더블클릭한 셀에 키인된 텍스트(Model 또는 Nick Name).
+  const [itemModalKeyword, setItemModalKeyword] = useState('');
 
   // 관리컬럼(SEQ_FLAG/MEASURE/PLANT_ID/TO_SITE) 가시성 기준 — ADMIN 전용(hasEditAuth=isAdmin).
   //   SCM PI Admin/SCP Planner 는 BOH 편집 권한이 있어도 관리컬럼은 안 보인다(AS-IS SetVisibleSheetColumns).
@@ -317,6 +331,15 @@ export const IntegrationPsiGrid = ({
   const prodPlanItemIdsRef = useRef(prodPlanItemIds);
   prodPlanItemIdsRef.current = prodPlanItemIds;
 
+  // formatItem 행단위 서식 플래그 캐시(RowFmt) — 행 dataItem 을 키로 행당 1회만 계산한다. 행 서식 입력
+  //   (lockCtx = division/auth/multiChildItems, prodPlanItemIds)이 바뀌면 통째로 비워 다음 그림에서 재계산한다.
+  //   재조회는 rows 가 새 객체라 prodPlanItemIds 가 바뀌어 자동 무효화되고, 권한/Division 변경도 lockCtx 로 잡힌다.
+  //   WeakMap 이라 사라진 행은 GC 로 함께 정리된다(수동 삭제 불필요).
+  const rowFmtCacheRef = useRef<WeakMap<object, RowFmt>>(new WeakMap());
+  useEffect(() => {
+    rowFmtCacheRef.current = new WeakMap();
+  }, [lockCtx, prodPlanItemIds]);
+
   // 셀콤보 DataMap 지속 적용 — 공용 DataGrid 가 매 렌더 columnGroups 재대입으로 메타 콤보맵을
   //   덮으므로 updatedLayout 마다 재부착([[wijmo-columngroups-recreate-datamap]] 규약). LINE_ID + Wave1 4종.
   useEffect(() => {
@@ -445,6 +468,20 @@ export const IntegrationPsiGrid = ({
         const code = measureCodeByLabelRef.current.get(s(row.MEASURE_LABEL));
         if (code) row.MEASURE = code;
       }
+      // admin 신규행 Plant 입력 동기 — 화면엔 'Plant' 라벨 컬럼이 둘이다: 설명(PLANT_ID_DESCRIPTION, 보이는 칸)과
+      //   코드(PLANT_ID, admin 전용). LINE 콤보(PLANT_ID+Operation 필터, AS-IS cs:1740)와 저장(PLANT_ID, cs:1191)은
+      //   **코드 컬럼**을 보는데, admin 이 더 눈에 띄는 설명 칸에 플랜트 코드를 넣으면 코드 컬럼이 비어 LINE 이 "-" 만
+      //   뜨고 저장도 plant 가 공백이 됐다(사용자 신고 2026-12-10, WA00 입력). AS-IS 는 PLANT_ID(코드) 칸에 직접
+      //   입력하는 구조라, TO-BE 는 신규행에 한해 설명 칸 입력을 코드로 동기해 "코드 직접 입력"이 보이는 칸에서 그대로
+      //   동작하게 한다. 저장행/일반행은 설명 칸이 편집 불가라 이 경로를 타지 않는다(회귀 0).
+      if (
+        binding === 'PLANT_ID_DESCRIPTION' &&
+        row &&
+        s(row.CRUD_TYPE) === 'I' &&
+        lockCtxRef.current.auth.isAdmin
+      ) {
+        row.PLANT_ID = s(row.PLANT_ID_DESCRIPTION);
+      }
       if (divisionRef.current !== DIVISION_ESS) return;
       if (!isPivotColumn(binding, fixedBindingsRef.current)) return;
       if (!row) return;
@@ -535,20 +572,39 @@ export const IntegrationPsiGrid = ({
     g.pastedCell.addHandler(cellEditEndedHandler);
 
     // 조건부 배경색 — ESS 편집가능 셀 연두(C1/C2), 잠금 pivot 셀 회색(hook#95 표준).
+    // 행 서식 플래그 — 행당 1회 계산 후 WeakMap 캐시(rowFmtCacheRef). 같은 행의 pivot 셀 수십~120개가
+    //   공유하므로 셀마다 isPivotCellLocked/isBohCellEditable/isEssGreenCell 를 다시 돌리던 비용을 없앤다.
+    //   입력(lockCtx/prodPlanItemIds)이 바뀌면 위 effect 가 캐시를 비워 재계산한다 — 값은 원본 분기와 1:1.
+    const rowFmt = (row: Record<string, unknown>): RowFmt => {
+      const cached = rowFmtCacheRef.current.get(row);
+      if (cached) return cached;
+      const ctx = lockCtxRef.current;
+      const f: RowFmt = {
+        adminInsert: s(row.CRUD_TYPE) === 'I' && ctx.auth.isAdmin,
+        canSave: ctx.auth.canSave,
+        bohEditable: isBohCellEditable(row, ctx),
+        essGreen:
+          ctx.auth.canSave &&
+          !ctx.auth.isAdmin &&
+          isEssGreenCell(row, ctx.division, prodPlanItemIdsRef.current),
+        pivotRowLocked: !ctx.auth.isAdmin && isPivotCellLocked(row, ctx),
+      };
+      rowFmtCacheRef.current.set(row, f);
+      return f;
+    };
+
     const formatHandler = (_sender: FlexGridType, ev: FormatItemEventArgs) => {
       if (ev.panel.cellType !== CellType.Cell) return;
       const binding = ev.panel.columns[ev.col]?.binding ?? '';
       const row = ev.panel.rows[ev.row]?.dataItem as Record<string, unknown> | undefined;
       if (!row) return;
-      const ctx = lockCtxRef.current;
+      const f = rowFmt(row); // 행단위 플래그(캐시) — 셀마다 재계산하지 않는다.
+      const isPivot = isPivotColumn(binding, fixedBindingsRef.current); // 셀당 1회만 계산해 재사용
 
       // 음수 빨강 폰트 — AS-IS NumberCellType.NegativeRed=true(SpreadInfo.cs AddNumColumn) 재현.
       //   숫자 컬럼(기간 pivot / BOH_QTY / CELL_CF)의 음수 값에만 빨간 글자. 셀 재사용 대비 양수는 색 초기화.
-      if (
-        binding === 'BOH_QTY' ||
-        binding === 'CELL_CF' ||
-        isPivotColumn(binding, fixedBindingsRef.current)
-      ) {
+      //   (값 의존이라 셀 단위 유지 — 월마다 다름.)
+      if (binding === 'BOH_QTY' || binding === 'CELL_CF' || isPivot) {
         setStyle(ev.cell, 'color', toNum(row[binding]) < 0 ? NEGATIVE_RED_COLOR : '');
       }
 
@@ -560,10 +616,10 @@ export const IntegrationPsiGrid = ({
       // Model/Nick Name 팝업 아이콘 — 더블클릭 Item 팝업이 열리는 셀(admin 신규행)에만 표준 wj-cell-popup
       //   (공용 팝업 아이콘)을 붙인다(사용자 지시 2026-12-04). 셀 재사용 대비 그 외 행에서는 뗀다.
       if (INSERT_POPUP_COLS.has(binding)) {
-        setClass(ev.cell, 'wj-cell-popup', s(row.CRUD_TYPE) === 'I' && ctx.auth.isAdmin);
+        setClass(ev.cell, 'wj-cell-popup', f.adminInsert);
       }
 
-      if (s(row.CRUD_TYPE) === 'I' && ctx.auth.isAdmin) {
+      if (f.adminInsert) {
         setStyle(ev.cell, 'backgroundColor', '');
         setClass(ev.cell, 'wj-cell-editable', binding !== '' && binding !== 'DIVISION_ID');
         return;
@@ -575,23 +631,18 @@ export const IntegrationPsiGrid = ({
       //   편집 가능 셀은 클래스를 남기고 인라인 배경을 비워 표준 편집가능(노랑) 양식이 그대로 뜨게 한다.
       //   편집 불가 BOH 셀은 **흰색**(일반 읽기전용 셀과 동일)으로 둔다(사용자 지시 2026-10-30).
       if (binding === 'BOH_QTY') {
-        const bohEditable = isBohCellEditable(row, ctx);
-        setClass(ev.cell, 'wj-cell-editable', bohEditable);
-        setStyle(ev.cell, 'backgroundColor', bohEditable ? '' : LOCKED_WHITE);
+        setClass(ev.cell, 'wj-cell-editable', f.bohEditable);
+        setStyle(ev.cell, 'backgroundColor', f.bohEditable ? '' : LOCKED_WHITE);
         return;
       }
 
-      if (!isPivotColumn(binding, fixedBindingsRef.current)) return; // 고정 컬럼은 색상 대상 아님
+      if (!isPivot) return; // 고정 컬럼은 색상 대상 아님
       // ESS(div82) C1/C2 연두 복원 — AS-IS SetBGColor2(iRow, startDate~endDate, 연두) (cs:757/782).
       //   AS-IS 는 C1/C2 행의 **기간 전체**를 연두로 칠한 뒤(757/782) 빈 월 셀만 잠그므로(801-805) 빈 셀도
       //   연두가 유지된다 → 아래 잠금/빈값 노랑·흰색 판정보다 먼저 적용해 행 범위 전체를 연두로 둔다.
       //   ADMIN 은 AS-IS 에서 연두 분기(cs:597 else)를 타지 않으므로 제외 — ADMIN 편집셀은 종전처럼 노랑.
       //   편집 자격(canSave)이 없으면 연두도 칠하지 않는다 — AS-IS 비편집모드는 흰색(252,252,252, cs:752).
-      if (
-        ctx.auth.canSave &&
-        !ctx.auth.isAdmin &&
-        isEssGreenCell(row, ctx.division, prodPlanItemIdsRef.current)
-      ) {
+      if (f.essGreen) {
         setClass(ev.cell, 'wj-cell-editable', false); // 공용이 입힌 노랑 제거
         setStyle(ev.cell, 'backgroundColor', ESS_EDIT_GREEN); // 연두(140,240,60)
         return;
@@ -601,10 +652,8 @@ export const IntegrationPsiGrid = ({
       //   ① ADMIN(System Administrator): 측정값 제한 없이 값(공백 아님)이면 노랑(cs:573-589).
       //   ② 그 외: 측정값 행 잠금(isPivotCellLocked) + 공통 빈값 잠금(cs:587/662/703).
       //   편집 자격(canSave = AS-IS U 권한)이 없으면 전부 흰색(테스트 이슈 2026-11-27).
-      const locked =
-        !ctx.auth.canSave ||
-        (!ctx.auth.isAdmin && isPivotCellLocked(row, ctx)) ||
-        isPivotCellValueEmpty(row, binding);
+      //   (행 잠금은 캐시 플래그, 빈값 잠금만 월값 의존이라 셀 단위 유지.)
+      const locked = !f.canSave || f.pivotRowLocked || isPivotCellValueEmpty(row, binding);
       if (locked) {
         setClass(ev.cell, 'wj-cell-editable', false); // 공용이 입힌 노랑 제거
         setStyle(ev.cell, 'backgroundColor', LOCKED_WHITE); // 잠금 = 평평한 흰색(테마 얼룩무늬 제거)
@@ -628,6 +677,9 @@ export const IntegrationPsiGrid = ({
       if (!row) return;
       if (s(row.CRUD_TYPE) !== 'I' || !lockCtxRef.current.auth.isAdmin) return;
       if (!INSERT_POPUP_COLS.has(binding)) return;
+      // 키인한 텍스트를 팝업 검색어로 넘긴다 — 편집 중이면 편집기 값(취소 전에 읽음), 아니면 셀 값.
+      const editor = grid.activeEditor;
+      setItemModalKeyword((editor ? editor.value : s(row[binding])).trim());
       grid.finishEditing(true);
       setItemModalRow(ht.row);
       setOpenItemModal(true);
@@ -701,7 +753,7 @@ export const IntegrationPsiGrid = ({
           divisionId: division,
           scpModuleType: MENU_ID,
           operationGroup: '',
-          itemId: '',
+          itemId: itemModalKeyword,
         }}
       />
     </>

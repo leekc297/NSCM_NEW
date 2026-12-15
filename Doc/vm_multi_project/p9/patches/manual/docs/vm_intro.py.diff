@@ -1,0 +1,21 @@
+diff --git a/tools/Docs/vm_intro.py b/tools/Docs/vm_intro.py
+--- a/tools/Docs/vm_intro.py
++++ b/tools/Docs/vm_intro.py
+@@ -22,7 +22,7 @@
+     ROOT = _vc.project_root()
+     TOOLS = _vc.tools_root()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
++    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+     TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ VM = os.path.join(TOOLS, 'VibeManager')
+ AUD = {'EXEC': '경영진 보고', 'DEV': '개발자, 운영 교육', 'SHARE': '사내 공유'}
+@@ -95,7 +95,7 @@
+     put('vm.tests', len(glob.glob(os.path.join(VM, 'test', 't_*.js'))), '개', 'VM 자동 시험', 'tools/VibeManager/test')
+     put('rule.hooks', len(glob.glob(os.path.join(ROOT, 'Doc', '_rules_v2', 'hooks', '*.md'))), '개', '작업 규칙 hook 문서', 'Doc/_rules_v2/hooks')
+     put('rule.exec', len({os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, '.claude', 'hooks', '*.ps1'))}), '개', '실행 hook(자동 차단)', '.claude/hooks')
+-    tr = os.path.join(TOOLS, 'Harness', 'rules', 'tobe_rule_registry.csv')
++    tr = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'tobe_rule_registry.csv')
+     try:
+         with open(tr, encoding='utf-8-sig') as fh:
+             put('rule.tobe', sum(1 for _ in csv.DictReader(fh)), '건', 'TO-BE 룰', rel(tr))

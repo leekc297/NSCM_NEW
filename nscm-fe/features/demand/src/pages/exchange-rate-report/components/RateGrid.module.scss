@@ -1,0 +1,18 @@
+// 환율 그리드 — 화면 고유 표시만 둔다(회색 바탕은 공용 wj-cell-non-editable).
+
+// 분기 · 연 평균 칸 — 굵은 글자(설계서 [개요] C73).
+.grid :global(.wj-cell).average {
+  font-weight: 700;
+}
+
+// grid-3 음수 — 빨간 글자(설계서 [개요] O60).
+.grid :global(.wj-cell).negative {
+  color: #d32f2f;
+}
+
+// 실적 달 머리글 뒤 Act. 표시 (설계서 [개요] C73).
+.actMark {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 400;
+}

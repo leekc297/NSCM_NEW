@@ -19,6 +19,11 @@ export const toMultiParam = (values: string[]): string => {
   return arr.length === 0 ? 'ALL' : arr.join(',');
 };
 
+export const toStringParam = (values: string): string[] => {
+  const arr = values.split(',');
+  return arr;
+};
+
 // ⭐ 등록 완료일 기본 구간 M-1 ~ Today (개요 F18 — E01-2).
 //   fr = 오늘의 한 달 전 같은 날 / to = Today — SDM1010/SDM1020 과 동일 기준.
 //   (구 defaultRegCompRange 의 period 시트 YMD_FR 앵커 → 전월 1일 방식은 폐기 — FE dayjs 단독 산출)
@@ -82,4 +87,5 @@ export const toSaveTab2Payload = (row: Tab2Row): SaveTab2Payload => ({
   dpjtKey: toText(row.DPJT_KEY),
   dpjtDevelopStatus: toText(row.DPJT_DEVELOP_STATUS),
   disabled: toText(row.DISABLE_YN),
+  mgmtUserId: toText(row.MGMT_USER_ID),
 });

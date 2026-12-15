@@ -17,6 +17,8 @@ export type MENU_ID = typeof MENU_ID;
 // 서버로 보낼 sheet 이름(요청). 화면설계서의 프로시저명과 1:1 대응:
 export enum SHEETS {
   MAIN = 'Project List', // SHT_NM 실명(공백 포함) — API_ID 시트 토큰은 'main' (계약 ② — DMF0003 'Mkt Fcst' 전례)
+  /** 조회조건 등록 완료일 기본 구간 — PKG_SDM1010.P_SDM1010_GET_PERIOD 공유 (SDM1020_period_SEARCH, 커서 'data') */
+  PERIOD = 'period',
   /** 화면설계서 — 프로젝트 조회/변경(편집 가능한 프로젝트 마스터 그리드) */
   PROJECT = 'project',
   /** 권한관리 팝업 — 조직도(부서 트리) */
@@ -30,7 +32,7 @@ export enum SHEETS {
   POPUP_AUTH_REQ = 'popupAuthReq',
 }
 
-// 커서명 'data' (PROC_M 실등재 — SDM1010 RESPONSE_SET 용법 동일. period 는 o_rc1/o_rc2)
+// 커서명 'data' (PROC_M 실등재 — SDM1010 RESPONSE_SET 용법 동일. period 도 'data')
 // 서버 응답 result 안의 데이터 키(응답). 요청명(SHEETS)과 다를 수 있다.
 export enum RESPONSE_SET {
   DATA = 'data',
@@ -64,6 +66,7 @@ export { CHECK_STATE as REQ_CHECK } from '../../lib/grid';
 export const LOOKUP = {
   AUTH_TYPE: 'SPMS_DPJT_AUTH_TYPE',
   REG_STATUS: 'SPMS_DPJT_REG_STATUS',
+  DISABLED: 'SPMS_DISABLED',
 } as const;
 
 // ⭐ MSG 매핑 — 계약 ③ 확정 (재사용 8 + 신규 MSG01002~01006. 팝업 내부 MSG 는 모달(SDM1010) 소유)

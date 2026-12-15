@@ -1,0 +1,98 @@
+// SDM2040 Confirm Prod. Qty. — 설계서 레이아웃 시트
+//   [Tree 고정폭] | [ProcessFlow 상단 / (샘플 요청 리스트 패널 | 빌드 생산 총량 그리드) 하단]  (SDM2030 골격 승계)
+
+.content {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.panels {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.qtySection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+// 우측 헤더 2행 = 제목행 / (빌드 No. + 버튼) 행 — SDM2020 .yieldHeader 와 같은 값 (좌측 패널 제목 높이와 정렬)
+.qtyHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.qtyTitle {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font-weight: 600;
+}
+
+// "* 빌드 No." + 값 (좌) / [확정] [취소] (우) — 아래 구분선 (SDM2030 관리 No. 헤더와 같은 색)
+.qtyToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.buildNo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.buildNoLabel {
+  font-weight: 600;
+}
+
+.buildNoValue {
+  padding: 2px 12px;
+  border: 1px solid #d9dde1;
+  background-color: #f5f7f9;
+  min-width: 200px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+}
+
+.qtyGrid {
+  flex: 1;
+  min-height: 0;
+}
+
+// 예상수율 그리드 — 생산량 그리드 아래 고정 높이(내용만큼), 생산량 그리드가 남은 높이를 쓴다
+.yldGrid {
+  flex-shrink: 0;
+  margin-top: 8px;
+
+  &:empty {
+    display: none;
+  }
+}

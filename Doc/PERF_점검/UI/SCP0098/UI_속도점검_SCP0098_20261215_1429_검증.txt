@@ -1,0 +1,24 @@
+속도 점검 쿼리 로컬 검증 2026-12-15 14:30:06
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-15 14:29:51', 'SCM_MGR')
+[U0-0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[U0-1] 1.2초 · 2행 · 첫 행 ('PKG_SCP0098', 'PACKAGE', 'VALID', '2026-11-17 17:17:12', 92, 92, 'Y')
+[U0] 0.7초 · 1행 · 첫 행 (7034301, 7534300, datetime.datetime(2026, 11, 17, 10, 11, 20, 963476), datetime.datetime(2026, 12, 15, 14, 29, 15, 477517))
+[U1] 0.8초 · 1행 · 첫 행 ('PKG_SCP0098.P_GET_CAPA_MOBILITYIT', 1, 7628, 7628, 7628, 0, datetime.datetime(2026, 12, 13, 14, 52, 42, 316057))
+[U2] 0.8초 · 1행 · 첫 행 (7522152, datetime.datetime(2026, 12, 13, 14, 52, 42, 316057), 7628, 0, 'jaehun_cho', "{call PKG_SCP0098.P_GET_CAPA_MOBILITYIT( '20261213', '20261201', '20271231', '40', '', '', '', '', '', '', 'M', '
+[U3] 0.1초 · 1행 · 첫 행 ('SEARCH', 'main', 1, 8, 8, 8, 8, 0, datetime.datetime(2026, 12, 13, 14, 52, 42))
+[U4-0] ALTER SESSION DISABLE COMMIT IN PROCEDURE
+[U4-1] 2.0초 · V_14 ROWS = 1942 , COLS = 422 | V_15 ROWS = 0 , COLS = 1 | PROC_SEC  = 1.15 | FETCH_SEC = 0.74 | TOTAL_SEC = 1.89
+[U4-2] 2.7초 · V_14 ROWS = 0 , COLS = 13 | V_15 ROWS = 0 , COLS = 1 | PROC_SEC  = 2.63 | FETCH_SEC = 0.00 | TOTAL_SEC = 2.63
+[U4-M1] 0.6초 · 0행
+[U4-M2] 1.0초 · 109행 · 첫 행 ('PKG_SCP0098', 782, '3g9d2dxc8awuj', 1, 0, 0.05, 1177, 99, '2026-12-15 13:46:47', 'INSERT INTO GT_SCP0098_STD_LINE_DATA ( DIVISION_ID , COMPANY')
+[U4-M3] 0.5초 · 0행
+[U4-M4] 0.6초 · 0행
+[U5] 0.0초 · 17행 · 첫 행 ('GT_SCP0098_CAPA_YMD', 0)
+[U6] 0.6초 · 20행 · 첫 행 ('PKG_SCP0098', 1785, '9sv28aub6mnar', 0, 20, 8.58, 0.43, 8.55, 134281, 0, 20167, 1305883269, datetime.datetime(2026, 12, 15, 14, 29, 57), 'SELECT DIVISION_ID      , PLANT_ID      , FACTORY_ID      , 
+[U7] 0.7초 · 491행 · 첫 행 ('SQL_ID  9sv28aub6mnar, child number 0',)
+[U8] 0.5초 · 7행 · 첫 행 ('SCP_MST_CAPA_WORK', 346556, 4632, datetime.datetime(2026, 11, 25, 0, 18, 5), 'NO')
+[U8-1] 2.0초 · 1행 · 첫 행 ('SCP_MST_CAPA_WORK', 'PK_SCP_MST_CAPA_WORK', 'DIVISION_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, LINE_ID, MEASURE, YYYYMMDD', 'VALID')
+[U9] ROLLBACK
+[U9-1] ALTER SESSION ENABLE COMMIT IN PROCEDURE
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

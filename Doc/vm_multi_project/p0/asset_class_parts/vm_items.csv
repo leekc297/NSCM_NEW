@@ -1,104 +1,96 @@
 ﻿file,item_id,title,kind,class,pack,asis_dep,evidence,method,confirm
-tools/VibeManager/quick.json,Q001,🔬 AS-IS 파싱·분석,quick 항목(UI 분석·생성·보완 (ID 필요)),PACK,csharp-winforms,Y,"quick.json 67줄, S1.packone = C# 파서 Fact Pack 생성",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q002,🎥 AS-IS 실측,quick 항목(UI 분석·생성·보완 (ID 필요)),PACK,csharp-winforms,Y,"quick.json 83줄, 런처 구동 실측(S1.liveCheck 등)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q003,🔎 CheckList 전체기능 재점검,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 186줄, AS-IS vs TO-BE 판정 틀 공통, CheckList·ActionItemList 양식은 NSCM 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q004,🔁 CheckList 수정분 재점검,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 335줄, 수정분 재측정 틀 공통, CheckList 양식은 NSCM 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q005,🧪 CheckList Unverified Fix,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE,,N,"quick.json 485줄, 미검증 해소 Claude 프롬프트, 기술 낱말 없음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q006,📋 TestResultList,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 539줄, TestResultList Excel 양식 NSCM 값, AS-IS 실측 단계 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q007,🥇 골든 테스트,quick 항목(UI 분석·생성·보완 (ID 필요)),PACK,mssql;oracle19c,Y,"quick.json 580줄, AS-IS SP 와 TO-BE PROC 결과 대조",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q008,📝 문서 생성,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 620줄, 분석서·설계서 생성 틀 공통, 양식 NSCM 값, AS-IS 파싱 단계 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q009,📐 UI 설계서,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,Y,"quick.json 703줄, VMW 업무(UI 설계서), 사내 DB 배선 사용",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q010,📐 UI 설계서 내용 보완 (check 실패 항목),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 820줄, VMW 업무 UI 설계서 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q011,📘 사용자 매뉴얼,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 835줄, VMW 업무 사용자 매뉴얼, 사내 메뉴 사용",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q012,📘 사용자 매뉴얼 내용 보완 (check 실패 항목),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 965줄, VMW 업무 사용자 매뉴얼 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q013,🛠 운영자 매뉴얼,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,Y,"quick.json 979줄, VMW 업무 운영자 매뉴얼, AS-IS 배치 잡 참조",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q014,🛠 운영자 매뉴얼 내용 보완 (check 실패 항목),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1093줄, VMW 업무 운영자 매뉴얼 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q015,🎤 VM 소개 자료,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1104줄, VMW 업무 VM 소개 자료(플랜 5.3 VMW 업무 = PROJECT)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q016,🎤 VM 소개 자료 내용 보완 (check 실패 항목),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1226줄, VMW 업무 VM 소개 자료 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q017,🩻 검증 쿼리(SQL ERROR),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1237줄, 클라우드 검증 쿼리(VQ.sqlerror)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q018,🩻 검증 쿼리(사용자 이력),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1250줄, 클라우드 검증 쿼리(VQ.user)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q019,🩻 검증 쿼리 회신 해석,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1262줄, 클라우드 회신 해석(VQ.reply)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q020,🩻 검증 쿼리 기존 작업분,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1274줄, 클라우드 지난 쿼리 목록(VQ.find)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q021,⏱ BATCHJOB 속도 점검 쿼리,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1286줄, VMW 업무, ZIOUI1 원문 기준 점검 쿼리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q022,⏱ UI 속도 점검 쿼리,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1337줄, VMW 업무, ZIOUI1 패키지 기준 점검 쿼리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q023,⏱ BATCHJOB 속도 점검 회신 정리,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1366줄, VMW 업무, 클라우드 회신 정리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q024,⏱ UI 속도 점검 회신 정리,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1398줄, VMW 업무, 클라우드 회신 정리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q025,🚀 ID 하나로 전체,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 1423줄, 파싱부터 문서까지 체인 틀 공통, 단계 작업은 팩 제공",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q026,🧩 새 화면 (from AS-IS) → 개발부터 테스트까지,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 1681줄, AS-IS 기준 신규 화면 체인 틀 공통, 단계 작업은 팩 제공",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q027,📏 새 화면 (from 설계서) → 개발부터 테스트까지,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,N,"quick.json 1932줄, 설계서 기준 신규 화면 체인(S5.pipeline), 생성 템플릿은 팩 제공",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q028,☁️ 클라우드 이관 패키지(수정본),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2140줄, 클라우드 이관 패키지(S5.cloudMod)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q029,☁️ 클라우드 이관 패키지(전체),quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2151줄, 클라우드 이관 패키지(S5.cloudFull)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q030,☁️ 클라우드 이관 완료 표시,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2162줄, 클라우드 이관 완료 표시(S5.cloudApplied)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q031,👀 META 미리보기,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2168줄, SCM_ADM 메타 미리보기(S5.regrun)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q032,✅ META 커밋,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2178줄, SCM_ADM 메타 커밋(S5.regcommit)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q033,↩️ 되돌리기,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2188줄, PKG·META·MENU 되돌리기(S5.revertcommit)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q034,🔀 LOOKUP 이관,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,mssql;oracle19c,Y,"quick.json 2200줄, VMW 업무 LOOKUP 이관 MSSQL → ORACLE",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q035,🛠️ 수동 보완,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE,,N,"quick.json 2304줄, 수동 보완 Claude 프롬프트, 기술 낱말 없음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q036,🧯 자동 보완,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE,,N,"quick.json 2316줄, 자동 보완 Claude 프롬프트, 기술 낱말 없음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q037,🚒 자동보완,quick 항목(UI 분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 2333줄, CheckList → 보완 → 재판정 체인 틀 공통, AS-IS 실측 단계 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q038,🔗 PKG 변환,quick 항목(UI 분석·생성·보완 (ID 필요)),PACK,mssql;oracle19c,Y,"quick.json 2443줄, AS-IS SP → TO-BE PKG 변환",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q039,🩺 PKG 보완,quick 항목(UI 분석·생성·보완 (ID 필요)),PACK,oracle19c,N,"quick.json 2462줄, Oracle PKG 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q040,🧾 META 생성 및 보완,quick 항목(UI 분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2478줄, SCM_ADM 메타 생성",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q041,🧰 Workbench,quick 항목(Overview & Reports),BASE,,N,"quick.json 2518줄, VM 명령 vibeManager.openWorkbench",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q042,➕ 새 창 (멀티),quick 항목(Overview & Reports),BASE,,N,"quick.json 2524줄, VM 명령 vibeManager.openWorkbenchNew",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q043,🗂️ VMW (업무 작업 · 화면 여러 개 일괄),quick 항목(Overview & Reports),BASE,,N,"quick.json 2530줄, VM 명령 vibeManager.openJobs",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q044,"🎼 VMO (기능, 감시)",quick 항목(Overview & Reports),BASE,,N,"quick.json 2537줄, VM 명령 vibeManager.openOrchestra",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q045,🛰️ 전환 흐름 대시보드,quick 항목(Overview & Reports),BASE,,N,"quick.json 2544줄, VM 명령 vibeManager.openDashboard",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q046,📶 FLOW 진척,quick 항목(Overview & Reports),BASE,,N,"quick.json 2551줄, VM FLOW 탭",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q047,🕒 Revision (일자별/화면별 · 수정 전후 비교),quick 항목(Overview & Reports),BASE,,N,"quick.json 2557줄, VM 명령 vibeManager.openHistory",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q048,🧾 Task History (메뉴·프롬프트 실행 내역),quick 항목(Overview & Reports),BASE,,N,"quick.json 2563줄, VM 명령 vibeManager.openTaskHistory",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q049,💻 새 AI 터미널,quick 항목(Overview & Reports),BASE,,N,"quick.json 2569줄, VM 명령 vibeManager.claudeNew",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q050,👤 계정 확인,quick 항목(Overview & Reports),BASE-TPL,,N,"quick.json 2576줄, S7.probe 계정 확인 틀 공통, 계정 명부는 NSCM 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q051,📋 대조표,quick 항목(Overview & Reports),BASE-TPL,,Y,"quick.json 2582줄, S1.recondash 대조표, AS-IS 화면 목록 기준",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q052,📈 E2E 리포트,quick 항목(Overview & Reports),BASE,,N,"quick.json 2588줄, S7.html E2E 리포트",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q053,📜 이관 룰셋,quick 항목(Overview & Reports),BASE-TPL,,N,"quick.json 2594줄, VM 규칙 10_RULES_KEEP.md 열기, 문서 안 NSCM 값 섞임",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q054,📑 조회조건 기준 (SCP·SSP),quick 항목(Overview & Reports),PROJECT,,N,"quick.json 2600줄, 40_SEARCH_COND.md SCP·SSP 화면별 조회조건",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q055,🧾 대조표 검증 커버리지 (전 화면),quick 항목(Overview & Reports),BASE-TPL,,Y,"quick.json 2607줄, Doc/verify/_trace_all.md 대조표 커버리지",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q056,📊 Agent 게이트 집계,quick 항목(Overview & Reports),BASE,,N,"quick.json 2614줄, VM 명령 vibeManager.gateReport",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q057,📂 산출물 폴더 (Doc/asisfacts),quick 항목(Overview & Reports),BASE-TPL,,Y,"quick.json 2621줄, 산출물 폴더 Doc/asisfacts 경로 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q058,🔄 BE & FE Finish & Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2634줄, BE 8080·FE 5173 재기동 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q059,🔁 BE & FE Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2649줄, BE 8080·FE 5173 기동 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q060,☕ BE Start,quick 항목(Server(Start/Finish)),PACK,springboot3,N,"quick.json 2662줄, gradlew bootRun, 명령에 be_sso.init.gradle(NSCM 값) 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q061,🎨 FE Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm,N,"quick.json 2677줄, tools/Env/fe_start.cmd(Vite 기동)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q062,🛑 BE & FE Finish,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2692줄, BE 8080·FE 5173 종료 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q063,🟥 BE Finish,quick 항목(Server(Start/Finish)),PACK,springboot3,N,"quick.json 2705줄, 8080 java 종료, 이름 NSCM BE",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q064,🟧 FE Finish,quick 항목(Server(Start/Finish)),PACK,react18-nscm,N,"quick.json 2717줄, 5173 node 종료, 이름 NSCM FE",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q065,🌐 Open Browser(NSCM),quick 항목(Server(Start/Finish)),BASE-TPL,,N,"quick.json 2729줄, URL 127.0.0.1:5173, 안내에 NSCM 계정",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q066,▶ AS-IS IIS & Launcher Start,quick 항목(Server(Start/Finish)),PACK,csharp-winforms,Y,"quick.json 2739줄, IIS Express 8086 + GSCM.Launcher.exe",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q067,🖥 AS-IS IIS Start,quick 항목(Server(Start/Finish)),PACK,csharp-winforms,Y,"quick.json 2752줄, asis_iis.cmd(IIS Express)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q068,🪟 AS-IS Launcher,quick 항목(Server(Start/Finish)),PACK,csharp-winforms,Y,"quick.json 2767줄, GSCM.Launcher.exe 실행",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q069,⬇️🔀 Source Download & Merge,quick 항목(Git(Upload/Download)),PROJECT,,N,"quick.json 2793줄, 공통소스 저장소 eunjoo-hwang/nscm-fe 받기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q070,⬇️🔀 Source Download & Merge(BE),quick 항목(Git(Upload/Download)),PROJECT,,N,"quick.json 2801줄, 공통소스 BE 저장소 받기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q071,📤 Source Upload(UI),quick 항목(Git(Upload/Download)),PROJECT,,N,"quick.json 2809줄, 공통소스 저장소 eunjoo-hwang/nscm-fe 올리기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q072,👁️ Source Update Status,quick 항목(Git(Upload/Download)),BASE,,N,"quick.json 2819줄, git status -s + 최근 커밋 5건",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q073,🌐 다국어 JSON 재생성,quick 항목(Git(Upload/Download)),PACK,react18-nscm,N,"quick.json 2826줄, gen:icons → gen:i18n, nscm-fe/public/locales",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q074,🔌 DB 접속 (.env.asis),quick 항목(환경설정),BASE-TPL,,Y,"quick.json 2840줄, .env.asis 접속 값 파일",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q075,🗄️ AS-IS (asisfacts.json),quick 항목(환경설정),BASE-TPL,,Y,"quick.json 2846줄, tools/AsisFacts/asisfacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q076,🏗️ TO-BE (tobefacts.json),quick 항목(환경설정),BASE-TPL,,N,"quick.json 2852줄, tools/TobeFacts/tobefacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q077,🔩 하네스 (harness.json),quick 항목(환경설정),BASE-TPL,,N,"quick.json 2858줄, tools/Harness/harness.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q078,🧭 작업 모드 (DB MODE / UI/DB MODE),quick 항목(환경설정),BASE-TPL,,N,"quick.json 2864줄, 작업 모드 DB MODE·UI/DB MODE(플랜 4.1 BASE-TPL 예시)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q079,🧠 AI 검토 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2870줄, S8.llmReview 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q080,📸 스냅샷 자동 승인 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2877줄, S8.flagSnapAutoApprove 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q081,🪶 AI 검토 가벼운 호출 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2884줄, S8.flagLlmReviewLean 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q082,🧩 공용 결함 중복 정리 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2891줄, S8.flagDedupGeneral 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q083,🧹 화면 안 중복 정리 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2898줄, S8.flagDedupScreen 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q084,🤖 VMO 에이전트 자동 진단 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2905줄, S8.flagAgentEnabled 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q085,🛑 VMO 중지 뒤 계속 실행 감시 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2912줄, S8.flagR14Enabled 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q086,♻ 작업 종료 뒤 개선안 이어 진행 (켜기 / 끄기),quick 항목(환경설정),BASE,,N,"quick.json 2919줄, S8.flagAutoImproveOnStop 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q087,♻ 작업 종료 뒤 개선안 이어 진행 대상 (개선 세션만 / 전체 세션),quick 항목(환경설정),BASE,,N,"quick.json 2926줄, S8.autoImproveScope 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q088,🔁 VMO 보완 뒤 재수행 (재수행 / 수행 없음),quick 항목(환경설정),BASE,,N,"quick.json 2933줄, S8.vmoRerun 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q089,🖥️ AS-IS 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화 / 캡처),quick 항목(환경설정),PACK,csharp-winforms,Y,"quick.json 2939줄, S8.asisView AS-IS 런처 실측 화면 방식",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q090,🌐 TO-BE 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화),quick 항목(환경설정),BASE,,N,"quick.json 2946줄, S8.tobeView 브라우저 실측 화면 방식",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q091,🎭 E2E (e2e.config.json),quick 항목(환경설정),BASE-TPL,,N,"quick.json 2953줄, tools/E2E/e2e.config.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q092,🧾 환경 요약 (env.json),quick 항목(환경설정),BASE-TPL,,N,"quick.json 2959줄, rules/env.json 환경 요약 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q093,🩺 DB 접속 확인 (probe),quick 항목(환경설정),BASE-TPL,,N,"quick.json 2965줄, S2.probe DB 접속 확인, 접속 값은 NSCM",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q094,🧪 환경 점검 (node·python·claude …),quick 항목(환경설정),BASE,,N,"quick.json 2971줄, VM 명령 vibeManager.checkEnv",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q095,🔧 환경 노트,quick 항목(환경설정),BASE-TPL,,N,"quick.json 2977줄, rules/00_ENV.md 환경 노트",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q096,✎ 단계 정의 (steps.json),quick 항목(환경설정),BASE,,N,"quick.json 2983줄, VM 명령 vibeManager.editSteps",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q097,🎛️ VS Code 설정 (vibeManager),quick 항목(환경설정),BASE,,N,"quick.json 2989줄, VM 명령 vibeManager.openSettings",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q098,📒 실행 기록 (runs.log),quick 항목(환경설정),BASE,,N,"quick.json 2995줄, VM 명령 vibeManager.openTaskLog",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q099,⬆️ Source Backup,quick 항목(환경설정),BASE-TPL,,N,"quick.json 3001줄, 저장소 백업 틀 공통, 계정 leekc297·저장소 NSCM_NEW 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q100,👥 E2E 사용자 관리 (users.json),quick 항목(환경설정),BASE-TPL,,N,"quick.json 3012줄, tools/E2E/users.json 계정 명부",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q001,🔬 AS-IS 파싱·분석,quick 항목(분석·생성·보완 (ID 필요)),PACK,csharp-winforms,Y,"quick.json 68줄, S1.packone = C# 파서 Fact Pack 생성",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q002,🎥 AS-IS 실측,quick 항목(분석·생성·보완 (ID 필요)),PACK,csharp-winforms,Y,"quick.json 85줄, 런처 구동 실측(S1.liveCheck 등)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q003,🔎 CheckList 전체기능 재점검,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 200줄, AS-IS vs TO-BE 판정 틀 공통, CheckList·ActionItemList 양식은 NSCM 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q004,🔁 CheckList 수정분 재점검,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 367줄, 수정분 재측정 틀 공통, CheckList 양식은 NSCM 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q005,🧪 CheckList Unverified Fix,quick 항목(분석·생성·보완 (ID 필요)),BASE,,N,"quick.json 535줄, 미검증 해소 Claude 프롬프트, 기술 낱말 없음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q006,📋 TestResultList,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 589줄, TestResultList Excel 양식 NSCM 값, AS-IS 실측 단계 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q007,🥇 골든 테스트,quick 항목(분석·생성·보완 (ID 필요)),PACK,mssql;oracle19c,Y,"quick.json 631줄, AS-IS SP 와 TO-BE PROC 결과 대조",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q008,📝 문서 생성,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 672줄, 분석서·설계서 생성 틀 공통, 양식 NSCM 값, AS-IS 파싱 단계 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q009,📐 UI 설계서,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,Y,"quick.json 758줄, VMW 업무(UI 설계서), 사내 DB 배선 사용",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q010,📐 UI 설계서 내용 보완 (check 실패 항목),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 875줄, VMW 업무 UI 설계서 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q011,📘 사용자 매뉴얼,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 890줄, VMW 업무 사용자 매뉴얼, 사내 메뉴 사용",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q012,📘 사용자 매뉴얼 내용 보완 (check 실패 항목),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1020줄, VMW 업무 사용자 매뉴얼 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q013,🛠 운영자 매뉴얼,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,Y,"quick.json 1034줄, VMW 업무 운영자 매뉴얼, AS-IS 배치 잡 참조",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q014,🛠 운영자 매뉴얼 내용 보완 (check 실패 항목),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1148줄, VMW 업무 운영자 매뉴얼 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q015,🎤 VM 소개 자료,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1159줄, VMW 업무 VM 소개 자료(플랜 5.3 VMW 업무 = PROJECT)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q016,🎤 VM 소개 자료 내용 보완 (check 실패 항목),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1281줄, VMW 업무 VM 소개 자료 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q017,🩻 검증 쿼리(SQL ERROR),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1292줄, 클라우드 검증 쿼리(VQ.sqlerror)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q018,🩻 검증 쿼리(사용자 이력),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1305줄, 클라우드 검증 쿼리(VQ.user)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q019,🩻 검증 쿼리 회신 해석,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1317줄, 클라우드 회신 해석(VQ.reply)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q020,🩻 검증 쿼리 기존 작업분,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1329줄, 클라우드 지난 쿼리 목록(VQ.find)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q021,⏱ BATCHJOB 속도 점검 쿼리,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1341줄, VMW 업무, ZIOUI1 원문 기준 점검 쿼리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q022,⏱ UI 속도 점검 쿼리,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1412줄, VMW 업무, ZIOUI1 패키지 기준 점검 쿼리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q023,⏱ BATCHJOB 속도 점검 회신 정리,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1464줄, VMW 업무, 클라우드 회신 정리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q024,⏱ UI 속도 점검 회신 정리,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 1516줄, VMW 업무, 클라우드 회신 정리",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q025,🚀 ID 하나로 전체,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 1561줄, 파싱부터 문서까지 체인 틀 공통, 단계 작업은 팩 제공",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q026,🧩 새 화면 (from AS-IS) → 개발부터 테스트까지,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 1840줄, AS-IS 기준 신규 화면 체인 틀 공통, 단계 작업은 팩 제공",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q027,📏 새 화면 (from 설계서) → 개발부터 테스트까지,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,N,"quick.json 2111줄, 설계서 기준 신규 화면 체인(S5.pipeline), 생성 템플릿은 팩 제공",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q028,☁️ 클라우드 이관 패키지(수정본),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2332줄, 클라우드 이관 패키지(S5.cloudMod)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q029,☁️ 클라우드 이관 패키지(전체),quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2343줄, 클라우드 이관 패키지(S5.cloudFull)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q030,☁️ 클라우드 이관 완료 표시,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2354줄, 클라우드 이관 완료 표시(S5.cloudApplied)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q031,👀 META 미리보기,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2360줄, SCM_ADM 메타 미리보기(S5.regrun)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q032,✅ META 커밋,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2370줄, SCM_ADM 메타 커밋(S5.regcommit)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q033,↩️ 되돌리기,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2380줄, PKG·META·MENU 되돌리기(S5.revertcommit)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q034,🔀 LOOKUP 이관,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,mssql;oracle19c,Y,"quick.json 2392줄, VMW 업무 LOOKUP 이관 MSSQL → ORACLE",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q035,🔀 LOOKUP 이관 회신 비교,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,mssql;oracle19c,Y,"quick.json 2497줄, VMW 업무 LOOKUP 이관 회신 비교(LK.reply)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q036,🛠️ 수동 보완,quick 항목(분석·생성·보완 (ID 필요)),BASE,,N,"quick.json 2537줄, 수동 보완 Claude 프롬프트, 기술 낱말 없음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q037,🧯 자동 보완,quick 항목(분석·생성·보완 (ID 필요)),BASE,,N,"quick.json 2549줄, 자동 보완 Claude 프롬프트, 기술 낱말 없음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q038,🚒 자동보완,quick 항목(분석·생성·보완 (ID 필요)),BASE-TPL,,Y,"quick.json 2566줄, CheckList → 보완 → 재판정 체인 틀 공통, AS-IS 실측 단계 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q039,🔗 PKG 변환,quick 항목(분석·생성·보완 (ID 필요)),PACK,mssql;oracle19c,Y,"quick.json 2681줄, AS-IS SP → TO-BE PKG 변환",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q040,🩺 PKG 보완,quick 항목(분석·생성·보완 (ID 필요)),PACK,oracle19c,N,"quick.json 2700줄, Oracle PKG 보완",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q041,🧾 META 생성 및 보완,quick 항목(분석·생성·보완 (ID 필요)),PROJECT,,N,"quick.json 2716줄, SCM_ADM 메타 생성",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q042,🎼 VMO - VimaestroOrchestra,quick 항목(Module),BASE,,N,"quick.json 2756줄, VM 명령 vibeManager.openOrchestra",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q043,🗂️ VMW - VimaestroWork,quick 항목(Module),BASE,,N,"quick.json 2763줄, VM 명령 vibeManager.openJobs",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q044,🧰 VMU - VimaestroUI,quick 항목(Module),BASE,,N,"quick.json 2770줄, VM 명령 vibeManager.openWorkbench",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q045,🧭 VMA - VimaestroAgent,quick 항목(Module),BASE,,N,"quick.json 2777줄, VM 명령 vibeManager.openWorkbenchFree",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q046,📋 대조표,"quick 항목(대조표, 리포트)",BASE-TPL,,Y,"quick.json 2792줄, S1.recondash 대조표, AS-IS 화면 목록 기준",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q047,📈 E2E 리포트,"quick 항목(대조표, 리포트)",BASE,,N,"quick.json 2798줄, S7.html E2E 리포트",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q048,🧾 대조표 검증 커버리지 (전 화면),"quick 항목(대조표, 리포트)",BASE-TPL,,Y,"quick.json 2805줄, Doc/verify/_trace_all.md 대조표 커버리지",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q049,📊 Agent 게이트 집계,"quick 항목(대조표, 리포트)",BASE,,N,"quick.json 2812줄, VM 명령 vibeManager.gateReport",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q050,📜 이관 룰셋,quick 항목(이관 기준),BASE-TPL,,N,"quick.json 2827줄, VM 규칙 10_RULES_KEEP.md 열기, 문서 안 NSCM 값 섞임",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q051,📑 조회조건 기준 (SCP·SSP),quick 항목(이관 기준),PROJECT,,N,"quick.json 2833줄, 40_SEARCH_COND.md SCP·SSP 화면별 조회조건",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q052,🔄 BE & FE Finish & Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2847줄, BE 8080·FE 5173 재기동 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q053,🔁 BE & FE Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2862줄, BE 8080·FE 5173 기동 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q054,☕ BE Start,quick 항목(Server(Start/Finish)),PACK,springboot3,N,"quick.json 2875줄, gradlew bootRun, 명령에 be_sso.init.gradle(NSCM 값) 포함",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q055,🎨 FE Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm,N,"quick.json 2890줄, tools/Env/fe_start.cmd(Vite 기동)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q056,🛑 BE & FE Finish,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2905줄, BE 8080·FE 5173 종료 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q057,🟥 BE Finish,quick 항목(Server(Start/Finish)),PACK,springboot3,N,"quick.json 2918줄, 8080 java 종료, 이름 NSCM BE",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q058,🟧 FE Finish,quick 항목(Server(Start/Finish)),PACK,react18-nscm,N,"quick.json 2930줄, 5173 node 종료, 이름 NSCM FE",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q059,🌐 Open Browser(NSCM),quick 항목(Server(Start/Finish)),BASE-TPL,,N,"quick.json 2942줄, URL 127.0.0.1:5173, 안내에 NSCM 계정",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q060,▶ AS-IS IIS & Launcher Start,quick 항목(Server(Start/Finish)),PACK,csharp-winforms,Y,"quick.json 2953줄, IIS Express 8086 + GSCM.Launcher.exe",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q061,🖥 AS-IS IIS Start,quick 항목(Server(Start/Finish)),PACK,csharp-winforms,Y,"quick.json 2967줄, asis_iis.cmd(IIS Express)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q062,🪟 AS-IS Launcher,quick 항목(Server(Start/Finish)),PACK,csharp-winforms,Y,"quick.json 2983줄, GSCM.Launcher.exe 실행",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q063,⬇️🔀 Source Download & Merge,quick 항목(Git(Upload/Download)),PROJECT,,N,"quick.json 3009줄, 공통소스 저장소 eunjoo-hwang/nscm-fe 받기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q064,⬇️🔀 Source Download & Merge(BE),quick 항목(Git(Upload/Download)),PROJECT,,N,"quick.json 3017줄, 공통소스 BE 저장소 받기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q065,📤 Source Upload(UI),quick 항목(Git(Upload/Download)),PROJECT,,N,"quick.json 3025줄, 공통소스 저장소 eunjoo-hwang/nscm-fe 올리기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q066,👁️ Source Update Status,quick 항목(Git(Upload/Download)),BASE,,N,"quick.json 3035줄, git status -s + 최근 커밋 5건",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q067,🌐 다국어 JSON 재생성,quick 항목(Git(Upload/Download)),PACK,react18-nscm,N,"quick.json 3042줄, gen:icons → gen:i18n, nscm-fe/public/locales",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q068,⬆️ VM Source Backup,quick 항목(Git(Upload/Download)),BASE-TPL,,N,"quick.json 3049줄, 저장소 백업 틀 공통, 계정 leekc297·저장소 NSCM_NEW 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q069,⚙️ 설정,quick 항목(환경설정),BASE,,N,"quick.json 3067줄, VM 명령 vibeManager.openSettings",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q070,🧭 작업 모드 (DB MODE / UI/DB MODE),quick 항목(설정 항목),BASE-TPL,,N,"quick.json 3082줄, 작업 모드 DB MODE·UI/DB MODE(플랜 4.1 BASE-TPL 예시)",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q071,🧠 AI 검토 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3088줄, S8.llmReview 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q072,📉 AI 주간 한도 상한,quick 항목(설정 항목),BASE,,N,"quick.json 3095줄, S8.aiWeeklyStop 값 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q073,⏱️ AI 5시간 한도 상한,quick 항목(설정 항목),BASE,,N,"quick.json 3102줄, S8.aiSessionStop 값 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q074,📸 스냅샷 자동 승인 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3109줄, S8.flagSnapAutoApprove 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q075,🪶 AI 검토 가벼운 호출 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3116줄, S8.flagLlmReviewLean 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q076,🧩 공용 결함 중복 정리 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3123줄, S8.flagDedupGeneral 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q077,🧹 화면 안 중복 정리 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3130줄, S8.flagDedupScreen 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q078,🤖 VMO 에이전트 자동 진단 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3137줄, S8.flagAgentEnabled 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q079,🎭 VMO Role 적용 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3144줄, S8.flagRoleEnabled 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q080,🛑 VMO 중지 뒤 계속 실행 감시 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3151줄, S8.flagR14Enabled 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q081,♻ 작업 종료 뒤 개선안 이어 진행 (켜기 / 끄기),quick 항목(설정 항목),BASE,,N,"quick.json 3158줄, S8.flagAutoImproveOnStop 켜기·끄기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q082,♻ 작업 종료 뒤 개선안 이어 진행 대상 (개선 세션만 / 전체 세션),quick 항목(설정 항목),BASE,,N,"quick.json 3165줄, S8.autoImproveScope 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q083,🔁 VMO 보완 뒤 재수행 (재수행 / 수행 없음),quick 항목(설정 항목),BASE,,N,"quick.json 3172줄, S8.vmoRerun 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q084,🖥️ AS-IS 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화 / 캡처),quick 항목(설정 항목),PACK,csharp-winforms,Y,"quick.json 3179줄, S8.asisView AS-IS 런처 실측 화면 방식",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q085,🌐 TO-BE 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화),quick 항목(설정 항목),BASE,,N,"quick.json 3186줄, S8.tobeView 브라우저 실측 화면 방식",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
+tools/VibeManager/quick.json,Q086,🔩 하네스 (harness.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3200줄, tools/Harness/harness.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q087,🗄️ AS-IS (asisfacts.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,Y,"quick.json 3207줄, tools/AsisFacts/asisfacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q088,🏗️ TO-BE (tobefacts.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3213줄, tools/TobeFacts/tobefacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q089,🎭 E2E (e2e.config.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3219줄, tools/E2E/e2e.config.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q090,👥 E2E 사용자 관리 (users.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3225줄, tools/E2E/users.json 계정 명부",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q091,🔌 DB 접속 (.env.asis),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,Y,"quick.json 3233줄, .env.asis 접속 값 파일",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q092,✎ 단계 정의 (steps.json),"quick 항목(룰, Hook, 하네스)",BASE,,N,"quick.json 3239줄, VM 명령 vibeManager.editSteps",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/steps.json,S1,1. AS-IS 분석 (C# 파서 · 대조표),단계,BASE-TPL,csharp-winforms;mssql,Y,"steps.json 5줄, 작업 10개, 단계 틀 공통, 제목에 C# 파서","플랜 5.3 단계 틀 = CORE, 제목의 기술 낱말 확인",Y
 tools/VibeManager/steps.json,S1L,2. AS-IS 실측 (런처 구동),단계,BASE-TPL,csharp-winforms,Y,"steps.json 141줄, 작업 27개, 단계 틀 공통, 런처 구동은 팩 작업","플랜 5.3 단계 틀 = CORE, 제목의 기술 낱말 확인",Y
 tools/VibeManager/steps.json,S2,3. TO-BE 분석 · RULE,단계,BASE,,N,"steps.json 749줄, 작업 11개, TO-BE 분석·RULE 단계 틀","플랜 5.3 단계 틀 = CORE, 제목의 기술 낱말 확인",N

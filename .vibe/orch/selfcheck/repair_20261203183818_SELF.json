@@ -1,0 +1,47 @@
+{
+ "proposal": {
+  "id": "20261203183818_SELF",
+  "title": "20261201090516_SELF 를 superseded 로 돌림(대체 안 20261202091416_SELF)",
+  "evidence": ".vibe/orch/proposals/20261201090516_SELF.json status pending(2026-12-03 18:34 node 로 읽음). 20261202091416_SELF before_after 끝 문장과 rollback 이 이 전환을 적었으나 targets 에 이 파일이 없음. 대상 파일 5개가 겹쳐 pending 으로 두면 자동 반영 때 같은 곳을 다시 고침",
+  "targets": [
+   ".vibe/orch/proposals/20261201090516_SELF.json"
+  ],
+  "before_after": "전: status pending. 후: status superseded, supersededBy 20261202091416_SELF, history 에 대체 1줄(orch-improve.js save 경로로 씀)",
+  "verify": "node -e \"console.log(require('./.vibe/orch/proposals/20261201090516_SELF.json').status)\" 지금 값 pending → 기대 superseded",
+  "sig": "n_self 를 superseded 로 돌림 대체 안 n_self",
+  "check": "FU",
+  "selfKey": "FU|20261202091416_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "node -e \"console.log(require('./.vibe/orch/proposals/20261201090516_SELF.json').status)\" 출력 applied. 기대 superseded 와 다름. 개선안에 적힌 반영 전 값 pending 과도 다름. 파일을 고치지 않아 반영 뒤 값은 따로 없음"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "2026-12-14 18:58 v1 실행: 출력 applied(기대 superseded). 파일을 고치지 않음. 20261201090516_SELF history: 2026-12-03T22:15:33 게이트 통과(시험 198/198, PASS 4805, FAIL 0), 반영 완료. 2026-12-04T00:00:48 효력 시작 기록(첫 창 로드 2026-12-03T23:59:10)",
+  "note": "전제 소멸로 반영하지 않음. 등록 시점(2026-12-03 18:38)에는 대상 안이 pending 이었으나 같은 날 22:15:33 에 반영 완료됨. 그 안의 result.note 에 고유 변경이 적혀 있음: workbench.js postProposals 대기 사유 1번 읽기, orchestra.js moreLine, 시험 7건. superseded 로 바꾸면 반영 완료 기록이 틀려짐. 막으려던 pending 상태의 중복 자동 반영은 applied 라 해당 없음. 권장 처리 = 20261203183818_SELF 를 할 일 없음으로 반려, 재시도와 고친 안 등록은 하지 않음. hook, 권한 차단은 없었음",
+  "followups": []
+ },
+ "gate": null,
+ "history": [
+  "21:37:04 VMO 자동(게이트 통과 조건): 승인",
+  "21:37:31 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 303/305개 파일 통과(PASS 8616, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261213_self2137",
+  "21:37:39 VMO: 반영 시작",
+  "21:39:21 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 전제 소멸로 반영하지 않음. 개선안은 대상이 pending 일 때(2026-12-03 18:34) 작성됐고, 대상은 같은 날 22:15:33 에 applied 가 됨. 대상 안의 고유 변경(workbench.js 자동 반영 대기 사유 1번 읽기, orchestra.js moreLine, t_orch_viewlist.js 시험 7건)이 반영되어 superseded 로 바꾸면 반영 이력이 사실과 달라짐. pending 으로 남아 같은 곳을 다시 고치는 문제는 applied 상태라 해당 없음. 권장 처리: 이 안을 할 일  · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+  "18:55:00 VMO 자동(게이트 통과 조건): 승인",
+  "18:57:46 VMO: 반영 전 게이트: 구문 검사 112개 파일 통과, 시험 306/307개 파일 통과(PASS 9004, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: pkg/SSP0022_PERF_CLOUD_20261214, pkg/SSP0023_PERF_CLOUD_20261214, pkg/SSP0026_PERF_CLOUD_20261214), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1855",
+  "18:57:50 VMO: 반영 시작",
+  "18:58:25 VMO: 반영 실패. 반영 안 됨: 전제 소멸로 반영하지 않음. 등록 시점(2026-12-03 18:38)에는 대상 안이 pending 이었으나 같은 날 22:15:33 에 반영 완료됨. 그 안의 result.note 에 고유 변경이 적혀 있음: workbench.js postProposals 대기 사유 1번 읽기, orchestra.js moreLine, 시험 7건. superseded 로 · 대상 파일 1개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203183818_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

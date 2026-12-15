@@ -3,7 +3,7 @@
   "at": "2026-12-04T22:52:33+09:00",
   "ms": 1796392353357,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "환경설정 스킬 표 openskills 의 승인 기록이 설치 폴더 기준 경로 /.vscode/.vibe/skill_approvals.jsonl 에 쌓임",
   "title": "환경설정 스킬 표(openSkills)의 승인 기록이 설치 폴더 기준 경로(~/.vscode/.vibe/skill_approvals.jsonl)에 쌓임",
   "evidence": "workbench.js:297 openSkills(api.ctx, { ctx: () => api.paths() }) 에 approvalLog 가 없음. vm-wizard-panel.js createSkillPanelController → createSkillCtl 의 logFile 기본값 = APPROVAL_LOG(__dirname/../../.vibe)",
@@ -92,7 +92,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14T16:16:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T16:17:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8996, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 16:14:30), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1616"
+    },
+    {
+      "at": "2026-12-14T16:17:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T16:20:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 75개 파일 통과, 시험 73개 통과(46초), 문장 규칙 위반 2 · 53.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T16:20:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 2026-12-14 16:18:27: NSCM {\"C:\\\\Projects\\\\NSCM\\\\.vibe\\\\skill_approvals.jsonl\":1}, 전환 뒤 {\"C:\\\\Projects\\\\NSCM\\\\.vibe\\\\skill_approvals.jsonl\":1} → 반영 뒤 16:19:06: NSCM {\"C:\\\\Projects\\\\NSCM\\\\.vibe\\\\skill_approvals.jsonl\":1}, 전환 뒤 {\"C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_225233\\\\other\\\\.vibe\\\\skill · 변경 7개 파일 · 대상 목록 밖 변경 1개: _artifacts/_diagnostics/SSP0060_PERF_20261214C/20_cold.py",
+      "log": ".vibe\\logs\\2026-12-14T16-17-25_20261204225233SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 1.146765,
+      "files": [
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_in_window_run.ps1",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_a.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/03_out_in_b.txt",
+        "_artifacts/_diagnostics/SSP0060_PERF_20261214C/20_cold.py"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:24:53+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 112개 파일 통과, 시험 305/306개 파일 통과(PASS 8997, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+    },
+    {
+      "at": "2026-12-14T17:22:25+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T17:21:36+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204224305_SELF",
@@ -172,5 +220,61 @@
     "tools/VibeManager/test/t_webview_theme_sel.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797232609226,
+  "autoFp": "704654c3a6",
+  "applyStartMs": 1797232645219,
+  "aiEndMs": 1797232762877,
+  "verifyJudge": {
+    "at": "2026-12-14T16:19:27+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 75개 파일 통과, 시험 73개 통과(46초), 문장 규칙 위반 2 · 53.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261214_self1616",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1797232822414,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node probe.js <VM 폴더> <다른 루트> C:/Users/LG/.vscode 로 createSkillPanelController({ ctx: paths }) 를 만들고 skill:approve 1번 실행. 반영 전 = 설치 폴더 marisoft.vibe-manager-2.0.1, 반영 뒤 = 저장소 밖 임시 사본(js, json 118개). 설치 폴더 복사는 VMO 가 게이트 뒤에 하므로 사본으로 잼. appendFileSync 를 가로채 경로와 줄 수를 셈(실제 파일에는 쓰지 않음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 C:\\Projects\\NSCM\\.vibe\\skill_approvals.jsonl 1줄 → 반영 뒤 같은 경로 1줄. 표를 연 채 다른 프로젝트로 바꾼 뒤 승인: 반영 전 NSCM 경로 1줄(어긋남) → 반영 뒤 바꾼 프로젝트 .vibe\\skill_approvals.jsonl 1줄"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "반영 전 2026-12-14 16:18:27: NSCM {\"C:\\\\Projects\\\\NSCM\\\\.vibe\\\\skill_approvals.jsonl\":1}, 전환 뒤 {\"C:\\\\Projects\\\\NSCM\\\\.vibe\\\\skill_approvals.jsonl\":1} → 반영 뒤 16:19:06: NSCM {\"C:\\\\Projects\\\\NSCM\\\\.vibe\\\\skill_approvals.jsonl\":1}, 전환 뒤 {\"C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_225233\\\\other\\\\.vibe\\\\skill_approvals.jsonl\":1}. t_wizard_panel.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS, 추가한 시험 'PASS 환경설정 승인 기록 = 지금 프로젝트 vibeDir 1줄, 전환 뒤 바꾼 프로젝트 1줄 [[1,0],1,1]'. t_wizard_model.js 반영 뒤 ALL PASS(반영 전 미측정). node --check vm-wizard-panel.js 오류 출력 없음. doc_style.py: workbench.js 위반 2(기준 2), vm-wizard-panel.js 위반 0(기준 0). run_all.js 전체는 묶음 게이트 몫이라 미실행",
+    "note": "증상 경로 ~/.vscode/.vibe 는 앞선 안 20261204215108_SELF(vm-wizard-panel.js pathsOf, vm-wizard-model.js basePaths)로 이미 없어짐. 남은 부분(기록 경로가 패널을 만들 때 고정되고 paths().vibeDir 를 쓰지 않음)만 고침: vm-wizard-panel.js:149 logFileOf(ctx) = approvalLog → projectOpts(ctx).approvalLog → pathsOf().approvalLog. workbench.js:341 은 이미 ctx: () => api.paths() 를 넘겨 고치지 않음. 마법사 7번은 approvalLog 를 넘기므로 종전과 같음. 확인용 임시 파일은 %TEMP%\\vmo_225233 에 있음",
+    "followups": []
+  },
+  "snap": "prop_20261204225233_SELF",
+  "earlyClosed": "2026-12-14T16:20:24+09:00",
+  "effectiveMs": 1797236496810,
+  "effectiveAt": "2026-12-14T17:21:36+09:00"
 }

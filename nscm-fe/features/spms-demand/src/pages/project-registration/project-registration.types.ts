@@ -64,6 +64,19 @@ export const REG_STATUS = {
 
 export const isDraftRegStatus = (status: string) => status === REG_STATUS.WRITING;
 
+// 변경요청(SDM1020 이관) 행 편집 게이트 — TAB2 나의 프로젝트 현황. SDM1020 과 동일하게 SP 커서
+//   MOD_ROW_YN='Y' 행만 편집(프로시저 판정 단일 원천 — project-list.editLock isModifiableRow 승계).
+//   TAB2 SP(P_SDM1010_GET_TAB2_PJT_LIST)가 아직 MOD_ROW_YN 을 내려주지 않는 동안은 SDM1020 설계서
+//   §1.3.1 "관리자인 경우만 항목 수정 가능" 을 커서값(DPJT_AUTH_TYPE='ADMIN')으로 대신 판정한다.
+//   그 외 행은 EDIT_FLAG='N'(공용 isEditableCell 잠금).
+export const isModifiableMyProjectRow = (row: {
+  DPJT_AUTH_TYPE: string;
+  MOD_ROW_YN?: WijmoPrimitive;
+}): boolean =>
+  row.MOD_ROW_YN == null || row.MOD_ROW_YN === ''
+    ? row.DPJT_AUTH_TYPE === 'ADMIN'
+    : String(row.MOD_ROW_YN) === 'Y';
+
 // 요청취소 대상 — 승인대기(WAITING) + 변경요청(REQ_MOD)
 export const isPendingRegStatus = (status: string) =>
   status === REG_STATUS.WAITING || status === REG_STATUS.REQ_MOD;
@@ -108,6 +121,7 @@ export interface MyProjectRow {
   REG_COMP_DATE: string;
   DPJT_DEVELOP_STATUS: string;
   DPJT_DEVELOP_STATUS_NAME: string;
+  // MOD_ROW_YN('Y'/'N') — SDM1020 커서와 동일 계약, TAB2 SP 추가 전까지 미수신이라 인덱스 시그니처로만 접근
   [key: string]: WijmoPrimitive;
 }
 

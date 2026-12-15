@@ -3,7 +3,7 @@
   "at": "2026-12-12T21:47:59+09:00",
   "ms": 1797079679892,
   "source": "incident",
-  "status": "pending",
+  "status": "superseded",
   "sig": "지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 batch job 순서 앞에서 반영함",
   "title": "지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함",
   "evidence": "orch-batch.js:39 urgent 는 selfKey 가 S1, S2, S4 로 시작하거나 approvedWait 가 있는 안만 앞당김. 사건 조치에서 나온 안은 selfKey 가 없음. 20261212192641_INC 는 사건 20261212_192044_R12_ALL(sig R12|S2|t_orch_agent.js)의 본 안인데 batch.json deferred 에 있고 waitNote 가 'BATCH JOB B20261212_102540 마무리 뒤 일괄 진행'임. 같은 고침이 든 20261212210900_SELF 는 order 459건 중 458번째. 그 사이 20261210133356_INC(21:05), 20261210192343_SELF(21:25)가 같은 시험에서 반영 실패함. 대기 안 20261211080113_INC 는 대상이 test/*.js 뿐인 안만 앞당기고 orch-*.js 가 섞이면 종전대로 미룸(verify ③). 20261211083346_INC 도 대상이 시험 파일뿐인 안이 조건임. 두 안이 반영돼도 20261212192641_INC 는 앞당겨지지 않아 겹치는 범위가 일부임",
@@ -122,6 +122,16 @@
       "at": "2026-12-14 08:49:11",
       "by": "VMO",
       "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261214_084407_R12_ALL): 지금 실패 중인 시험의 사건에서 나온 고침 안은 코드 대상이 있어도 BATCH JOB 순서 앞에서 반영함 / 사건 20261214_084407_R12_ALL. 2026-12-14 08:47 batch.json: order 501건 중 pending 169건, deferred 237건. 20261212192641_INC 와 20261212214759_INC 가 둘 다 deferred. 순서를 옮기는 명령 claim_proposal.js move 가 있으나(63줄) 자동으로 쓰이지 않음"
+    },
+    {
+      "at": "2026-12-14T21:42:39+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/t_orch_batch_gatefix.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-14T21:49:14+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261214214914_SELF 로 다시 올림(자동 반영). 원인 2026-12-14 21:42:39 준비 확인이 '대상 파일 없음: tools/VibeManager/test/t_orch_batch_gatefix.js' 로 막음(orch-selfcheck.js:1310, Claude 호출 없음, result 와 gate 는 null). 안에 newFiles 칸과 '신규' 표시가 없음. 표시 없는 새 시험 파일은 orch-proptarget.js:94~96 이 받아 주지만, 있는 시험 파일과 이름 편집 거리가 2 이하면 오타로 봄. t_orch_batch_gatefix.js 와 있는 파일 t_orch_batch_gateid.js 는 fix → id 로 거리 2 임. 같은 안을 다시 시도하면 같은 자리에서 막힘. 조건에도 결함이 있음: 안의 p.incident 칸을 보므로, 사건이 다른 경로로 만든 안에 연결된 20261213164846_SELF(incident 빈칸)를 앞당기지 못함."
     }
   ],
   "recurSig": {
@@ -141,5 +151,22 @@
   "kind": "fix",
   "autoWaitMs": 1797219856298,
   "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "autoTried": true,
+  "autoFp": "b419079036",
+  "preflight": {
+    "at": "2026-12-14T21:42:39+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/VibeManager/test/t_orch_batch_gatefix.js"
+  },
+  "repair": {
+    "at": "2026-12-14T21:49:13+09:00",
+    "decision": "revise",
+    "cause": "2026-12-14 21:42:39 준비 확인이 '대상 파일 없음: tools/VibeManager/test/t_orch_batch_gatefix.js' 로 막음(orch-selfcheck.js:1310, Claude 호출 없음, result 와 gate 는 null). 안에 newFiles 칸과 '신규' 표시가 없음. 표시 없는 새 시험 파일은 orch-proptarget.js:94~96 이 받아 주지만, 있는 시험 파일과 이름 편집 거리가 2 이하면 오타로 봄. t_orch_batch_gatefix.js 와 있는 파일 t_orch_batch_gateid.js 는 fix → id 로 거리 2 임. 같은 안을 다시 시도하면 같은 자리에서 막힘. 조건에도 결함이 있음: 안의 p.incident 칸을 보므로, 사건이 다른 경로로 만든 안에 연결된 20261213164846_SELF(incident 빈칸)를 앞당기지 못함.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-14T21-47-20_claude_orch.log",
+    "costUsd": 1.6612996,
+    "sec": 113
+  },
+  "supersededBy": "20261214214914_SELF"
 }

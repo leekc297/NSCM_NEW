@@ -1,0 +1,803 @@
+-- PROCEDURE VALID LAST_DDL=2026-11-17 19:30:54 LINES=802 CHARS=38166
+1|PROCEDURE PR_SSP_ANL_SHIP_REQ_FG
+2|( P_DIVISION_ID  IN VARCHAR2   /* 82번일 경우에만 동작한다. */
+3|, P_PLAN_ID      IN VARCHAR2   /* PLAN_ID - 숫자로 된 PLAN_ID 를 넘겨준다. ( 내용은 뭐가 들어와도 됨 ) */
+4|, O_RETURN     OUT NUMBER  /* AS-IS RETURN 값 → OUT 인자(CNS 가이드) */
+5|)
+6|/*
+7| * PROGRAM ID   : PR_SSP_ANL_SHIP_REQ_FG
+8| * DESCRIPTION  : SCP_SHIP_PLAN 생성시 DM_PLN_SHIPMENT_REQ 에 데이터를 복사해주는 기능
+9| * OUTTABLE     :
+10| * EXECUTE      : EXEC PR_SSP_ANL_SHIP_REQ_FG '82', '1234'
+11| * PROGRAM HISTORY
+12| *===================================================================================================
+13| *   DATE       IN CHARGE      DESCRIPTION
+14| *===================================================================================================
+15| * 2020.03.02   HWI1993        INITIAL RELEASE CSR[C20200302-000164] 전지 ESS 외주 PACKER 출하 SSP 도입관련 SHIPMENT REQUEST 화면 개선
+16| * 2020.03.04   HWI1993        CSR[C20200303-000235] 사용자가 입력/변경한 데이터 보존, 보존구간은 룩업, 확정구간 반영
+17| * 2020.03.20   HWI1993        LOOKUP 에 완료처리를 DIV 별로 구분, 로그 보완
+18| * 2020.03.27   HWI1993        PROJECT_OWNER 를 System 로 변경
+19| * 2020.03.30   HWI1993        삭제대상에 SCM_MST_SITE.ATTRIBUTE2 = 'Y' 조건 추가
+20| * 2020.04.07   HWI1993        [C20200407-000313] SCP SHIP PLAN 생성시 REQ생성시 Data 2배로 생성.
+21| * 2020.07.14   KIMYONGHO      [C20200701-000388] [자동차/ESS] Shipment Request 화면의 FCST type 생성 Logic 변경 요청
+22| * 2020.07.15   KIMYONGHO      [C20200723-000010] I/F Blocking 관련 (SSP - SCP Final Plan 동기화)
+23| * 2020.08.11   hwi1993        운영 장애발생으로 DM 호출 테스트를 위해 리턴값 추가 - 테스트중
+24| * 2021.09.01   SSP Pjt.       SCP_MST_BOD_N_V 적용
+25| * 2021.10.01   SSP Pjt.       AS(Warranty) REQ 반영
+26| *                             1) PLANT to PLANT (LOOKUP:AS_SITE_PLANT에서 매핑하여 FG -> SEMI 생성)
+27| *                             2) PLANT to SALES (DM MKT_FCST(수요)에서 ETD적용하여 FG 생성)
+28| * 2022.04.01   SSP Pjt.       JV DIVISION_ID 적용
+29| * 2024.11.01   FP Pjt.        UC 제외
+30| * 2026.10.22   ZIONEX       [PJ202650304] MSSQL -> Oracle 전환
+31| * 2026.10.23   ZIONEX       [PJ202650304] 하위 반환값 OUT 파라미터 통일(CNS 가이드 RETURN→OUT)
+32| * 2026.10.30   ZIONEX       [PJ202650304] 티라엔진 제거 - SCP_PLN_SHIPMENT_PLAN(+PEGGING) -> SCP_OPT_SHIPMENT_PLAN_V(+PEGGING_V) 교체
+33| */
+34|AS
+35|  /* LOG 용 변수 설정 */
+36|  V_PROGRAM_NAME              VARCHAR2(150 CHAR)  := 'PR_SSP_ANL_SHIP_REQ_FG';
+37|  V_LOG_TYPE                  VARCHAR2(30 CHAR);
+38|  N_LOG_COUNT                 PLS_INTEGER         := 0;
+39|  V_LOG_MESSAGE               VARCHAR2(1000 CHAR);
+40|  V_DESCRIPTION               VARCHAR2(500 CHAR);
+41|  V_TABLE_ID                  VARCHAR2(150 CHAR)  := 'DM_PLN_SHIPMENT_REQ'; /* 테이블 필수 */
+42|  D_EVENT_DATE                DATE;
+43|  V_DEL_CNT                   VARCHAR2(10 CHAR);
+44|
+45|  /* 예외처리 변수 설정 */
+46|  V_ERR_CODE                  PLS_INTEGER;
+47|  V_ERR_MESSAGE               VARCHAR2(4000 CHAR) := '';
+48|
+49|  V_CUTOFF_NEXT_DATE          VARCHAR2(8 CHAR)    := TO_CHAR(SYSDATE, 'YYYYMMDD');
+50|  V_CUTOFF_DATE               VARCHAR2(8 CHAR)    := TO_CHAR(TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD'), 'YYYYMMDD') - 1, 'YYYYMMDD');
+51|
+52|  /* DECLARE @N_DELETE_WEEK  INTEGER = 4;  -- Shipment Req 정보 삭제 기준 */
+53|
+54|  /* AS-IS 인자 선언 길이(NVARCHAR(30)) 재현 */
+55|  V_DIVISION_ID               VARCHAR2(30 CHAR)   := SUBSTR(P_DIVISION_ID, 1, 30);
+56|  V_PLAN_ID                   VARCHAR2(30 CHAR)   := SUBSTR(P_PLAN_ID, 1, 30);
+57|
+58|  /* SCP FINAL PLAN INFO */
+59|  V_SCP_PLAN_START_YYYYMMDD   VARCHAR2(8 CHAR);
+60|  V_SCP_PLAN_TYPE             VARCHAR2(10 CHAR);
+61|  V_SCP_SEQ                   PLS_INTEGER;
+62|
+63|  V_SCP_BLOCK_COUNT           PLS_INTEGER         := 0;
+64|  V_OW_DAY_CNT                PLS_INTEGER;         /* 사업부별로 확정구간 이후 구간에 대해서 사용자가 입력/변경한 데이터를 며칠까지 보존할 것인지의 일수 */
+65|  V_ETC_SETTING_SEG1          VARCHAR2(30 CHAR);
+66|  N_EXISTS                    PLS_INTEGER         := 0;
+67|  N_DIV_CNT                   PLS_INTEGER         := 0;
+68|  N_ROW_COUNT                 PLS_INTEGER         := 0;
+69|
+70|  V_IN_PARA_DATA              VARCHAR2(4000 CHAR);
+71|  V_SQL_ERR_CODE              VARCHAR2(100 CHAR);
+72|  V_SQL_ERR_MSG               VARCHAR2(2000 CHAR);
+73|  V_SQL_BACKTRACE             VARCHAR2(4000 CHAR);
+74|BEGIN
+75|  O_RETURN := 0;  /* 반환값 초기화 */
+76|  /* SET NOCOUNT ON */
+77|
+78|  IF V_DIVISION_ID = '81_UC' THEN
+79|    O_RETURN := 0;
+80|    RETURN;  /* return 0 */
+81|  END IF;
+82|
+83|  /* 트랜잭션 (START) */
+84|  /* BEGIN TRANSACTION; */
+85|  BEGIN
+86|
+87|    /* 시작 LOG */
+88|    V_LOG_TYPE    := 'START';
+89|    V_LOG_MESSAGE := '########## START OF PROCEDURE ##########';
+90|    V_DESCRIPTION := V_PLAN_ID;
+91|    D_EVENT_DATE  := SYSDATE;
+92|
+93|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, D_EVENT_DATE);
+94|
+95|    /* SCP FINAL PLAN INFO */
+96|    BEGIN
+97|      SELECT IA.PLAN_START_YYYYMMDD
+98|           , IA.PLAN_TYPE
+99|           , IA.PLAN_SEQ
+100|        INTO V_SCP_PLAN_START_YYYYMMDD
+101|           , V_SCP_PLAN_TYPE
+102|           , V_SCP_SEQ
+103|        FROM ( SELECT A.PLAN_START_YYYYMMDD
+104|                    , SUBSTR(A.PLAN_TYPE, 1, 10) AS PLAN_TYPE
+105|                    , A.PLAN_SEQ
+106|                 FROM SCP_PLAN_VERSION_V A
+107|                WHERE A.PLAN_CYCLE  = 'WEEKLY'
+108|                  AND A.PLAN_TYPE   = 'FN'
+109|                  AND A.DIVISION_ID = V_DIVISION_ID
+110|                  AND A.PLAN_ID     = V_PLAN_ID
+111|                ORDER BY A.PLAN_START_YYYYMMDD DESC
+112|                       , A.PLAN_TYPE_ORDER     DESC
+113|                       , A.PLAN_SEQ            DESC
+114|             ) IA
+115|       WHERE ROWNUM = 1;
+116|    EXCEPTION
+117|      WHEN NO_DATA_FOUND THEN
+118|        V_SCP_PLAN_START_YYYYMMDD := NULL;
+119|        V_SCP_PLAN_TYPE           := NULL;
+120|        V_SCP_SEQ                 := NULL;
+121|    END;
+122|
+123|    /* [C20200723-000010]----------------------------------------------------------------------------------------------- */
+124|    /* SCP계획사용안할 경우는 자동 생성 제외(Admin > System > SCP I/F Blocking 의 FP Target YN = 'N'일 경우) */
+125|    /* 휴가기간, 연말(Season Holiday)등의 경DN 등록됨 */
+126|
+127|    SELECT COUNT(*)
+128|      INTO V_SCP_BLOCK_COUNT
+129|      FROM SCP_PLN_INTERFACE_YN
+130|     WHERE DIVISION_ID         = V_DIVISION_ID
+131|       AND PLAN_START_YYYYMMDD = V_SCP_PLAN_START_YYYYMMDD
+132|       AND FP_TARGET_YN        = 'N';
+133|
+134|    IF V_SCP_BLOCK_COUNT <= 0 THEN
+135|
+136|      /* [C20200701-000388] */
+137|      /* SCP_ANL_SHIPMENT_PLAN_FG에는 없는 FCST_TYPE 추출을 위해 */
+138|      /* SCP_ANL_SHIPMENT_PLAN_FG의 원천인SCP_PLN_SHIPMENT_PLAN_PEGGING + SCP_PLN_SHIPMENT_PLAN 으로 생성 */
+139|      /* UNPEGGING 된건 FCST_TYPE 이 없음 */
+140|      /* IF OBJECT_ID('tempdb..#TMP_SCP_ANL_SHIPMENT_PLAN_FG') IS NOT NULL DROP TABLE #TMP_SCP_ANL_SHIPMENT_PLAN_FG */
+141|      DELETE FROM GT_SSRF_SCP_ANL_SHIPMENT_PLAN_FG;
+142|
+143|      /* AS-IS : A LEFT OUTER JOIN B 이나 WHERE B.DIVISION_ID IS NOT NULL 로 결과는 A·B 내부 조인과 같다. C 는 B 기준 외부 조인 유지 */
+144|      INSERT
+145|        INTO GT_SSRF_SCP_ANL_SHIPMENT_PLAN_FG
+146|           ( DIVISION_ID
+147|           , PLAN_START_YYYYMMDD
+148|           , PLAN_TYPE
+149|           , SEQ
+150|           , BIZ_TYPE
+151|           , PROJECT_CODE
+152|           , FCST_TYPE
+153|           , ITEM_ID
+154|           , TO_SITE
+155|           , INCOTERMS
+156|           , FROM_SITE
+157|           , BOD_ID
+158|           , TRANSPORT_MODE
+159|           , MEASURE
+160|           , YYYYMMDD
+161|           , QTY )
+162|      SELECT X.DIVISION_ID
+163|           , X.PLAN_START_YYYYMMDD
+164|           , X.PLAN_TYPE
+165|           , X.SEQ
+166|           , MAX(X.OPERATION_GROUP)    AS BIZ_TYPE
+167|           , NVL(X.PROJECT_CODE, '-')  AS PROJECT_CODE
+168|           , X.FCST_TYPE
+169|           , X.ITEM_ID
+170|           , X.TO_SITE
+171|           , X.INCOTERMS
+172|           , X.FROM_SITE
+173|           , X.BOD_ID
+174|           , X.TRANSPORT_MODE
+175|           , X.MEASURE
+176|           , X.YYYYMMDD
+177|           , SUM(X.QTY)                AS QTY
+178|        FROM ( SELECT B.DIVISION_ID
+179|                    , B.PLAN_START_YYYYMMDD                      /* plan주의 월요일  ,dbo.FN_GET_BUCKET_YYYYMMDD(0) */
+180|                    , B.PLAN_TYPE
+181|                    , B.SEQ
+182|                    , B.OPERATION_GROUP
+183|                    , A.PROJECT_CODE
+184|                    , A.FCST_TYPE
+185|                    , B.ITEM_ID
+186|                    , B.TO_SITE
+187|                    , NVL(C.SSP_INCOTERMS, B.INCOTERMS) AS INCOTERMS
+188|                    , B.FROM_SITE
+189|                    , B.BOD_ID
+190|                    , B.TRANSPORT_MODE
+191|                    , B.MEASURE
+192|                    , B.YYYYMMDD
+193|                    , A.ALLOCATION_QTY                  AS QTY
+194|                 FROM SCP_OPT_SHIPMENT_PLAN_PEGGING_V A
+195|                    , SCP_OPT_SHIPMENT_PLAN_V         B
+196|                    /* 2020.09.18  KBK  법인간 거래 - 실제 매출 Incoterms 적용 */
+197|                    , SCP_MST_BOD_N_V               C
+198|                WHERE A.DIVISION_ID         = B.DIVISION_ID
+199|                  AND A.PLAN_START_YYYYMMDD = B.PLAN_START_YYYYMMDD
+200|                  AND A.PLAN_TYPE           = B.PLAN_TYPE
+201|                  AND A.SEQ                 = B.SEQ
+202|                  AND A.ORDER_ID            = B.ORDER_ID
+203|                  AND B.DIVISION_ID         = C.DIVISION_ID(+)
+204|                  AND B.BOD_ID              = C.BOD_ID(+)
+205|                  AND B.MEASURE             = 'SHIP_PLAN'
+206|                  AND B.SEMI_YN             = 'N'
+207|                  AND B.OPERATION_GROUP     = ( CASE WHEN V_DIVISION_ID = '40' THEN 'A' ELSE B.OPERATION_GROUP END )
+208|                  /* AND A.ENG_DEMAND_ID        <> 'UNPEGGING' */
+209|                  AND B.DIVISION_ID         IS NOT NULL
+210|                  /* AND A.ENG_DEMAND_ID        <> 'UNPEGGING' */
+211|                  AND A.DIVISION_ID         = V_DIVISION_ID
+212|                  AND A.PLAN_START_YYYYMMDD = V_SCP_PLAN_START_YYYYMMDD
+213|                  AND A.PLAN_TYPE           = V_SCP_PLAN_TYPE
+214|                  AND A.SEQ                 = V_SCP_SEQ
+215|             ) X
+216|       GROUP BY X.DIVISION_ID
+217|              , X.PLAN_START_YYYYMMDD
+218|              , X.PLAN_TYPE
+219|              , X.SEQ
+220|              , NVL(X.PROJECT_CODE, '-')
+221|              , X.FCST_TYPE
+222|              , X.ITEM_ID
+223|              , X.TO_SITE
+224|              , X.INCOTERMS
+225|              , X.FROM_SITE
+226|              , X.TRANSPORT_MODE
+227|              , X.BOD_ID
+228|              , X.MEASURE
+229|              , X.YYYYMMDD;
+230|
+231|      SELECT MAX(TRUNC(TO_NUMBER(SEGMENT2)))
+232|        INTO V_OW_DAY_CNT
+233|        FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+234|       WHERE LOOKUP_TYPE = 'DM_SHIP_OW_FROZEN'
+235|         AND SEGMENT1    = V_DIVISION_ID;
+236|
+237|      V_ETC_SETTING_SEG1 := SUBSTR('PLAN_START_YYYYMMDD_' || RTRIM(V_DIVISION_ID), 1, 30);
+238|
+239|      /* 실행이력을 확인한다. ( 이 프로시저를 호출하는 프로시저가 하루에 한 번 이상 호출되면서 이 프로시저도 여러번 호출 되기 때문에 실행완료여부를 확인 ) */
+240|      BEGIN
+241|        SELECT 1
+242|          INTO N_EXISTS
+243|          FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+244|         WHERE LOOKUP_TYPE = 'DM_ETC_SETTING'
+245|           AND SEGMENT1    = V_ETC_SETTING_SEG1
+246|           AND SEGMENT2    = V_SCP_PLAN_START_YYYYMMDD  /* @v_plan_start_date */
+247|           AND ROWNUM      = 1;
+248|      EXCEPTION
+249|        WHEN NO_DATA_FOUND THEN
+250|          N_EXISTS := 0;
+251|      END;
+252|
+253|      SELECT COUNT(*)
+254|        INTO N_DIV_CNT
+255|        FROM SCM_MST_DIVISION
+256|       WHERE VALID_YN    = 'Y'
+257|         AND ATTRIBUTE3 IN ('40', '81', '82')
+258|         AND DIVISION_ID = V_DIVISION_ID
+259|         AND ROWNUM      = 1;
+260|
+261|      IF N_EXISTS = 0
+262|         AND V_SCP_PLAN_START_YYYYMMDD IS NOT NULL
+263|         AND N_DIV_CNT > 0
+264|      THEN
+265|
+266|        DELETE
+267|          FROM DM_PLN_SHIPMENT_REQ A
+268|         WHERE EXISTS (SELECT 1
+269|                         FROM SCM_MST_SITE FS
+270|                            , SCM_MST_SITE TS
+271|                        WHERE A.DIVISION_ID   = FS.DIVISION_ID
+272|                          AND A.PLANT_SITE_ID = FS.SCM_SITE_ID
+273|                          AND A.DIVISION_ID   = TS.DIVISION_ID
+274|                          AND A.SCM_SITE_ID   = TS.SCM_SITE_ID
+275|                          AND TS.ATTRIBUTE2   = 'Y'  /* 해당 사이트가 자동생성 사이트일 경우 */
+276|                          AND A.YYYYMMDD     >= TO_CHAR(SYSDATE + NVL(FS.SHIP_FROZEN, 10), 'YYYYMMDD')  /* 확정구간 보존 */
+277|                          /* 확정구간 이후 사업부별 보존구간 적용 */
+278|                          AND ( (    A.YYYYMMDD >= TO_CHAR(SYSDATE + NVL(FS.SHIP_FROZEN, 10), 'YYYYMMDD')
+279|                                 AND A.YYYYMMDD <  TO_CHAR(SYSDATE + NVL(FS.SHIP_FROZEN, 10) + NVL(V_OW_DAY_CNT, 0), 'YYYYMMDD')
+280|                                 AND A.ATTRIBUTE1 = 'N'  /* 사용자가 수정한 데이터가 아니고 */
+281|                                )
+282|                                OR  /* 그 이후 구간은 그냥 삭제 */
+283|                                ( A.YYYYMMDD >= TO_CHAR(SYSDATE + NVL(FS.SHIP_FROZEN, 10) + NVL(V_OW_DAY_CNT, 0), 'YYYYMMDD')
+284|                                )
+285|                                OR  A.QTY = 0
+286|                              ))
+287|           AND A.SITE_TYPE   = 'SALES'
+288|           AND A.DIVISION_ID = V_DIVISION_ID;
+289|
+290|        V_DEL_CNT := SUBSTR(TO_CHAR(SQL%ROWCOUNT), 1, 10);
+291|
+292|        /* W+* 주간 설정 삭제 로직 추가 */
+293|        DELETE
+294|          FROM DM_PLN_SHIPMENT_REQ A
+295|         WHERE EXISTS (SELECT 1
+296|                         FROM SCM_MST_SITE FS
+297|                            , SCM_MST_SITE TS
+298|                        WHERE A.DIVISION_ID   = FS.DIVISION_ID
+299|                          AND A.PLANT_SITE_ID = FS.SCM_SITE_ID
+300|                          AND A.DIVISION_ID   = TS.DIVISION_ID
+301|                          AND A.SCM_SITE_ID   = TS.SCM_SITE_ID
+302|                          AND TS.ATTRIBUTE2   = 'Y'  /* 해당 사이트가 자동생성 사이트일 경우 */
+303|                          /* AND A.YYYYMMDD     >= CONVERT(CHAR(8), DATEADD(DAY, ISNULL(FS.SHIP_FROZEN, 10) , getdate()), 112) -- 확정구간 보존 */
+304|                          AND A.YYYYMMDD     >= TO_CHAR(TO_DATE(V_CUTOFF_DATE, 'YYYYMMDD') + FN_GET_ANL_SHIP_FROZEN_DAY_CNT('SSP', V_DIVISION_ID, FS.SCM_SITE_ID, V_CUTOFF_NEXT_DATE), 'YYYYMMDD')
+305|                          AND SUBSTR(FS.ATTRIBUTE6, 1, 1) = 'W'  /* Ship Frozen 주간 단위 설정인 경우 */
+306|                      )
+307|           AND A.SITE_TYPE   = 'SALES'
+308|           AND A.ATTRIBUTE1  = 'N'  /* 사용자가 수정한 데이터가 아니고 */
+309|           AND A.DIVISION_ID IN ('82', '81')
+310|           AND A.DIVISION_ID = V_DIVISION_ID;
+311|
+312|        /* REQ 에 데이터를 생성하는데, 위에서 보존할 데이터를 제외하고는 모두 삭제했으므로, 확정구간 이후 구간에 대해 Insert 를 하되 아래의 경우만 제외한다. */
+313|        /* 1. REQ 와 키가 겹치는 경우, 2.Sales Site 기준으로 자동생성 사이트가 아닌 경우 */
+314|        INSERT
+315|          INTO DM_PLN_SHIPMENT_REQ
+316|             ( DIVISION_ID
+317|             , PROJECT_CODE
+318|             , SCM_SITE_ID
+319|             , ITEM_ID
+320|             , FCST_TYPE
+321|             , INCOTERMS
+322|             , TRANSPORT_MODE
+323|             , BOD_ID
+324|             , MEASURE
+325|             , PLANT_SITE_ID
+326|             , SITE_TYPE
+327|             , YYYYMMDD
+328|             , QTY
+329|             , CREATED_BY
+330|             , CREATION_DATE
+331|             , LAST_UPDATED_BY
+332|             , LAST_UPDATE_DATE
+333|             , ATTRIBUTE1 )
+334|        SELECT A.DIVISION_ID
+335|             , A.PROJECT_CODE
+336|             , A.TO_SITE
+337|             , A.ITEM_ID
+338|             , NVL(A.FCST_TYPE, '-')  /* ISNULL(A.FCST_TYPE,'') : NOT NULL 칸 채움값 '-' */
+339|             , A.INCOTERMS
+340|             , B.TRANSPORT_MODE       AS TR_MODE
+341|             , A.BOD_ID
+342|             , 'SHIP_REQ'             AS MEASURE
+343|             , A.FROM_SITE
+344|             , 'SALES'                AS SITE_TYPE
+345|             , A.YYYYMMDD
+346|             , SUM(A.QTY)
+347|             , 'System'
+348|             , SYSDATE
+349|             , 'System'
+350|             , SYSDATE
+351|             , 'N'                    AS ATTRIBUTE1
+352|          FROM GT_SSRF_SCP_ANL_SHIPMENT_PLAN_FG A  /* [C20200701-000388] [자동차/ESS] Shipment Request 화면의 FCST type 생성 Logic 변경 요청 */
+353|             , SCM_SYS_CALENDAR_M               O
+354|             , SCP_MST_BOD_N_V                  B
+355|             , SCM_MST_SITE                     TS
+356|             , SCM_MST_SITE                     FS
+357|             , DM_PLN_SHIPMENT_REQ              E
+358|         WHERE A.YYYYMMDD       = O.BASIS_YYYYMMDD
+359|           AND A.DIVISION_ID    = B.DIVISION_ID
+360|           AND A.BOD_ID         = B.BOD_ID
+361|           AND A.TO_SITE        = TS.SCM_SITE_ID
+362|           AND A.DIVISION_ID    = TS.DIVISION_ID
+363|           AND A.DIVISION_ID    = FS.DIVISION_ID(+)
+364|           AND A.FROM_SITE      = FS.SCM_SITE_ID(+)
+365|           AND A.DIVISION_ID    = E.DIVISION_ID(+)
+366|           AND A.PROJECT_CODE   = E.PROJECT_CODE(+)
+367|           AND A.TO_SITE        = E.SCM_SITE_ID(+)
+368|           AND A.ITEM_ID        = E.ITEM_ID(+)
+369|           AND A.FCST_TYPE      = E.FCST_TYPE(+)
+370|           AND A.INCOTERMS      = E.INCOTERMS(+)
+371|           AND B.TRANSPORT_MODE = E.TRANSPORT_MODE(+)
+372|           AND A.FROM_SITE      = E.PLANT_SITE_ID(+)
+373|           AND A.YYYYMMDD       = E.YYYYMMDD(+)
+374|           AND E.QTY(+)        <> 0
+375|           AND E.MEASURE(+)     = 'SHIP_REQ'
+376|           AND E.SITE_TYPE(+)   = 'SALES'
+377|           AND NOT EXISTS (SELECT 1
+378|                             FROM SCM_MST_SITE SA
+379|                            WHERE SA.SCM_SITE_ID     = A.TO_SITE
+380|                              AND SA.OPERATION_GROUP = 'W'
+381|                              AND SA.SITE_TYPE       = 'SALES'
+382|                              AND SA.VALID_YN        = 'Y'
+383|                              AND SA.DIVISION_ID     = V_DIVISION_ID)
+384|           AND A.MEASURE        = 'SHIP_PLAN'
+385|           /* AND A.YYYYMMDD        >= CONVERT(CHAR(8), DATEADD(DAY, ISNULL(FS.SHIP_FROZEN, 10) , getdate()), 112) -- 확정구간 보존 */
+386|           AND A.YYYYMMDD      >= CASE WHEN V_DIVISION_ID IN ('82', '81')
+387|                                       THEN TO_CHAR(TO_DATE(V_CUTOFF_DATE, 'YYYYMMDD') + FN_GET_ANL_SHIP_FROZEN_DAY_CNT('SSP', V_DIVISION_ID, FS.SCM_SITE_ID, V_CUTOFF_NEXT_DATE), 'YYYYMMDD')
+388|                                       ELSE TO_CHAR(SYSDATE + NVL(FS.SHIP_FROZEN, 10), 'YYYYMMDD')
+389|                                  END
+390|           AND A.YYYYMMDD      <  TO_CHAR(SYSDATE + 56 + 7, 'YYYYMMDD')  /* 8주 + 7일 */
+391|           AND E.DIVISION_ID   IS NULL                                   /* 키가 겹치는 경우 제외 */
+392|           AND TS.ATTRIBUTE2    = 'Y'                                    /* 자동 생성여부를 SITE 별로 적용 */
+393|           AND A.QTY           <> 0
+394|           AND A.DIVISION_ID    = V_DIVISION_ID
+395|         GROUP BY A.DIVISION_ID
+396|                , A.PROJECT_CODE
+397|                , A.TO_SITE
+398|                , A.ITEM_ID
+399|                , NVL(A.FCST_TYPE, '-')
+400|                , A.INCOTERMS
+401|                , B.TRANSPORT_MODE
+402|                , A.BOD_ID
+403|                , A.FROM_SITE
+404|                , A.YYYYMMDD;
+405|
+406|        N_ROW_COUNT   := SQL%ROWCOUNT;
+407|        V_DESCRIPTION := SUBSTR('DIV : ' || V_DIVISION_ID || '/ PLAN_ID : ' || V_DESCRIPTION || '/ ROW_COUNT : ' || TO_CHAR(N_ROW_COUNT) || '/ DEL_COUNT : ' || NVL(V_DEL_CNT, '0'), 1, 500);
+408|
+409|        /*===================================================================================================
+410|        -- AS(Warranty) REQ 반영
+411|        -----------------------------------------------------------------------------------------------------
+412|        --   1) PLANT to PLANT (LOOKUP:AS_SITE_PLANT에서 매핑하여 FG -> SEMI 생성)
+413|        --      FG의 AS to_site(Sales)의 경우 Shipment Request FG 생성 제외하고
+414|        --      to_site를 SALES type에서 PLANT type으로 변환하여 Shipment Request SEMI 추가
+415|        ===================================================================================================*/
+416|
+417|        /* 1. Ship Frozen 이후 구간 Semi Ship Req 삭제 */
+418|
+419|        DELETE
+420|          FROM DM_PLN_SHIPMENT_REQ R
+421|         WHERE EXISTS (SELECT 1
+422|                         FROM SCM_MST_SITE FS
+423|                            , SCM_MST_SITE TS
+424|                        WHERE R.DIVISION_ID      = FS.DIVISION_ID
+425|                          AND R.PLANT_SITE_ID    = FS.SCM_SITE_ID
+426|                          AND R.DIVISION_ID      = TS.DIVISION_ID
+427|                          AND R.SCM_SITE_ID      = TS.SCM_SITE_ID
+428|                          AND FS.SITE_TYPE       = 'PLANT'
+429|                          AND FS.VALID_YN        = 'Y'
+430|                          AND TS.SITE_TYPE       = 'PLANT'
+431|                          AND TS.VALID_YN        = 'Y'
+432|                          AND TS.OPERATION_GROUP = 'W'
+433|                          AND R.YYYYMMDD        >= TO_CHAR(TO_DATE(V_SCP_PLAN_START_YYYYMMDD, 'YYYYMMDD') + NVL(FS.SHIP_FROZEN, 10), 'YYYYMMDD')  /* 확정구간 이후 */
+434|                          AND ( (    R.YYYYMMDD >= TO_CHAR(TO_DATE(V_SCP_PLAN_START_YYYYMMDD, 'YYYYMMDD') + NVL(FS.SHIP_FROZEN, 10), 'YYYYMMDD')
+435|                                 AND R.YYYYMMDD <  TO_CHAR(TO_DATE(V_SCP_PLAN_START_YYYYMMDD, 'YYYYMMDD') + NVL(FS.SHIP_FROZEN, 10) + NVL(V_OW_DAY_CNT, 0), 'YYYYMMDD')
+436|                                 /* MSSQL 대소문자 무시 비교 재현(원장에 'SYSTEM' 250행 있음) */
+437|                                 AND UPPER(NVL(R.LAST_UPDATED_BY, 'Y')) IN ('SCM_BATCH', 'SCP_BATCH', 'SYSTEM')  /* 사용자가 수정지 않은 데이터 */
+438|                                )
+439|                                OR  /* 보존구간 이후는 전부 삭제 */
+440|                                ( R.YYYYMMDD >= TO_CHAR(TO_DATE(V_SCP_PLAN_START_YYYYMMDD, 'YYYYMMDD') + NVL(FS.SHIP_FROZEN, 10) + NVL(V_OW_DAY_CNT, 0), 'YYYYMMDD')
+441|                                )
+442|                                OR  R.QTY = 0
+443|                              ))
+444|           AND R.MEASURE     = 'SHIP_REQ'
+445|           AND R.DIVISION_ID = V_DIVISION_ID;
+446|
+447|        /* 2. Ship Frozen 이후 구간 SHIP REQ SEMI Insert */
+448|        INSERT
+449|          INTO DM_PLN_SHIPMENT_REQ
+450|             ( DIVISION_ID
+451|             , PROJECT_CODE
+452|             , SCM_SITE_ID
+453|             , ITEM_ID
+454|             , FCST_TYPE
+455|             , INCOTERMS
+456|             , TRANSPORT_MODE
+457|             , BOD_ID
+458|             , MEASURE
+459|             , PLANT_SITE_ID
+460|             , SITE_TYPE
+461|             , YYYYMMDD
+462|             , QTY
+463|             , CREATED_BY
+464|             , CREATION_DATE
+465|             , LAST_UPDATED_BY
+466|             , LAST_UPDATE_DATE )
+467|        SELECT R.DIVISION_ID
+468|             , R.PROJECT_CODE
+469|             , R.SCM_SITE_ID
+470|             , R.ITEM_ID
+471|             , R.FCST_TYPE
+472|             , R.INCOTERMS
+473|             , R.TRANSPORT_MODE
+474|             , R.BOD_ID
+475|             , R.MEASURE
+476|             , R.PLANT_SITE_ID
+477|             , R.SITE_TYPE
+478|             , R.YYYYMMDD
+479|             , R.QTY
+480|             , 'System'
+481|             , SYSDATE
+482|             , 'System'
+483|             , SYSDATE
+484|          /* 성능 : SCP_MST_BOD_N_V(Z) 가 행마다 재계산되는 중첩 루프를 막기 위해 해시 조인 지정(힌트 없이는 82 기준 4분 초과, 지정 시 1초) */
+485|          FROM ( SELECT /*+ NO_MERGE(Y) USE_HASH(Z) */
+486|                        Y.DIVISION_ID
+487|                      , Y.PROJECT_CODE
+488|                      , Z.TO_SITE       AS SCM_SITE_ID
+489|                      , Y.ITEM_ID
+490|                      , Y.FCST_TYPE
+491|                      , Z.INCOTERMS
+492|                      , Z.TRANSPORT_MODE
+493|                      , Y.BOD_ID
+494|                      , 'SHIP_REQ'      AS MEASURE
+495|                      , Z.FROM_SITE     AS PLANT_SITE_ID
+496|                      , 'PLANT'         AS SITE_TYPE
+497|                      , Y.YYYYMMDD
+498|                      , Y.QTY
+499|                   FROM ( SELECT X.DIVISION_ID
+500|                               , X.PROJECT_CODE
+501|                               , X.ITEM_ID
+502|                               , X.FCST_TYPE
+503|                               , (SELECT SA.BOD_ID
+504|                                    FROM SCP_MST_BOD_N_V SA
+505|                                   WHERE SA.DIVISION_ID    = X.DIVISION_ID
+506|                                     AND SA.FROM_SITE      = X.FROM_SITE
+507|                                     AND SA.TO_SITE        = X.TO_SITE
+508|                                     AND SA.INCOTERMS      = X.INCOTERMS
+509|                                     AND SA.TRANSPORT_MODE = X.TRANSPORT_MODE
+510|                                     AND X.YYYYMMDD        BETWEEN SA.FROM_YYYYMMDD AND SA.TO_YYYYMMDD
+511|                                     AND SA.BOD_VALID_YN   = 'Y'
+512|                                   ORDER BY SA.PRIORITY
+513|                                   FETCH FIRST 1 ROWS ONLY
+514|                                 ) AS BOD_ID  /* new bod for plant type */
+515|                               , X.YYYYMMDD
+516|                               , X.QTY
+517|                            FROM ( SELECT SP.DIVISION_ID
+518|                                        , SP.PROJECT_CODE
+519|                                        , L.SEGMENT2        AS TO_SITE
+520|                                        , SP.ITEM_ID
+521|                                        , SP.FCST_TYPE
+522|                                        , BOD.INCOTERMS     /* FG의 ssp_incoterms가 아닌 bod의 incoterms */
+523|                                        , BOD.TRANSPORT_MODE
+524|                                        , SP.FROM_SITE      AS FROM_SITE
+525|                                        /* AS-IS 는 문자 YYYYMMDD + 숫자 BEFORE_LT 의 숫자 덧셈(날짜 덧셈 아님) */
+526|                                        , CASE WHEN BOD.SEGMENT3 = 'A' THEN SP.YYYYMMDD
+527|                                               ELSE TO_CHAR(TO_NUMBER(SP.YYYYMMDD) + BOD.BEFORE_LT)
+528|                                          END               AS YYYYMMDD
+529|                                        , SP.QTY
+530|                                     FROM GT_SSRF_SCP_ANL_SHIPMENT_PLAN_FG SP
+531|                                        , SCP_MST_BOD_N_V                  BOD  /* Searching for division_id, from_site, incoterms, trans_mode */
+532|                                        , SCM_MST_SITE                     FS
+533|                                        , SCM_ADM_LOOKUP_MASTER_DETAIL     L
+534|                                        , SCM_MST_SITE                     TS
+535|                                    WHERE SP.DIVISION_ID     = BOD.DIVISION_ID
+536|                                      AND SP.BOD_ID          = BOD.BOD_ID
+537|                                      AND SP.DIVISION_ID     = FS.DIVISION_ID
+538|                                      AND SP.FROM_SITE       = FS.SCM_SITE_ID
+539|                                      AND L.SEGMENT1         = SP.TO_SITE
+540|                                      AND L.SEGMENT3         = SP.DIVISION_ID
+541|                                      AND SP.DIVISION_ID     = TS.DIVISION_ID
+542|                                      AND L.SEGMENT2         = TS.SCM_SITE_ID
+543|                                      AND TS.PLANT_ID       <> FS.PLANT_ID
+544|                                      AND SP.TO_SITE IN (SELECT SB.SCM_SITE_ID
+545|                                                           FROM SCM_MST_SITE SB
+546|                                                          WHERE SB.SITE_TYPE       = 'SALES'
+547|                                                            AND SB.OPERATION_GROUP = 'W'
+548|                                                            AND SB.VALID_YN        = 'Y'
+549|                                                            AND SB.DIVISION_ID     = V_DIVISION_ID)
+550|                                      AND FS.SITE_TYPE       = 'PLANT'
+551|                                      AND FS.VALID_YN        = 'Y'
+552|                                      AND L.LOOKUP_TYPE      = 'AS_SITE_PLANT'
+553|                                      AND L.VALID_YN         = 'Y'
+554|                                      AND TS.SITE_TYPE       = 'PLANT'
+555|                                      AND TS.OPERATION_GROUP = 'W'
+556|                                      AND TS.VALID_YN        = 'Y'
+557|                                      AND SP.YYYYMMDD       >= TO_CHAR(TO_DATE(V_SCP_PLAN_START_YYYYMMDD, 'YYYYMMDD') + NVL(FS.SHIP_FROZEN, 10), 'YYYYMMDD')  /* 월요일 + 주 이후 */
+558|                                      AND SP.YYYYMMDD       <  TO_CHAR(SYSDATE + 7 * 10, 'YYYYMMDD')  /* 10주 이내 */
+559|                                      AND SP.QTY             > 0
+560|                                      AND SP.DIVISION_ID     = V_DIVISION_ID
+561|                                 ) X
+562|                        ) Y
+563|                      , SCP_MST_BOD_N_V Z
+564|                  WHERE Y.BOD_ID = Z.BOD_ID
+565|               ) R
+566|             , DM_PLN_SHIPMENT_REQ E
+567|         WHERE R.DIVISION_ID    = E.DIVISION_ID(+)
+568|           AND R.PROJECT_CODE   = E.PROJECT_CODE(+)
+569|           AND R.SCM_SITE_ID    = E.SCM_SITE_ID(+)
+570|           AND R.ITEM_ID        = E.ITEM_ID(+)
+571|           AND R.FCST_TYPE      = E.FCST_TYPE(+)
+572|           AND R.INCOTERMS      = E.INCOTERMS(+)
+573|           AND R.TRANSPORT_MODE = E.TRANSPORT_MODE(+)
+574|           AND R.MEASURE        = E.MEASURE(+)
+575|           AND R.PLANT_SITE_ID  = E.PLANT_SITE_ID(+)
+576|           AND R.YYYYMMDD       = E.YYYYMMDD(+)
+577|           AND E.DIVISION_ID   IS NULL;  /* 중복 방지 */
+578|
+579|        /*===================================================================================================
+580|        -- AS(Warranty) REQ 반영
+581|        -----------------------------------------------------------------------------------------------------
+582|        --   2) PLANT to SALES (DM MKT_FCST(수요)에서 ETD적용하여 FG 생성)
+583|        ===================================================================================================*/
+584|
+585|        INSERT
+586|          INTO DM_PLN_SHIPMENT_REQ
+587|             ( DIVISION_ID
+588|             , PROJECT_CODE
+589|             , SCM_SITE_ID
+590|             , ITEM_ID
+591|             , FCST_TYPE
+592|             , INCOTERMS
+593|             , TRANSPORT_MODE
+594|             , BOD_ID
+595|             , MEASURE
+596|             , PLANT_SITE_ID
+597|             , SITE_TYPE
+598|             , YYYYMMDD
+599|             , QTY
+600|             , CREATED_BY
+601|             , CREATION_DATE
+602|             , LAST_UPDATED_BY
+603|             , LAST_UPDATE_DATE
+604|             , ATTRIBUTE1 )
+605|        SELECT R.DIVISION_ID
+606|             , R.PROJECT_CODE
+607|             , R.SCM_SITE_ID
+608|             , R.ITEM_ID
+609|             , R.FCST_TYPE
+610|             , R.INCOTERMS
+611|             , R.TRANSPORT_MODE
+612|             , MAX(R.BOD_ID)
+613|             , R.MEASURE
+614|             , R.PLANT_SITE_ID
+615|             , MAX(R.SITE_TYPE)
+616|             , R.YYYYMMDD
+617|             , SUM(R.QTY)
+618|             , 'System'
+619|             , SYSDATE
+620|             , 'System'
+621|             , SYSDATE
+622|             , 'N'  /* ATTRIBUTE1 */
+623|          /* 성능 : SCP_MST_BOD_N_V(Z) 가 행마다 재계산되는 중첩 루프를 막기 위해 해시 조인 지정(힌트 없이는 82 기준 4분 초과, 지정 시 1초) */
+624|          FROM ( SELECT /*+ NO_MERGE(Y) USE_HASH(Z) */
+625|                        Y.DIVISION_ID
+626|                      , Y.PROJECT_CODE
+627|                      , Y.SCM_SITE_ID
+628|                      , Y.ITEM_ID
+629|                      , Y.FCST_TYPE
+630|                      , NVL(Z.SSP_INCOTERMS, Z.INCOTERMS)                              AS INCOTERMS
+631|                      , Z.TRANSPORT_MODE
+632|                      , Z.BOD_ID
+633|                      , 'SHIP_REQ'                                                     AS MEASURE
+634|                      , Y.PLANT_SITE_ID
+635|                      , 'SALES'                                                        AS SITE_TYPE
+636|                      , FN_GET_SSP_ETD_DATE(Y.DIVISION_ID, Z.BOD_ID, Y.DM_YYYYMMDD)    AS YYYYMMDD
+637|                      , Y.QTY
+638|                      , Y.SHIP_FROZEN
+639|                   FROM ( SELECT DM.DIVISION_ID
+640|                               , DM.PROJECT_CODE
+641|                               , DM.SCM_SITE_ID
+642|                               , DM.ITEM_ID
+643|                               , DM.FCST_TYPE
+644|                               , DM.INCOTERMS
+645|                               , (SELECT SA.BOD_ID
+646|                                    FROM SCP_MST_BOD_V SA  /* 현재일 기준으로 */
+647|                                   WHERE SA.DIVISION_ID  = DM.DIVISION_ID
+648|                                     AND SA.FROM_SITE    = DM.ATTRIBUTE10
+649|                                     AND SA.TO_SITE      = DM.SCM_SITE_ID
+650|                                     AND SA.INCOTERMS    = DM.INCOTERMS
+651|                                     AND SA.BOD_VALID_YN = 'Y'
+652|                                   ORDER BY SA.PRIORITY
+653|                                   FETCH FIRST 1 ROWS ONLY
+654|                                 )                   AS BOD_ID
+655|                               , DM.ATTRIBUTE10      AS PLANT_SITE_ID
+656|                               , DM.YYYYMMDD         AS DM_YYYYMMDD
+657|                               , DM.QTY
+658|                               , FS.SHIP_FROZEN
+659|                            FROM DM_PLN_MKT_FCST DM
+660|                               , SCM_MST_SITE    FS
+661|                               , SCM_MST_SITE    TS
+662|                           WHERE DM.DIVISION_ID     = FS.DIVISION_ID
+663|                             AND DM.ATTRIBUTE10     = FS.SCM_SITE_ID
+664|                             AND DM.DIVISION_ID     = TS.DIVISION_ID
+665|                             AND DM.SCM_SITE_ID     = TS.SCM_SITE_ID
+666|                             AND FS.SITE_TYPE       = 'PLANT'
+667|                             AND FS.OPERATION_GROUP = 'W'
+668|                             AND FS.VALID_YN        = 'Y'
+669|                             AND TS.SITE_TYPE       = 'SALES'
+670|                             AND TS.VALID_YN        = 'Y'
+671|                             AND DM.MEASURE         = 'MKT_FCST'
+672|                             AND TS.ATTRIBUTE2      = 'Y'  /* 자동 생성 여부 */
+673|                             AND DM.QTY             > 0
+674|                             AND DM.DIVISION_ID     = V_DIVISION_ID
+675|                        ) Y
+676|                      , SCP_MST_BOD_N_V Z
+677|                  WHERE Y.BOD_ID = Z.BOD_ID
+678|               ) R
+679|             , DM_PLN_SHIPMENT_REQ E
+680|         WHERE R.DIVISION_ID    = E.DIVISION_ID(+)
+681|           AND R.PROJECT_CODE   = E.PROJECT_CODE(+)
+682|           AND R.SCM_SITE_ID    = E.SCM_SITE_ID(+)
+683|           AND R.ITEM_ID        = E.ITEM_ID(+)
+684|           AND R.FCST_TYPE      = E.FCST_TYPE(+)
+685|           AND R.INCOTERMS      = E.INCOTERMS(+)
+686|           AND R.TRANSPORT_MODE = E.TRANSPORT_MODE(+)
+687|           AND R.MEASURE        = E.MEASURE(+)
+688|           AND R.PLANT_SITE_ID  = E.PLANT_SITE_ID(+)
+689|           AND R.YYYYMMDD       = E.YYYYMMDD(+)
+690|           AND R.YYYYMMDD      >= TO_CHAR(SYSDATE + NVL(R.SHIP_FROZEN, 10), 'YYYYMMDD')  /* 확정구간 보존 */
+691|           AND R.YYYYMMDD      <  TO_CHAR(SYSDATE + 56 + 7, 'YYYYMMDD')                  /* 8주 + 7일 */
+692|           AND E.DIVISION_ID   IS NULL                                                   /* 중복 방지 */
+693|         GROUP BY R.DIVISION_ID
+694|                , R.PROJECT_CODE
+695|                , R.SCM_SITE_ID
+696|                , R.ITEM_ID
+697|                , R.FCST_TYPE
+698|                , R.INCOTERMS
+699|                , R.TRANSPORT_MODE
+700|                /* , R.BOD_ID */
+701|                , R.MEASURE
+702|                , R.PLANT_SITE_ID
+703|                /* , R.SITE_TYPE */
+704|                , R.YYYYMMDD;
+705|        /* =================================================================================================== */
+706|
+707|        UPDATE SCM_ADM_LOOKUP_MASTER_DETAIL
+708|           SET SEGMENT2         = NVL(V_SCP_PLAN_START_YYYYMMDD, '-')
+709|             , SEGMENT3         = RPAD(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3'), 30)  /* CONVERT(CHAR(30), getdate(), 121) */
+710|             , LAST_UPDATED_BY  = 'System'
+711|             , LAST_UPDATE_DATE = SYSDATE
+712|         WHERE LOOKUP_TYPE = 'DM_ETC_SETTING'
+713|           AND SEGMENT1    = V_ETC_SETTING_SEG1;
+714|
+715|      END IF;
+716|    END IF;
+717|
+718|    /* ----------------------------------------------------------- */
+719|    /* TXN LOG */
+720|    /* ----------------------------------------------------------- */
+721|    V_LOG_TYPE    := 'TXN';
+722|    V_LOG_MESSAGE := 'INSERT INTO ' || V_TABLE_ID;
+723|    /* SET @v_description = @p_plan_id; */
+724|    D_EVENT_DATE  := SYSDATE;
+725|    PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, D_EVENT_DATE);
+726|
+727|    /* 트랜잭션 (COMMIT) */
+728|    COMMIT;
+729|
+730|  EXCEPTION
+731|    WHEN OTHERS THEN
+732|      ROLLBACK;
+733|
+734|      /* ----------------------------------------------------------- */
+735|      /* ERROR LOG */
+736|      /* ----------------------------------------------------------- */
+737|      V_SQL_ERR_CODE  := TO_CHAR(SQLCODE);
+738|      V_SQL_ERR_MSG   := SUBSTR(SQLERRM, 1, 2000);
+739|      V_SQL_BACKTRACE := DBMS_UTILITY.FORMAT_ERROR_BACKTRACE;
+740|      V_IN_PARA_DATA  := JSON_OBJECT( 'p_division_id' VALUE P_DIVISION_ID
+741|                                    , 'p_plan_id'     VALUE P_PLAN_ID
+742|                                      RETURNING VARCHAR2(2000 CHAR));
+743|      BEGIN
+744|        INSERT
+745|          INTO SCM_SYS_LOG_BATCH
+746|             ( PROGRAM_NAME
+747|             , LOG_TYPE
+748|             , LOG_COUNT
+749|             , LOG_MESSAGE
+750|             , DESCRIPTION
+751|             , IN_PARA_DATA
+752|             , SQL_ERR_CODE
+753|             , SQL_ERR_MSG
+754|             , SQL_BACKTRACE
+755|             , EVENT_DATE
+756|             , CREATION_DATE
+757|             , CREATED_BY
+758|             , LAST_UPDATE_DATE
+759|             , LAST_UPDATED_BY )
+760|        VALUES
+761|             ( V_PROGRAM_NAME     /* ERROR_PROCEDURE() */
+762|             , 'ERROR'
+763|             , NULL
+764|             , SUBSTR(V_SQL_ERR_MSG, 1, 1000)  /* ERROR_MESSAGE() */
+765|             , NULL
+766|             , V_IN_PARA_DATA
+767|             , V_SQL_ERR_CODE
+768|             , V_SQL_ERR_MSG
+769|             , V_SQL_BACKTRACE
+770|             , SYSDATE
+771|             , SYSDATE
+772|             , V_PROGRAM_NAME
+773|             , SYSDATE
+774|             , V_PROGRAM_NAME );
+775|        COMMIT;
+776|      END;
+777|
+778|      /* AS-IS 결과셋 SELECT 'F' AS RESULT_CODE, ERR_MESSAGE 는 호출부가 쓰지 않아 반환 생략(인자 목록 AS-IS 유지) */
+779|      /* IF( @v_err_message IS NULL OR @v_err_message ='') */
+780|      /*   SELECT 'F' AS RESULT_CODE, '[' + CONVERT(NVARCHAR(10), ERROR_NUMBER()) + ']' + ERROR_MESSAGE() AS ERR_MESSAGE ; */
+781|      /* ELSE */
+782|      /*   SELECT 'N' AS RESULT_CODE, @v_err_message AS ERR_MESSAGE ; */
+783|
+784|      /* IF OBJECT_ID('tempdb..#TMP_SCP_ANL_SHIPMENT_PLAN_FG') IS NOT NULL DROP TABLE #TMP_SCP_ANL_SHIPMENT_PLAN_FG */
+785|      O_RETURN := 0;  /* AS-IS CATCH 에 RETURN 없음 → END LOG 까지 진행 후 MSSQL 기본값 0 */
+786|  END;
+787|
+788|  /* ----------------------------------------------------------- */
+789|  /* END LOG */
+790|  /* ----------------------------------------------------------- */
+791|  V_LOG_TYPE    := 'END';
+792|  V_LOG_MESSAGE := '########## END OF PROCEDURE ##########';
+793|  /* SET @v_description = @p_plan_id; */
+794|  D_EVENT_DATE  := SYSDATE;
+795|  PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, D_EVENT_DATE);
+796|
+797|  /* IF OBJECT_ID('tempdb..#TMP_SCP_ANL_SHIPMENT_PLAN_FG') IS NOT NULL DROP TABLE #TMP_SCP_ANL_SHIPMENT_PLAN_FG */
+798|  DELETE FROM GT_SSRF_SCP_ANL_SHIPMENT_PLAN_FG;
+799|  COMMIT;
+800|
+801|  O_RETURN := 0;  /* AS-IS 명시 RETURN 없음 → MSSQL 기본값 0 */
+802|END;

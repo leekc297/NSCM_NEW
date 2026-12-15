@@ -3,7 +3,7 @@
   "at": "2026-12-12T21:09:00+09:00",
   "ms": 1797077340280,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사건 조치 결과의 dupof 개선안 연결 조치 중 사건 담당 연결 조건 게이트 비교 개선안 번호 치환 rn",
   "title": "사건 조치 결과의 dupOf 개선안을 사건에 연결하고, 반영을 막은 시험 실패 원인(조치 중 사건에 담당이 붙음)과 게이트 비교의 개선안 번호 차이를 함께 고침",
   "evidence": "orch-agent.js:514-523 은 out.proposal.title 이 있을 때만 propId 를 정함. out.dupOf 만 있으면 inc.proposal 이 비고 :533 이 다시 진단 권장안을 남김. orch-worklist.js:56-59 는 inc.proposal 이 있어야 '개선안 <id> 진행' 대기로 봄. 2026-12-12 21:08 집계: agent.dupOf 가 있고 proposal 이 없는 사건 26건, 그중 대상 안이 열린 상태(pending, approved, applying, apply-failed)인 사건 9건. 반영 실패 원인 1: orch-improve.js:166, :169 가 조치 중(acting) 사건도 pr.incident 일치로 이어 t_orch_agent.js FAIL 3(79, 99, 113줄). 20261204085857_INC 반영(12-12 19:07) 뒤부터 실패. 반영 실패 원인 2: orch-improve.js:556 gateKey 가 개선안 번호를 빼지 않음. 21:01:31 실행의 실패 줄로 만든 문장과 21:05 게이트 문장을 같은 식으로 계산하니 지금 식은 다른 실패, 번호를 치환한 식은 같은 실패로 나옴(21:0x python 계산). 원인 1 은 대기 안 20261212192641_INC 와 같은 변경임. 그 안이 먼저 반영되지 않으면 이 안의 게이트가 같은 시험에서 다시 막혀 함께 넣음. (반영 실패한 20261210133356_INC 를 고친 안 · 원인 dupOf 분기와 무관한 실패 2가지가 겹침. (1) t_orch_agent.js 는 반영 전부터 FAIL 3(79, 99, 113줄). orch-improve.js:166 linkIncidents 상태 조건에 acting 이 들어가고 :169 의 pr.incident 일치에도 적용돼, 조치 도중 등록한 개선안이 조치 중 사건에 handler {by:'agent', ref:개선안 id} 를 붙임(반영 로그 2026-12-12T21-01-05 의 (마) 실패 출력에 그 값이 있음). 20261204085857_INC 가 2026-12-12 19:07 반영되며 생김. 그 안의 반영 전 게이트는 시험 304/304 통과, 19:11 묶음 끝 게이트는 FAIL 3. (2) 실패 문구에 시험이 실행 때 만든 개선안 번호(21:01 실행 20261212210131_INC, 게이트 20261212210515_INC)가 들어가는데 orch-improve.js:556 gateKey 는 이 번호를 빼지 않아 gateNewBad 가 같은 실패 3건을 새로 어긋난 항목 1건으로 셈. 같은 사유로 20:36 20261203201151_SELF, 20:57 20261210082158)",
@@ -123,6 +123,43 @@
       "at": "2026-12-12 21:48:01",
       "by": "VMO",
       "what": "사건 조치 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261212_212917_R12_ALL_2): 게이트 실패 비교에서 개선안 번호를 빼고, 조치 중 사건에는 selfKey 가 같을 때만 담당을 붙임 / 사건 20261212_212917_R12_ALL_2 에서 다시 확인. 20261210133356_INC 와 20261210192343_SELF 의 게이트 실패 문장은 개선안 번호(20261212210515_INC, 20261212212441_INC)만 다름. 지금 gateSame 은 false, 번호를 치환하면 true(2026-12-12 21:45). linkIncidents 조건 1줄을 메모리에서 바꾸면 t_orch_agent.js FAIL 3 → FAIL 0, t_orch_improve.js PASS 114 FAIL 0(21:45)"
+    },
+    {
+      "at": "2026-12-14T19:57:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-14T19:57:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 112개 파일 통과, 시험 307/308개 파일 통과(PASS 9029, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 19:54:41), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261214_self1957"
+    },
+    {
+      "at": "2026-12-14T19:57:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-14T20:02:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 308/309개 파일 통과(PASS 9052, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-14T20:02:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-14 19:58 편집 전 → 19:59 편집 뒤. t_orch_agent FAIL 0 → PASS 66, FAIL 0. t_orch_agent_dupof 파일 없음 → PASS 23, ALL PASS. t_orch_gatekey 26개 ALL PASS → 같음. t_orch_improve ALL PASS → PASS 126, FAIL 0. t_incident_handler PASS 5 → PASS 5. 추가 실행(편집 뒤만): t_orch_worklist PASS 76, t_agent_bind_pending PASS  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-14T19-57-47_20261212210900SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.2145650000000001,
+      "files": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_orch_agent_dupof.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T20:07:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-14T20:06:43+09:00"
     }
   ],
   "newFiles": [
@@ -233,5 +270,75 @@
   "repairOf": "20261210133356_INC",
   "repairRoot": "20261210133356_INC",
   "repairDepth": 1,
-  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797245853656,
+  "autoFp": "60ecb03743",
+  "applyStartMs": 1797245866994,
+  "aiEndMs": 1797246005099,
+  "verifyJudge": {
+    "at": "2026-12-14T20:00:09+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 308/309개 파일 통과(PASS 9052, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261214_self1957",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1797246168549,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js: 편집 전(19:58) ALL PASS, FAIL 0 → 편집 뒤(19:59:33) PASS 66, FAIL 0, ALL PASS. 안에 적힌 FAIL 3(79, 99, 113줄)은 orch-improve.js:204(20261212192641_INC)로 편집 전에 이미 풀림"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent_dupof.js: 편집 전 파일 없음 → 편집 뒤(19:59:09) PASS 23, ALL PASS. 변경을 끈 임시 사본에서는 exit 1, FAIL 19"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_gatekey.js: 편집 전 26개 ALL PASS → 편집 뒤(19:59:33) 26개 ALL PASS. 안 작성 때 18개에서 8개 늘어 있음. 번호 비교 시험(19, 20, 22번)이 이미 있고 PASS 라 더하지 않음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js: 편집 전 ALL PASS → 편집 뒤(19:59:39) PASS 126, FAIL 0. 'incident 로 가리킨 사건: acting = handler 없음, open = handler.ref' 시험과 selfKey S8|X 시험 2건 PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_incident_handler.js: 편집 전 PASS 5 → 편집 뒤(19:59:40) PASS 5, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_agent_dupof.js"
+    ],
+    "verify_result": "2026-12-14 19:58 편집 전 → 19:59 편집 뒤. t_orch_agent FAIL 0 → PASS 66, FAIL 0. t_orch_agent_dupof 파일 없음 → PASS 23, ALL PASS. t_orch_gatekey 26개 ALL PASS → 같음. t_orch_improve ALL PASS → PASS 126, FAIL 0. t_incident_handler PASS 5 → PASS 5. 추가 실행(편집 뒤만): t_orch_worklist PASS 76, t_agent_bind_pending PASS 5, t_need_user_auto PASS 11, FAIL 0. node --check orch-agent.js 통과. doc_style.py --quiet: 'orch-agent.js | 문장 178 | 위반 0', 'orch-improve.js | 문장 299 | 위반 0'(반영 전 0, 0). run_all.js 전체는 VMO 게이트가 돌리므로 실행하지 않음",
+    "note": "before_after 3부분 중 (3)만 편집함. (1)은 orch-improve.js:204 와 t_orch_improve.js:445-448 에 이미 있음(20261212192641_INC). (2)는 orch-improve.js:627 runVals 가 시험(S2) 실패 문장의 개선안 번호, 사건 번호, 시각을 비교에서 빼고 있어 같은 문제가 이미 풀림(2026-12-14 사용자 지시분). 안의 '개선안ID' 치환을 그대로 넣으면 번호 종류 차이와 시험 밖 항목을 구분하는 t_orch_gatekey.js 24, 25번 동작이 달라져 넣지 않음. (3)에는 dupOf 값이 영문, 숫자, 밑줄로만 된 때에만 안 파일을 읽는 조건을 더함. 기존 사건은 소급하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261212210900_SELF",
+  "effectiveMs": 1797246403129,
+  "effectiveAt": "2026-12-14T20:06:43+09:00"
 }

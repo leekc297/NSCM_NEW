@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T18:09:54+09:00",
+  "end": "2026-12-15T18:11:01+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "경과 시간: 00:00:00.027\nVQ|HEAD|SCP0098|APPLY_STAGE_1815|OCGSCMQ_P01|SCM_MGR|2026-12-15 18:08:40\nVQ|R5|오류|ORA-01489: 문자열 연결의 결과가 너무 깁니다\n\n경과 시간: 00:00:00.855\nVQ|R6|끝\n\n경과 시간: 00:00:00.395\nVQ|R7|곱할 값 계산 줄(A.FACTOR)|1건|1715 판 기대 1건, 그 전 0건\nVQ|R7|품목 라인 배정 존재 확인(NO_UNNEST)|1건|1715 판 기대 1건, 그 전 0건\nVQ|R7|피벗 번호 키(KID)|8건|1650 판부터 8건, 그 전 0건\nVQ|R7|끝\n\n경과 시간: 00:00:00.061\nVQ|END|R5, R6, R7 실행 끝\n\n경과 시간: 00:00:00.029\n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T18-09-54_claude_wb3.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

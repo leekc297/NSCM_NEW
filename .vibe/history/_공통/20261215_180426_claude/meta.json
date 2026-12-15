@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T18:04:26+09:00",
+  "end": "2026-12-15T18:05:21+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "결과 회신 합니다. \n\n경과 시간: 00:00:00.020\nVQ|HEAD|SCP0098|APPLY_STAGE_1810|OCGSCMQ_P01|ocgscmq_p01|SCM_MGR|2026-12-15 18:03:28\nVQ|R1|PACKAGE|VALID|LAST_DDL 2026-12-09 17:28:38\nVQ|R1|PACKAGE BODY|VALID|LAST_DDL 2026-12-15 17:53:15\nVQ|R3|[E20261215-SCP0098CAPAYMD]|1건|1715 판 기대 1건\nVQ|R3|[E20261215-SCP0098NOCALC]|4건|1715 판 기대 4건\nVQ|R3|[E20261215-SCP0098ITEMNM]|1건|1715 판 기대 1건\nVQ|R3|[E20261215-SCP0098DAYJOIN]|2건|1715 판 기대 2건\nVQ|R3|[E20261215-SCP0098PVKEY]|2건|1715 판 기대 2건\nVQ|R3|[E20261215-SCP0098FACTOR]|3건|1715 판 기대 3건\nVQ|R3|[E20261215-SCP0098NOYM]|2건|1715 판 기대 2건\nVQ|R3|[E20261215-SCP0098DS2]|1건|1715 판 기대 1건\nVQ|R3|INSERT INTO GT_SCP0098_ITEM_LIST_YYYYMM 줄|1건|1715 판 기대 1건(LINE 프로시저 1곳만 남음)\nVQ|R3|표본 추정 2 힌트 줄|1건|1715 판 기대 1건\nVQ|R3|본문 길이|172779자 3197줄|사내 1715 판 172778자 3197줄(클라우드는 이번 변경과 무관한 곳이 달라 길이 차가 있을 수 있음, 판정에 쓰지 않음)\nVQ|R4|단계|4 1715 판(곱할 값, 월별 목록 없앰, 표본 추정)|남은 실행: 추가 실행 없음|사내 같은 단계 길이 172778자, 클라우드와 차 1자\n\n경과 시간: 00:00:03.008\n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T18-04-26_claude_wb3.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

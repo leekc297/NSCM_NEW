@@ -1,0 +1,134 @@
+[
+ [
+  58782,
+  "             , QTY, QTY_TO_PCM, QTY_TO_CELL, LAST_UPDATED_BY, LAST_UPDATE_DATE )\n",
+  "             , QTY, QTY_TO_PCM, QTY_TO_CELL, LAST_UPDATED_BY, LAST_UPDATE_DATE )\n        /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022SITEM] 사이트 품목 뷰를 갈래마다 읽지 않고 문장에서 1번만 읽음 */\n        WITH SITEM AS\n             (SELECT XA.DIVISION_ID\n                   , XA.COMPANY_ID\n                   , XA.SCM_SITE_ID\n                   , XA.ITEM_ID\n                   , XA.ITEM_ID_NICK_NAME\n                   , XA.MODEL_ID\n                   , XA.MODEL_ID_NICK_NAME\n                   , XA.ELECTRODE_TYPE\n                   , XA.CELL_TYPE_GROUP_CODE\n                   , XA.CELL_TYPE\n                   , XA.CONVERT_TO_PCM\n                   , XA.CONVERT_TO_CELL\n                FROM SSP_MST_SITE_ITEM_EE_V XA\n               WHERE XA.ITEM_ID IN (SELECT XB.ITEM_ID\n                                      FROM GT_0022_PLAN_ITEM_CUTOFF XB))\n",
+  "ETD WITH"
+ ],
+ [
+  60267,
+  "             , (SELECT XA.*\n                   FROM SSP_MST_SITE_ITEM_EE_V XA\n                  WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                             , XB.ITEM_ID\n                                                          FROM GT_0022_PLAN_ITEM_CUTOFF XB)) D\n",
+  "             , SITEM D\n",
+  "ETD 뷰"
+ ],
+ [
+  64533,
+  "             , (SELECT XA.*\n                   FROM SSP_MST_SITE_ITEM_EE_V XA\n                  WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                             , XB.ITEM_ID\n                                                          FROM GT_0022_PLAN_ITEM_CUTOFF XB)) D\n",
+  "             , SITEM D\n",
+  "ETD 뷰"
+ ],
+ [
+  70219,
+  "                     , (SELECT XA.*\n                           FROM SSP_MST_SITE_ITEM_EE_V XA\n                          WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                                     , XB.ITEM_ID\n                                                                  FROM GT_0022_PLAN_ITEM_CUTOFF XB)) D\n",
+  "                     , SITEM D\n",
+  "ETD 뷰"
+ ],
+ [
+  75156,
+  "             , QTY, QTY_TO_PCM, QTY_TO_CELL, LAST_UPDATED_BY, LAST_UPDATE_DATE )\n",
+  "             , QTY, QTY_TO_PCM, QTY_TO_CELL, LAST_UPDATED_BY, LAST_UPDATE_DATE )\n        /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022SITEM] 사이트 품목 뷰를 갈래마다 읽지 않고 문장에서 1번만 읽음 */\n        WITH SITEM AS\n             (SELECT XA.DIVISION_ID\n                   , XA.COMPANY_ID\n                   , XA.SCM_SITE_ID\n                   , XA.ITEM_ID\n                   , XA.ITEM_ID_NICK_NAME\n                   , XA.MODEL_ID\n                   , XA.MODEL_ID_NICK_NAME\n                   , XA.ELECTRODE_TYPE\n                   , XA.CELL_TYPE_GROUP_CODE\n                   , XA.CELL_TYPE\n                   , XA.CONVERT_TO_PCM\n                   , XA.CONVERT_TO_CELL\n                FROM SSP_MST_SITE_ITEM_EE_V XA\n               WHERE XA.ITEM_ID IN (SELECT XB.ITEM_ID\n                                      FROM GT_0022_PLAN_ITEM_CUTOFF XB))\n",
+  "ETA WITH"
+ ],
+ [
+  76623,
+  "             , (SELECT XA.*\n                   FROM SSP_MST_SITE_ITEM_EE_V XA\n                  WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                             , XB.ITEM_ID\n                                                          FROM GT_0022_PLAN_ITEM_CUTOFF XB)) D\n",
+  "             , SITEM D\n",
+  "ETA 뷰"
+ ],
+ [
+  81308,
+  "             , (SELECT XA.*\n                   FROM SSP_MST_SITE_ITEM_EE_V XA\n                  WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                             , XB.ITEM_ID\n                                                          FROM GT_0022_PLAN_ITEM_CUTOFF XB)) D\n",
+  "             , SITEM D\n",
+  "ETA 뷰"
+ ],
+ [
+  82051,
+  "           AND E.SCM_SITE_ID = A.TO_SITE\n           AND E.ITEM_ID = A.ITEM_ID\n           AND A.ORIGIN_TO_DIVISION_ID = P_DIVISION_ID\n",
+  "           AND E.SCM_SITE_ID = A.TO_SITE\n           AND E.ITEM_ID = A.ITEM_ID\n           AND A.ORIGIN_TO_DIVISION_ID = P_DIVISION_ID\n           /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022CONFIRM] 출하확정 표 전체를 읽지 않고 인덱스에서 조회 품목의 행 위치를 먼저 구해 그 행만 읽음 */\n           AND A.ROWID IN (SELECT XK.RID\n                             FROM (SELECT XA.ROWID      AS RID\n                                        , XA.DIVISION_ID\n                                        , XA.TO_SITE\n                                        , XA.ITEM_ID\n                                     FROM SSP_ANL_SHIP_CONFIRM XA\n                                    WHERE XA.DIVISION_ID IN (SELECT XB.DIVISION_ID\n                                                               FROM GT_0022_PLAN_ITEM_CUTOFF XB)\n                                      AND ROWNUM >= 1) XK\n                            WHERE (XK.DIVISION_ID, XK.TO_SITE, XK.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                                                    , XB.SCM_SITE_ID\n                                                                                    , XB.ITEM_ID\n                                                                                 FROM GT_0022_PLAN_ITEM_CUTOFF XB))\n",
+  "출하확정 ROWID"
+ ],
+ [
+  85655,
+  "             , (SELECT XA.*\n                   FROM SSP_MST_SITE_ITEM_EE_V XA\n                  WHERE XA.ITEM_ID IN (SELECT XB.ITEM_ID\n                                         FROM GT_0022_PLAN_ITEM_CUTOFF XB)) D\n",
+  "             , SITEM D\n",
+  "ETA 뷰"
+ ],
+ [
+  94587,
+  "             , QTY, QTY_TO_PCM, QTY_TO_CELL, LAST_UPDATED_BY, RN )\n",
+  "             , QTY, QTY_TO_PCM, QTY_TO_CELL, LAST_UPDATED_BY, RN )\n        /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022SITEM] 사이트 품목 뷰를 갈래마다 읽지 않고 문장에서 1번만 읽음 */\n        WITH SITEM AS\n             (SELECT XA.DIVISION_ID\n                   , XA.COMPANY_ID\n                   , XA.SCM_SITE_ID\n                   , XA.ITEM_ID\n                   , XA.ITEM_ID_NICK_NAME\n                   , XA.MODEL_ID\n                   , XA.MODEL_ID_NICK_NAME\n                   , XA.ELECTRODE_TYPE\n                   , XA.CELL_TYPE_GROUP_CODE\n                   , XA.CELL_TYPE\n                   , XA.ELECTRODE_POST_OPER_LT\n                FROM SSP_MST_SITE_ITEM_EE_V XA\n               WHERE XA.ITEM_ID IN (SELECT XB.ITEM_ID\n                                      FROM GT_0022_PLAN_ITEM_CUTOFF XB))\n",
+  "기본 행 WITH"
+ ],
+ [
+  96880,
+  "                     , (SELECT XA.*\n                           FROM SSP_MST_SITE_ITEM_EE_V XA\n                          WHERE XA.ITEM_ID IN (SELECT XB.ITEM_ID\n                                                 FROM GT_0022_PLAN_ITEM_CUTOFF XB)) B\n",
+  "                     , SITEM B\n",
+  "기본 행 뷰"
+ ],
+ [
+  101336,
+  "                     , (SELECT XA.*\n                           FROM SSP_MST_SITE_ITEM_EE_V XA\n                          WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                                     , XB.ITEM_ID\n                                                                  FROM GT_0022_PLAN_ITEM_CUTOFF XB)) C\n",
+  "                     , SITEM C\n",
+  "기본 행 뷰"
+ ],
+ [
+  106385,
+  "                     , (SELECT XA.*\n                           FROM SSP_MST_SITE_ITEM_EE_V XA\n                          WHERE XA.ITEM_ID IN (SELECT XB.ITEM_ID\n                                                 FROM GT_0022_PLAN_ITEM_CUTOFF XB)) B\n",
+  "                     , SITEM B\n",
+  "기본 행 뷰"
+ ],
+ [
+  111161,
+  "                     , (SELECT XA.*\n                           FROM SSP_MST_SITE_ITEM_EE_V XA\n                          WHERE (XA.DIVISION_ID, XA.ITEM_ID) IN (SELECT XB.DIVISION_ID\n                                                                     , XB.ITEM_ID\n                                                                  FROM GT_0022_PLAN_ITEM_CUTOFF XB)) C\n",
+  "                     , SITEM C\n",
+  "기본 행 뷰"
+ ],
+ [
+  124031,
+  "                  FROM GT_0022_ROWDATA IA\n                     , (SELECT SB.BASIS_YYYYMMDD AS YYYYMMDD\n                          FROM SCM_SYS_CALENDAR_M SB\n                         WHERE SB.BASIS_YYYYMMDD >= P_PLAN_START_YYYYMMDD\n                           AND SB.BASIS_YYYYMMDD < P_PLAN_END_YYYYMMDD) IB\n                 WHERE IB.YYYYMMDD(+) >= P_PLAN_START_YYYYMMDD\n                   AND IB.YYYYMMDD(+) < P_PLAN_END_YYYYMMDD\n                   AND IA.COMPANY_ID = P_COMPANY_ID\n                   AND IA.YYYYMMDD >= P_PLAN_START_YYYYMMDD) A\n",
+  "                  /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022INV] 날짜를 곱하기 전에 품목 키 중복을 먼저 없앰 */\n                  FROM (SELECT DISTINCT SA.COMPANY_ID\n                             , SA.DIVISION_ID\n                             , SA.PLANT_ID\n                             , SA.SCM_SITE_ID\n                             , SA.ELECTRODE_TYPE\n                             , SA.CELL_TYPE\n                             , SA.MODEL_ID\n                             , SA.ITEM_ID\n                          FROM GT_0022_ROWDATA SA\n                         WHERE SA.COMPANY_ID = P_COMPANY_ID\n                           AND SA.YYYYMMDD >= P_PLAN_START_YYYYMMDD\n                           AND ROWNUM >= 1) IA\n                     , (SELECT SB.BASIS_YYYYMMDD AS YYYYMMDD\n                          FROM SCM_SYS_CALENDAR_M SB\n                         WHERE SB.BASIS_YYYYMMDD >= P_PLAN_START_YYYYMMDD\n                           AND SB.BASIS_YYYYMMDD < P_PLAN_END_YYYYMMDD) IB\n                 WHERE IB.YYYYMMDD(+) >= P_PLAN_START_YYYYMMDD\n                   AND IB.YYYYMMDD(+) < P_PLAN_END_YYYYMMDD) A\n",
+  "재고 요청 날짜 틀"
+ ],
+ [
+  138331,
+  "                  FROM GT_0022_ROWDATA IA\n                     , (SELECT SB.BASIS_YYYYMMDD AS YYYYMMDD\n                          FROM SCM_SYS_CALENDAR_M SB\n                         WHERE SB.BASIS_YYYYMMDD >= P_PLAN_START_YYYYMMDD\n                           AND SB.BASIS_YYYYMMDD < P_PLAN_END_YYYYMMDD) IB\n                 WHERE IB.YYYYMMDD(+) >= P_PLAN_START_YYYYMMDD\n                   AND IB.YYYYMMDD(+) < P_PLAN_END_YYYYMMDD\n                   AND IA.COMPANY_ID = P_COMPANY_ID\n                   AND IA.YYYYMMDD >= P_PLAN_START_YYYYMMDD) A\n",
+  "                  /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022INV] 달력 조인은 행 수만 늘리고 DISTINCT 로 없어져 뺌 */\n                  FROM GT_0022_ROWDATA IA\n                 WHERE IA.COMPANY_ID = P_COMPANY_ID\n                   AND IA.YYYYMMDD >= P_PLAN_START_YYYYMMDD) A\n",
+  "재고 계획 날짜 틀"
+ ],
+ [
+  150913,
+  "                     , IB.FROM_SITE\n                     , IB.TO_SITE\n                     , IB.BOD_ID\n",
+  "                     , IA.FROM_SITE\n                     , IA.TO_SITE\n                     , IA.BOD_ID\n",
+  "결과 열"
+ ],
+ [
+  151080,
+  "                     , IB.YYYYMMDD\n                     , IB.QTY\n                     , IB.QTY_TO_PCM\n                     , IB.QTY_TO_CELL\n",
+  "                     , IA.YYYYMMDD\n                     , IA.QTY\n                     , IA.QTY_TO_PCM\n                     , IA.QTY_TO_CELL\n",
+  "결과 열"
+ ],
+ [
+  151838,
+  "                  FROM (SELECT DISTINCT XA.DIVISION_ID\n                             , XA.PLANT_ID\n                             , XA.SCM_SITE_ID\n                             , XA.ELECTRODE_TYPE\n                             , XA.CELL_TYPE\n                             , XA.MODEL_ID\n                             , XA.ITEM_ID\n                             , XB.COLUMN_NAME           AS MEASURE\n                             , XB.COLUMN_LABEL_NAME     AS MEASURE_NAME\n                             , XB.ATTRIBUTE3            AS BACK_COLOR\n                             , XB.SORT_ORDER_NO         AS SEQ\n                             , XA.YYYYMMDD\n                          FROM GT_0022_ROWDATA XA\n                             , SCM_MST_SHEET_MEASURE XB\n                             , SCM_MST_TITLESET_USER XC\n                         WHERE XB.PROGRAM_ID = P_PROGRAM_ID\n                           AND XB.SHEET_NAME = P_SHEET_NAME\n                           AND XC.PROGRAM_ID(+) = XB.PROGRAM_ID\n                           AND XC.SHEET_NAME(+) = XB.SHEET_NAME\n                           AND XC.COLUMN_NAME(+) = XB.COLUMN_NAME\n                           AND XC.USER_ID(+) = P_USER_ID) IA\n                     , GT_0022_ROWDATA IB\n",
+  "                  /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022RES] 값이 없는 측정값은 날짜마다 같은 행이라 마스터 조인 전에 중복을 없앰 */\n                  FROM (SELECT DISTINCT ZA.DIVISION_ID\n                             , ZA.PLANT_ID\n                             , ZA.SCM_SITE_ID\n                             , ZA.ELECTRODE_TYPE\n                             , ZA.CELL_TYPE\n                             , ZA.MODEL_ID\n                             , ZA.ITEM_ID\n                             , ZA.MEASURE\n                             , ZA.SEQ\n                             , ZB.FROM_SITE\n                             , ZB.TO_SITE\n                             , ZB.BOD_ID\n                             , ZB.YYYYMMDD\n                             , ZB.QTY\n                             , ZB.QTY_TO_PCM\n                             , ZB.QTY_TO_CELL\n                          FROM (SELECT DISTINCT XA.DIVISION_ID\n                                     , XA.PLANT_ID\n                                     , XA.SCM_SITE_ID\n                                     , XA.ELECTRODE_TYPE\n                                     , XA.CELL_TYPE\n                                     , XA.MODEL_ID\n                                     , XA.ITEM_ID\n                                     , XB.COLUMN_NAME           AS MEASURE\n                                     , XB.COLUMN_LABEL_NAME     AS MEASURE_NAME\n                                     , XB.ATTRIBUTE3            AS BACK_COLOR\n                                     , XB.SORT_ORDER_NO         AS SEQ\n                                     , XA.YYYYMMDD\n                                  FROM GT_0022_ROWDATA XA\n                                     , SCM_MST_SHEET_MEASURE XB\n                                     , SCM_MST_TITLESET_USER XC\n                                 WHERE XB.PROGRAM_ID = P_PROGRAM_ID\n                                   AND XB.SHEET_NAME = P_SHEET_NAME\n                                   AND XC.PROGRAM_ID(+) = XB.PROGRAM_ID\n                                   AND XC.SHEET_NAME(+) = XB.SHEET_NAME\n                                   AND XC.COLUMN_NAME(+) = XB.COLUMN_NAME\n                                   AND XC.USER_ID(+) = P_USER_ID) ZA\n                             , GT_0022_ROWDATA ZB\n                         WHERE ZB.DIVISION_ID(+) = ZA.DIVISION_ID\n                           AND ZB.PLANT_ID(+) = ZA.PLANT_ID\n                           AND ZB.SCM_SITE_ID(+) = ZA.SCM_SITE_ID\n                           AND ZB.MODEL_ID(+) = ZA.MODEL_ID\n                           AND ZB.ITEM_ID(+) = ZA.ITEM_ID\n                           AND ZB.MEASURE(+) = ZA.MEASURE\n                           AND ZB.YYYYMMDD(+) = ZA.YYYYMMDD\n                           AND ROWNUM >= 1) IA\n",
+  "결과 중복 제거"
+ ],
+ [
+  153054,
+  "                     , SCM_MST_SITE IC\n",
+  "                     /* 2026.12.14 ZIONEX 조회 속도 [E20261214-SSP0022RES] 행마다 사이트 마스터를 다시 읽지 않게 공장 사이트만 먼저 추림 */\n                     , (SELECT DISTINCT ZS.SCM_SITE_ID\n                             , ZS.SHIP_FROZEN\n                          FROM SCM_MST_SITE ZS\n                         WHERE ZS.SITE_TYPE = 'PLANT'\n                           AND ZS.OPERATION_GROUP = 'E'\n                           AND ROWNUM >= 1) IC\n",
+  "결과 사이트"
+ ],
+ [
+  153339,
+  "                 WHERE IB.DIVISION_ID(+) = IA.DIVISION_ID\n                   AND IB.PLANT_ID(+) = IA.PLANT_ID\n                   AND IB.SCM_SITE_ID(+) = IA.SCM_SITE_ID\n                   AND IB.MODEL_ID(+) = IA.MODEL_ID\n                   AND IB.ITEM_ID(+) = IA.ITEM_ID\n                   AND IB.MEASURE(+) = IA.MEASURE\n                   AND IB.YYYYMMDD(+) = IA.YYYYMMDD\n                   AND IB.FROM_SITE = IC.SCM_SITE_ID(+)\n                   AND IC.SITE_TYPE(+) = 'PLANT'\n                   AND IC.OPERATION_GROUP(+) = 'E'\n",
+  "                 WHERE IA.FROM_SITE = IC.SCM_SITE_ID(+)\n",
+  "결과 조인"
+ ],
+ [
+  154499,
+  "                   AND IB.BOD_ID = IG.BOD_ID(+)\n",
+  "                   AND IA.BOD_ID = IG.BOD_ID(+)\n",
+  "결과 조인"
+ ]
+]

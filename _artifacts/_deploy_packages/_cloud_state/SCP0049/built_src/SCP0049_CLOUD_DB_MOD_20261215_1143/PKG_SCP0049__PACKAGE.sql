@@ -1,0 +1,208 @@
+PACKAGE PKG_SCP0049 IS
+
+    PROCEDURE P_CAPA_HIST_DATASET;
+
+    PROCEDURE P_CAPA_LINE_ASSIGN_DELETE_DATASET;
+
+    PROCEDURE P_GET_CAPA (
+     P_TODAY_YYYYMMDD IN  VARCHAR2
+   , P_FROM_YYYYMM    IN  VARCHAR2
+   , P_TO_YYYYMM      IN  VARCHAR2
+   , P_DIVISION_ID    IN  VARCHAR2
+   , P_GROUP          IN  VARCHAR2
+   , P_PLANT_ID       IN  VARCHAR2
+   , P_FACTORY_ID     IN  VARCHAR2
+   , P_VERSION_ID     IN  VARCHAR2
+   , P_LINE_ID        IN  VARCHAR2
+   , P_OPERATION_ID   IN  VARCHAR2
+   , P_MODEL_ID       IN  VARCHAR2
+   , P_ITEM_ID        IN  VARCHAR2
+   , P_NICK_NAME      IN  VARCHAR2
+   , P_BUCKET         IN  VARCHAR2
+   , P_CHECK_LOSS     IN  CHAR
+   , P_CHECK_LINE     IN  CHAR
+   , P_CHECK_TACT     IN  CHAR
+   , P_CHECK_YIELD    IN  CHAR
+   , P_CHECK_EMPTY    IN  CHAR
+   , P_USER_ID        IN  VARCHAR2
+   , P_USER_AUTH      IN  VARCHAR2
+   , P_SEARCH_TYPE    IN  VARCHAR2
+   , P_DEBUG_MODE     IN  CHAR
+   , O_RC             OUT SYS_REFCURSOR
+   , O_RC2            OUT SYS_REFCURSOR
+   , O_RC3            OUT SYS_REFCURSOR
+   , O_RESULT_CURSOR  OUT SYS_REFCURSOR
+   );
+
+    PROCEDURE P_GET_DAY_RANGE (
+        P_CREATED_BY    IN  VARCHAR2
+      , P_MONTH         IN  NUMBER
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_SHEET_CALENDAR (
+        P_TODAY_YYYYMMDD    IN  VARCHAR2
+      , P_FROM_YYYYMM       IN  VARCHAR2
+      , P_TO_YYYYMM         IN  VARCHAR2
+      , P_BUCKET            IN  VARCHAR2
+      , O_RC                OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_SHEET_CALENDAR_POPUP (
+        P_TODAY_YYYYMM  IN  VARCHAR2
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_SHEET_USER_TITLE (
+        P_PROGRAM_ID    IN  VARCHAR2
+      , P_SHEET_NAME    IN  VARCHAR2
+      , P_USER_ID       IN  VARCHAR2
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_NEW_MODEL (
+        P_TODAY_YYYYMMDD    IN  VARCHAR2
+      , P_DIVISION_ID       IN  VARCHAR2
+      , P_PLANT_ID          IN  VARCHAR2
+      , P_GROUP_ID          IN  VARCHAR2
+      , P_FACTORY_ID        IN  VARCHAR2
+      , P_LINE_ID           IN  VARCHAR2
+      , P_OPERATION_ID      IN  VARCHAR2
+      , P_MODEL_ID          IN  VARCHAR2
+      , P_ITEM_ID           IN  VARCHAR2
+      , P_NICK_NAME         IN  VARCHAR2
+      , P_DEBUG_MODE        IN  VARCHAR2
+      , O_RC                OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_GET_NEW_VERSION_INFO (
+        P_FROM_DATE     IN  VARCHAR2
+      , P_TO_DATE       IN  VARCHAR2
+      , P_VERSION_NAME  IN  VARCHAR2
+      , P_CHK_BP        IN  VARCHAR2
+      , P_CHK_RP        IN  VARCHAR2
+      , P_CHK_SCP       IN  VARCHAR2
+      , O_RC            OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_FIND (
+        P_SYS_TYPE          IN  VARCHAR2
+      , P_SYS_FLAG          IN  VARCHAR2
+      , P_SYS_GUBUN         IN  VARCHAR2
+      , P_USER_ID           IN  VARCHAR2
+      , P_COMPANY_ID        IN  VARCHAR2
+      , P_DIVISION_ID       IN  VARCHAR2
+      , P_SITE_ID           IN  VARCHAR2
+      , P_PLANT_ID          IN  VARCHAR2
+      , P_FACTORY_ID        IN  VARCHAR2
+      , P_OPERATION_ID      IN  VARCHAR2
+      , P_ITEM_ID           IN  VARCHAR2
+      , P_LINE_ID           IN  VARCHAR2
+      , P_ELECTRODE_TYPE    IN  VARCHAR2
+      , P_FROM_DATE         IN  VARCHAR2
+      , P_TO_DATE           IN  VARCHAR2
+      , O_RC                OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_SAVE_CAPA (
+      P_DIVISION_ID       IN  CLOB
+    , P_COMPANY_ID        IN  CLOB
+    , P_SITE_ID           IN  CLOB
+    , P_PLANT_ID          IN  CLOB
+    , P_FACTORY_ID        IN  CLOB
+    , P_LINE_ID           IN  CLOB
+    , P_OPERATION_ID      IN  CLOB
+    , P_ELECTRODE_TYPE    IN  CLOB
+    , P_ITEM_ID           IN  CLOB
+    , P_LOSS_CODE         IN  CLOB
+    , P_DATA_TABLE        IN  CLOB
+    , P_DATA_TYPE         IN  CLOB
+    , P_DAY_NAME          IN  CLOB
+    , P_DAY_QTY           IN  CLOB
+    , P_LANE_QTY          IN  CLOB
+    , P_CONFIRM_FLAG      IN  CLOB
+    , P_UPDATE_ID         IN  CLOB
+    , P_SES_USER_ID       IN  VARCHAR2
+    , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+  );
+
+    PROCEDURE P_SAVE_NEW_MODEL (
+        P_ACTIVE_FLAG       IN  VARCHAR2
+      , P_TODAY_YYYYMMDD    IN  VARCHAR2
+      , P_DIVISION_ID       IN  VARCHAR2
+      , P_COMPANY_ID        IN  VARCHAR2
+      , P_SITE_ID           IN  VARCHAR2
+      , P_PLANT_ID          IN  VARCHAR2
+      , P_FACTORY_ID        IN  VARCHAR2
+      , P_OPERATION_ID      IN  VARCHAR2
+      , P_ITEM_ID           IN  VARCHAR2
+      , P_LINE_ID           IN  VARCHAR2
+      , P_ELECTRODE_TYPE    IN  VARCHAR2
+      , P_DAY_NAME          IN  VARCHAR2
+      , P_DAY_QTY           IN  VARCHAR2
+      , P_LANE_QTY          IN  VARCHAR2
+      , P_DATA_TYPE         IN  VARCHAR2
+      , P_UPDATE_ID         IN  VARCHAR2
+      , O_RC                OUT SYS_REFCURSOR
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_SAVE_NEW_VERSION (
+      P_TODAY_YYYYMMDD    IN  VARCHAR2
+    , P_CHK_BP            IN  VARCHAR2
+    , P_CHK_RP            IN  VARCHAR2
+    , P_CHK_SCP           IN  VARCHAR2
+    , P_VERSION_DIVISION  IN  VARCHAR2
+    , P_VERSION_NAME      IN  VARCHAR2
+    , P_UPDATE_ID         IN  VARCHAR2
+    , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+  );
+
+    PROCEDURE P_SAVE_MAIL_SEND_REQUEST (
+        P_DIVISION_ID       IN  VARCHAR2
+      , P_COMPANY_ID        IN  VARCHAR2
+      , P_SITE_ID           IN  VARCHAR2
+      , P_PLANT_ID          IN  VARCHAR2
+      , P_FACTORY_ID        IN  VARCHAR2
+      , P_OPERATION_ID      IN  VARCHAR2
+      , P_LINE_ID           IN  VARCHAR2
+      , P_ELECTRODE_TYPE    IN  VARCHAR2
+      , P_ITEM_ID           IN  VARCHAR2
+      , P_LANE_QTY          IN  VARCHAR2
+      , P_LOSS_CODE         IN  VARCHAR2
+      , P_UPDATE_ID         IN  VARCHAR2
+      , O_RESULT_CURSOR     OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_CAPA_EXCEL_UPLOAD (
+        P_MODE           IN  NUMBER,
+        P_SES_USER_ID    IN  VARCHAR2,
+        P_MNU_ID         IN  VARCHAR2,
+        P_SHT_NM         IN  VARCHAR2,
+        O_RESULT_CURSOR  OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_CAPA_EXCEL_UPLOAD_DAY (
+        P_MODE           IN  NUMBER,
+        P_SES_USER_ID    IN  VARCHAR2,
+        P_MNU_ID         IN  VARCHAR2,
+        P_SHT_NM         IN  VARCHAR2,
+        O_RESULT_CURSOR  OUT SYS_REFCURSOR
+    );
+
+    PROCEDURE P_CAPA_LIMITS_VALID (
+        P_MODE          IN  NUMBER
+      , P_SES_USER_ID   IN  VARCHAR2
+      , P_MNU_ID        IN  VARCHAR2
+      , P_SHT_NM        IN  VARCHAR2
+      , O_RESULT_CURSOR OUT SYS_REFCURSOR
+    );
+
+END PKG_SCP0049;

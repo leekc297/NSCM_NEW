@@ -4,10 +4,16 @@ import { fetchTitleSet } from '@shared/components';
 import { createPersistedStoreWithTab, useSessionStore } from '@shared/stores';
 
 import type { AuthManagementTarget } from '../../components/auth-management-popup';
+import { toText } from '../../lib/call-proc';
 
 import { MENU_ID, SHEETS, TAB_INDEX } from './project-master.constants';
 import type { SearchCondition } from './project-master.types';
-import { defaultRegCompDates, toMultiParam, ymdToDash } from './utils/project-master.validate';
+import {
+  defaultRegCompDates,
+  toMultiParam,
+  toStringParam,
+  ymdToDash,
+} from './utils/project-master.validate';
 
 type ColumnSheetName = SHEETS.TAB1 | SHEETS.TAB2;
 
@@ -53,6 +59,7 @@ type FiltersBySheet = {
 };
 
 interface State {
+  initialized: boolean;
   filters: FiltersBySheet;
   searchCondition: SearchCondition;
   openSearchArea: boolean;
@@ -77,6 +84,8 @@ interface Action {
   fetchUserColumnLayout: (sheetName: ColumnSheetName) => Promise<ColumnLayoutSetting[] | null>;
   openAuthRegModal: (target: AuthManagementTarget) => void;
   closeAuthRegModal: () => void;
+  /** 저장된 조회조건(F6 My Options) 복원 — 탭 최초 1회 */
+  restoreSearchCondition: () => Promise<void>;
 }
 
 // 기본 조회조건 — Division 은 MyDivision 첫 값 자동 보정(페이지 레벨 CF-01) / 멀티 4종 = [] (ALL) /
@@ -91,12 +100,20 @@ const initSearch: SearchCondition = {
   regCompDateTo: '',
 };
 
+const MULTI_KEYS: (keyof SearchCondition)[] = [
+  'endCustomers',
+  'cellTypes',
+  'bizTypes',
+  'developStatuses',
+];
+
 const resetSearch = (): SearchCondition => {
   const { fr, to } = defaultRegCompDates();
-  return { ...initSearch, regCompDateFr: fr, regCompDateTo: to };
+  return { ...initSearch, regCompDateFr: '', regCompDateTo: '' };
 };
 
 const initState: State = {
+  initialized: false,
   filters: {},
   searchCondition: resetSearch(),
   openSearchArea: true,
@@ -122,6 +139,7 @@ export const useProjectMasterStore = createPersistedStoreWithTab<State & Action>
     setFilter: sheet => {
       set(state => {
         const c: SearchCondition = { ...initSearch, ...state.searchCondition };
+        state.filters[SHEETS.TAB1] = { sesDivisionId: c.divisionId, userGroup: '' };
         if (sheet === SHEETS.TAB1) {
           // ⭐ TAB1 = Session 기반 본인 필터 (F-3/P-04 — 조회조건 미소비. SP WHERE 가
           //   P_SES_DIVISION_ID 를 실사용하므로 조회조건 Division(사용자 권한 축)을 전달.
@@ -258,6 +276,41 @@ export const useProjectMasterStore = createPersistedStoreWithTab<State & Action>
       set(state => {
         state.authRegTarget = null;
       }),
+    // 저장된 조회조건 복원 (SubTitle F6 저장분 — SDM1020 fetchStaticColumns 안의 복원 로직과 같은 계약)
+    restoreSearchCondition: async () => {
+      if (get().initialized) return;
+      try {
+        const response = await apiClient.get<
+          { paramNm: keyof SearchCondition; paramCtn: string }[]
+        >(`/admin/menu/${MENU_ID}/search-conditions`);
+        const restored = (response.data.result ?? []).reduce(
+          (acc, { paramNm, paramCtn }) => {
+            if (!(paramNm in initSearch)) return acc;
+            if (MULTI_KEYS.includes(paramNm)) {
+              acc[paramNm] = toStringParam(toText(paramCtn));
+            } else {
+              acc[paramNm] = toText(paramCtn);
+            }
+            return acc;
+          },
+          {} as Partial<Record<keyof SearchCondition, string | string[]>>
+        );
+        if (Object.keys(restored).length > 0) {
+          set(state => {
+            state.searchCondition = {
+              ...get().searchCondition,
+              ...(restored as unknown as Partial<SearchCondition>),
+            };
+          });
+        }
+      } catch {
+        // 저장된 조회조건이 없거나 조회에 실패하면 현재 기본값을 유지한다.
+      } finally {
+        set(state => {
+          state.initialized = true;
+        });
+      }
+    },
   }),
   'project-master'
 );

@@ -19,7 +19,13 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-14 18:54:44",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204223435_SELF): 게이트 3 모델 설정 키 4개 차이를 기준값과 종전 계산에 반영 / 2026-12-13 22:53:19 p1_paths_diff.js 3경우 종료 코드 1,1,1, 비환경 차이 claudeModel, modelList, claudeModelSet, planModel"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204035314_SELF",

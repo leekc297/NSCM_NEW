@@ -1,0 +1,120 @@
+[D81B] ===== 계획 1 PKG줄 4987 43jr5f15xbhv2:1 소요 1.61초
+[D81B] Plan hash value: 724469062
+[D81B] | Id  | Operation                                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | SELECT STATEMENT                             |                           |      1 |        |  13376 |00:00:01.61 |     123K|       |       |          |
+[D81B] |   1 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |  13005 |      1 |  13005 |00:00:00.03 |   37184 |       |       |          |
+[D81B] |   2 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |  13005 |      1 |  13005 |00:00:00.02 |   24179 |  1028K|  1028K|          |
+[D81B] |   3 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |  13005 |      1 |  13005 |00:00:00.03 |   37188 |       |       |          |
+[D81B] |   4 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |  13005 |      1 |  13005 |00:00:00.02 |   24183 |  1028K|  1028K|          |
+[D81B] |   5 |  TABLE ACCESS BY INDEX ROWID                 | SCM_ITEM_M                |   3333 |      1 |   3333 |00:00:00.01 |    9721 |       |       |          |
+[D81B] |   6 |   INDEX UNIQUE SCAN                          | PK_SCM_ITEM_M             |   3333 |      1 |   3333 |00:00:00.01 |    6388 |  1028K|  1028K|          |
+[D81B] |   7 |  SORT ORDER BY                               |                           |      1 |    101K|  13376 |00:00:01.61 |     123K|  7894K|  1777K| 7016K (0)|
+[D81B] |   8 |   HASH JOIN RIGHT OUTER                      |                           |      1 |    101K|  13376 |00:00:01.47 |   39121 |    26M|  4780K|   29M (0)|
+[D81B] |   9 |    VIEW                                      |                           |      1 |    142K|    142K|00:00:00.15 |    3395 |       |       |          |
+[D81B] |  10 |     HASH JOIN                                |                           |      1 |    142K|    142K|00:00:00.13 |    3395 |  5063K|  2383K| 5397K (0)|
+[D81B] |  11 |      TABLE ACCESS STORAGE FULL               | SCM_MST_SSO_DEPT_INFO     |      1 |  21518 |  21518 |00:00:00.01 |     752 |       |       |          |
+[D81B] |  12 |      TABLE ACCESS STORAGE FULL               | SCM_MST_SSO_USER_INFO     |      1 |    142K|    142K|00:00:00.03 |    2643 |       |       |          |
+[D81B] |  13 |    HASH JOIN RIGHT OUTER                     |                           |      1 |    101K|  13376 |00:00:01.23 |   35726 |    11M|  4921K|   11M (0)|
+[D81B] |  14 |     TABLE ACCESS STORAGE FULL                | SCM_MASTER_MANAGER_M      |      1 |  60746 |  60746 |00:00:00.02 |    1118 |       |       |          |
+[D81B] |  15 |     VIEW                                     |                           |      1 |    101K|  13376 |00:00:01.14 |   34608 |       |       |          |
+[D81B] |  16 |      WINDOW SORT                             |                           |      1 |    101K|  13376 |00:00:01.11 |   34608 |  5081K|  1521K| 4516K (0)|
+[D81B] |  17 |       HASH GROUP BY                          |                           |      1 |    101K|  13376 |00:00:01.07 |   34608 |    17M|  3943K|   17M (0)|
+[D81B] |  18 |        HASH JOIN RIGHT OUTER                 |                           |      1 |    101K|    109K|00:00:00.49 |   34608 |  2074K|  2074K| 4836K (0)|
+[D81B] |  19 |         VIEW                                 |                           |      1 |     43 |    375 |00:00:00.01 |      13 |       |       |          |
+[D81B] |  20 |          HASH JOIN OUTER                     |                           |      1 |     43 |    375 |00:00:00.01 |      13 |  2315K|  2315K| 4722K (0)|
+[D81B] |  21 |           TABLE ACCESS STORAGE FULL          | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+[D81B] |  22 |           TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE      |      1 |    247 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |  23 |            INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE   |      1 |    341 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81B] |  24 |         HASH JOIN                            |                           |      1 |    101K|    109K|00:00:00.42 |   34595 |  2585K|  2585K| 5235K (0)|
+[D81B] |  25 |          TABLE ACCESS STORAGE FULL           | GT_SCP0049_LOOKUP         |      1 |     38 |     38 |00:00:00.01 |       3 |       |       |          |
+[D81B] |  26 |          VIEW                                |                           |      1 |    101K|    109K|00:00:00.37 |   34592 |       |       |          |
+[D81B] |  27 |           UNION-ALL                          |                           |      1 |    101K|    109K|00:00:00.34 |   34592 |       |       |          |
+[D81B] |  28 |            FILTER                            |                           |      1 |        |  88564 |00:00:00.24 |   23465 |       |       |          |
+[D81B] |  29 |             HASH JOIN RIGHT OUTER            |                           |      1 |  78200 |  88564 |00:00:00.16 |    1854 |  1875K|  1875K| 4778K (0)|
+[D81B] |  30 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD            |      1 |    544 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  31 |              HASH JOIN RIGHT OUTER           |                           |      1 |  78200 |  88564 |00:00:00.10 |    1832 |  1982K|  1982K| 4951K (0)|
+[D81B] |  32 |               TABLE ACCESS STORAGE FULL      | GT_SCP0049_STD_ITEM_TACT  |      1 |   5339 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  33 |               TABLE ACCESS STORAGE FULL      | GT_SCP0049_ALL_NX         |      1 |  78200 |  88564 |00:00:00.03 |    1495 |       |       |          |
+[D81B] |  34 |             TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                |   7203 |      1 |   7203 |00:00:00.03 |   21611 |       |       |          |
+[D81B] |  35 |              INDEX UNIQUE SCAN               | PK_SCM_ITEM_M             |   7203 |      1 |   7203 |00:00:00.02 |   14408 |  1028K|  1028K|          |
+[D81B] |  36 |            FILTER                            |                           |      1 |        |  21129 |00:00:00.05 |   11127 |       |       |          |
+[D81B] |  37 |             HASH JOIN RIGHT OUTER            |                           |      1 |  23067 |  21129 |00:00:00.03 |    1816 |  1937K|  1937K| 4969K (0)|
+[D81B] |  38 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_STD_ITEM_YIELD |      1 |   2766 |   3287 |00:00:00.01 |     321 |       |       |          |
+[D81B] |  39 |              TABLE ACCESS STORAGE FULL       | GT_SCP0049_ALL_NX         |      1 |  23067 |  21129 |00:00:00.01 |    1495 |       |       |          |
+[D81B] |  40 |             TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                |   3103 |      1 |   3103 |00:00:00.01 |    9311 |       |       |          |
+[D81B] |  41 |              INDEX UNIQUE SCAN               | PK_SCM_ITEM_M             |   3103 |      1 |   3103 |00:00:00.01 |    6208 |  1028K|  1028K|          |
+[D81B] ===== 계획 2 PKG줄 3005 7pwtc560fvb0f:1 소요 1.23초
+[D81B] Plan hash value: 1467601831
+[D81B] | Id  | Operation                                  | Name                     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT                           |                          |      1 |        |      0 |00:00:01.23 |    9706 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL                   | GT_SCP0049_LTY_NX        |      1 |        |      0 |00:00:01.23 |    9706 |       |       |          |
+[D81B] |   2 |   FILTER                                   |                          |      1 |        |  46074 |00:00:01.13 |    7348 |       |       |          |
+[D81B] |   3 |    MERGE JOIN CARTESIAN                    |                          |      1 |      1 |  46074 |00:00:01.12 |    7348 |       |       |          |
+[D81B] |   4 |     HASH JOIN                              |                          |      1 |      1 |  23037 |00:00:01.08 |    7348 |    71M|  9271K|   73M (0)|
+[D81B] |   5 |      JOIN FILTER CREATE                    | :BF0000                  |      1 |    106 |    351K|00:00:00.68 |    7011 |       |       |          |
+[D81B] |   6 |       HASH JOIN                            |                          |      1 |    106 |    351K|00:00:00.41 |    7011 |  2058K|  2058K| 4307K (0)|
+[D81B] |   7 |        JOIN FILTER CREATE                  | :BF0001                  |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |   8 |         TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE     |      1 |      5 |    338 |00:00:00.01 |      10 |       |       |          |
+[D81B] |   9 |          INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE  |      1 |      7 |    341 |00:00:00.01 |       4 |  1028K|  1028K|          |
+[D81B] |  10 |        JOIN FILTER USE                     | :BF0001                  |      1 |  15596 |    352K|00:00:00.19 |    7001 |       |       |          |
+[D81B] |  11 |         TABLE ACCESS STORAGE FULL          | SCM_TACT_TIME_M          |      1 |  15596 |    352K|00:00:00.13 |    7001 |       |       |          |
+[D81B] |  12 |      JOIN FILTER USE                       | :BF0000                  |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  13 |       TABLE ACCESS STORAGE FULL            | GT_SCP0049_STD_ITEM_TACT |      1 |   8168 |   3365 |00:00:00.01 |     337 |       |       |          |
+[D81B] |  14 |     BUFFER SORT                            |                          |  23037 |      2 |  46074 |00:00:00.02 |       0 | 73728 | 73728 |          |
+[D81B] |  15 |      VIEW                                  |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  16 |       UNION-ALL                            |                          |      1 |      2 |      2 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  17 |        FAST DUAL                           |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  18 |        FAST DUAL                           |                          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+[D81B] ===== 계획 3 PKG줄 1739 bxp4x8qa35x5g:2 소요 0.99초
+[D81B] Plan hash value: 2928819293
+[D81B] | Id  | Operation                              | Name                             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT                       |                                  |      1 |        |      0 |00:00:00.99 |   19860 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL               | GT_SCP0049_STD_ITEM_DATA         |      1 |        |      0 |00:00:00.99 |   19860 |       |       |          |
+[D81B] |   2 |   HASH UNIQUE                          |                                  |      1 |      1 |   3371 |00:00:00.98 |   19558 |  1954K|  1954K| 5018K (0)|
+[D81B] |   3 |    FILTER                              |                                  |      1 |        |   3398 |00:00:00.97 |   19558 |       |       |          |
+[D81B] |   4 |     FILTER                             |                                  |      1 |        |   3398 |00:00:00.97 |   19558 |       |       |          |
+[D81B] |   5 |      NESTED LOOPS OUTER                |                                  |      1 |      1 |   3398 |00:00:00.97 |   19558 |       |       |          |
+[D81B] |   6 |       NESTED LOOPS OUTER               |                                  |      1 |      1 |   3398 |00:00:00.95 |    9701 |       |       |          |
+[D81B] |   7 |        HASH JOIN                       |                                  |      1 |      1 |   3382 |00:00:00.94 |    9130 |  2050K|  2050K| 4495K (0)|
+[D81B] |   8 |         JOIN FILTER CREATE             | :BF0000                          |      1 |      1 |   3382 |00:00:00.94 |    9108 |       |       |          |
+[D81B] |   9 |          VIEW                          |                                  |      1 |      1 |   3382 |00:00:00.94 |    9108 |       |       |          |
+[D81B] |  10 |           SORT UNIQUE                  |                                  |      1 |      1 |   3382 |00:00:00.94 |    9108 |   407K|   407K|  361K (0)|
+[D81B] |  11 |            FILTER                      |                                  |      1 |        |  41693 |00:00:00.91 |    9108 |       |       |          |
+[D81B] |  12 |             HASH JOIN SEMI             |                                  |      1 |     15 |  41693 |00:00:00.90 |    9108 |    65M|    10M|   69M (0)|
+[D81B] |  13 |              JOIN FILTER CREATE        | :BF0001                          |      1 |   1452 |    505K|00:00:00.48 |    9086 |       |       |          |
+[D81B] |  14 |               TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M           |      1 |   1452 |    505K|00:00:00.20 |    9086 |       |       |          |
+[D81B] |  15 |              JOIN FILTER USE           | :BF0001                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  16 |               TABLE ACCESS STORAGE FULL| GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  17 |         JOIN FILTER USE                | :BF0000                          |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  18 |          TABLE ACCESS STORAGE FULL     | GT_SCP0049_STD                   |      1 |   8168 |    544 |00:00:00.01 |      22 |       |       |          |
+[D81B] |  19 |        INDEX RANGE SCAN                | IDX01_XIF_ERP_ITEM_LINE_ASSIGN_S |   3382 |      1 |    106 |00:00:00.01 |     571 |  1028K|  1028K|          |
+[D81B] |  20 |       TABLE ACCESS BY INDEX ROWID      | SCM_ITEM_M                       |   3398 |      1 |   3398 |00:00:00.02 |    9857 |       |       |          |
+[D81B] |  21 |        INDEX UNIQUE SCAN               | PK_SCM_ITEM_M                    |   3398 |      1 |   3398 |00:00:00.01 |    6459 |  1028K|  1028K|          |
+[D81B] |  22 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     20 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81B] |  23 |     COLLECTION ITERATOR PICKLER FETCH  | STRING_SPLIT                     |      0 |     58 |      0 |00:00:00.01 |       0 |       |       |          |
+[D81B] ===== 계획 4 PKG줄 2956 0q0dauvgazrju:1 소요 0.77초
+[D81B] Plan hash value: 3238856739
+[D81B] | Id  | Operation                    | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT             |                        |      1 |        |      0 |00:00:00.77 |   11433 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX      |      1 |        |      0 |00:00:00.77 |   11433 |       |       |          |
+[D81B] |   2 |   FILTER                     |                        |      1 |        |  39916 |00:00:00.66 |    9429 |       |       |          |
+[D81B] |   3 |    HASH JOIN                 |                        |      1 |      4 |  39916 |00:00:00.66 |    9429 |    62M|    10M|   74M (0)|
+[D81B] |   4 |     TABLE ACCESS STORAGE FULL| SCM_ITEM_LINE_ASSIGN_M |      1 |  13510 |    465K|00:00:00.15 |    9086 |       |       |          |
+[D81B] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM    |      1 |   8168 |   3365 |00:00:00.01 |     343 |       |       |          |
+[D81B] ===== 계획 5 PKG줄 3101 3tk24w32u9spq:1 소요 0.34초
+[D81B] Plan hash value: 1818540074
+[D81B] | Id  | Operation                    | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+[D81B] |   0 | INSERT STATEMENT             |                           |      1 |        |      0 |00:00:00.34 |    7996 |       |       |          |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL     | GT_SCP0049_LTY_NX         |      1 |        |      0 |00:00:00.34 |    7996 |       |       |          |
+[D81B] |   2 |   FILTER                     |                           |      1 |        |  19735 |00:00:00.32 |    7020 |       |       |          |
+[D81B] |   3 |    HASH JOIN                 |                           |      1 |   8168 |  19735 |00:00:00.32 |    7020 |    48M|    10M|   58M (0)|
+[D81B] |   4 |     TABLE ACCESS STORAGE FULL| SCM_YIELD_M               |      1 |  16115 |    396K|00:00:00.09 |    6699 |       |       |          |
+[D81B] |   5 |     TABLE ACCESS STORAGE FULL| GT_SCP0049_STD_ITEM_YIELD |      1 |   8168 |   3287 |00:00:00.01 |     321 |       |       |          |
+[D81B] ===== 계획 6 PKG줄 4049 ckkuvzyj05b6x:1 소요 0.33초
+[D81B] Plan hash value: 3264264942
+[D81B] | Id  | Operation                   | Name                  | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+[D81B] |   0 | INSERT STATEMENT            |                       |      1 |        |      0 |00:00:00.33 |   15086 |
+[D81B] |   1 |  LOAD TABLE CONVENTIONAL    | GT_SCP0049_ALL_NX     |      1 |        |      0 |00:00:00.33 |   15086 |
+[D81B] |   2 |   UNION-ALL                 |                       |      1 |  16336 |    109K|00:00:00.09 |    7770 |
+[D81B] |   3 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_ADD_STD    |      1 |   8168 |      0 |00:00:00.01 |       0 |
+[D81B] |   4 |    TABLE ACCESS STORAGE FULL| GT_SCP0049_LTY_RESULT |      1 |   8168 |    109K|00:00:00.04 |    7770 |

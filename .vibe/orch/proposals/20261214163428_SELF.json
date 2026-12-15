@@ -1,0 +1,30 @@
+{
+  "id": "20261214163428_SELF",
+  "at": "2026-12-14T16:34:28+09:00",
+  "ms": 1797233668064,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn flow_test.py 가 요구 원장을 해석기가 읽는 폴더가 아닌 paths.spec 에 쓰고 gen.js 실패 원인을 고정 문구로 적음",
+  "title": "p11 flow_test.py 가 요구 원장을 해석기가 읽는 폴더가 아닌 paths.spec 에 쓰고, gen.js 실패 원인을 고정 문구로 적음",
+  "evidence": "2026-12-13 14:15 실행: TST0001~TST0003 개발 단계 실패 3, gen.js rc 2 '요구 원장(기대값 원천) 없음: ...\\Doc\\spec\\screens\\TST0001'. flow_test.py prepare() 는 spec_rel = paths.spec(Doc/spec_src), vibe-ctx.js:244,247 expectDir 는 paths.specLedger 또는 <doc>/spec. run_gen 은 경로 키가 없으면 첫 실행 출력과 상관없이 'path.join(undefined) TypeError ERR_INVALID_ARG_TYPE' 를 gaps 에 적음. ledger.py 도 같은 폴더에서 '요구 원장 투영 없음' 경고, ASIS 행 0",
+  "targets": [
+    "Doc/vm_multi_project/p11/flow_test.py"
+  ],
+  "before_after": "원장 폴더 = paths.spec → paths.specLedger, 없으면 <paths.doc>/spec(해석기 expectDir 와 같은 값). 경로 키 보강 실행과 gaps 'gen.js:234' 기록 = 키 없으면 항상 → 첫 실행 출력에 ERR_INVALID_ARG_TYPE 이 있을 때만, 그 밖은 첫 실행 마지막 출력 줄을 원인으로 적음",
+  "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 flow_test.json: gaps 중 tool 'tools/Harness/gen.js:234' 지금 3 → 기대 0, 개발 단계 '실패' 화면 지금 3 → 기대 0. python -u Doc/vm_multi_project/p11/flow_test.py --selftest 전 항목 통과(반영 전 미측정)",
+  "rollback": "flow_test.py 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261208231857_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797234876349,
+  "batchWait": "B20261212_102540",
+  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+}
