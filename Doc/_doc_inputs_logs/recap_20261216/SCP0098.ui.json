@@ -1,0 +1,157 @@
+{
+ "title": "CAPA (Mobility IT)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "40 Mobility & IT Battery",
+   "disabled": true,
+   "x": 287,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 699,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Line",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1393,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12 ~ 2027.12",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Copy Data",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Bulk Update",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1,942건",
+   "headers": [
+    "Plant",
+    "BLD ID",
+    "BLD Name",
+    "Operation ID",
+    "Line",
+    "Line Name",
+    "생산준비 (%)",
+    "Material",
+    "Nick Name",
+    "Measure",
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "Capa/일"
+   ],
+   "visibleRows": 36,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0098",
+ "menu": "CAPA (Mobility IT)",
+ "url": "/view/SCP0098",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:48:38.377Z"
+}

@@ -7,7 +7,7 @@ if ($payload.tool_name -notmatch '^(Write|Edit|MultiEdit)$') { exit 0 }
 $path = $payload.tool_input.file_path
 if (-not $path -or $path -notmatch '[\\/]features[\\/].*[\\/]pages[\\/]') { exit 0 }
 if ($path -notmatch '\.(tsx?|md)$') { exit 0 }
-$harness = "C:\Projects\NSCM\tools\Harness"
+$harness = Split-Path -Parent $PSScriptRoot
 $out = & node "$harness\check.js" --file $path --json 2>&1 | Out-String
 $code = $LASTEXITCODE
 if ($code -eq 2) {

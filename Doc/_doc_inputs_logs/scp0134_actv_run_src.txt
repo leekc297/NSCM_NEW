@@ -1,0 +1,149 @@
+351:     PROCEDURE P_SCP0134_SAVE_PLAN_MANAGEMENT_ACTV_RUN (
+352:         P_MODELING_ID   IN  VARCHAR2
+353:       , P_DIVISION_ID   IN  VARCHAR2
+354:       , P_PLAN_TYPE     IN  VARCHAR2
+355:       , P_ACTV_CD       IN  VARCHAR2
+356:       , P_REVISION_NO   IN  VARCHAR2
+357: --      , P_USER_ID       IN  VARCHAR2
+358:       , O_RESULT_CURSOR OUT SYS_REFCURSOR
+359:     )
+360:     IS
+361:         V_MODELING_ID   VARCHAR2(4000 CHAR) := UPPER(P_MODELING_ID);
+362:         V_PLAN_TYPE     VARCHAR2(4000 CHAR) := UPPER(P_PLAN_TYPE);
+363: 
+364:         -- LOG 용 변수 설정
+365:         V_PROGRAM_NAME  VARCHAR2(150 CHAR) := 'SCP0134_SAVE_PLAN_MST_RUN';
+366:         V_LOG_TYPE      VARCHAR2(30 CHAR); -- START/END/ERROR/...
+367:         N_LOG_COUNT     NUMBER := 0;
+368:         V_LOG_MESSAGE   VARCHAR2(1000 CHAR);
+369:         V_DESCRIPTION   VARCHAR2(500 CHAR);
+370:         D_EVENT_DATE    DATE;
+371:         
+372:         V_PLAN_ID       VARCHAR2(50 CHAR);
+373:         V_PLAN_START_YYYYMMDD VARCHAR2(10 CHAR);
+374:         V_PLAN_SEQ      NUMBER;
+375:     BEGIN
+376: 
+377:         SAVEPOINT SP_SCP0134_RUN;
+378: 
+379:         V_LOG_TYPE    := 'START';
+380:         V_LOG_MESSAGE := '########## Start of procedure ##########';
+381:         V_DESCRIPTION := '';
+382:         D_EVENT_DATE  := SYSDATE;
+383:         PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, D_EVENT_DATE);
+384: --
+385:         BEGIN
+386:             SELECT PLAN_ID  ,   PLAN_START_YYYYMMDD, PLAN_SEQ
+387:               INTO V_PLAN_ID, V_PLAN_START_YYYYMMDD, V_PLAN_SEQ
+388:               FROM SCP_PLAN_VERSION_V
+389:              WHERE DIVISION_ID       = P_DIVISION_ID
+390:                AND PLAN_VERSION_ID   = P_REVISION_NO
+391:             ;
+392:         EXCEPTION
+393:             WHEN NO_DATA_FOUND THEN
+394:                 V_PLAN_ID              := NULL;
+395:                 V_PLAN_START_YYYYMMDD  := NULL;
+396:                 V_PLAN_SEQ             := NULL;
+397:         END;
+398: 
+399: --        --PLAN RUN 실행
+400:         IF P_ACTV_CD = 'A01' THEN
+401: 
+402:         /* 2026.11.28 : Engine 재수립 — 기존 버전(P_REVISION_NO)을 Engine Run Step 부터 재실행 */
+403:         PR_SCP_ENG_CONTROL_OPTRUN(P_DIVISION_ID, P_REVISION_NO);
+404: 
+405:         END IF;
+406:         
+407:         IF P_ACTV_CD = 'A02' THEN
+408:         
+409:         PR_SCP_ENG_CONTROL(V_MODELING_ID, V_PLAN_TYPE); 
+410:         
+411:         END IF;
+412:         
+413:         IF P_ACTV_CD = 'A03' THEN
+414:         
+415:         UPDATE scm_mst_plan_detail
+416:            SET PLAN_STATUS        = '-1'
+417:              , display_yn         = 'N'
+418:              , ui_display_yn      = 'N'
+419:              , normal_complete_yn = 'N'
+420:              , confirm_flag       = NULL
+421:              , confirm_user       = NULL
+422:              , confirm_date       = NULL
+423:              , LAST_UPDATE_DATE = SYSDATE
+424:              , LAST_UPDATED_BY = 'scm_batch'--P_USER_ID
+425:          WHERE modeling_id = P_MODELING_ID
+426:            AND division_id = P_DIVISION_ID
+427:            AND plan_id     = V_PLAN_ID
+428:            AND plan_type   = P_PLAN_TYPE 
+429:            AND plan_seq    = V_PLAN_SEQ ;
+430:         
+431:         END IF;
+432:         
+433:         IF P_ACTV_CD = 'A04' THEN
+434:         
+435:         PR_SCP_ANL_SHIP_REQ_GEN_FIXED
+436:         (
+437:             P_DIVISION_ID         => P_DIVISION_ID
+438:           , P_PLAN_START_YYYYMMDD => V_PLAN_START_YYYYMMDD
+439:           , P_PLAN_TYPE           => P_PLAN_TYPE
+440:           , P_SEQ                 => V_PLAN_SEQ
+441:           , P_PROJECT_CODE        => NULL
+442:           , P_USER_ID             => 'scm_batch'
+443:         );
+444:         
+445:         END IF;
+446:          
+447:         V_LOG_TYPE    := 'END';
+448:         V_LOG_MESSAGE := '########## END of procedure ##########';
+449:         V_DESCRIPTION := ''; 
+450:         D_EVENT_DATE  := SYSDATE; 
+451:         PR_SCM_SYS_LOG_BATCH(V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE, V_DESCRIPTION, D_EVENT_DATE);
+452: 
+453:         -- 결과코드, 결과 카운트 반환
+454:         OPEN O_RESULT_CURSOR FOR
+455:         SELECT 'S' AS RESULT_CODE
+456:              , 1   AS RESULT_CNT
+457:           FROM DUAL;
+458: 
+459:     EXCEPTION
+460:         WHEN OTHERS THEN
+461:             DECLARE
+462:                 V_ERR_CODE VARCHAR2(40 CHAR)   := TO_CHAR(SQLCODE);
+463:                 V_ERR      VARCHAR2(4000 CHAR) := SUBSTR(SQLERRM, 1, 4000);
+464:             BEGIN
+465:                 ROLLBACK TO SP_SCP0134_RUN;
+466: 
+467:                 INSERT INTO SCM_SYS_LOG_BATCH
+468:                      ( PROGRAM_NAME
+469:                      , LOG_TYPE
+470:                      , LOG_COUNT
+471:                      , LOG_MESSAGE
+472:                      , DESCRIPTION
+473:                      , EVENT_DATE
+474:                      , CREATION_DATE
+475:                      , CREATED_BY
+476:                      , LAST_UPDATE_DATE
+477:                      , LAST_UPDATED_BY )
+478:                 VALUES
+479:                      ( V_PROGRAM_NAME
+480:                      , 'ERROR'
+481:                      , NULL
+482:                      , V_ERR
+483:                      , NULL
+484:                      , SYSDATE
+485:                      , SYSDATE
+486:                      , V_PROGRAM_NAME
+487:                      , SYSDATE
+488:                      , V_PROGRAM_NAME );
+489: 
+490:                 COMMIT;
+491: 
+492:       -- error코드, errror 메시지 반환
+493:                 OPEN O_RESULT_CURSOR FOR
+494:                 SELECT 'F'                                   AS RESULT_CODE
+495:                      , '[' || V_ERR_CODE || ']' || V_ERR     AS MSG
+496:                   FROM DUAL;
+497:             END;
+498:     END P_SCP0134_SAVE_PLAN_MANAGEMENT_ACTV_RUN;
+499: END PKG_SCP0134;

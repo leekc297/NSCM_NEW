@@ -3,7 +3,7 @@
   "at": "2026-12-14T16:34:28+09:00",
   "ms": 1797233668064,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn flow_test.py 가 요구 원장을 해석기가 읽는 폴더가 아닌 paths.spec 에 쓰고 gen.js 실패 원인을 고정 문구로 적음",
   "title": "p11 flow_test.py 가 요구 원장을 해석기가 읽는 폴더가 아닌 paths.spec 에 쓰고, gen.js 실패 원인을 고정 문구로 적음",
   "evidence": "2026-12-13 14:15 실행: TST0001~TST0003 개발 단계 실패 3, gen.js rc 2 '요구 원장(기대값 원천) 없음: ...\\Doc\\spec\\screens\\TST0001'. flow_test.py prepare() 는 spec_rel = paths.spec(Doc/spec_src), vibe-ctx.js:244,247 expectDir 는 paths.specLedger 또는 <doc>/spec. run_gen 은 경로 키가 없으면 첫 실행 출력과 상관없이 'path.join(undefined) TypeError ERR_INVALID_ARG_TYPE' 를 gaps 에 적음. ledger.py 도 같은 폴더에서 '요구 원장 투영 없음' 경고, ASIS 행 0",
@@ -18,13 +18,189 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:58:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:59:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0859"
+    },
+    {
+      "at": "2026-12-16T08:59:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:00:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:00:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 09:00 python -u Doc/vm_multi_project/p11/flow_test.py → 3화면 '원천 문서 정상 → 요구 원장 정상(16) → 개발 정상(20) → 원장 정상(9) → 판정 정상(1) → CheckList 문서 정상(2)', 실패 단계 0, 보강 0. flow_test.json gaps 0건, spec_dir Doc/spec(반영 전 gaps 3건 전부 gen.js:234 rc 2, 개발 실패 3). --selftest 18/18 통과. py_compile 통과 · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T08-59-12_20261214163428SELF_claude_orch.log",
+      "sec": 86,
+      "costUsd": 0.763099,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:13:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:14:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0914"
+    },
+    {
+      "at": "2026-12-16T09:14:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:14:52+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:00.910Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:15:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:15:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 09:00 python -u Doc/vm_multi_project/p11/flow_test.py → 3화면 '원천 문서 정상 → 요구 원장 정상(16) → 개발 정상(20) → 원장 정상(9) → 판정 정상(1) → CheckList 문서 정상(2)', 실패 단계 0, 보강 0. flow_test.json gaps 0건, spec_dir Doc/spec(반영 전 gaps 3건 전부 gen.js:234 rc 2, 개발 실패 3). --selftest 18/18 통과. py_compile 통과 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-59-12_20261214163428SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:43:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:43:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0943"
+    },
+    {
+      "at": "2026-12-16T09:44:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:44:10+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:00.789Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:45:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:45:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 09:00 python -u Doc/vm_multi_project/p11/flow_test.py → 3화면 '원천 문서 정상 → 요구 원장 정상(16) → 개발 정상(20) → 원장 정상(9) → 판정 정상(1) → CheckList 문서 정상(2)', 실패 단계 0, 보강 0. flow_test.json gaps 0건, spec_dir Doc/spec(반영 전 gaps 3건 전부 gen.js:234 rc 2, 개발 실패 3). --selftest 18/18 통과. py_compile 통과 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-59-12_20261214163428SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208231857_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797234876349,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381815767,
+  "autoFp": "2b2962ab3f",
+  "applyStartMs": 1797381850873,
+  "aiEndMs": 1797381851000,
+  "verifyJudge": {
+    "at": "2026-12-16T09:45:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0943",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/flow_test.py: TST0001~TST0003 6단계 정상, '실패 단계 0 · 보강 0 · 7.3초'. flow_test.json gaps 3 → 0(tool 'tools/Harness/gen.js:234' 3 → 0), 개발 '실패' 화면 3 → 0. --selftest 'selftest 18/18 통과'(반영 전 미측정)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/flow_test.py"
+    ],
+    "verify_result": "2026-12-16 09:00 python -u Doc/vm_multi_project/p11/flow_test.py → 3화면 '원천 문서 정상 → 요구 원장 정상(16) → 개발 정상(20) → 원장 정상(9) → 판정 정상(1) → CheckList 문서 정상(2)', 실패 단계 0, 보강 0. flow_test.json gaps 0건, spec_dir Doc/spec(반영 전 gaps 3건 전부 gen.js:234 rc 2, 개발 실패 3). --selftest 18/18 통과. py_compile 통과",
+    "obsolete": null,
+    "note": "ledger_rel() 추가로 원장 폴더 = paths.specLedger, 없으면 <paths.doc>/spec(vibe-ctx.js:181 specLedgerDirOf 와 같음). run_gen 경로 키 보강은 첫 출력에 ERR_INVALID_ARG_TYPE 이 있을 때만 하고, 그 밖 실패는 tool 'tools/Harness/gen.js' 로 첫 실행 마지막 출력 줄을 cause 에 기록. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트 몫)",
+    "followups": []
+  },
+  "snap": "prop_20261214163428_SELF",
+  "earlyClosed": "2026-12-16T09:45:24+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797381924304
 }

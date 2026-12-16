@@ -1,0 +1,173 @@
+{
+ "title": "SSP Change History",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 311,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 622,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "To Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1034,
+   "y": 147,
+   "w": 311,
+   "h": 36
+  },
+  {
+   "label": "Incoterms",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1369,
+   "y": 147,
+   "w": 311,
+   "h": 36
+  },
+  {
+   "label": "Confirm ID",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 311,
+   "h": 36
+  },
+  {
+   "label": "Shipment Date",
+   "required": false,
+   "kind": "기간",
+   "value": "2026.12.16 ~ 2027.01.16",
+   "disabled": false,
+   "x": 622,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1034,
+   "y": 191,
+   "w": 311,
+   "h": 36
+  },
+  {
+   "label": "SO No",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 1369,
+   "y": 191,
+   "w": 311,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총60건",
+   "headers": [
+    "Div",
+    "From Site",
+    "Model",
+    "Nick Name",
+    "To Site",
+    "End Customer",
+    "Confirm ID",
+    "Seq",
+    "Shipment Date",
+    "Qty",
+    "Trans Mode",
+    "Incoterms",
+    "Before Shipment Date",
+    "Before QTY",
+    "Before Trans Mode",
+    "Before Incoterms",
+    "L/T(Day)",
+    "SO No",
+    "Type",
+    "Change Type"
+   ],
+   "visibleRows": 36,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0019",
+ "menu": "SSP Change History",
+ "url": "/view/SSP0019",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:57:54.735Z"
+}

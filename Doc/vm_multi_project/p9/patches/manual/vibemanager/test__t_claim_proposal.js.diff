@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/test/t_claim_proposal.js b/tools/VibeManager/test/t_claim_proposal.js
+--- a/tools/VibeManager/test/t_claim_proposal.js
++++ b/tools/VibeManager/test/t_claim_proposal.js
+@@ -10,7 +10,7 @@
+ const pd = path.join(root, '.vibe', 'orch', 'proposals'); fs.mkdirSync(pd, { recursive: true });
+ const mk = (id, st) => fs.writeFileSync(path.join(pd, `${id}.json`), JSON.stringify({ id, status: st, impact: 'fix', title: `t ${id}`, history: [] }));
+ mk('20261126000001_SELF', 'pending'); mk('20261126000002_SELF', 'apply-failed'); mk('20261126000003_SELF', 'applied'); mk('20261126000004_SELF', 'pending');
+-const run = (...a) => cp.spawnSync(process.execPath, [path.join(vm, 'claim_proposal.js'), ...a], { encoding: 'utf8' }).stdout.trim();
++const run = (...a) => cp.spawnSync(process.execPath, [path.join(vm, 'claim_proposal.js'), '--root', root, ...a], { encoding: 'utf8' }).stdout.trim();
+ const rd = id => JSON.parse(fs.readFileSync(path.join(pd, `${id}.json`), 'utf8'));
+ const out = run('claim', 'S-T', '20261126000001_SELF', '20261126000002_SELF', '20261126000003_SELF');
+ chk('claim = pending, apply-failed 만 맡음', /OK claim 20261126000001_SELF/.test(out) && /OK claim 20261126000002_SELF/.test(out) && /SKIP 20261126000003_SELF/.test(out), out.replace(/\n/g, ' | '));

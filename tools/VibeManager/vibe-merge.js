@@ -8,7 +8,7 @@
 //     renderText(tpl, values, opts)      → 자리표시 {{이름}} 을 값으로 바꾼 글자
 //     escapeText(raw)                    → 원문 '{{' 를 '{{lb}}' 로 바꾼 글자
 //     detectFormat(buf)                  → { bom, eol, final_newline, encoding }
-//     loadSpecIndex(src, opts)           → 요구 원장 판 색인(spec_draft_index.csv) 행 배열. opts.kind greenfield 면 merge 가 opts.spec 으로 행을 바꿈
+//     loadSpecIndex(src, opts)           → 요구 원장 판 색인(spec_draft_index.csv) 행 배열. opts.textFile(spec_text.json)을 주면 합치기 행 키, 교체 문장을 채움. opts.kind greenfield 면 merge 가 opts.spec 으로 행을 바꿈
 //   오류(MergeError, code 칸)로 멈추는 조건 = 8절 + 값 빠짐, 모르는 자리표시, 줄바꿈 섞임, 행 수와 틀 자리 수 차이
 //   자체 시험: node vibe-merge.js --selftest
 'use strict';
@@ -184,6 +184,7 @@ function frameParts(frame, n) {
 //   opts.spec     = [{ file, key, text?, drop?, status, specPath? }] 또는 loadSpecIndex() 결과
 //                   key '*' = 파일 전체(whole, text). text 없음 + drop 없음 = 판 문장 미작성(원문 유지, 보고 TEXT_PENDING)
 //                   status '확정' 이 아니면 초안. '대상 아님' 이 들어 있고 text 가 없으면 그 행을 뺌
+//                   파일 전체 판(key '*')이 대상 아님이면 merge 는 null, mergeAll 결과에서 그 파일을 뺌(보고 DROP)
 //   opts.specAutoConfirm = true 면 초안을 확정으로 봄(시험용)
 //   opts.specReport = 배열이면 바꾼 행마다 { file, key, action, status, draft } 를 넣음
 const SPEC_KINDS = ['greenfield', 'generative'];
@@ -210,6 +211,20 @@ function parseCsv(text) {
 }
 
 // spec_draft_index.csv(열 항목, 파일, 분류, 판 파일, 상태) → spec 배열. 판 문장(text)은 색인에 없음
+//   opts.textFile(spec_text.json 경로, 객체 { rows }, 배열)을 주면 file, item(색인 항목)으로 짝지어
+//   key = 합치기 행 키(빈 값이면 색인 항목 그대로), text = 교체 문장을 채움. textFile 없으면 종전 결과(개선안 20261216105716_SELF)
+function loadSpecTextMap(src, read) {
+  const j = Array.isArray(src) ? src : readJsonSrc(src, read, '요구 원장 판 문장(spec_text.json)');
+  const list = Array.isArray(j) ? j : Array.isArray(j.rows) ? j.rows : fail('SPEC', '요구 원장 판 문장에 rows 배열 없음');
+  const m = new Map();
+  for (const t of list) {
+    if (!t || typeof t.file !== 'string' || typeof t.item !== 'string') continue;
+    const k = t.file + '\u0000' + t.item;
+    if (m.has(k)) fail('SPEC', `요구 원장 판 문장에 같은 항목 '${t.item}' 2개 (${t.file})`);
+    m.set(k, t);
+  }
+  return m;
+}
 function loadSpecIndex(src, opts) {
   const read = reader(opts);
   const text = Buffer.isBuffer(src) ? src.toString('utf8') : /\r|\n|,/.test(String(src)) ? String(src) : read(String(src)).toString('utf8');
@@ -218,7 +233,18 @@ function loadSpecIndex(src, opts) {
   const head = rows[0];
   const col = n => { const i = head.indexOf(n); if (i < 0) fail('SPEC', `요구 원장 판 색인에 '${n}' 열 없음`); return i; };
   const ci = { key: col('항목'), file: col('파일'), layer: col('분류'), specPath: col('판 파일'), status: col('상태') };
-  return rows.slice(1).map(r => ({ key: r[ci.key], file: r[ci.file], layer: r[ci.layer], specPath: r[ci.specPath], status: r[ci.status] }));
+  const out = rows.slice(1).map(r => ({ key: r[ci.key], file: r[ci.file], layer: r[ci.layer], specPath: r[ci.specPath], status: r[ci.status] }));
+  const tf = opts && opts.textFile;
+  if (tf === undefined || tf === null || tf === '') return out;
+  const tm = loadSpecTextMap(tf, read);
+  return out.map(s => {
+    const t = tm.get(s.file + '\u0000' + s.key);
+    if (!t) return s;
+    const r = { ...s, item: s.key };
+    if (typeof t.key === 'string' && t.key !== '') r.key = t.key;
+    if (typeof t.text === 'string') r.text = t.text;
+    return r;
+  });
 }
 
 function specFor(e, o) {
@@ -240,12 +266,16 @@ function specNote(o, e, s, action) {
 function specDrop(s) { return s.drop === true || (typeof s.text !== 'string' && typeof s.status === 'string' && s.status.includes('대상 아님')); }
 
 // whole, text 파일 전체 판: key '*' 또는 그 파일 항목 1개
+//   대상 아님(specDrop)이면 { drop: true } → merge 는 null, mergeAll 결과에서 뺌(개선안 20261213115852_SELF)
 function wholeSpec(e, o) {
   const list = specFor(e, o);
   if (!list) return null;
   const s = list.find(x => x.key === '*') || (list.length === 1 ? list[0] : null);
   if (!s) return null;
-  if (typeof s.text !== 'string') { specNote(o, e, s, 'TEXT_PENDING'); return null; }
+  if (typeof s.text !== 'string') {
+    if (specDrop(s)) { specNote(o, e, s, 'DROP'); return { drop: true }; }
+    specNote(o, e, s, 'TEXT_PENDING'); return null;
+  }
   specNote(o, e, s, 'SWAP');
   return s;
 }
@@ -298,6 +328,7 @@ function merge(manifest, values, opts) {
   if (e.mode === 'whole') {
     if (e.layer && !LAYERS.includes(e.layer)) fail('LAYER', `모르는 계층 '${e.layer}' (${where})`);
     const ws = wholeSpec(e, o);
+    if (ws && ws.drop) return null;
     if (ws) return Buffer.from(ws.text, 'utf8');
     if (Buffer.isBuffer(e.content)) return Buffer.from(e.content);
     if (typeof e.content === 'string') return Buffer.from(e.content, 'utf8');
@@ -314,6 +345,7 @@ function merge(manifest, values, opts) {
   if (e.mode === 'text') {
     if (e.layer && !LAYERS.includes(e.layer)) fail('LAYER', `모르는 계층 '${e.layer}' (${where})`);
     const ts = wholeSpec(e, o);
+    if (ts && ts.drop) return null;
     const tpl = ts ? ts.text
       : typeof e.content === 'string' ? e.content
       : Buffer.isBuffer(e.content) ? stripBomText(e.content)
@@ -348,17 +380,23 @@ function mergeAll(manifest, values, opts) {
   const o = opts || {};
   const kind = o.kind || (typeof manifest.kind === 'string' ? manifest.kind : undefined);
   const seen = new Set();
-  return manifest.files.map(e => {
+  const out = [];
+  for (const e of manifest.files) {
     if (seen.has(e.file)) fail('MANIFEST', `같은 file 두 항목: ${e.file}`);
     seen.add(e.file);
     const rep = [];
     const bytes = merge(e, values, { ...o, kind, specReport: rep });
     if (Array.isArray(o.specReport)) o.specReport.push(...rep);
-    const h = sha256(bytes);
-    const out = { file: e.file, bytes, sha256: h, bytesLen: bytes.length, match: e.sha256 ? e.sha256 === h : null };
-    if (rep.length) { out.spec = rep; out.specDraft = rep.filter(r => r.draft && r.action !== 'NO_ROW').length; }
-    return out;
-  });
+    if (bytes === null) continue; // 파일 전체 판이 대상 아님 → 결과에서 뺌
+    out.push(mergeOne(e, bytes, rep));
+  }
+  return out;
+}
+function mergeOne(e, bytes, rep) {
+  const h = sha256(bytes);
+  const out = { file: e.file, bytes, sha256: h, bytesLen: bytes.length, match: e.sha256 ? e.sha256 === h : null };
+  if (rep.length) { out.spec = rep; out.specDraft = rep.filter(r => r.draft && r.action !== 'NO_ROW').length; }
+  return out;
 }
 
 // 계층 분리: whole = 원문 바이트 사본

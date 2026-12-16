@@ -1,9 +1,9 @@
 {
  "proposal": "20261208230533_SELF",
  "generator": "Doc/vm_multi_project/p12/flow_test.py",
- "started_at": "2026-12-14 16:48:54",
- "finished_at": "2026-12-14 16:49:47",
- "sec": 53.0,
+ "started_at": "2026-12-16 06:58:30",
+ "finished_at": "2026-12-16 06:59:17",
+ "sec": 47.1,
  "decision": {
   "L3": "시험 폴더 %TEMP%/vm_p12_mes_s, vm_p12_mes_l",
   "L5": "승인 지점 5곳 시험용 자동 확정(--test-confirm)",
@@ -19,26 +19,12 @@
  ],
  "summary": {
   "cases": [
-   "P12_MES_S",
    "P12_MES_L"
   ],
   "problems": {
-   "P12_MES_S": [],
    "P12_MES_L": []
   },
   "step_status": {
-   "P12_MES_S": {
-    "G1": "done",
-    "G2": "done",
-    "G3": "done",
-    "G3B": "done",
-    "G4": "done",
-    "G4A": "done",
-    "G5": "done",
-    "G6": "done",
-    "G7": "done",
-    "G8": "done"
-   },
    "P12_MES_L": {
     "G1": "done",
     "G2": "done",
@@ -53,231 +39,16 @@
    }
   },
   "counts": {
-   "P12_MES_S": {
-    "scope_rows": 6,
-    "g2_required": 6,
-    "db_tables": 6,
-    "auth_tables": 3
-   },
    "P12_MES_L": {
     "scope_rows": 25,
     "g2_required": 25,
-    "db_tables": 50,
+    "db_tables": 57,
     "auth_tables": 8
    }
   },
   "nscm_writes": []
  },
  "cases": [
-  {
-   "key": "S",
-   "id": "P12_MES_S",
-   "scale": "S",
-   "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s",
-   "create": {
-    "written": [
-     "vibe/project.json",
-     "vibe/harness.json",
-     "vibe/rules/00_PROJECT.md",
-     ".claude/CLAUDE.md",
-     ".claude/settings.json",
-     ".env.example"
-    ],
-    "dirsMade": [
-     "vibe/rules",
-     ".claude/rules",
-     ".claude/hooks",
-     "Doc/gen",
-     "Doc/verify",
-     "Doc/tobefacts",
-     "Doc/UI_CHECKLIST",
-     "Doc/spec"
-    ],
-    "summary": "새로 씀 6, 건너뜀 0(내용 다름 0), 새 폴더 8",
-    "ok": true
-   },
-   "filled_keys": [
-    "industry",
-    "modules",
-    "langCurrency",
-    "regulation",
-    "tobeTech"
-   ],
-   "flow_rc": 0,
-   "flow_sec": 10.7,
-   "flow_timeout": false,
-   "flow_err_tail": [],
-   "flow_status": "paused",
-   "blocked": null,
-   "waiting": null,
-   "steps": [
-    {
-     "step": "G1",
-     "name": "요구 인터뷰",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 63,
-     "why": "",
-     "files": [
-      "vibe/gen/g1_input.json",
-      "Doc/gen_decisions.md"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G2",
-     "name": "범위 원장",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 61,
-     "why": "",
-     "files": [
-      "vibe/gen/scope.csv",
-      "vibe/gen/g2_scope.json"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G3",
-     "name": "도메인 모델",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 67,
-     "why": "",
-     "files": [
-      "vibe/gen/model.json"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G3B",
-     "name": "TO-BE 구성 제안",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 83,
-     "why": "",
-     "files": [
-      "vibe/gen/tobe_proposal.json"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G4",
-     "name": "DB 설계",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 73,
-     "why": "",
-     "files": [
-      "vibe/gen/db/db_design.json",
-      "vibe/gen/db/seed_rules.json",
-      "vibe/gen/db/00_common.sql",
-      "vibe/gen/db/01_tables.sql",
-      "vibe/gen/db/02_history_lang.sql",
-      "vibe/gen/db/03_constraints_indexes.sql"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G4A",
-     "name": "DB 설계(권한·결재)",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 77,
-     "why": "",
-     "files": [
-      "vibe/gen/auth/auth_design.json",
-      "vibe/gen/auth/seed_auth.json",
-      "vibe/gen/auth/10_auth.sql",
-      "vibe/gen/auth/11_approval.sql",
-      "vibe/gen/auth/12_header_approval.sql",
-      "vibe/gen/auth/13_constraints_indexes.sql"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G5",
-     "name": "API 계약",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 66,
-     "why": "",
-     "files": [
-      "vibe/gen/api.csv",
-      "vibe/gen/api_contract.json"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G6",
-     "name": "화면 설계",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 87,
-     "why": "",
-     "files": [
-      "vibe/gen/spec_pack.json",
-      "Doc/spec/screens.csv",
-      "Doc/spec/controls.csv",
-      "Doc/spec/grid_columns.csv",
-      "Doc/spec/actions.csv",
-      "Doc/spec/validations.csv",
-      "Doc/spec/data.csv",
-      "Doc/spec/rules.csv",
-      "Doc/spec/sources.csv"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G7",
-     "name": "생성",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 1509,
-     "why": "",
-     "files": [
-      "vibe/gen/build.json"
-     ],
-     "missing": []
-    },
-    {
-     "step": "G8",
-     "name": "시험",
-     "status": "done",
-     "gate": true,
-     "code": 0,
-     "ms": 8546,
-     "why": "",
-     "files": [
-      "vibe/gen/test.json"
-     ],
-     "missing": []
-    }
-   ],
-   "approvals_auto": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "counts": {
-    "scope_rows": 6,
-    "g2_required": 6,
-    "db_tables": 6,
-    "auth_tables": 3
-   },
-   "problems": []
-  },
   {
    "key": "L",
    "id": "P12_MES_L",
@@ -313,7 +84,7 @@
     "tobeTech"
    ],
    "flow_rc": 0,
-   "flow_sec": 41.7,
+   "flow_sec": 46.4,
    "flow_timeout": false,
    "flow_err_tail": [],
    "flow_status": "paused",
@@ -326,7 +97,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 63,
+     "ms": 80,
      "why": "",
      "files": [
       "vibe/gen/g1_input.json",
@@ -340,7 +111,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 64,
+     "ms": 69,
      "why": "",
      "files": [
       "vibe/gen/scope.csv",
@@ -354,7 +125,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 70,
+     "ms": 74,
      "why": "",
      "files": [
       "vibe/gen/model.json"
@@ -367,7 +138,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 103,
+     "ms": 181,
      "why": "",
      "files": [
       "vibe/gen/tobe_proposal.json"
@@ -380,7 +151,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 94,
+     "ms": 114,
      "why": "",
      "files": [
       "vibe/gen/db/db_design.json",
@@ -398,7 +169,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 102,
+     "ms": 131,
      "why": "",
      "files": [
       "vibe/gen/auth/auth_design.json",
@@ -416,7 +187,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 74,
+     "ms": 103,
      "why": "",
      "files": [
       "vibe/gen/api.csv",
@@ -430,7 +201,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 127,
+     "ms": 140,
      "why": "",
      "files": [
       "vibe/gen/spec_pack.json",
@@ -451,7 +222,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 6714,
+     "ms": 7474,
      "why": "",
      "files": [
       "vibe/gen/build.json"
@@ -464,7 +235,7 @@
      "status": "done",
      "gate": true,
      "code": 0,
-     "ms": 34192,
+     "ms": 37849,
      "why": "",
      "files": [
       "vibe/gen/test.json"
@@ -482,7 +253,7 @@
    "counts": {
     "scope_rows": 25,
     "g2_required": 25,
-    "db_tables": 50,
+    "db_tables": 57,
     "auth_tables": 8
    },
    "problems": []

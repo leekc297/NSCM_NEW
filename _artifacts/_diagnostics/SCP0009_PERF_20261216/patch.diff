@@ -1,0 +1,104 @@
+5507a5508,5510
+>         V_ONE_KEY           VARCHAR2(1 CHAR) := 'N';    /* [E20261216-SCP0009WKUPD] 입력 행 차수, 수정자가 1개씩이면 Y */
+>         V_ONE_SEQ           VARCHAR2(4000 CHAR);
+>         V_ONE_USER          VARCHAR2(4000 CHAR);
+5808a5812,5820
+>             /* [E20261216-SCP0009WKUPD] 입력 행 차수, 수정자 값 개수 */
+>             SELECT CASE WHEN COUNT(DISTINCT NVL(P_SEQ, '/')) = 1 AND COUNT(DISTINCT NVL(P_LAST_UPDATED_BY, '/')) = 1 THEN 'Y' ELSE 'N' END
+>                  , MAX(P_SEQ)
+>                  , MAX(P_LAST_UPDATED_BY)
+>               INTO V_ONE_KEY
+>                  , V_ONE_SEQ
+>                  , V_ONE_USER
+>               FROM TABLE(P_SCP0009);
+> 
+6216a6229,6300
+>                 /* [E20261216-SCP0009WKUPD] 입력 행 차수, 수정자가 2개 이상일 때만 행마다 반영(종전 방식) */
+>                 IF V_ONE_KEY = 'N' THEN
+>                     /* Daily Update. */
+>                     --lotsize 가 입력 수량보다 큰 경우 Remark = 'Y' 로 분배
+>                     --ORDER BY Y.LT_WEEK ;   
+>                     UPDATE SCP_ANL_SHIPMENT_PLAN_FG A
+>                        SET (A.QTY, A.LAST_UPDATE_DATE, A.LAST_UPDATED_BY) = (SELECT B.QTY
+>                                                                                   , NVL(V_CREATION_DATE, SYSDATE)
+>                                                                                   , CUR.P_LAST_UPDATED_BY
+>                                                                                FROM GT_SCP0009_LAST_INFO B
+>                                                                               WHERE A.PLAN_START_YYYYMMDD_DATE = TO_DATE(B.PLAN_START_YYYYMMDD, 'YYYYMMDD')
+>                                                                                 AND A.YYYYMMDD                 = B.BASIS_YYYYMMDD
+>                                                                                 AND A.DIVISION_ID              = B.DIVISION_ID
+>                                                                                 AND A.BOD_ID                   = B.BOD_ID
+>                                                                                 AND A.PLAN_TYPE                = B.PLAN_TYPE
+>                                                                                 AND A.PLAN_START_YYYYMMDD      = B.PLAN_START_YYYYMMDD
+>                                                                                 AND A.PROJECT_CODE             = B.PROJECT_CODE
+>                                                                                 AND A.ITEM_ID                  = B.ITEM_ID
+>                                                                                 AND ROWNUM                     = 1)
+>                      WHERE A.SEQ     = TO_NUMBER(CUR.P_SEQ DEFAULT NULL ON CONVERSION ERROR)
+>                        AND A.MEASURE = 'SHIP_PLAN_AMEND'
+>                        AND EXISTS (SELECT 1
+>                                      FROM GT_SCP0009_LAST_INFO IA
+>                                     WHERE A.PLAN_START_YYYYMMDD_DATE = TO_DATE(IA.PLAN_START_YYYYMMDD, 'YYYYMMDD')
+>                                       AND A.YYYYMMDD                 = IA.BASIS_YYYYMMDD
+>                                       AND A.DIVISION_ID              = IA.DIVISION_ID
+>                                       AND A.BOD_ID                   = IA.BOD_ID
+>                                       AND A.PLAN_TYPE                = IA.PLAN_TYPE
+>                                       AND A.PLAN_START_YYYYMMDD      = IA.PLAN_START_YYYYMMDD
+>                                       AND A.PROJECT_CODE             = IA.PROJECT_CODE
+>                                       AND A.ITEM_ID                  = IA.ITEM_ID);
+> 
+>                     /* FIX수량 UPDATE */
+>                     --and A.BIZ_TYPE					= B.p_biz_type
+>                     --and A.TO_SITE					= B.p_to_site
+>                     --and A.FROM_SITE					= B.p_from_site
+>                     --and A.INCOTERMS					= B.p_incoterms
+>                     --AND A.ORIGIN_FROM_DIVISION_ID	= B.p_origin_from_division_id
+>                     --AND A.ORIGIN_TO_DIVISION_ID		= B.p_origin_to_division_id
+>                     --AND ISNULL(NULLIF(A.ELECTRODE_TYPE,''),'-') = ISNULL(NULLIF(B.p_electrode_type,''),'-')				   
+>                     UPDATE SCP_ANL_SHIPMENT_PLAN_FIX A
+>                        SET (A.QTY, A.LAST_UPDATED_BY, A.LAST_UPDATE_DATE) = (SELECT B.QTY
+>                                                                                   , CUR.P_LAST_UPDATED_BY
+>                                                                                   , NVL(V_CREATION_DATE, SYSDATE)
+>                                                                                FROM GT_SCP0009_LAST_INFO B
+>                                                                               WHERE A.DIVISION_ID  = B.DIVISION_ID
+>                                                                                 AND A.ITEM_ID      = B.ITEM_ID
+>                                                                                 AND A.PROJECT_CODE = B.PROJECT_CODE
+>                                                                                 AND A.BOD_ID       = B.BOD_ID
+>                                                                                 AND A.YYYYMMDD     = B.BASIS_YYYYMMDD
+>                                                                                 AND ROWNUM         = 1)
+>                      WHERE EXISTS (SELECT 1
+>                                      FROM GT_SCP0009_LAST_INFO IA
+>                                     WHERE A.DIVISION_ID  = IA.DIVISION_ID
+>                                       AND A.ITEM_ID      = IA.ITEM_ID
+>                                       AND A.PROJECT_CODE = IA.PROJECT_CODE
+>                                       AND A.BOD_ID       = IA.BOD_ID
+>                                       AND A.YYYYMMDD     = IA.BASIS_YYYYMMDD);
+>                     /* and A.BIZ_TYPE = B.p_biz_type
+>                        and A.TO_SITE = B.p_to_site
+>                        and A.FROM_SITE = B.p_from_site
+>                        and A.INCOTERMS = B.p_incoterms
+>                        AND A.ORIGIN_FROM_DIVISION_ID = B.p_origin_from_division_id
+>                        AND A.ORIGIN_TO_DIVISION_ID = B.p_origin_to_division_id
+>                        AND ISNULL(NULLIF(A.ELECTRODE_TYPE,''),'-') = ISNULL(NULLIF(B.p_electrode_type,''),'-') */
+>                 END IF;
+> 
+>             END LOOP;
+> 
+>             /* [E20261216-SCP0009WKUPD] 입력 행 차수, 수정자가 1개씩이면 반복이 끝난 뒤 1번 반영.
+>                종전 방식은 반복마다 쌓인 GT_SCP0009_LAST_INFO 전체로 다시 고쳐 마지막 반복 결과와 같음 */
+>             IF V_ONE_KEY = 'Y' THEN
+6223c6307
+<                                                                               , CUR.P_LAST_UPDATED_BY
+---
+>                                                                               , V_ONE_USER
+6234c6318
+<                  WHERE A.SEQ     = TO_NUMBER(CUR.P_SEQ DEFAULT NULL ON CONVERSION ERROR)
+---
+>                  WHERE A.SEQ     = TO_NUMBER(V_ONE_SEQ DEFAULT NULL ON CONVERSION ERROR)
+6257c6341
+<                                                                               , CUR.P_LAST_UPDATED_BY
+---
+>                                                                               , V_ONE_USER
+6280,6281c6364
+< 
+<             END LOOP;
+---
+>             END IF;

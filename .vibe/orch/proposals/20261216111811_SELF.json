@@ -1,0 +1,37 @@
+{
+  "id": "20261216111811_SELF",
+  "at": "2026-12-16T11:18:11+09:00",
+  "ms": 1797387491014,
+  "source": "self",
+  "status": "pending",
+  "sig": "프로젝트를 바탕으로 만든 변형 후보도 n축 팩 폴더 확인",
+  "title": "프로젝트를 바탕으로 만든 변형 후보도 4축 팩 폴더 확인",
+  "evidence": "반영 뒤 v_pre.js: fe=no-such-fe 인 프로젝트 PX 를 바탕으로 만든 변형 후보 PX+tanstack-table-v8 가 pack=true '팩 있음'. 변형 후보 hasPack 은 카탈로그 pack 값만 봄(vm-tobe-propose.js packMissing = cat.filter 줄)",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "변형 후보는 카탈로그 기준으로만 팩 있음 → 변형 후보도 fe, grid, be, db 값이 tools/packs/tobe-<축> 폴더에 없으면 팩 없음과 그 값 이름",
+  "verify": "node v_pre.js 의 no-such-fe 경우에서 PX+tanstack-table-v8 pack 확인. 지금 값 true, 기대값 false, packMissing ['no-such-fe']",
+  "rollback": "변형 후보 팩 폴더 확인 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213150919_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose_spec.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "autoWaitMs": 1797388696083,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

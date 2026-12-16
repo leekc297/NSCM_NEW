@@ -160,7 +160,7 @@ def _a10(r, ev):
 
 
 def _i2(r, ev):
-    m = re.search(r"'_' 폴백 노출: (.+)$", ev)
+    m = re.search(r"'_' (?:폴백 노출|표시 라벨): (.+)$", ev)   # 2026-12-16 문구 '폴백 노출' → '표시 라벨'(옛 기록도 읽음)
     if not m: return None
     w = [x.strip() for x in re.split(r'[,·]', m.group(1)) if x.strip()]
     return dict(title=f"화면 문구 — 번역되지 않은 임시 문구가 그대로 보입니다: {', '.join(repr(x) for x in w[:6])}", asis='(TO-BE 다국어 규칙 검사입니다. AS-IS 비교 대상 없음.)',

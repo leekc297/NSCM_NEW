@@ -12,6 +12,17 @@
 3. `content/analysis.json`(1단계 결과)
 4. `facts/tobe_items.csv`(W 배선, B 메타 버튼, G 시트, M 메시지, E 동작, P 팝업, R 프로시저 검증), `facts/wiring.csv`, `facts/grid.csv`, pageFiles 의 TO-BE 소스, procFiles
 
+## TO-BE 기준 (2026-12-16 사용자 지시)
+
+사용자 지시 2026-12-16 '화면 설계서는 TO-BE 기준의 화면설계서 작성이 되어야 합니다. 이 부분도 룰로 적용이 되어 있어야 합니다.'
+
+1. 원천 = TO-BE 화면. 사내 ZIOUI1 메뉴, 버튼, 컬럼 메타(SCM_ADM_MNU_M, SCM_ADM_MNU_BTN_MPG_M, 컬럼 메타), TO-BE PKG, 프로시저, nscm-fe 화면 소스, Doc/tobefacts, Doc/UIDesign/<ID>/facts/tobe_*.csv 를 읽고 씀
+2. 항목 이름 = TO-BE 화면에 보이는 라벨, 그리드 컬럼 머리글, 버튼 이름, 팝업 이름. 처리 = TO-BE 프로시저(PKG_<ID>.P_...) 이름
+3. 캡처 = TO-BE 화면에서 Search 로 조회한 뒤 찍은 그림. 조회 전 그림, AS-IS 화면 그림은 넣지 않음
+4. AS-IS 는 개요의 AS-IS 폼 1줄, 머리글에 AS-IS 가 들어간 대조 칸, 대조 시트에만 둠. AS-IS 컨트롤 이름(cbo, txt, lbl 같은 접두어 이름), 화면 클래스 이름, AS-IS 소스 경로(06.UIL, .Designer.cs), AS-IS SP 이름은 본문에 쓰지 않음
+5. AS-IS 에만 있고 TO-BE 화면에 없는 항목은 본문에 넣지 않고 대조 칸에 제외, 미구현 사유와 함께 적음
+6. 생성 뒤 보고 전에 python tools/Docs/doc_basis_check.py design <화면ID> <설계서 파일> 종료코드 0 확인(규칙 10_RULES_KEEP.md H25)
+
 ## content/design.json
 
 ```json

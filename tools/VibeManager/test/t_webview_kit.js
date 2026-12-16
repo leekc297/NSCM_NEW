@@ -112,7 +112,7 @@ chk('setPointerCapture 복사본 0', cnt(/setPointerCapture/g) === 0, String(cnt
 chk('.glass 기본 규칙 복사본 0', cnt(/\.glass\{background:var\(--g1\);border:1px solid var\(--gb\);border-radius:12px/g) === 0);
 for (const f of files) chk(`${f}: webview-kit.js 사용`, src(f).includes("require('./webview-kit')"));
 // R405(개선안 20261212181545_SELF): glassCss 를 쓰는 웹뷰 2개는 --ok 를 다시 정의하지 않고 초록 고정값을 쓰지 않음
-for (const f of ['orchestra.js', 'history.js']) { const hit = src(f).match(/--ok\s*:|#3fb950|#56d364|63,\s*185,\s*80/gi) || []; chk(`${f}: --ok 정의, 초록 고정값 0곳`, hit.length === 0, String(hit.length)); }
+for (const f of ['orchestra.js', 'history.js']) { const hit = src(f).match(/--ok\s*:|#3fb950|#56d364|63,\s*185,\s*80|charts-green|#3fb9a8/gi) || []; chk(`${f}: --ok 정의, 초록 고정값 0곳`, hit.length === 0, String(hit.length)); }
 // 3-1. VMW 로그 높이 경계 막대(2026-11-30 개선안 20261130071222_SELF, R179): jobs.js 코드를 가짜 DOM 에서 실행
 {
   const js = src('jobs.js').split(String.fromCharCode(13)).join(''); const a = js.indexOf('function setLogH('), b = js.indexOf('function mdEl(');

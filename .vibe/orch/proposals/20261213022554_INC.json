@@ -139,6 +139,11 @@
         "tools/VibeManager/orch-improve.js",
         "tools/VibeManager/test/t_restore_untouched.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "newFiles": [
@@ -296,5 +301,7 @@
     "note": "after.json 이 없거나 지문이 다르거나 opt.force 이면 종전 동작임. force 분기는 after 를 null 로 두는 기존 코드라 따로 시험하지 않음. 안내 글은 info 로 남아 오류 집계에 들어가지 않음. 나머지 targets 시험 파일은 고칠 내용이 없어 손대지 않음. run_all.js 전체는 실행하지 않음(VMO 게이트 몫).",
     "followups": []
   },
-  "snap": "prop_20261213022554_INC"
+  "snap": "prop_20261213022554_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

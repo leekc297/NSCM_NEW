@@ -1,0 +1,277 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+테스트,AQ38,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 4, ERROR 3, NA 26
+[PASS I1] t() 코드 18개 KO/EN/CN 전부 등록
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I4] t() 코드 18개: 같은 문구 다른 코드 중복 없음
+[PASS I4] [사용자판정] TO-BE 기준 준수: 실측: ",문장
+테스트,AQ67,용어,"8, 병렬 call-proc 첫 응답",call-proc → 서버 호출(규칙 19),"판정필요 1, PASS 1
+[판정필요 H11] [시험 검사 CM-003: FAIL 승격 전(화면 2개 이상 사용자 확인 뒤 검사 확정 목록 status=confirmed)] T98, 병렬 call-proc 첫 응답 기준 허위 FAIL, 실측: 조회 클릭 → 로딩 표시 관측 6회(100ms 폴링), 응답 4344ms, 응답 1.5초 뒤 표시 남음(_spinner_1mhrg_76 _open_1mhrg_89 | Mu
+[PASS H12] 고정 컬럼 9개 [DIVISION_ID, CUSTOMER, FROM_SITE_CODE, FROM_CITY, TO_SITE_CODE, TO_CITY, VMI_YN, INCOTERMS] ↔ META FIXED_FLAG=Y [INCOTERMS, INCOTERMS_SSP] → 기대 고정(마지막 FIXED 까지) [DIVISION_ID, CUSTOMER, FROM_SITE_CODE, FROM_CITY",문장
+테스트,AQ79,번역투,"에서 사용하는 경우, 동일하",'~의 경우' → '~은' · '~이면' · '~할 때',"PASS 1
+[PASS H5] [사용자판정] SSP Incoterms 는 조회조건에서 Label 지정되었으며, 조회조건에서 지정된 column 을 Grid 에서 사용하는 경우, 동일하 Label 로 사용하는 것이 Tobe rule 이므로 판정 오류, 실측: [사용자판정] SSP Incoterms 는 조회조건에서 Label 지정되었으며, 조회조건에서 지정된 colu",문장
+테스트,W87,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,W88,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 조건·결과 모두 영문,문장
+테스트,W107,틀,것은 오류가 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,- SCP·SSP 화면의 컬럼(그리드·팝업 그리드) 명칭과 조회조건 명칭 'Valid' 는 'Active' 로 변경한다(일괄 적용). ① AS-IS 라벨 'Valid'(또는 'Valid*') 이 TO-BE 에서 'Active' 로 바뀐 것은 오류가 아니라 PASS 다. ② 실제 개발·보완 시 TO-BE 에 'Valid' 로 남아 있는 라벨(메타 SHEET_CO,문장
+테스트,AQ131,기호,"ain"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 1
+[PASS H2] TO-BE 셀 색 변경 코드 9곳 존재(예 nscm-fe\features\supply\src\pages\bod\bod.types.ts:15), 조건·색 일치는 E2E H2 실측, AS-IS SaveData_Main SetBGColor  [if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsLock(SpdSheet.shtMai]",문장
+테스트,AQ137,수식어,차이 7건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 5, NA 1
+[PASS B1] 조회조건 From Site 후보 104건, 빈 항목 0
+[PASS B2] 조회조건 From Site 후보 104건, 중복 0
+[PASS B4] [화면 초기(선택 없음=ALL)] 차이 7건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 0 [], TO-BE만 7 ['AC00-A', 'AT00-A', 'PL01279700_40-P', 'AU000062_81-P', 'MT00-A', 'GT00-A', 'MH00-A'], 원천 UP_FX_GetCommonDataList_SCP_ALL FromSiteByD
+[PASS B6] 조회조건 From Site: 다중선택 기대 true/화면 true, ALL 기대 true/화면 true",문장
+테스트,AQ166,기호,Y')에 쓴다 → OSP_Y,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 3, NA 1
+[PASS X-NOTIMPL] 신규행 From Site 콤보 후보 32건(CN00254300_40-P, CN00732500_40-P, CN02072800_40-P, AC00-A, AT00-A), 후보 데이터 속성 [OSP_YN], AS-IS FromSiteByDivision1 은 OSP_YN 을 함께 돌려 To Site 분기(From Site 'A'형 & OSP_YN='Y')에 쓴다 → OSP_YN 보유(일치)
+[PASS G4] 행 집계: GAP D00-4d-005 '§4d Data_SCP.CommonAll / FromSiteByDivision1' 의 G4 14요소: PASS:14
+[PASS G1] 행 집계: GAP D00-4d-005 '§4d Data_SCP.CommonAll / FromSiteByDivision1' 의 G1 13요소: PASS:12, NA:1
+[NA G6] GAP 행 D00-4d-005() 은 조회조건 칸이 아님(패널 토글·셀 콤보·SP 조",문장
+테스트,W181,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+테스트,W185,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,W186,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,AQ198,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G2] 규칙 G2 대상 일치 1행이 모두 NA: [V-d9b735e2] 조회조건 Active: Active 단일 선택 콤보, ALL/다중 사양 대상 아님",문장
+테스트,W245,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,AQ246,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1, NA 1
+[PASS G1] 규칙 G1 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0: [V-56b38d5b] 조회조건 Active: [단일선택 Active] 'ALL' → 16438행 | 'Y' → 14254행, BOD_VALID 조건 밖 0 OK | 'N' → 2184행, BOD_VALID 조건 밖 0 OK
+[NA G2] 규칙 G2 대상 일치 1행이 모두 NA: [V-d9b735e2] 조회조건 Active: Active 단일 선택 콤보, ALL/다중 사양 대상 아님",문장
+테스트,W278,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+테스트,W278,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+테스트,AQ286,번역투,실제 오류에 대해서 오류 발생,'~에 대한/관한' → 목적어로 바로 쓰기(예: 조회 조건에 대한 검증 → 조회 조건 검증),"PASS 1
+[PASS G1] [사용자판정] 해당 화면에서 실제 오류에 대해서 오류 발생시에만 오류 표기 요청 대상이 아니면 오류 아님., 실측: [사용자판정] 해당 화면에서 실제 오류에 대해서 오류 발생시에만 오류 표",문장
+테스트,AQ286,번역투,실제 오류에 대해서 오류 발생,'~에 대한/관한' → 목적어로 바로 쓰기(예: 조회 조건에 대한 검증 → 조회 조건 검증),"PASS 1
+[PASS G1] [사용자판정] 해당 화면에서 실제 오류에 대해서 오류 발생시에만 오류 표기 요청 대상이 아니면 오류 아님., 실측: [사용자판정] 해당 화면에서 실제 오류에 대해서 오류 발생시에만 오류 표",문장
+테스트,W289,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,W297,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,- 팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+테스트,AQ341,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SCP0007.P_SCP0007_GET_COUNTRY_CITY [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'countryCity' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님, 실측 순서대조 생략(AS-IS ORDER BY 없음 → 순서 미정, gol
+[NA A6] PKG_SCP0007.P_SCP0007_GET_COUNTRY_CITY: AS-IS ORDER BY 없음, 결과 순서 미정(실측 비교 대상 아님, TO-BE 임의 정렬 여부는 정적 대조)
+[ERROR A6] [ORDER] [차등 검증 #1] countryCity/SEARCH AS-IS SCP0007_GET_COUNTRY_CITY ↔ TO-BE PKG_SCP0007.P_SCP0007_GET_COUNTRY_CITY, 판정 PASS, 공통 3033행 전 컬",문장
+테스트,AQ341,기호,R BY 없음 → 순서 미정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 2, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SCP0007.P_SCP0007_GET_COUNTRY_CITY [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'countryCity' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님, 실측 순서대조 생략(AS-IS ORDER BY 없음 → 순서 미정, gol
+[NA A6] PKG_SCP0007.P_SCP0007_GET_COUNTRY_CITY: AS-IS ORDER BY 없음, 결과 순서 미정(실측 비교 대상 아님, TO-BE 임의 정렬 여부는 정적 대조)
+[ERROR A6] [ORDER] [차등 검증 #1] countryCity/SEARCH AS-IS SCP0007_GET_COUNTRY_CITY ↔ TO-BE PKG_SCP0007.P_SCP0007_GET_COUNTRY_CITY, 판정 PASS, 공통 3033행 전 컬",문장
+테스트,AQ343,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 9
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SCP0007.P_SCP0007_GET_ROUTE_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'routeCnt' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #3] routeCnt/SEARCH AS-IS SCP0007_GET_ROUTE_CNT ↔ TO-BE PKG_SCP0007.P_SCP0007_GET_ROUTE_CNT, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 키((행 집합)), AS-IS 1행 ↔ TO-BE 1행, 공통 1, 단독 AS-IS 0 / 
+[NA A6] [ORDER] [차등 검증 #21] routeCnt/SEARCH AS-IS SCP0007_GET_ROUTE_CNT ↔ TO-BE PKG_SCP0007.P_SCP00",문장
+테스트,AQ349,기호,Y')에 쓴다 → OSP_Y,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 2, ERROR 3, 판정필요 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 정렬 기준이 AS-IS 와 다름: 결함 여부는 사람이 판정(사용자 지시 2026-10-30), 행 집계, GAP D00-4e-005 '§4e dtFromSiteOfSpdAll / FindData_Main' 의 A6 5요소: NA:3, FAIL:1, PASS:1, FAIL 요소: PKG_SCP0007.P_SCP0007_GET_BOD, 원장 V-1
+[PASS X-NOTIMPL] 신규행 From Site 콤보 후보 32건(CN00254300_40-P, CN00732500_40-P, CN02072800_40-P, AC00-A, AT00-A), 후보 데이터 속성 [OSP_YN], AS-IS FromSiteByDivision1 은 OSP_YN 을 함께 돌려 To Site 분기(From Site 'A'형 & OSP_YN='Y')에 쓴다 → OSP_YN 보유(일치)
+[PASS DB-SYN] 행 집계: ",문장
+테스트,AQ350,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 2, FAIL 1
+[FAIL DB-SYN] 선행 미구현에 종속: GAP D00-4e-006 '§4e dtToSiteOfSpdAll / FindData_Main'(D00-4d-006과 동일(G16) -- G16과 결합), 이 DB-SYN 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 정렬 기준이 AS-IS 와 다름: 결함 여부는 사람이 판정(사용자 지시 2026-10-30), 선행 미구현에 종속, GAP D00-4e-00",문장
+테스트,AQ355,추측,계정 개인화일 수 있어 결함 단,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"ERROR 1
+[ERROR A5] [확인 대상] 컬럼 순서 다름 27번째 AS-IS REMARKS ↔ TO-BE TO_YYYYMMDD (시트 BOD, 공통 34개), 관리자 메타 변경·계정 개인화일 수 있어 결함 단정 안 함",문장
+테스트,W378,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W396,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W399,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W400,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W400,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W400,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W400,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W402,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W402,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W402,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W402,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,AQ445,수식어,차이 7건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 9
+[PASS D1] 신규행 r0 FROM_SITE_CODE 편집=true (AS-IS 편집 가능)
+[PASS B1] FROM_SITE_CODE 후보 30건, 빈 항목 0
+[PASS B2] FROM_SITE_CODE 후보 30건(신규행 Division='81' 기준), 중복 0
+[PASS B4] [신규행()] 차이 7건 모두 데이터 차이(AS-IS DEV↔사내 시점): 조건 동일, AS-IS만 0 [], TO-BE만 7 ['AC00-A', 'AT00-A', 'PL01279700_40-P', 'AU000062_81-P', 'MT00-A', 'GT00-A', 'MH00-A'], 원천 UP_FX_GetCommonDataList_SCP_ALL FromSiteByDivision1 @S",문장
+테스트,AQ507,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 2, PASS 2
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] CREATION_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: CREATION_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[ERROR D1] [조건 평가 불가] 신규행 CREATION_DATE: AS-IS 조건부 잠금 규칙을 행 값으로 평가하지 못함, r0: 규칙 InsertButton:420 조건 평가 불가: RAW(strSel_InputStatus == ""C"") (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Plann",문장
+테스트,AQ513,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 2, PASS 2
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[ERROR D1] [조건 평가 불가] 신규행 LAST_UPDATE_DATE: AS-IS 조건부 잠금 규칙을 행 값으로 평가하지 못함, r0: 규칙 InsertButton:420 조건 평가 불가: RAW(strSel_InputStatus == ""C"") (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SC",문장
+테스트,AQ519,수식어,DE 값이 실제로 바뀔 때만,삭제,"PASS 13, ERROR 6, NA 1, FAIL 1
+[FAIL C6] FROM_SITE_CODE 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → TO_SITE_CODE 'AU00'→'', 값을 바꾸지 않았는데 TO_SITE_CODE 이 지워짐(AS-IS 는 FROM_SITE_CODE 값이 실제로 바뀔 때만 TO_SITE_CODE 을 다시 계산)
+[PASS F3] [자동] TO_SITE_CODE 신규 행 콤보 붙여넣기: 후보 값 반영: 기대대로, 저장 요청 0, 편집기 null, search:0행·신규0·호출1·요청17 → insert:16439행·신규0·호출3·요청20 → paste:16440행·신규1·호출3·요청20 → TO_SITE_CODE@0 붙여넣기 'AU00': ''→'AU00' → cell:16440행·신규1·호출3·요청20 → T
+[PASS F3] [자동] TO_SITE_CODE 신규 행 콤보 붙여넣기: 후보 밖 값 거부: 기대대로, 저장 요청 0, 편집기",문장
+테스트,AQ521,수식어,DE 값이 실제로 바뀔 때만,삭제,"PASS 11, NA 2, FAIL 1, ERROR 5
+[FAIL C6] FROM_SITE_CODE 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → TO_SITE_CODE 'AU00'→'', 값을 바꾸지 않았는데 TO_SITE_CODE 이 지워짐(AS-IS 는 FROM_SITE_CODE 값이 실제로 바뀔 때만 TO_SITE_CODE 을 다시 계산)
+[PASS C3] 신규행 연쇄 TO_SITE_CODE='Akku_DE_SDF' → TO_CITY='DESDF' = 같은 원천 기존 행 10건 값과 일치 (AS-IS SCP0007_BOD.cs:1255 SCP0007_BOD.SpdMain_ClipboardPasted)
+[PASS C6] To Site='IL00' 선택 → To City 'INDEL', To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → To City 'INDEL', 값 유지(정상)
+[PASS C3] 신규행 연쇄 TO_SITE_CODE='Akku",문장
+테스트,AQ522,수식어,te 값이 실제로 바뀔 때만,삭제,"PASS 17, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ522,수식어,te 값이 실제로 바뀔 때만,삭제,"PASS 17, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ522,수식어,te 값이 실제로 바뀔 때만,삭제,"PASS 17, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ522,수식어,DE 값이 실제로 바뀔 때만,삭제,"PASS 17, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ523,수식어,DE 값이 실제로 바뀔 때만,삭제,"PASS 13, ERROR 6, NA 1, FAIL 1
+[FAIL C6] FROM_SITE_CODE 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → TO_SITE_CODE 'AU00'→'', 값을 바꾸지 않았는데 TO_SITE_CODE 이 지워짐(AS-IS 는 FROM_SITE_CODE 값이 실제로 바뀔 때만 TO_SITE_CODE 을 다시 계산)
+[PASS F3] [자동] TO_SITE_CODE 신규 행 콤보 붙여넣기: 후보 값 반영: 기대대로, 저장 요청 0, 편집기 null, search:0행·신규0·호출1·요청17 → insert:16439행·신규0·호출3·요청20 → paste:16440행·신규1·호출3·요청20 → TO_SITE_CODE@0 붙여넣기 'AU00': ''→'AU00' → cell:16440행·신규1·호출3·요청20 → T
+[PASS F3] [자동] TO_SITE_CODE 신규 행 콤보 붙여넣기: 후보 밖 값 거부: 기대대로, 저장 요청 0, 편집기",문장
+테스트,AQ525,수식어,DE 값이 실제로 바뀔 때만,삭제,"PASS 11, NA 2, FAIL 1, ERROR 5
+[FAIL C6] FROM_SITE_CODE 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → TO_SITE_CODE 'AU00'→'', 값을 바꾸지 않았는데 TO_SITE_CODE 이 지워짐(AS-IS 는 FROM_SITE_CODE 값이 실제로 바뀔 때만 TO_SITE_CODE 을 다시 계산)
+[PASS C3] 신규행 연쇄 TO_SITE_CODE='Akku_DE_SDF' → TO_CITY='DESDF' = 같은 원천 기존 행 10건 값과 일치 (AS-IS SCP0007_BOD.cs:1255 SCP0007_BOD.SpdMain_ClipboardPasted)
+[PASS C6] To Site='IL00' 선택 → To City 'INDEL', To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → To City 'INDEL', 값 유지(정상)
+[PASS C3] 신규행 연쇄 TO_SITE_CODE='Akku",문장
+테스트,AQ526,수식어,te 값이 실제로 바뀔 때만,삭제,"PASS 18, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ526,수식어,te 값이 실제로 바뀔 때만,삭제,"PASS 18, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ526,수식어,te 값이 실제로 바뀔 때만,삭제,"PASS 18, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ526,수식어,DE 값이 실제로 바뀔 때만,삭제,"PASS 18, ERROR 6, FAIL 4
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 Site 값이 실제로 바뀔 때만 재계산)
+[FAIL C6] To Site 셀을 열었다가 값을 바꾸지 않고 닫음(더블클릭+Esc) → Incoterms 'DAP'→'', SSP Incoterms 'DAP'→'', 값이 바뀌지 않았는데 Incoterms 가 지워짐(AS-IS SetCityCode 는 ",문장
+테스트,AQ541,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1, FAIL 3
+[FAIL C2] 선행 미구현에 종속: GAP D00-4e-007 '§4e dtToSiteOfSpdAll / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C2 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C3] 선행 미구현에 종속: GAP D00-4e-007 '§4e dtToSiteOfSpdAll / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C3 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C6] 선행 미구현에 종속: GAP D00-4e-007 '§4e dtToSiteOfSpdAll / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C6 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대",문장
+테스트,AQ542,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1, FAIL 3
+[FAIL C2] 선행 미구현에 종속: GAP D00-4e-008 '§4e dtToSiteOfSpdAll1 / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C2 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C3] 선행 미구현에 종속: GAP D00-4e-008 '§4e dtToSiteOfSpdAll1 / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C3 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C6] 선행 미구현에 종속: GAP D00-4e-008 '§4e dtToSiteOfSpdAll1 / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C6 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위",문장
+테스트,AQ543,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1, FAIL 3
+[FAIL C2] 선행 미구현에 종속: GAP D00-4e-009 '§4e dtToSiteOfSpdAll2 / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C2 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C3] 선행 미구현에 종속: GAP D00-4e-009 '§4e dtToSiteOfSpdAll2 / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C3 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C6] 선행 미구현에 종속: GAP D00-4e-009 '§4e dtToSiteOfSpdAll2 / SpdMain_ComboSelChange'(G16과 동일 -- G16과 결합), 이 C6 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위",문장
+테스트,W562,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,W586,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,AQ592,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 FROM_YYYYMMDD='2026-11-09' ↔ AS-IS InsertButton 기본값 sYYYYMMDD(이번주 월요일 20261109) 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ593,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 TO_YYYYMMDD='2099-12-27' ↔ AS-IS InsertButton 기본값 ""2099-12-27"" 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ610,기호,ODE)) ▸ if (!,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C3] INCOTERMS 연쇄 원천 컬럼 해석 불가: AS-IS SetCityCode:1400 dr[DefColumns.INCOTERMS.ToLower()] = ""EXW"" [if (!string.IsNullOrEmpty(strFROM_SITE_CODE) || !string.IsNullOrEmpty(strFROM_SITE_CODE)) ▸ if (!string.IsNullOrEmpty(st] → 기계",문장
+테스트,AQ617,기호,값을 대입함 → 사용자 선,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 2
+[PASS C3] TO_SITE_CODE='ABB_BE_JUM' 입력 → VMI_YN='N': AS-IS SetCityCode: dtCountryCity 캐시에서 COUNTRY/CITY/VMI_YN 채움 일치
+[PASS C6] VMI_YN: 편집 가능한 콤보 후보 2건, AS-IS 도 이 컬럼을 콤보로 선언(META FPComboBox YesOrNo (META SCM_MST_SHEET_COLUMNS(SCP0007/BOD)))하고 Site 선택 시 값을 대입함 → 사용자 선택 가능 일치",문장
+테스트,AQ619,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 BEFORE_LEAD_TIME='0' ↔ AS-IS InsertButton 기본값 0 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ620,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 AFTER_LEAD_TIME='0' ↔ AS-IS InsertButton 기본값 0 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ634,수식어,차이 3건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS C1] 차이 3건 모두 데이터 차이(AS-IS DEV↔사내 시점): 조건 동일, TO-BE 30건, AS-IS 27건",문장
+테스트,AQ635,수식어,이 11건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS C1] 차이 11건 모두 데이터 차이(AS-IS DEV↔사내 시점): 조건 동일, TO-BE 486건, AS-IS 475건",문장
+테스트,AQ638,수식어,차이 7건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 9
+[PASS D1] 기존행 r0 FROM_SITE_CODE 편집=false (AS-IS 잠금)
+[PASS B1] FROM_SITE_CODE 후보 30건, 빈 항목 0
+[PASS B2] FROM_SITE_CODE 후보 30건(신규행 Division='81' 기준), 중복 0
+[PASS B4] [신규행()] 차이 7건 모두 데이터 차이(AS-IS DEV↔사내 시점): 조건 동일, AS-IS만 0 [], TO-BE만 7 ['AC00-A', 'AT00-A', 'PL01279700_40-P', 'AU000062_81-P', 'MT00-A', 'GT00-A', 'MH00-A'], 원천 UP_FX_GetCommonDataList_SCP_ALL FromSiteByDivision1 @S",문장
+테스트,AQ678,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, PASS 3, ERROR 1
+[PASS D1] 기존행 r0 CREATION_DATE 편집=false (AS-IS 잠금)
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] CREATION_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: CREATION_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ682,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, PASS 3, ERROR 1
+[PASS D1] 기존행 r0 LAST_UPDATE_DATE 편집=false (AS-IS 잠금)
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ738,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 3행이 모두 NA: [T-6b68ac55] TO_SITE_CODE / To Site: TO_SITE_CODE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-b76cc90a] VMI_YN / To Site VMI: VMI_YN: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음",문장
+테스트,AQ740,수식어,치 4행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 4행이 모두 NA: [T-6b68ac55] TO_SITE_CODE / To Site: TO_SITE_CODE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-b76cc90a] VMI_YN / To Site VMI: VMI_YN: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음",문장
+테스트,W743,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+테스트,W747,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,AQ748,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 3행이 모두 NA: [T-6b68ac55] TO_SITE_CODE / To Site: TO_SITE_CODE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-b76cc90a] VMI_YN / To Site VMI: VMI_YN: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음",문장
+테스트,AQ749,수식어,치 5행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2
+[NA D2] 대상 없음, 대상 없음(근거: DYNAMIC_HEADER: plan.dynamicHeader=None)
+[NA D3] 규칙 D3 대상 일치 5행이 모두 NA: [T-6b68ac55] TO_SITE_CODE / To Site: TO_SITE_CODE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-3d71f234] FROM_CITY / From City: FROM_CITY: AS-IS 에 행 조건 잠금(lock_rules ROW_COND",문장
+테스트,AQ755,수식어,치 5행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 5행이 모두 NA: [T-6b68ac55] TO_SITE_CODE / To Site: TO_SITE_CODE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-3d71f234] FROM_CITY / From City: FROM_CITY: AS-IS 에 행 조건 잠금(lock_rules ROW_COND",문장
+테스트,W762,수식어,오류' 로 명확히 보인다. 시,삭제,"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,W762,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,AQ835,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1, FAIL 2
+[FAIL E1] 선행 미구현에 종속: GAP D00-4e-010 '§4e dtToSiteOfSpdAll / SpdMain_ClipboardPasted'(G16과 동일(붙여넣기 경로) -- G16과 결합), 이 E1 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C3] 선행 미구현에 종속: GAP D00-4e-010 '§4e dtToSiteOfSpdAll / SpdMain_ClipboardPasted'(G16과 동일(붙여넣기 경로) -- G16과 결합), 이 C3 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=",문장
+테스트,AQ836,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1, FAIL 2
+[FAIL E1] 선행 미구현에 종속: GAP D00-4e-011 '§4e dtToSiteOfSpdAll1 / SpdMain_ClipboardPasted'(G16과 동일 -- G16과 결합), 이 E1 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C3] 선행 미구현에 종속: GAP D00-4e-011 '§4e dtToSiteOfSpdAll1 / SpdMain_ClipboardPasted'(G16과 동일 -- G16과 결합), 이 C3 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site ",문장
+테스트,AQ837,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1, FAIL 2
+[FAIL E1] 선행 미구현에 종속: GAP D00-4e-012 '§4e dtToSiteOfSpdAll2 / SpdMain_ClipboardPasted'(G16과 동일 -- G16과 결합), 이 E1 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[FAIL C3] 선행 미구현에 종속: GAP D00-4e-012 '§4e dtToSiteOfSpdAll2 / SpdMain_ClipboardPasted'(G16과 동일 -- G16과 결합), 이 C3 검사는 그 기능이 구현된 뒤 검증(같은 결함의 종속 항목)
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site ",문장
+테스트,AQ856,수식어,행·기존행 모두 직접 편집,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E7] ROUTE_ID: 신규행·기존행 모두 직접 편집 불가(팝업으로만 입력), key-in 경로 없음(D1 기대 충족)",문장
+테스트,W878,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,AQ902,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 17, NA 21, ERROR 11
+[PASS F5] Insert → 신규행 CRUD_TYPE='I', 기존행 PRIORITY 편집 → CRUD_TYPE='M', 신규행 Delete → 신규행 1→0, 기존행 Delete → 변화 없음(CRUD_TYPE='M', 앞선 편집 상태 유지), AS-IS DeleteButton 은 신규행(FlagI)만 삭제(기존행 무동작, 액션 목록), TO-BE 동일 (AS-IS CRUD St
+[PASS L1] 조회(Division ALL) 응답 3754ms(요청~응답 3754ms, 벽시계 4468ms), 16438행, 기준 10초(화면 규칙 L1: 조회·저장·키 이동 응답 기준 이내)
+[PASS K4] 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-bae0361f] SCP0007 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지",문장
+테스트,AQ902,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 17, NA 21, ERROR 11
+[PASS F5] Insert → 신규행 CRUD_TYPE='I', 기존행 PRIORITY 편집 → CRUD_TYPE='M', 신규행 Delete → 신규행 1→0, 기존행 Delete → 변화 없음(CRUD_TYPE='M', 앞선 편집 상태 유지), AS-IS DeleteButton 은 신규행(FlagI)만 삭제(기존행 무동작, 액션 목록), TO-BE 동일 (AS-IS CRUD St
+[PASS L1] 조회(Division ALL) 응답 3754ms(요청~응답 3754ms, 벽시계 4468ms), 16438행, 기준 10초(화면 규칙 L1: 조회·저장·키 이동 응답 기준 이내)
+[PASS K4] 규칙 K4 판정 9행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-bae0361f] SCP0007 EG411 DELETE 버튼 조회 전 SCP/40/SCP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지",문장
+테스트,AQ942,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ943,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ944,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ945,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ946,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ947,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ951,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ952,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,AQ953,기호,후보를 읽음 → E형(-E,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"판정필요 1
+[판정필요 X-NOTIMPL] [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(기대원천 순위표)] From Site 를 E형(-E) 'AZ00-E'(OSP_YN=N) / A형(-A)+OSP_YN=Y 'KR02149300_40-A'(OSP_YN=Y) / 그 외 'CN00254300_40-P'(OSP_YN=Y) 로 바꿔 To Site 후보를 읽음 → E형(-E) 2723건 ↔ AS-I",문장
+테스트,W979,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',- 동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트,W995,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,W998,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트,V1013,수식어,정 17개 모두 권한 보유,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"Division 권한이 없는 계정(시험 데이터 준비: 테스트 계정 17개 모두 권한 보유), Sales Plan 진입 → Division 빈 값 상태로 Search",문장
+테스트,W1024,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장

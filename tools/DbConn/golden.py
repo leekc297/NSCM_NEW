@@ -28,6 +28,10 @@ except Exception:
 HARNESS_DIR = os.path.dirname(HARNESS_JSON)
 ROOT = dbconn.ROOT
 H = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))
+try:  # 2026-12-16 VMO 20261213154425_SELF: 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로
+    H = dbconn._vc.abs_harness_paths(H, dbconn.ROOT)
+except AttributeError:
+    pass
 OUT_DIR = os.path.join(os.path.dirname(H['genOutDir']), 'golden')
 MAX_ROWS = 200000  # 2026-10-28: 5000 상한이 양쪽의 '앞 5000행' 창을 달리 잘라 395/395행 허위 차이를 만들던 결함 — 전량 비교(상한 도달 시 md 에 표기)
 

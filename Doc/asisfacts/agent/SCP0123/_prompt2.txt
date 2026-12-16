@@ -1,0 +1,934 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 8개 전부 원문 등장: `biz:CommonData.CommonDataList`, `SCP.SCP0121_GET_SEARCH_INFO`, `SCP.SCP0123_GET_PLAN_CONTROL`, `SCP.SCP0123_GET_PLAN_ENGINE_RUN`, `SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN`, `MenuContainer.UP_FX_GetGSCMAuthenticationMenuList`, `SCP.SCP0123_GET_PLAN_ID_CREATE_INFO`, `SCP.SCP0123_SAVE_PLAN_ID_CREATE`
+2. business_analysis.md 에 SP 7개 전부 등장: `SCP0121_GET_SEARCH_INFO`, `SCP0123_GET_PLAN_CONTROL`, `SCP0123_GET_PLAN_ENGINE_RUN`, `SCP0123_SAVE_PLAN_CTRL_ACTV_RUN`, `UP_FX_GetGSCMAuthenticationMenuList`, `SCP0123_GET_PLAN_ID_CREATE_INFO`, `SCP0123_SAVE_PLAN_ID_CREATE`
+3. screen_design.md 에 컨트롤 43개 전부 등장: `spdMain`, `spdMain_Sheet1`, `usrConditionPanel1`, `usrLayoutControl1`, `dpPlanDate_Days`, `cboPlanDate`, `cboDivision`, `cboPlanGroup`, `spdSub`, `spdSub_Sheet1`, `btnClose`, `btnCreatePlan`, `usrConditionPanel2`, `usrLayoutControl2`, `txtFcstVersion`, `txtPlanGroup`, `txtHorizonStart`, `usrConditionPanel3`, `usrLayoutControl3`, `usrConditionPanel4`, `usrLayoutControl4`, `chkCellNoFrozen`, `chkProdNoFrozen`, `dpCellEnd`, `txtCellStart`, `dpProdEnd`, `txtProdStart`, `cboProdCd`, `cboProdPlanID`, `usrConditionPanel5`, `usrLayoutControl5`, `usrConditionPanel6`, `usrLayoutControl6`, `chkShipNoFrozen`, `dpShipEnd`, `txtShipStart`, `cboShipPlanID`, `cboShipCd`, `usrConditionPanel7`, `usrLayoutControl7`, `txtDesc`, `cboParameter`, `dpHorizonEnd`
+4. screen_design.md 에 시트 2개 전부 등장: `Plan Control`, `Status`
+5. screen_design.md 에 이벤트 핸들러 17개와 엔드포인트 전부 등장: `Form_Load`, `SpdMain_CellClick`, `SpdMain_CellDoubleClick`, `SpdMain_ComboSelChange`, `SpdMain_KeyPress`, `CheckEngineStatus`, `cboDivision_SelectedIndexChanged`, `CboPlanGroup_SelectedIndexChanged`, `CboPlanDate_SelectedIndexChanged`, `DpPlanDate_Days_ValueChanged`, `BtnClose_Click`, `BtnCreatePlan_Click`, `CboProdCd_SelectedIndexChanged`, `CboShipCd_SelectedIndexChanged`, `ChkProdNoFrozen_CheckedChanged`, `ChkCellNoFrozen_CheckedChanged`, `ChkShipNoFrozen_CheckedChanged`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0123-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0123 As-is 분석
+
+## 1. 화면 개요
+
+| 항목 | 내용 |
+|---|---|
+| 화면ID | SCP0123 |
+| 도메인 | SCP |
+| 메인 폼 | SCP0123_PlanControl (폼 Text "SCP0123_PlanControl", Designer 423줄) |
+| 팝업 폼 | SCP0123_PlanIDCreatePopup |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj |
+| .sln 등록 | 미등록 (files.csv sln_registered=N), current 로 취급함 |
+| 파일 구성 | current 7건, shared 0건, legacy 0건 (Fact Pack 1장 기준) |
+| 엔드포인트 | 8종 (FoxQuery 7종, biz 1종) |
+| 이벤트 핸들러 | 17종 (Form_Load 는 메인 폼, 팝업 폼에 각각 있음) |
+| Grid | 2개 시트 (spdMain "Plan Control", spdSub "Status") |
+| 주석 처리된 호출 | 0건 |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | Properties\AssemblyInfo.cs | 37 |
+| current | Properties\Resources.Designer.cs | 72 |
+| current | Properties\Settings.Designer.cs | 31 |
+| current | SCP0123_PlanControl.cs | 1328 |
+| current | SCP0123_PlanControl.Designer.cs | 477 |
+| current | SCP0123_PlanIDCreatePopup.cs | 608 |
+| current | SCP0123_PlanIDCreatePopup.Designer.cs | 1732 |
+| shared | 없음 | |
+| legacy | 없음 | |
+
+기준 경로: `06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\`
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+| 진입점 | 경로 | 호출 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| FindButton (조회) | FindButton → FindData_Main → GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SCP0123_GET_PLAN_CONTROL |
+| spdMain.CellClick | SpdMain_CellClick → GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SCP0123_GET_PLAN_CONTROL |
+| spdMain.CellClick | SpdMain_CellClick → FindData_Sub | 557 | SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | SCP0123_GET_PLAN_ENGINE_RUN |
+| spdMain.CellClick | SpdMain_CellClick → SaveData | 733 | SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN | MATCH | SCP0123_SAVE_PLAN_CTRL_ACTV_RUN |
+| spdMain.CellClick | SpdMain_CellClick → GoPage | 816 | MenuContainer.UP_FX_GetGSCMAuthenticationMenuList | MATCH | UP_FX_GetGSCMAuthenticationMenuList |
+| spdMain.CellDoubleClick | SpdMain_CellDoubleClick → FindData_Sub | 557 | SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | SCP0123_GET_PLAN_ENGINE_RUN |
+| spdMain.CellDoubleClick | SpdMain_CellDoubleClick → FindData_Sub → GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SCP0123_GET_PLAN_CONTROL |
+| spdMain.ComboSelChange | SpdMain_ComboSelChange → GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SCP0123_GET_PLAN_CONTROL |
+| timerStatus.Tick | CheckEngineStatus → FindData_Sub | 557 | SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | SCP0123_GET_PLAN_ENGINE_RUN |
+| timerStatus.Tick | CheckEngineStatus → FindData_Sub → GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SCP0123_GET_PLAN_CONTROL |
+| 팝업 Load | Form_Load → InitControls | 116 | biz:CommonData.CommonDataList (code=LookupCommon) | BIZ_MATCH | UP_FX_GetCommonDataList |
+| 팝업 Load | Form_Load → InitControls → GetInitInfo | 276 | SCP.SCP0123_GET_PLAN_ID_CREATE_INFO | MATCH | SCP0123_GET_PLAN_ID_CREATE_INFO |
+| 팝업 btnCreatePlan.Click | BtnCreatePlan_Click → SaveData | 533 | SCP.SCP0123_SAVE_PLAN_ID_CREATE | MATCH | SCP0123_SAVE_PLAN_ID_CREATE |
+| 진입점 미연결 | 필드 초기화 dtDivision_GM (메인) | 59 | biz:CommonData.CommonDataList (code=LookupCommon) | BIZ_MATCH | UP_FX_GetCommonDataList |
+| 진입점 미연결 | 필드 초기화 dtSysProdCd (팝업) | 44 | biz:CommonData.CommonDataList (code=LookupCommon) | BIZ_MATCH | UP_FX_GetCommonDataList |
+| 진입점 미연결 | 필드 초기화 dtSysShipCd (팝업) | 45 | biz:CommonData.CommonDataList (code=LookupCommon) | BIZ_MATCH | UP_FX_GetCommonDataList |
+| 진입점 미연결 | GetPlanGroupByUserID (메인) | 338 | SCP.SCP0121_GET_SEARCH_INFO | MATCH | SCP0121_GET_SEARCH_INFO |
+
+- FindData_Sub 안에서 GetDataSet_Main 을 다시 부름. 엔진 상태 조회 1회에 SCP0123_GET_PLAN_CONTROL 도 같이 호출함
+- 필드 초기화 3건은 정적 파서가 진입점을 잇지 못함. 폼 생성 시점 실행 여부 확인 필요
+
+## 3. 엔드포인트 전체 표
+
+| 엔드포인트 | 상태 | 호출 수 | 호출 위치 | SP | 참조 테이블 (SP 내부 EXEC 전이 포함) |
+|---|---|---:|---|---|---|
+| `biz:CommonData.CommonDataList` | BIZ_MATCH | 4 | PlanControl.cs:59, PlanIDCreatePopup.cs:44, 45, 116 | UP_FX_GetCommonDataList (code=LookupCommon 분기) | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL |
+| `SCP.SCP0121_GET_SEARCH_INFO` | MATCH | 1 | PlanControl.cs:338 | SCP0121_GET_SEARCH_INFO | SCM_MST_DIVISION, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_LINE_OSP, SCM_MST_SITE, SCM_MST_VENDOR, SCP_MST_CAPA_LINE, SCP_OPMZ_PLAN_GR_M, SCM_ADM_LOOKUP_MASTER, SCM_OPERATION_M_SN, 임시 #DIVISION_INFO, #LINE_MASTER, #OSP_PLANT_INFO |
+| `SCP.SCP0123_GET_PLAN_CONTROL` | MATCH | 1 | PlanControl.cs:488 | SCP0123_GET_PLAN_CONTROL | SCP_OPMZ_PLAN_CTRL_ACTV_M, SCP_OPMZ_PLAN_GR_M, OPMZ_PROCESS, OPMZ_ACTIVITY, SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, OPMZ_ACTIVITY_RUN_STATUS, SCM_ADM_LOOKUP_MASTER_DETAIL, 임시 #TEMP_PLAN_CONTROL |
+| `SCP.SCP0123_GET_PLAN_ENGINE_RUN` | MATCH | 1 | PlanControl.cs:557 | SCP0123_GET_PLAN_ENGINE_RUN | SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SCP_OPMZ_PLAN_GR_M, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCP_OPT_ENG_ENGINE_RUN_STATUS_DETAIL_SN |
+| `SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN` | MATCH | 1 | PlanControl.cs:733 | SCP0123_SAVE_PLAN_CTRL_ACTV_RUN | 하위 EXEC 9개, 쓰기 대상 SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SCP_OPMZ_PLAN_CTRL_ACTV_M, SCP_ANL_PRODUCTION_PLAN, SCP_ANL_SHIPMENT_PLAN_SEMI, SCP_ANL_SHIPMENT_PLAN_FG, SCP_ANL_SHIPMENT_PLAN_FIX 외. 전체 목록 oracle_migration.md 1장 |
+| `MenuContainer.UP_FX_GetGSCMAuthenticationMenuList` | MATCH | 1 | PlanControl.cs:816 | UP_FX_GetGSCMAuthenticationMenuList | TB_FX_MENUITEMINFO, TB_FX_USER, TB_FX_USERGROUPINFO, TB_FX_GROUPMENUAUTH, SCM_ADM_LOOKUP_MASTER_DETAIL, TB_FX_USERGROUPAUTHEXTENTION, TB_FX_PROGRAMINFO, CTE MENUCTE1 |
+| `SCP.SCP0123_GET_PLAN_ID_CREATE_INFO` | MATCH | 1 | PlanIDCreatePopup.cs:276 | SCP0123_GET_PLAN_ID_CREATE_INFO | SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_PLAN, DM_PLN_NET_DEMAND, SCM_MST_SITE, SCP_OPMZ_PLAN_GR_LINE_M, SCM_MST_DIVISION, SCM_DNM_FP_RELEASE_PROD_PLAN_C, SCP_PLAN_VERSION_V, SCP_OPMZ_PLAN_M, SCM_ADM_LOOKUP_MASTER, 임시 #DIVISION_INFO |
+| `SCP.SCP0123_SAVE_PLAN_ID_CREATE` | MATCH | 1 | PlanIDCreatePopup.cs:533 | SCP0123_SAVE_PLAN_ID_CREATE | SCP_OPMZ_PLAN_M INSERT, FN_ZERO_LPAD 참조, SCP0123_SAVE_PLAN_CTRL_ACTV_RUN EXEC 이후 전이 목록. 전체 목록 oracle_migration.md 1장 |
+
+## 4. 이벤트 배선
+
+| 폼 | 대상 | 이벤트 | 핸들러 | 배선 위치 | 연결 엔드포인트 |
+|---|---|---|---|---|---|
+| 메인 | this | Load | Form_Load | .ctor:134 | 정적 추출 연결 없음 |
+| 메인 | spdMain | CellClick | SpdMain_CellClick | InitEvent:151 | SCP0123_GET_PLAN_CONTROL, SCP0123_GET_PLAN_ENGINE_RUN, SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, UP_FX_GetGSCMAuthenticationMenuList |
+| 메인 | spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:152 | SCP0123_GET_PLAN_ENGINE_RUN, SCP0123_GET_PLAN_CONTROL |
+| 메인 | spdMain | ComboSelChange | SpdMain_ComboSelChange | InitEvent:153 | SCP0123_GET_PLAN_CONTROL |
+| 메인 | spdMain | KeyPress | SpdMain_KeyPress | InitEvent:154 | 없음 |
+| 메인 | timerStatus | Tick | CheckEngineStatus | InitEvent:157 | SCP0123_GET_PLAN_ENGINE_RUN, SCP0123_GET_PLAN_CONTROL |
+| 메인 | cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitControls:203 | 없음 |
+| 메인 | cboPlanGroup | SelectedIndexChanged | CboPlanGroup_SelectedIndexChanged | InitControls:204 | 없음 |
+| 메인 | cboPlanDate | SelectedIndexChanged | CboPlanDate_SelectedIndexChanged | InitControls:205 | 없음 |
+| 메인 | dpPlanDate_Days | ValueChanged | DpPlanDate_Days_ValueChanged | InitControls:206 | 없음 |
+| 팝업 | this | Load | Form_Load | .ctor:70 | CommonDataList, SCP0123_GET_PLAN_ID_CREATE_INFO |
+| 팝업 | this | Load | Form_Load | .ctor:86 | 같은 핸들러 |
+| 팝업 | btnClose | Click | BtnClose_Click | InitEvent:293 | 없음 |
+| 팝업 | btnCreatePlan | Click | BtnCreatePlan_Click | InitEvent:294 | SCP0123_SAVE_PLAN_ID_CREATE |
+| 팝업 | cboProdCd | SelectedIndexChanged | CboProdCd_SelectedIndexChanged | InitEvent:296 | 없음 |
+| 팝업 | cboShipCd | SelectedIndexChanged | CboShipCd_SelectedIndexChanged | InitEvent:297 | 없음 |
+| 팝업 | chkProdNoFrozen | CheckedChanged | ChkProdNoFrozen_CheckedChanged | InitEvent:299 | 없음 |
+| 팝업 | chkCellNoFrozen | CheckedChanged | ChkCellNoFrozen_CheckedChanged | InitEvent:300 | 없음 |
+| 팝업 | chkShipNoFrozen | CheckedChanged | ChkShipNoFrozen_CheckedChanged | InitEvent:301 | 없음 |
+
+- 메인 InitControls 의 RefreshPlanGroupByDivision:211, RefreshPlanDate:220, RefreshPlanID:245, 246, 259 가 CString.GetCheckedListValue(CODE) 를 부름. 콤보 변경 핸들러와 이 메서드의 연결은 확인 필요
+- RefreshPlanDate:230 에서 dpPlanDate_Days.Text = DateTime.Now.ToShortDateString() 설정함
+
+## 5. Grid 구성 방식
+
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+| 시트 | 컨트롤 | 생성 (CreateSpread) | 메타 컬럼 생성 | 메타 컬럼 수 | 연결 규칙 |
+|---|---|---|---|---:|---|
+| Plan Control | spdMain | AddSheet 282줄 (SpdSheet.shtMain, 1, 1, 30) | SetSheetHeaderColumnSCP@InitSpread:305 (헤더 1행, chkAll false) | 22 | META+코드연결 |
+| Status | spdSub | AddSheet 286줄, ChangeSheet 288, 291줄 (SpdSheet.shtSub) | SetSheetHeaderColumn@InitSpread:313 (헤더 1행) | 7 | META+코드연결 |
+
+- 메타 테이블 SCM_MST_SHEET_COLUMNS 29행 (22 + 7)
+- 코드 하드코딩 컬럼 0건. 코드 변경은 Designer 120~123줄, 384~387줄 헤더 스타일 8건 (HorizontalAlignment General, NoteIndicatorColor Red, Parent ColumnHeaderDefaultEnhanced, VerticalAlignment General)
+- CreateSpread:295 ChangeSheet 인자 미추출 (EXPR)
+
+### 5-1. Division 별 차이
+
+| 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plan Control | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 |
+| Status | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+
+- 14개 division 컬럼 수, 컬럼 구성 같음. division 분기 코드 0건
+- 선택 컬럼 0건, 판단불가 분기 0건
+
+## 6. 확인 필요 항목
+
+| 번호 | 항목 | 근거 |
+|---:|---|---|
+| 1 | GetPlanGroupByUserID(338, SCP0121_GET_SEARCH_INFO) 호출 진입점 미연결. 호출 여부 확인 필요 | flow.csv unreached |
+| 2 | 필드 초기화 dtDivision_GM(59), dtSysProdCd(44), dtSysShipCd(45) 의 LookupCommon 마스터 코드 값 미추출 | endpoints.csv derived |
+| 3 | SpdMain_CellClick 안에서 4개 엔드포인트를 가르는 분기 조건 (클릭 컬럼) 미추출 | flow.csv |
+| 4 | 메타 소비 표에서 SaveData 호출 5곳 (SpdMain_CellClick:1054, 1095, 1143, 1180, BtnCreatePlan_Click:430) 이 PersonalSettingPopup.SaveData 로 해석됨. 엔드포인트 표는 폼 자체 SaveData(733, 533) 로 잡힘. 이름 충돌 여부 확인 필요 | Fact Pack 4-2 |
+| 5 | 팝업 Form_Load 배선 2곳 (.ctor:70, .ctor:86). 생성자 2개 여부 확인 필요 | events.csv |
+| 6 | 팝업 SCP0123_PlanIDCreatePopup 을 여는 메인 폼 지점 미추출 | flow.csv |
+| 7 | timerStatus Interval, Start/Stop 시점 미추출 | props.csv |
+| 8 | Plan Date 라벨 2개 (lciPlanDate cboPlanDate, lciPlanDate_Days dpPlanDate_Days). 표시 전환 조건 확인 필요 | props.csv 317, 356줄 |
+| 9 | Plan Control 메타 컬럼 중 라벨이 컬럼명과 같은 7건 (ACTION_NAME, CONFIRM_YN, LINK_ADDRESS, OPMZ_ACTV_RUN_STAT_CD, OPMZ_ACTV_RUN_STAT_NAME, OPMZ_PLAN_ID_INDP_YN, OPTION_YN) 화면 숨김 여부 미확인 | grid_effective.csv |
+| 10 | SP 실행 결과와 매칭된 시트 0건 (grid 단계 미실행) | Fact Pack 10장 |
+| 11 | SCP0123_SAVE_PLAN_ID_CREATE 전이 목록에 SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN, SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_INT_SN 3건 없음. SCP0123_SAVE_PLAN_CTRL_ACTV_RUN 직접 목록에는 있음. 전이 깊이 차이 확인 필요 | endpoints.csv |
+
+
+# 1차 분석서 — web_components.md
+# SCP0123 화면 구성 (React, Wijmo 매핑)
+
+## 1. 컨트롤 매핑
+
+### 1-1. 메인 폼 SCP0123_PlanControl
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 컴포넌트 후보 | 비고 |
+|---|---|---|---|---|---|
+| cboDivision | UsrCombo | Division | 175x20 | Wijmo ComboBox | 변경 시 cboDivision_SelectedIndexChanged |
+| cboPlanGroup | UsrComboBox | Plan Group | 163x20 | Wijmo ComboBox | 변경 시 CboPlanGroup_SelectedIndexChanged |
+| cboPlanDate | UsrCombo | Plan Date | 163x20 | Wijmo ComboBox | 변경 시 CboPlanDate_SelectedIndexChanged |
+| dpPlanDate_Days | UsrDatePicker | Plan Date | 91x20 | Wijmo InputDate | 기본값 오늘 날짜 (RefreshPlanDate:230) |
+| spdMain | FpSpread | 시트 Plan Control | 1192x341 | Wijmo FlexGrid | CellClick, CellDoubleClick, ComboSelChange, KeyPress |
+| spdSub | FpSpread | 시트 Status | 1192x265 | Wijmo FlexGrid | 이벤트 배선 없음 |
+| timerStatus | Timer | 없음 | | 주기 조회 (setInterval) | Tick 시 CheckEngineStatus, Interval 확인 필요 |
+| imageList1 | ImageList | 없음 | | 아이콘 자원 | 사용처 확인 필요 |
+| usrConditionPanel1 | UsrConditionPanel | 없음 | 1192x39 | 조회조건 영역 | HidePanel |
+| splitContainer1 | SplitContainer | 없음 | 1192x649 | 상하 분할 레이아웃 | 2장 참조 |
+
+- GetCheckedListValue(CODE) 호출 8곳. 다중 선택 대상 컨트롤 미확인
+
+### 1-2. 팝업 SCP0123_PlanIDCreatePopup
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | 패널 | TO-BE 컴포넌트 후보 |
+|---|---|---|---|---|---|
+| simpleLabelItem1 | SimpleLabelItem | Plan Info. | 199x38 | usrConditionPanel1 | 제목 라벨 |
+| btnCreatePlan | UsrButton | Create Plan | 107x34 | usrConditionPanel1 | 버튼 |
+| btnClose | UsrButton | Close | 107x34 | usrConditionPanel1 | 버튼 |
+| txtFcstVersion | UsrTextBox | FCST Version | 275x20 | usrConditionPanel2 | 입력 상자 |
+| txtPlanGroup | UsrTextBox | Plan Group | 275x20 | usrConditionPanel2 | 입력 상자 |
+| txtHorizonStart | UsrTextBox | Plan Horizon | 108x20 | usrConditionPanel2 | 입력 상자 |
+| dpHorizonEnd | UsrDatePicker | 확인 필요 | 확인 필요 | usrConditionPanel2 | Wijmo InputDate |
+| simpleLabelItem2 | SimpleLabelItem | Prod. Frozen | 795x22 | usrConditionPanel3 | 구역 라벨 |
+| cboProdCd | UsrCombo | 확인 필요 | 확인 필요 | usrConditionPanel4 | Wijmo ComboBox |
+| cboProdPlanID | UsrCombo | 확인 필요 | 확인 필요 | usrConditionPanel4 | Wijmo ComboBox |
+| txtProdStart | UsrTextBox | 확인 필요 (lciProdStart) | 확인 필요 | usrConditionPanel4 | 입력 상자 |
+| dpProdEnd | UsrDatePicker | 확인 필요 (lciProdEnd) | 확인 필요 | usrConditionPanel4 | Wijmo InputDate |
+| chkProdNoFrozen | UsrCheckBox | No Frozen | 144x20 | usrConditionPanel4 | 체크박스 |
+| txtCellStart | UsrTextBox | 확인 필요 (lciCellStart) | 확인 필요 | usrConditionPanel4 | 입력 상자 |
+| dpCellEnd | UsrDatePicker | 확인 필요 (lciCellEnd) | 146x20 | usrConditionPanel4 | Wijmo InputDate |
+| chkCellNoFrozen | UsrCheckBox | No Frozen | 144x20 | usrConditionPanel4 | 체크박스 |
+| simpleLabelItem3 | SimpleLabelItem | 확인 필요 | 확인 필요 | usrConditionPanel5 | 구역 라벨 |
+| cboShipCd | UsrCombo | 확인 필요 | 확인 필요 | usrConditionPanel6 | Wijmo ComboBox |
+| cboShipPlanID | UsrCombo | 확인 필요 | 확인 필요 | usrConditionPanel6 | Wijmo ComboBox |
+| txtShipStart | UsrTextBox | 확인 필요 | 확인 필요 | usrConditionPanel6 | 입력 상자 |
+| dpShipEnd | UsrDatePicker | 확인 필요 | 확인 필요 | usrConditionPanel6 | Wijmo InputDate |
+| chkShipNoFrozen | UsrCheckBox | 확인 필요 | 확인 필요 | usrConditionPanel6 | 체크박스 |
+| cboParameter | UsrCombo | 확인 필요 | 확인 필요 | usrConditionPanel7 | Wijmo ComboBox |
+| txtDesc | UsrTextBox | 확인 필요 | 확인 필요 | usrConditionPanel7 | 입력 상자 |
+
+- props.csv 707줄 이후 원문이 Fact Pack 에서 잘림. 라벨, 크기 '확인 필요' 항목은 props.csv 전체에서 다시 확인 필요
+
+## 2. 화면 배치
+
+### 2-1. 메인 폼
+
+| 영역 | 컨트롤 | 크기 (px) | 비율 |
+|---|---|---|---|
+| 전체 | splitContainer1 (Dock Fill, Orientation Horizontal) | 1192x649 | 100% |
+| 상단 Panel1 | usrConditionPanel1 (Dock Top) + spdMain (Dock Fill) | 높이 380 (SplitterDistance) | 58.6% |
+| 상단 조회조건 | usrConditionPanel1 | 높이 39 | Panel1 의 10.3% |
+| 상단 Grid | spdMain | 높이 341 | Panel1 의 89.7% |
+| 분할선 | | 높이 4 (649 - 380 - 265) | 0.6% |
+| 하단 Panel2 | spdSub (Dock Fill) | 높이 265 | 40.8% |
+
+조회조건 한 줄 배치 (layoutControlGroup1 1192x45): Division 223, Plan Group 231, Plan Date 224 (cboPlanDate), Plan Date 150 (dpPlanDate_Days), 빈 칸 344. 순서는 Designer 위치값 미추출로 확인 필요.
+
+### 2-2. 팝업
+
+| 순서 | 패널 (Dock Top) | 크기 | 내용 |
+|---:|---|---|---|
+| 1 | usrConditionPanel1 | 825x40 | Plan Info., Create Plan, Close |
+| 2 | usrConditionPanel2 | 825x70 | FCST Version, Plan Group, Plan Horizon, dpHorizonEnd |
+| 3 | usrConditionPanel3 | 825x30 | Prod. Frozen 라벨 |
+| 4 | usrConditionPanel4 | 825x109 | 생산 기준 계획, Frozen 구간 (Prod, Cell) |
+| 5 | usrConditionPanel5 | 확인 필요 | simpleLabelItem3 |
+| 6 | usrConditionPanel6 | 확인 필요 | 선적 기준 계획, Frozen 구간 |
+| 7 | usrConditionPanel7 | 확인 필요 | cboParameter, txtDesc |
+
+## 3. 시트별 Grid 컬럼
+
+구성: 메타 SCM_MST_SHEET_COLUMNS (PROGRAM_ID SCP0123) + 코드 헤더 스타일 변경. 코드 하드코딩 컬럼 0건. 14개 division (40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 표시 같음.
+
+### 3-1. Plan Control (spdMain, 22컬럼)
+
+| 번호 | 컬럼 | 라벨 원문 | 출처 | 표시 |
+|---:|---|---|---|---|
+| 1 | ACTION_NAME | ACTION_NAME | META | 기본 |
+| 2 | CONFIRM | Action | META | 기본 |
+| 3 | CONFIRM_YN | CONFIRM_YN | META | 기본 |
+| 4 | DETAIL | Detail | META | 기본 |
+| 5 | DIVISION_ID | Div. | META | 기본 |
+| 6 | LAST_UPDATE_DATE | Update Time | META | 기본 |
+| 7 | LAST_UPDATED_BY | Update User | META | 기본 |
+| 8 | LINK | Link | META | 기본 |
+| 9 | LINK_ADDRESS | LINK_ADDRESS | META | 기본 |
+| 10 | OPMZ_ACTV_CD | Activity Code | META | 기본 |
+| 11 | OPMZ_ACTV_NAME | Activity Name | META | 기본 |
+| 12 | OPMZ_ACTV_RUN_STAT_CD | OPMZ_ACTV_RUN_STAT_CD | META | 기본 |
+| 13 | OPMZ_ACTV_RUN_STAT_NAME | OPMZ_ACTV_RUN_STAT_NAME | META | 기본 |
+| 14 | OPMZ_ACTV_SEQ | Seq. | META | 기본 |
+| 15 | OPMZ_PLAN_GR_ID | Plan Group ID | META | 기본 |
+| 16 | OPMZ_PLAN_GR_NAME | Plan Gr. | META | 기본 |
+| 17 | OPMZ_PLAN_ID | Plan ID | META | 기본 |
+| 18 | OPMZ_PLAN_ID_INDP_YN | OPMZ_PLAN_ID_INDP_YN | META | 기본 |
+| 19 | OPMZ_PRS_CD | Process CD | META | 기본 |
+| 20 | OPMZ_TGT_DIVS_CD | Type | META | 기본 |
+| 21 | OPTION_YN | OPTION_YN | META | 기본 |
+| 22 | PLAN_START_YYYYMMDD | Plan Date | META | 기본 |
+
+- 컬럼 순서는 grid_effective.csv 컬럼명 정렬 기준임. 메타 표시 순서 확인 필요
+- 라벨이 컬럼명과 같은 7건 숨김 여부 미확인
+- SetSheetHeaderColumnSCP 사용 (헤더 1행, 전체 체크 false)
+
+### 3-2. Status (spdSub, 7컬럼)
+
+| 번호 | 컬럼 | 라벨 원문 | 출처 | 표시 |
+|---:|---|---|---|---|
+| 1 | DETAILS | Details | META | 기본 |
+| 2 | END_DATE | End Date | META | 기본 |
+| 3 | PLAN_ID | Plan ID | META | 기본 |
+| 4 | PROGRESS_CODE | Step | META | 기본 |
+| 5 | PROGRESS_TEXT | Progress | META | 기본 |
+| 6 | START_DATE | Start Date | META | 기본 |
+| 7 | STATUS | Status | META | 기본 |
+
+- SetSheetHeaderColumn 사용 (헤더 1행)
+
+## 4. 시트 연결 규칙
+
+| 시트 | 연결 규칙 | 데이터 SP | 갱신 시점 |
+|---|---|---|---|
+| Plan Control | META+코드연결 | SCP0123_GET_PLAN_CONTROL | 조회, spdMain CellClick, ComboSelChange, FindData_Sub 안 재조회 |
+| Status | META+코드연결 | SCP0123_GET_PLAN_ENGINE_RUN | spdMain CellClick, CellDoubleClick, timerStatus Tick |
+
+- Plan Control 행 선택값이 Status 조회 인자로 넘어가는지, 넘기는 컬럼 미추출. 확인 필요
+- SP 결과 컬럼과 메타 시트 매칭 결과 없음 (grid 단계 미실행)
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0123 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| 순서 | 라벨 원문 | AS-IS 컨트롤 | 유형 | 기본값 | 변경 이벤트 | 비고 |
+|---:|---|---|---|---|---|---|
+| 1 | Division | cboDivision | UsrCombo | 확인 필요 | cboDivision_SelectedIndexChanged | 목록 원천 dtDivision_GM (LookupCommon) 확인 필요 |
+| 2 | Plan Group | cboPlanGroup | UsrComboBox | 확인 필요 | CboPlanGroup_SelectedIndexChanged | RefreshPlanGroupByDivision:211. 사용자 그룹 기준 목록 후보 GetPlanGroupByUserID (NowGroupID, SCP0121_GET_SEARCH_INFO) 호출 여부 확인 필요 |
+| 3 | Plan Date | cboPlanDate | UsrCombo | 확인 필요 | CboPlanDate_SelectedIndexChanged | RefreshPlanDate:220 |
+| 4 | Plan Date | dpPlanDate_Days | UsrDatePicker | 오늘 날짜 (RefreshPlanDate:230) | DpPlanDate_Days_ValueChanged | cboPlanDate 와 표시 전환 조건 확인 필요 |
+
+- 조회 인자는 FindData_Main:379, 380, 393 의 GetCheckedListValue(CODE) 값임. 인자 이름, 순서 확인 필요
+- 순서는 Designer 위치값 미추출로 확인 필요
+
+## 2. 액션별 호출 API 후보
+
+### 2-1. 메인 폼
+
+| 액션 | AS-IS 경로 | API 후보 (SP) | 비고 |
+|---|---|---|---|
+| 조회 | FindButton → FindData_Main → GetDataSet_Main | SCP0123_GET_PLAN_CONTROL | Plan Control 시트 |
+| Grid 셀 클릭 | SpdMain_CellClick → GetDataSet_Main | SCP0123_GET_PLAN_CONTROL | 분기 조건 확인 필요 |
+| Grid 셀 클릭 | SpdMain_CellClick → FindData_Sub | SCP0123_GET_PLAN_ENGINE_RUN | Status 시트 |
+| Grid 셀 클릭 | SpdMain_CellClick → SaveData | SCP0123_SAVE_PLAN_CTRL_ACTV_RUN | SaveData 호출 4곳 (1054, 1095, 1143, 1180줄) |
+| Grid 셀 클릭 | SpdMain_CellClick → GoPage | UP_FX_GetGSCMAuthenticationMenuList | 메뉴 권한 확인 뒤 화면 이동. 대상 화면 값 원천 확인 필요 |
+| Grid 더블클릭 | SpdMain_CellDoubleClick → FindData_Sub | SCP0123_GET_PLAN_ENGINE_RUN, SCP0123_GET_PLAN_CONTROL | |
+| Grid 콤보 변경 | SpdMain_ComboSelChange → GetDataSet_Main | SCP0123_GET_PLAN_CONTROL | 콤보 컬럼 확인 필요 |
+| Grid 키 입력 | SpdMain_KeyPress | 없음 | 처리 내용 확인 필요 |
+| 상태 주기 조회 | timerStatus.Tick → CheckEngineStatus → FindData_Sub | SCP0123_GET_PLAN_ENGINE_RUN, SCP0123_GET_PLAN_CONTROL | Interval 확인 필요 |
+| 조회조건 변경 | cboDivision, cboPlanGroup, cboPlanDate, dpPlanDate_Days 변경 | 없음 | 하위 콤보 재구성 (RefreshPlanGroupByDivision, RefreshPlanDate, RefreshPlanID) |
+
+- CellClick 분기 컬럼 후보: CONFIRM (라벨 Action), DETAIL (라벨 Detail), LINK (라벨 Link), LINK_ADDRESS. 컬럼명 기준 후보이며 분기 원문 확인 필요
+
+### 2-2. 팝업 SCP0123_PlanIDCreatePopup
+
+| 액션 | AS-IS 경로 | API 후보 (SP) | 비고 |
+|---|---|---|---|
+| 팝업 열기 | Form_Load → InitControls | UP_FX_GetCommonDataList (LookupCommon) | 콤보 목록 |
+| 팝업 열기 | Form_Load → InitControls → GetInitInfo | SCP0123_GET_PLAN_ID_CREATE_INFO | 결과 Set_PlanID_Info 로 화면 채움 |
+| Create Plan | BtnCreatePlan_Click → SaveData | SCP0123_SAVE_PLAN_ID_CREATE | SCP_OPMZ_PLAN_M INSERT, 내부 SCP0123_SAVE_PLAN_CTRL_ACTV_RUN 실행 |
+| Close | BtnClose_Click | 없음 | |
+| 생산 기준 변경 | CboProdCd_SelectedIndexChanged | 없음 | 처리 내용 확인 필요 |
+| 선적 기준 변경 | CboShipCd_SelectedIndexChanged | 없음 | 처리 내용 확인 필요 |
+| No Frozen 체크 | ChkProdNoFrozen_CheckedChanged, ChkCellNoFrozen_CheckedChanged, ChkShipNoFrozen_CheckedChanged | 없음 | 종료일 입력 활성 변경 여부 확인 필요 |
+
+SCP0123_GET_PLAN_ID_CREATE_INFO 결과 컬럼 (Set_PlanID_Info 206~233줄):
+
+| 컬럼 | 줄 | 화면 대상 |
+|---|---:|---|
+| PROD_REF_SYS_DIVS_CD | 206 | 확인 필요 |
+| PROD_REF_SYS_PLAN_ID | 207 | 확인 필요 |
+| PMDU_PROD_FRZ_END_YYYYMMDD | 208 | 확인 필요 |
+| CELL_PROD_FRZ_END_YYYYMMDD | 209 | 확인 필요 |
+| SHIP_REF_SYS_DIVS_CD | 211 | 확인 필요 |
+| SHIP_REF_SYS_PLAN_ID | 212 | 확인 필요 |
+| SHIP_FRZ_END_YYYYMMDD | 213 | 확인 필요 |
+| OPMZ_PRAM_TP_CD | 215 | 확인 필요 |
+| OPMZ_PLAN_DESC | 216 | 확인 필요 |
+| PLAN_END_YYYYMMDD | 219 | 확인 필요 |
+| PROD_NO_FROZEN_YN | 223 | 확인 필요 |
+| CELL_NO_FROZEN_YN | 228 | 확인 필요 |
+| SHIP_NO_FROZEN_YN | 233 | 확인 필요 |
+
+## 3. Division 별 Grid 변형
+
+| 시트 | 컬럼 수 | division 차이 |
+|---|---:|---|
+| Plan Control | 22 | 14개 division 같음 |
+| Status | 7 | 14개 division 같음 |
+
+- 분기 코드 0건. 메타 1벌로 구성함
+
+## 4. 권한 (C/R/U/D)
+
+| 항목 | 사실 |
+|---|---|
+| TB_FX_GroupMenuAuth | SCP0123 행 3건. C/R/U/D 값 미추출, 확인 필요 |
+| TB_FX_MenuItemInfo | 1건 |
+| TB_FX_ProgramInfo | 1건 |
+| TB_FX_SearchCondition | 6건. 조회조건 저장 항목 확인 필요 |
+| 화면 이동 권한 | GoPage:816 이 UP_FX_GetGSCMAuthenticationMenuList 로 사용자 메뉴 권한 조회함 |
+| 사용자 그룹 | GetPlanGroupByUserID:327 이 FoxUserInfoContext.Current.NowGroupID 읽음 |
+| 저장 버튼 권한 | 저장 경로 2개 (Grid 셀 클릭 SaveData, 팝업 Create Plan). 버튼 권한 체크 코드 미추출, 확인 필요 |
+
+## 5. 미확정 사항
+
+| 번호 | 항목 |
+|---:|---|
+| 1 | SpdMain_CellClick 분기 조건과 4개 API 대응 |
+| 2 | 팝업을 여는 메인 폼 지점 |
+| 3 | timerStatus Interval, 시작, 중지 조건 |
+| 4 | Plan Date 조건 2개 (cboPlanDate, dpPlanDate_Days) 표시 전환 조건 |
+| 5 | GetPlanGroupByUserID (SCP0121_GET_SEARCH_INFO) 호출 여부 |
+| 6 | LookupCommon 마스터 코드 4건 값 |
+| 7 | SaveData 호출 5곳의 PersonalSettingPopup.SaveData 해석 여부 (이름 충돌) |
+| 8 | 팝업 라벨 미추출 컨트롤 13개 (props.csv 707줄 이후) |
+| 9 | Plan Control 라벨=컬럼명 7건 숨김 여부 |
+| 10 | 팝업 Form_Load 배선 2곳 (.ctor:70, 86) 생성자 구분 |
+| 11 | TB_FX_GroupMenuAuth 3건 권한 값 |
+
+
+# Fact Pack — SCP0123
+# SCP0123 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\Properties\Resources.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 72 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\Properties\Settings.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 31 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 1328 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 477 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 608 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.csproj | 1732 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData_Main > GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SP SCP0123_GET_PLAN_CONTROL |
+| event:this.btnCreatePlan.Click | BtnCreatePlan_Click > SaveData | 533 | SCP.SCP0123_SAVE_PLAN_ID_CREATE | MATCH | SP SCP0123_SAVE_PLAN_ID_CREATE |
+| event:this.Load | Form_Load > InitControls | 116 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > GetInitInfo | 276 | SCP.SCP0123_GET_PLAN_ID_CREATE_INFO | MATCH | SP SCP0123_GET_PLAN_ID_CREATE_INFO |
+| event:this.spdMain.CellClick | SpdMain_CellClick > GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SP SCP0123_GET_PLAN_CONTROL |
+| event:this.spdMain.CellClick | SpdMain_CellClick > FindData_Sub | 557 | SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | SP SCP0123_GET_PLAN_ENGINE_RUN |
+| event:this.spdMain.CellClick | SpdMain_CellClick > SaveData | 733 | SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN | MATCH | SP SCP0123_SAVE_PLAN_CTRL_ACTV_RUN |
+| event:this.spdMain.CellClick | SpdMain_CellClick > GoPage | 816 | MenuContainer.UP_FX_GetGSCMAuthenticationMenuList | MATCH | SP UP_FX_GetGSCMAuthenticationMenuList |
+| event:this.spdMain.CellDoubleClick | SpdMain_CellDoubleClick > FindData_Sub > GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SP SCP0123_GET_PLAN_CONTROL |
+| event:this.spdMain.CellDoubleClick | SpdMain_CellDoubleClick > FindData_Sub | 557 | SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | SP SCP0123_GET_PLAN_ENGINE_RUN |
+| event:this.spdMain.ComboSelChange | SpdMain_ComboSelChange > GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SP SCP0123_GET_PLAN_CONTROL |
+| event:timerStatus.Tick | CheckEngineStatus > FindData_Sub > GetDataSet_Main | 488 | SCP.SCP0123_GET_PLAN_CONTROL | MATCH | SP SCP0123_GET_PLAN_CONTROL |
+| event:timerStatus.Tick | CheckEngineStatus > FindData_Sub | 557 | SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | SP SCP0123_GET_PLAN_ENGINE_RUN |
+| unreached:(진입점 미연결) | <field:dtSysProdCd> | 44 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtSysShipCd> | 45 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtDivision_GM> | 59 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | GetPlanGroupByUserID | 338 | SCP.SCP0121_GET_SEARCH_INFO | MATCH | SP SCP0121_GET_SEARCH_INFO |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH | 4 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER, UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |
+| MenuContainer.UP_FX_GetGSCMAuthenticationMenuList | MATCH | 1 | SP UP_FX_GetGSCMAuthenticationMenuList | EXEC:UP_FX_GETGSCMAUTHENTICATIONMENULIST, SELECT:TB_FX_MENUITEMINFO, SELECT:TB_FX_USER, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_GROUPMENUAUTH, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:MENUCTE1, SELECT:TB_FX_PROGRAMINFO |  |
+| SCP.SCP0121_GET_SEARCH_INFO | MATCH | 1 | SP SCP0121_GET_SEARCH_INFO | EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN |  |
+| SCP.SCP0123_GET_PLAN_CONTROL | MATCH | 1 | SP SCP0123_GET_PLAN_CONTROL | EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL |  |
+| SCP.SCP0123_GET_PLAN_ENGINE_RUN | MATCH | 1 | SP SCP0123_GET_PLAN_ENGINE_RUN | EXEC:SCP0123_GET_PLAN_ENGINE_RUN, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPT_ENG_ENGINE_RUN_STATUS_DETAIL_SN |  |
+| SCP.SCP0123_GET_PLAN_ID_CREATE_INFO | MATCH | 1 | SP SCP0123_GET_PLAN_ID_CREATE_INFO | EXEC:SCP0123_GET_PLAN_ID_CREATE_INFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_PLAN, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, SELECT:SCM_DNM_FP_RELEASE_PROD_PLAN_C, SELECT:#DIVISION_INFO, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPMZ_PLAN_M, SELECT:SCM_ADM_LOOKUP_MASTER |  |
+| SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN | MATCH | 1 | SP SCP0123_SAVE_PLAN_CTRL_ACTV_RUN | EXEC:SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_SMALL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_ESS, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_A, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_FP_PROD_TARGET, EXEC:PR_SCP_OPT_ENG_INPUT_SHIPMENT_SNAPSHOT, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, INSERT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_M, INSERT:SCM_SYS_LOG_BATCH, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_PLAN_M, SELECT:SCP_OPT_ENG_SCP_PLAN_ID_M_SN, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPT_ENG_PHASES_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_SN, SELECT:SCP_OPT_ENG_RESOURCE_SN, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_INT_SN, UPDATE:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPT_ENG_MODEL_LIST_N_SN, MERGE:SCP_ANL_PRODUCTION_PLAN, INSERT:SCP_ANL_PRODUCTION_PLAN_H, UPDATE:SCP_ANL_PRODUCTION_PLAN_FIX, SELECT:SCP_ANL_PRODUCTION_PLAN_FIX, INSERT:SCP_ANL_PRODUCTION_PLAN_FIX_H, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_BOD_SN, SELECT:SCP_OPT_ENG_SCHEDULED_MOVE_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_ANL_SHIPMENT_PLAN_SEMI, SELECT:SCP_ANL_SHIPMENT_PLAN_SEMI, MERGE:SCP_ANL_SHIPMENT_PLAN_SEMI, INSERT:SCP_ANL_SHIPMENT_PLAN_SEMI_H, UPDATE:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, UPDATE:SCP_ANL_SHIPMENT_PLAN_FG, SELECT:SCP_ANL_SHIPMENT_PLAN_FG, MERGE:SCP_ANL_SHIPMENT_PLAN_FG, INSERT:SCP_ANL_SHIPMENT_PLAN_FG_H, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, UPDATE:SCP_XLS_PSI_GLOBAL, SELECT:SCP_XLS_PSI_GLOBAL, UPDATE:SCP_OPT_ENG_PLAN_MASTER_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_INT_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN |  |
+| SCP.SCP0123_SAVE_PLAN_ID_CREATE | MATCH | 1 | SP SCP0123_SAVE_PLAN_ID_CREATE | EXEC:SCP0123_SAVE_PLAN_ID_CREATE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:FN_ZERO_LPAD, SELECT:SCP_OPMZ_PLAN_M, INSERT:SCP_OPMZ_PLAN_M, EXEC:SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_SMALL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_ESS, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_A, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_FP_PROD_TARGET, EXEC:PR_SCP_OPT_ENG_INPUT_SHIPMENT_SNAPSHOT, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, INSERT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPT_ENG_SCP_PLAN_ID_M_SN, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPT_ENG_PHASES_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_SN, SELECT:SCP_OPT_ENG_RESOURCE_SN, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_INT_SN, UPDATE:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPT_ENG_MODEL_LIST_N_SN, MERGE:SCP_ANL_PRODUCTION_PLAN, INSERT:SCP_ANL_PRODUCTION_PLAN_H, UPDATE:SCP_ANL_PRODUCTION_PLAN_FIX, SELECT:SCP_ANL_PRODUCTION_PLAN_FIX, INSERT:SCP_ANL_PRODUCTION_PLAN_FIX_H, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_BOD_SN, SELECT:SCP_OPT_ENG_SCHEDULED_MOVE_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_ANL_SHIPMENT_PLAN_SEMI, SELECT:SCP_ANL_SHIPMENT_PLAN_SEMI, MERGE:SCP_ANL_SHIPMENT_PLAN_SEMI, INSERT:SCP_ANL_SHIPMENT_PLAN_SEMI_H, UPDATE:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, UPDATE:SCP_ANL_SHIPMENT_PLAN_FG, SELECT:SCP_ANL_SHIPMENT_PLAN_FG, MERGE:SCP_ANL_SHIPMENT_PLAN_FG, INSERT:SCP_ANL_SHIPMENT_PLAN_FG_H, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, UPDATE:SCP_XLS_PSI_GLOBAL, SELECT:SCP_XLS_PSI_GLOBAL, UPDATE:SCP_OPT_ENG_PLAN_MASTER_SN |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| GetPlanGroupByUserID | TheOne.Security.FoxUserInfoContext.Current | NowGroupID |
+| InitControls | drRow1 | CODE, NAME |
+| Set_PlanID_Info | this.dtPlanIDInfo.Rows[0] | PROD_REF_SYS_DIVS_CD, PROD_REF_SYS_PLAN_ID, PMDU_PROD_FRZ_END_YYYYMMDD, CELL_PROD_FRZ_END_YYYYMMDD, SHIP_REF_SYS_DIVS_CD, SHIP_REF_SYS_PLAN_ID, SHIP_FRZ_END_YYYYMMDD, OPMZ_PRAM_TP_CD, OPMZ_PLAN_DESC, PLAN_END_YYYYMMDD, PROD_NO_FROZEN_YN, CELL_NO_FROZEN_YN, SHIP_NO_FROZEN_YN |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | RefreshPlanGroupByDivision:211, RefreshPlanDate:220, RefreshPlanID:245, RefreshPlanID:246, RefreshPlanID:259, FindData_Main:379, FindData_Main:380, FindData_Main:393 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumnSCP | InitSpread:305 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SetSheetHeaderColumn | InitSpread:313 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SaveData | SpdMain_CellClick:1054, SpdMain_CellClick:1095, SpdMain_CellClick:1143, SpdMain_CellClick:1180, BtnCreatePlan_Click:430 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:134 |
+| this.spdMain | CellClick | SpdMain_CellClick | InitEvent:151 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:152 |
+| this.spdMain | ComboSelChange | SpdMain_ComboSelChange | InitEvent:153 |
+| this.spdMain | KeyPress | SpdMain_KeyPress | InitEvent:154 |
+| timerStatus | Tick | CheckEngineStatus | InitEvent:157 |
+| cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitControls:203 |
+| cboPlanGroup | SelectedIndexChanged | CboPlanGroup_SelectedIndexChanged | InitControls:204 |
+| cboPlanDate | SelectedIndexChanged | CboPlanDate_SelectedIndexChanged | InitControls:205 |
+| dpPlanDate_Days | ValueChanged | DpPlanDate_Days_ValueChanged | InitControls:206 |
+| this | Load | Form_Load | .ctor:70 |
+| this | Load | Form_Load | .ctor:86 |
+| this.btnClose | Click | BtnClose_Click | InitEvent:293 |
+| this.btnCreatePlan | Click | BtnCreatePlan_Click | InitEvent:294 |
+| this.cboProdCd | SelectedIndexChanged | CboProdCd_SelectedIndexChanged | InitEvent:296 |
+| this.cboShipCd | SelectedIndexChanged | CboShipCd_SelectedIndexChanged | InitEvent:297 |
+| this.chkProdNoFrozen | CheckedChanged | ChkProdNoFrozen_CheckedChanged | InitEvent:299 |
+| this.chkCellNoFrozen | CheckedChanged | ChkCellNoFrozen_CheckedChanged | InitEvent:300 |
+| this.chkShipNoFrozen | CheckedChanged | ChkShipNoFrozen_CheckedChanged | InitEvent:301 |
+
+## 6. 컨트롤 (97개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 25 | lciPlanDate, layoutControlItem1, layoutControlItem5, lciPlanDate_Days, layoutControlItem1, layoutControlItem2, layoutControlItem3, layoutControlItem4, layoutControlItem5, layoutControlItem8, layoutControlItem9, lciProdStart, lciProdEnd, lciCellStart, lciCellEnd … |
+| EmptySpaceItem | 13 | emptySpaceItem1, emptySpaceItem1, emptySpaceItem3, emptySpaceItem4, emptySpaceItem6, emptySpaceItem7, emptySpaceItem10, emptySpaceItem9, emptySpaceItem12, emptySpaceItem5, emptySpaceItem8, emptySpaceItem11, emptySpaceItem2 |
+| UsrConditionPanel | 8 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel2, usrConditionPanel3, usrConditionPanel4, usrConditionPanel5, usrConditionPanel6, usrConditionPanel7 |
+| UsrLayoutControl | 8 | usrLayoutControl1, usrLayoutControl1, usrLayoutControl2, usrLayoutControl3, usrLayoutControl4, usrLayoutControl5, usrLayoutControl6, usrLayoutControl7 |
+| LayoutControlGroup | 8 | layoutControlGroup1, layoutControlGroup1, layoutControlGroup2, layoutControlGroup3, layoutControlGroup4, layoutControlGroup5, layoutControlGroup6, layoutControlGroup7 |
+| UsrCombo | 7 | cboPlanDate, cboDivision, cboProdCd, cboProdPlanID, cboShipPlanID, cboShipCd, cboParameter |
+| UsrTextBox | 7 | txtFcstVersion, txtPlanGroup, txtHorizonStart, txtCellStart, txtProdStart, txtShipStart, txtDesc |
+| UsrDatePicker | 5 | dpPlanDate_Days, dpCellEnd, dpProdEnd, dpShipEnd, dpHorizonEnd |
+| SimpleLabelItem | 3 | simpleLabelItem1, simpleLabelItem2, simpleLabelItem3 |
+| UsrCheckBox | 3 | chkCellNoFrozen, chkProdNoFrozen, chkShipNoFrozen |
+| FpSpread | 2 | spdMain, spdSub |
+| SheetView | 2 | spdMain_Sheet1, spdSub_Sheet1 |
+| UsrButton | 2 | btnClose, btnCreatePlan |
+| SplitContainer | 1 | splitContainer1 |
+| UsrComboBox | 1 | cboPlanGroup |
+| ImageList | 1 | imageList1 |
+| Timer | 1 | timerStatus |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 123 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 29 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_GroupMenuAuth | 3 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 6 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0123 | Plan Control | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0123 | Status | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 | 7/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Plan Control, Status
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumnSCP@InitSpread:305, SetSheetHeaderColumn@InitSpread:313
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitializeComponent |  | 120 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 121 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 122 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 123 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 384 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 385 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 386 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 387 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plan Control | META+코드연결 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 |
+| Status | META+코드연결 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (11 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","<field:dtDivision_GM>","59","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","GetPlanGroupByUserID","338","ctor","fox","SCP.SCP0121_GET_SEARCH_INFO","SCP.SCP0121_GET_SEARCH_INFO","MATCH","SP SCP0121_GET_SEARCH_INFO","EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","GetDataSet_Main","488","ctor","fox","SCP.SCP0123_GET_PLAN_CONTROL","SCP.SCP0123_GET_PLAN_CONTROL","MATCH","SP SCP0123_GET_PLAN_CONTROL","EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","FindData_Sub","557","ctor","fox","SCP.SCP0123_GET_PLAN_ENGINE_RUN","SCP.SCP0123_GET_PLAN_ENGINE_RUN","MATCH","SP SCP0123_GET_PLAN_ENGINE_RUN","EXEC:SCP0123_GET_PLAN_ENGINE_RUN, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPT_ENG_ENGINE_RUN_STATUS_DETAIL_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","SaveData","733","ctor","fox","SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN","SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN","MATCH","SP SCP0123_SAVE_PLAN_CTRL_ACTV_RUN","EXEC:SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_SMALL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_ESS, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_A, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_FP_PROD_TARGET, EXEC:PR_SCP_OPT_ENG_INPUT_SHIPMENT_SNAPSHOT, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, INSERT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_M, INSERT:SCM_SYS_LOG_BATCH, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_PLAN_M, SELECT:SCP_OPT_ENG_SCP_PLAN_ID_M_SN, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPT_ENG_PHASES_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_SN, SELECT:SCP_OPT_ENG_RESOURCE_SN, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_INT_SN, UPDATE:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPT_ENG_MODEL_LIST_N_SN, MERGE:SCP_ANL_PRODUCTION_PLAN, INSERT:SCP_ANL_PRODUCTION_PLAN_H, UPDATE:SCP_ANL_PRODUCTION_PLAN_FIX, SELECT:SCP_ANL_PRODUCTION_PLAN_FIX, INSERT:SCP_ANL_PRODUCTION_PLAN_FIX_H, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_BOD_SN, SELECT:SCP_OPT_ENG_SCHEDULED_MOVE_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_ANL_SHIPMENT_PLAN_SEMI, SELECT:SCP_ANL_SHIPMENT_PLAN_SEMI, MERGE:SCP_ANL_SHIPMENT_PLAN_SEMI, INSERT:SCP_ANL_SHIPMENT_PLAN_SEMI_H, UPDATE:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, UPDATE:SCP_ANL_SHIPMENT_PLAN_FG, SELECT:SCP_ANL_SHIPMENT_PLAN_FG, MERGE:SCP_ANL_SHIPMENT_PLAN_FG, INSERT:SCP_ANL_SHIPMENT_PLAN_FG_H, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, UPDATE:SCP_XLS_PSI_GLOBAL, SELECT:SCP_XLS_PSI_GLOBAL, UPDATE:SCP_OPT_ENG_PLAN_MASTER_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_INT_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","GoPage","816","ctor","fox","MenuContainer.UP_FX_GetGSCMAuthenticationMenuList","MenuContainer.UP_FX_GetGSCMAuthenticationMenuList","MATCH","SP UP_FX_GetGSCMAuthenticationMenuList","EXEC:UP_FX_GETGSCMAUTHENTICATIONMENULIST, SELECT:TB_FX_MENUITEMINFO, SELECT:TB_FX_USER, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_GROUPMENUAUTH, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:MENUCTE1, SELECT:TB_FX_PROGRAMINFO","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","<field:dtSysProdCd>","44","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","<field:dtSysShipCd>","45","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitControls","116","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","GetInitInfo","276","ctor","fox","SCP.SCP0123_GET_PLAN_ID_CREATE_INFO","SCP.SCP0123_GET_PLAN_ID_CREATE_INFO","MATCH","SP SCP0123_GET_PLAN_ID_CREATE_INFO","EXEC:SCP0123_GET_PLAN_ID_CREATE_INFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_PLAN, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, SELECT:SCM_DNM_FP_RELEASE_PROD_PLAN_C, SELECT:#DIVISION_INFO, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPMZ_PLAN_M, SELECT:SCM_ADM_LOOKUP_MASTER","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","SaveData","533","ctor","fox","SCP.SCP0123_SAVE_PLAN_ID_CREATE","SCP.SCP0123_SAVE_PLAN_ID_CREATE","MATCH","SP SCP0123_SAVE_PLAN_ID_CREATE","EXEC:SCP0123_SAVE_PLAN_ID_CREATE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:FN_ZERO_LPAD, SELECT:SCP_OPMZ_PLAN_M, INSERT:SCP_OPMZ_PLAN_M, EXEC:SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_SMALL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_ESS, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_A, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_FP_PROD_TARGET, EXEC:PR_SCP_OPT_ENG_INPUT_SHIPMENT_SNAPSHOT, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, INSERT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPT_ENG_SCP_PLAN_ID_M_SN, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPT_ENG_PHASES_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_SN, SELECT:SCP_OPT_ENG_RESOURCE_SN, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_INT_SN, UPDATE:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPT_ENG_MODEL_LIST_N_SN, MERGE:SCP_ANL_PRODUCTION_PLAN, INSERT:SCP_ANL_PRODUCTION_PLAN_H, UPDATE:SCP_ANL_PRODUCTION_PLAN_FIX, SELECT:SCP_ANL_PRODUCTION_PLAN_FIX, INSERT:SCP_ANL_PRODUCTION_PLAN_FIX_H, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_BOD_SN, SELECT:SCP_OPT_ENG_SCHEDULED_MOVE_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_ANL_SHIPMENT_PLAN_SEMI, SELECT:SCP_ANL_SHIPMENT_PLAN_SEMI, MERGE:SCP_ANL_SHIPMENT_PLAN_SEMI, INSERT:SCP_ANL_SHIPMENT_PLAN_SEMI_H, UPDATE:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, UPDATE:SCP_ANL_SHIPMENT_PLAN_FG, SELECT:SCP_ANL_SHIPMENT_PLAN_FG, MERGE:SCP_ANL_SHIPMENT_PLAN_FG, INSERT:SCP_ANL_SHIPMENT_PLAN_FG_H, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, UPDATE:SCP_XLS_PSI_GLOBAL, SELECT:SCP_XLS_PSI_GLOBAL, UPDATE:SCP_OPT_ENG_PLAN_MASTER_SN","",""
+```
+
+### FILE flow.csv (17 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.CellClick","SpdMain_CellClick > GetDataSet_Main","GetDataSet_Main","488","SCP.SCP0123_GET_PLAN_CONTROL","MATCH","SP SCP0123_GET_PLAN_CONTROL","EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.CellClick","SpdMain_CellClick > SaveData","SaveData","733","SCP.SCP0123_SAVE_PLAN_CTRL_ACTV_RUN","MATCH","SP SCP0123_SAVE_PLAN_CTRL_ACTV_RUN","EXEC:SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_SMALL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_ESS, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_A, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_FP_PROD_TARGET, EXEC:PR_SCP_OPT_ENG_INPUT_SHIPMENT_SNAPSHOT, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, INSERT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_M, INSERT:SCM_SYS_LOG_BATCH, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_PLAN_M, SELECT:SCP_OPT_ENG_SCP_PLAN_ID_M_SN, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPT_ENG_PHASES_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_SN, SELECT:SCP_OPT_ENG_RESOURCE_SN, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_INT_SN, UPDATE:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPT_ENG_MODEL_LIST_N_SN, MERGE:SCP_ANL_PRODUCTION_PLAN, INSERT:SCP_ANL_PRODUCTION_PLAN_H, UPDATE:SCP_ANL_PRODUCTION_PLAN_FIX, SELECT:SCP_ANL_PRODUCTION_PLAN_FIX, INSERT:SCP_ANL_PRODUCTION_PLAN_FIX_H, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_BOD_SN, SELECT:SCP_OPT_ENG_SCHEDULED_MOVE_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_ANL_SHIPMENT_PLAN_SEMI, SELECT:SCP_ANL_SHIPMENT_PLAN_SEMI, MERGE:SCP_ANL_SHIPMENT_PLAN_SEMI, INSERT:SCP_ANL_SHIPMENT_PLAN_SEMI_H, UPDATE:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, UPDATE:SCP_ANL_SHIPMENT_PLAN_FG, SELECT:SCP_ANL_SHIPMENT_PLAN_FG, MERGE:SCP_ANL_SHIPMENT_PLAN_FG, INSERT:SCP_ANL_SHIPMENT_PLAN_FG_H, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, UPDATE:SCP_XLS_PSI_GLOBAL, SELECT:SCP_XLS_PSI_GLOBAL, UPDATE:SCP_OPT_ENG_PLAN_MASTER_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_INT_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_DEMAND_DELIVERY_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.CellClick","SpdMain_CellClick > GoPage","GoPage","816","MenuContainer.UP_FX_GetGSCMAuthenticationMenuList","MATCH","SP UP_FX_GetGSCMAuthenticationMenuList","EXEC:UP_FX_GETGSCMAUTHENTICATIONMENULIST, SELECT:TB_FX_MENUITEMINFO, SELECT:TB_FX_USER, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_GROUPMENUAUTH, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:MENUCTE1, SELECT:TB_FX_PROGRAMINFO"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.CellClick","SpdMain_CellClick > FindData_Sub","FindData_Sub","557","SCP.SCP0123_GET_PLAN_ENGINE_RUN","MATCH","SP SCP0123_GET_PLAN_ENGINE_RUN","EXEC:SCP0123_GET_PLAN_ENGINE_RUN, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPT_ENG_ENGINE_RUN_STATUS_DETAIL_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.CellDoubleClick","SpdMain_CellDoubleClick > FindData_Sub","FindData_Sub","557","SCP.SCP0123_GET_PLAN_ENGINE_RUN","MATCH","SP SCP0123_GET_PLAN_ENGINE_RUN","EXEC:SCP0123_GET_PLAN_ENGINE_RUN, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPT_ENG_ENGINE_RUN_STATUS_DETAIL_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.CellDoubleClick","SpdMain_CellDoubleClick > FindData_Sub > GetDataSet_Main","GetDataSet_Main","488","SCP.SCP0123_GET_PLAN_CONTROL","MATCH","SP SCP0123_GET_PLAN_CONTROL","EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","this.spdMain.ComboSelChange","SpdMain_ComboSelChange > GetDataSet_Main","GetDataSet_Main","488","SCP.SCP0123_GET_PLAN_CONTROL","MATCH","SP SCP0123_GET_PLAN_CONTROL","EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","timerStatus.Tick","CheckEngineStatus > FindData_Sub","FindData_Sub","557","SCP.SCP0123_GET_PLAN_ENGINE_RUN","MATCH","SP SCP0123_GET_PLAN_ENGINE_RUN","EXEC:SCP0123_GET_PLAN_ENGINE_RUN, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPT_ENG_ENGINE_RUN_STATUS_DETAIL_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","event","timerStatus.Tick","CheckEngineStatus > FindData_Sub > GetDataSet_Main","GetDataSet_Main","488","SCP.SCP0123_GET_PLAN_CONTROL","MATCH","SP SCP0123_GET_PLAN_CONTROL","EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","button","FindButton","FindButton > FindData_Main > GetDataSet_Main","GetDataSet_Main","488","SCP.SCP0123_GET_PLAN_CONTROL","MATCH","SP SCP0123_GET_PLAN_CONTROL","EXEC:SCP0123_GET_PLAN_CONTROL, INSERT:#TEMP_PLAN_CONTROL, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:OPMZ_PROCESS, SELECT:OPMZ_ACTIVITY, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, SELECT:OPMZ_ACTIVITY_RUN_STATUS, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_PLAN_CONTROL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","unreached","(진입점 미연결)","GetPlanGroupByUserID","GetPlanGroupByUserID","338","SCP.SCP0121_GET_SEARCH_INFO","MATCH","SP SCP0121_GET_SEARCH_INFO","EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","unreached","(진입점 미연결)","<field:dtDivision_GM>","<field:dtDivision_GM>","59","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","event","this.Load","Form_Load > InitControls","InitControls","116","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","event","this.Load","Form_Load > InitControls > GetInitInfo","GetInitInfo","276","SCP.SCP0123_GET_PLAN_ID_CREATE_INFO","MATCH","SP SCP0123_GET_PLAN_ID_CREATE_INFO","EXEC:SCP0123_GET_PLAN_ID_CREATE_INFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_PLAN, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, SELECT:SCM_DNM_FP_RELEASE_PROD_PLAN_C, SELECT:#DIVISION_INFO, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPMZ_PLAN_M, SELECT:SCM_ADM_LOOKUP_MASTER"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","event","this.btnCreatePlan.Click","BtnCreatePlan_Click > SaveData","SaveData","533","SCP.SCP0123_SAVE_PLAN_ID_CREATE","MATCH","SP SCP0123_SAVE_PLAN_ID_CREATE","EXEC:SCP0123_SAVE_PLAN_ID_CREATE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:FN_ZERO_LPAD, SELECT:SCP_OPMZ_PLAN_M, INSERT:SCP_OPMZ_PLAN_M, EXEC:SCP0123_SAVE_PLAN_CTRL_ACTV_RUN, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_SMALL, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_ESS, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_A, EXEC:PR_SCP_OPT_ENG_OUTPUT_TRANS_ANL_GM_EE, EXEC:PR_SCP_OPT_ENG_OUTPUT_FP_PROD_TARGET, EXEC:PR_SCP_OPT_ENG_INPUT_SHIPMENT_SNAPSHOT, SELECT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, INSERT:SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M, UPDATE:SCP_OPMZ_PLAN_CTRL_ACTV_M, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPT_ENG_SCP_PLAN_ID_M_SN, SELECT:SCP_PLAN_VERSION_V, SELECT:SCP_OPT_ENG_PHASES_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_SN, SELECT:SCP_OPT_ENG_RESOURCE_SN, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCP_OPT_ENG_OUT_ORDER_PRODUCTION_INT_SN, SELECT:SCP_OPT_ENG_OUT_DEMAND_ASSIGN_PEGGING_INT_SN, UPDATE:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPT_ENG_MODEL_LIST_N_SN, MERGE:SCP_ANL_PRODUCTION_PLAN, INSERT:SCP_ANL_PRODUCTION_PLAN_H, UPDATE:SCP_ANL_PRODUCTION_PLAN_FIX, SELECT:SCP_ANL_PRODUCTION_PLAN_FIX, INSERT:SCP_ANL_PRODUCTION_PLAN_FIX_H, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_SN, SELECT:SCP_OPT_ENG_BOD_SN, SELECT:SCP_OPT_ENG_SCHEDULED_MOVE_SN, SELECT:SCP_OPT_ENG_OUT_ORDER_SHIPPING_INT_SN, UPDATE:SCP_ANL_SHIPMENT_PLAN_SEMI, SELECT:SCP_ANL_SHIPMENT_PLAN_SEMI, MERGE:SCP_ANL_SHIPMENT_PLAN_SEMI, INSERT:SCP_ANL_SHIPMENT_PLAN_SEMI_H, UPDATE:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, UPDATE:SCP_ANL_SHIPMENT_PLAN_FG, SELECT:SCP_ANL_SHIPMENT_PLAN_FG, MERGE:SCP_ANL_SHIPMENT_PLAN_FG, INSERT:SCP_ANL_SHIPMENT_PLAN_FG_H, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, UPDATE:SCP_XLS_PSI_GLOBAL, SELECT:SCP_XLS_PSI_GLOBAL, UPDATE:SCP_OPT_ENG_PLAN_MASTER_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","unreached","(진입점 미연결)","<field:dtSysProdCd>","<field:dtSysProdCd>","44","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","unreached","(진입점 미연결)","<field:dtSysShipCd>","<field:dtSysShipCd>","45","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+```
+
+### FILE events.csv (19 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl",".ctor","134","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitEvent","151","this.spdMain","CellClick","SpdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitEvent","152","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitEvent","153","this.spdMain","ComboSelChange","SpdMain_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitEvent","154","this.spdMain","KeyPress","SpdMain_KeyPress","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitEvent","157","timerStatus","Tick","CheckEngineStatus","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitControls","203","cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitControls","204","cboPlanGroup","SelectedIndexChanged","CboPlanGroup_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitControls","205","cboPlanDate","SelectedIndexChanged","CboPlanDate_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitControls","206","dpPlanDate_Days","ValueChanged","DpPlanDate_Days_ValueChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup",".ctor","70","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup",".ctor","86","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","293","this.btnClose","Click","BtnClose_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","294","this.btnCreatePlan","Click","BtnCreatePlan_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","296","this.cboProdCd","SelectedIndexChanged","CboProdCd_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","297","this.cboShipCd","SelectedIndexChanged","CboShipCd_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","299","this.chkProdNoFrozen","CheckedChanged","ChkProdNoFrozen_CheckedChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","300","this.chkCellNoFrozen","CheckedChanged","ChkCellNoFrozen_CheckedChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitEvent","301","this.chkShipNoFrozen","CheckedChanged","ChkShipNoFrozen_CheckedChanged","+="
+```
+
+### FILE controls.csv (97 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","splitContainer1","System.Windows.Forms.SplitContainer","this","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","spdMain","FarPoint.Win.Spread.FpSpread","splitContainer1.Panel1","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","splitContainer1.Panel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","dpPlanDate_Days","GSCM.Windows.Forms.Controls.UsrDatePicker","usrLayoutControl1","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","cboPlanDate","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl1","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl1","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","cboPlanGroup","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl1","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","lciPlanDate","DevExpress.XtraLayout.LayoutControlItem","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","layoutControlItem5","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","lciPlanDate_Days","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","spdSub","FarPoint.Win.Spread.FpSpread","splitContainer1.Panel2","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","spdSub_Sheet1","FarPoint.Win.Spread.SheetView","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","imageList1","System.Windows.Forms.ImageList","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","timerStatus","System.Windows.Forms.Timer","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","btnClose","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl1","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","btnCreatePlan","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","simpleLabelItem1","DevExpress.XtraLayout.SimpleLabelItem","","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel2","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtFcstVersion","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtPlanGroup","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtHorizonStart","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem5","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem4","DevExpress.XtraLayout.EmptySpaceItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel3","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl3","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel3","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup3","DevExpress.XtraLayout.LayoutControlGroup","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","simpleLabelItem2","DevExpress.XtraLayout.SimpleLabelItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel4","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl4","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel4","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","chkCellNoFrozen","GSCM.Windows.Forms.Controls.UsrCheckBox","usrLayoutControl4","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","chkProdNoFrozen","GSCM.Windows.Forms.Controls.UsrCheckBox","usrLayoutControl4","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","dpCellEnd","GSCM.Windows.Forms.Controls.UsrDatePicker","usrLayoutControl4","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtCellStart","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl4","62"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","dpProdEnd","GSCM.Windows.Forms.Controls.UsrDatePicker","usrLayoutControl4","63"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtProdStart","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl4","64"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","cboProdCd","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl4","65"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","cboProdPlanID","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl4","66"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup4","DevExpress.XtraLayout.LayoutControlGroup","","67"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem8","DevExpress.XtraLayout.LayoutControlItem","","68"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","69"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","70"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","lciProdStart","DevExpress.XtraLayout.LayoutControlItem","","71"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem7","DevExpress.XtraLayout.EmptySpaceItem","","72"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","lciProdEnd","DevExpress.XtraLayout.LayoutControlItem","","73"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem10","DevExpress.XtraLayout.EmptySpaceItem","","74"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","lciCellStart","DevExpress.XtraLayout.LayoutControlItem","","75"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","lciCellEnd","DevExpress.XtraLayout.LayoutControlItem","","76"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem9","DevExpress.XtraLayout.EmptySpaceItem","","77"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem12","DevExpress.XtraLayout.EmptySpaceItem","","78"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem15","DevExpress.XtraLayout.LayoutControlItem","","79"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","lciCellNoFroaen","DevExpress.XtraLayout.LayoutControlItem","","80"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel5","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","81"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl5","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel5","82"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup5","DevExpress.XtraLayout.LayoutControlGroup","","83"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","simpleLabelItem3","DevExpress.XtraLayout.SimpleLabelItem","","84"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel6","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","85"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl6","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel6","86"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","chkShipNoFrozen","GSCM.Windows.Forms.Controls.UsrCheckBox","usrLayoutControl6","87"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","dpShipEnd","GSCM.Windows.Forms.Controls.UsrDatePicker","usrLayoutControl6","88"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtShipStart","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl6","89"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","cboShipPlanID","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl6","90"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","cboShipCd","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl6","91"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup6","DevExpress.XtraLayout.LayoutControlGroup","","92"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem12","DevExpress.XtraLayout.LayoutControlItem","","93"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem5","DevExpress.XtraLayout.EmptySpaceItem","","94"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem14","DevExpress.XtraLayout.LayoutControlItem","","95"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem13","DevExpress.XtraLayout.LayoutControlItem","","96"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem8","DevExpress.XtraLayout.EmptySpaceItem","","97"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem10","DevExpress.XtraLayout.LayoutControlItem","","98"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem11","DevExpress.XtraLayout.EmptySpaceItem","","99"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem11","DevExpress.XtraLayout.LayoutControlItem","","100"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrConditionPanel7","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","101"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","usrLayoutControl7","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel7","102"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","txtDesc","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl7","103"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","cboParameter","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl7","104"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlGroup7","DevExpress.XtraLayout.LayoutControlGroup","","105"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem16","DevExpress.XtraLayout.LayoutControlItem","","106"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem17","DevExpress.XtraLayout.LayoutControlItem","","107"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","108"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","dpHorizonEnd","GSCM.Windows.Forms.Controls.UsrDatePicker","usrLayoutControl2","109"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","layoutControlItem18","DevExpress.XtraLayout.LayoutControlItem","","110"
+```
+
+### FILE props.csv (246 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","77","splitContainer1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","81","splitContainer1","Orientation","System.Windows.Forms.Orientation.Horizontal"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","91","splitContainer1","Size","new System.Drawing.Size(1192, 649)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","92","splitContainer1","SplitterDistance","380"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","98","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","103","spdMain","Size","new System.Drawing.Size(1192, 341)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","149","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","152","usrConditionPanel1","Size","new System.Drawing.Size(1192, 39)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","154","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","163","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","167","usrLayoutControl1","Size","new System.Drawing.Size(1192, 39)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","169","usrLayoutControl1","Text","""usrLayoutControl1"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","201","dpPlanDate_Days","Size","new System.Drawing.Size(91, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","236","cboPlanDate","Size","new System.Drawing.Size(163, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","273","cboDivision","Size","new System.Drawing.Size(175, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","285","cboPlanGroup","Size","new System.Drawing.Size(163, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","300","layoutControlGroup1","Size","new System.Drawing.Size(1192, 45)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","308","emptySpaceItem1","Size","new System.Drawing.Size(344, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","313","lciPlanDate","Control","this.cboPlanDate"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","316","lciPlanDate","Size","new System.Drawing.Size(224, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","317","lciPlanDate","Text","""Plan Date"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","324","layoutControlItem1","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","327","layoutControlItem1","Size","new System.Drawing.Size(223, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","328","layoutControlItem1","Text","""Division"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","335","layoutControlItem5","Control","this.cboPlanGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","340","layoutControlItem5","Size","new System.Drawing.Size(231, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","342","layoutControlItem5","Text","""Plan Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","349","lciPlanDate_Days","Control","this.dpPlanDate_Days"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","354","lciPlanDate_Days","Size","new System.Drawing.Size(150, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","356","lciPlanDate_Days","Text","""Plan Date"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","362","spdSub","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","367","spdSub","Size","new System.Drawing.Size(1192, 265)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","423","this","Text","""SCP0123_PlanControl"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","RefreshPlanDate","230","dpPlanDate_Days","Text","DateTime.Now.ToShortDateString()"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","182","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","186","usrConditionPanel1","Size","new System.Drawing.Size(825, 40)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","188","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","195","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","200","usrLayoutControl1","Size","new System.Drawing.Size(825, 40)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","202","usrLayoutControl1","Text","""usrLayoutControl1"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","234","btnClose","Size","new System.Drawing.Size(107, 34)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","237","btnClose","Text","""Close"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","271","btnCreatePlan","Size","new System.Drawing.Size(107, 34)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","274","btnCreatePlan","Text","""Create Plan"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","291","layoutControlGroup1","Size","new System.Drawing.Size(825, 62)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","302","simpleLabelItem1","Size","new System.Drawing.Size(199, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","304","simpleLabelItem1","Text","""Plan Info."""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","313","emptySpaceItem1","Size","new System.Drawing.Size(374, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","319","layoutControlItem1","Control","this.btnCreatePlan"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","322","layoutControlItem1","Size","new System.Drawing.Size(111, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","328","layoutControlItem2","Control","this.btnClose"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","332","layoutControlItem2","Size","new System.Drawing.Size(111, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","340","usrConditionPanel2","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","344","usrConditionPanel2","Size","new System.Drawing.Size(825, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","346","usrConditionPanel2","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","355","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","360","usrLayoutControl2","Size","new System.Drawing.Size(825, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","362","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","394","txtFcstVersion","Size","new System.Drawing.Size(275, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","428","txtPlanGroup","Size","new System.Drawing.Size(275, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","462","txtHorizonStart","Size","new System.Drawing.Size(108, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","480","layoutControlGroup2","Size","new System.Drawing.Size(825, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","485","layoutControlItem3","Control","this.txtHorizonStart"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","488","layoutControlItem3","Size","new System.Drawing.Size(189, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","489","layoutControlItem3","Text","""Plan Horizon"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","494","layoutControlItem4","Control","this.txtPlanGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","497","layoutControlItem4","Size","new System.Drawing.Size(356, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","498","layoutControlItem4","Text","""Plan Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","503","layoutControlItem5","Control","this.txtFcstVersion"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","506","layoutControlItem5","Size","new System.Drawing.Size(356, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","507","layoutControlItem5","Text","""FCST Version"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","515","emptySpaceItem3","Size","new System.Drawing.Size(449, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","523","emptySpaceItem4","Size","new System.Drawing.Size(79, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","529","usrConditionPanel3","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","533","usrConditionPanel3","Size","new System.Drawing.Size(825, 30)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","535","usrConditionPanel3","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","540","usrLayoutControl3","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","545","usrLayoutControl3","Size","new System.Drawing.Size(825, 30)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","547","usrLayoutControl3","Text","""usrLayoutControl3"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","559","layoutControlGroup3","Size","new System.Drawing.Size(825, 30)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","569","simpleLabelItem2","Size","new System.Drawing.Size(795, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","570","simpleLabelItem2","Text","""Prod. Frozen"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","576","usrConditionPanel4","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","580","usrConditionPanel4","Size","new System.Drawing.Size(825, 109)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","582","usrConditionPanel4","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","595","usrLayoutControl4","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","601","usrLayoutControl4","Size","new System.Drawing.Size(825, 109)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","603","usrLayoutControl4","Text","""usrLayoutControl4"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","635","chkCellNoFrozen","Size","new System.Drawing.Size(144, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","638","chkCellNoFrozen","Text","""No Frozen"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","671","chkProdNoFrozen","Size","new System.Drawing.Size(144, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","674","chkProdNoFrozen","Text","""No Frozen"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Designer.cs","SCP0123_PlanIDCreatePopup","InitializeComponent","707","dpCellEnd","Size","new System.Drawing.Size(146, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.Des
+… (truncated, 31510 chars more — 전체는 Fact Pack CSV 참조)
+```
+
+### FILE grid_effective.csv (29 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Plan Control","META+코드연결","ACTION_NAME","ACTION_NAME","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","CONFIRM","Action","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","CONFIRM_YN","CONFIRM_YN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","DETAIL","Detail","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","DIVISION_ID","Div.","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","LAST_UPDATE_DATE","Update Time","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","LAST_UPDATED_BY","Update User","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","LINK","Link","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","LINK_ADDRESS","LINK_ADDRESS","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_ACTV_CD","Activity Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_ACTV_NAME","Activity Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_ACTV_RUN_STAT_CD","OPMZ_ACTV_RUN_STAT_CD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_ACTV_RUN_STAT_NAME","OPMZ_ACTV_RUN_STAT_NAME","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_ACTV_SEQ","Seq.","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_PLAN_GR_ID","Plan Group ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_PLAN_GR_NAME","Plan Gr.","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_PLAN_ID","Plan ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_PLAN_ID_INDP_YN","OPMZ_PLAN_ID_INDP_YN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_PRS_CD","Process CD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPMZ_TGT_DIVS_CD","Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","OPTION_YN","OPTION_YN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Control","META+코드연결","PLAN_START_YYYYMMDD","Plan Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","DETAILS","Details","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","END_DATE","End Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","PLAN_ID","Plan ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","PROGRESS_CODE","Step","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","PROGRESS_TEXT","Progress","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","START_DATE","Start Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Status","META+코드연결","STATUS","Status","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+```
+
+### FILE grid_code.csv (19 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","282","Plan Control","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Plan Control ¦ Plan Control ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","283","Plan Control","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","286","Status","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Status ¦ Status ¦ 1 ¦ 1 ¦ 30","","","spdSub ¦ SpdSheet.shtSub ¦ SpdSheet.shtSub ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","287","Status","SHEET","GetSheetInfo","HARDCODED","","","","{?spdSub.Name} ¦ Status","","","spdSub.Name ¦ SpdSheet.shtSub"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","288","Status","SHEET","ChangeSheet","HARDCODED","","","","Status","","","SpdSheet.shtSub"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","291","Status","SHEET","ChangeSheet","HARDCODED","","","","Status","","","SpdSheet.shtSub"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","CreateSpread","295","Status","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitSpread","302","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","if(spreadInfo.SheetName == ""Plan Control"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitSpread","305","","META_BUILD","SetSheetHeaderColumnSCP","EXPR","","","","{p:spreadInfo} ¦ 1 ¦ {?false} ¦ ","siObj,iColumnHeaderRowCount,chkAll,datePreColumnName","if(spreadInfo.SheetName == ""Plan Control"")","spreadInfo ¦ 1 ¦ false ¦ """""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitSpread","311","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","if(spreadInfo.SheetName == ""Status"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","InitSpread","313","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1","siObj,iColumnHeaderRowCount","if(spreadInfo.SheetName == ""Status"")","spreadInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","120","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","121","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","122","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","123","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","384","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","385","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","386","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.Designer.cs","SCP0123_PlanControl","InitializeComponent","387","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (16 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanControl.cs","SCP0123_PlanControl","GetPlanGroupByUserID","327","TheOne.Security.FoxUserInfoContext.Current","NowGroupID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitControls","144","drRow1","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","InitControls","145","drRow1","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","206","this.dtPlanIDInfo.Rows[0]","PROD_REF_SYS_DIVS_CD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","207","this.dtPlanIDInfo.Rows[0]","PROD_REF_SYS_PLAN_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","208","this.dtPlanIDInfo.Rows[0]","PMDU_PROD_FRZ_END_YYYYMMDD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","209","this.dtPlanIDInfo.Rows[0]","CELL_PROD_FRZ_END_YYYYMMDD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","211","this.dtPlanIDInfo.Rows[0]","SHIP_REF_SYS_DIVS_CD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","212","this.dtPlanIDInfo.Rows[0]","SHIP_REF_SYS_PLAN_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","213","this.dtPlanIDInfo.Rows[0]","SHIP_FRZ_END_YYYYMMDD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","215","this.dtPlanIDInfo.Rows[0]","OPMZ_PRAM_TP_CD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","216","this.dtPlanIDInfo.Rows[0]","OPMZ_PLAN_DESC","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","219","this.dtPlanIDInfo.Rows[0]","PLAN_END_YYYYMMDD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","223","this.dtPlanIDInfo.Rows[0]","PROD_NO_FROZEN_YN","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","228","this.dtPlanIDInfo.Rows[0]","CELL_NO_FROZEN_YN","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0123_PlanControl\SCP0123_PlanIDCreatePopup.cs","SCP0123_PlanIDCreatePopup","Set_PlanID_Info","233","this.dtPlanIDInfo.Rows[0]","SHIP_NO_FROZEN_YN","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

@@ -111,7 +111,9 @@ def split_ids(v):
 
 
 def project(project_dir, spec_dir=None, out_dir=None, test_confirm=False):
-    spec_dir = spec_dir or os.path.join(project_dir, 'Doc', 'spec')
+    if not spec_dir:  # --spec 없으면 paths.specLedger, 없으면 <doc>/spec(개선안 20261213105925_SELF, spec_build 와 같은 식)
+        import spec_build  # noqa: E402  같은 gen 폴더
+        spec_dir = spec_build.ledger_dir_of(project_dir)
     out_dir = out_dir or os.path.join(spec_dir, 'screens')
     heads = load_factpack_headers()
     led = {f: read_csv(os.path.join(spec_dir, f)) for f in LEDGER_FILES}

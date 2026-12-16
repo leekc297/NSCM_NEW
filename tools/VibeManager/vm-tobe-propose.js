@@ -77,12 +77,17 @@ const PACK_STACKS = [
 ];
 
 const KEYS = ['fe', 'grid', 'be', 'db', 'logic', 'dataAccess', 'feTemplate'];
+// 프로젝트 후보 팩 확인 축. tools/packs/tobe-<축>/<값> 폴더(opts.packRoot 로 바꿀 수 있음)
+const PACK_AXES = ['fe', 'grid', 'be', 'db'];
+const PACK_ROOT = path.join(__dirname, '..', 'packs');
 const SRC_ORDER = { pack: 0, project: 1, variant: 2, ai: 3 };
 
 const normNeeds = (needs) => (needs || []).map(n => typeof n === 'string' ? { id: n, required: true } : { id: n.id, required: n.required !== false })
   .filter(n => n.id).map(n => Object.assign(n, { label: FEATURES[n.id] || n.id }));
 
-const constNeeds = (domain) => (DOMAIN_NEEDS[String(domain || '').toUpperCase()] || []).map(id => ({ id, required: true, label: FEATURES[id] || id }));
+// 2026-12-16 개선안 20261213185334_SELF: 선택지 이름 'ERP(영업·구매·재고·회계)', 'HR·급여' = 괄호와 가운뎃점 앞 이름(ERP, HR)으로 찾음
+const domainKey = (domain) => String(domain || '').split(/[(（·]/)[0].trim();
+const constNeeds = (domain) => (DOMAIN_NEEDS[domainKey(domain).toUpperCase()] || []).map(id => ({ id, required: true, label: FEATURES[id] || id }));
 
 // 2026-12-09 개선안 20261208230514_SELF: 필요 기능 원천 = 도메인 팩(결정 D27 '도메인 팩이 3.11.7 표 초안을 가짐')
 //   needsFor(domain) = 종전 상수(DOMAIN_NEEDS). 종전 호출, NSCM 형, SAMWON 형 결과 그대로
@@ -94,9 +99,13 @@ const constNeeds = (domain) => (DOMAIN_NEEDS[String(domain || '').toUpperCase()]
 const GRADES = ['S', 'M', 'L', 'E'];
 const PACK_REF = { fieldDevice: 'terminal', print: 'label', schedule: 'gantt', grid: 'grid.basic', 'grid.virtualRows': 'grid.virtual', 'grid.bulkEditPaste': 'grid.bulkEdit',
   'grid.pivot': 'pivot', 'grid.groupSubtotal': 'grid.group', 'grid.excelIO': 'excel.io', 'grid.frozen': 'grid.freeze', 'grid.mergeCells': 'grid.merge' };
-const PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain');
+// 2026-12-16 개선안 20261213121159_SELF: 기본 폴더 = vm-wizard-model basePaths().packsDir 아래 domain(설치 폴더에서 불러도 프로젝트 tools/packs 를 봄)
+//   종전 __dirname 기준 ../packs/domain 은 설치 폴더에서 ~/.vscode/extensions/packs/domain 을 가리켰음. basePaths 실패 때만 종전 값
+function packsDomainDir() {
+  try { return path.join(require('./vm-wizard-model').basePaths().packsDir, 'domain'); } catch (e) { return path.join(__dirname, '..', 'packs', 'domain'); }
+}
 function readPackNeeds(domain, packsDir) {
-  const f = path.join(packsDir || PACKS_DIR, String(domain || '').toLowerCase(), 'needs.json');
+  const f = path.join(packsDir || packsDomainDir(), domainKey(domain).toLowerCase(), 'needs.json');
   try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; }
 }
 function needsFor(domain, opts) {
@@ -274,7 +283,9 @@ function propose(input, opts) {
     const scaleFit = !inp.scale || !s.scale || s.scale.includes(inp.scale);
     const compIds = new Set([...(s.components || []), ...Object.values(s.items)]);
     const packMissing = cat.filter(c => compIds.has(c.id) && !c.pack).map(c => c.id).concat(s.source === 'ai' ? Object.keys(s.items).filter(k => s.itemSrc[k] === 'ai') : []);
-    const hasPack = (s.source === 'pack' || s.source === 'variant') && !packMissing.length;
+    // 2026-12-16 20261213150919_SELF: 프로젝트 후보는 fe, grid, be, db 값이 tools/packs/tobe-<축>/<값> 폴더에 다 있으면 팩 있음. 없는 값은 packMissing 에 이름으로 넣음
+    if (s.source === 'project') for (const k of PACK_AXES) { const v = s.items[k]; if (!v || !fs.existsSync(path.join(o.packRoot || PACK_ROOT, `tobe-${k}`, String(v)))) packMissing.push(v ? String(v) : `${k} 값 없음`); }
+    const hasPack = (s.source === 'pack' || s.source === 'variant' || s.source === 'project') && !packMissing.length;
     const team = Array.isArray(org.teamTech) ? org.teamTech.filter(t => Object.values(s.items).some(v => String(v).toLowerCase().includes(String(t).toLowerCase()))).length : 0;
     ok.push({ s, f, optMet, scaleFit, paid, packMissing, hasPack, team, warnings: check(s.items).warnings });
   }
@@ -407,7 +418,9 @@ const PATTERNS = { '조회 그리드': ['grid.virtual', 'grid.freeze', 'grid.mul
 //   requiredMin 기본 = 전체 화면 수의 20% 올림(최소 1). opts.requiredMin 으로 바꿈
 //   pattern 칸이 빈 화면은 noPattern, PATTERNS 에 없는 패턴은 unknown 에 화면 수와 함께 적고 기능으로 바꾸지 않음
 const PATTERN_ALIAS = { grid: '조회 그리드', list: '조회 그리드', masterdetail: '마스터-디테일', 'master-detail': '마스터-디테일', plan: '계획 편집', planedit: '계획 편집',
-  gantt: '간트', dashboard: '대시보드', terminal: '단말 입력', print: '출력', report: '출력' };
+  gantt: '간트', dashboard: '대시보드', terminal: '단말 입력', print: '출력', report: '출력',
+  // 2026-12-16 개선안 20261213092326_SELF: 요구 원장 계약 옛 값. 조회저장, 팝업은 대응 패턴 미정이라 unknown 유지
+  '조회': '조회 그리드', '마스터디테일': '마스터-디테일' };
 function parseCsv(text) {
   const s = String(text || '').replace(/^﻿/, ''); const rows = []; let row = []; let cell = ''; let q = false;
   for (let i = 0; i < s.length; i++) {
@@ -584,7 +597,8 @@ function commit(root, choice, opts) {
   return res;
 }
 
-module.exports = { propose, toCatalog, check, needsFor, needsFromSpec, aiFill, commit, layout, FEATURES, DOMAIN_NEEDS, CATALOG, PACK_STACKS, KEYS, REG_HEADER, PATTERNS, PACK_REF, GRADES, PACKS_DIR };
+module.exports = { propose, toCatalog, check, needsFor, needsFromSpec, aiFill, commit, layout, FEATURES, DOMAIN_NEEDS, CATALOG, PACK_STACKS, KEYS, REG_HEADER, PATTERNS, PACK_REF, GRADES, packsDomainDir };
+Object.defineProperty(module.exports, 'PACKS_DIR', { enumerable: true, get: packsDomainDir });
 
 if (require.main === module && process.argv.includes('--selftest')) {
   const r = propose({ needs: needsFor('SCM'), scale: 'L', tenancy: 'single' });

@@ -3,7 +3,7 @@
   "at": "2026-12-13T16:46:40+09:00",
   "ms": 1797148000216,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "mes 팩 pack.json selftest 값을 selftest.js 로 바꿈",
   "title": "MES 팩 pack.json selftest 값을 selftest.js 로 바꿈",
   "evidence": "selftest_all.js --only domain-mes 출력(2026-12-13 16:46) selftest '../_lib/domain_check.js', run.last 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}'. tools/packs/selftest_all.js:135 가 인자 없이 실행해 팩 0개를 검사하고 종료 코드 0 이 됨",
@@ -18,13 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:10:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:11:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0610"
+    },
+    {
+      "at": "2026-12-16T06:11:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:12:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:12:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node tools/packs/selftest_all.js --only domain-mes. 반영 전(2026-12-15T21:12:04Z) selftest '../_lib/domain_check.js', run.pass 0, run.last 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}' → 반영 뒤(2026-12-15T21:12:12Z) selftest 'selftest.js', run.code 0, run.pass 1, run.fail 0, run.last 'RESULT {\"name\":\"domain-mes · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-16T06-11-46_20261213164640SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5415634,
+      "files": [
+        "tools/VibeManager/fs-retry.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-undo.js",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208234800_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368993728,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797369106297,
+  "aiEndMs": 1797369155024,
+  "verifyJudge": {
+    "at": "2026-12-16T06:12:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0610",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369158175,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only domain-mes 실행. 반영 전 selftest '../_lib/domain_check.js', run.pass 0, RESULT packs 0 → 반영 뒤 selftest 'selftest.js', run.code 0, run.pass 1, run.fail 0, ALL PASS 팩 1/1. 실행 도구가 0 이 아닌 종료 코드를 알리지 않아 0 으로 봄. 명령 승인 제한으로 echo $? 는 실행하지 못해 숫자로 직접 확인하지 못함"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/mes/pack.json"
+    ],
+    "verify_result": "node tools/packs/selftest_all.js --only domain-mes. 반영 전(2026-12-15T21:12:04Z) selftest '../_lib/domain_check.js', run.pass 0, run.last 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}' → 반영 뒤(2026-12-15T21:12:12Z) selftest 'selftest.js', run.code 0, run.pass 1, run.fail 0, run.last 'RESULT {\"name\":\"domain-mes\",\"ok\":true,\"errors\":0,...}', 'ALL PASS 팩 1/1'",
+    "obsolete": null,
+    "note": "selftest 값 1줄을 바꿈. 같은 파일 selftest_note 의 '팩 전용 selftest 없음, 인자 없이 실행하면 팩 0개 검사' 문구가 바뀐 값과 맞지 않아 '팩 전용 selftest.js' 로 맞춤. 승인 범위는 selftest 값 1줄이었음. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트가 돌림. 걸린 시간 약 3분, 오래 걸린 단계는 명령 승인 제한으로 인한 재실행 3회",
+    "followups": []
+  },
+  "snap": "prop_20261213164640_SELF",
+  "earlyClosed": "2026-12-16T06:12:38+09:00"
 }

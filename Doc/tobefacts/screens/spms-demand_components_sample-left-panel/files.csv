@@ -1,0 +1,4 @@
+﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
+"spms-demand/components/sample-left-panel","","feature-component","spms-demand","sample-left-panel","features/spms-demand/src/components/sample-left-panel/index.ts","index","2"
+"spms-demand/components/sample-left-panel","","feature-component","spms-demand","sample-left-panel","features/spms-demand/src/components/sample-left-panel/SampleLeftPanel.module.scss","style","12"
+"spms-demand/components/sample-left-panel","","feature-component","spms-demand","sample-left-panel","features/spms-demand/src/components/sample-left-panel/SampleLeftPanel.tsx","page","18"

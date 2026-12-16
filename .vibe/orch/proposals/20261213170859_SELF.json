@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:59+09:00",
   "ms": 1797149339689,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/job runner.js|vmw여러화면작업은진행중windows깨어있기를요청하지않음orchawake",
   "title": "사용자 지시 R588 같은 문제: tools/VibeManager/job-runner.js:405 VMW 여러 화면 작업은 진행 중 Windows 깨어 있기를 요청하지 않음. orch-awake.js:77 이 BATCH JOB 상태만 보고, BATCH JOB ",
   "evidence": "규칙 R588 \"긴 자동 작업은 진행 중에만 Windows 깨어 있기를 요청하고 끝남, 멈춤, 창 종료 때 해제함\" (원래 지시 2026-12-11 11:54 \"VMO의 BATCH JOB 실행 부분에 진행 중에만 Windows 깨어 있기 요청을 걸고, 끝나거나 멈추면 해제하도록 수정해 주세요.\") · tools/VibeManager/job-runner.js:405 h.loop = loop(h); emit(job.id, 'start', summaryOf(job)); return true; }",
@@ -52,7 +52,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:57:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:57:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9897, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1157"
+    },
+    {
+      "at": "2026-12-16T11:57:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:01:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 37개 파일 통과, 시험 35개 통과(69.1초), 문장 규칙 위반 0 · 71.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-awake.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T12:01:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(11:58:22): node --check tools/VibeManager/job-runner.js 통과(CHECK_OK), node tools/VibeManager/test/t_orch_awake.js PASS 27건 ALL PASS. 반영 뒤(11:59:30): node --check orch-awake.js, job-runner.js, test/t_orch_awake.js 통과(CHECK_ALL_OK), t_orch_awake.js PASS 34건 ALL PASS(새 시험 27~34 포함: 'PASS 27 VMW 작업 · 변경 7개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-awake.js, tools/VibeManager/test/t_orch_awake.js",
+      "log": ".vibe\\logs\\2026-12-16T11-57-42_20261213170859SELF_claude_orch.log",
+      "sec": 132,
+      "costUsd": 1.0808380000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-awake.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_orch_awake.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:03:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 0"
+    },
+    {
+      "at": "2026-12-16T12:42:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T12:42:01+09:00"
+    }
+  ],
   "plain": {
     "what": "긴 자동 작업은 진행 중에만 Windows 깨어 있기를 요청하고 끝남, 멈춤, 창 종료 때 해제함 규칙을 tools/VibeManager/job-runner.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -99,7 +147,57 @@
     "tools/VibeManager/test/t_vm_settings.js",
     "tools/VibeManager/test/t_wb_jobstop.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797389849992,
+  "autoFp": "37d8c1cfcb",
+  "applyStartMs": 1797389862799,
+  "aiEndMs": 1797389994375,
+  "verifyJudge": {
+    "at": "2026-12-16T11:59:57+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 37개 파일 통과, 시험 35개 통과(69.1초), 문장 규칙 위반 0 · 71.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1157",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-awake.js"
+  ],
+  "appliedMs": 1797390069504,
+  "synced": [
+    "orch-awake.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-awake.js",
+      "tools/VibeManager/test/t_orch_awake.js"
+    ],
+    "verify_result": "반영 전(11:58:22): node --check tools/VibeManager/job-runner.js 통과(CHECK_OK), node tools/VibeManager/test/t_orch_awake.js PASS 27건 ALL PASS. 반영 뒤(11:59:30): node --check orch-awake.js, job-runner.js, test/t_orch_awake.js 통과(CHECK_ALL_OK), t_orch_awake.js PASS 34건 ALL PASS(새 시험 27~34 포함: 'PASS 27 VMW 작업 실행 중 = 켬(BATCH JOB 없음)', 'PASS 29 작업 실행 판정이 자동 반영 꺼짐, BATCH JOB 멈춤, AI 한도보다 앞', 'PASS 32 작업 끝남 = 끔(sync 가 해제)'). 문장 규칙: 'job-runner.js | 문장 124 | 위반 0', 'orch-awake.js | 문장 9 | 위반 0'(job-runner.js 기준 0 → 0). run_all.js 는 묶음 지시대로 실행하지 않음(VMO 게이트 몫).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/job-runner.js 통과, 고친 orch-awake.js와 t_orch_awake.js 구문 검사도 통과. run_all.js 전체 시험은 VMO 게이트가 묶음 끝에 1회 실행하므로 실행하지 않음. 웹뷰 파일이 아니라 t_webview_syntax 대상 아님"
+      }
+    ],
+    "obsolete": null,
+    "followups": [],
+    "note": "before_after 가 고칠 곳을 orch-awake.js wanted() 로 적고 있어 orch-awake.js 와 그 시험 t_orch_awake.js 를 고침. 두 파일은 targets 목록에 없음. VMO 백업이 없으므로 되돌리기는 git checkout -- tools/VibeManager/orch-awake.js tools/VibeManager/test/t_orch_awake.js 로 함. 반영 전 orch-awake.js 는 git 에서 바뀐 것 없음, t_orch_awake.js 는 미확인. job-runner.js 는 before_after('job-runner 에 해제 코드를 따로 두지 않음')대로 고치지 않음. 이미 내보내는 running()(job-runner.js:593, 640)을 읽기만 함. 깨어 있기 도우미는 종전대로 1개. VMW 작업 수는 job-runner 가 이미 올라온 프로세스에서만 읽고(require.cache) 엔진 프로세스에서 새로 올리지 않음. 화면 체인 수는 orch-state snapshot().chains 를 씀. 작업 실행 판정이 AI 한도 앞이라 R598(사용자가 시킨 VMA, VMU, VMW 작업은 AI 주간 사용량 100% 전까지 실행)과 충돌 없음. 끝남, 멈춤, 오류 때 해제는 30초 sync(orch-awake.js init setInterval)가 함."
+  },
+  "snap": "prop_20261213170859_SELF",
+  "earlyClosed": "2026-12-16T12:01:09+09:00",
+  "effectiveMs": 1797392521942,
+  "effectiveAt": "2026-12-16T12:42:01+09:00"
 }

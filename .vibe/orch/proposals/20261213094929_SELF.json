@@ -44,7 +44,13 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T04:45:50+09:00",
+      "by": "VMO",
+      "what": "이 안과 같다고 적은 안(출처 self). 새 안 대신 이 안에 붙임: U109 감지기(pendingWaitShown) 근거 보강: 12-15 VMA 재발과 읽을 기록(console.jsonl 시작 → 첫 출력 시각, workbench.js pendAi 정적 확인) · 근거 세션 0af975be 2026-12-15 17:01 'vma 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간이 보여야 하는데 보이지 않습니다'. user_checks.json:1255~1262 U109 status pending-detector. 대기 안 20261213094929_SELF.json:39 before_after '지금 이 세 시각을 남기는 기록이 있는지는 미확인'. 확인한 기록: .vibe/history/_공통/<시각>_claude/console.jsonl 1행 {t, m:{type:'claude"
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U109",
@@ -75,7 +81,5 @@
     "tools/VibeManager/test/t_usercheck_u17_u28.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": ""
 }

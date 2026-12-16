@@ -1,0 +1,782 @@
+VQ|HEAD|SCP0027|PLAN_1700|ZIOUI1|SYSTEM|2026-12-16 16:31:39
+VQ|R1|PACKAGE|VALID|LAST_DDL 2026-12-08 13:31:29
+VQ|R1|PACKAGE BODY|VALID|LAST_DDL 2026-12-11 11:51:52
+VQ|R1|변경 표시 [E20261209-SCP0027NICK]|4줄|10_PATCH 적용 뒤 4줄
+VQ|R1|닉네임 함수 호출 줄|0줄|10_PATCH 적용 뒤 0줄
+VQ|R2|프로시저 0.22초|RC1 20295행 0.44초|RC2 19528행 0.10초|RC3 10240행 0.04초|0
+VQ|R3|문장|dq40w1c65j9wb #7
+VQ|R3P|SQL_ID  dq40w1c65j9wb, child number 7
+VQ|R3P|-------------------------------------
+VQ|R3P|SELECT PRIORITY_SEQ , DIVISION_ID , PROJECT_CODE , ITEM_ID , 
+VQ|R3P|SCM_SITE_ID , PLANT_SITE_ID_B , PLANT_SITE_ID , TACT_TIME_FLAG , 
+VQ|R3P|PRIORITY , VALID_YN , ORG_VALID_YN , FROM_YYYYMMDD , TO_YYYYMMDD , 
+VQ|R3P|CREATED_BY , CREATION_DATE , LAST_UPDATED_BY , LAST_UPDATE_DATE , 
+VQ|R3P|OPERATION_GROUP , ORG_FROM_YYYYMMDD , ORG_TO_YYYYMMDD , MERGE_DATE , 
+VQ|R3P|IS_PASS_N1 , IS_PASS_N2 , IS_PASS_N3 , IS_PASS_N4 , IS_PASS_N5 , 
+VQ|R3P|IS_PASS_N6 , IS_PASS_N7 , (SELECT MAX(S.NICK_NAME) FROM SCM_MST_ITEM_SN 
+VQ|R3P|S WHERE S.ITEM_ID = V.ITEM_ID AND S.NICK_NAME IS NOT NULL) AS NICK_NAME 
+VQ|R3P|, OPERATION_GROUP_NAME , ACTION_FLAG_DIV , ROW_COLOR_INDEX , SORT_ORDER 
+VQ|R3P|FROM (SELECT '' AS PRIORITY_SEQ , A.DIVISION_ID , '-' AS PROJECT_CODE , 
+VQ|R3P|A.CHILD_ITEM_ID AS ITEM_ID , '-' AS SCM_SITE_ID , '' AS PLANT_SITE_ID_B 
+VQ|R3P|, '' AS PLANT_SITE_ID , '' AS TACT_TIME_FLAG , 0 AS PRIORITY , 'Y' AS 
+VQ|R3P|VALID_YN , 'Y' AS ORG_VALID_YN , '' AS FROM_YYYYMMDD , '' AS 
+VQ|R3P|TO_YYYYMMDD , '' AS CREATED_BY , CAST(NULL AS DATE) AS CREATION_DATE , 
+VQ|R3P|'' AS LAST_UPDATED_BY , CAST(NULL AS DATE) AS
+VQ|R3P| 
+VQ|R3P|Plan hash value: 3831658308
+VQ|R3P| 
+VQ|R3P|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+VQ|R3P|| Id  | Operation                                                    | Name                               | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+VQ|R3P|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+VQ|R3P||   0 | SELECT STATEMENT                                             |                                    |      1 |        |  20295 |00:00:00.37 |   59602 |       |       |          |
+VQ|R3P||   1 |  SORT ORDER BY                                               |                                    |      1 |      2 |  20295 |00:00:00.37 |   59602 |  6927K|  1054K| 6157K (0)|
+VQ|R3P||   2 |   HASH GROUP BY                                              |                                    |      1 |      2 |  20295 |00:00:00.33 |   59602 |  7915K|  1965K| 7068K (0)|
+VQ|R3P||*  3 |    HASH JOIN OUTER                                           |                                    |      1 |      2 |  20295 |00:00:00.30 |   59602 |  6866K|  2036K| 7302K (0)|
+VQ|R3P||   4 |     JOIN FILTER CREATE                                       | :BF0000                            |      1 |      2 |  20295 |00:00:00.16 |   28055 |       |       |          |
+VQ|R3P||   5 |      VIEW                                                    |                                    |      1 |      2 |  20295 |00:00:00.16 |   28055 |       |       |          |
+VQ|R3P||   6 |       UNION-ALL                                              |                                    |      1 |      2 |  20295 |00:00:00.15 |   28055 |       |       |          |
+VQ|R3P||*  7 |        FILTER                                                |                                    |      1 |        |      0 |00:00:00.01 |    1212 |       |       |          |
+VQ|R3P||*  8 |         HASH JOIN ANTI                                       |                                    |      1 |      1 |      0 |00:00:00.01 |    1212 |   877K|   877K|  173K (0)|
+VQ|R3P||   9 |          MERGE JOIN CARTESIAN                                |                                    |      1 |      1 |      0 |00:00:00.01 |    1212 |       |       |          |
+VQ|R3P||  10 |           NESTED LOOPS                                       |                                    |      1 |      1 |      1 |00:00:00.01 |       7 |       |       |          |
+VQ|R3P||* 11 |            TABLE ACCESS BY INDEX ROWID                       | SCM_ADM_LOOKUP_MASTER              |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P||* 12 |             INDEX UNIQUE SCAN                                | PK_SCM_ADM_LOOKUP_MASTER           |      1 |      1 |      1 |00:00:00.01 |       2 |       |       |          |
+VQ|R3P||  13 |            TABLE ACCESS BY INDEX ROWID BATCHED               | SCM_ADM_LOOKUP_MASTER_DETAIL       |      1 |      1 |      1 |00:00:00.01 |       4 |       |       |          |
+VQ|R3P||* 14 |             INDEX RANGE SCAN                                 | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P||  15 |           BUFFER SORT                                        |                                    |      1 |   1212 |      0 |00:00:00.01 |    1205 | 73728 | 73728 |          |
+VQ|R3P||  16 |            VIEW                                              |                                    |      1 |   1212 |      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  17 |             HASH UNIQUE                                      |                                    |      1 |   1212 |      0 |00:00:00.01 |    1205 |  1241K|   946K|          |
+VQ|R3P||  18 |              NESTED LOOPS                                    |                                    |      1 |   1486 |      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  19 |               NESTED LOOPS                                   |                                    |      1 |   3977 |      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  20 |                NESTED LOOPS                                  |                                    |      1 |   3977 |      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||* 21 |                 HASH JOIN                                    |                                    |      1 |  10644 |      0 |00:00:00.01 |    1205 |   886K|   886K| 2103K (0)|
+VQ|R3P||  22 |                  NESTED LOOPS                                |                                    |      1 |    433K|      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  23 |                   NESTED LOOPS                               |                                    |      1 |    433K|      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  24 |                    VIEW                                      |                                    |      1 |  11999 |      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  25 |                     HASH UNIQUE                              |                                    |      1 |  11999 |      0 |00:00:00.01 |    1205 |  1944K|  1244K|          |
+VQ|R3P||  26 |                      NESTED LOOPS                            |                                    |      1 |    305K|      0 |00:00:00.01 |    1205 |       |       |          |
+VQ|R3P||  27 |                       VIEW                                   | index$_join$_006                   |      1 |      8 |      7 |00:00:00.01 |       6 |       |       |          |
+VQ|R3P||* 28 |                        HASH JOIN                             |                                    |      1 |        |      7 |00:00:00.01 |       6 |  1797K|  1797K| 1249K (0)|
+VQ|R3P||* 29 |                         INDEX FAST FULL SCAN                 | IX01_SCM_MST_DIVISION              |      1 |      8 |      8 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P||* 30 |                         INDEX FAST FULL SCAN                 | PK_SCM_MST_DIVISION                |      1 |      8 |     13 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P||  31 |                       PARTITION RANGE ALL                    |                                    |      7 |  38705 |      0 |00:00:00.01 |    1199 |       |       |          |
+VQ|R3P||* 32 |                        INDEX RANGE SCAN                      | IX01_SCP_ANL_PRODUCTION_PLAN       |    154 |  38705 |      0 |00:00:00.01 |    1199 |       |       |          |
+VQ|R3P||* 33 |                    INDEX RANGE SCAN                          | IX03_SCM_MST_MODEL_BOM             |      0 |     15 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  34 |                   TABLE ACCESS BY INDEX ROWID                | SCM_MST_MODEL_BOM                  |      0 |     36 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  35 |                  VIEW                                        | SCM_MST_FINAL_ITEM_V               |      0 |  14530 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  36 |                   HASH UNIQUE                                |                                    |      0 |  14530 |      0 |00:00:00.01 |       0 |    38M|  3636K|          |
+VQ|R3P||  37 |                    UNION-ALL                                 |                                    |      0 |  14530 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  38 |                     VIEW                                     | SCM_MST_FINAL_ITEM_ORIGIN_DIV_V    |      0 |  14527 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  39 |                      HASH UNIQUE                             |                                    |      0 |  14527 |      0 |00:00:00.01 |       0 |  3596K|  1047K|          |
+VQ|R3P||  40 |                       UNION-ALL                              |                                    |      0 |  14527 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 41 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 42 |                         HASH JOIN OUTER                      |                                    |      0 |    411 |      0 |00:00:00.01 |       0 |   952K|   952K|          |
+VQ|R3P||* 43 |                          HASH JOIN                           |                                    |      0 |    411 |      0 |00:00:00.01 |       0 |  1573K|  1573K|          |
+VQ|R3P||* 44 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_MST_DIVISION                   |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 45 |                            INDEX RANGE SCAN                  | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 46 |                           TABLE ACCESS FULL                  | SCM_ITEM_M                         |      0 |    995 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 47 |                          TABLE ACCESS FULL                   | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 48 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 49 |                         HASH JOIN RIGHT OUTER                |                                    |      0 |   5416 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P||  50 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  51 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 52 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 53 |                          HASH JOIN                           |                                    |      0 |   5833 |      0 |00:00:00.01 |       0 |  1573K|  1573K|          |
+VQ|R3P||* 54 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_MST_DIVISION                   |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 55 |                            INDEX RANGE SCAN                  | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  56 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 57 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |  14117 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 58 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 59 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 60 |                         HASH JOIN OUTER                      |                                    |      0 |    689 |      0 |00:00:00.01 |       0 |   948K|   948K|          |
+VQ|R3P||* 61 |                          TABLE ACCESS BY INDEX ROWID BATCHED | SCM_ITEM_M                         |      0 |    689 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 62 |                           INDEX SKIP SCAN                    | PK_SCM_ITEM_M                      |      0 |  30030 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  63 |                          TABLE ACCESS FULL                   | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 64 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 65 |                         HASH JOIN RIGHT OUTER                |                                    |      0 |   4009 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P||  66 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  67 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 68 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  69 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 70 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |   4318 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 71 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 72 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  73 |                         NESTED LOOPS OUTER                   |                                    |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 74 |                          TABLE ACCESS FULL                   | SCM_ITEM_M                         |      0 |     13 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  75 |                          TABLE ACCESS BY INDEX ROWID         | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 76 |                           INDEX UNIQUE SCAN                  | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 77 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 78 |                         HASH JOIN OUTER                      |                                    |      0 |    206 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||* 79 |                          TABLE ACCESS BY INDEX ROWID BATCHED | SCM_ITEM_M                         |      0 |    206 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 80 |                           INDEX SKIP SCAN                    | PK_SCM_ITEM_M                      |      0 |   8952 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  81 |                          TABLE ACCESS FULL                   | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 82 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 83 |                         HASH JOIN RIGHT OUTER                |                                    |      0 |     31 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P||  84 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  85 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 86 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  87 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 88 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    225 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 89 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |    970 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 90 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 91 |                         HASH JOIN OUTER                      |                                    |      0 |     10 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||* 92 |                          TABLE ACCESS BY INDEX ROWID BATCHED | SCM_ITEM_M                         |      0 |     70 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 93 |                           INDEX RANGE SCAN                   | IX02_SCM_ITEM_M                    |      0 |    300 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||  94 |                          TABLE ACCESS BY INDEX ROWID         | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 95 |                           INDEX UNIQUE SCAN                  | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 96 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 97 |                         HASH JOIN RIGHT OUTER                |                                    |      0 |     38 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P||  98 |                          TABLE ACCESS BY INDEX ROWID         | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||* 99 |                           INDEX UNIQUE SCAN                  | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*100 |                          TABLE ACCESS BY INDEX ROWID BATCHED | SCM_ITEM_M                         |      0 |    279 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*101 |                           INDEX RANGE SCAN                   | IX02_SCM_ITEM_M                    |      0 |   1205 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*102 |                        FILTER                                |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*103 |                         HASH JOIN RIGHT OUTER                |                                    |      0 |   3715 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 104 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 105 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*106 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 107 |                          INLIST ITERATOR                     |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*108 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |   4001 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*109 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*110 |                     FILTER                                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 111 |                      VIEW                                    | SCM_MST_FINAL_ITEM_ORIGIN_DIV_V    |      0 |  10562 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 112 |                       HASH UNIQUE                            |                                    |      0 |  10562 |      0 |00:00:00.01 |       0 |  2803K|  1044K|          |
+VQ|R3P|| 113 |                        UNION-ALL                             |                                    |      0 |  10562 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*114 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*115 |                          HASH JOIN OUTER                     |                                    |      0 |    463 |      0 |00:00:00.01 |       0 |   952K|   952K|          |
+VQ|R3P|| 116 |                           NESTED LOOPS                       |                                    |      0 |    463 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 117 |                            NESTED LOOPS                      |                                    |      0 |  16640 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*118 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_DIVISION                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*119 |                              INDEX RANGE SCAN                | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*120 |                             INDEX FULL SCAN                  | IX02_SCM_ITEM_M                    |      0 |  16640 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*121 |                            TABLE ACCESS BY INDEX ROWID       | SCM_ITEM_M                         |      0 |    560 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*122 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*123 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*124 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   6096 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 125 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 126 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*127 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 128 |                           NESTED LOOPS                       |                                    |      0 |   6565 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 129 |                            NESTED LOOPS                      |                                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*130 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_DIVISION                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*131 |                              INDEX RANGE SCAN                | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 132 |                             INLIST ITERATOR                  |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*133 |                              INDEX RANGE SCAN                | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*134 |                            TABLE ACCESS BY INDEX ROWID       | SCM_ITEM_M                         |      0 |   7943 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*135 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*136 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*137 |                           HASH JOIN OUTER                    |                                    |      0 |    689 |      0 |00:00:00.01 |       0 |   948K|   948K|          |
+VQ|R3P||*138 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |    689 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*139 |                             INDEX SKIP SCAN                  | PK_SCM_ITEM_M                      |      0 |  30030 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 140 |                            TABLE ACCESS FULL                 | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*141 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*142 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*143 |                           HASH JOIN RIGHT OUTER              |                                    |      0 |   4009 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 144 |                            INLIST ITERATOR                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 145 |                             TABLE ACCESS BY INDEX ROWID      | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*146 |                              INDEX UNIQUE SCAN               | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 147 |                            INLIST ITERATOR                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*148 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_ITEM_M                         |      0 |   4318 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*149 |                              INDEX RANGE SCAN                | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*150 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*151 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 152 |                           NESTED LOOPS OUTER                 |                                    |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*153 |                            TABLE ACCESS FULL                 | SCM_ITEM_M                         |      0 |     13 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 154 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*155 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*156 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*157 |                          HASH JOIN OUTER                     |                                    |      0 |    206 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||*158 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    206 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*159 |                            INDEX SKIP SCAN                   | PK_SCM_ITEM_M                      |      0 |   8952 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 160 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*161 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*162 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |     31 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 163 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 164 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*165 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 166 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*167 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |    225 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*168 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |    970 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*169 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*170 |                          HASH JOIN OUTER                     |                                    |      0 |     10 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||*171 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |     70 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*172 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |    300 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 173 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*174 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*175 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*176 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |     38 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 177 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*178 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*179 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    279 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*180 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |   1205 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*181 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*182 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   3715 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 183 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 184 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*185 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 186 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*187 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |   4001 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*188 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*189 |                     FILTER                                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 190 |                      VIEW                                    | SCM_MST_FINAL_ITEM_ORIGIN_DIV_V    |      0 |  15317 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 191 |                       HASH UNIQUE                            |                                    |      0 |  15317 |      0 |00:00:00.01 |       0 |  3724K|  1046K|          |
+VQ|R3P|| 192 |                        UNION-ALL                             |                                    |      0 |  15317 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*193 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*194 |                          HASH JOIN OUTER                     |                                    |      0 |    467 |      0 |00:00:00.01 |       0 |   952K|   952K|          |
+VQ|R3P|| 195 |                           NESTED LOOPS                       |                                    |      0 |    467 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 196 |                            NESTED LOOPS                      |                                    |      0 |  16640 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*197 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_DIVISION                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*198 |                              INDEX RANGE SCAN                | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*199 |                             INDEX FULL SCAN                  | IX02_SCM_ITEM_M                    |      0 |  16640 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*200 |                            TABLE ACCESS BY INDEX ROWID       | SCM_ITEM_M                         |      0 |    565 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*201 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*202 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*203 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   6150 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 204 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 205 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*206 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 207 |                           NESTED LOOPS                       |                                    |      0 |   6623 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 208 |                            NESTED LOOPS                      |                                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*209 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_DIVISION                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*210 |                              INDEX RANGE SCAN                | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 211 |                             INLIST ITERATOR                  |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*212 |                              INDEX RANGE SCAN                | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*213 |                            TABLE ACCESS BY INDEX ROWID       | SCM_ITEM_M                         |      0 |   8014 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*214 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*215 |                          HASH JOIN OUTER                     |                                    |      0 |    689 |      0 |00:00:00.01 |       0 |   948K|   948K|          |
+VQ|R3P||*216 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    689 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*217 |                            INDEX SKIP SCAN                   | PK_SCM_ITEM_M                      |      0 |  30030 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 218 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*219 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*220 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   4009 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 221 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 222 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*223 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 224 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*225 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |   4318 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*226 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*227 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 228 |                          NESTED LOOPS OUTER                  |                                    |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*229 |                           TABLE ACCESS FULL                  | SCM_ITEM_M                         |      0 |     13 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 230 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*231 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*232 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*233 |                          HASH JOIN OUTER                     |                                    |      0 |    206 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||*234 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    206 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*235 |                            INDEX SKIP SCAN                   | PK_SCM_ITEM_M                      |      0 |   8952 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 236 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*237 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*238 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |     31 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 239 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 240 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*241 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 242 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*243 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |    225 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*244 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |    970 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*245 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*246 |                          HASH JOIN OUTER                     |                                    |      0 |     10 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||*247 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |     70 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*248 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |    300 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 249 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*250 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*251 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*252 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |     38 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 253 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*254 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*255 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    279 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*256 |                            INDEX RANGE SCAN                  | IX02_SCM_ITEM_M                    |      0 |   1205 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*257 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*258 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   3715 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 259 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 260 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*261 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 262 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*263 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |   4001 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*264 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*265 |                     FILTER                                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 266 |                      VIEW                                    | SCM_MST_FINAL_ITEM_ORIGIN_DIV_V    |      0 |   8116 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 267 |                       HASH UNIQUE                            |                                    |      0 |   8116 |      0 |00:00:00.01 |       0 |  2287K|  1046K|          |
+VQ|R3P|| 268 |                        UNION-ALL                             |                                    |      0 |   8116 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*269 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*270 |                          HASH JOIN OUTER                     |                                    |      0 |    241 |      0 |00:00:00.01 |       0 |   952K|   952K|          |
+VQ|R3P|| 271 |                           NESTED LOOPS                       |                                    |      0 |    241 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 272 |                            NESTED LOOPS                      |                                    |      0 |  16640 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*273 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_DIVISION                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*274 |                              INDEX RANGE SCAN                | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*275 |                             INDEX FULL SCAN                  | IX02_SCM_ITEM_M                    |      0 |  16640 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*276 |                            TABLE ACCESS BY INDEX ROWID       | SCM_ITEM_M                         |      0 |    291 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*277 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*278 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*279 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   3170 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 280 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 281 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*282 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 283 |                           NESTED LOOPS                       |                                    |      0 |   3414 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 284 |                            NESTED LOOPS                      |                                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*285 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_MST_DIVISION                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*286 |                              INDEX RANGE SCAN                | IX01_SCM_MST_DIVISION              |      0 |      6 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 287 |                             INLIST ITERATOR                  |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*288 |                              INDEX RANGE SCAN                | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*289 |                            TABLE ACCESS BY INDEX ROWID       | SCM_ITEM_M                         |      0 |   4130 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*290 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*291 |                          HASH JOIN OUTER                     |                                    |      0 |    689 |      0 |00:00:00.01 |       0 |   948K|   948K|          |
+VQ|R3P||*292 | D                         TABLE ACCESS BY INDEX ROWID BATCHE | SCM_ITEM_M                         |      0 |    689 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*293 |                            INDEX SKIP SCAN                   | PK_SCM_ITEM_M                      |      0 |  30030 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 294 |                           TABLE ACCESS FULL                  | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*295 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*296 |                          HASH JOIN RIGHT OUTER               |                                    |      0 |   4009 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 297 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 298 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*299 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 300 |                           INLIST ITERATOR                    |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*301 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |   4318 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*302 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*303 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 304 |                          NESTED LOOPS OUTER                  |                                    |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*305 |                           TABLE ACCESS FULL                  | SCM_ITEM_M                         |      0 |     13 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 306 |                           TABLE ACCESS BY INDEX ROWID        | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*307 |                            INDEX UNIQUE SCAN                 | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*308 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*309 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*310 |                           HASH JOIN OUTER                    |                                    |      0 |    206 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||*311 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |    206 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*312 |                             INDEX SKIP SCAN                  | PK_SCM_ITEM_M                      |      0 |   8952 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 313 |                            TABLE ACCESS FULL                 | SCM_MST_ITEM_CLASS_M               |      0 |   1459 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*314 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*315 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*316 |                           HASH JOIN RIGHT OUTER              |                                    |      0 |     31 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 317 |                            INLIST ITERATOR                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 318 |                             TABLE ACCESS BY INDEX ROWID      | SCM_MST_ITEM_CLASS_M               |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*319 |                              INDEX UNIQUE SCAN               | PK_SCM_MST_ITEM_CLASS_M            |      0 |      2 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 320 |                            INLIST ITERATOR                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*321 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_ITEM_M                         |      0 |    225 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*322 |                              INDEX RANGE SCAN                | IX02_SCM_ITEM_M                    |      0 |    970 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*323 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*324 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*325 |                           HASH JOIN OUTER                    |                                    |      0 |     10 |      0 |00:00:00.01 |       0 |   995K|   995K|          |
+VQ|R3P||*326 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |     70 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*327 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |    300 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 328 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*329 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*330 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*331 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*332 |                           HASH JOIN RIGHT OUTER              |                                    |      0 |     38 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 333 |                            TABLE ACCESS BY INDEX ROWID       | SCM_MST_ITEM_CLASS_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*334 |                             INDEX UNIQUE SCAN                | PK_SCM_MST_ITEM_CLASS_M            |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*335 | ED                         TABLE ACCESS BY INDEX ROWID BATCH | SCM_ITEM_M                         |      0 |    279 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*336 |                             INDEX RANGE SCAN                 | IX02_SCM_ITEM_M                    |      0 |   1205 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*337 |                         FILTER                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*338 |                          FILTER                              |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*339 |                           HASH JOIN RIGHT OUTER              |                                    |      0 |   3715 |      0 |00:00:00.01 |       0 |  1281K|  1281K|          |
+VQ|R3P|| 340 |                            INLIST ITERATOR                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 341 |                             TABLE ACCESS BY INDEX ROWID      | SCM_MST_ITEM_CLASS_M               |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*342 |                              INDEX UNIQUE SCAN               | PK_SCM_MST_ITEM_CLASS_M            |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 343 |                            INLIST ITERATOR                   |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*344 | HED                         TABLE ACCESS BY INDEX ROWID BATC | SCM_ITEM_M                         |      0 |   4001 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*345 |                              INDEX RANGE SCAN                | IX02_SCM_ITEM_M                    |      0 |  17270 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*346 |                 TABLE ACCESS BY INDEX ROWID                  | SCM_ITEM_M                         |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*347 |                  INDEX UNIQUE SCAN                           | PK_SCM_ITEM_M                      |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*348 |                INDEX UNIQUE SCAN                             | PK_SCM_ITEM_M                      |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*349 |               TABLE ACCESS BY INDEX ROWID                    | SCM_ITEM_M                         |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*350 |          TABLE ACCESS FULL                                   | SCM_MST_SITE_ITEM_PRIORITY         |      0 |  19532 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*351 |         COLLECTION ITERATOR PICKLER FETCH                    | FN_STRING_SPLIT                    |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*352 |         COLLECTION ITERATOR PICKLER FETCH                    |                                    |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*353 |        FILTER                                                |                                    |      1 |        |  20295 |00:00:00.11 |   26843 |       |       |          |
+VQ|R3P||*354 |         HASH JOIN OUTER                                      |                                    |      1 |      1 |  20295 |00:00:00.11 |   26843 |  5783K|  2104K| 5659K (0)|
+VQ|R3P|| 355 |          JOIN FILTER CREATE                                  | :BF0001                            |      1 |      1 |  20295 |00:00:00.08 |   25982 |       |       |          |
+VQ|R3P||*356 |           HASH JOIN OUTER                                    |                                    |      1 |      1 |  20295 |00:00:00.07 |   25982 |  5726K|  2107K| 5739K (0)|
+VQ|R3P|| 357 |            JOIN FILTER CREATE                                | :BF0002                            |      1 |      1 |  20295 |00:00:00.06 |   25964 |       |       |          |
+VQ|R3P||*358 |             HASH JOIN OUTER                                  |                                    |      1 |      1 |  20295 |00:00:00.06 |   25964 |  5735K|  2111K| 5266K (0)|
+VQ|R3P|| 359 |              JOIN FILTER CREATE                              | :BF0003                            |      1 |      1 |  20295 |00:00:00.05 |   25940 |       |       |          |
+VQ|R3P|| 360 |               NESTED LOOPS                                   |                                    |      1 |      1 |  20295 |00:00:00.04 |   25940 |       |       |          |
+VQ|R3P||*361 |                HASH JOIN                                     |                                    |      1 |      1 |  20695 |00:00:00.01 |     357 |   978K|   978K| 1357K (0)|
+VQ|R3P|| 362 |                 NESTED LOOPS                                 |                                    |      1 |      4 |    112 |00:00:00.01 |      12 |       |       |          |
+VQ|R3P||*363 |                  TABLE ACCESS BY INDEX ROWID                 | SCM_ADM_LOOKUP_MASTER              |      1 |      1 |      1 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P||*364 |                   INDEX UNIQUE SCAN                          | PK_SCM_ADM_LOOKUP_MASTER           |      1 |      1 |      1 |00:00:00.01 |       2 |       |       |          |
+VQ|R3P||*365 |                  TABLE ACCESS BY INDEX ROWID BATCHED         | SCM_MST_SITE                       |      1 |      4 |    112 |00:00:00.01 |       9 |       |       |          |
+VQ|R3P||*366 |                   INDEX RANGE SCAN                           | IDX02_SCM_MST_SITE                 |      1 |    112 |    112 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P||*367 |                 TABLE ACCESS FULL                            | SCM_MST_SITE_ITEM_PRIORITY         |      1 |   1035 |  20701 |00:00:00.01 |     345 |       |       |          |
+VQ|R3P|| 368 |                TABLE ACCESS BY INDEX ROWID BATCHED           | SCM_ADM_LOOKUP_MASTER_DETAIL       |  20695 |        |  20295 |00:00:00.03 |   25583 |       |       |          |
+VQ|R3P||*369 |                 INDEX RANGE SCAN                             | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL |  20695 |      1 |  20295 |00:00:00.02 |   21831 |       |       |          |
+VQ|R3P|| 370 |              VIEW                                            |                                    |      1 |    641 |    608 |00:00:00.01 |      24 |       |       |          |
+VQ|R3P|| 371 |               HASH GROUP BY                                  |                                    |      1 |    641 |    608 |00:00:00.01 |      24 |  1028K|  1028K| 1502K (0)|
+VQ|R3P||*372 |                FILTER                                        |                                    |      1 |        |    728 |00:00:00.01 |      24 |       |       |          |
+VQ|R3P|| 373 |                 JOIN FILTER USE                              | :BF0003                            |      1 |    317 |    728 |00:00:00.01 |      24 |       |       |          |
+VQ|R3P|| 374 |                  MERGE JOIN                                  |                                    |      1 |    317 |    732 |00:00:00.01 |      24 |       |       |          |
+VQ|R3P||*375 |                   TABLE ACCESS BY INDEX ROWID                | SCM_MST_LINE_OSP                   |      1 |     32 |     30 |00:00:00.01 |       3 |       |       |          |
+VQ|R3P|| 376 |                    INDEX FULL SCAN                           | PK_SCM_MST_LINE_OSP                |      1 |     87 |     84 |00:00:00.01 |       1 |       |       |          |
+VQ|R3P||*377 |                   SORT JOIN                                  |                                    |     30 |    875 |    732 |00:00:00.01 |      21 | 86016 | 86016 |75776  (0)|
+VQ|R3P||*378 |                    TABLE ACCESS FULL                         | SCP_MST_TACT_TIME_OSP              |      1 |    875 |    875 |00:00:00.01 |      21 |       |       |          |
+VQ|R3P||*379 |                 COLLECTION ITERATOR PICKLER FETCH            | FN_STRING_SPLIT                    |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 380 |            VIEW                                              |                                    |      1 |    879 |   1003 |00:00:00.01 |      18 |       |       |          |
+VQ|R3P|| 381 |             HASH GROUP BY                                    |                                    |      1 |    879 |   1003 |00:00:00.01 |      18 |  1028K|  1028K| 1479K (0)|
+VQ|R3P||*382 |              FILTER                                          |                                    |      1 |        |   1003 |00:00:00.01 |      18 |       |       |          |
+VQ|R3P|| 383 |               JOIN FILTER USE                                | :BF0002                            |      1 |   1003 |   1003 |00:00:00.01 |      18 |       |       |          |
+VQ|R3P||*384 |                TABLE ACCESS FULL                             | SCP_MST_OUTSOURCING_CAPA           |      1 |   1003 |   1003 |00:00:00.01 |      18 |       |       |          |
+VQ|R3P||*385 |               COLLECTION ITERATOR PICKLER FETCH              | FN_STRING_SPLIT                    |      3 |      1 |      3 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 386 |          VIEW                                                |                                    |      1 |   1011 |   5399 |00:00:00.02 |     861 |       |       |          |
+VQ|R3P|| 387 |           HASH GROUP BY                                      |                                    |      1 |   1011 |   5399 |00:00:00.02 |     861 |  1269K|  1269K| 2799K (0)|
+VQ|R3P||*388 |            FILTER                                            |                                    |      1 |        |   9676 |00:00:00.01 |     861 |       |       |          |
+VQ|R3P|| 389 |             JOIN FILTER USE                                  | :BF0001                            |      1 |  10373 |   9676 |00:00:00.01 |     861 |       |       |          |
+VQ|R3P||*390 |              HASH JOIN                                       |                                    |      1 |  10373 |  10374 |00:00:00.01 |     861 |  1737K|  1463K| 2140K (0)|
+VQ|R3P||*391 |               TABLE ACCESS FULL                              | SCP_MST_TACT_TIME                  |      1 |  10374 |  10374 |00:00:00.01 |     155 |       |       |          |
+VQ|R3P||*392 |               INDEX FAST FULL SCAN                           | IDX01_SCM_LINE_M                   |      1 |  32151 |  32151 |00:00:00.01 |     706 |       |       |          |
+VQ|R3P||*393 |             COLLECTION ITERATOR PICKLER FETCH                | FN_STRING_SPLIT                    |      8 |      1 |      8 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*394 |         COLLECTION ITERATOR PICKLER FETCH                    | FN_STRING_SPLIT                    |      8 |      1 |      8 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*395 |         COLLECTION ITERATOR PICKLER FETCH                    | FN_STRING_SPLIT                    |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*396 |         FILTER                                               |                                    |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*397 |          COLLECTION ITERATOR PICKLER FETCH                   | STRING_SPLIT                       |      0 |     11 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*398 |          TABLE ACCESS BY INDEX ROWID BATCHED                 | SCM_ITEM_M                         |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*399 |           INDEX RANGE SCAN                                   | PK_SCM_ITEM_M                      |      0 |      4 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P||*400 |         COLLECTION ITERATOR PICKLER FETCH                    | FN_STRING_SPLIT                    |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+VQ|R3P|| 401 |     VIEW                                                     | VW_SSQ_1                           |      1 |  92094 |  62544 |00:00:00.13 |   31547 |       |       |          |
+VQ|R3P|| 402 |      HASH GROUP BY                                           |                                    |      1 |  92094 |  62544 |00:00:00.13 |   31547 |    18M|  4039K|   18M (0)|
+VQ|R3P|| 403 |       JOIN FILTER USE                                        | :BF0000                            |      1 |    110K|    110K|00:00:00.10 |   31547 |       |       |          |
+VQ|R3P||*404 |        TABLE ACCESS FULL                                     | SCM_ITEM_M                         |      1 |    110K|    110K|00:00:00.10 |   31547 |       |       |          |
+VQ|R3P|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+VQ|R3P| 
+VQ|R3P|Predicate Information (identified by operation id):
+VQ|R3P|---------------------------------------------------
+VQ|R3P| 
+VQ|R3P|   3 - access("ITEM_9"="V"."ITEM_ID")
+VQ|R3P|   7 - filter(((TRIM(:B2) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR  IS NOT NULL)))
+VQ|R3P|   8 - access("T"."DIVISION_ID"="A"."DIVISION_ID" AND "T"."ITEM_ID"="A"."CHILD_ITEM_ID")
+VQ|R3P|  11 - filter("B"."VALID_YN"='Y')
+VQ|R3P|  12 - access("B"."LOOKUP_TYPE"='OPERATION_GROUP')
+VQ|R3P|  14 - access("C"."SEGMENT1"='E' AND "C"."LOOKUP_TYPE"='OPERATION_GROUP' AND "C"."VALID_YN"='Y')
+VQ|R3P|  21 - access("XA"."DIVISION_ID"="XD"."DIVISION_ID" AND "XA"."CHILD_ITEM_ID"="XD"."ITEM_ID")
+VQ|R3P|  28 - access(ROWID=ROWID)
+VQ|R3P|  29 - filter("ATTRIBUTE3"<>'EE')
+VQ|R3P|  30 - filter("DIVISION_ID"<>'82')
+VQ|R3P|  32 - access("DIVISION_ID"="DIVISION_ID" AND "OPERATION_GROUP"='A' AND "PLAN_START_YYYYMMDD">="FN_GET_BUCKET_YYYYMMDD"(-1) AND "MEASURE"='PROD_PLAN_AMEND')
+VQ|R3P|       filter(("MEASURE"='PROD_PLAN_AMEND' AND "DIVISION_ID"<>'82'))
+VQ|R3P|  33 - access("XA"."DIVISION_ID"="IA"."DIVISION_ID" AND "XA"."MODEL_ID"="IA"."ITEM_ID" AND "XA"."ALT_PRIORITY"='Y')
+VQ|R3P|  41 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='AP' OR SUBSTR("I"."ITEM_ID",1,2)='AM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' ELSE '' 
+VQ|R3P|              END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  42 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  43 - access("D"."DIVISION_ID"="I"."DIVISION_ID")
+VQ|R3P|  44 - filter("D"."VALID_YN"='Y')
+VQ|R3P|  45 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P|  46 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND (SUBSTR("I"."ITEM_ID",1,2)='AP' OR SUBSTR("I"."ITEM_ID",1,2)='AM' OR SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') AND "I"."ITEM_CLASS"<>'ES0302' AND NVL("I"."ITEM_TYPE",'*')<>'Q' AND "I"."ITEM_CLASS"<>'ES0301' AND 
+VQ|R3P|              "I"."ITEM_CLASS"<>'ES0303' AND "I"."ITEM_CLASS"<>'ES0305'))
+VQ|R3P|  47 - filter(("CM"."CLASS_ID"<>'ES0301' AND "CM"."CLASS_ID"<>'ES0302' AND "CM"."CLASS_ID"<>'ES0303' AND "CM"."CLASS_ID"<>'ES0305'))
+VQ|R3P|  48 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  49 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  52 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P|  53 - access("D"."DIVISION_ID"="I"."DIVISION_ID")
+VQ|R3P|  54 - filter("D"."VALID_YN"='Y')
+VQ|R3P|  55 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P|  57 - filter((NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  58 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P|  59 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MU' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF') THEN 'A' ELSE '' END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  60 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  61 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  62 - access("I"."DIVISION_ID"='40')
+VQ|R3P|       filter(("I"."DIVISION_ID"='40' AND (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' 
+VQ|R3P|              OR SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MU' OR SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF')))
+VQ|R3P|  64 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  65 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  68 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P|  70 - filter(("I"."DIVISION_ID"='40' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  71 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P|  72 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  74 - filter(("I"."DIVISION_ID"='40' AND "I"."NICK_NAME" LIKE '%ISUZU%' AND NVL("I"."SCP_FLOW_ID","I"."FLOW_ID")='P5000' AND "I"."ITEM_CLASS" IS NOT NULL AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  76 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  77 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH') THEN 
+VQ|R3P|              'P' WHEN "I"."ITEM_CLASS"='EM0310' THEN 'P' WHEN SUBSTR("I"."ITEM_ID",1,2)='EC' THEN 'A' WHEN SUBSTR("I"."ITEM_ID",1,2)='EA' THEN 'A' ELSE '' END ='E' AND 
+VQ|R3P|              NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  78 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  79 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  80 - access("I"."DIVISION_ID"='82')
+VQ|R3P|       filter(("I"."DIVISION_ID"='82' AND (SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EA')))
+VQ|R3P|  82 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  83 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  86 - access(("CM"."CLASS_ID"='EM0306' OR "CM"."CLASS_ID"='EM0308'))
+VQ|R3P|  88 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  89 - access(("I"."ITEM_CLASS"='EM0306' OR "I"."ITEM_CLASS"='EM0308'))
+VQ|R3P|  90 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  91 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  92 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P|  93 - access("I"."ITEM_CLASS"='EM0304')
+VQ|R3P|  95 - access("CM"."CLASS_ID"='EM0304')
+VQ|R3P|  96 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P|  97 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P|  99 - access("CM"."CLASS_ID"='EM0307')
+VQ|R3P| 100 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 101 - access("I"."ITEM_CLASS"='EM0307')
+VQ|R3P| 102 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 103 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 106 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 108 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 109 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 110 - filter(NULL IS NOT NULL)
+VQ|R3P| 114 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='AP' OR SUBSTR("I"."ITEM_ID",1,2)='AM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' ELSE '' 
+VQ|R3P|              END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 115 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 118 - filter((INTERNAL_FUNCTION("D"."DIVISION_ID") AND "D"."VALID_YN"='Y'))
+VQ|R3P| 119 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P| 120 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              "I"."ITEM_CLASS"<>'ES0302' AND "I"."ITEM_CLASS"<>'ES0301' AND "I"."ITEM_CLASS"<>'ES0303' AND "I"."ITEM_CLASS"<>'ES0305'))
+VQ|R3P| 121 - filter((INTERNAL_FUNCTION("I"."DIVISION_ID") AND NVL("I"."ITEM_TYPE",'*')<>'R' AND (SUBSTR("I"."ITEM_ID",1,2)='AP' OR SUBSTR("I"."ITEM_ID",1,2)='AM' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') AND NVL("I"."ITEM_TYPE",'*')<>'Q' AND 
+VQ|R3P|              "D"."DIVISION_ID"="I"."DIVISION_ID"))
+VQ|R3P| 122 - filter(("CM"."CLASS_ID"<>'ES0301' AND "CM"."CLASS_ID"<>'ES0302' AND "CM"."CLASS_ID"<>'ES0303' AND "CM"."CLASS_ID"<>'ES0305'))
+VQ|R3P| 123 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 124 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 127 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 130 - filter((INTERNAL_FUNCTION("D"."DIVISION_ID") AND "D"."VALID_YN"='Y'))
+VQ|R3P| 131 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P| 133 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 134 - filter((INTERNAL_FUNCTION("I"."DIVISION_ID") AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q' AND "D"."DIVISION_ID"="I"."DIVISION_ID"))
+VQ|R3P| 135 - filter(NULL IS NOT NULL)
+VQ|R3P| 136 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MU' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF') THEN 'A' ELSE '' END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 137 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 138 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 139 - access("I"."DIVISION_ID"='40')
+VQ|R3P|       filter(("I"."DIVISION_ID"='40' AND (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' 
+VQ|R3P|              OR SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MU' OR SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF')))
+VQ|R3P| 141 - filter(NULL IS NOT NULL)
+VQ|R3P| 142 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 143 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 146 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 148 - filter(("I"."DIVISION_ID"='40' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 149 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 150 - filter(NULL IS NOT NULL)
+VQ|R3P| 151 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 153 - filter(("I"."DIVISION_ID"='40' AND "I"."NICK_NAME" LIKE '%ISUZU%' AND NVL("I"."SCP_FLOW_ID","I"."FLOW_ID")='P5000' AND "I"."ITEM_CLASS" IS NOT NULL AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 155 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 156 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH') THEN 
+VQ|R3P|              'P' WHEN "I"."ITEM_CLASS"='EM0310' THEN 'P' WHEN SUBSTR("I"."ITEM_ID",1,2)='EC' THEN 'A' WHEN SUBSTR("I"."ITEM_ID",1,2)='EA' THEN 'A' ELSE '' END ='E' AND 
+VQ|R3P|              NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 157 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 158 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 159 - access("I"."DIVISION_ID"='82')
+VQ|R3P|       filter(("I"."DIVISION_ID"='82' AND (SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EA')))
+VQ|R3P| 161 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 162 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 165 - access(("CM"."CLASS_ID"='EM0306' OR "CM"."CLASS_ID"='EM0308'))
+VQ|R3P| 167 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 168 - access(("I"."ITEM_CLASS"='EM0306' OR "I"."ITEM_CLASS"='EM0308'))
+VQ|R3P| 169 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 170 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 171 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 172 - access("I"."ITEM_CLASS"='EM0304')
+VQ|R3P| 174 - access("CM"."CLASS_ID"='EM0304')
+VQ|R3P| 175 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 176 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 178 - access("CM"."CLASS_ID"='EM0307')
+VQ|R3P| 179 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 180 - access("I"."ITEM_CLASS"='EM0307')
+VQ|R3P| 181 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 182 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 185 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 187 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 188 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 189 - filter(NULL IS NOT NULL)
+VQ|R3P| 193 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='AP' OR SUBSTR("I"."ITEM_ID",1,2)='AM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' ELSE '' 
+VQ|R3P|              END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 194 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 197 - filter((INTERNAL_FUNCTION("D"."DIVISION_ID") AND "D"."VALID_YN"='Y'))
+VQ|R3P| 198 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P| 199 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              "I"."ITEM_CLASS"<>'ES0302' AND "I"."ITEM_CLASS"<>'ES0301' AND "I"."ITEM_CLASS"<>'ES0303' AND "I"."ITEM_CLASS"<>'ES0305'))
+VQ|R3P| 200 - filter((INTERNAL_FUNCTION("I"."DIVISION_ID") AND "D"."DIVISION_ID"="I"."DIVISION_ID" AND NVL("I"."ITEM_TYPE",'*')<>'R' AND (SUBSTR("I"."ITEM_ID",1,2)='AP' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='AM' OR SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 201 - filter(("CM"."CLASS_ID"<>'ES0301' AND "CM"."CLASS_ID"<>'ES0302' AND "CM"."CLASS_ID"<>'ES0303' AND "CM"."CLASS_ID"<>'ES0305'))
+VQ|R3P| 202 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 203 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 206 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 209 - filter((INTERNAL_FUNCTION("D"."DIVISION_ID") AND "D"."VALID_YN"='Y'))
+VQ|R3P| 210 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P| 212 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 213 - filter((INTERNAL_FUNCTION("I"."DIVISION_ID") AND "D"."DIVISION_ID"="I"."DIVISION_ID" AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 214 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MU' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF') THEN 'A' ELSE '' END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 215 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 216 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 217 - access("I"."DIVISION_ID"='40')
+VQ|R3P|       filter(("I"."DIVISION_ID"='40' AND (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' 
+VQ|R3P|              OR SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MU' OR SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF')))
+VQ|R3P| 219 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 220 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 223 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 225 - filter(("I"."DIVISION_ID"='40' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 226 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 227 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 229 - filter(("I"."DIVISION_ID"='40' AND "I"."NICK_NAME" LIKE '%ISUZU%' AND NVL("I"."SCP_FLOW_ID","I"."FLOW_ID")='P5000' AND "I"."ITEM_CLASS" IS NOT NULL AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 231 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 232 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH') THEN 
+VQ|R3P|              'P' WHEN "I"."ITEM_CLASS"='EM0310' THEN 'P' WHEN SUBSTR("I"."ITEM_ID",1,2)='EC' THEN 'A' WHEN SUBSTR("I"."ITEM_ID",1,2)='EA' THEN 'A' ELSE '' END ='E' AND 
+VQ|R3P|              NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 233 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 234 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 235 - access("I"."DIVISION_ID"='82')
+VQ|R3P|       filter(("I"."DIVISION_ID"='82' AND (SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EA')))
+VQ|R3P| 237 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 238 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 241 - access(("CM"."CLASS_ID"='EM0306' OR "CM"."CLASS_ID"='EM0308'))
+VQ|R3P| 243 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 244 - access(("I"."ITEM_CLASS"='EM0306' OR "I"."ITEM_CLASS"='EM0308'))
+VQ|R3P| 245 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 246 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 247 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 248 - access("I"."ITEM_CLASS"='EM0304')
+VQ|R3P| 250 - access("CM"."CLASS_ID"='EM0304')
+VQ|R3P| 251 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 252 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 254 - access("CM"."CLASS_ID"='EM0307')
+VQ|R3P| 255 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 256 - access("I"."ITEM_CLASS"='EM0307')
+VQ|R3P| 257 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 258 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 261 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 263 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 264 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 265 - filter(NULL IS NOT NULL)
+VQ|R3P| 269 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='AP' OR SUBSTR("I"."ITEM_ID",1,2)='AM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' ELSE '' 
+VQ|R3P|              END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 270 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 273 - filter((INTERNAL_FUNCTION("D"."DIVISION_ID") AND "D"."VALID_YN"='Y'))
+VQ|R3P| 274 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P| 275 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              "I"."ITEM_CLASS"<>'ES0302' AND "I"."ITEM_CLASS"<>'ES0301' AND "I"."ITEM_CLASS"<>'ES0303' AND "I"."ITEM_CLASS"<>'ES0305'))
+VQ|R3P| 276 - filter(("D"."DIVISION_ID"="I"."DIVISION_ID" AND INTERNAL_FUNCTION("I"."DIVISION_ID") AND NVL("I"."ITEM_TYPE",'*')<>'R' AND (SUBSTR("I"."ITEM_ID",1,2)='AP' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='AM' OR SUBSTR("I"."ITEM_ID",1,2)='AC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='AA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 277 - filter(("CM"."CLASS_ID"<>'ES0301' AND "CM"."CLASS_ID"<>'ES0302' AND "CM"."CLASS_ID"<>'ES0303' AND "CM"."CLASS_ID"<>'ES0305'))
+VQ|R3P| 278 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 279 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 282 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 285 - filter((INTERNAL_FUNCTION("D"."DIVISION_ID") AND "D"."VALID_YN"='Y'))
+VQ|R3P| 286 - access("D"."ATTRIBUTE3"='81')
+VQ|R3P| 288 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 289 - filter(("D"."DIVISION_ID"="I"."DIVISION_ID" AND INTERNAL_FUNCTION("I"."DIVISION_ID") AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 290 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM') THEN 
+VQ|R3P|              'P' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EC') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA') THEN 'A' WHEN (SUBSTR("I"."ITEM_ID",1,2)='MU' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF') THEN 'A' ELSE '' END ='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 291 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 292 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 293 - access("I"."DIVISION_ID"='40')
+VQ|R3P|       filter(("I"."DIVISION_ID"='40' AND (SUBSTR("I"."ITEM_ID",1,2)='MP' OR SUBSTR("I"."ITEM_ID",1,2)='MM' OR SUBSTR("I"."ITEM_ID",1,2)='MC' OR SUBSTR("I"."ITEM_ID",1,2)='EC' 
+VQ|R3P|              OR SUBSTR("I"."ITEM_ID",1,2)='MT' OR SUBSTR("I"."ITEM_ID",1,2)='MI' OR SUBSTR("I"."ITEM_ID",1,2)='MD' OR SUBSTR("I"."ITEM_ID",1,2)='MA' OR SUBSTR("I"."ITEM_ID",1,2)='EA' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='MU' OR SUBSTR("I"."ITEM_ID",1,2)='MJ' OR SUBSTR("I"."ITEM_ID",1,2)='ME' OR SUBSTR("I"."ITEM_ID",1,2)='MF')))
+VQ|R3P| 295 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 296 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 299 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 301 - filter(("I"."DIVISION_ID"='40' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 302 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 303 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 305 - filter(("I"."DIVISION_ID"='40' AND "I"."NICK_NAME" LIKE '%ISUZU%' AND NVL("I"."SCP_FLOW_ID","I"."FLOW_ID")='P5000' AND "I"."ITEM_CLASS" IS NOT NULL AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 307 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 308 - filter(NULL IS NOT NULL)
+VQ|R3P| 309 - filter((CASE  WHEN "CM"."SCP_OPERATION_GROUP" IS NOT NULL THEN "CM"."SCP_OPERATION_GROUP" WHEN (SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH') THEN 
+VQ|R3P|              'P' WHEN "I"."ITEM_CLASS"='EM0310' THEN 'P' WHEN SUBSTR("I"."ITEM_ID",1,2)='EC' THEN 'A' WHEN SUBSTR("I"."ITEM_ID",1,2)='EA' THEN 'A' ELSE '' END ='E' AND 
+VQ|R3P|              NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 310 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 311 - filter(("I"."ITEM_CLASS" IS NOT NULL AND (SUBSTR("I"."ITEM_CLASS",1,2)='EM' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES19' OR SUBSTR("I"."ITEM_CLASS",1,4)='ES20') AND 
+VQ|R3P|              NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 312 - access("I"."DIVISION_ID"='82')
+VQ|R3P|       filter(("I"."DIVISION_ID"='82' AND (SUBSTR("I"."ITEM_ID",1,2)='EC' OR SUBSTR("I"."ITEM_ID",1,2)='EM' OR SUBSTR("I"."ITEM_ID",1,2)='EH' OR 
+VQ|R3P|              SUBSTR("I"."ITEM_ID",1,2)='EA')))
+VQ|R3P| 314 - filter(NULL IS NOT NULL)
+VQ|R3P| 315 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 316 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 319 - access(("CM"."CLASS_ID"='EM0306' OR "CM"."CLASS_ID"='EM0308'))
+VQ|R3P| 321 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 322 - access(("I"."ITEM_CLASS"='EM0306' OR "I"."ITEM_CLASS"='EM0308'))
+VQ|R3P| 323 - filter(NULL IS NOT NULL)
+VQ|R3P| 324 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 325 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 326 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 327 - access("I"."ITEM_CLASS"='EM0304')
+VQ|R3P| 329 - access("CM"."CLASS_ID"='EM0304')
+VQ|R3P| 330 - filter(NULL IS NOT NULL)
+VQ|R3P| 331 - filter((NVL("CM"."SCP_OPERATION_GROUP",'P')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 332 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 334 - access("CM"."CLASS_ID"='EM0307')
+VQ|R3P| 335 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 336 - access("I"."ITEM_CLASS"='EM0307')
+VQ|R3P| 337 - filter(NULL IS NOT NULL)
+VQ|R3P| 338 - filter((NVL("CM"."SCP_OPERATION_GROUP",'E')='E' AND NVL("CM"."SCP_EXC_YN",'N')<>'Y'))
+VQ|R3P| 339 - access("CM"."CLASS_ID"="I"."ITEM_CLASS")
+VQ|R3P| 342 - access(("CM"."CLASS_ID"='ES0301' OR "CM"."CLASS_ID"='ES0302' OR "CM"."CLASS_ID"='ES0303' OR "CM"."CLASS_ID"='ES0305'))
+VQ|R3P| 344 - filter(("I"."DIVISION_ID"='82' AND NVL("I"."ITEM_TYPE",'*')<>'R' AND NVL("I"."ITEM_TYPE",'*')<>'Q'))
+VQ|R3P| 345 - access(("I"."ITEM_CLASS"='ES0301' OR "I"."ITEM_CLASS"='ES0302' OR "I"."ITEM_CLASS"='ES0303' OR "I"."ITEM_CLASS"='ES0305'))
+VQ|R3P| 346 - filter("XB"."ACTIVE_FLAG"='Y')
+VQ|R3P| 347 - access("XA"."CHILD_ITEM_ID"="XB"."ITEM_ID" AND "XA"."CHILD_COMPANY_ID"="XB"."COMPANY_ID" AND "XA"."CHILD_DIVISION_ID"="XB"."DIVISION_ID" AND 
+VQ|R3P|              "XA"."CHILD_SITE_ID"="XB"."SITE_ID")
+VQ|R3P| 348 - access("XA"."MODEL_ID"="XC"."ITEM_ID" AND "XA"."COMPANY_ID"="XC"."COMPANY_ID" AND "XA"."DIVISION_ID"="XC"."DIVISION_ID" AND "XA"."SITE_ID"="XC"."SITE_ID")
+VQ|R3P| 349 - filter("XC"."ACTIVE_FLAG"='Y')
+VQ|R3P| 350 - filter("T"."VALID_YN"='Y')
+VQ|R3P| 351 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 352 - filter(VALUE(KOKBF$)=:B1)
+VQ|R3P| 353 - filter(((TRIM(:B4) IS NULL OR  IS NOT NULL) AND (TRIM(:B6) IS NULL OR  IS NOT NULL) AND (TRIM(:B1) IS NULL OR  IS NOT NULL) AND (TRIM(:B2) IS NULL OR  IS NOT NULL)))
+VQ|R3P| 354 - access("A"."ITEM_ID"="XE"."ITEM_ID" AND "B"."SCM_SITE_ID"="XE"."PLANT_SITE_ID" AND "B"."COMPANY_ID"="XE"."COMPANY_ID" AND "B"."SITE_ID"="XE"."SITE_ID" AND 
+VQ|R3P|              "B"."PLANT_ID"="XE"."PLANT_ID")
+VQ|R3P| 356 - access("A"."ITEM_ID"="XF"."ITEM_ID" AND "B"."SCM_SITE_ID"="XF"."PLANT_SITE_ID")
+VQ|R3P| 358 - access("A"."ITEM_ID"="XG"."ITEM_ID" AND "B"."SCM_SITE_ID"="XG"."PLANT_SITE_ID")
+VQ|R3P| 361 - access("A"."PLANT_SITE_ID"="B"."SCM_SITE_ID")
+VQ|R3P|       filter((("A"."DIVISION_ID"="B"."DIVISION_ID" AND "B"."OPERATION_GROUP"<>'E') OR "B"."OPERATION_GROUP"='E'))
+VQ|R3P| 363 - filter("C"."VALID_YN"='Y')
+VQ|R3P| 364 - access("C"."LOOKUP_TYPE"='OPERATION_GROUP')
+VQ|R3P| 365 - filter("B"."OPERATION_GROUP" IS NOT NULL)
+VQ|R3P| 366 - access("B"."SITE_TYPE"='PLANT')
+VQ|R3P| 367 - filter((TRIM(:B5) IS NULL OR "A"."VALID_YN"=:B5))
+VQ|R3P| 369 - access("D"."SEGMENT1"="B"."OPERATION_GROUP" AND "D"."LOOKUP_TYPE"='OPERATION_GROUP' AND "D"."VALID_YN"='Y')
+VQ|R3P| 372 - filter((TRIM(:B4) IS NULL OR  IS NOT NULL))
+VQ|R3P| 375 - filter("Y"."VALID_YN"='Y')
+VQ|R3P| 377 - access("Y"."DIVISION_ID"="X"."DIVISION_ID" AND "Y"."SCM_SITE_ID"="X"."PLANT_SITE_ID" AND "Y"."LINE_ID"="X"."LINE_ID")
+VQ|R3P|       filter(("Y"."LINE_ID"="X"."LINE_ID" AND "Y"."SCM_SITE_ID"="X"."PLANT_SITE_ID" AND "Y"."DIVISION_ID"="X"."DIVISION_ID"))
+VQ|R3P| 378 - filter("X"."VALID_YN"='Y')
+VQ|R3P| 379 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 382 - filter((TRIM(:B4) IS NULL OR  IS NOT NULL))
+VQ|R3P| 384 - filter(("X"."VALID_YN"='Y' AND SYS_OP_BLOOM_FILTER(:BF0002,"X"."ITEM_ID","X"."PLANT_SITE_ID")))
+VQ|R3P| 385 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 388 - filter((TRIM(:B4) IS NULL OR  IS NOT NULL))
+VQ|R3P| 390 - access("Y"."DIVISION_ID"="X"."DIVISION_ID" AND "Y"."OPERATION_ID"="X"."OPERATION_ID" AND "Y"."LINE_ID"="X"."LINE_ID")
+VQ|R3P| 391 - filter("X"."VALID_YN"='Y')
+VQ|R3P| 392 - filter("Y"."ACTIVE_FLAG"='Y')
+VQ|R3P| 393 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 394 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 395 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 396 - filter((UPPER(:B1) LIKE '%'||UPPER(VALUE(KOKBF$))||'%' OR  IS NOT NULL))
+VQ|R3P| 397 - filter(VALUE(KOKBF$) IS NOT NULL)
+VQ|R3P| 398 - filter(UPPER("XA"."NICK_NAME") LIKE '%'||UPPER(:B1)||'%')
+VQ|R3P| 399 - access("XA"."ITEM_ID"=:B1)
+VQ|R3P| 400 - filter("KOKBF$"."TOKEN"=:B1)
+VQ|R3P| 404 - filter(("S"."NICK_NAME" IS NOT NULL AND SYS_OP_BLOOM_FILTER(:BF0000,"S"."ITEM_ID")))
+VQ|R3P| 
+VQ|END|2026-12-16 16:31:41

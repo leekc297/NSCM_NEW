@@ -1,0 +1,8 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,B21,틀,별도 필드가 아니라 FROM_,'A가 아니라 B' 틀 → B 만 쓰기,"FROM/TO 날짜 형식 파싱 실패(DateTime.ParseExact(v,""yyyyMMdd"",null) catch, MSG00219 대소비교와 별개 가드), 본 회차 원문 재확인(.cs:700-713) 결과 ""Work Date"" 라는 별도 필드가 아니라 FROM_YYYYMMDD/TO_YYYYMMDD 자체의 형식 오류 가드로 확정",문장
+4.AS-IS↔TO-BE 매핑,C51,수식어,규/기존행 모두 더블클릭으,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"_isEditMode 축 제거(§11) → AS-IS Edit 모드에서 기존행도 ITEM_ID 팝업이 열렸으므로, TO-BE 는 ITEM_ID 가 편집가능 컬럼인 한 신규/기존행 모두 더블클릭으로 Item 팝업을 연다(handleDblClick, design 01 §2)",문장
+4.AS-IS↔TO-BE 매핑,C59,수식어,규/기존행 모두 상시 re,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"safetyStockEditLock.ts LOCKED_ALWAYS: DIVISION_ID + 감사컬럼 5개는 신규/기존행 모두 상시 read-only(Edit 모드 해제 시에도 잠긴 채 유지된 AS-IS #3/#4 그대로), 그 외 컬럼은 편집 가능",문장
+4.AS-IS↔TO-BE 매핑,A104,소개·맺음,ead 해 아래와 같이 정정했다,'다음과 같다' 삭제 — 바로 내용 쓰기,)을 직접 read 해 아래와 같이 정정했다(goal.md v2 ④ 전문 참조):,문장
+4.AS-IS↔TO-BE 매핑,A113,수식어,-IS 에 실제로 노출돼 있다,삭제,Site/Type/Stage 필드는 AS-IS 에 실제로 노출돼 있다(④-3): Designer.cs 좌표 실측(cboType,문장
+4.AS-IS↔TO-BE 매핑,A158,수식어,S 에서도 실제로 발생하지 않,삭제,"AS-IS 에서도 실제로 발생하지 않는 동작이므로 TO-BE 에도 추가하지 않는다, plan.md 4-2 항목의 원래",문장

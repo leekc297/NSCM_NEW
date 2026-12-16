@@ -1,0 +1,112 @@
+{
+  "id": "20261216044110_SELF",
+  "at": "2026-12-16T04:41:10+09:00",
+  "ms": 1797363670503,
+  "source": "self",
+  "status": "applied",
+  "sig": "run_docs_batch.py 를 selftest_scan_ignore.csv 에 추가 run_verify.py save_residue.py 실행 껍데기",
+  "title": "run_docs_batch.py 를 selftest_scan_ignore.csv 에 추가(run_verify.py, save_residue.py 실행 껍데기)",
+  "evidence": "입력 key S1|tools/Harness/verify/run_docs_batch.py(우선순위 2). 메뉴마다 run_verify.py 를 subprocess 로 실행(56줄)하고 save_residue.py 를 실행(59줄)한 rc 만 _batch_docs.csv 에 적음(63줄). 판정 함수 없음. 대상 메뉴 고르기 39~43줄은 main 안에 있어 함수를 떼어 내야 시험할 수 있음. 영역 조건 '판정·출력·종료 코드를 바꾸지 않고 selftest 와 --selftest 분기만 더함'을 넘음. argparse 31줄은 --selftest 를 받지 않음.",
+  "targets": [
+    "tools/Harness/rules/selftest_scan_ignore.csv"
+  ],
+  "before_after": "반영 전 2행(facts_auth_db, _tmp_new_sort). 반영 뒤 4줄째 행 추가: `/run_docs_batch\\.py$,run_verify.py·save_residue.py 메뉴별 실행 껍데기(판정 함수 없음 · 메뉴 고르기는 main 안),tools/Harness/verify/run_docs_batch.py:56`.",
+  "verify": "python tools/Harness/verify/selftest_scan.py --selftest = ALL PASS. 실행 결과에서 S1|tools/Harness/verify/run_docs_batch.py 묶음 1 → 0, ignored 2 → 3. 반영 전 미측정. 입력 기준 totals S1 52 → 51.",
+  "rollback": "selftest_scan_ignore.csv 에서 run_docs_batch 행을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T04:46:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T04:48:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 04:38:36), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0446"
+    },
+    {
+      "at": "2026-12-16T04:48:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T04:52:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T04:52:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 04:48:55 실행. selftest_scan.py --selftest ALL PASS(반영 전 → 반영 뒤 같음). selftest_scan.py '[selftest_scan] 묶음 52개 · 2단계 4 · 예외 2' → '묶음 51개 · 우선순위 1단계 0 · 2단계 3 · 3단계 48 · 예외 3 · 예외 행 오류 0 · 오류 0'. run_docs_batch 묶음 1 → 0. · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T04-48-24_claude_orch.log",
+      "sec": 45,
+      "costUsd": 0.590538,
+      "files": [
+        "tools/Harness/rules/selftest_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/run_docs_batch.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797364002489,
+  "autoFp": "ccf3fdcf5c",
+  "applyStartMs": 1797364104647,
+  "aiEndMs": 1797364149266,
+  "verifyJudge": {
+    "at": "2026-12-16T04:49:12+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0446",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797364370667,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest: 반영 전 ALL PASS(PASS 8항목) → 반영 뒤 ALL PASS(PASS 8항목, FAIL 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py: 반영 전 출력 4줄 '자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 2', 예외 2 → 반영 뒤 run_docs_batch 0줄, work_SELFTEST.json 에 키 S1|tools/Harness/verify/run_docs_batch.py 없음, ignored 3"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "work_SELFTEST.json totals: 반영 전 '묶음 52개' → 반영 뒤 {'S1': 51}, prio {'1': 0, '2': 3, '3': 48}"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/selftest_scan_ignore.csv"
+    ],
+    "verify_result": "2026-12-16 04:48:55 실행. selftest_scan.py --selftest ALL PASS(반영 전 → 반영 뒤 같음). selftest_scan.py '[selftest_scan] 묶음 52개 · 2단계 4 · 예외 2' → '묶음 51개 · 우선순위 1단계 0 · 2단계 3 · 3단계 48 · 예외 3 · 예외 행 오류 0 · 오류 0'. run_docs_batch 묶음 1 → 0.",
+    "obsolete": null,
+    "note": "추가 행: /run_docs_batch\\.py$,run_verify.py·save_residue.py 메뉴별 실행 껍데기(판정 함수 없음 · 메뉴 고르기는 main 안),tools/Harness/verify/run_docs_batch.py:56. 근거 run_docs_batch.py 56줄 run_verify.py subprocess, 59줄 save_residue.py subprocess, 63줄 rc 기록, 판정 함수 없음 확인. 검사 출력 임시 파일 .vibe/tmp_sts_*.txt 4개는 확인 뒤 지움. 걸린 시간 약 3분, selftest_scan 실행 4회가 대부분."
+  },
+  "snap": "prop_20261216044110_SELF"
+}

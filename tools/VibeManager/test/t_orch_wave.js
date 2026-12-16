@@ -135,6 +135,19 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
     const j = (pend, running, held) => bt.joinable(pend, { get: id => [A, B, D].find(q => q.id === id), running, held, max: 4 }).add.map(x => x.id).join(); const r1 = [j([B, D], [A]), j([A, D], [B]), j([A], [mk('tz', ['tools/tz.js'])], [B])];
     chk('더하기: 진행 중, 먼저 종료한 안과 같은 기준', r1.join('/') === '/td/', r1); bt.setPar(p0 >= 2 ? p0 : 1); if (old != null) fs.writeFileSync(bf, old); else fs.unlinkSync(bf);
   } chk('플랜에 선후 관계가 없으면 순차',bt.group({ order: S.order }, L, 3, () => false).length === 1);
+  { // 개선안 20261215000632_SELF: 목록 밖 급한 안이 줄 맨 앞이어도 파일이 겹치지 않는 목록 항목과 같이 묶음. 게이트를 막는 안(S1, S2, S4, 게이트를 막는 시험 고침)은 종전대로 단독
+    const bf = path.join(vibeDir, 'orch', 'batch.json'); const old = fs.existsSync(bf) ? fs.readFileSync(bf, 'utf8') : null; const p0 = bt.par();
+    const rf = path.join(vibeDir, 'orch', 'selfcheck', 'result.json'); const rOld = fs.existsSync(rf) ? fs.readFileSync(rf, 'utf8') : null; fs.mkdirSync(path.dirname(rf), { recursive: true }); fs.writeFileSync(rf, JSON.stringify({ checks: { S2: { items: [{ level: 'fail', key: 'S2|t_gb.js' }] } } }));
+    const U = mk('u1', ['tools/u1.js'], { level: 'L3', recurSig: 'sig u1' }); const B1 = mk('b1', ['tools/b1.js']), B2 = mk('b2', ['tools/b2.js']), B3 = mk('b3', ['tools/u1.js']); const S2 = mk('s2', ['tools/s2.js'], { selfKey: 'S2|t_x.js' }); const G = mk('g1', ['tools/VibeManager/test/t_gb.js']);
+    fs.writeFileSync(bf, JSON.stringify({ id: 'BURG', phase: 'run', order: ['b1', 'b2', 'b3'], deps: {} })); bt.setPar(4); const all = [U, B1, B2, B3, S2, G];
+    const w = pend => { const g = bt.wave(pend, { get: id => all.find(q => q.id === id), max: 4 }); return g ? g.map(x => x.id).join() : null; };
+    chk('급한 안 ① 목록 밖 급한 L3 안이 맨 앞 + 겹치지 않는 목록 항목 2건 = 급한 안을 첫 안으로 3건', bt.urgent(U) && w([U, B1, B2]) === 'u1,b1,b2', w([U, B1, B2]));
+    chk('급한 안 ② 급한 안과 같은 파일인 목록 항목은 묶음에서 빠짐', w([U, B3, B1, B2]) === 'u1,b1,b2', w([U, B3, B1, B2]));
+    chk('급한 안 ③ selfKey S2| 안이 맨 앞 = null, 줄 중간이면 묶음 후보에서 뺌', bt.urgent(S2) && w([S2, B1, B2]) === null && w([B1, S2, B2]) === 'b1,b2', [w([S2, B1, B2]), w([B1, S2, B2])]);
+    chk('급한 안 ④ 게이트를 막는 시험 고침 안이 맨 앞 = null', bt.gateBlockFix(G) && w([G, B1, B2]) === null, [bt.gateBlockFix(G), w([G, B1, B2])]);
+    chk('급한 안 ⑤ 급한 안이 없으면 종전과 같음', w([B1, B2, B3]) === 'b1,b2,b3', w([B1, B2, B3]));
+    bt.setPar(p0 >= 2 ? p0 : 1); if (old != null) fs.writeFileSync(bf, old); else fs.unlinkSync(bf); if (rOld != null) fs.writeFileSync(rf, rOld); else fs.unlinkSync(rf);
+  }
   { const all = new Set(L.map(p => p.id)); chk('적게 묶인 사유(R318): 대상 파일 겹침, 선후 관계, 사유 없음', bt.lessWhy(S, L[1], [L[1]], [L[0]], all) === '대상 파일 겹침' && bt.lessWhy(S, L[6], [L[6]], [L[0]], all) === '선후 관계' && bt.lessWhy(S, L[0], [L[0]], [], all) === '', [bt.lessWhy(S, L[1], [L[1]], [L[0]], all), bt.lessWhy(S, L[6], [L[6]], [L[0]], all)]); }
   chk('전체 차례 = 빠짐 없이 한 번씩', bt.waves(S, L, 3, () => false).flat().sort().join() === '1,2,3,4,5,6,7');
   chk('진행 방식 저장: 기본 순차, 2~10만', bt.par() === 1 && bt.setPar(2) === 2 && bt.par() === 2 && bt.setPar(10) === 10 && bt.par() === 10 && bt.setPar(11) === 1);

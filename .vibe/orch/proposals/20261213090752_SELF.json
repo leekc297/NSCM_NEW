@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:07:52+09:00",
   "ms": 1797120472087,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "mssql 팩 자체 시험에 pymssql 인자 전달 사례 없음",
   "title": "mssql 팩 자체 시험에 pymssql 인자 전달 사례 없음",
   "evidence": "tools/packs/asis-db/mssql/selftest.py:31-49 FakeCursor, FakeConn 은 execute(sql, *args) 만 받고 모듈 이름이 pymssql 이 아니라 contract.py _select 의 pymssql 갈래를 지나지 않음",
@@ -18,12 +18,104 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:55:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:55:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0555"
+    },
+    {
+      "at": "2026-12-16T05:55:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:57:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:57:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. python -u tools/packs/asis-db/mssql/selftest.py: 반영 전 PASS 16건, ALL PASS, 보낸 SQL 3건 → 반영 뒤(2026-12-16 05:56:23) PASS 17건, ALL PASS, 보낸 SQL 4건(SELECT), DB 쓰기 호출 0건 · 변경 9개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-55-57_20261213090752SELF_claude_orch.log",
+      "sec": 61,
+      "costUsd": 0.6251786,
+      "files": [
+        "tools/DbConn/dbconn.py",
+        "tools/Harness/harness.json",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/packs/asis-db/mssql/selftest.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204095115_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368150588,
+  "autoFp": "d0d9d49fa2",
+  "applyStartMs": 1797368157094,
+  "aiEndMs": 1797368217838,
+  "verifyJudge": {
+    "at": "2026-12-16T05:57:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0555",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368220674,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/asis-db/mssql/selftest.py 실행, 종료 정상, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 PASS 16건 ALL PASS → 반영 뒤 PASS 17건 ALL PASS. 추가 줄 'PASS pymssql 연결 = %s 문장, 인자 튜플 1개 : [(\"SELECT name FROM sys.objects WHERE name LIKE %s AND type = '5%%'\", (('UP_%',),))]'"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-db/mssql/selftest.py"
+    ],
+    "verify_result": "python -u tools/packs/asis-db/mssql/selftest.py: 반영 전 PASS 16건, ALL PASS, 보낸 SQL 3건 → 반영 뒤(2026-12-16 05:56:23) PASS 17건, ALL PASS, 보낸 SQL 4건(SELECT), DB 쓰기 호출 0건",
+    "obsolete": null,
+    "note": "PymssqlConn.__module__ = 'pymssql._mssql' 인 가짜 연결로 contract.py:58-60 pymssql 갈래를 지나게 함. 반영 전 contract(.bak_20261213_self0905:56)였다면 '?' 문장과 풀린 인자가 기록돼 이 시험이 FAIL 함(원문 읽고 따짐, 실행 안 함). run_all.js 전체 시험은 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261213090752_SELF",
+  "earlyClosed": "2026-12-16T05:57:00+09:00"
 }

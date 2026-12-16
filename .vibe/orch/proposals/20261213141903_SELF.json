@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:19:03+09:00",
   "ms": 1797139143387,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "프로필에 있고 gn_db.js 가 만들지 않는 조직 번호 다국어 표 생성",
   "title": "프로필에 있고 g4_db.js 가 만들지 않는 조직, 번호, 다국어 표 생성",
   "evidence": "2026-12-13 측정. 생성기에 대응 표가 없는 프로필 표: orgKey TB_COMPANY, TB_PLANT, TB_COMP_PLANT_MAP, TB_TENANT, TB_GROUP / codeNumbering S TB_CODE, L TB_NUM_SEQ / localeCurrency TB_MSG, TB_CODE_LANG, TB_MENU_LANG, TB_TIMEZONE",
@@ -19,12 +19,100 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:49:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:49:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:45:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self0649"
+    },
+    {
+      "at": "2026-12-16T06:49:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:53:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.3초) · 25.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:53:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:50~06:55. 반영 전 → 반영 뒤 = 생성되지 않는 프로필 표 11개 → 0개. node --check g4_db.js, t_gen_db.js = SYNTAX_OK. node tools/VibeManager/test/t_gen_db.js tools/VibeManager = 'ALL PASS  PASS 127'(종료 코드 0, 새 시험 ⑫-3 4건 PASS: '생성되지 않는 표 0개', '명명, NOT NULL, FK 검사 0건(8개 조합)', 'E 조직 표 키 = 테넌트 → 그룹 → 회사 → 사업장 F · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T06-49-34_20261213141903SELF_claude_orch.log",
+      "sec": 201,
+      "costUsd": 1.5325932,
+      "files": [
+        "tools/Harness/generative/g4_db.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_gen_db.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:03:40+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9800, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209015744_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797371368241,
+  "autoFp": "411ad67207",
+  "applyStartMs": 1797371374940,
+  "aiEndMs": 1797371576264,
+  "verifyJudge": {
+    "at": "2026-12-16T06:52:59+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.3초) · 25.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0649",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797371604882,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_g4/measure.js (2026-12-16 06:51:58): S, M, L, E × oracle19c, mssql 8개 조합에서 orgKey, codeNumbering, localeCurrency gen 표(inherits 펼침) 모두 생성 표에 있음. 예 E: TB_COMPANY,TB_PLANT,TB_COMP_PLANT_MAP,TB_TENANT,TB_GROUP / SYS_CODE_GRP,SYS_CODE,SYS_NUM_RULE,TB_NUM_SEQ / TB_MSG,TB_CODE_LANG,TB_MENU_LANG,SYS_CURRENCY,SYS_EXCH_RATE,TB_TIMEZONE 없음=-. 8개 조합 gate=true, naming=0, notNull=0, fk=0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령 반영 전(06:50:22) '생성되지 않는 표 11 TB_COMPANY,SYS_CODE,TB_PLANT,TB_MSG,TB_COMP_PLANT_MAP,TB_NUM_SEQ,TB_CODE_LANG,TB_MENU_LANG,TB_TENANT,TB_GROUP,TB_TIMEZONE' → 반영 뒤(06:51:58) '생성되지 않는 표 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g4_db.js",
+      "tools/VibeManager/test/t_gen_db.js"
+    ],
+    "verify_result": "2026-12-16 06:50~06:55. 반영 전 → 반영 뒤 = 생성되지 않는 프로필 표 11개 → 0개. node --check g4_db.js, t_gen_db.js = SYNTAX_OK. node tools/VibeManager/test/t_gen_db.js tools/VibeManager = 'ALL PASS  PASS 127'(종료 코드 0, 새 시험 ⑫-3 4건 PASS: '생성되지 않는 표 0개', '명명, NOT NULL, FK 검사 0건(8개 조합)', 'E 조직 표 키 = 테넌트 → 그룹 → 회사 → 사업장 FK 사슬', 'S = TB_COMPANY(회사 키), 사업장·문구·채번·테넌트 표 없음'; ⑬ 16개 조합 ddlStatic 합계 0). node g4_db.js --selftest = 'ALL PASS 16'. 전체 시험 run_all.js 는 묶음 지시로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "g4_db.js commonTables 에 추가: 조직 표 TB_COMPANY(S~), TB_PLANT(M~), TB_COMP_PLANT_MAP(L~), TB_TENANT, TB_GROUP(E), FK 사슬 테넌트 → 그룹 → 회사 → 사업장. 번호 SYS_CODE 를 S 부터 생성(SYS_CODE_GRP FK 는 M 부터), TB_NUM_SEQ(L~, SYS_NUM_RULE FK). 다국어 TB_MSG(M~), TB_CODE_LANG, TB_MENU_LANG(L~, SYS_LANG FK 는 L 부터), TB_TIMEZONE(E). 기존 시험 ④ 'SYS_CODE = M 부터'는 프로필 codeNumbering.gen.S tables=[SYS_CODE] 와 어긋나 'SYS_CODE S 부터, 그룹 FK M 부터'로 고침. localeCurrency E columns(CUR_CD, AMT_LOC, AMT_DOC, TZ_CD)의 업무 표 칸 추가는 이 안 범위(표 생성) 밖이라 고치지 않음. 추가 확인 후보: flow.js --selftest(g4_db.js 사용)는 미실행, 게이트 전체 시험에서 확인. 앞선 반영 20261209014509_SELF, 20261209020456_SELF 의 컴파일 연결, ddlStatic 기록은 그대로 두었고 ⑬ 시험 PASS 로 확인함",
+    "followups": []
+  },
+  "snap": "prop_20261213141903_SELF",
+  "earlyClosed": "2026-12-16T06:53:24+09:00"
 }

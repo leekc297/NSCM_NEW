@@ -1,0 +1,102 @@
+{
+ "proposal": {
+  "id": "20261213115846_SELF",
+  "title": "합치기 도구가 spec_text.json(교체 문장, 행 키)을 읽는 연결 없음",
+  "evidence": "vibe-merge.js loadSpecIndex 는 key 를 색인 '항목' 값으로 내고 text 를 내지 않음. user_rules, user_checks, quick 60행은 항목(UR-R15, Q003)과 합치기 행 키(R15, groups[0].items[2])가 달라 NO_ROW 60(2026-12-13 11:57)",
+  "targets": [
+   "tools/VibeManager/vibe-merge.js",
+   "tools/VibeManager/test/t_vibe_merge.js"
+  ],
+  "before_after": "loadSpecIndex 결과 text 0행, 키 불일치 60행 → opts.textFile(spec_text.json)을 주면 file, item 으로 짝지어 key, text 를 채움",
+  "verify": "loadSpecIndex 에 textFile 을 준 뒤 greenfield merge 의 specReport 집계. 지금 SWAP 0, NO_ROW 60. 이 변경만으로 기대 SWAP 87, NO_ROW 0",
+  "sig": "합치기 도구가 spec_text.json 교체 문장 행 키 을 읽는 연결 없음",
+  "check": "FU",
+  "selfKey": "FU|20261205170229_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node vm_spec_measure.js <repo> text 를 실행함. loadSpecIndex(spec_draft_index.csv, {textFile: spec_text.json}) 결과 105행, text 86행. manifest.json 62개와 layers 4개(user_rules, user_checks, quick, steps)로 greenfield merge 를 돌린 specReport = {SWAP:72, DROP:18, NO_ROW:1}, errors 0"
+   },
+   {
+    "n": 2,
+    "result": "fail",
+    "expect": "SWAP 72, NO_ROW 0",
+    "note": "반영 전 {TEXT_PENDING:27, DROP:4, NO_ROW:60}(SWAP 0) → 반영 뒤 {SWAP:72, DROP:18, NO_ROW:1}. SWAP 은 바로잡은 기대 72와 같음. NO_ROW 1건 = tools/VibeManager/quick.json Q057. spec_text.json 의 Q057 행이 key '' 이고 text 없음(색인 99행 미해결 2). 짝을 지어도 행 키가 없어 남음. 원인은 대상 밖 자료라 followups 에 적음"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/vibe-merge.js",
+   "tools/VibeManager/test/t_vibe_merge.js"
+  ],
+  "verify_result": "2026-12-16 11시 전후. node --check vibe-merge.js, t_vibe_merge.js = CHECK_OK. node tools/VibeManager/test/t_vibe_merge.js = ALL PASS 84/84(새 시험 6건 포함). node vibe-merge.js --selftest = ALL PASS 22/22. python tools/Docs/doc_style.py tools/VibeManager/vibe-merge.js --quiet = '문장 57 | 위반 0'(반영 전 0 → 0). specReport 반영 전 SWAP 0, NO_ROW 60, TEXT_PENDING 27, DROP 4 → 반영 뒤 SWAP 72, NO_ROW 1, TEXT_PENDING 0, DROP 18. run_all.js 는 묶음 지시대로 실행하지 않음",
+  "obsolete": null,
+  "note": "[기대값 확인] v2 의 SWAP 87 → 72 를 편집 전에 바로잡음. spec_text.json text 86행 중 14행의 파일(Doc/_rules_v2/hooks 6개, tools/Harness/rules/_candidates.md 등)이 합치기 대상 66개에 없음. 앞선 반영 20261213115852_SELF(DROP 처리)는 vibe-merge.js 에 들어 있고 건드리지 않음. loadSpecIndex 함수와 머리 주석 11줄만 Edit 로 고침",
+  "followups": [
+   {
+    "title": "spec_text.json quick.json Q057 행 키 빈 값 채우기",
+    "evidence": "Doc/vm_multi_project/p3/spec_draft/spec_text.json Q057 행 key '' 이고 text 없음. spec_draft_index.csv 99행 Q057 미해결 2. textFile 연결 뒤에도 NO_ROW 1",
+    "targets": [
+     "Doc/vm_multi_project/p3/spec_draft/spec_text.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "Q057 key '' → quick.json 합치기 행 키(groups[n].items[m])",
+    "verify": "node vm_spec_measure.js <repo> text. 지금 NO_ROW 1. 이 변경만으로 기대 NO_ROW 0",
+    "rollback": "spec_text.json .bak 사본으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "개선안 기대값 SWAP 87 → 72 차이 기록",
+    "evidence": "spec_text.json text 86행 중 14행의 파일이 p3/manifest.json 62개와 layers 4개 항목에 없음. 87은 text 86행보다 큰 값이라 나올 수 없음",
+    "targets": [
+     "Doc/vm_multi_project/p3/manifest.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "manifest 밖 판 파일 14개(Doc/_rules_v2/hooks 6개, tools/Harness rules, prompts, VibeManager/rules/40_SEARCH_COND.md)의 합치기 항목을 더할지 정함",
+    "verify": "반영 전 미측정. 항목을 더하면 SWAP 72 → 최대 86",
+    "rollback": "manifest.json .bak 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "10:41:35 VMO: 반영 시작",
+  "10:42:06 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 2개 · 다시 대기(실패로 세지 않음)",
+  "10:43:37 VMO 자동(게이트 통과 조건): 승인",
+  "10:47:49 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9883, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1044",
+  "10:48:03 VMO: 반영 시작",
+  "10:52:58 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "10:52:58 VMO: 기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님",
+  "10:52:58 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 11시 전후. node --check vibe-merge.js, t_vibe_merge.js = CHECK_OK. node tools/VibeManager/test/t_vibe_merge.js = ALL PASS 84/84(새 시험 6건 포함). node vibe-merge.js --selftest = ALL PASS 22/22. python tools/Docs/doc_style.py tools/VibeManager/vibe-merge.js --quiet = '문장 57 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213115846_SELF",
+ "heldFollowups": [
+  {
+   "title": "spec_text.json quick.json Q057 행 키 빈 값 채우기",
+   "evidence": "Doc/vm_multi_project/p3/spec_draft/spec_text.json Q057 행 key '' 이고 text 없음. spec_draft_index.csv 99행 Q057 미해결 2. textFile 연결 뒤에도 NO_ROW 1",
+   "targets": [
+    "Doc/vm_multi_project/p3/spec_draft/spec_text.json"
+   ]
+  },
+  {
+   "title": "개선안 기대값 SWAP 87 → 72 차이 기록",
+   "evidence": "spec_text.json text 86행 중 14행의 파일이 p3/manifest.json 62개와 layers 4개 항목에 없음. 87은 text 86행보다 큰 값이라 나올 수 없음",
+   "targets": [
+    "Doc/vm_multi_project/p3/manifest.json"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

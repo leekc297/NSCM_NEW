@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+3.VALIDATION취합,E19,수식어,가로·세로 모두 Cente,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"날짜 컬럼은 SCP0009 결과 행마다 생성되는 Combo(YesOrNo) 셀입니다. 폭은 70이고 가로·세로 모두 Center입니다, 근거: grid_code 263",문장
+3.VALIDATION취합,E22,번역투,월·주·일)와의 대응은 확,조사 겹침('~에서의') → 풀어 쓰기(예: 화면에서의 조회 → 화면 조회),"헤더는 3단입니다. row 0 = LARGE_CLASS_LABEL_NAME, row 1 = SMALL_CLASS_LABEL_NAME이 같은 값끼리 병합되며 높이는 20입니다, 근거: grid_code(인자 3), 버킷 단위(월·주·일)와의 대응은 확인 필요",문장
+4.MATRIX_Division,A5,수식어,ision 모두 같습니다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"시트 Shipment Working Day의 메타 컬럼은 COMPANY_ID, DIVISION_ID 2개입니다. 14개 division 모두 같습니다(기본 2).",문장

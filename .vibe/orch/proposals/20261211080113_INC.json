@@ -106,7 +106,9 @@
     }
   ],
   "recurSig": {
-    "rules": [],
+    "rules": [
+      "R12|S13|U21|게이트 시험"
+    ],
     "funcs": [
       {
         "file": "orch-batch.js",

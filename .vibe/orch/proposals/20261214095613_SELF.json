@@ -3,7 +3,7 @@
   "at": "2026-12-14T09:56:13+09:00",
   "ms": 1797209773398,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/user_rules.json|rn문장이n시간기준그대로이고status가active라n시간기준인rn",
   "title": "사용자 지시 R591 같은 문제: tools/VibeManager/user_rules.json:7331 R589 문장이 2시간 기준 그대로이고 status 가 active 라 1시간 기준인 R591 과 어긋나는 규칙 2개가 함께 살아 있음",
   "evidence": "규칙 R591 \"여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP 으로 두고 보류 명단에 등록한 뒤 다음 항목을 진행하며 그 항목은 전체 마무리 뒤 따로 보완함(R589 의 2시간 기준을 바꿈)\" (원래 지시 2026-12-11 15:33 \"2시간 넘으면 SKIP 으로 처리는 너무 시간을 많이 소모합니다... 1시간 이상 소요 시 SKIP 하고 보류 명단으로 등록해주세요\") · tools/VibeManager/user_rules.json:7331 \"rule\": \"여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 2시간을 넘으면 SKIP 으로 두고 다음 항목을 진행하며 그 항목은 목록에 남겨 전체 마무리 뒤 따로 보완함\"",
@@ -18,7 +18,89 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:19:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:20:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0920"
+    },
+    {
+      "at": "2026-12-16T09:20:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:21:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:21:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 09:20:59 node -e 로 user_rules.json 파싱 → R589 status active, rule '…30분을 넘으면 보류, 1시간을 넘으면 SKIP(2026-12-11 15:33 R591 로 바꿈) 으로 두고…' 출력. grep -c '2시간을 넘으면 SKIP' 반영 전 1건(7334줄) → 반영 뒤 0건. run_all.js 는 묶음 지시로 실행 안 함(VMO 게이트 판정) · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-20-43_20261214095613SELF_claude_orch.log",
+      "sec": 36,
+      "costUsd": 0.44008100000000006,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_task_pick_edge.js",
+        "tools/VibeManager/user_rules.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:05+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:05+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:52:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:52:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0952"
+    },
+    {
+      "at": "2026-12-16T09:52:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:52:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:05.727Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:52:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:52:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 09:20:59 node -e 로 user_rules.json 파싱 → R589 status active, rule '…30분을 넘으면 보류, 1시간을 넘으면 SKIP(2026-12-11 15:33 R591 로 바꿈) 으로 두고…' 출력. grep -c '2시간을 넘으면 SKIP' 반영 전 1건(7334줄) → 반영 뒤 0건. run_all.js 는 묶음 지시로 실행 안 함(VMO 게이트 판정) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-20-43_20261214095613SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/user_rules.json"
+      ]
+    }
+  ],
   "plain": {
     "what": "여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP 으로 두고 보류 명단에 등록한 뒤 다음 항목을 진행하며 그 항목은 전체 마무리 뒤 따로 보완함(R589 의 2시간 기준을 바꿈) 규칙을 tools/VibeManager/user_rules.json 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -29,7 +111,50 @@
   "selfKey": "S13|R591|tools/VibeManager/user_rules.json",
   "kind": "fix",
   "changeKind": "propagate",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382325377,
+  "autoFp": "a78bf7fb71",
+  "applyStartMs": 1797382355705,
+  "aiEndMs": 1797382355787,
+  "verifyJudge": {
+    "at": "2026-12-16T09:52:43+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0952",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/user_rules.json"
+    ],
+    "verify_result": "2026-12-16 09:20:59 node -e 로 user_rules.json 파싱 → R589 status active, rule '…30분을 넘으면 보류, 1시간을 넘으면 SKIP(2026-12-11 15:33 R591 로 바꿈) 으로 두고…' 출력. grep -c '2시간을 넘으면 SKIP' 반영 전 1건(7334줄) → 반영 뒤 0건. run_all.js 는 묶음 지시로 실행 안 함(VMO 게이트 판정)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 같은 묶음 25건 편집이 섞여 이번 요청에서 실행 금지, 묶음 끝 VMO 게이트가 1회 실행. 웹뷰 파일 변경 없음"
+      }
+    ],
+    "obsolete": null,
+    "note": "quote(7333줄)는 사용자 원문이라 그대로 둠. id, status 유지"
+  },
+  "snap": "prop_20261214095613_SELF",
+  "earlyClosed": "2026-12-16T09:52:43+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382363149
 }

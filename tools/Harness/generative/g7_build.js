@@ -7,9 +7,9 @@
 //          3) DB 파일(vibe/gen/db/*.sql) → <루트>/<paths.db 또는 db>/, API 파일(api.csv, api_contract.json) → <루트>/<paths.api 또는 api>/ 복사
 //             대상 파일이 앞 판 복사본과 다르면(사람이 고침) 덮어쓰지 않고 skipped 에 남김
 //          4) 빌드는 사람 결정 범위라 실행하지 않고 build 에 미실행으로 남김
-//   spec 폴더 = project.json paths.spec, 없으면 <paths.doc 또는 Doc>/spec(vibe-ctx resolve specDir, g6_spec.js 출력 위치와 같음)
+//   spec 폴더 = 언제나 <paths.doc 또는 Doc>/spec(g6_spec.js 출력 위치, 맥락 해석기 expectDir 과 같음). paths.spec(원천 문서 폴더)은 쓰지 않음(개선안 20261213091430_SELF)
 //   출력 = <루트>/vibe/gen/build.json(화면별 gen, check 종료 코드, 복사 목록, 빌드 미실행 사유)
-//   게이트 = 투영 종료 코드 0 + 화면마다 gen 종료 코드 0 + check 종료 코드 2(차단) 아님. check 1(경고)은 통과로 셈
+//   게이트 = 투영 종료 코드 0 + 화면마다 gen 종료 코드 0 + check 종료 코드 2(차단) 아님. check 1(경고)은 통과로 셈. --json 결과 줄 없이 끝난 check(예외 종료)는 검사 안 함, 실패로 셈(2026-12-16)
 //   종료 코드 0 = 게이트 통과 · 1 = G6 미통과·없음, 게이트 실패 · 2 = 오류
 //   사용: node g7_build.js <프로젝트 루트> [--test] [--screens A,B] [--apply] [--no-copy] [--json] · node g7_build.js --selftest
 //         --test = spec_project.py --test-confirm(초안도 확정처럼 투영, 판정 기준 아님) · --apply = gen.js --apply(FE 폴더에 골격 적용)
@@ -40,7 +40,7 @@ function execDefault(cmd, args, o) {
 
 function specDirOf(root, project) {
   const p = (project.paths && typeof project.paths === 'object') ? project.paths : {};
-  const s = p.spec || path.join(p.doc || 'Doc', 'spec');
+  const s = path.join(p.doc || 'Doc', 'spec');
   return path.isAbsolute(s) ? s : path.join(root, s);
 }
 function dirOf(root, project, key, def) {
@@ -142,10 +142,13 @@ function run(root, opts) {
       const page = pageDirOf(g.stdout, genRoot, id);
       if (page) {
         const c = exec(process.execPath, [CHECK_JS, '--page', page, '--id', id, '--json'], { cwd: r, env, timeout: TIMEOUT.check });
-        row.check = Object.assign({ code: c.code, ms: c.ms, page: rel(r, page), error: c.error || '' }, parseCheck(c.stdout) || { tail: tail(c.stdout + '\n' + c.stderr) });
+        // 2026-12-16 VMO 20261213182417_SELF: --json 결과 줄 없이 끝남 = 예외 종료(검사 안 함). 종전 = 종료 코드 1 을 경고로 셈
+        const pc = parseCheck(c.stdout);
+        row.check = Object.assign({ code: c.code, ms: c.ms, page: rel(r, page), error: c.error || '' }, pc || { tail: tail(c.stdout + '\n' + c.stderr) });
+        if (!pc && c.code !== null) row.check.crashed = true;
       } else row.check = { code: null, skipped: '생성 페이지 폴더 없음' };
     } else row.check = { code: null, skipped: `gen 종료 코드 ${g.code}` };
-    row.ok = row.gen.code === 0 && row.check.code !== null && row.check.code !== 2;
+    row.ok = row.gen.code === 0 && row.check.code !== null && row.check.code !== 2 && !row.check.crashed;
     screens.push(row);
   }
 
@@ -156,7 +159,7 @@ function run(root, opts) {
   const build = { run: false, by: 'human', why: '빌드는 사람 결정 범위(개선안 20261208230525_SELF before_after). 실행하지 않음' };
   const fail = screens.filter(x => !x.ok);
   const gate = screens.length > 0 && !fail.length;
-  const counts = { screens: screens.length, genOk: screens.filter(x => x.gen.code === 0).length, checkPass: screens.filter(x => x.check.code === 0).length, checkWarn: screens.filter(x => x.check.code === 1).length, checkBlock: screens.filter(x => x.check.code === 2).length, notChecked: screens.filter(x => x.check.code === null).length };
+  const counts = { screens: screens.length, genOk: screens.filter(x => x.gen.code === 0).length, checkPass: screens.filter(x => x.check.code === 0 && !x.check.crashed).length, checkWarn: screens.filter(x => x.check.code === 1 && !x.check.crashed).length, checkBlock: screens.filter(x => x.check.code === 2 && !x.check.crashed).length, checkCrash: screens.filter(x => x.check.crashed).length, notChecked: screens.filter(x => x.check.code === null || x.check.crashed).length };
   return write(Object.assign(base, {
     ok: gate, gate, status: gate ? 'built' : 'blocked', projection, counts, screens, copy, build,
     statusText: !screens.length ? '투영된 화면 0개(확정 행 없음. 시험이면 --test)' : gate ? `화면 ${screens.length}개 gen 성공, check 차단 0` : `화면 ${fail.length}/${screens.length}개 실패: ${fail.slice(0, 10).map(x => `${x.id}(gen ${x.gen.code}, check ${x.check.code})`).join(', ')}`,
@@ -213,6 +216,13 @@ function selftest() {
     res = run(tmp, { exec: (cmd, args, o) => args.includes(SPEC_PROJECT) ? plan(cmd, args) : execDefault(cmd, args, o), screens: ['WO_EDIT'], noCopy: true });
     const real = res.screens[0];
     ok(real && real.gen.code === 2 && real.check.code === null && real.gen.tail.some(x => /없음/.test(x)), `S12 실물 gen.js 종료 코드 기록(${real ? real.gen.code : '-'}, ${real ? real.gen.tail.slice(-1).join('') : ''})`);
+    // S13 paths.spec(원천 문서 폴더)이 있어도 요구 원장 폴더 = <paths.doc>/spec(개선안 20261213091430_SELF)
+    const sd = specDirOf(tmp, { paths: { doc: 'Docs', spec: 'req' } });
+    ok(sd === path.join(tmp, 'Docs', 'spec'), `S13 paths.spec 있어도 spec 폴더 = paths.doc/spec(${sd})`);
+    // S14 check.js 예외 종료(결과 JSON 줄 없이 종료 코드 1) = 경고로 세지 않고 검사 안 함, 게이트 실패(개선안 20261213182417_SELF)
+    res = run(tmp, { exec: stub((c, a) => a[0] === CHECK_JS ? { code: 1, stdout: '', stderr: "TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string\n  code: 'ERR_INVALID_ARG_TYPE'", ms: 1 } : plan(c, a)), test: true, screens: ['WO_LIST'], noCopy: true });
+    const cr = res.screens[0];
+    ok(cr && cr.check.crashed === true && !cr.ok && !res.gate && res.counts.checkWarn === 0 && res.counts.checkCrash === 1 && res.counts.notChecked === 1, 'S14 check 예외 종료 = 경고 0, 검사 안 함 1, 게이트 실패');
   } catch (err) { fail++; console.log(`FAIL 예외 ${err.stack}`); }
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS ${pass}`);

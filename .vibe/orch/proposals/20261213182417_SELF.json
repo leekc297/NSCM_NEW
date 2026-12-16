@@ -3,7 +3,7 @@
   "at": "2026-12-13T18:24:17+09:00",
   "ms": 1797153857979,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gn 의 check.js 비정상 종료 err_invalid_arg_type 를 경고로 세지 않고 원인을 고침",
   "title": "G7 의 check.js 비정상 종료(ERR_INVALID_ARG_TYPE)를 경고로 세지 않고 원인을 고침",
   "evidence": "%TEMP%/vm_p12_mes_l/vibe/gen/build.json 2026-12-13T09:22:33Z: 25화면 중 25화면의 check.tail 에 'ERR_INVALID_ARG_TYPE', 종료 코드 1. g7_build.js:148, 159 가 종료 코드 1 을 경고로 세어 checkWarn 25, 게이트 통과. 오류가 난 check.js 줄은 미확인",
@@ -19,13 +19,96 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:55:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:55:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:45:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self0655"
+    },
+    {
+      "at": "2026-12-16T06:55:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T07:00:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T07:00:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. (1) v1: check 기록에 ERR_INVALID_ARG_TYPE 있는 화면 25/25(build.json 2026-12-14T07:49:06Z) → 0/25(flow_test.py --only L, 2026-12-16 06:59, build.json at 2026-12-15T21:58:32Z, counts checkWarn 25 checkCrash 0 notChecked 0). (2) EQP_DOWN 한 화면 check.js --json: 반영 전 TypeError ERR_INVALID_ARG_TYPE  · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p12/flow_test.json, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-55-20_20261213182417SELF_claude_orch.log",
+      "sec": 277,
+      "costUsd": 1.3912640000000005,
+      "files": [
+        "Doc/vm_multi_project/p12/flow_test.json",
+        "tools/Harness/check.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:03:40+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9800, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209042905_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/Harness/generative/g7_build.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797371713877,
+  "autoFp": "dd8fe01666",
+  "applyStartMs": 1797371720188,
+  "aiEndMs": 1797371997007,
+  "verifyJudge": {
+    "at": "2026-12-16T07:00:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0655",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797372002609,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p12/flow_test.py --only L (2026-12-16 06:58~06:59, 47.1초, 어긋남 0, NSCM 쓰기 0). build.json at 2026-12-15T21:58:32Z: check 기록에 ERR_INVALID_ARG_TYPE 있는 화면 25/25(2026-12-14T07:49 판) → 0/25. 25화면 check 결과 JSON 파싱 25, 차단 0, 경고 합계 382, checkCrash 0, gate true"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/check.js",
+      "tools/Harness/generative/g7_build.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. (1) v1: check 기록에 ERR_INVALID_ARG_TYPE 있는 화면 25/25(build.json 2026-12-14T07:49:06Z) → 0/25(flow_test.py --only L, 2026-12-16 06:59, build.json at 2026-12-15T21:58:32Z, counts checkWarn 25 checkCrash 0 notChecked 0). (2) EQP_DOWN 한 화면 check.js --json: 반영 전 TypeError ERR_INVALID_ARG_TYPE at check.js:501:28, 종료 코드 1, JSON 없음 → 반영 뒤 종료 코드 1, block 0 warn 16. (3) node --check 두 파일 SYNTAX_OK. (4) node tools/Harness/generative/g7_build.js --selftest: ALL PASS 14(S14 check 예외 종료 = 경고 0, 검사 안 함 1, 게이트 실패 포함). 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "원인 = 생성형 프로젝트 harness.json 에 genOutDir 없음 → check.js:501 path.join(undefined) 예외. check.js 에 gen.js:28-31 과 같은 맥락 해석기 경로 채움 추가(키가 있으면 종전 값, NSCM 영향 없음). g7_build.js 는 --json 결과 줄 없이 종료 코드가 있는 check 를 crashed 로 표시해 row.ok false, counts checkCrash 추가, notChecked 에 포함, checkPass/Warn/Block 에서 제외. 반영 중이던 안 20261213182417_SELF 자체가 이 요청이라 동시 편집 충돌 없음. 앞선 반영(20261213154425, 20261209022934, 20261214141436, 20261213091430)의 변경은 유지함. flow_test.py 실행이 %TEMP%/vm_p12_mes_l 을 다시 만들고 Doc/vm_multi_project/p12/flow_test.json 을 갱신함(도구 정상 출력)"
+  },
+  "snap": "prop_20261213182417_SELF",
+  "earlyClosed": "2026-12-16T07:00:02+09:00"
 }

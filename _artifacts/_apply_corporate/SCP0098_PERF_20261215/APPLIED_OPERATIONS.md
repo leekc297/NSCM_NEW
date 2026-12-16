@@ -115,3 +115,30 @@ ITEMNM 만 넣은 판(AFTER4)은 사내에서 시간 차 없음(seq_check). DAYJ
 클라우드 이관: _artifacts/_deploy_packages/SCP0098_CLOUD_DB_MOD_20261215_1715(gen_cloud7.py 생성). 20번 파일은 클라우드 원문 위 8구간만 바꿈. [E20261215-SCP0098FACTOR] 3건이면 SKIP. [E20261215-SCP0098PVKEY] 2건이 아니거나 이번 변경 표시가 있으면 -20014. 조립 뒤 FACTOR 3, NOYM 2, DS2 1, 길이 차 -82 가 아니면 -20012. 자기 시험(v7_selftest.py, 17:12:48): AFTER6 + 차이 주석 1줄인 시험 패키지에 2번 실행해 APPLY, SKIP 순서, 결과 = AFTER7 + 같은 주석, VALID. 시험 패키지 삭제함. 백업 표 이름 ZB_SCP0098_202612151715_*.
 
 되돌리기: 사내는 python apply.py PKG_SCP0098.BODY.AFTER6.sql --rollback. 클라우드는 1715 패키지 05_BACKUP 실행 뒤 99_ROLLBACK.
+
+## 5차 변경 [E20261215-SCP0098KMLD] (2026-12-15 19:37:52 사내 적용)
+
+19:28 사내 결과 조회문(d52ydmkp6x0f1) 실행 1번 평균 778ms. 피벗 입력 769,032행(KID 1,942 x 일 396) 중 0 인 칸 660,481행, NULL 0행, KID x 일 중복 0행.
+
+- 결과 일 칸 값 = CAST(NVL(월 CAPA, 0) x 라인 일 곱할 값 AS NUMBER(13,3)). 품목 x 일 769,032행을 펼쳐 피벗하던 것을 KM(품목 x 월 피벗, MAX(NVL(VALUE,0)) FOR YYYYMM) 과 LD(라인 x 일 피벗, MAX(FACTOR) FOR BASIS_YYYYMMDD) 의 곱으로 바꿈.
+- 전제: GT_SCP0098_MEAS_CAPA 는 품목 x 월 1행(GT_SCP0098_ITEM_LIST_TERM 품목 DISTINCT x 월 DISTINCT, SCP_MST_CAPA PK 7칸 결합). GT_SCP0098_DAILYCAPA_DAY.YYYYMMDD = SUBSTR(일, 1, 6), MEASURE 'DAILY_CAPA' 상수 INSERT 1곳. 월 값이 없는 품목 월, 일이 없는 라인 일은 곱이 NULL 이라 예전 행 없음과 같음. KID 는 일 목록 월에 CAPA 행이 있는 품목만 남겨 예전 결합과 같음.
+- V_CALC_SQL 은 월 행(M) 조각, V_CALC_D 는 라인 x 일 기준 표(D) 조각으로 나눔. 일 목록 루프에서 V_KM_IN(월 목록), V_PV_FIELD(일 칸 곱) 를 만듦. 7곳.
+- 본문 172,778 → 174,091자, 컴파일 VALID, 오류 0, 사내 원문 = 파일 일치(sha 4e0873b9a31d). FRESH-GATE: 적용 직전 사내 원문 = PKG_SCP0098.BODY.AFTER7.sql(LAST_DDL 17:10:28).
+
+검증:
+
+| 항목 | 결과 |
+|---|---|
+| 같은 세션 결과 조회문 번갈아 측정(ab_proto11.py, 기본, 표본 추정 0) | 해시 일치, 800~812ms → 347~355ms |
+| eq_check.py 6조건(시험 패키지, 기본과 표본 추정 0) | 6조건 일치 |
+| 사내 적용 뒤 eq_check.py(p8 vs o8) | 6조건 일치 |
+| rep8.py 프로시저+읽기 초(4회 x 2) | 기본 1.07~1.13 → 0.58~0.69, 표본 추정 0 1.17~1.25 → 0.61~0.70 |
+| 새 문장 첫 실행 | 통계 피드백 재최적화로 3번까지 자식 커서 새로 만듦, 그동안 프로시저 0.27초 더 걸림 |
+| 사내 로컬 BE 일반 조회 같은 요청 | 2.20~2.68 → 1.78~2.47초, 응답 17,643,154바이트 바이트 일치(be_before8.json, be_after8.json) |
+| 로컬 화면 Search(ui_time.js 6번 x 2) | 응답까지 2.02~2.84초. 그리기 끝까지 2.81~3.46초. 브라우저 50ms 넘는 작업 합이 18:32 0.31~0.38초에서 0.97~1.23초로 늘어 18:30 측정 2.52~2.93초보다 김. 받은 바이트는 같아 DB 변경과 무관, 원인 미확인 |
+
+클라우드 이관: _artifacts/_deploy_packages/SCP0098_CLOUD_DB_MOD_20261215_1945(gen_cloud8.py 생성). 20번 파일은 클라우드 원문 위 7구간만 바꿈. [E20261215-SCP0098KMLD] 7건이면 SKIP. [E20261215-SCP0098FACTOR] 3건이 아니거나 KMLD 가 있으면 -20014. SCM_MGR.SCP_MST_CAPA PK 가 7칸이 아니면 -20015. 조립 뒤 KMLD 7, FACTOR 1, 길이 차 1,313 이 아니면 -20012. 자기 시험(v8_selftest.py): AFTER7 + 차이 주석 1줄인 시험 패키지에 2번 실행해 APPLY, SKIP 순서, 결과 = AFTER8 + 같은 주석, VALID. AFTER6 기준 시험 패키지는 -20014 로 멈춤. 시험 패키지 삭제함. 백업 표 이름 ZB_SCP0098_202612151945_*.
+
+적용 점검: Doc/PERF_점검/UI/SCP0098/UI_적용점검_SCP0098_20261215_1945.sql. 사내 실행 결과 5단계, 이상 0건. AFTER7 시험 패키지로는 4단계, 남은 실행 1945 판 20 파일.
+
+되돌리기: 사내는 python apply.py PKG_SCP0098.BODY.AFTER7.sql --rollback. 클라우드는 1945 패키지 05_BACKUP 실행 뒤 99_ROLLBACK.

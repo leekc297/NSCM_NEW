@@ -5,7 +5,8 @@ H=f"""{L}
 -- SSP 화면 사용현황 결과 저장 Oracle(TO-BE 클라우드). 대시보드 원본 CSV 6개를 만듦
 -- 순서 : 1) SQL Developer 에서 이 파일 전체를 F5(스크립트 실행)  2) 시작일, 종료일 입력  3) 대시보드_만들기.bat 실행
 -- 대상 기간 : YYYYMMDD. 종료일 포함. TODAY 를 그대로 두거나 비우면 당일
--- 저장 폴더 : 아래 OUT_DIR. 다른 PC 에서 실행하면 그 PC 에 있는 폴더로 바꿈(폴더를 미리 만들어야 함)
+-- 저장 폴더 : 아래 OUT_DIR(클라우드 작업 폴더 C:\\TRANFILE\\RECEIVE 아래 고정). 폴더는 실행 전에 미리 만듦. 공백 없는 경로만 씀
+-- 출력에 SP2-0556 이 나오면 OUT_DIR 폴더가 없어 파일이 저장되지 않은 것. 폴더를 만들거나 OUT_DIR 을 있는 폴더로 바꿔 다시 F5
 -- 저장 파일 : SSP_USAGE_U0(조회 정보), U1(화면별 요약), U2(화면별 사용자), U3(사용자별 요약), U4(사용자별 화면), U5(일자, 시간별)
 -- 조회 전용(SELECT). 6개 결과를 같은 시점으로 맞추려고 읽기 전용 트랜잭션으로 조회함
 -- 스크립트 출력 행 수 제한에 걸려 파일이 잘리면 대시보드_만들기.bat 이 합계 차이를 알리고 멈춤. 제한 값은 SQL Developer 환경설정 > 데이터베이스 > 워크시트
@@ -20,7 +21,7 @@ SET PAGESIZE 0
 SET LINESIZE 4000
 SET TRIMSPOOL ON
 SET TERMOUT ON
-DEFINE OUT_DIR = 'C:/Projects/NSCM/Doc/SSP_USAGE/data'
+DEFINE OUT_DIR = 'C:\\TRANFILE\\RECEIVE\\SSP_USAGE'
 ACCEPT P_FROM CHAR DEFAULT 'TODAY' PROMPT '시작일 YYYYMMDD (당일은 TODAY)'
 ACCEPT P_TO CHAR DEFAULT 'TODAY' PROMPT '종료일 YYYYMMDD (당일은 TODAY)'
 SET TRANSACTION READ ONLY;
@@ -33,7 +34,7 @@ def block(t,ti,cols,cte,body,order):
 {L}
 -- [{t}] {ti}
 {L}
-SPOOL &OUT_DIR/SSP_USAGE_{t}.csv
+SPOOL &OUT_DIR\\SSP_USAGE_{t}.csv
 PROMPT {head}
 {cte}SELECT '"{t}",' || {sel} AS CSV_LINE
   FROM (

@@ -1,14 +1,7 @@
 {
- "S17|T2|12518ae4f1": {
-  "n": 16,
-  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/.vibe/orch/selfcheck/diag_in.json"
- },
- "S17|T2|06f8386c1c": {
-  "n": 16,
-  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-selfcheck.js"
- },
- "S17|T2|e7102d28c8": {
-  "n": 19,
-  "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js"
+ "S17|T3": {
+  "n": 1,
+  "what": "편집 없이 끝난 반영 세션 5개",
+  "lastAt": "2026-12-16T03:21:26.680Z"
  }
 }

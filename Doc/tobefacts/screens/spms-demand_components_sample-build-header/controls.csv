@@ -1,0 +1,6 @@
+﻿"page_key","menu_id","file","line","in_function","component","props"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","135","SampleBuildHeader","CustomDropdown","value=form.buildType"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","143","SampleBuildHeader","CustomDropdown","value=form.buildSeq"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","160","SampleBuildHeader","CustomDropdown","value=form.bindSeq | disabled=bindLocked"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","201","SampleBuildHeader","InputField","type=textarea | value=form.note"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","237","SampleBuildHeader","Button",""

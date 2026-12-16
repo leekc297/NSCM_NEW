@@ -18,7 +18,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'e2e.config.json'), 
 const VCX = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')); } catch { return null; } })();
 const CTX = (() => { try { const r = VCX && VCX.resolve({ cwd: process.cwd() }); return r && r.project ? r : null; } catch { return null; } })();
 const IS_NEW = !!(CTX && VCX && (VCX.NEW_KINDS || []).includes(CTX.project.kind));
-const ASIS_STAGE = (() => { try { return CTX && VCX && VCX.stageApplies ? VCX.stageApplies(CTX, 2) : { applies: true, reason: '' }; } catch { return { applies: true, reason: '' }; } })();
+const ASIS_STAGE = (() => { try { return CTX && VCX && VCX.stageApplies ? (() => { const av = process.argv.slice(2), sids = av.filter((x, i) => !x.startsWith('--') && av[i - 1] !== '--mode'), sts = sids.length ? sids.map(s => VCX.stageApplies(CTX, 2, s)) : [VCX.stageApplies(CTX, 2)]; return sts.find(x => x.applies !== false) || sts[0]; })() : { applies: true, reason: '' }; } catch { return { applies: true, reason: '' }; } })();
 const ASIS_ON = !IS_NEW && ASIS_STAGE.applies !== false;
 if (IS_NEW) { if (CTX.project.expectDir) cfg.asisOutDir = CTX.project.expectDir; if (CTX.genDir) cfg.genOutDir = CTX.genDir; if (CTX.tobeOutDir) cfg.tobeOutDir = CTX.tobeOutDir; if (CTX.tobeDir) cfg.feRoot = CTX.tobeDir; if (CTX.e2eOutDir) cfg.specsDir = path.join(CTX.e2eOutDir, 'specs'); }
 else if (!cfg.asisOutDir && CTX && CTX.project.expectDir) cfg.asisOutDir = CTX.project.expectDir;

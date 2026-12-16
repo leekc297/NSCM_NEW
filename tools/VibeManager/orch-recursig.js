@@ -9,7 +9,8 @@
 'use strict';
 
 // rules 항목 = 'R14'(규칙 전체) 또는 'R5|gone'(사건 sig 앞부분). R5 는 진행 없음(R5|<이름>), 끝 기록 없이 사라짐(R5|gone|…), 창 다시 로드 끊김(R5|reloadcut|…)이 한 규칙이라 앞부분으로 가름(orch-watch.js raise R5 3곳)
-const RULE_RE = /^R\d+(?:\|[\w.-]+)*$/;
+// 개선안 20261212213934_INC: 칸 글자 = '|', 줄바꿈 밖 전부(한글, 공백 허용. 'R12|S13|U21|대상 어긋남'). 종전 [\w.-] 는 사건 서명 4개를 표시 없이 버림. 읽지 못한 규칙 글은 unparsed 에 남김
+const RULE_RE = /^R\d+(?:\|[^|\r\n]+)*$/;
 const ruleHit = (entry, inc) => entry.includes('|') ? String(inc.sig || '').startsWith(entry) : String(inc.rule || '') === entry;
 // where 칸 이름, 값. 값 = 참거짓, 숫자, 빈 글 아닌 글자. 빈 글은 모든 줄에 포함되므로 조건으로 쓰지 않음
 const KEY_RE = /^[A-Za-z_]\w*$/;
@@ -56,7 +57,9 @@ const whereHit = (e, w) => !w || Object.keys(w).every(k => valHit(e[k], w[k]));
 /** 입력(개선안 JSON 의 recurSig, 문자열 배열 허용) → 정규 서명. 빈 서명이면 null */
 function norm(x) {
   if (!x || typeof x !== 'object') return null;
-  const rules = [...new Set((Array.isArray(x.rules) ? x.rules : []).map(r => String(r).trim().replace(/^r/, 'R')).filter(r => RULE_RE.test(r)))].slice(0, 10);
+  const unparsed = [];
+  const keep = raw => { const t = raw.slice(0, 200); if (raw && unparsed.length < 10 && !unparsed.includes(t)) unparsed.push(t); };
+  const rules = [...new Set((Array.isArray(x.rules) ? x.rules : []).map(r => String(r).trim().replace(/^r/, 'R')).filter(r => { if (RULE_RE.test(r)) return true; keep(r); return false; }))].slice(0, 10);
   const funcs = []; const seenF = new Set();
   for (const f of (Array.isArray(x.funcs) ? x.funcs : [])) {
     let file = '', fn = '';
@@ -64,11 +67,11 @@ function norm(x) {
     file = file.replace(/\\/g, '/').split('/').pop(); if (!file || !fn) continue; const k = `${file}:${fn}`; if (seenF.has(k)) continue; seenF.add(k); funcs.push({ file, fn });
   }
   // 개선안 20261201231418_INC: 읽지 못한 조건 글은 unparsed 에 남김(세지 않음, 종전에는 흔적 없이 버림). 추월 조건 overtook = { type: 'overtook', kind } (글 'overtook admit' 또는 'overtook kind=admit')
-  const events = []; const seenE = new Set(); const unparsed = [];
+  const events = []; const seenE = new Set();
   for (const e of (Array.isArray(x.events) ? x.events : [])) {
     let o = null; let raw = '';
     if (e && typeof e === 'object') { raw = JSON.stringify(e); o = condOfObj(e); } else { raw = String(e).trim(); o = condOfText(raw); }
-    if (!o) { if (raw && unparsed.length < 10 && !unparsed.includes(raw.slice(0, 200))) unparsed.push(raw.slice(0, 200)); continue; }
+    if (!o) { keep(raw); continue; }
     const k = o.type === 'overtook' ? `overtook|${o.kind}` : `${o.type}|${o.noRunId}|${o.running}|${whereKey(o.where)}`; if (seenE.has(k)) continue; seenE.add(k); events.push(o);
   }
   if (!rules.length && !funcs.length && !events.length) return null;
@@ -79,7 +82,9 @@ function norm(x) {
 // 개선안 20261210013334_SELF(L4 원장 20261204025953_VISION 단계 2): 넓은 조건 = 효력 뒤 사건 전부를 잡는 조건. 셈에 넣지 않고 broad 에 표시함
 //   R12 단독, 'R12|S숫자' 뒤 칸 없음(자가점검 항목 전체), events type incident(사건 이벤트 전체). 20261202091416_SELF 서명이 U8 과 원인이 다른 R12 사건까지 세어 L4 오판
 const isBroadRule = r => r === 'R12' || /^R12\|S\d+$/.test(r);
-const isBroadEvent = e => e && e.type === 'incident';
+// 개선안 20261213210557_INC: noRunId, running, where 조건 없는 claude.end, chain.start, chain.end 도 넓은 조건(일상 종료, 체인 이벤트 전부를 셈). 20261211172330_INC 서명 claude.end 효력 뒤 23건 전부 source orch, exit 0
+const BROAD_PLAIN = new Set(['claude.end', 'chain.start', 'chain.end']);
+const isBroadEvent = e => !!e && (e.type === 'incident' || (BROAD_PLAIN.has(e.type) && !e.noRunId && !e.running && !(e.where && Object.keys(e.where).length)));
 
 /** 그 시각 실행 중 판정용: chain.start, chain.end 를 시각 순으로 보고 (ms, wb, screen) 에 열린 체인이 있는지 */
 function runningAt(events) {

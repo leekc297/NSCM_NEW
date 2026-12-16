@@ -91,7 +91,8 @@ const f6 = setupU18('f', [U18_DET], true);
 chk('⑥ 감지기 추가 개선안 20261120151817_SELF_2 + S13 항목 → L3|usercheck|U18 없음', !keysOf(f6.cands).includes('L3|usercheck|U18'), keysOf(f6.cands).join(','));
 const f6l2 = f6.cands.find(x => x.key === 'L2|usercheck-first|U18');
 chk('⑥ L2|usercheck-first|U18 첫 감지(동작 수정 없음) 1건', !!f6l2 && f6l2.level === 'L2' && /첫 감지\(동작 수정 없음\)/.test(f6l2.title || ''), f6l2 ? `${f6l2.key} ${f6l2.title}` : '없음');
-const BEH_FIX = { id: 'T_FAKE_BEH', status: 'applied', sig: 'sn|fix|resume', title: '재개 단계 안 끊긴 지점부터 이어 돌기', selfKey: 'S13|U18|sub', check: 'S13', needsReload: false, appliedMs: 1795160000000, history: [], targets: ['tools/VibeManager/job-runner.js', 'tools/VibeManager/test/t_job_runner.js'] };
+// 개선안 20261213043228_SELF: 고친 안은 글(title, sig, evidence)이 지적을 가리켜야 세므로 가짜 안 3건(T_FAKE_BEH, T_FAKE_U21_FIX, T_U8_FIX0)에 근거 줄을 둠
+const BEH_FIX = { id: 'T_FAKE_BEH', status: 'applied', sig: 'sn|fix|resume', title: '재개 단계 안 끊긴 지점부터 이어 돌기', evidence: 'S13 항목 U18', selfKey: 'S13|U18|sub', check: 'S13', needsReload: false, appliedMs: 1795160000000, history: [], targets: ['tools/VibeManager/job-runner.js', 'tools/VibeManager/test/t_job_runner.js'] };
 const f7 = setupU18('g', [U18_DET, BEH_FIX], true);
 const f7c = f7.cands.find(x => x.key === 'L3|usercheck|U18');
 chk('⑦ 동작 파일(job-runner.js)을 고친 applied 개선안 추가 → L3|usercheck|U18 1건', !!f7c, keysOf(f7.cands).join(','));
@@ -129,7 +130,7 @@ chk('⑨(검증 ⑥) proposalKind: 감지기 개선안 2건 = detector', k9.L.pr
 const k9l3 = keysOf(k9.cands).filter(k => /^L3\|usercheck\|U(13|21)$/.test(k));
 chk('⑨(검증 ⑥) 감지기 개선안 20261120114810_SELF, 20261120172524_SELF 만 반영 → U13, U21 L3 후보 0건', k9l3.length === 0, `L3 ${k9l3.length}건 · ${keysOf(k9.cands).join(',')}`);
 chk('⑨(검증 ⑥) S13 항목 2건 그대로 · L2 첫 감지 2건', k9.s13n === 2 && keysOf(k9.cands).filter(k => /^L2\|usercheck-first\|U(13|21)$/.test(k)).length === 2, `S13 ${k9.s13n}건`);
-const U21_FIXK = { id: 'T_FAKE_U21_FIX', status: 'applied', sig: 'sn|fix|applyfail', title: '반영 실패 반복 원인 보완', selfKey: 'S13|U21|recur', check: 'S13', needsReload: false, appliedMs: 1795166000000, history: [], targets: ['tools/VibeManager/orch-improve.js'] };
+const U21_FIXK = { id: 'T_FAKE_U21_FIX', status: 'applied', sig: 'sn|fix|applyfail', title: '반영 실패 반복 원인 보완', evidence: 'S13 항목 U21', selfKey: 'S13|U21|recur', check: 'S13', needsReload: false, appliedMs: 1795166000000, history: [], targets: ['tools/VibeManager/orch-improve.js'] };
 const k10 = setupKind('k10', [U13_DET, U21_DET, U21_FIXK]);
 const k10l3 = keysOf(k10.cands).filter(k => /^L3\|usercheck\|/.test(k));
 chk('⑩(검증 ⑦) fix 개선안 효력(1795166000000) 뒤 항목 → L3 후보 1건(U21)', k10.L.proposalKind(U21_FIXK) === 'fix' && k10l3.length === 1 && k10l3[0] === 'L3|usercheck|U21', k10l3.join(','));
@@ -140,7 +141,7 @@ function setupSig(tag, afterN, orch) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), `ladrt-${tag}-`)); const vibeDir = path.join(root, '.vibe'); const now = Date.now(); const EFF = now - 24 * 3600000;
   const W = (rel, v) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v)); return f; };
   W('tools/Harness/harness.json', { orch: orch || {} }); W('tools/VibeManager/user_checks.json', { items: [] });
-  const FIX0 = { id: 'T_U8_FIX0', status: 'applied', sig: 'sn|fix|u8', title: '첫 보완', selfKey: 'S13|U8', check: 'S13', needsReload: false, appliedMs: EFF - 10 * 86400000, history: [], targets: ['tools/VibeManager/workbench.js'] };
+  const FIX0 = { id: 'T_U8_FIX0', status: 'applied', sig: 'sn|fix|u8', title: '첫 보완', evidence: 'S13 항목 U8', selfKey: 'S13|U8', check: 'S13', needsReload: false, appliedMs: EFF - 10 * 86400000, history: [], targets: ['tools/VibeManager/workbench.js'] };
   const ST = { id: 'T_U8_STRUCT', status: 'applied', level: 'L3', title: '구조 보완', needsReload: false, appliedMs: EFF, history: [], targets: ['tools/VibeManager/orch-viewlist.js'], recurSig: { rules: ['R12'], funcs: [], events: [{ type: 'incident', noRunId: false, running: false }] } };
   W('.vibe/orch/ladder.json', { bundles: { 'L3|usercheck|U8': { key: 'L3|usercheck|U8', level: 'L3', kind: 'usercheck', status: 'open', evidence: [], runs: [{ ms: EFF - 3600000, level: 'L3', proposal: 'T_U8_STRUCT' }] } }, day: '', dayRuns: 0 });
   W('.vibe/orch/incidents/T_R12_after.json', { id: 'T_R12_after', rule: 'R12', ms: EFF + 3600000, title: 'S5 실행 오류: orch-batch.writeOpen 오류 3회' });

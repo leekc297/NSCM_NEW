@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"demand/exchange-rate-report","DMF0088","features/demand/src/pages/exchange-rate-report/hooks/useBizPlanSave.ts","27","endpoint","bizPlan / SAVE 직접 호출 — 저장 인자가 CLOB 이라 공용 useProcMutation({ data: rows })로는 값이 실리지 않는다"

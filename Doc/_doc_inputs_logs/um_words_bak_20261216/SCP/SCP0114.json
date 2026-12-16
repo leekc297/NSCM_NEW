@@ -1,0 +1,137 @@
+{
+ "id": "SCP0114",
+ "uiName": "CAPA LineMaster",
+ "menuPath": "SCP> Capa Plan> CAPA LineMaster",
+ "captures": [
+  "captures/SCP0114.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0114/",
+  "Doc/asisfacts/screens/SCP0114/"
+ ],
+ "buttons": [
+  "Level1:DELETE",
+  "Level1:EDIT",
+  "Level1:EXCEL",
+  "Level1:INSERT",
+  "Level1:SAVE",
+  "Level1:SEARCH",
+  "Level2:DELETE",
+  "Level2:EDIT",
+  "Level2:EXCEL",
+  "Level2:INSERT",
+  "Level2:SAVE",
+  "Level2:SEARCH",
+  "Level3:DELETE",
+  "Level3:EDIT",
+  "Level3:EXCEL",
+  "Level3:INSERT",
+  "Level3:SAVE",
+  "Level3:SEARCH",
+  "Level4:DELETE",
+  "Level4:EDIT",
+  "Level4:EXCEL",
+  "Level4:INSERT",
+  "Level4:SAVE",
+  "Level4:SEARCH",
+  "Level5:DELETE",
+  "Level5:EDIT",
+  "Level5:EXCEL",
+  "Level5:INSERT",
+  "Level5:SAVE",
+  "Level5:SEARCH"
+ ],
+ "definition": "CAPA 계획에 쓰는 Site, Company, Plant, Building, Line 5단계 라인 기준정보를 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "CAPA LineMaster",
+   "keyPoint": "Dummy 가 N 인 행은 FP 에서 받아 온 데이터라 수정할 수 없음. 저장한 행은 삭제할 수 없고 Delete 는 저장 전 신규 행만 지움.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.21,
+     "y": 0.152
+    },
+    {
+     "no": 2,
+     "x": 0.543,
+     "y": 0.2
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.225
+    },
+    {
+     "no": 4,
+     "x": 0.143,
+     "y": 0.62
+    },
+    {
+     "no": 5,
+     "x": 0.143,
+     "y": 0.645
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. Div 없이 Search 하면 \"Division 을 선택하세요.\" 메시지가 뜸",
+      "Div 를 바꾸면 5개 그리드가 비워지고 Search 를 다시 눌러야 조회됨",
+      "Search 는 Level1 Site 부터 다시 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): 커서가 있는 그리드에 적용됨",
+      "Insert: 상위 Level 을 더블클릭해 연 Level 에만 행이 추가됨. 조회 전이거나 상위 Level 을 고르지 않았으면 \"조회 후 수정모드로 가능합니다.\" 메시지가 뜸",
+      "다른 그리드에 저장하지 않은 행이 있으면 \"작업중인 데이터가 있습니다. 작업 완료후 사용하세요.\" 메시지가 뜨고 Insert, 수정이 막힘",
+      "Save: 저장 후 \"{0}개의 데이터가 저장되었습니다.\" 메시지가 뜸. 같은 키가 있으면 \"중복된 키가 존재합니다.\", 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Level1 Site, Level2 Company, Level3 Plant 그리드",
+     "lines": [
+      "Level1: Div, Site, Site Name, Dummy. Level2: Company, Company Name, Dummy. Level3: Plant, Plant Name, Dummy",
+      "필수 입력: 각 Level 의 코드(Site, Company, Plant)와 이름(Site Name, Company Name, Plant Name)",
+      "코드 칸은 신규 행에서만 입력 가능함. 이름 칸은 Dummy 가 Y 인 행에서 수정 가능함",
+      "행을 더블클릭하면 다음 Level 그리드가 그 행 기준으로 조회됨",
+      "신규 행은 상위 Level 키를 이어받고 Dummy 가 Y 로 채워짐"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Operation group",
+     "lines": [
+      "Electrode, Cell, Module/Pack 중 선택. 화면을 열면 Electrode 가 선택됨",
+      "값을 바꾸면 Level4, Level5 그리드가 비워짐. Level3 Plant 행을 다시 더블클릭해 조회함",
+      "Level4, Level5 에 저장하지 않은 행이 있으면 바뀌지 않고 \"작업중인 데이터가 있습니다. 작업 완료후 사용하세요.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "Level4 Building, Level5 Line 그리드",
+     "lines": [
+      "Level4: Building, Building Name, Dummy. Level4 행을 더블클릭하면 Level5 가 조회됨",
+      "Level5: Line, Line Name, Operation Group, Dummy, Active Y/N",
+      "필수 입력: Building, Building Name, Line, Line Name, Active Y/N",
+      "Active Y/N: Y 또는 N 콤보. 신규 행은 Y 로 채워짐",
+      "Operation Group 은 위 Operation group 값으로 채워지며 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Division 별 CAPA 라인 계층(Level1 Site → Level2 Company → Level3 Plant → Level4 Building → Level5 Line)을 관리하는 기준정보 화면임",
+  "위쪽 Div 조건, Level1~Level3 그리드, 아래 Operation group 라디오, Level4, Level5 그리드로 구성됨",
+  "Div 선택 → Search → 상위 Level 행 더블클릭으로 하위 Level 조회 → 하위 Level 에서 Insert, 값 입력 → Save 순서로 작업함",
+  "등록한 라인은 Line Assign, Speed Plan, Loss Plan, TEEP Report, LOB Report, Plan Control 등 CAPA, OPT Plan 화면에서 쓰임"
+ ]
+}

@@ -1,6 +1,6 @@
 ﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
 "supply/scp-bom","SCP0053","page","supply","scp-bom","features/supply/src/pages/scp-bom/components/ScpBomForm.tsx","component","213"
-"supply/scp-bom","SCP0053","page","supply","scp-bom","features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx","component","177"
+"supply/scp-bom","SCP0053","page","supply","scp-bom","features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx","component","184"
 "supply/scp-bom","SCP0053","page","supply","scp-bom","features/supply/src/pages/scp-bom/hooks/useScpBomValidation.ts","hook","35"
 "supply/scp-bom","SCP0053","page","supply","scp-bom","features/supply/src/pages/scp-bom/index.ts","index","2"
 "supply/scp-bom","SCP0053","page","supply","scp-bom","features/supply/src/pages/scp-bom/scp-bom.constants.ts","constants","85"

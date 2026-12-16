@@ -1,0 +1,86 @@
+﻿# SCP0080 Oracle 전환 분석
+
+## 1. 호출 SP 인벤토리
+
+| SP | FoxQuery 키 | 호출 위치 | 참조 객체 수 |
+|---|---|---|---:|
+| `SCP0080_GET_GROUP_CODE_MANAGEMENT` | SCP.SCP0080_GET_GROUP_CODE_MANAGEMENT | SetQueryInfoGet:988 | 24 |
+| `SCP0080_SAVE_GROUP_CODE_MANAGEMENT` | SCP.SCP0080_SAVE_GROUP_CODE_MANAGEMENT | SetQueryInfoSave:1063 | 21 |
+| `SCP0050_GET_CAPA_PIC_USERINFO_POPUP` | SCP.SCP0050_GET_CAPA_PIC_USERINFO_POPUP | CheckUser:1754 | 3 |
+
+### 1-1. SCP0080_GET_GROUP_CODE_MANAGEMENT
+
+| 구분 | 객체 |
+|---|---|
+| SELECT 테이블, 뷰 | SCM_MST_SHEET_COLUMNS, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_LOOKUP_MASTER, SCM_CODE_LOOKUP_VALUE, DM_PLN_MKT_FCST_RESULT, SCM_MST_ITEM_SN, SCM_MST_SITE_ITEM_PRIORITY, SCM_MST_SITE, SCM_MST_PLANT_SN, SCM_MST_VENDOR, SCM_PLANT_M_SN, SCP_MST_FINAL_ITEM, SCP_MST_ITEM_CELL_CF, SCM_MST_SSO_USER_INFO, SCP_MST_CELL_PROD_ASSY_MAP, SCM_MST_MODEL_FINAL_ITEM_BOM_V, SCM_SYS_CALENDAR_M, SCP_ANL_PRODUCTION_PLAN_N |
+| 함수 | FN_SCP0080_GET_GROUP_CODE_MANAGEMENT_TABLE, FN_GET_LOOKUP_VALUE, STRING_SPLIT |
+| 임시 테이블 | #TBLGROUPCODE_SP0080 (INSERT) |
+| 동적 SQL | DYNAMIC@SCP0080_GET_GROUP_CODE_MANAGEMENT |
+| EXEC 체인 | 자기 자신 외 0건 |
+
+### 1-2. SCP0080_SAVE_GROUP_CODE_MANAGEMENT
+
+| 구분 | 객체 |
+|---|---|
+| 쓰기 대상 | SCP_MST_FINAL_ITEM (MERGE), SCP_MST_FINAL_ITEM_H (INSERT), SCM_SYS_LOG_BATCH (INSERT) |
+| SELECT 테이블 | SCP_MST_FINAL_ITEM, SCP_MST_CELL_PROD_ASSY_MAP |
+| 함수 | UF_FX_STRING_SPLIT |
+| 임시 테이블 | #T_SCP0080_SAVE_SPLIT_DATA_A, _B, _G, _T (INSERT, SELECT), #T_SCP0080_SAVE_GROUP_CODE_MANAGEMENT (CREATE, INSERT, SELECT), #T_SCP0080_SAVE_GROUP_CODE_MANAGEMENT_CA (INSERT, SELECT) |
+| EXEC 체인 | PR_SCM_SYS_LOG_BATCH |
+
+### 1-3. SCP0050_GET_CAPA_PIC_USERINFO_POPUP
+
+| 구분 | 객체 |
+|---|---|
+| SELECT 테이블 | SCM_MST_SSO_USER_INFO, SCM_MST_SSO_DEPT_INFO |
+| EXEC 체인 | 없음 |
+| 비고 | SCP0050 화면 SP 를 SCP0080 이 같이 씀. TO-BE 에서 공용 API 로 둘지 확인 필요 |
+
+## 2. 공통코드 분기
+
+- GET SP 가 FN_GET_LOOKUP_VALUE, SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_CODE_LOOKUP_VALUE 를 참조함
+- code=X → 테이블 분기 값은 Fact Pack 에 추출 0건. SP 본문 확인 필요
+- 화면 콤보: getDivision:61, getOperation:75 가 GetCheckedListValue 로 CODE 를 읽음. 콤보 원천 SP 또는 SQL 확인 필요
+
+## 3. FoxQuery 미등록, 직접 호출 SP
+
+- FoxQuery 미등록 0건. 엔드포인트 3건 MATCH
+- 직접 호출 SQL 0건
+- 주석 처리된 호출 0건
+
+## 4. Oracle 전환 확인 포인트
+
+| 번호 | SP | 대상 | 내용 |
+|---:|---|---|---|
+| 1 | SCP0080_GET_GROUP_CODE_MANAGEMENT | STRING_SPLIT | MSSQL 금지 키워드. Oracle 분리 함수나 REGEXP_SUBSTR 로 바꿈 |
+| 2 | SCP0080_GET_GROUP_CODE_MANAGEMENT | DYNAMIC@ | 동적 SQL 문자열 안의 MSSQL 문법(ISNULL, + 문자열 연결, N'' 등) 확인 필요 |
+| 3 | SCP0080_GET_GROUP_CODE_MANAGEMENT | FN_SCP0080_GET_GROUP_CODE_MANAGEMENT_TABLE | 테이블 반환 함수. Oracle PIPELINED 함수나 SELECT 내장 여부 결정 필요 |
+| 4 | SCP0080_GET_GROUP_CODE_MANAGEMENT | SCM_MST_SHEET_COLUMNS | SP 가 시트 메타를 읽어 결과 컬럼을 만듦. 2번 동적 SQL 과 연결 여부 확인 필요 |
+| 5 | SCP0080_GET_GROUP_CODE_MANAGEMENT | #TBLGROUPCODE_SP0080 | 임시 테이블 1개. GTT 또는 WITH 절 |
+| 6 | SCP0080_SAVE_GROUP_CODE_MANAGEMENT | UF_FX_STRING_SPLIT | 분리 결과를 임시 테이블 4개(A, B, G, T)에 넣음. 각 접미사가 어느 그리드 값인지 확인 필요 |
+| 7 | SCP0080_SAVE_GROUP_CODE_MANAGEMENT | 임시 테이블 6개 | CREATE 1건은 Oracle 런타임 DDL 불가. GTT 사전 생성 필요 |
+| 8 | SCP0080_SAVE_GROUP_CODE_MANAGEMENT | MERGE SCP_MST_FINAL_ITEM | MSSQL MERGE 의 WHEN NOT MATCHED BY SOURCE 사용 여부 확인 필요. Oracle MERGE 는 미지원 |
+| 9 | SCP0080_SAVE_GROUP_CODE_MANAGEMENT | SCP_MST_FINAL_ITEM_H | 이력 INSERT 의 OUTPUT 절 사용 여부 확인 필요 |
+| 10 | SCP0080_SAVE_GROUP_CODE_MANAGEMENT | PR_SCM_SYS_LOG_BATCH | 공용 로그 SP. Oracle 판 존재 여부 확인 필요 |
+| 11 | SCP0080_SAVE_GROUP_CODE_MANAGEMENT | 반환값 | 화면이 result_code, result_cnt 를 읽음(.cs:955, 957). Oracle SP 출력 커서 컬럼명 유지 필요 |
+| 12 | SCP0050_GET_CAPA_PIC_USERINFO_POPUP | 반환값 | 화면이 USER_ID 를 읽음(.cs:1768) |
+
+### 4-1. 난이도 근거
+
+| SP | 근거 |
+|---|---|
+| SCP0080_GET_GROUP_CODE_MANAGEMENT | SELECT 18개 객체, 함수 3개, 임시 테이블 1개, 동적 SQL 1건, MSSQL 키워드 STRING_SPLIT 1건 |
+| SCP0080_SAVE_GROUP_CODE_MANAGEMENT | 임시 테이블 6개(CREATE 1건 포함), MERGE 1건, 이력 INSERT 1건, 로그 SP EXEC 1건, 분리 함수 1개 |
+| SCP0050_GET_CAPA_PIC_USERINFO_POPUP | SELECT 2개 테이블, 함수, 임시 테이블, 동적 SQL 0건 |
+
+## 5. 메타 데이터
+
+| 메타 테이블 | 행 수 | 전환 대상 |
+|---|---:|---|
+| dbo.SCM_MST_SHEET_COLUMNS | 359 | 시트 9개 컬럼 정의 이관 |
+| dbo.TB_FX_SearchCondition | 62 | 조회조건 저장값 |
+| dbo.TB_FX_Favorite | 16 | 즐겨찾기 |
+| dbo.TB_FX_GroupMenuAuth | 6 | 메뉴 권한 |
+| dbo.TB_FX_MenuItemInfo | 1 | 메뉴 |
+| dbo.TB_FX_ProgramInfo | 1 | 프로그램 |
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 21 | SP 원문 백업. 이관 대상 여부 확인 필요 |

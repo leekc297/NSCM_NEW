@@ -70,7 +70,7 @@ const r5 = cp.spawnSync('python', ['-c', ['import sys, os, io, json, tempfile; s
   'P.write_out(d, "UI_X", "-- 머리" + NL, parts, stmts, dict(kind="ui"))',
   'b = io.open(os.path.join(d, "UI_X_일괄.sql"), encoding="utf-8", newline="").read(); m = json.load(io.open(os.path.join(d, "_statements.json"), encoding="utf-8"))',
   'mk = "PROMPT ===== ["; order = [ln[len(mk):].split("]")[0] for ln in b.split(CRLF) if ln.startswith(mk)]',
-  'print("B", ",".join(order), "[U4-M1]" not in b and "SELECT 2 FROM DUAL" not in b, "SPOOL UI_X_RESULT.log APPEND" in b, b.rstrip().endswith("SPOOL OFF"), b.count("WHENEVER SQLERROR EXIT FAILURE ROLLBACK"), ("BEGIN NULL; END;" + CRLF + "/") in b, b.count(CRLF) == b.count(NL), m["batch_file"], len(m["statements"]))',
+  'print("B", ",".join(order), "[U4-M1]" not in b and "SELECT 2 FROM DUAL" not in b, "SPOOL C:\\\\TRANFILE\\\\RECEIVE\\\\UI_X_RESULT.log APPEND" in b, b.rstrip().endswith("SPOOL OFF"), b.count("WHENEVER SQLERROR EXIT FAILURE ROLLBACK"), ("BEGIN NULL; END;" + CRLF + "/") in b, b.count(CRLF) == b.count(NL), m["batch_file"], len(m["statements"]))',
   'p = dict(full="PKG_X.P_GET", sample=dict(args=["\'A\'"]), args=[dict(name="P_A", pos=1, io="IN", type="VARCHAR2"), dict(name="O_CUR", pos=2, io="OUT", type="REF CURSOR"), dict(name="O_N", pos=3, io="OUT", type="NUMBER")])',
   'cb = P.call_block(p, "U4-1")',
   'print("C", cb.startswith("DECLARE"), cb.rstrip().endswith("END;"), "P_A => \'A\'" in cb, "O_CUR => V_2" in cb, "V_2 ROWS = " in cb, "V_2 열리지 않음" in cb, "[U4-1] 오류 " in cb, "ROLLBACK TO SP_RUN" in cb, cb.index("SAVEPOINT SP_RUN") < cb.index("PKG_X.P_GET("))',

@@ -353,6 +353,41 @@ try {
     '㉟ G1 ~ G6 게이트 통과, --until G6 = G7 진입 0', JSON.stringify(Object.fromEntries(Object.entries(sT.steps).map(([k, v]) => [k, v.status]))));
   const stF = cp.spawnSync(process.execPath, [flowPath, '--selftest'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
   ok(stF.status === 0, '㉟ flow.js --selftest 종료 코드 0', stF.stdout);
+  ok(sT.dbCompile && sT.dbCompile.status === 'unmeasured' && sT.dbCompile.code === 3, '㉟ 실제 g4_db.js --compile 컴파일 환경 결정 없음 = 미측정(종료 코드 3) 기록 뒤 G5 진행', JSON.stringify(sT.dbCompile));
+
+  // ㊱ 지점 4 DB 설계 확정 직후 g4_db.js --compile 1회(개선안 20261213182737_SELF). 가짜 실행기로 종료 코드 바꿈
+  const FLOW = require(flowPath);
+  const fakeRun = (ran, compileCode) => (step, root, args) => {
+    ran.push(step.id + (args.length ? ' ' + args.join(' ') : ''));
+    if (step.id === 'G3B') {
+      const f = path.join(root, 'vibe', 'gen', 'tobe_proposal.json');
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      fs.writeFileSync(f, JSON.stringify({ status: args.includes('--test') ? 'confirmed' : 'pending', recommended: 'P1', autoConfirmed: args.includes('--test') }));
+    }
+    return { code: args.includes('--compile') ? compileCode : 0, stdout: 'ok', stderr: '', ms: 1 };
+  };
+  const compileCalls = ran => ran.filter(x => x === 'G4 --compile').length;
+  const dC0 = mkProject(Object.assign({}, full, { scale: 'S', modules: tbMods })); dirs.push(dC0);
+  const ranC0 = []; const rC0 = FLOW.run(dC0, { runStep: fakeRun(ranC0, 0), testConfirm: true, until: 'G6' });
+  ok(rC0.code === 0 && compileCalls(ranC0) === 1 && ranC0.indexOf('G4 --compile') === ranC0.indexOf('G4A') + 1 && ranC0.includes('G5') && rC0.dbCompile.status === 'done',
+    '㊱ 지점 4 확정 뒤 --compile 1회(G4A 다음, G5 앞), 종료 코드 0 = 통과 기록', ranC0.join());
+  const ranC0b = []; FLOW.run(dC0, { runStep: fakeRun(ranC0b, 0), testConfirm: true, until: 'G6' });
+  ok(compileCalls(ranC0b) === 0, '㊱ 같은 확정 재실행 = 컴파일 다시 호출 0', ranC0b.join());
+  const dC1 = mkProject(Object.assign({}, full, { scale: 'S', modules: tbMods })); dirs.push(dC1);
+  const ranC1 = []; const rC1 = FLOW.run(dC1, { runStep: fakeRun(ranC1, 1), testConfirm: true, until: 'G6' });
+  const sC1 = readState(dC1);
+  ok(rC1.code === 1 && compileCalls(ranC1) === 1 && !ranC1.includes('G5') && !sC1.steps.G5 && sC1.status === 'blocked' && sC1.blocked.step === 'G4_COMPILE' && sC1.dbCompile.code === 1,
+    '㊱ 컴파일 종료 코드 1 = G5 실행 0, 막힘(종료 코드 1), state.json dbCompile 기록', ranC1.join());
+  const dC3 = mkProject(Object.assign({}, full, { scale: 'S', modules: tbMods })); dirs.push(dC3);
+  const ranC3 = []; const rC3 = FLOW.run(dC3, { runStep: fakeRun(ranC3, 3), testConfirm: true, until: 'G6' });
+  ok(rC3.code === 0 && compileCalls(ranC3) === 1 && ranC3.includes('G5') && readState(dC3).dbCompile.status === 'unmeasured',
+    '㊱ 컴파일 종료 코드 3 = 미측정 표시 뒤 G5 계속', ranC3.join());
+  const dCw = mkProject(Object.assign({}, full, { scale: 'S', modules: tbMods })); dirs.push(dCw);
+  const ranCw = []; FLOW.run(dCw, { runStep: fakeRun(ranCw, 0) }); ['1', '2', '3'].forEach(n => FLOW.run(dCw, { runStep: fakeRun(ranCw, 0), approve: [n], plan: 'P1' }));
+  const wCw = readState(dCw);
+  ok(wCw.waiting && wCw.waiting.point === 4 && compileCalls(ranCw) === 0, '㊱ 지점 4 확정 전 = 컴파일 호출 0', ranCw.join());
+  FLOW.run(dCw, { runStep: fakeRun(ranCw, 0), approve: [4], until: 'G5' });
+  ok(compileCalls(ranCw) === 1 && ranCw.indexOf('G4 --compile') < ranCw.indexOf('G5'), '㊱ --approve 4 사람 확정 = 컴파일 1회 뒤 G5', ranCw.join());
 } finally {
   for (const d of dirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* 임시 폴더 */ } }
 }

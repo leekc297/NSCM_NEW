@@ -1,0 +1,3 @@
+﻿"page_key","menu_id","file","line","screen_ids","sp_names","cs_lines","tables","comment"
+"spms-demand/components/date-range-field","","features/spms-demand/src/components/date-range-field/DateRangeField.tsx","8","SDM1020","","","","SDM1020 ProjectListForm 의 등록 완료일 JSX 를 그대로 옮긴 것 — To 의 mindate 는 From (역전 1차 방어,"
+"spms-demand/components/date-range-field","","features/spms-demand/src/components/date-range-field/DateRangeField.tsx","20","SDM1020","","","","DatePickerCalendar onChange 인자 (dayjs) — 저장 포맷 변환에 format 만 쓴다 (SDM1020 의 `as never` 캐스트 관례)"

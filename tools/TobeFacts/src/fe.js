@@ -24,6 +24,8 @@ function classify(feRoot, file) {
   if (r.startsWith('apps/')) return { scope: 'web', feature: 'web', pageDir: '', pageKey: 'web', sub: r };
   return { scope: 'other', feature: '', pageDir: '', pageKey: 'other', sub: r };
 }
+// 2026-12-12 R561: 시험 파일(*.test.*, *.spec.*, __tests__ 아래)은 상수 수집, 화면 자료 추출에서 뺌. files.csv 의 role=test 행은 남김
+function isTestFile(f) { return /\.(test|spec)\.tsx?$/.test(f) || /[\\/]__tests__[\\/]/.test(f); }
 function roleOf(sub) {
   const b = path.basename(sub).toLowerCase();
   if (b === '__asis-mapping__.md') return 'mapping';
@@ -65,7 +67,7 @@ function run(cfg, out) {
   const SF = f => { if (!sfCache.has(f)) sfCache.set(f, ts.createSourceFile(f, read(f), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)); return sfCache.get(f); };
   // 1) 상수 수집 (페이지 단위 + 전역)
   const constsByPage = new Map(), globalConsts = new Map();
-  for (const f of files.filter(x => /\.tsx?$/.test(x) && !/\.d\.ts$/.test(x))) {
+  for (const f of files.filter(x => /\.tsx?$/.test(x) && !/\.d\.ts$/.test(x) && !isTestFile(x))) {
     const c = classify(feRoot, f), list = [];
     R.collectConstants(SF(f), list, rel(feRoot, f));
     if (!constsByPage.has(c.pageKey)) constsByPage.set(c.pageKey, new Map());
@@ -95,7 +97,7 @@ function run(cfg, out) {
     w.files.row({ page_key: c.pageKey, menu_id: menuId, scope: c.scope, feature: c.feature, page_dir: c.pageDir, file: fr, role: roleOf(c.sub), lines: text.split(/\r?\n/).length });
     bump(c.pageKey, 'files');
     if (fr.endsWith('__asis-mapping__.md')) { parseMapping(text, c, menuId, fr, w, bump); continue; }
-    if (!/\.tsx?$/.test(f)) continue;
+    if (!/\.tsx?$/.test(f) || isTestFile(f)) continue;
     if (/procedures\.d\.ts$/.test(f)) { parseProceduresDts(SF(f), fr, w); continue; }
     const consts = new Map([...globalConsts, ...(constsByPage.get(c.pageKey) || new Map())]);
     consts.set('MENU_ID', menuId || consts.get('MENU_ID') || '{MENU_ID}');

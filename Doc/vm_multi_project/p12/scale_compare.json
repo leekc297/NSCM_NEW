@@ -2,7 +2,7 @@
  "proposal": "20261209033114_SELF",
  "generator": "Doc/vm_multi_project/p12/scale_compare.py",
  "basis": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.9.4(253~264줄)",
- "at": "2026-12-14 16:40:18",
+ "at": "2026-12-16 11:57:33",
  "source": {
   "S": {
    "answersFrom": "C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p12_mes_s\\vibe\\project.json",
@@ -22,7 +22,7 @@
    "patterns": [
     "query_grid"
    ],
-   "db_tables": 6,
+   "db_tables": 8,
    "auth_tables": 3,
    "g3_gate": true,
    "g3_orphans": [],
@@ -52,7 +52,7 @@
     "query_grid",
     "result_input"
    ],
-   "db_tables": 50,
+   "db_tables": 57,
    "auth_tables": 8,
    "g3_gate": true,
    "g3_orphans": [],
@@ -365,7 +365,7 @@
      "L_expect": true,
      "S_actual": false,
      "L_actual": true,
-     "S_evidence": "코드 표 없음",
+     "S_evidence": "코드 표 SYS_CODE",
      "L_evidence": "코드 표 SYS_CODE_GRP,SYS_CODE",
      "match": true,
      "why": "S '단순 코드', M '공통 코드 그룹'. scale_profiles codeNumbering.gen.L inherits M"
@@ -785,6 +785,14 @@
    ],
    "diffs": [
     {
+     "file": "vibe/gen/db/db_design.json",
+     "gen_only": [
+      "SYS_CODE",
+      "TB_COMPANY"
+     ],
+     "disk_only": []
+    },
+    {
      "file": "vibe/gen/tobe_proposal.json",
      "recommended": {
       "gen": "SAMWON+react-hook-form+sheetjs",
@@ -815,15 +823,7 @@
     "tobe_proposal.json",
     "test.json"
    ],
-   "diffs": [
-    {
-     "file": "vibe/gen/tobe_proposal.json",
-     "recommended": {
-      "gen": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+i18next+sheetjs+react-pivottable+javers+spring-batch",
-      "disk": "NSCM+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt+react-hook-form+react-pivottable+javers+spring-batch"
-     }
-    }
-   ],
+   "diffs": [],
    "steps": {
     "G1": "done",
     "G2": "done",

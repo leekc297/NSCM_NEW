@@ -1,0 +1,8 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,추상어,t' 생성/활성화 (Crea,추상어 → 대상과 값으로,"├─ (필드 초기화) dtProcessCdAll ── biz:CommonData.CommonDataList [LookupCommon]
+├─ Form_Load ── 그리드 시트 'Plan Activity Mgmt' 생성/활성화 (CreateSpread:185 / InitSpread:198)
+└─ (시점 확인 필요) GetPlanGroupByUserID ── SCP.SCP0121_GET_SEARCH_INFO (NowGroupID)
+│",문장
+2.전체흐름,C14,추상어,"시트 생성·활성화, 공통코드",추상어 → 대상과 값으로,"시트 생성·활성화, 공통코드 LookupCommon 적재",문장
+3.VALIDATION취합,E17,수식어,15컬럼 모두 '기본'(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"메타 표시 규칙: VISIBLE_FLAG·VALID_YN='Y', USER_SELECTABLE_FLAG='N'=필수, DEFAULT_FLAG='Y'=기본, 근거: 분석 자료 §10, 15컬럼 모두 '기본'(필수 0)",문장
+3.VALIDATION취합,E18,수식어,장 후에는 반드시 재조회합니,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"저장 후에는 반드시 재조회합니다, 근거: flow.csv SaveButton > Save_Data > FindData_Main, 저장 실패 시에도 재조회하는지는 확인 필요",문장

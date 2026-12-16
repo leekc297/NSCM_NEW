@@ -13,7 +13,7 @@ function num(v) { return v != null && v !== '' && !isNaN(Number(v)) ? Number(v) 
 
 /** 설정 값. 반환 { weekly(숫자, 0 = 없음), session(숫자 | null = 주간과 같음), sessionEff } */
 function caps(p) {
-  let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(p || {}), {}) || {}; } catch { h = {}; }
+  let h = {}; try { h = require('./vibe-ctx').readHarnessOf(p || {}) || {}; } catch { h = {}; }
   const o = h.orch || {}; const w = num(o.aiWeeklyStopPct); const s = num(o.aiSessionStopPct);
   const weekly = w == null ? 100 : w; return { weekly, session: s, sessionEff: s == null ? weekly : s };
 }

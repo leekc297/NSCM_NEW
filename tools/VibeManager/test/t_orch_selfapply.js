@@ -37,7 +37,7 @@ const p = { root, vibeDir, extDir: inst, claude: fakeCmd, claudeModel: '' };
 const ev = require(path.join(dir, 'orch-events')); const st = require(path.join(dir, 'orch-state')); const watch = require(path.join(dir, 'orch-watch'));
 const agent = require(path.join(dir, 'orch-agent')); const im = require(path.join(dir, 'orch-improve')); const sc = require(path.join(dir, 'orch-selfcheck'));
 ev.init(vibeDir); watch.init(p, {}); const notes = []; agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] }); im.init({ notify: t => notes.push(t) });
-sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false, incidents: false });
+const scNotes = []; sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false, incidents: false, notify: t => scNotes.push(t) });
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
 (async () => {
@@ -207,6 +207,14 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     const m2 = im.add({ title: '다른 세션 맡은 파일 시험', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'pf-busy' }, 'self'); const o2 = im.add({ title: '세션이 맡은 안', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'pf-claimed' }, 'self'); { const q = im.get(o2.id); q.claimedBy = 'S-X'; q.autoWaitMs = Date.now() + 3600000; im.save(q); }
     const n2 = callsN(); await sc.autoApplyNext(false); const x2 = im.get(m2.id);
     chk('준비 확인 next(다른 세션이 맡은 안과 같은 파일) = 반영 안 함 · 시도로 세지 않음 · 대기 사유', callsN() === n2 && x2.status === 'pending' && !x2.autoTried && /^준비 확인: 다른 세션이 같은 파일을 고치는 중/.test(x2.waitNote || ''), JSON.stringify([x2.status, x2.waitNote]));
+    // 개선안 20261215000635_SELF: 맡음이 풀린 뒤 준비 확인을 통과하면 이번에 고르지 않은 안의 '준비 확인' 사유도 지움 · 다른 대기 사유 글은 그대로
+    { const q = im.get(o2.id); q.reason = '시험 정리'; q.status = 'rejected'; delete q.claimedBy; q.autoWaitMs = 0; im.save(q); }
+    const m3 = im.add({ title: '준비 확인 사유 남은 다른 안', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'pf-clear-2' }, 'self'); { const q = im.get(m3.id); q.waitNote = '준비 확인: 다른 세션이 같은 파일을 고치는 중(시험)'; im.save(q); }
+    const m4 = im.add({ title: '다른 대기 사유 안', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'pf-keep-note' }, 'self'); { const q = im.get(m4.id); q.waitNote = '시간 초과 보류: 시험'; im.save(q); }
+    const tk3 = agent.reserve('준비 확인 사유 시험'); const n3 = callsN(); const r3 = await sc.autoApplyNext(false); agent.release(tk3); const y2 = im.get(m2.id), y3 = im.get(m3.id), y4 = im.get(m4.id);
+    chk('준비 확인 통과 = 고른 안, 고르지 않은 안의 \'준비 확인\' 사유가 빈 값 · Claude 호출 0회', callsN() === n3 && r3.id === m2.id && !y2.waitNote && !y3.waitNote && y3.status === 'pending', JSON.stringify([r3, y2.waitNote, y3.waitNote, y3.status]));
+    chk('준비 확인 통과 = 다른 대기 사유 글은 그대로', y4.waitNote === '시간 초과 보류: 시험' && y4.status === 'pending', JSON.stringify([y4.waitNote, y4.status]));
+    for (const id of [m3.id, m4.id]) { const q = im.get(id); q.reason = '시험 정리'; q.status = 'rejected'; im.save(q); }
     for (const id of [m2.id, o2.id]) { const q = im.get(id); q.reason = '시험 정리'; q.status = 'rejected'; delete q.claimedBy; q.autoWaitMs = 0; im.save(q); } } // 개선안 20261127190517_VISION: 승인 반영도 준비 확인을 거치므로 맡음 표시를 풀어 뒤 시험(창 종료 끊김)이 next 로 넘어가지 않게 함
   // ⑫ 개선안 20261126163554_SELF: 반영 지시문의 반영 뒤 검사 목록 = gateSpec · 대상 VM .js 면 문장 규칙(S11) 명령과 반영 전 위반 수
   { const realT = ['tools/VibeManager/orch-watch.js', 'tools/VibeManager/orch-dict.js', 'tools/VibeManager/history.js', 'tools/VibeManager/orch-ladder.js']; // 실패 안 20261124064956_SELF_3, 064957_SELF_3, 064958_SELF_3, 20261125005937_SELF 의 대상
@@ -337,6 +345,15 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     chk('괄호 표기 대상: snap/prop_<id>/files 의 a.js 사본 1개 · kept 에 a.js · absent = n_new.js · 괄호 붙은 이름 없음', ka.length === 1 && (b3.kept || []).includes('tools/VibeManager/a.js') && JSON.stringify(b3.absent) === JSON.stringify(['tools/VibeManager/n_new.js']) && ![...(b3.kept || []), ...(b3.absent || [])].some(x => /\(/.test(x)), JSON.stringify([ka.length, b3.kept, b3.absent, im.get(d3.id).status]));
     for (const id of [d3.id]) { const q = im.get(id); if (q.status !== 'applied') { q.reason = '시험 정리'; q.status = 'rejected'; im.save(q); } }
     for (const id of [d1.id, d2.id]) { const q = im.get(id); if (q.status !== 'applied') { q.reason = '시험 정리'; q.status = 'rejected'; im.save(q); } } }
+  // 개선안 20261214233208_SELF: approve 가 { ok: true, status: 'rejected' }(전제가 없어져 반려)로 돌아오면 알림 = '반려' · 차례 목록에서 뺌
+  { for (const x of im.list()) if (x.status === 'pending' || x.status === 'apply-failed') { x.reason = '시험 정리'; x.status = 'rejected'; im.save(x); }
+    W('tools/VibeManager/a.js', 'module.exports = 1;\n');
+    const rj = im.add({ title: '전제 없어진 안 시험', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'rej-premise' }, 'self');
+    sc.pushBack(rj.id, '시험 앞 차례'); const ap0 = im.approve;
+    im.approve = async id => { const x = im.get(id); x.status = 'rejected'; x.reason = '전제가 없어짐(시험)'; im.save(x); return { ok: true, status: 'rejected' }; };
+    const n0 = scNotes.length; let rr; try { rr = await sc.autoApplyNext(false); } finally { im.approve = ap0; }
+    const nt = scNotes.slice(n0).map(String); const ob = (() => { try { return JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'selfcheck', 'apply_order.json'), 'utf8')); } catch { return { back: {} }; } })();
+    chk('반려로 끝난 자동 반영: 알림에 반려 · 자가 보완 반영 알림 없음 · 차례 목록에 id 없음', rr && rr.id === rj.id && nt.some(t => /반려/.test(t)) && !nt.some(t => /^자가 보완 반영:/.test(t)) && !(rj.id in (ob.back || {})), JSON.stringify({ rr, nt, back: Object.keys(ob.back || {}) })); }
   sc.dispose(); im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await new Promise(x => setTimeout(x, 150)); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

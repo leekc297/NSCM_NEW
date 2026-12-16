@@ -114,6 +114,19 @@ chk('③ S13|U21|게이트 시험 fail(2건)', f3.length === 1 && /^S13\|U21\|�
   chk('⑥ 대조: 바뀐 파일 있음, 근거 없음, applied true, 결과 없음 = 표시 안 함', [Object.assign({}, out, { changed_files: ['a.js'] }), { applied: false, changed_files: [] }, Object.assign({}, out, { applied: true }), null].every(o => mark(o) === null));
   const S = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); chk('⑥ 반영 실패 기록 줄이 표시를 씀', /log\(cur, 'VMO', `반영 실패\. \$\{!r\.ok.*Object\.assign\(\{\}, meta, r\.ok \? noChangeMark\(out\) : null\)\);/.test(S));
   try { im.dispose && im.dispose(); } catch { } }
+// ⑦ 할 일 없음 반려 제외(개선안 20261212144520_INC). 사건 20261212_144213_R12_ALL key S13|U21|대상 어긋남|20261210203209_INC. 4건 중 3건은 재진단이 할 일 없음으로 반려
+{ const N7 = Date.parse('2026-12-12T14:42:13+09:00'); const wt = '반영 실패. 반영 안 됨: 대상 파일 tools/VibeManager/CLAUDE.md 가 저장소에 없어 반영 불가 · 대상 파일 0개 복원';
+  const mk7 = (id, at, o) => Object.assign({ id, title: `대상 어긋남 ${id}`, status: 'pending', targets: ['tools/VibeManager/a.js'], history: [{ at, what: wt }] }, o || {});
+  const rj = (id, at, rAt, dec) => mk7(id, at, { status: 'rejected', repair: { decision: dec, at: rAt, cause: '할 일 없음' }, history: [{ at, what: wt }, { at: rAt, what: `반영 실패 진단: ${dec || '결과 없음'}` }, { at: rAt, what: '반려', by: 'VMO 권장안' }] });
+  const base = [rj('20261204040426_SELF_2', '2026-12-12T09:10:00+09:00', '2026-12-12T09:12:00+09:00', 'reject'), mk7('20261205014838_SELF', '2026-12-12T11:20:00+09:00'),
+    rj('20261205124736_SELF', '2026-12-12T12:30:00+09:00', '2026-12-12T12:33:00+09:00', 'reject'), rj('20261210203209_INC', '2026-12-12T14:40:00+09:00', '2026-12-12T14:42:00+09:00', 'reject')];
+  const a7 = ucRun(mk('l'), base, N7); const f7 = a7.items.filter(i => i.level === 'fail');
+  chk('⑦ 할 일 없음 반려 3건 제외, 세는 실패 1건 = U21 fail 0건', f7.length === 0, JSON.stringify(a7.items.map(i => [i.level, i.key, i.detail])));
+  const ctl = [mk7('20261205014838_SELF', '2026-12-12T11:20:00+09:00'), rj('T_REJ_NODIAG', '2026-12-12T12:00:00+09:00', '2026-12-12T12:02:00+09:00', ''), rj('T_REJ_RETRY', '2026-12-12T13:00:00+09:00', '2026-12-12T13:02:00+09:00', 'retry')];
+  const b7 = ucRun(mk('m'), ctl, N7); const g7 = b7.items.filter(i => i.level === 'fail');
+  chk('⑦ 대조: repair.decision 이 reject 가 아닌 rejected 안 2건 = U21 fail 유지(3건)', g7.length === 1 && /^S13\|U21\|대상 어긋남\|/.test(g7[0].key) && /대상 어긋남 3건/.test(g7[0].what), JSON.stringify(b7.items.map(i => [i.level, i.key, i.what])));
+  const c7 = ucRun(mk('n'), base.concat([mk7('T_OPEN_2', '2026-12-12T13:30:00+09:00')]), N7); const h7 = c7.items.filter(i => i.level === 'fail');
+  chk('⑦ 세는 실패 2건이면 fail, detail 에 할 일 없음 반려 3건 제외', h7.length === 1 && /할 일 없음 반려 3건 제외/.test(h7[0].detail), JSON.stringify(c7.items.map(i => [i.level, i.detail]))); }
 // 되돌리기: orch.u21ByCause false = 종전 합계 판정
 const r5 = ucRun(mk('g', { u21ByCause: false }), props());
 chk('되돌리기 orch.u21ByCause false = 합계 판정(key count)', r5.items.some(i => /^S13\|U21\|count\|/.test(i.key)) && !r5.items.some(i => /^S13\|U21\|실행 끊김\|/.test(i.key)), JSON.stringify(r5.items.map(i => i.key)));

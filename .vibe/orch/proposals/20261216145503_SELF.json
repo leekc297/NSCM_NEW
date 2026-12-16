@@ -1,0 +1,35 @@
+{
+  "id": "20261216145503_SELF",
+  "at": "2026-12-16T14:55:03+09:00",
+  "ms": 1797400503181,
+  "source": "self",
+  "status": "pending",
+  "sig": "이 안 n_self 남은 부분 다시 반영 t_claim_proposal root t_orch_selfcheck vibe_ctx.py 복사 t_vibe_ctx repo kn vibe_core",
+  "title": "이 안(20261213205456_SELF) 남은 부분 다시 반영: t_claim_proposal --root, t_orch_selfcheck vibe_ctx.py 복사, t_vibe_ctx REPO, K1 VIBE_CORE",
+  "evidence": "test/t_claim_proposal.js:13, test/t_vibe_ctx.js:28, 334~361줄, ctx_core_root.diff:184, vibemanager.diff:196. 반영 전 FAIL 1, 5, 8, 12",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager",
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "개선안 원문과 같음. t_longsess 는 할 일 없음(지금 패치에 절 없음)",
+  "verify": "재적용 사본에서 시험 4개 FAIL 줄. 지금 1, 5, 8, 12. 기대 0, 0, 3, 2 이하. 사본이 오래된 판이라 다시 만든 뒤 기준값부터 다시 잼",
+  "rollback": "patches 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_claim_proposal.js.diff",
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_orch_selfcheck.js.diff"
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213205456_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797401728711,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

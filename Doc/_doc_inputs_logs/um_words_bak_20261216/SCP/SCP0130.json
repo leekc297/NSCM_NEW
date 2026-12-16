@@ -1,0 +1,106 @@
+{
+ "id": "SCP0130",
+ "uiName": "Scheduled Receipt Information",
+ "menuPath": "SCP> OPT Plan> Scheduled Receipt Information",
+ "captures": [
+  "captures/SCP0130.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0130/",
+  "Doc/asisfacts/screens/SCP0130/"
+ ],
+ "buttons": [
+  "scheduledReceipt:DELETE",
+  "scheduledReceipt:EDIT",
+  "scheduledReceipt:INSERT",
+  "scheduledReceipt:SAVE",
+  "scheduledReceipt:SEARCH",
+  "virtualBom:DELETE",
+  "virtualBom:EDIT",
+  "virtualBom:INSERT",
+  "virtualBom:SAVE",
+  "virtualBom:SEARCH"
+ ],
+ "definition": "Plan Group, Plant Site 별 가상 BOM(Parent Item 과 Material 소모 수량)과 입고 예정 수량을 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "Scheduled Receipt Information",
+   "keyPoint": "저장하지 않은 변경이 있으면 다른 탭으로 바꿀 수 없음. 탭을 바꾸면 Plan Group, Plant Site, Material 조회 조건이 ALL 로 돌아감.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.23
+    },
+    {
+     "no": 3,
+     "x": 0.141,
+     "y": 0.268
+    },
+    {
+     "no": 4,
+     "x": 0.19,
+     "y": 0.268
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 콤보에 나옴. 수정 중인 행이 있을 때 바꾸면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인창이 뜸",
+      "Plan Group: 선택한 Div 의 Plan Group 이 나옴. Scheduled Reciept Information 탭에서는 Virtual Bom 에 등록된 Plan Group 만 나옴",
+      "Plant Site: 선택한 Div 의 Plant Site 가 나옴. Scheduled Reciept Information 탭에서는 고른 Plan Group 으로 다시 좁혀짐",
+      "Parent Item: Virtual Bom 탭에서만 보임. 돋보기 버튼을 누르면 품목 찾기 팝업이 열림",
+      "Material: 선택한 Div 의 Material 이 나옴",
+      "From Date: 기본값은 이번 주 월요일. Valid To(Arrival Date)가 이 날짜 이후인 행이 조회됨. 값을 지우고 나가면 직전 날짜로 돌아감",
+      "Active: All, Y, N 중 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): 선택한 탭의 그리드에 적용됨. Edit 권한이 없으면 동작하지 않음",
+      "Insert: 새 행의 Div 는 조회 조건 Div 값, Active 는 Y 로 채워짐",
+      "Save: 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸. 저장이 끝나면 \"성공적으로 저장되었습니다.\" 메시지 후 선택한 탭만 다시 조회됨. 실패하면 \"저장에 실패하였습니다.\" 메시지가 뜸",
+      "변경이 남은 상태에서 탭을 바꾸면 \"{0}를 수정 중이어서 시트를 변경 할 수 없습니다.\" 메시지가 뜸({0} = 현재 탭 이름)",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음. Condition 저장에서 From Date 는 빠짐"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Virtual Bom 탭",
+     "lines": [
+      "필수 입력: Div, Plan Group, Plant Site, Parent Item, Material, Consume Qty, Active(제목 앞 빨간 점)",
+      "Parent Item: 셀을 더블클릭하면 품목 찾기 팝업이 열리고 고른 품목이 채워짐",
+      "Plant Site: 행의 Div 에 속한 Plant Site 만 콤보에 나옴",
+      "두 탭 공통: Plan Group 칸에 Plan Group 이름을 붙여넣으면 코드로 바뀌어 들어감",
+      "Div, Create By, Creation Date, Last Update By, Last Update Date 는 입력 불가"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Scheduled Reciept Information 탭",
+     "lines": [
+      "필수 입력: Div, Plan Group, Plant Site, Item, Arrival Date, Qty, Active",
+      "새 행의 Div, Plan Group, Plant Site, Item, Arrival Date 조합이 조회된 행이나 다른 새 행과 같으면 \"신규 입력 데이터 중 중복된 데이터가 있습니다.\" 메시지가 뜨고 저장되지 않음",
+      "두 탭 공통 저장 검증: 필수 칸이 비면 \"모든 항목은 필수 입력입니다.\", 수량이 숫자가 아니면 \"유효한 숫자 형식이 아닙니다. {0}\", 0 보다 작으면 \"{0} 이상의 값만 입력 가능합니다.\", 소수 10자리를 넘으면 \"입력할 수 있는 자리수를 초과하였습니다.\" 메시지가 뜸",
+      "날짜 칸 값이 날짜가 아니면 \"유효한 날짜 형식이 아닙니다. {0}\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "OPT Plan 에서 쓰는 가상 BOM 과 입고 예정 정보를 Division, Plan Group, Plant Site 별로 관리하는 기준정보 화면임",
+  "위쪽 조회 조건, 버튼 줄, 아래 Virtual Bom 탭과 Scheduled Reciept Information 탭으로 구성됨. 화면을 열면 Virtual Bom 탭이 선택됨. Parent Item 찾기 팝업이 있음",
+  "탭 선택 → 조회 조건 입력 → Search → Insert 또는 셀 수정 → Save 순서로 작업함. Save 는 선택한 탭에만 적용됨",
+  "저장한 값은 Precede/Safety Stock Day, Precede/Safety Stock Qty, Demand Exception, Sales Site Priority, BOD ITEM 화면이 읽음"
+ ]
+}

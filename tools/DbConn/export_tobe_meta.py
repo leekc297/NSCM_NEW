@@ -26,7 +26,10 @@ try:
 except Exception:
     HARNESS_JSON = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness', 'harness.json')
 cfg = dbconn.load_cfg()
+# 2026-12-16 VMO 20261213154425_SELF: tobeOutDir 상대 값 = 프로젝트 루트 기준 절대 경로
 tobe_out = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))['tobeOutDir'] if os.path.exists(HARNESS_JSON) else os.path.join(dbconn.ROOT, 'Doc', 'tobefacts')
+if not os.path.isabs(tobe_out):
+    tobe_out = os.path.join(dbconn.ROOT, tobe_out)
 out_dir = os.path.join(tobe_out, 'db')
 
 Q = {

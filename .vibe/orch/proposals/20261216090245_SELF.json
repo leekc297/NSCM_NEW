@@ -1,0 +1,30 @@
+{
+  "id": "20261216090245_SELF",
+  "at": "2026-12-16T09:02:45+09:00",
+  "ms": 1797379365746,
+  "source": "self",
+  "status": "pending",
+  "sig": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
+  "title": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
+  "evidence": "eol_scoped.py 실행(2026-12-16 09:00~09:01) 출력에서 vibemanager apply_rc 1. 'patch failed: tools/VibeManager/claim_proposal.js:12', 't_orbit_ask.js:37', 'vm-proj...' 절이 적용되지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "현재 소스에서 --check 실패 → git -c core.autocrlf=false apply --check rc 0",
+  "verify": "tools/VibeManager 를 복사한 사본에서 git -c core.autocrlf=false apply --check --include=tools/VibeManager/* vibemanager.diff. 지금 rc 1, 기대 rc 0",
+  "rollback": "vibemanager.diff 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213202508_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797380892572,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

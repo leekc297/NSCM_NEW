@@ -3,7 +3,7 @@
   "at": "2026-12-13T18:29:37+09:00",
   "ms": 1797154177181,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "move_list.csv 분류 칸을 확정된 new_assets_class.csv 값에 맞추기",
   "title": "move_list.csv 분류 칸을 확정된 new_assets_class.csv 값에 맞추기",
   "evidence": "Doc/vm_multi_project/p9/move_list.csv 이동 행 1368건 중 290건의 분류가 new_assets_class.csv 와 다름(PACK→PROJECT 108, PACK→BASE-TPL 113, BASE-TPL→PROJECT 39, BASE-TPL→PACK 28, BASE→BASE-TPL 2). PROJECT 로 확정된 147건이 이동으로 남아 있음. 2026-12-13 18:29 측정. 열린 안 20261209121350_SELF 는 harness.json 과 5개 폴더의 323행만 다루므로 범위가 다름",
@@ -19,13 +19,155 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:39:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:40:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:39:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1039"
+    },
+    {
+      "at": "2026-12-16T10:40:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T10:42:06+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 2개(move_list.csv 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/move_list.csv.bak_prerestore_20261216_104206 / stay_list.csv 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 Doc/vm_multi_project/p9/stay_list.csv.bak_prerestore_20261216_104206) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T10:43:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:47:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9883, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1044"
+    },
+    {
+      "at": "2026-12-16T10:47:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 10:49:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T10:49:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 10:49:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216104951_SELF"
+    },
+    {
+      "at": "2026-12-16T10:49:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. v1: 반영 전 1154 167 24 → 반영 뒤 1130 0 0 (2026-12-16 11:0x). 반영 스크립트 출력 {'BASE-TPL→PACK': 28, '팩 갱신': 186, 'PROJECT 남김': 24, 'PACK→BASE-TPL': 113, 'BASE→BASE-TPL': 2} stay 추가 24. stay_list 314행, 경로 중복 0. move_list 16493행, 현재 경로 중복 0. 바뀐 행만 다시 썼고 나머지 줄 원문, BOM, CRLF 유지 · 변경 16개 파일 · 대상 목록 밖 변경 10개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/t_orch_selfcheck.js.style.csv, Doc/verify/_vq/INDEX.csv, Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/e2e.diff",
+      "log": ".vibe\\logs\\2026-12-16T10-47-57_20261213182937SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 0.9254717999999998,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/t_orch_selfcheck.js.style.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:55:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209105209_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797385403511,
+  "autoFp": "b69911f006",
+  "applyStartMs": 1797385677707,
+  "interrupted": true,
+  "aiEndMs": 1797385787376,
+  "verifyJudge": {
+    "at": "2026-12-16T10:49:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1044",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797385790553,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "v1 명령 실행. 반영 전 '1154 167 24' → 반영 뒤 '1130 0 0'. 분류 불일치 0, PROJECT 이동 행 0(24행 남김으로 바꾸고 비고에 사유 기재). 개선안 작성 시점 값 1368 290 147 은 앞선 반영 안들이 일부 처리해 반영 전 값이 달랐음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv",
+      "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "verify_result": "v1: 반영 전 1154 167 24 → 반영 뒤 1130 0 0 (2026-12-16 11:0x). 반영 스크립트 출력 {'BASE-TPL→PACK': 28, '팩 갱신': 186, 'PROJECT 남김': 24, 'PACK→BASE-TPL': 113, 'BASE→BASE-TPL': 2} stay 추가 24. stay_list 314행, 경로 중복 0. move_list 16493행, 현재 경로 중복 0. 바뀐 행만 다시 썼고 나머지 줄 원문, BOM, CRLF 유지",
+    "obsolete": null,
+    "note": "반영 전 값이 개선안 값(1368 290 147)과 다름. 앞선 반영 안들이 일부를 처리했고 남은 167행(PROJECT 24행 포함)만 반영함. PROJECT 24행은 전부 남김으로 판정함. 근거는 new_assets_class.csv 의 판단 문장(설정 파일, 시험 계정, 화면ID 값, NSCM 전용 사본·패치)임. 같은 사유를 stay_list 291~314 에 추가함. 이 중 13행은 종전 비고가 'NSCM 값 분리 뒤 이동(split_list)' 였으나 split_list.csv 에 해당 경로 행이 없음을 확인함. 반영 스크립트는 %TEMP%/p9_reclass.py",
+    "followups": [
+      {
+        "title": "P9 보고서와 게이트 자료의 이동, 남김 건수를 move_list 재판정 결과에 맞추기",
+        "evidence": "move_list 이동 행 중 분류 원장에 있는 행 1154 → 1130, 남김 274 → 298, stay_list 290 → 314행. REPORT.md, gate6_assets.json 의 건수 대조는 미확인",
+        "targets": [
+          "Doc/vm_multi_project/p9/REPORT.md",
+          "Doc/vm_multi_project/p9/gate6_assets.json"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "보고서와 게이트 자료의 이동, 남김 건수 → move_list.csv, stay_list.csv 현재 건수",
+        "verify": "move_list 구분별 건수와 stay_list 행 수를 REPORT.md 숫자와 대조. 반영 전 미측정",
+        "rollback": "두 파일을 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213182937_SELF",
+  "earlyClosed": "2026-12-16T10:49:50+09:00"
 }

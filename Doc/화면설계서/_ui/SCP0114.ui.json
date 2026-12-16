@@ -1,0 +1,156 @@
+{
+ "title": "CAPA LineMaster",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "Level2 Company",
+   "y": 204
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "Level3 Plant",
+   "y": 204
+  }
+ ],
+ "grids": [
+  {
+   "title": "Level1 Site",
+   "total": "총2건",
+   "headers": [
+    "Div",
+    "Site",
+    "Site Name",
+    "Dummy"
+   ],
+   "visibleRows": 4,
+   "x": 270,
+   "y": 252,
+   "w": 399,
+   "h": 380
+  },
+  {
+   "title": "Level2 Company",
+   "total": "",
+   "headers": [
+    "Company",
+    "Company Name",
+    "Dummy"
+   ],
+   "visibleRows": 1,
+   "x": 681,
+   "y": 252,
+   "w": 399,
+   "h": 380
+  },
+  {
+   "title": "Level3 Plant",
+   "total": "",
+   "headers": [
+    "Plant",
+    "Plant Name",
+    "Dummy"
+   ],
+   "visibleRows": 2,
+   "x": 1092,
+   "y": 252,
+   "w": 798,
+   "h": 380
+  },
+  {
+   "title": "Level4 Building",
+   "total": "",
+   "headers": [
+    "Building",
+    "Building Name",
+    "Dummy"
+   ],
+   "visibleRows": 4,
+   "x": 270,
+   "y": 704,
+   "w": 402,
+   "h": 340
+  },
+  {
+   "title": "Level5 Line",
+   "total": "",
+   "headers": [
+    "Line",
+    "Line Name",
+    "Operation Group",
+    "Dummy",
+    "Active Y/N"
+   ],
+   "visibleRows": 0,
+   "x": 684,
+   "y": 704,
+   "w": 1206,
+   "h": 340
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0114",
+ "menu": "CAPA LineMaster",
+ "url": "/view/SCP0114",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:50:30.577Z"
+}

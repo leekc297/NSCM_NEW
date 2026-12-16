@@ -1,0 +1,49 @@
+{
+  "id": "20261216113935_SELF",
+  "at": "2026-12-16T11:39:35+09:00",
+  "ms": 1797388775877,
+  "source": "self",
+  "status": "pending",
+  "sig": "role 분류 단계 시간 초과도 보류로",
+  "title": "Role 분류 단계 시간 초과도 보류로",
+  "evidence": "tools/VibeManager/orch-roles.js work() 분류 단계(결과 JSON 없음 → failTask system) 가 res.timedOut 을 따로 보지 않음",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "분류 실행 res.timedOut 이면 timeoutMark 로 hold/skip 처리",
+  "verify": "node tools/VibeManager/test/t_orch_roles.js · 반영 전 미측정",
+  "rollback": "해당 분기 제거",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T12:24:03+09:00",
+      "by": "VMO",
+      "what": "같은 파일, 비슷한 문제를 self 이(가) 다시 올림(제목 겹침 0.92). 새 안 대신 이 안에 붙임: Role 분류 단계 시간 초과도 보류로 나눔 · 근거 tools/VibeManager/orch-roles.js:290 분류 실행이 시간 초과로 끊기면 '분류 결과 JSON 없음(실행 실패)' 시스템 실패로 적음"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214095615_SELF",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_improve_by_role.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "autoWaitMs": 1797390178647,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

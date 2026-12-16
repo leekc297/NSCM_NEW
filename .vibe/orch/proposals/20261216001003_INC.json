@@ -1,0 +1,38 @@
+{
+  "id": "20261216001003_INC",
+  "at": "2026-12-16T00:10:03+09:00",
+  "ms": 1797347403219,
+  "source": "incident",
+  "status": "pending",
+  "sig": "vma n초를 넘겨 자동으로 배경에 넘어간 작업 task_updated is_backgrounded true 도 배경 작업으로 등록",
+  "title": "VMA: 120초를 넘겨 자동으로 배경에 넘어간 작업(task_updated is_backgrounded true)도 배경 작업으로 등록",
+  "evidence": "로그 2026-12-15T19-27-45_claude_wb3.log 495줄 task_started is_backgrounded false, 501줄 task_updated patch is_backgrounded true, 662줄 보고, 717줄 한도 멈춤 알림, 725줄 2턴 결과. workbench.js:1665 bgCmd 는 run_in_background 명령만 기록. workbench.js:1666 bgOpen 은 task_started is_backgrounded true 만 등록. 12-13~15 VMA 로그 109개에서 자동 배경 전환 25건",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js"
+  ],
+  "before_after": "전: 자동으로 배경에 넘어간 작업은 bgOpen 에 없음. 보고가 최종 보고(claude.result)로 기록되고 settle 의 '후속 작업 진행 중'으로 남음. 배경 한도 알림 턴이 입력 없는 결과를 다시 냄. 후: handle 에서 (1) Bash, PowerShell tool_use 명령을 tool_use_id 로 bgCmd 에 기록(300자), (2) task_started 마다 task_id → tool_use_id, 설명을 기억, (3) task_updated 의 patch.is_backgrounded true 이고 bgOpen 에 없는 task_id 를 task_started 배경 등록과 같은 방식(bgOpen, bgOwn = bgKind(설명, 명령), bgCmd task:id)으로 등록. 보고 때 이 요청 작업이 남으면 1716줄 midRep 경로로 중간 보고가 되고, 알림 턴 보고가 최종 보고가 됨. 보고 뒤 IDLE_MS 입력 닫힘과 종전 run_in_background 처리는 그대로",
+  "verify": "node tools/VibeManager/test/t_wb_vma_bgonly.js tools/VibeManager 에 새 표본 추가: 가짜 claude 가 task_started(is_backgrounded false) → task_updated(patch is_backgrounded true) → 보고 → task_notification(stopped) → 2턴 보고를 냄. 기대값 = 첫 보고 claude.midResult, 둘째 보고 claude.result 1건, postReportNoInput 실패 0. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager, node tools/VibeManager/test/run_all.js 통과. 지금 값 = 이 표본 기준 claude.result 2건, U67 실패 1(이 사건). 반영 전 시험 미실행",
+  "rollback": "workbench.js handle 의 추가 줄 3곳과 시험 표본을 빼면 종전 동작(task_started is_backgrounded true 만 등록)으로 돌아감",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건(사건 20261215_235009_R12_ALL). U67 이 해결 뒤 다시 걸려 L3 조건에는 맞지만, 앞선 U67 사례의 원인(0턴 빈 결과 20261210024501_INC, 확장 멈춤 20261211172330_INC)과 원인 함수가 달라 공통 원인 없음",
+  "incident": "20261215_235009_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U67"
+    ],
+    "funcs": [
+      {
+        "file": "workbench.js",
+        "fn": "handle"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": ""
+}

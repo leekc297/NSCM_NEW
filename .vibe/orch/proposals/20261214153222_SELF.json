@@ -3,7 +3,7 @@
   "at": "2026-12-14T15:32:22+09:00",
   "ms": 1797229942258,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "attach context.sh 가 pythonn 만 불러 이 pc 에서 룰을 첨부하지 못함",
   "title": "attach-context.sh 가 python3 만 불러 이 PC 에서 룰을 첨부하지 못함",
   "evidence": "attach-context.sh:8 이 python3 를 부르고 오류를 버림. 이 PC 의 python3 는 WindowsApps 안내 파일로 종료 코드 49, python 은 3.11.5. q_ask.json(PKG_SCP0134 SQL 수정 요청) 출력 0바이트. 14줄 MEM_ROOT 도 다른 사용자 경로 /c/Users/ejene 임",
@@ -18,13 +18,95 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:57:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:57:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:55:23), 정의 정합 통과 · 백업 태그 20261216_self1057"
+    },
+    {
+      "at": "2026-12-16T10:57:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:00:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T11:00:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 10:58:09 bash -n 통과. wc -c 0 → 40780, oracle-db-workflow.md BEGIN 0 → 1건. 같이 첨부된 BEGIN 줄 = anti-simplification.md, feedback_dbeaver_sql_mandatory_grep.md, feedback_sql_dual_output.md, reference_scm_adm_user_gr_btn_mpg_m.md(메모리 파일은 $HOME 경로에서 읽힘). 추가 확인: '안녕' 0바이트, '화면 컬럼 수정' BEGIN 7건 · 변경 5개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SCP0009/UI_속도점검_SCP0009_20261216_1039_클라우드분석.md, Doc/_doc_style/UI_속도점검_SCP0009_20261216_1039_클라우드분석.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T10-57-48_claude_orch.log",
+      "sec": 39,
+      "costUsd": 0.6466354,
+      "files": [
+        ".claude/hooks/attach-context.sh",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/PERF_점검/UI/SCP0009/UI_속도점검_SCP0009_20261216_1039_클라우드분석.md",
+        "Doc/_doc_style/UI_속도점검_SCP0009_20261216_1039_클라우드분석.md.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210124648_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797231152867,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797386253089,
+  "autoFp": "4392862cc5",
+  "applyStartMs": 1797386268086,
+  "aiEndMs": 1797386306972,
+  "verifyJudge": {
+    "at": "2026-12-16T10:58:30+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self1057",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797386453392,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "printf '{\"prompt\":\"PKG_SCP0134 SQL 을 수정해줘\"}' > q_ask_vmo.json; bash .claude/hooks/attach-context.sh < q_ask_vmo.json | wc -c → 반영 전 0, 반영 뒤 40780"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c 'BEGIN: oracle-db-workflow.md' 출력 → 반영 전 0, 반영 뒤 1 (365줄 '----- BEGIN: oracle-db-workflow.md -----')"
+      }
+    ],
+    "changed_files": [
+      ".claude/hooks/attach-context.sh"
+    ],
+    "verify_result": "2026-12-16 10:58:09 bash -n 통과. wc -c 0 → 40780, oracle-db-workflow.md BEGIN 0 → 1건. 같이 첨부된 BEGIN 줄 = anti-simplification.md, feedback_dbeaver_sql_mandatory_grep.md, feedback_sql_dual_output.md, reference_scm_adm_user_gr_btn_mpg_m.md(메모리 파일은 $HOME 경로에서 읽힘). 추가 확인: '안녕' 0바이트, '화면 컬럼 수정' BEGIN 7건",
+    "obsolete": null,
+    "note": "python3(WindowsApps 안내 파일, rc 49) 대신 import 가 되는 python3 또는 python 을 골라 씀(이 PC = /c/Python3.11.5/python). 프롬프트 UTF-8 바이트로 읽고 씀. MEM_ROOT /c/Users/ejene → $HOME. 백업은 VMO 가 만든 attach-context.sh.bak_20261216_self1057 이 있음"
+  },
+  "snap": "prop_20261214153222_SELF"
 }

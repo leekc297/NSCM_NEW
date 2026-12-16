@@ -140,8 +140,10 @@ def connect(name, cfg=None, write=False, limit=None):
             return cx
         except ImportError:
             import pymssql
+            # 2026-12-16(20261213090746_SELF): pyodbc 와 같이 조회 1번 상한(lim 초)을 pymssql timeout 으로 넘김. 0 = 상한 없음
             return pymssql.connect(server=r['host'], port=int(r['port']), database=r['database'],
-                                   user=r['user'], password=r['password'], login_timeout=15)
+                                   user=r['user'], password=r['password'], login_timeout=15,
+                                   timeout=int(lim or 0))
     raise ValueError(f"unknown type {r['type']}")
 
 

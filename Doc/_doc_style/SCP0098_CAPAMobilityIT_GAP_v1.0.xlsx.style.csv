@@ -1,0 +1,13 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,D49,번역투,버튼 동작을 수행한다(적용 기,'조회를 수행한다' → '조회한다',"기획 확정(2026-10-13): Bulk Update 팝업은 AS-IS 조회조건의 Day Type·Input Value 를 받아 Input 버튼 동작을 수행한다(적용 기간 입력 없음). Type 선택지 9개(EveryDay·SelectDay·Mon~Sun)는 항상 노출하고, DAILY_CAPA 에 요일을 고르면 validateBulkType 이 거부한다",문장
+4.AS-IS↔TO-BE 매핑,D70,번역투,버튼 동작을 수행한다(적용 기,'조회를 수행한다' → '조회한다',기획 확정(2026-10-13): Bulk Update 팝업은 AS-IS 조회조건의 Day Type·Input Value 를 받아 Input 버튼 동작을 수행한다(적용 기간 입력 없음).,문장
+4.AS-IS↔TO-BE 매핑,C132,추상어,(동적컬럼 가시성 effec,추상어 → 대상과 값으로,CapaMobilityItGrid.tsx (동적컬럼 가시성 effect → col.visible),문장
+4.AS-IS↔TO-BE 매핑,C133,추상어,(동적컬럼 가시성 effec,추상어 → 대상과 값으로,CapaMobilityItGrid.tsx (동적컬럼 가시성 effect → col.visible),문장
+4.AS-IS↔TO-BE 매핑,C134,추상어,(동적컬럼 가시성 effec,추상어 → 대상과 값으로,CapaMobilityItGrid.tsx (동적컬럼 가시성 effect → col.visible),문장
+4.AS-IS↔TO-BE 매핑,C135,추상어,(동적컬럼 가시성 effec,추상어 → 대상과 값으로,CapaMobilityItGrid.tsx (동적컬럼 가시성 effect → col.visible),문장
+4.AS-IS↔TO-BE 매핑,D181,용어,Value 폴백,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,AS-IS MSG00134 는 TO-BE 표준 ID 가 없어 영문 defaultValue 폴백,문장
+4.AS-IS↔TO-BE 매핑,D227,수식어,TO-BE 모두 수정중 재,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"AS-IS(FindData_Main)·TO-BE 모두 수정중 재조회 confirm 없음, AS-IS FindButton 이 dirty 확인 없이 즉시 조회(00_checklist §4d-1). 도입 시 공통 훅 확장 대상",문장
+4.AS-IS↔TO-BE 매핑,B268,용어,te 산출(fallback). 04,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,미보유(C4): 기간헤더는 GET 응답 키 + 클라 date 산출(fallback). 04 기재,문장
+4.AS-IS↔TO-BE 매핑,A272,추상어,ucket 가시성(C2):,추상어 → 대상과 값으로,Weekly/Monthly bucket 가시성(C2): AS-IS dead → TO-BE 기능적 해석(Weekly=W_/Monthly=M_ 표시). 스펙확정 대상.,문장
+4.AS-IS↔TO-BE 매핑,A273,용어,GET 키 fallback.,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,기간헤더 SP(C4): 공통 SCP0009/calendar API 미확정 → GET 키 fallback.,문장

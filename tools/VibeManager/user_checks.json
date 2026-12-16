@@ -1,6 +1,6 @@
 {
  "about": "사용자 지적 원장(2026-11-20 사용자 지시: 상황을 보고 입력한 지적은 VMO 감시가 자가진단하고 보완). 항목 = 지적 원문 + 감지기. orch-usercheck.js 가 자가진단 S13 으로 실행. 새 지적은 학습기가 더함. purpose = 목적 키(진단 사다리 L4 가 같은 목적 키 지적을 묶음, 없으면 감지기 이름이 목적 키)",
- "coveredUntil": "2026-12-14T06:22:25+09:00",
+ "coveredUntil": "2026-12-15T15:18:32+09:00",
  "items": [
   {
    "id": "U1",
@@ -765,7 +765,10 @@
    "detector": "extHostBlock",
    "params": {},
    "status": "active",
-   "why": "12번 답변과 메모리 12-03 기준 원인이 확장 실행 프로세스 멈춤임. 지금 감지기 중 멈춤을 판정하는 것이 없음"
+   "why": "12번 답변과 메모리 12-03 기준 원인이 확장 실행 프로세스 멈춤임. 지금 감지기 중 멈춤을 판정하는 것이 없음",
+   "also": [
+    "2026-12-14 11:33 VM 창 멈춤(반영할 때마다 4~14분)의 원인을 orch-improve.js 반영 절차에서 확인해 주세요."
+   ]
   },
   {
    "id": "U63",
@@ -829,7 +832,8 @@
    "symptom": "다른 세션 작업 때문에 VMA 후속 작업이 끝나지 않음",
    "detector": "postReportNoInput",
    "params": {
-    "tailSec": 60
+    "tailSec": 60,
+    "needWait": true
    },
    "status": "active",
    "why": "25번 지시가 반영된 뒤 재발함. 2026-12-09 개선안 20261205150853_VISION: 감시만 남은 VMA 실행은 보고 때 끝나야 함(마지막 보고 뒤 60초 넘으면 실패)"
@@ -1066,7 +1070,10 @@
    "detector": "vmaRunStall",
    "params": {},
    "status": "active",
-   "why": "사용자가 실행 중 표시와 실제 상태가 다른 것을 보고 지적함. progressShown 은 업무 작업 화면 카드만 보므로 VMA 를 잡지 못함"
+   "why": "사용자가 실행 중 표시와 실제 상태가 다른 것을 보고 지적함. progressShown 은 업무 작업 화면 카드만 보므로 VMA 를 잡지 못함",
+   "also": [
+    "2026-12-15 11:17 메모리 여유가 있는데 vma scp0049 속도개선 작업이 진행이 되고 있지 않습니다."
+   ]
   },
   {
    "id": "U91",
@@ -1125,7 +1132,7 @@
    "symptom": "PULSE 회전이 보이지 않음",
    "detector": "pulseRotationStall",
    "params": {},
-   "status": "pending-detector",
+   "status": "active",
    "why": "회전 상태는 지금 어떤 기록에도 남지 않아 새 기록이 필요함"
   },
   {
@@ -1135,7 +1142,7 @@
    "symptom": "고친 뒤에도 PULSE 회전이 계속 보이지 않음",
    "detector": "pulseRotationStall",
    "params": {},
-   "status": "pending-detector",
+   "status": "active",
    "why": "38번 수정 뒤 같은 지적이 다시 나옴"
   },
   {
@@ -1145,7 +1152,7 @@
    "symptom": "PULSE 회전 정지 3번째 지적, 상황판 내용 변경이 PULSE 항목에 반영되지 않음",
    "detector": "pulseRotationStall",
    "params": {},
-   "status": "pending-detector",
+   "status": "active",
    "why": "고친 파일 orch-orbit.js, workbench.js. 같은 현상 3번 반복"
   },
   {
@@ -1277,6 +1284,16 @@
    "params": {},
    "status": "pending-detector",
    "why": "오래 걸림 지적. 게이트 소요만 보는 gateDurationLong, 동시 건수만 보는 batchParallelUnderrun 으로는 항목 전체 소요를 판정하지 못함"
+  },
+  {
+   "id": "U112",
+   "at": "2026-12-15 13:27",
+   "quote": "source down & merge 실패 사유 확인해서 보완해주세요.",
+   "symptom": "Source Download & Merge 실패",
+   "detector": "sourceSyncFail",
+   "params": {},
+   "status": "pending-detector",
+   "why": "고친 파일이 workbench.js, common_sync.py 라 VM 공통 작업 결함임. 지금 감지기 가운데 소스 다운로드 실패를 잡는 것이 없음"
   }
  ]
 }

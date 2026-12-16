@@ -1,0 +1,155 @@
+[
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 7027300,
+  "time": "2026-11-23 14:08:55",
+  "elapsed_ms": 53562,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A23FD4001\",\"itemId\":\"AMFMCV710-A1\",\"toSite\":\"Ford_HU_BUD\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20167\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261117\",\"qty\":\"444\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"TRK\",\"createdBy\":\"jaeuk.shin\",\"lastUpdatedBy\":\"jaeuk.shin\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 7026384,
+  "time": "2026-11-23 13:55:34",
+  "elapsed_ms": 47596,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261149\",\"qty\":\"3\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 7025907,
+  "time": "2026-11-23 13:41:44",
+  "elapsed_ms": 125611,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261149\",\"qty\":\"2\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6935471,
+  "time": "2026-11-20 17:57:09",
+  "elapsed_ms": 29217,
+  "args": [
+   "[{\"a\":\"I\",\"activeFlag\":\"I\",\"divisionId\":\"81\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"bizType\":\"P\",\"projectCode\":\"A22IM4001\",\"itemId\":\"AMCOME782-A1-0K0\",\"toSite\":\"ICPT(OTS)_PL_WAW\",\"incoterms\":\"CIP\",\"fromSite\":\"WA00-P\",\"bodId\":\"18791\",\"measure\":\"SHIP_REQ\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"TRK\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\",\"yyyymmdd\":\"20261147\",\"qty\":\"0\"},{\"a\":\"I\",\"activeFlag\":\"I\",\"divisionId\":\"81\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"bizType\":\"P\",\"projectCode\":\"A22IM4001\",\"itemId\":\"AMCOME782-A1-0K0\",\"toSite\":\"ICPT(OTS)_PL_WAW\",\"incoterms\":\"CIP\",\"fromSite\":\"WA00-P\",\"bodId\":\"18791\",\"measure\":\"SHIP_PLAN\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"TRK\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\",\"yyyymmdd\":\"20261147\",\"qty\":\"0\"},{\"a\":\"I\",\"activeFlag\":\"I\",\"divisionId\":\"81\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"bizType\":\"P\",\"projectCode\":\"A22IM4001\",\"itemId\":\"AMCOME782-A1-0K0\",\"toSite\":\"ICPT(OTS)_PL_WAW\",\"incoterms\":\"CIP\",\"fromSite\":\"WA00-P\",\"bodId\":\"18791\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"TRK\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\",\"yyyymmdd\":\"20261147\",\"qty\":\"10\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6923073,
+  "time": "2026-11-20 16:07:39",
+  "elapsed_ms": 28677,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6923057,
+  "time": "2026-11-20 16:06:53",
+  "elapsed_ms": 28863,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"10\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6922710,
+  "time": "2026-11-20 16:01:57",
+  "elapsed_ms": 21908,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Boston Dynamics\",\"itemId\":\"MPCBDIQRPJ1E\",\"toSite\":\"Boston Dynamics_US_WLM\",\"incoterms\":\"EXW\",\"fromSite\":\"KR01297200_40-P\",\"bodId\":\"18348\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261117\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6922676,
+  "time": "2026-11-20 16:01:03",
+  "elapsed_ms": 23660,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Boston Dynamics\",\"itemId\":\"MPCBDIBOLT1E\",\"toSite\":\"Boston Dynamics_US_WLM\",\"incoterms\":\"EXW\",\"fromSite\":\"KR01297200_40-P\",\"bodId\":\"18348\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"},{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Boston Dynamics\",\"itemId\":\"MPCBDIQRPJ1E\",\"toSite\":\"Boston Dynamics_US_WLM\",\"incoterms\":\"EXW\",\"fromSite\":\"KR01297200_40-P\",\"bodId\":\"18348\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261117\",\"qty\":\"10\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6922517,
+  "time": "2026-11-20 15:57:52",
+  "elapsed_ms": 29384,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Boston Dynamics\",\"itemId\":\"MPCBDIBOLT1E\",\"toSite\":\"Boston Dynamics_US_WLM\",\"incoterms\":\"EXW\",\"fromSite\":\"KR01297200_40-P\",\"bodId\":\"18348\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"5\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6920243,
+  "time": "2026-11-20 15:51:16",
+  "elapsed_ms": 22399,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Boston Dynamics\",\"itemId\":\"MPCBDIBOLT1E\",\"toSite\":\"Boston Dynamics_US_WLM\",\"incoterms\":\"EXW\",\"fromSite\":\"KR01297200_40-P\",\"bodId\":\"18348\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6920094,
+  "time": "2026-11-20 15:50:41",
+  "elapsed_ms": 86331,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Boston Dynamics\",\"itemId\":\"MPCBDIBOLT1E\",\"toSite\":\"Boston Dynamics_US_WLM\",\"incoterms\":\"EXW\",\"fromSite\":\"KR01297200_40-P\",\"bodId\":\"18348\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"10\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6906688,
+  "time": "2026-11-20 15:12:48",
+  "elapsed_ms": 31028,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A15FD5002\",\"itemId\":\"AMFMCC727-A1-010\",\"toSite\":\"Ford_MX_CTN\",\"incoterms\":\"DAP\",\"fromSite\":\"WA00-P\",\"bodId\":\"5659\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20271145\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6904860,
+  "time": "2026-11-20 15:06:30",
+  "elapsed_ms": 38062,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A15FD5002\",\"itemId\":\"AMFMCC727-A1-010\",\"toSite\":\"Ford_MX_CTN\",\"incoterms\":\"DAP\",\"fromSite\":\"WA00-P\",\"bodId\":\"5659\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20271145\",\"qty\":\"10\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6895842,
+  "time": "2026-11-20 14:34:25",
+  "elapsed_ms": 22130,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Isuzu\",\"itemId\":\"AMDMO0001A\",\"toSite\":\"Isuzu_TH_SAP\",\"incoterms\":\"EXW\",\"fromSite\":\"NJ01-P\",\"bodId\":\"13529\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"jaeuk.shin\",\"lastUpdatedBy\":\"jaeuk.shin\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6895659,
+  "time": "2026-11-20 14:33:49",
+  "elapsed_ms": 29330,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"40\",\"bizType\":\"P\",\"projectCode\":\"Isuzu\",\"itemId\":\"AMDMO0001A\",\"toSite\":\"Isuzu_TH_SAP\",\"incoterms\":\"EXW\",\"fromSite\":\"NJ01-P\",\"bodId\":\"13529\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"40\",\"originToDivisionId\":\"40\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261116\",\"qty\":\"7\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"jaeuk.shin\",\"lastUpdatedBy\":\"jaeuk.shin\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6694845,
+  "time": "2026-11-19 16:59:18",
+  "elapsed_ms": 221231,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261252\",\"qty\":\"222\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"},{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A15FD5002\",\"itemId\":\"AMFMCC727-A1-021\",\"toSite\":\"Ford_MX_CTN\",\"incoterms\":\"DAP\",\"fromSite\":\"MI00-P\",\"bodId\":\"17240\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261253\",\"qty\":\"0\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"TRK\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"},{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261118\",\"qty\":\"100\",\"fixReason\":\"\",\"bucketType\":\"DAILY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ },
+ {
+  "proc": "PKG_SCP0009.P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON",
+  "log_seq": 6527595,
+  "time": "2026-11-18 16:36:56",
+  "elapsed_ms": 6005,
+  "args": [
+   "[{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-A1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261149\",\"qty\":\"1\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"},{\"a\":\"\",\"activeFlag\":\"M\",\"divisionId\":\"81\",\"bizType\":\"P\",\"projectCode\":\"A20FD4001\",\"itemId\":\"AMFMCC727-B1\",\"toSite\":\"Ford AS_US_HLM\",\"incoterms\":\"FCA\",\"fromSite\":\"WA00-P\",\"bodId\":\"20398\",\"measure\":\"SHIP_PLAN_AMEND\",\"originFromDivisionId\":\"81\",\"originToDivisionId\":\"81\",\"electrodeType\":\"\",\"planStartYyyymmdd\":\"20261116\",\"planType\":\"MA\",\"seq\":\"1\",\"yyyymmdd\":\"20261149\",\"qty\":\"2\",\"fixReason\":\"\",\"bucketType\":\"WEEKLY\",\"transMode\":\"SEA\",\"createdBy\":\"minyonglee1\",\"lastUpdatedBy\":\"minyonglee1\",\"timeZone\":\"\",\"debugMode\":\"F\"}]"
+  ]
+ }
+]

@@ -57,6 +57,11 @@ try {
   const a6 = im.add({ title: '생성기 추가', evidence: 'x', targets: [V + 'a.js', 'tools/NewGen/bench.py'], newFiles: ['tools/NewGen/bench.py', 'zz_none/sub/x.py'], sig: 'ptgt-newdir' }, 'review'); const q6 = im.get(a6.id);
   chk('⑥ 새 폴더 안 새 파일 = newFiles 저장(맨 앞 폴더 없는 경로는 버림)', JSON.stringify(q6.newFiles) === JSON.stringify(['tools/NewGen/bench.py']), q6.newFiles);
   chk('⑥ 새 폴더 안 새 파일 = 준비 확인 없는 대상 0건', require(path.join(dir, 'orch-proptarget')).missing(q6, root).length === 0, require(path.join(dir, 'orch-proptarget')).missing(q6, root));
+  // 개선안 20261213054324_SELF(R566): 저장소 밖 절대 경로 새 파일. '(신규)' 표시나 newFiles 면 없어도 통과, 표시 없으면 종전대로 없음
+  const abN = path.join(root, 'out_abs', 'gen_x.json').split(path.sep).join('/'); const abE = path.join(root, V, 'a.js').split(path.sep).join('/');
+  chk('⑦ 저장소 밖 새 파일 (신규) 표시 = 없음 아님', pt.missing({ targets: [abN + ' (신규)'] }, root).length === 0, pt.missing({ targets: [abN + ' (신규)'] }, root));
+  chk('⑦ 저장소 밖 새 파일 newFiles 칸 = 없음 아님', pt.missing({ targets: [abN], newFiles: [abN] }, root).length === 0, pt.missing({ targets: [abN], newFiles: [abN] }, root));
+  chk('⑦ 저장소 밖 표시 없는 없는 파일 = 없음, 있는 파일 = 통과', pt.missing({ targets: [abN] }, root).length === 1 && pt.missing({ targets: [abE] }, root).length === 0, pt.missing({ targets: [abN, abE] }, root));
   const b5 = im.add({ title: '칸 없는 안', evidence: 'x', targets: [V + 'a.js'], newFiles: [], deletes: [], sig: 'ptgt-none' }, 'review'); const q5 = im.get(b5.id);
   chk('⑤ 빈 배열 = 칸을 두지 않음', !('deletes' in q5) && !('newFiles' in q5));
 

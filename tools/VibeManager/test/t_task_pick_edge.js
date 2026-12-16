@@ -1,12 +1,13 @@
 // 작업 고르기 실제 브라우저 확인(2026-12-04 사용자 '이번 변경 결과를 다시 점검'): workbench.js 가 만드는 VMA, VMU 웹뷰 HTML 을 Edge 로 열어
 //   첫 메뉴(Routine work / 구분선 / History / Timeline) → Routine work › DB › 속도개선 → 입력 POPUP(BATCH JOB, UI) → 입력 칸 채움까지 눌러 봄
 //   확장 쪽은 가짜(vscode.postMessage 를 받아 pickData, routineOpts 를 돌려줌). 자료 = 저장소 pick.json, routine_work.json, routine_options.json
-//   사용: node test/t_task_pick_edge.js <VibeManager 폴더> <프로젝트 루트> [화면 캡처 폴더]
+//   사용: node test/t_task_pick_edge.js <VibeManager 폴더> <프로젝트 루트> [화면 캡처 폴더] · 프로젝트 루트를 빼면 VIBE_PROJECT, 그다음 VM 폴더 두 단계 위
 const Module = require('module'); const path = require('path'); const fs = require('fs'); const os = require('os');
 const stub = new Proxy(function () { }, { get: (t, k) => (k === 'then' ? undefined : stub), apply: () => stub, construct: () => stub });
 const orig = Module._load; Module._load = function (req, ...rest) { return req === 'vscode' ? stub : orig.call(this, req, ...rest); };
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-const root = path.resolve(process.argv[3] || path.join(dir, '..', '..'));
+// 프로젝트 루트 = 인자 → VIBE_PROJECT → VM 폴더 두 단계 위(CORE 분리 뒤 VM 폴더 두 단계 위는 VibeCore 라 .vibe 없음, 20261213204716_SELF)
+const root = path.resolve(process.argv[3] || process.env.VIBE_PROJECT || path.join(dir, '..', '..'));
 const shots = process.argv[4] || fs.mkdtempSync(path.join(os.tmpdir(), 'tpedge-'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const tp = require(path.join(dir, 'task-pick'));

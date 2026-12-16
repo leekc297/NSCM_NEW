@@ -1,0 +1,96 @@
+{
+ "id": "SSP0019",
+ "uiName": "SSP Change History",
+ "menuPath": "SSP> Shipping Schedule> SSP Change History",
+ "captures": [
+  "captures/SSP0019.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0019/",
+  "Doc/asisfacts/screens/SSP0019/"
+ ],
+ "buttons": [
+  "main:GET_REQ_DRAFTING",
+  "main:SEARCH",
+  "popup:SEARCH"
+ ],
+ "definition": "출하 확정 건의 출하일, 수량, 운송수단, Incoterms 변경 이력을 변경 전후 값과 요청, 승인 정보로 조회하는 화면",
+ "pages": [
+  {
+   "title": "SSP Change History",
+   "keyPoint": "",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.955,
+     "y": 0.195
+    },
+    {
+     "no": 3,
+     "x": 0.69,
+     "y": 0.228
+    },
+    {
+     "no": 4,
+     "x": 0.145,
+     "y": 0.265
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 만 나옴(EE 제외). 복수 선택 가능. 고른 Div 에 따라 From Site, To Site, Incoterms, TransportMode 목록이 바뀜",
+      "From Site, To Site, Incoterms: 복수 선택 가능",
+      "Confirm ID, SO No: 직접 입력",
+      "Shipment Date: 필수. 기본값은 오늘부터 1개월 뒤까지임. 시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\" 메시지 표시",
+      "Shipment Date 는 시작일부터 1년 7일 안으로만 조회됨. 넘으면 \"최대 조회일은 From Date + 371 입니다.\" 메시지 표시",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업에서 골라 넣음",
+      "권한이 있는 Division 이 없으면 조회 조건이 잠기고 Search 때 \"권한을 가진 Division이 없습니다.\" 메시지 표시"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "추가 조회 조건",
+     "lines": [
+      "Search(F5) 오른쪽 펼침 버튼을 누르면 보임",
+      "TransportMode: 복수 선택 가능",
+      "Current: 체크하면 다시 조회하지 않고 그리드에 현재값 행만 남김. 해제하면 전체 이력을 보여줌"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "버튼",
+     "lines": [
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음",
+      "Condition(F6)으로 조회 조건을 저장할 때 Shipment Date 는 저장하지 않음"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Shipment Change History 그리드",
+     "lines": [
+      "전 컬럼 입력 불가. Div, From Site, Model, Nick Name, To Site, End Customer, Confirm ID 는 왼쪽 고정 컬럼임",
+      "변경 값: Seq, Shipment Date, Qty, Trans Mode, Incoterms 와 Before Shipment Date, Before QTY, Before Trans Mode, Before Incoterms 를 나란히 보여줌",
+      "요청, 승인 정보: Type, Change Type, Change Reason, Change Reason Detail, Requestor, Request Date, Approval, Approval Date, Request No",
+      "오른쪽에 Shipment Date Change, Variable Date, Qty Change, Variable Qty, Trans Mode Change, Remarks Change 컬럼으로 변경 항목과 차이를 보여줌",
+      "현재값 행은 Seq 컬럼부터 오른쪽 끝까지 하늘색으로 표시됨. 숫자 컬럼의 음수는 빨간 글자로 표시됨",
+      "Request No: 값이 있는 셀을 누르면 Request Info 팝업이 열려 요청 내용과 Request Confirm Detail 그리드를 보여줌"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Confirm ID 별로 출하일, 수량, Trans Mode, Incoterms 가 언제 어떻게 바뀌었는지 Seq 순으로 보여주는 조회 전용 화면임",
+  "위쪽 조회 조건, 버튼 줄, Shipment Change History 그리드 1개로 구성됨. 조회 조건 오른쪽 펼침 버튼을 누르면 TransportMode, Current 조건이 보임",
+  "조회 조건 입력 → Search(F5) → 필요하면 Current 체크로 현재값 행만 보기 → Request No 셀을 눌러 변경요청 정보 확인 순서로 작업함",
+  "Request No 팝업은 SSP Change Request Confirm 화면과 같은 변경요청 정보를 보여줌"
+ ]
+}

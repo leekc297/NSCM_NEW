@@ -184,6 +184,26 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
     const jr8 = jr2.create({ itemLabel: chain.label, screens: ['TST0063'], onFail: 'continue', autoAnswer: true }); jr2.start(jr8.id);
     { const t1 = Date.now(); while (Date.now() - t1 < 20000 && /^(running|pausing)$/.test(jr2.get(jr8.id).status)) await sleep(50); } await sleep(200);
     const m8 = jr2.get(jr8.id); chk('AS-IS 있는 프로젝트(project.json 없음) = 종전대로 실행, na 표시 없음', st(m8) === 'TST0063:done' && !('na' in m8.screens[0]), st(m8)); }
+  // 개선안 20261213170901_SELF(R589): 화면 1개 실행 시간 상한. 보류(holdMin) 뒤 다음 화면 진행, SKIP(skipMin), 이어서 실행으로 품
+  { const waitEnd = async (id, ms = 40000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const j = jr2.get(id); if (!/^(running|pausing)$/.test(j.status)) { await sleep(150); return jr2.get(id); } await sleep(100); } return jr2.get(id); };
+    const h0 = JSON.parse(R('tools/Harness/harness.json'));
+    chk('R589 기본 상한 = 보류 30분, SKIP 120분', jr2.loadCfg().holdMin === 30 && jr2.loadCfg().skipMin === 120, JSON.stringify({ h: jr2.loadCfg().holdMin, s: jr2.loadCfg().skipMin }));
+    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0.01, jobItemSkipMin: 0 } })));
+    W('fail.txt', ''); W('slow.txt', 'TST0081'); fs.writeFileSync(path.join(root, 'order.txt'), '');
+    const js = jr2.create({ itemLabel: chain.label, screens: ['TST0081', 'TST0082'], onFail: 'stop', autoAnswer: true }); jr2.start(js.id); const rs = await waitEnd(js.id);
+    const s81 = rs.screens.find(s => s.id === 'TST0081'); const s82 = rs.screens.find(s => s.id === 'TST0082');
+    chk('R589 상한 넘은 화면 = 보류(실패 아님), 다음 화면 계속 진행', s81.status === 'hold' && s81.slow && s81.slow.kind === 'hold' && s82.status === 'done' && rs.status === 'done', st(rs) + ' ' + JSON.stringify(s81.slow));
+    chk('R589 요약 = 시간 초과 보류, 걸린 시간', /^시간 초과 보류: 이번 실행 \d+초, 누계 \d+초\(기준 0\.01분\)/.test(s81.summary), s81.summary);
+    const sm = jr2.summaryOf(rs).counts; chk('R589 보류를 완료, 사람 확인으로 세지 않음(slowhold)', sm.slowhold === 1 && !sm.hold && sm.done === 1, JSON.stringify(sm));
+    const md = R(`.vibe/jobs/${js.id}/SUMMARY.md`); chk('R589 SUMMARY.md 시간 초과 보류 목록 + 결과 열', /## 시간 초과 보류 목록\n- TST0081: 보류, 이번 실행 \d+초/.test(md) && /\| TST0081 \| 시간 초과 보류 \|/.test(md), md.slice(0, 400));
+    const ev = R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l)); chk('R589 job.item.slow 사건 기록', ev.some(e => e.kind === 'job.item.slow' || e.type === 'job.item.slow' || JSON.stringify(e).includes('job.item.slow')));
+    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0, jobItemSkipMin: 0 } })));
+    const rr = jr2.resumeFailed('TST0081', { job: js.id, by: '사용자' }); const rs2 = await waitEnd(js.id); const t81 = rs2.screens.find(s => s.id === 'TST0081');
+    chk('R589 이어서 실행으로 보류 화면을 품(상한 0 = 끔)', rr && rr.job === js.id && rr.slow === 'hold' && t81.status === 'done' && !t81.slow && t81.slowSec > 0, JSON.stringify(rr) + ' ' + st(rs2));
+    W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200, jobItemHoldMin: 0, jobItemSkipMin: 0.01 } })));
+    W('slow.txt', 'TST0083'); const jk = jr2.create({ itemLabel: chain.label, screens: ['TST0083'], onFail: 'continue', autoAnswer: true }); jr2.start(jk.id); const rk = await waitEnd(jk.id); const s83 = rk.screens[0];
+    chk('R589 누계가 SKIP 기준을 넘으면 SKIP', s83.status === 'skip' && s83.slow && s83.slow.kind === 'skip' && /^시간 초과 SKIP/.test(s83.summary) && jr2.summaryOf(rk).counts.slowskip === 1, st(rk) + ' ' + s83.summary);
+    W('slow.txt', ''); W('tools/Harness/harness.json', JSON.stringify(h0)); }
   await sleep(600); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

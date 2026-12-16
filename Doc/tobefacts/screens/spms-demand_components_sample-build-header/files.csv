@@ -1,0 +1,4 @@
+﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
+"spms-demand/components/sample-build-header","","feature-component","spms-demand","sample-build-header","features/spms-demand/src/components/sample-build-header/index.ts","index","3"
+"spms-demand/components/sample-build-header","","feature-component","spms-demand","sample-build-header","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.module.scss","style","176"
+"spms-demand/components/sample-build-header","","feature-component","spms-demand","sample-build-header","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","page","251"

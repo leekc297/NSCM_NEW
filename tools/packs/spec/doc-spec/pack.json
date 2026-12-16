@@ -28,7 +28,7 @@
     { "path": "gen/spec_build.py", "proposal": "20261205161944_SELF" },
     { "path": "gen/spec_crosscheck.py", "proposal": "20261205161945_SELF" }
   ],
-  "planned_note": "생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증",
+  "planned_note": "생성기 4개 gen 폴더에 있음. selftest.js T5 가 이 목록으로 생성기마다 --selftest 를 실행함",
   "written_at": "2026-12-05",
   "proposal": "20261205161940_SELF"
 }

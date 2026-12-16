@@ -43,6 +43,13 @@ chk('경과 시계가 카드와 머리글에도 감', src.includes("'#detail .el
   chk('줄에 그린 작업 ID 보고(barIds J9, 개선안 20261201212329_SELF)', JSON.stringify(ctx.SENT) === '[["J9"]]', JSON.stringify(ctx.SENT));
   const h = bar.innerHTML; chk('화면 1개 작업의 AI 단계 진도 57%', /<span class="pg">57% · /.test(h)); chk('경과 = 시작 시각부터', h.includes('<span class="el" data-t0="' + t0 + '">6') && /6[5-9]s<\/span>/.test(h));
   chk('title 은 종전 문구', h.includes('title="running · UI 설계서 · 0/1 · SCP0005 [5] AI"'));
+  // R590(개선안 20261214095611_SELF): 확인 필요, 건너뜀, 실패를 완료 수에 섞지 않고 따로 셈
+  { const keep = { X: ctx.X, SK: ctx.SK }; ctx.SK = { hold: '확인 필요', skip: '건너뜀', fail: '실패' };
+    ctx.X = Object.assign({}, keep.X, { total: 10, counts: { done: 3, warn: 1, hold: 2, skip: 1, fail: 1, cancel: 1, run: 1 } }); run('JOBS=[X];paintRunBar()');
+    chk('막대 = 완료 4/10, 확인 필요 2, 건너뜀 1, 실패 2', bar.innerHTML.includes('UI 설계서 · 4/10 · 확인 필요 2 · 건너뜀 1 · 실패 2 · SCP0005'), bar.innerHTML.slice(0, 300));
+    ctx.X.counts = { done: 2, run: 1 }; run('paintRunBar()'); chk('보류, 건너뜀 없으면 건수 붙이지 않음', bar.innerHTML.includes('UI 설계서 · 2/10 · SCP0005') && !/확인 필요|건너뜀|실패/.test(bar.innerHTML));
+    ctx.X = keep.X; ctx.SK = keep.SK; run('JOBS=[X];paintRunBar()'); }
+  chk('작업 끝 알림에 확인 필요, 건너뜀 건수', src.includes('${c.hold ? ` · 확인 필요 ${c.hold}` : \'\'}${c.skip ? ` · 건너뜀 ${c.skip}` : \'\'}'));
   ctx.X.status = 'paused'; run('paintRunBar()'); chk('일시 중지는 경과 없음', !/class="el"/.test(bar.innerHTML) && /57%/.test(bar.innerHTML));
   ctx.X = { total: 4, out: 0, runs: [q] }; chk('줄의 진도 = jobPct(64%)', run('runPct(X,2)') === 64, run('runPct(X,2)'));
   ctx.X = { total: 1, out: 1, runs: [q] }; ctx.Y = { screens: [{ status: 'skip' }, ctx.s] }; chk('대상 제외 화면이 있어도 jobPct 와 같음', run('runPct(X,0)') === run('jobPct(Y)'), run('runPct(X,0)'));

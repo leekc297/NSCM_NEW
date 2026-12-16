@@ -1,0 +1,11 @@
+const path=require('path');const {chromium}=require(path.join('C:/Projects/NSCM/tools/E2E/node_modules/playwright'));
+(async()=>{const b=await chromium.launch({headless:true,channel:'chrome'});const p=await b.newPage({viewport:{width:1920,height:1080}});
+await p.goto('http://127.0.0.1:5173',{waitUntil:'domcontentloaded'});
+await p.evaluate(async()=>fetch('/api/user/login',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({userId:'minyonglee1'})}));
+await p.goto('http://127.0.0.1:5173',{waitUntil:'domcontentloaded'});await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(2500);
+await p.keyboard.press('Escape');
+await p.locator('a',{hasText:/^Supply$/}).first().click();await p.waitForTimeout(1200);
+const its=await p.locator('nav').getByText('Shipment Plan FG Waterfall',{exact:true}).all();await its[0].evaluate(n=>(n.closest('a')||n).click());
+await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(3000);
+const html=await p.evaluate(()=>{const l=[...document.querySelectorAll('label,span,div')].find(e=>e.childElementCount<=1&&(e.textContent||'').trim()==='Ver.'||(e.textContent||'').trim()==='*Ver.');let n=l;for(let i=0;i<3&&n;i++)n=n.parentElement;return n?n.outerHTML.slice(0,2500):'none'});
+console.log(html);await b.close();})();

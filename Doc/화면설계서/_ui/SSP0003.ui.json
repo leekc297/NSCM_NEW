@@ -1,0 +1,302 @@
+{
+ "title": "SSP Change Request Confirm",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 699,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Status",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 1046,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Request Date",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12.02 ~ 2026.12.16",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Requestor",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 699,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Change Type",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 1393,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Request No",
+   "required": false,
+   "kind": "입력칸",
+   "value": "R20261207543420",
+   "disabled": true,
+   "x": 282,
+   "y": 514,
+   "w": 396,
+   "h": 32
+  },
+  {
+   "label": "Title",
+   "required": false,
+   "kind": "입력칸",
+   "value": "test",
+   "disabled": true,
+   "x": 682,
+   "y": 514,
+   "w": 396,
+   "h": 32
+  },
+  {
+   "label": "Change Reason",
+   "required": false,
+   "kind": "입력칸",
+   "value": "물류이슈",
+   "disabled": true,
+   "x": 1082,
+   "y": 514,
+   "w": 263,
+   "h": 32
+  },
+  {
+   "label": "Requestor",
+   "required": false,
+   "kind": "입력칸",
+   "value": "이민용",
+   "disabled": true,
+   "x": 282,
+   "y": 546,
+   "w": 529,
+   "h": 32
+  },
+  {
+   "label": "Dept Name",
+   "required": false,
+   "kind": "입력칸",
+   "value": "LG CNS",
+   "disabled": true,
+   "x": 815,
+   "y": 546,
+   "w": 529,
+   "h": 32
+  },
+  {
+   "label": "Approval",
+   "required": false,
+   "kind": "입력칸",
+   "value": "한빙",
+   "disabled": true,
+   "x": 282,
+   "y": 578,
+   "w": 529,
+   "h": 32
+  },
+  {
+   "label": "Dept Name",
+   "required": false,
+   "kind": "입력칸",
+   "value": "원통형셀담당,생산관리팀,생산계획Part",
+   "disabled": true,
+   "x": 815,
+   "y": 578,
+   "w": 529,
+   "h": 32
+  },
+  {
+   "label": "Reason Detail",
+   "required": false,
+   "kind": "여러 줄 입력",
+   "value": "test, x",
+   "disabled": false,
+   "x": 282,
+   "y": 610,
+   "w": 1063,
+   "h": 56
+  },
+  {
+   "label": "Reject Reason",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 282,
+   "y": 672,
+   "w": 1063,
+   "h": 32
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Approval",
+   "disabled": true,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reject",
+   "disabled": true,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Self Reject",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1건",
+   "headers": [
+    "Div",
+    "From Site",
+    "To Site",
+    "Change Type",
+    "Request No",
+    "Status",
+    "Model",
+    "Nick Name",
+    "Title",
+    "Change Reason",
+    "Requestor",
+    "Requestor Dept Name",
+    "Request Date",
+    "Approval"
+   ],
+   "visibleRows": 1,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 220
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "SO No",
+    "Project Name",
+    "FCST Type",
+    "Model",
+    "From Site",
+    "To Site",
+    "Incoterms",
+    "Confirmed",
+    "Change",
+    "L/T(Day)",
+    "ETD",
+    "ETA",
+    "Trans Mode",
+    "Shipment Date",
+    "Qty"
+   ],
+   "visibleRows": 1,
+   "x": 270,
+   "y": 712,
+   "w": 1620,
+   "h": 332
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0003",
+ "menu": "SSP Change Request Confirm",
+ "url": "/view/SSP0003",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "zero_retry": [
+  "Status: Drafting → ALL"
+ ],
+ "at": "2026-12-16T05:08:35.457Z"
+}

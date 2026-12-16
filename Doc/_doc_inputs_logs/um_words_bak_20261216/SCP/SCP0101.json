@@ -1,0 +1,69 @@
+{
+ "id": "SCP0101",
+ "uiName": "Inventory Trend",
+ "definition": "CutOff 월 기준 재고를 Plant, Material, Inventory Type 별로 최근 월 추이와 함께 조회하는 화면",
+ "overview": [
+  "위쪽 조회 조건, Column Setting 버튼, 재고 추이 그리드로 구성됨. 조회 전용 화면임",
+  "Month 확인 → Div, Plant, Material 선택 → Search 순서로 작업함"
+ ],
+ "pages": [
+  {
+   "title": "Inventory Trend",
+   "keyPoint": "권한을 가진 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.149,
+     "y": 0.152
+    },
+    {
+     "no": 2,
+     "x": 0.674,
+     "y": 0.205
+    },
+    {
+     "no": 3,
+     "x": 0.152,
+     "y": 0.24
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Month: CutOff 월. 화면을 열면 데이터가 있는 마지막 월이 들어감",
+      "Div, Plant, Material 로 범위를 줄임. 조회 결과가 없으면 \"조회된 데이터가 없습니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Setting: 그리드에 보일 컬럼, 순서, 폭을 고르는 팝업이 열림. 저장에 실패하면 \"저장 중 오류가 발생했습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "재고 추이 그리드",
+     "lines": [
+      "CutOff YY.MM, DIV, Plant Site, Plant, Material, Inventory Type 기준 1행",
+      "Inventory Trend 뒤로 CutOff 월까지 최근 6개월 컬럼이 펼쳐짐. 모든 칸 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "menuPath": "SCP> SCM Supply> Inventory Trend",
+ "captures": [
+  "captures/SCP0101.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0101/",
+  "Doc/asisfacts/screens/SCP0101/"
+ ],
+ "buttons": [
+  "main:SEARCH"
+ ]
+}

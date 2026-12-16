@@ -1,4 +1,4 @@
-// orch-awake.js — BATCH JOB 진행 중에만 Windows 깨어 있기 요청
+// orch-awake.js — BATCH JOB, VMW 작업, 화면 체인 진행 중에만 Windows 깨어 있기 요청(VMW, 체인 = 개선안 20261213170859_SELF, R588)
 // 2026-12-11 사용자 지시 'VMO 의 BATCH JOB 실행 부분에 진행 중에만 Windows 깨어 있기 요청을 걸고, 끝나거나 멈추면 해제'
 //   배경(12-11 11:32 측정): 최근 24시간 중 PC 멈춤(절전) 59회 747분. 밤 23:39~07:24 반영이 끝날 때마다 30~35분씩 멈춤 11회(VMO 시계 기록 watch.suspend, Windows 시스템 기록 0건 구간 일치).
 //   이 PC 는 S0 저전원 유휴 대기 모드라 화면이 꺼지면 데스크톱 프로그램이 멈춤. 전원 설정 '절전 안 함, 화면 끄기 안 함' 이어도 잠금 화면, 덮개 닫기로 들어감
@@ -66,12 +66,25 @@ function onSuspend(ev) {
   return true;
 }
 
+/** 개선안 20261213170859_SELF(R588): VMW 여러 화면 작업, 화면 체인 실행 수. 반환 { jobs, chains }
+ *  job-runner 는 이 프로세스에 이미 올라온 때만 읽음(엔진 프로세스에서 새로 올리지 않음). 체인 = orch-state snapshot().chains(사건 기록 기준, 두 프로세스 공통) */
+function workNow() {
+  let jobs = 0, chains = 0;
+  try { const id = require.resolve('./job-runner'); const jr = require.cache[id] && require.cache[id].exports; if (jr && typeof jr.running === 'function') jobs = jr.running().filter(s => !s || !s.status || s.status === 'running' || s.status === 'pausing').length; } catch (e) { errlog.note('orch-awake', 'jobs', e); }
+  try { const sn = require('./orch-state').snapshot(); chains = Array.isArray(sn && sn.chains) ? sn.chains.length : 0; } catch (e) { errlog.note('orch-awake', 'chains', e); }
+  return { jobs, chains };
+}
+let getWork = workNow;
+
 /** 지금 깨어 있기가 필요한지. 반환 { on, why } */
 function wanted() {
   const c = getCfg() || {};
   if (process.platform !== 'win32') return { on: false, why: 'Windows 아님' };
   if (c.batchKeepAwake === false) return { on: false, why: '설정 꺼짐(orch.batchKeepAwake false)' };
   if (c.enabled === false) return { on: false, why: 'VMO 꺼짐' };
+  // R588: 작업 실행 판정은 자동 반영 꺼짐, BATCH JOB 멈춤, AI 한도보다 앞. 끝남, 멈춤, 오류는 30초 sync 가 해제(job-runner 에 해제 코드 없음)
+  let wk = { jobs: 0, chains: 0 }; try { wk = getWork() || wk; } catch (e) { errlog.note('orch-awake', 'work', e); }
+  if (wk.jobs > 0 || wk.chains > 0) return { on: true, why: `작업 실행 중(VMW 작업 ${wk.jobs || 0}개, 화면 체인 ${wk.chains || 0}개)` };
   if (c.selfAutoApply === false) return { on: false, why: '자동 반영 꺼짐' };
   let st = null; try { st = getState(); } catch (e) { errlog.note('orch-awake', 'state', e); st = null; }
   if (!st || !st.phase) return { on: false, why: 'BATCH JOB 없음' };
@@ -103,10 +116,11 @@ function sync() {
   if (w.on !== last.on || w.why !== last.why) { last = { on: w.on, why: w.why, at: Date.now() }; if (onChange) { try { onChange(w); } catch (e) { errlog.note('orch-awake', 'onChange', e); } } }
   return { on: w.on, why: w.why, pid: helper ? helper.pid : 0 };
 }
-/** o = { cfg: () => harness orch, state: () => BATCH JOB 상태, aiStop?: () => bool, onChange?: fn({on,why}), watch?: () => orch-watch, events?: orch-events, timer?: false } */
+/** o = { cfg: () => harness orch, state: () => BATCH JOB 상태, work?: () => { jobs, chains }, aiStop?: () => bool, onChange?: fn({on,why}), watch?: () => orch-watch, events?: orch-events, timer?: false } */
 function init(o) {
   o = o || {}; if (typeof o.cfg === 'function') getCfg = o.cfg; if (typeof o.state === 'function') getState = o.state; if (typeof o.aiStop === 'function') aiStop = o.aiStop; onChange = o.onChange || null;
   if (typeof o.watch === 'function') getWatch = o.watch;
+  getWork = typeof o.work === 'function' ? o.work : workNow; // 시험용 = { jobs, chains } 를 돌려주는 함수
   if (offEv) { offEv(); offEv = null; }
   if (o.events || o.timer !== false) { try { offEv = (o.events || require('./orch-events')).on(ev => { if (ev && ev.type === 'watch.suspend') onSuspend(ev); }); } catch (e) { errlog.note('orch-awake', 'events', e); } }
   if (timer) { clearInterval(timer); timer = null; }
@@ -115,4 +129,4 @@ function init(o) {
 function dispose() { if (timer) { clearInterval(timer); timer = null; } if (offEv) { offEv(); offEv = null; } stop(); }
 function status() { return { on: !!helper, pid: helper ? helper.pid : 0, why: last.why, since: last.at, stalls: stallStat() }; }
 
-module.exports = { init, dispose, sync, status, wanted, helperScript, stallStat, _stop: stop };
+module.exports = { init, dispose, sync, status, wanted, workNow, helperScript, stallStat, _stop: stop };

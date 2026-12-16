@@ -1,0 +1,103 @@
+{
+ "id": "SSP0005",
+ "uiName": "SSP Working Day",
+ "menuPath": "SSP> Shipping Master> SSP Working Day",
+ "captures": [
+  "captures/SSP0005.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0005/",
+  "Doc/asisfacts/screens/SSP0005/",
+  "Doc/gen/SSP0005/"
+ ],
+ "buttons": [
+  "Shipment Working Day:DELETE",
+  "Shipment Working Day:EDIT",
+  "Shipment Working Day:EXCEL",
+  "Shipment Working Day:GET_SCP_PERIOD",
+  "Shipment Working Day:INSERT",
+  "Shipment Working Day:SAVE",
+  "Shipment Working Day:SEARCH",
+  "calendar:SEARCH"
+ ],
+ "definition": "Company, Division 별 출하 근무일 여부(Y, N)를 일자 단위로 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "SSP Working Day",
+   "keyPoint": "Bulk Update 는 그리드 값만 바꿈. 바꾼 뒤 Save 를 눌러야 저장됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.652,
+     "y": 0.195
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.222
+    },
+    {
+     "no": 4,
+     "x": 0.598,
+     "y": 0.195
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Company: 단일 선택. ALL 이 없고 콤보 첫 회사가 기본값으로 채워짐. 비어 있으면 \"Company을(를) 선택하십시오.\" 메시지 표시",
+      "Div: 권한이 있는 Division 만 콤보에 나옴. 복수 선택 가능, 기본값 ALL. 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회되지 않음",
+      "Period: 필수. 화면을 열면 SCP 기간 SP 값으로 시작일, 종료일이 채워짐(캡처 2026.12.15 ~ 2027.12.12). 비어 있으면 \"Period을(를) 선택하십시오.\" 메시지 표시",
+      "화면을 열 때 자동 조회하지 않음. Search(F5)를 눌러 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save(F7): 바꾼 일자 칸만 저장함. 바꾼 칸이 없으면 \"저장할 데이터가 없습니다.\" 메시지 표시",
+      "저장되면 \"{0}개의 데이터가 저장되었습니다.\" 메시지가 저장 건수와 함께 나타남",
+      "일자 칸 값을 지운 채 저장하면 \"Date 값은 필수 입력입니다.\" 메시지가 뜨고 저장되지 않음",
+      "조회나 저장이 끝나기 전에 다시 누르면 \"이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.\" 메시지 표시",
+      "Bulk Update, Save 는 수정 권한이 있을 때 보임",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "달력 그리드",
+     "lines": [
+      "행은 Company, Divison 조합이고 열은 Period 안의 일자임",
+      "일자 칸: Y 또는 N 을 고름. 수정 권한이 없으면 입력 불가",
+      "Company, Divison: 입력 불가"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Bulk Update 팝업",
+     "lines": [
+      "팝업을 연 채로 그리드 칸을 고를 수 있음",
+      "Day of the week: EveryDay 는 전체 행의 전체 일자, Mon~Sun 은 그 요일 일자, SelectDay 는 그리드에서 드래그 또는 Ctrl+클릭으로 고른 칸에 값을 넣음",
+      "Input Value: Y 또는 N. 고르지 않으면 \"Input Value을(를) 선택하십시오.\" 메시지 표시",
+      "조회 전에 OK 를 누르면 \"조회된 데이터가 없습니다.\" 메시지 표시",
+      "SelectDay 에서 고른 칸이 없으면 \"날짜 선택 후 입력하세요.\" 메시지 표시",
+      "OK 로 값이 들어가면 팝업이 닫힘. Close 는 입력 없이 닫음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Company, Division 행과 일자 열로 된 달력에서 일자마다 출하 근무일 여부(Y, N)를 관리하는 기준정보 화면임",
+  "위쪽 조회 조건, 버튼 줄, 달력 그리드로 구성됨. 그리드 머리글은 월, 주차(W51 등), 일 3단이고 토요일은 파란색, 일요일은 빨간색으로 표시됨. 여러 칸을 한 번에 채우는 Bulk Update 팝업이 있음",
+  "Company, Div, Period 선택 → Search → 일자 칸 Y, N 수정 또는 Bulk Update 로 일괄 입력 → Save 순서로 작업함",
+  "저장 내용은 SSP_MST_SHIP_CALENDAR 에 쌓이고 SSP Request(Electrode), SSP Request(Mobility & IT) 등 화면 4개가 조회함"
+ ]
+}

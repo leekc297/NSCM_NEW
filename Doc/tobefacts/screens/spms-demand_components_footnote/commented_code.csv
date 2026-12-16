@@ -1,0 +1,5 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/Footnote.tsx","15","jsx","사용: <span>라벨<Footnote note={…} /></span>"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/footnotes.ts","8","jsx","② 그 그리드에 <GridFootnotes grid={gridControl} footnotes={…} /> 가 아직 없으면 한 줄 붙인다"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/footnotes.ts","9","jsx","③ 그리드 밖 라벨이면 라벨 옆에 <Footnote note={…} /> 를 둔다 (영역 밑 문단이면 <FootnoteGuide note={…} />)"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/GridFootnotes.tsx","13","jsx","<GridFootnotes grid={gridControl} footnotes={…} />"

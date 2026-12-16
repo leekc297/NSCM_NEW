@@ -347,4 +347,42 @@ async function lockTest() {
     n = 0; await wb.untilRunStart(() => false, async () => { }, () => { n++; }); let er = ''; try { await wb.untilRunStart(() => false, async () => { throw new Error('x'); }, () => { n++; }); } catch (e) { er = e.message; } chk('R319 untilRunStart: 중복, 오류 = 끝날 때 1번 알림, 오류는 그대로 넘김', n === 2 && er === 'x', n + er);
     const s = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('R319 작업, 체인 시작 자리에서 runStarted 부름', /runningTasks\.add\(key\);\r?\n  try \{ runStarted\(key\);/.test(s) && /\n    runStarted\(taskRunKey\('chain', id\)\);/.test(s)); }
 }
-lockTest().catch(e => chk('R319 잠금 검사', false, e.message)).then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });
+// 2026-12-16 개선안 20261216121708_SELF(R319): Status 단계, 작업 재개 단추 잠금(slKey, slPaint, slDone, startDone). 생성한 VMU HTML 을 Edge 로 띄워 실제 누름으로 봄. 원본 %TEMP%/r319_lock/t_lock.js
+//   _html 3번째 인자에 id 를 넘기지 않음(넘기면 'The "path" argument must be of type string' 오류)
+async function slLockTest() {
+  const fs = require('fs'); const os = require('os'); const wbf = path.join(dir, 'workbench.js'); const src = fs.readFileSync(wbf, 'utf8'); const wb = require(path.join(dir, 'workbench'));
+  const out = path.join(os.tmpdir(), 'vm_t_webview_sl'); fs.mkdirSync(out, { recursive: true });
+  const fake = '<script>window.__sent=[];window.acquireVsCodeApi=function(){return {getState:function(){return null;},setState:function(){},postMessage:function(m){window.__sent.push(m);}};};</script>';
+  const h = wb._html({ claudeSession: '', free: false }, { modelList: [], claudeModel: '', root: 'C:\\x', vibeDir: 'C:\\x\\.vibe', extDir: dir, language: 'ko' }, { model: '', permissionMode: 'bypassPermissions' });
+  const f = path.join(out, 'vmu.html'); fs.writeFileSync(f, h.replace('<head>', '<head>' + fake), 'utf8');
+  const { chromium } = require(path.join(dir, '..', 'E2E', 'node_modules', 'playwright'));
+  const br = await chromium.launch({ channel: 'msedge', headless: true });
+  try {
+    const pg = await br.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message)); await pg.goto('file:///' + f.replace(/\\/g, '/'));
+    const sent = t => pg.evaluate(t => window.__sent.filter(m => m && m.type === t), t);
+    const msg = async m => { await pg.evaluate(m => window.postMessage(m, '*'), m); await pg.waitForTimeout(60); };
+    // id 없이 만든 HTML 은 Status 단계가 비어 있음 → 확장이 보내는 status 메시지로 단계 2개를 그림(workbench.js 의 m.type==='status' 처리 = kfDraw + bindStatus)
+    if (!(await pg.$$('#status .stp[data-task]')).length) await msg({ type: 'status', html: '<div class="stp none" data-task="S8.verify" tabindex="0">CheckList</div><div class="stp none" data-task="S5.check" tabindex="0">점검</div>' });
+    const dbl = i => pg.evaluate(i => { const e = document.querySelectorAll('#status .stp[data-task]')[i]; e.click(); e.click(); }, i);
+    const n = await pg.$$eval('#status .stp[data-task]', es => es.map(e => e.dataset.task)); const i = n.indexOf('S8.verify') >= 0 ? n.indexOf('S8.verify') : n.findIndex(Boolean); const j = n.findIndex(x => x && x !== n[i]);
+    const dis = k => pg.$$eval('#status .stp[data-task]', (es, k) => es[k].getAttribute('aria-disabled'), k);
+    await dbl(i); await pg.waitForTimeout(60); let s = await sent('task'); chk('R319 Status 단계 2번 누름 = 요청 1번', s.length === 1, `${n[i]} ${s.length}건`);
+    chk('R319 Status 누른 단계만 잠금 표시', await dis(i) === 'true' && await dis(j) !== 'true', `${await dis(i)}/${await dis(j)}`);
+    await dbl(j); chk('R319 Status 다른 단계는 누를 수 있음', (await sent('task')).some(m => m.task === n[j]));
+    const html = await pg.$eval('#status', e => e.innerHTML.replace(/ aria-disabled="[a-z]+"/g, '')); await msg({ type: 'status', html }); chk('R319 Status 다시 그려도 잠금 유지', await dis(i) === 'true', await dis(i));
+    const lock = await pg.evaluate(i => slKey(document.querySelectorAll('#status .stp[data-task]')[i]), i);
+    const b = (await sent('task')).length; await msg({ type: 'startDone', lock }); await dbl(i); chk('R319 Status startDone 뒤 다시 누름 = 요청 1번', (await sent('task')).length === b + 1, `${b} → ${(await sent('task')).length}`);
+    const info = { type: 'resumeInfo', screen: 'DMF0001', items: [{ runId: 'R1', label: 'CheckList', screen: 'DMF0001', from: 2, of: 5, at: '' }] }; const rr = '#resumeBar [data-rr]';
+    await msg(info); await pg.click(rr); await msg(info); await pg.$eval(rr, e => e.click()); s = await sent('resumeRun'); chk('R319 작업 재개 = 누름 1번 전달, 띠가 다시 나와도 요청 1번', s.length === 1, `${s.length}건`);
+    chk('R319 작업 재개 단추 disabled', await pg.$eval(rr, e => e.disabled)); await msg({ type: 'startDone', lock: 'resumeRun|R1' }); chk('R319 startDone 뒤 작업 재개 풂', !(await pg.$eval(rr, e => e.disabled)));
+    chk('R319 Status 잠금 웹뷰 오류 0건', !errs.length, errs.join(' | '));
+  } finally { await br.close(); }
+  // 확장 쪽 수신 처리: 실제 소스 문구를 잘라 실행
+  const k0 = src.indexOf("panel.webview.onDidReceiveMessage(async m => {\n    noteWv('in', wb, m);"); const a = k0 < 0 ? '' : src.slice(k0, src.indexOf('\n  });', k0) + 6);
+  if (k0 < 0) { chk('R319 확장 startDone 처리 있음', false); return; }
+  const posts = []; let cb; let end; const mk = fn => new Function('panel', 'noteWv', 'wb', 'onMsg', a)({ webview: { onDidReceiveMessage: g => { cb = g; } } }, () => { }, { post: m => posts.push(m) }, fn);
+  mk(() => new Promise(r => { end = r; })); const q = cb({ type: 'task', task: 'S8.verify', id: 'dmf0001' }); await null; const n0 = posts.length; end(); await q; chk('R319 확장: 실행 끝 = startDone 1번, 끝나기 전 0번', n0 === 0 && posts.length === 1 && posts[0].lock === 'task|S8.verify|DMF0001', JSON.stringify(posts));
+  posts.length = 0; mk(async () => { throw new Error('x'); }); await cb({ type: 'resumeRun', runId: 'R1' }).catch(() => { }); await Promise.resolve(); chk('R319 확장: 오류로 끝나도 startDone', posts.length === 1 && posts[0].lock === 'resumeRun|R1', JSON.stringify(posts));
+  posts.length = 0; mk(async () => { }); await cb({ type: 'state', id: 'A' }); chk('R319 확장: 다른 메시지 = startDone 없음', posts.length === 0);
+}
+lockTest().catch(e => chk('R319 잠금 검사', false, e.message)).then(() => slLockTest()).catch(e => chk('R319 Status 잠금 검사', false, e.message)).then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });

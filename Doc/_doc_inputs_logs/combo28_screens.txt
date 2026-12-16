@@ -1,0 +1,28 @@
+BuildingByShopGroupId_SCP | capa, nscm-fe/features/master/src/components/capaNewModelPopup/capa-new-model-popup.constants.ts
+CELL_PROD_SITE_ID_DM | (FE 소스 문자열 없음)
+ITEM_MASTER_CLASS1 | (FE 소스 문자열 없음)
+ITEM_MASTER_CLASS2 | (FE 소스 문자열 없음)
+ITEM_MASTER_CLASS21_SCP_ALL | (FE 소스 문자열 없음)
+LineByOperationPlantId_SCP | capa, nscm-fe/features/master/src/components/capaNewModelPopup/capa-new-model-popup.constants.ts
+LineProdPlanLinePopupAll_SCP | (FE 소스 문자열 없음)
+MDMCategoryId | (FE 소스 문자열 없음)
+MDMKeyId | (FE 소스 문자열 없음)
+MDMKeyIdByCategory_SCP | (FE 소스 문자열 없음)
+MDMVersionId1_SCP_ALL | (FE 소스 문자열 없음)
+MDMVersionId_SCP | capa
+OperationByLine | capa, capa-loss-plan, nscm-fe/features/master/src/components/capaNewModelPopup/capa-new-model-popup.constants.ts
+OperationByLineSCP_SCP | (FE 소스 문자열 없음)
+PlantByGroup_SCP | capa, ending-inventory, inventory-trend, nscm-fe/features/master/src/components/capaNewModelPopup/capa-new-model-popup.constants.ts
+Plant_REPORT1_SCP_ALL | (FE 소스 문자열 없음)
+Plant_REPORT_SCP | (FE 소스 문자열 없음)
+SETUP_MATRIX_CATEGORY | (FE 소스 문자열 없음)
+SETUP_MATRIX_FROM_ITEM_SETUP_GROUP_ID | (FE 소스 문자열 없음)
+SETUP_MATRIX_OPERATION | (FE 소스 문자열 없음)
+SETUP_MATRIX_PLANT | (FE 소스 문자열 없음)
+SETUP_MATRIX_SETUP_CONDITION | (FE 소스 문자열 없음)
+SETUP_MATRIX_TO_ITEM_SETUP_GROUP_ID | (FE 소스 문자열 없음)
+ShopGroupIdEE_SCP | (FE 소스 문자열 없음)
+ShopGroupIdNotEE_SCP | (FE 소스 문자열 없음)
+ShopGroupId_SCP | capa, nscm-fe/features/master/src/components/capaNewModelPopup/capa-new-model-popup.constants.ts
+SiteFP | (FE 소스 문자열 없음)
+SysLookup | (FE 소스 문자열 없음)

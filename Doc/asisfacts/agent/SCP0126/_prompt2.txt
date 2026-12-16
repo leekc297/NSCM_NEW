@@ -1,0 +1,1235 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 22개 전부 원문 등장: `SCP.SCP0126_GET_CAPA_SEARCH_INFO`, `SCP.SCP0121_GET_SEARCH_INFO`, `SCP.SCP0126_GET_DAILY_CAPA`, `SCP.SCP0126_GET_NO_WORK_WEEK`, `SCP.SCP0126_GET_NO_WORK`, `SCP.SCP0126_GET_SOP_EOP`, `SCP.SCP0126_GET_RAMP_UP`, `SCP.SCP0126_GET_RAMP_UP_ITVL`, `SCP.SCP0126_GET_PREP_RT`, `SCP.SCP0126_GET_UTIL_RT`, `SCP.SCP0126_GET_YLD_ELEC`, `SCP.SCP0126_SAVE_NO_WORK`, `SCP.SCP0126_SAVE_NO_WORK_WEEK`, `SCP.SCP0126_SAVE_DAILY_CAPA`, `SCP.SCP0126_SAVE_SOP_EOP`, `SCP.SCP0126_SAVE_RAMP_UP`, `SCP.SCP0126_SAVE_RAMP_UP_ITVL`, `SCP.SCP0126_SAVE_PREP_RT`, `SCP.SCP0126_SAVE_UTIL_RT`, `SCP.SCP0126_SAVE_YLD_ELEC`, `SCP.SCP0126_SAVE_NO_WORK_BATCH`, `SCM.SCM0001_GET_DIVISION`
+2. business_analysis.md 에 SP 22개 전부 등장: `SCP0126_GET_CAPA_SEARCH_INFO`, `SCP0121_GET_SEARCH_INFO`, `SCP0126_GET_DAILY_CAPA`, `SCP0126_GET_NO_WORK_WEEK`, `SCP0126_GET_NO_WORK`, `SCP0126_GET_SOP_EOP`, `SCP0126_GET_RAMP_UP`, `SCP0126_GET_RAMP_UP_ITVL`, `SCP0126_GET_PREP_RT`, `SCP0126_GET_UTIL_RT`, `SCP0126_GET_YLD_ELEC`, `SCP0126_SAVE_NO_WORK`, `SCP0126_SAVE_NO_WORK_WEEK`, `SCP0126_SAVE_DAILY_CAPA`, `SCP0126_SAVE_SOP_EOP`, `SCP0126_SAVE_RAMP_UP`, `SCP0126_SAVE_RAMP_UP_ITVL`, `SCP0126_SAVE_PREP_RT`, `SCP0126_SAVE_UTIL_RT`, `SCP0126_SAVE_YLD_ELEC`, `SCP0126_SAVE_NO_WORK_BATCH`, `SCM0001_GET_DIVISION`
+3. screen_design.md 에 컨트롤 28개 전부 등장: `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `btnBatchSave`, `btnExcelForm`, `btnExcelUpload`, `txtModel`, `txtNickName`, `mrpPeriod`, `clbLine`, `clbPlant`, `cboPlanGroup`, `cboDivision`, `spdMain`, `spdMain_Sheet1`, `cboBucketType`, `txtWeek`, `clbDivision`, `clbScmSite`, `btnButtonList`, `drpPeriod`, `btn_NextMonth`, `btn_PrevMonth`, `cmb_Months`, `cmb_Years`, `btnCancel`, `btnOK`, `btnExit`
+4. screen_design.md 에 시트 9개 전부 등장: `Daily Capa`, `No Work`, `No Work Popup`, `Preparation Rate`, `Ramp-up(From/To)`, `Ramp-up(Interval)`, `SOP/EOP`, `Utilization Rate`, `Yield(Elec.)`
+5. screen_design.md 에 이벤트 핸들러 32개와 엔드포인트 전부 등장: `Form_Load`, `ClbDivision_SelectedIndexChanged`, `CboPlanGroup_SelectedIndexChanged`, `ClbPlant_SelectedIndexChanged`, `cboBucketType_SelectedIndexChanged`, `BtnExcelUpload_Click`, `BtnExcelForm_Click`, `BtnBatchSave_Click`, `SpdMain_CellClick`, `SpdMain_CellDoubleClick`, `SpdMain_ActiveSheetChanged`, `SpdMain_ActiveSheetChanging`, `SpdMain_ClipboardPasted`, `SpdMain_ComboSelChange`, `_defaultDataModel_Changed`, `clbDivision_SelectedIndexChanged`, `btnButtonList_UsrButtonList_Click_Detected`, `SCP0126_NoWork_BatchPopup_FormClosing`, `ClbScmSite_SelectedIndexChanged`, `dgv_Dates_SelectionChanged`, `cmb_Months_SelectedIndexChanged`, `dgvDates_CellEnter`, `dgv_Dates_MouseDoubleClick`, `btn_NextMonth_Click`, `btn_PrevMonth_Click`, `cmb_Years_SelectedIndexChanged`, `btnCancel_Click`, `splitContainer1_Panel2_Paint`, `btnOK_Click`, `exitButton_Click`, `frmDatePicker_Load`, `frmDatePicker_Paint`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0126-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0126 As-is 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0126 |
+| 도메인 | SCP |
+| 폼 Text | `SCP0126_CAPA` (SCP0126_CAPA.Designer.cs:760) |
+| 팝업 | `SCP0126_NoWork_BatchPopup` (Text `No Work Batch Save Popup`), `SCP0126_SingleDatePopup` |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj |
+| .sln 등록 | 미등록(sln_registered=N). current 로 취급함 |
+| 메인 시트 | 8개: No Work, Daily Capa, SOP/EOP, Ramp-up(From/To), Ramp-up(Interval), Preparation Rate, Utilization Rate, Yield(Elec.) |
+| 팝업 시트 | 1개: No Work Popup |
+| 엔드포인트 | 22개, 전부 MATCH |
+| 주석 처리된 호출 | 1건 (`DM.Get_Division`) |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | Properties\AssemblyInfo.cs | 37 |
+| current | Properties\Resources.Designer.cs | 72 |
+| current | Properties\Settings.Designer.cs | 31 |
+| current | SCP0126_CAPA.cs | 4222 |
+| current | SCP0126_CAPA.Designer.cs | 828 |
+| current | SCP0126_NoWork_BatchPopup.cs | 536 |
+| current | SCP0126_NoWork_BatchPopup.Designer.cs | 590 |
+| current | SCP0126_SingleDatePopup.cs | 748 |
+| current | SCP0126_SingleDatePopup.designer.cs | 427 |
+| shared | 없음 | |
+| legacy | 없음 (CSV 전 행 variant=current) | |
+
+경로 앞부분은 전부 `06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\` 임.
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+| 진입점 | 경로 | 호출 줄 | 엔드포인트 |
+|---|---|---:|---|
+| button:FindButton | FindButton > FindData_Main | 1257 | `SCP.SCP0126_GET_DAILY_CAPA`, `SCP.SCP0126_GET_NO_WORK_WEEK`, `SCP.SCP0126_GET_NO_WORK`, `SCP.SCP0126_GET_SOP_EOP`, `SCP.SCP0126_GET_RAMP_UP`, `SCP.SCP0126_GET_RAMP_UP_ITVL`, `SCP.SCP0126_GET_PREP_RT`, `SCP.SCP0126_GET_UTIL_RT`, `SCP.SCP0126_GET_YLD_ELEC` |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | 위 9개와 같음 |
+| button:SaveButton | SaveButton > Save_NoWork | 1550 | `SCP.SCP0126_SAVE_NO_WORK` |
+| button:SaveButton | SaveButton > Save_NoWork_Week | 1736 | `SCP.SCP0126_SAVE_NO_WORK_WEEK` |
+| button:SaveButton | SaveButton > Save_DailyCapa | 2041 | `SCP.SCP0126_SAVE_DAILY_CAPA` |
+| button:SaveButton | SaveButton > Save_SopEop | 2263 | `SCP.SCP0126_SAVE_SOP_EOP` |
+| button:SaveButton | SaveButton > Save_Rampup | 2546 | `SCP.SCP0126_SAVE_RAMP_UP` |
+| button:SaveButton | SaveButton > Save_Rampup_Itvl | 2827 | `SCP.SCP0126_SAVE_RAMP_UP_ITVL` |
+| button:SaveButton | SaveButton > Save_PrepRt | 3096 | `SCP.SCP0126_SAVE_PREP_RT` |
+| button:SaveButton | SaveButton > Save_UtilRt | 3352 | `SCP.SCP0126_SAVE_UTIL_RT` |
+| button:SaveButton | SaveButton > Save_YieldElec | 3559 | `SCP.SCP0126_SAVE_YLD_ELEC` |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | 조회 9개 재호출 |
+| 팝업 event:this.Load | Form_Load > InitControls > GetDivision | 526 | `SCM.SCM0001_GET_DIVISION` |
+| 팝업 event:btnButtonList | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData | 411 | `SCP.SCP0126_SAVE_NO_WORK_BATCH` |
+| 팝업 button:SaveButton | SaveButton > SaveData | 411 | `SCP.SCP0126_SAVE_NO_WORK_BATCH` |
+| 진입점 미연결 | GetSearchInfo (SCP0126_CAPA.cs) | 324 | `SCP.SCP0126_GET_CAPA_SEARCH_INFO` |
+| 진입점 미연결 | GetSearchInfo (SCP0126_NoWork_BatchPopup.cs) | 152 | `SCP.SCP0126_GET_CAPA_SEARCH_INFO` |
+| 진입점 미연결 | GetPlanGroupByUserID | 358 | `SCP.SCP0121_GET_SEARCH_INFO` |
+
+- 조회 9개는 FindData_Main 의 1257줄 한 곳에서 호출됨. FindData_Main 1169~1233줄이 `_sActiveSheetName` 값으로 ChangeSheet 를 나눔. 활성 시트 1개 기준으로 엔드포인트 1개를 고르는 구조임. 시트와 엔드포인트의 짝은 정적 추출로 확정하지 못함. 확인 필요
+- No Work 시트에 엔드포인트 2개(`SCP.SCP0126_GET_NO_WORK`, `SCP.SCP0126_GET_NO_WORK_WEEK`)가 있음. Bucket(`cboBucketType`) 값 `W` 로 나뉘는지 확인 필요
+- 저장 뒤 재조회 경로는 Save_YieldElec 1건만 추출됨. 나머지 Save_* 8개의 재조회 여부 확인 필요
+- BtnBatchSave_Click 경로에서는 FindData_Main 만 추출됨. `SCP0126_NoWork_BatchPopup` 을 여는 코드는 Fact Pack 에 없음. 확인 필요
+- 메인 Form_Load 에서 출발하는 엔드포인트 경로는 추출되지 않음. GetSearchInfo, GetPlanGroupByUserID 는 진입점 미연결로 나옴. RefreshPlantIdByDivision:394, RefreshLine:480 등이 `dtTemp.Rows[0]["ORG_DIVISION_ID"]` 를 읽으므로 어딘가에서 호출됨. 실제 호출 경로 확인 필요
+
+## 3. 엔드포인트 전체 표
+
+| 엔드포인트 | 구분 | 상태 | 호출 수 | SP | 참조 테이블 (임시 테이블, 함수 제외) |
+|---|---|---|---:|---|---|
+| `SCP.SCP0126_GET_CAPA_SEARCH_INFO` | 조회조건 | MATCH | 2 | SCP0126_GET_CAPA_SEARCH_INFO | SCM_MST_DIVISION, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_LINE_OSP, SCM_MST_SITE, SCM_MST_VENDOR, SCP_MST_CAPA_LINE, SCM_ADM_LOOKUP_MASTER, SCM_OPERATION_M_SN |
+| `SCP.SCP0121_GET_SEARCH_INFO` | 조회조건 | MATCH | 1 | SCP0121_GET_SEARCH_INFO | 위 10개 + SCP_OPMZ_PLAN_GR_M |
+| `SCP.SCP0126_GET_DAILY_CAPA` | 조회 | MATCH | 1 | SCP0126_GET_DAILY_CAPA | SCP_OPMZ_DDLY_CAPA, SCM_MST_ITEM_LINE_ASSIGN_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_ITEM_SN, SCM_MST_DIVISION, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCP_OPMZ_PLAN_GR_LINE_M, SCP_OPMZ_PLAN_GR_M |
+| `SCP.SCP0126_GET_NO_WORK_WEEK` | 조회 | MATCH | 1 | SCP0126_GET_NO_WORK_WEEK | SCP_OPMZ_NO_WORK, SCM_SYS_CALENDAR_M, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCP_OPMZ_PLAN_GR_LINE_M, SCP_OPMZ_PLAN_GR_M, SCM_MST_ITEM_LINE_ASSIGN_SN, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCP_OPMZ_SOP_EOP |
+| `SCP.SCP0126_GET_NO_WORK` | 조회 | MATCH | 1 | SCP0126_GET_NO_WORK | GET_NO_WORK_WEEK 와 같은 9개 |
+| `SCP.SCP0126_GET_SOP_EOP` | 조회 | MATCH | 1 | SCP0126_GET_SOP_EOP | SCP_OPMZ_SOP_EOP, SCM_MST_ITEM_SN, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCM_MST_LINE_OSP, SCM_MST_SITE, SCM_MST_VENDOR, SCP_OPMZ_PLAN_GR_LINE_M, SCP_OPMZ_PLAN_GR_M |
+| `SCP.SCP0126_GET_RAMP_UP` | 조회 | MATCH | 1 | SCP0126_GET_RAMP_UP | SCP_OPMZ_RAMP_UP + GET_SOP_EOP 의 마스터 8개 |
+| `SCP.SCP0126_GET_RAMP_UP_ITVL` | 조회 | MATCH | 1 | SCP0126_GET_RAMP_UP_ITVL | SCP_OPMZ_RAMP_UP_ITVL + GET_SOP_EOP 의 마스터 8개 |
+| `SCP.SCP0126_GET_PREP_RT` | 조회 | MATCH | 1 | SCP0126_GET_PREP_RT | SCP_OPMZ_PREP_RT, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCP_OPMZ_PLAN_GR_LINE_M, SCP_OPMZ_PLAN_GR_M, SCM_MST_ITEM_LINE_ASSIGN_SN, SCM_SYS_CALENDAR_M, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCP_OPMZ_SOP_EOP |
+| `SCP.SCP0126_GET_UTIL_RT` | 조회 | MATCH | 1 | SCP0126_GET_UTIL_RT | SCP_OPMZ_UTIL_RT + GET_PREP_RT 마스터 8개 + SCM_MST_LINE_OSP, SCM_MST_SITE, SCM_MST_VENDOR |
+| `SCP.SCP0126_GET_YLD_ELEC` | 조회 | MATCH | 1 | SCP0126_GET_YLD_ELEC | SCP_OPMZ_YLD_ELEC, SCM_MST_ITEM_SN, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCP_OPMZ_PLAN_GR_LINE_M, SCM_MST_ITEM_LINE_ASSIGN_SN, SCM_SYS_CALENDAR_M, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCP_OPMZ_SOP_EOP, SCP_OPMZ_PLAN_GR_M |
+| `SCP.SCP0126_SAVE_NO_WORK` | 저장 | MATCH | 1 | SCP0126_SAVE_NO_WORK | SCP_OPMZ_NO_WORK(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_NO_WORK_WEEK` | 저장 | MATCH | 1 | SCP0126_SAVE_NO_WORK_WEEK | SCM_SYS_CALENDAR_M(S), SCP_OPMZ_NO_WORK(S/I/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_DAILY_CAPA` | 저장 | MATCH | 1 | SCP0126_SAVE_DAILY_CAPA | SCP_OPMZ_DDLY_CAPA(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_SOP_EOP` | 저장 | MATCH | 1 | SCP0126_SAVE_SOP_EOP | SCP_OPMZ_SOP_EOP(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_RAMP_UP` | 저장 | MATCH | 1 | SCP0126_SAVE_RAMP_UP | SCP_OPMZ_RAMP_UP(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_RAMP_UP_ITVL` | 저장 | MATCH | 1 | SCP0126_SAVE_RAMP_UP_ITVL | SCP_OPMZ_RAMP_UP_ITVL(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_PREP_RT` | 저장 | MATCH | 1 | SCP0126_SAVE_PREP_RT | SCP_OPMZ_PREP_RT(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_UTIL_RT` | 저장 | MATCH | 1 | SCP0126_SAVE_UTIL_RT | SCP_OPMZ_UTIL_RT(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_YLD_ELEC` | 저장 | MATCH | 1 | SCP0126_SAVE_YLD_ELEC | SCP_OPMZ_YLD_ELEC(S/I/U/D), SCM_SYS_LOG_BATCH(I) |
+| `SCP.SCP0126_SAVE_NO_WORK_BATCH` | 팝업 저장 | MATCH | 1 | SCP0126_SAVE_NO_WORK_BATCH | SCM_MST_DIVISION, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCM_ADM_LOOKUP_MASTER_DETAIL(S), SCP_OPMZ_NO_WORK(S/I/D), SCM_SYS_LOG_BATCH(I) |
+| `SCM.SCM0001_GET_DIVISION` | 팝업 조회조건 | MATCH | 1 | SCM0001_GET_DIVISION | SCM_MST_DIVISION |
+
+- S/I/U/D 는 SELECT, INSERT, UPDATE, DELETE 임
+- 저장 SP 10개는 전부 `PR_SCM_SYS_LOG_BATCH` 를 EXEC 함
+- `SCP.SCP0121_GET_SEARCH_INFO` 는 SCP0121 화면 SP 를 빌려 씀
+
+## 4. 이벤트 배선
+
+### 4-1. SCP0126_CAPA (메인)
+
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:193 |
+| cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:734 |
+| cboPlanGroup | SelectedIndexChanged | CboPlanGroup_SelectedIndexChanged | InitEvent:735 |
+| clbPlant | SelectedIndexChanged | ClbPlant_SelectedIndexChanged | InitEvent:736 |
+| cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | InitEvent:737 |
+| btnExcelUpload | Click | BtnExcelUpload_Click | InitEvent:738 |
+| btnExcelForm | Click | BtnExcelForm_Click | InitEvent:739 |
+| btnBatchSave | Click | BtnBatchSave_Click | InitEvent:740 |
+| spdMain | CellClick | SpdMain_CellClick | InitEvent:742 |
+| spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:743 |
+| spdMain | ActiveSheetChanged | SpdMain_ActiveSheetChanged | InitEvent:744 |
+| spdMain | ActiveSheetChanging | SpdMain_ActiveSheetChanging | InitEvent:745 |
+| spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:746 |
+| spdMain | ComboSelChange | SpdMain_ComboSelChange | InitEvent:747 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | InitEvent:751 |
+
+- cboDivision 은 UsrCombo 인데 핸들러 이름은 `Clb` 로 시작함. 원문 그대로 둠
+
+### 4-2. SCP0126_NoWork_BatchPopup
+
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:95 |
+| clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | Designer InitializeComponent:237 |
+| btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | Designer InitializeComponent:339 |
+| spdMain | CellClick | SpdMain_CellClick | InitEvent:181 |
+| this | FormClosing | SCP0126_NoWork_BatchPopup_FormClosing | InitEvent:182 |
+| clbScmSite | SelectedIndexChanged | ClbScmSite_SelectedIndexChanged | InitEvent:183 |
+
+### 4-3. SCP0126_SingleDatePopup
+
+| 대상 | 이벤트 | 핸들러 | 위치 | 비고 |
+|---|---|---|---|---|
+| dgv_Dates | CellEnter | dgvDates_CellEnter | designer:140 | |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | designer:141 | frmDatePicker_Load:113 에서 해제, :135 에서 재연결. 핸들러 안 661/665, 689/693 에서 해제 후 재연결 |
+| dgv_Dates | MouseDoubleClick | dgv_Dates_MouseDoubleClick | designer:142 | |
+| btn_NextMonth | Click | btn_NextMonth_Click | designer:204 | |
+| btn_PrevMonth | Click | btn_PrevMonth_Click | designer:217 | |
+| cmb_Months | SelectedIndexChanged | cmb_Months_SelectedIndexChanged | designer:232 | frmDatePicker_Load:131 해제, :137 재연결 |
+| cmb_Years | SelectedIndexChanged | cmb_Years_SelectedIndexChanged | designer:246 | |
+| btnCancel | Click | btnCancel_Click | designer:288 | |
+| splitContainer1.Panel2 | Paint | splitContainer1_Panel2_Paint | designer:307 | |
+| btnOK | Click | btnOK_Click | designer:323 | |
+| btnExit | Click | exitButton_Click | designer:356 | |
+| this | Load | frmDatePicker_Load | designer:383 | |
+| this | Paint | frmDatePicker_Paint | designer:384 | |
+
+- 고유 핸들러 32개임
+- `lbl_Today_Click`, `tr_Mins_Scroll` 메서드가 props.csv 에 있으나 events.csv 에 배선 없음. 확인 필요
+- `cmb_Cal` 은 props.csv(310, 514, 528, 573, 614, 626, 714줄)에 나오지만 controls.csv 에 없음. 확인 필요
+- SingleDatePopup 을 여는 메인 코드 위치는 Fact Pack 에 없음. 확인 필요
+
+## 5. Grid 구성 방식
+
+구성 방식: `HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)`
+
+| 시트 | 연결 규칙 | 메타 컬럼 수 | 코드 정의 |
+|---|---|---:|---|
+| No Work | META+코드연결 | 18 (CHK 숨김 제외) | AddSheet CreateSpread:595, Bucket 별 표시 변경 793~806 |
+| Daily Capa | META+코드연결 | 18 | AddSheet CreateSpread:596, division 별 표시 변경 764~782 |
+| SOP/EOP | META+코드연결 | 16 | AddSheet CreateSpread:597 |
+| Ramp-up(From/To) | META+코드연결 | 17 | AddSheet CreateSpread:598 |
+| Ramp-up(Interval) | META+코드연결 | 23 | AddSheet CreateSpread:599 |
+| Preparation Rate | META+코드연결 | 13 | AddSheet CreateSpread:619, 조건 `division == "40"` |
+| Utilization Rate | META+코드연결 | 13 | AddSheet CreateSpread:625 |
+| Yield(Elec.) | META+코드연결 | 12 | AddSheet CreateSpread:629, 헤더 2행 |
+| No Work Popup | 코드 하드코딩 전용(메타 없음) | 0 | AddTextColumn 5개 (BatchPopup InitSpread:192~196) |
+
+- 메타 헤더 생성: SetSheetHeaderColumn@InitSpread:661 (No Work, 헤더 1행), @InitSpread:674 (Yield(Elec.) 외, 1행), @InitSpread:698 (Yield(Elec.), 2행), @SetSpreadInit:728 (1행)
+- 메타 출처: SCM_MST_SHEET_COLUMNS, PROGRAM_ID=SCP0126 131행
+- ClbDivision_SelectedIndexChanged 3717~3770줄이 `dtExptDiv.Rows[i]["SHEET_NAME"]` 로 시트를 다시 만듦(AddSheet 3736, 3740, 3758, 3762). `dtExptDiv` 를 채우는 출처는 Fact Pack 에 없음. 확인 필요
+
+### 5-1. division별 차이
+
+메타(10장)는 division 14개(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 전부 같은 컬럼 수임. 차이는 코드에서만 생김.
+
+| 시트 | 조건 (원문) | CAPA | M_MIN | LANE | WIDE_YN |
+|---|---|---|---|---|---|
+| Daily Capa | `division.IndexOf("EE_UC") >= 0` | 표시 80 | 표시 100 | 표시 60 | 표시 80 |
+| Daily Capa | 위 아님, `division.IndexOf("EE") >= 0` | 숨김 | 표시 100 | 표시 60 | 표시 80 |
+| Daily Capa | 둘 다 아님 | 표시 80 | 숨김 | 숨김 | 숨김 |
+
+| 시트 | 조건 (원문) | WEEK_NAME | NO_WORK_DATE | DAY_OF_WEEK | VALID_YN | FIX |
+|---|---|---|---|---|---|---|
+| No Work | `bucketType == "W"` | 표시 80 | 숨김 | 숨김 | 숨김 | 숨김 |
+| No Work | 그 외 | 표시 80 | 표시 80 | 표시 80 | 표시 60 | 표시 60 |
+
+| 시트 | 조건 | 시트 생성 |
+|---|---|---|
+| Preparation Rate | `division == "40"` (CreateSpread:619) | 40 만 생성. 나머지 13개 division 은 시트 없음 |
+
+- grid_effective 는 Daily Capa 를 14개 division 전부 18 로 집계함. grid_code 의 분기를 적용하면 EE_UC 18, EE·EE_HD·EE_HG·EE_HM·EE_ST 17, 40·81·81_HD·81_HG·81_HM·81_ST·81_UC·82 15 임. `division` 변수에 들어가는 값과 `IndexOf` 판정 실행 확인 필요
+- grid_effective 는 Preparation Rate 를 14개 division 전부 13 으로 집계함. 시트 생성 조건이 반영되지 않음
+
+## 6. 주석 처리된 호출
+
+| 파일 | 줄 | 값 | 상태 |
+|---|---:|---|---|
+| SCP0126_NoWork_BatchPopup.cs | 527 | DM.Get_Division | 주석 처리됨, FoxQuery 미등록 |
+
+- 현행 기능 아님. 같은 메서드 GetDivision:526 은 `SCM.SCM0001_GET_DIVISION` 을 호출함
+
+## 7. 확인 필요 항목
+
+| No | 항목 | 근거 |
+|---:|---|---|
+| 1 | FindData_Main:1257 의 시트별 엔드포인트 짝 | 9개가 같은 줄에서 추출됨 |
+| 2 | No Work 조회 시 GET_NO_WORK, GET_NO_WORK_WEEK 선택 조건 | Bucket 값 `W` 분기 미확인 |
+| 3 | BtnBatchSave_Click 이 BatchPopup 을 여는지 | flow.csv 에 FindData_Main 만 있음 |
+| 4 | GetSearchInfo(324, 152), GetPlanGroupByUserID(358) 호출 경로 | 진입점 미연결로 추출됨 |
+| 5 | Save_* 8개의 저장 뒤 재조회 여부 | Save_YieldElec 경로만 추출됨 |
+| 6 | Daily Capa division별 표시 컬럼 수 | grid_effective 18, 코드 분기 적용 15/17/18 |
+| 7 | `dtExptDiv` 출처와 SHEET_NAME 값 | ClbDivision_SelectedIndexChanged:3717 |
+| 8 | SaveButton:252 의 `SaveData` 프레임워크 매칭(PersonalSettingPopup.SaveData) | 화면 로컬 SaveData(BatchPopup.cs:411)와 이름 같음 |
+| 9 | 메인 Division LayoutControlItem 라벨 | props.csv 에 Text 행 없음 |
+| 10 | SingleDatePopup 호출 위치, `cmb_Cal` 컨트롤, `lbl_Today_Click`, `tr_Mins_Scroll` 배선 | controls.csv, events.csv 에 없음 |
+| 11 | PRE_KEY_VALUES 컬럼 화면 표시 | 메타 8개 시트 전부 '기본' |
+
+
+# 1차 분석서 — web_components.md
+# SCP0126 화면 컴포넌트
+
+## 1. 컨트롤 → React/Wijmo 매핑
+
+### 1-1. SCP0126_CAPA (메인)
+
+| 컨트롤 | AS-IS 유형 | 라벨 원문 | 크기 | TO-BE 컴포넌트 |
+|---|---|---|---|---|
+| cboDivision | UsrCombo | 확인 필요 (LayoutControlItem `Division`, Text 행 없음) | 152x20 | Wijmo ComboBox |
+| cboPlanGroup | UsrComboBox | Plan Group | 132x20 | Wijmo ComboBox |
+| clbPlant | UsrCheckedList2 | Plant | 164x21 | Wijmo MultiSelect |
+| clbLine | UsrCheckedList2 | Line | 169x21 | Wijmo MultiSelect |
+| mrpPeriod | UsrMonthRangePicker | Period | 136x20 | Wijmo InputDate 2개 (월 선택) |
+| txtNickName | UsrTextBox | Nick Name | 136x20 | input text |
+| txtModel | UsrTextBox | Model | 159x20 | input text |
+| cboBucketType | UsrCombo | Bucket | 85x20 | Wijmo ComboBox |
+| btnExcelUpload | UsrButton | Excel upload | 96x20 | Button |
+| btnExcelForm | UsrButton | Excel Form | 96x20 | Button |
+| btnBatchSave | UsrButton | Batch Save | 96x20 | Button |
+| spdMain | FpSpread (시트 8개) | | 1093x505 | 탭 + Wijmo FlexGrid |
+
+### 1-2. SCP0126_NoWork_BatchPopup (Text `No Work Batch Save Popup`)
+
+| 컨트롤 | AS-IS 유형 | 라벨 원문 | 크기 | 초기값 | TO-BE 컴포넌트 |
+|---|---|---|---|---|---|
+| clbDivision | UsrCheckedList2 | Division | 156x21 | Enabled=false (InitControls:128) | Wijmo MultiSelect, 비활성 |
+| clbScmSite | UsrCheckedList2 | Plant | 148x21 | | Wijmo MultiSelect |
+| clbLine | UsrCheckedList2 | Line | 148x21 | | Wijmo MultiSelect |
+| txtWeek | UsrTextBox | Week | 60x21 | "1" (InitControls:126) | input number |
+| drpPeriod | UsrDateRangePicker3 | Period | 210x22 | | Wijmo InputDate 2개 |
+| btnButtonList | UsrButtonList | | 196x46 | | Button 묶음 (버튼 목록 확인 필요) |
+| spdMain | FpSpread (시트 No Work Popup) | | 1034x504 | | Wijmo FlexGrid |
+
+### 1-3. SCP0126_SingleDatePopup
+
+| 컨트롤 | AS-IS 유형 | 부모 | TO-BE 컴포넌트 |
+|---|---|---|---|
+| dgv_Dates | DataGridView | pnBack | Wijmo Calendar |
+| cmb_Years | ComboBox | pn_Controls | Calendar 헤더 연도 선택 |
+| cmb_Months | ComboBox | pn_Controls | Calendar 헤더 월 선택 |
+| btn_PrevMonth, btn_NextMonth | Button | pn_Controls | Calendar 이전, 다음 월 |
+| label1, label2, lblCaption | Label | pn_Controls, pn_Header | 라벨 Text 확인 필요 (props.csv 잘림) |
+| btnOK, btnCancel | Button | panel1 | 팝업 확인, 취소 버튼 |
+| btnExit | Button | panel4 | 팝업 닫기 |
+| toolTip1 | ToolTip | | title 속성 |
+
+- 날짜 반환 형식은 `yyyyMMdd` (enUS) 임 (btnOK_Click:626)
+
+## 2. 화면 배치
+
+| 화면 | 영역 | Dock | Size | 분할 |
+|---|---|---|---|---|
+| SCP0126_CAPA | usrConditionPanel1 (HidePanel) | Top | 1093x69 | 상 69 : 하 505 (12.0% : 88.0%) |
+| SCP0126_CAPA | spdMain | Fill | 1093x505 | |
+| BatchPopup | usrConditionPanel1 (HidePanel) | Top | 1034x70 | 상 70 : 하 504 (12.2% : 87.8%) |
+| BatchPopup | spdMain | Fill | 1034x504 | |
+| SingleDatePopup | splitContainer1 (부모 bg) | 확인 필요 | 확인 필요 | Orientation, SplitterDistance 는 props.csv 잘린 구간. 확인 필요 |
+| SingleDatePopup | pnBack (splitContainer1.Panel1) | Fill | 281x182 | |
+
+- 메인 조회조건 그룹 layoutControlGroup2 는 1130x69 임. 항목 높이 24~25 라 2줄 배치로 계산됨. 항목별 Location 은 Fact Pack 에 없음. 확인 필요
+- 메인 조회조건 항목 폭: Plan Group, Division, Plant, Line, Period, Nick Name, Model, Bucket 200, 버튼 3개 100, emptySpaceItem1 361, emptySpaceItem2 10
+- 팝업 조회조건 항목 폭: Period 222, btnButtonList 200, Division, Line, Plant 160, Week 72
+
+## 3. 시트별 Grid 컬럼
+
+grid_effective 기준. 라벨 끝 `*` 는 메타 원문 표기임. division 14개 전부 메타 '기본' 표시임. 코드 변경은 비고에 적음.
+
+### 3-1. No Work
+
+| 컬럼 | 라벨 | 비고 |
+|---|---|---|
+| CHK | V | 메타 숨김 |
+| OPMZ_PLAN_GR_NAME | Plan Group | |
+| DIVISION_ID | Division | |
+| PLANT_ID | Plant* | |
+| LINE_ID | Line ID* | |
+| LINE_NAME | Line Name* | |
+| LINE_TYPE | Line Type* | |
+| OPERATION_ID | Operation* | |
+| WEEK_NAME | Week* | 코드 표시 80 |
+| NO_WORK_DATE | Date* | Bucket `W` 숨김, 그 외 표시 80 |
+| DAY_OF_WEEK | Day of Week | Bucket `W` 숨김, 그 외 표시 80 |
+| OFF_TIME | Off Time(Day)* | |
+| NO_WORK_TYPE | Type | |
+| DESC | Desc | |
+| FIX | Fix | Bucket `W` 숨김, 그 외 표시 60 |
+| VALID_YN | Valid | Bucket `W` 숨김, 그 외 표시 60 |
+| LAST_UPDATED_BY | Last Updated By | |
+| LAST_UPDATE_DATE | Last Update Date | |
+| PRE_KEY_VALUES | PRE_KEY_VALUES | 화면 표시 여부 확인 필요 |
+
+표시 컬럼 수: Bucket `W` 14개, 그 외 18개.
+
+### 3-2. Daily Capa
+
+| 컬럼 | 라벨 | 비고 |
+|---|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group | |
+| DIVISION_ID | Division | |
+| PLANT_ID | Plant* | |
+| LINE_ID | Line ID* | |
+| LINE_NAME | Line Name* | |
+| OPERATION_ID | Operation* | |
+| ITEM_ID | Item* | |
+| NICK_NAME | Nick Name | |
+| YYYYMM | Month* | |
+| CAPA | Capa* | EE 계열(EE_UC 제외) 숨김 |
+| M_MIN | Coating Speed* | EE 계열 외 숨김 |
+| LANE | Lane* | EE 계열 외 숨김 |
+| WIDE_YN | Wide Y/N* | EE 계열 외 숨김 |
+| PRDN_OPER_RT | Efficiency(%) | |
+| VALID_YN | Valid | |
+| LAST_UPDATED_BY | Last Updated By | |
+| LAST_UPDATE_DATE | Last Update Date | |
+| PRE_KEY_VALUES | PRE_KEY_VALUES | 화면 표시 여부 확인 필요 |
+
+| division | 표시 컬럼 수 (코드 분기 적용) | grid_effective 집계 |
+|---|---:|---:|
+| EE_UC | 18 | 18 |
+| EE, EE_HD, EE_HG, EE_HM, EE_ST | 17 | 18 |
+| 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82 | 15 | 18 |
+
+- 조건 원문: `division.IndexOf("EE_UC") >= 0`, `division.IndexOf("EE") >= 0` (SetVisibleSheetColumns:764~782). 실행 확인 필요
+
+### 3-3. SOP/EOP
+
+| 컬럼 | 라벨 |
+|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group |
+| DIVISION_ID | Division |
+| PLANT_ID | Plant* |
+| LINE_ID | Line ID* |
+| LINE_NAME | Line Name* |
+| LINE_TYPE | Line Type* |
+| OPERATION_ID | Operation* |
+| ITEM_ID | Item* |
+| NICK_NAME | Nick Name |
+| TYPE | Type* |
+| DATE | Date* |
+| DESC | Desc |
+| VALID_YN | Valid |
+| LAST_UPDATED_BY | Last Updated By |
+| LAST_UPDATE_DATE | Last Update Date |
+| PRE_KEY_VALUES | PRE_KEY_VALUES |
+
+표시 컬럼 수 16개, division 차이 없음.
+
+### 3-4. Ramp-up(From/To)
+
+| 컬럼 | 라벨 |
+|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group |
+| DIVISION_ID | Division |
+| PLANT_ID | Plant* |
+| LINE_ID | Line ID* |
+| LINE_NAME | Line Name* |
+| LINE_TYPE | Line Type* |
+| OPERATION_ID | Operation* |
+| ITEM_ID | Item* |
+| NICK_NAME | Nick Name |
+| START_DATE | Start Date* |
+| END_DATE | End Date* |
+| EFCY | Efficiency* |
+| DESC | Desc |
+| VALID_YN | Valid |
+| LAST_UPDATED_BY | Last Updated By |
+| LAST_UPDATE_DATE | Last Update Date |
+| PRE_KEY_VALUES | PRE_KEY_VALUES |
+
+표시 컬럼 수 17개, division 차이 없음.
+
+### 3-5. Ramp-up(Interval)
+
+| 컬럼 | 라벨 |
+|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group |
+| DIVISION_ID | Division |
+| PLANT_ID | Plant* |
+| LINE_ID | Line ID* |
+| LINE_NAME | Line Name* |
+| LINE_TYPE | Line Type* |
+| OPERATION_ID | Operation* |
+| ITEM_ID | Item* |
+| NICK_NAME | Nick Name |
+| START_DATE | Start Date* |
+| ITVL1 | Interval 1(Day)* |
+| EFCY1 | Efficiency 1(%)* |
+| ITVL2 | Interval 2(Day) |
+| EFCY2 | Efficiency 2(%) |
+| ITVL3 | Interval 3(Day) |
+| EFCY3 | Efficiency 3(%) |
+| ITVL4 | Interval 4(Day) |
+| EFCY4 | Efficiency 4(%) |
+| DESC | Desc |
+| VALID_YN | Valid |
+| LAST_UPDATED_BY | Last Updated By |
+| LAST_UPDATE_DATE | Last Update Date |
+| PRE_KEY_VALUES | PRE_KEY_VALUES |
+
+표시 컬럼 수 23개, division 차이 없음. 컬럼 순서는 메타 SEQ 확인 필요.
+
+### 3-6. Preparation Rate
+
+| 컬럼 | 라벨 |
+|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group |
+| DIVISION_ID | Division |
+| PLANT_ID | Plant* |
+| LINE_ID | Line ID* |
+| LINE_NAME | Line Name* |
+| OPERATION_ID | Operation* |
+| FROM_DATE | From Date* |
+| TO_DATE | To Date* |
+| PREP_RT | Preparation Rate(%)* |
+| VALID_YN | Valid |
+| LAST_UPDATED_BY | Last Updated By |
+| LAST_UPDATE_DATE | Last Update Date |
+| PRE_KEY_VALUES | PRE_KEY_VALUES |
+
+표시 컬럼 수 13개. 시트는 `division == "40"` 일 때만 생성함 (CreateSpread:619).
+
+### 3-7. Utilization Rate
+
+| 컬럼 | 라벨 |
+|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group |
+| DIVISION_ID | Division |
+| PLANT_ID | Plant* |
+| LINE_ID | Line ID* |
+| LINE_NAME | Line Name* |
+| OPERATION_ID | Operation* |
+| FROM_DATE | From Date* |
+| TO_DATE | To Date* |
+| UTIL_RT | Utilization Rate(%)* |
+| VALID_YN | Valid |
+| LAST_UPDATED_BY | Last Updated By |
+| LAST_UPDATE_DATE | Last Update Date |
+| PRE_KEY_VALUES | PRE_KEY_VALUES |
+
+표시 컬럼 수 13개, division 차이 없음.
+
+### 3-8. Yield(Elec.)
+
+| 컬럼 | 라벨 |
+|---|---|
+| OPMZ_PLAN_GR_NAME | Plan Group |
+| DIVISION_ID | Division |
+| PLANT_ID | Plant* |
+| ITEM_ID | Item* |
+| NICK_NAME | Nick Name |
+| YYYYMM | Month* |
+| ELEC_POST | Elec Post |
+| ASSY | Assy |
+| VALID_YN | Valid |
+| LAST_UPDATED_BY | Last Updated By |
+| LAST_UPDATE_DATE | Last Update Date |
+| PRE_KEY_VALUES | PRE_KEY_VALUES |
+
+표시 컬럼 수 12개. 컬럼 헤더 2행 (AddSheet 인자 2, SetSheetHeaderColumn@InitSpread:698 인자 2). 2행 헤더 묶음 구성은 메타 ATTRIBUTE 컬럼 확인 필요.
+
+### 3-9. No Work Popup (BatchPopup, 코드 하드코딩)
+
+| 컬럼 | 라벨 | 폭 | 정렬 |
+|---|---|---:|---|
+| SEQ | Seq | 60 | Right |
+| DAY_OF_WEEK | Day Of Week | 100 | Center |
+| OFF_TIME | Off Time(Day) | 100 | Right |
+| NO_WORK_TYPE | Type | 200 | Left |
+| DESC | Desc | 200 | Left |
+
+표시 컬럼 수 5개, 메타 없음 (InitSpread:192~196).
+
+## 4. 시트 연결 규칙
+
+| 시트 | 연결 규칙 | 생성 위치 | 헤더 행 | 생성 조건 |
+|---|---|---|---:|---|
+| No Work | META+코드연결 | CreateSpread:595 | 1 | 없음 |
+| Daily Capa | META+코드연결 | CreateSpread:596 | 1 | 없음 |
+| SOP/EOP | META+코드연결 | CreateSpread:597 | 1 | 없음 |
+| Ramp-up(From/To) | META+코드연결 | CreateSpread:598 | 1 | 없음 |
+| Ramp-up(Interval) | META+코드연결 | CreateSpread:599 | 1 | 없음 |
+| Preparation Rate | META+코드연결 | CreateSpread:619 | 1 | `division == "40"` |
+| Utilization Rate | META+코드연결 | CreateSpread:625 | 1 | 없음 |
+| Yield(Elec.) | META+코드연결 | CreateSpread:629 | 2 | 없음 |
+| No Work Popup | 코드 하드코딩 전용(메타 없음) | BatchPopup CreateSpread:172 | 1 | 없음 |
+
+- Division 변경 시 ClbDivision_SelectedIndexChanged 가 `dtExptDiv` 의 SHEET_NAME 으로 시트를 다시 만듦 (3717~3770). 제외 시트 목록 출처 확인 필요
+- 시트 전환 이벤트 SpdMain_ActiveSheetChanging, SpdMain_ActiveSheetChanged 가 있음. TO-BE 탭 전환 시 같은 처리 필요. 처리 내용 확인 필요
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0126 TO-BE 설계 입력
+
+## 1. 조회조건
+
+### 1-1. 메인
+
+| 순서 | 컨트롤 | 라벨 | 유형 | 연동 |
+|---:|---|---|---|---|
+| 1 | cboPlanGroup | Plan Group | 단일 선택 | CboPlanGroup_SelectedIndexChanged |
+| 2 | cboDivision | 확인 필요 | 단일 선택 | ClbDivision_SelectedIndexChanged. 시트 재생성, Plant, Line, Operation 목록 갱신 |
+| 3 | clbPlant | Plant | 다중 선택 | ClbPlant_SelectedIndexChanged |
+| 4 | clbLine | Line | 다중 선택 | |
+| 5 | mrpPeriod | Period | 월 범위 | |
+| 6 | txtNickName | Nick Name | 텍스트 | |
+| 7 | txtModel | Model | 텍스트 | |
+| 8 | cboBucketType | Bucket | 단일 선택 | cboBucketType_SelectedIndexChanged. No Work 컬럼 표시 변경 |
+
+- 순서는 controls.csv 선언 순서가 아니라 화면 표시 위치 기준이어야 함. Location 값 확인 필요
+- 콤보 원천: Division, Plant, Line, Operation 은 `SCP.SCP0126_GET_CAPA_SEARCH_INFO`, Plan Group 은 `SCP.SCP0121_GET_SEARCH_INFO` 후보. 호출 경로 확인 필요
+- Plan Group 기본값은 `FoxUserInfoContext.Current.NowGroupID` 를 씀 (GetPlanGroupByUserID:346)
+
+### 1-2. BatchPopup
+
+| 컨트롤 | 라벨 | 유형 | 초기값 |
+|---|---|---|---|
+| drpPeriod | Period | 일자 범위 | 확인 필요 |
+| clbDivision | Division | 다중 선택 | 비활성 |
+| clbScmSite | Plant | 다중 선택 | ClbScmSite_SelectedIndexChanged |
+| clbLine | Line | 다중 선택 | |
+| txtWeek | Week | 숫자 | 1 |
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 핸들러, 메서드 | 호출 SP | TO-BE API 후보 |
+|---|---|---|---|
+| 화면 진입 | Form_Load | 확인 필요 (GetSearchInfo 진입점 미연결) | 조회조건 API 1개 (SCP0126_GET_CAPA_SEARCH_INFO, SCP0121_GET_SEARCH_INFO) |
+| 조회 | FindButton > FindData_Main | 활성 시트 기준 GET 9개 중 1개 | 시트별 조회 API 9개 또는 시트 구분 파라미터 1개 API |
+| 저장 (No Work, Bucket Day) | SaveButton > Save_NoWork | SCP0126_SAVE_NO_WORK | No Work 저장 API |
+| 저장 (No Work, Bucket Week) | SaveButton > Save_NoWork_Week | SCP0126_SAVE_NO_WORK_WEEK | No Work 주 저장 API. Bucket 분기 확인 필요 |
+| 저장 (Daily Capa) | Save_DailyCapa | SCP0126_SAVE_DAILY_CAPA | Daily Capa 저장 API |
+| 저장 (SOP/EOP) | Save_SopEop | SCP0126_SAVE_SOP_EOP | SOP/EOP 저장 API |
+| 저장 (Ramp-up(From/To)) | Save_Rampup | SCP0126_SAVE_RAMP_UP | Ramp-up 저장 API |
+| 저장 (Ramp-up(Interval)) | Save_Rampup_Itvl | SCP0126_SAVE_RAMP_UP_ITVL | Ramp-up Interval 저장 API |
+| 저장 (Preparation Rate) | Save_PrepRt | SCP0126_SAVE_PREP_RT | Preparation Rate 저장 API |
+| 저장 (Utilization Rate) | Save_UtilRt | SCP0126_SAVE_UTIL_RT | Utilization Rate 저장 API |
+| 저장 (Yield(Elec.)) | Save_YieldElec | SCP0126_SAVE_YLD_ELEC, 이후 FindData_Main 재조회 | Yield 저장 API + 재조회 |
+| Batch Save | BtnBatchSave_Click | FindData_Main 조회 9개 | 팝업 열기 여부 확인 필요 |
+| Excel upload | BtnExcelUpload_Click | 엔드포인트 없음 | FE 엑셀 읽기 후 Grid 반영. 메타 SCM_ADM_EXCEL_COLUMNS 1행 확인 필요 |
+| Excel Form | BtnExcelForm_Click | 엔드포인트 없음 | FE 양식 내려받기 |
+| 팝업 진입 | BatchPopup Form_Load > GetDivision | SCM0001_GET_DIVISION | Division 목록 API |
+| 팝업 저장 | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData | SCP0126_SAVE_NO_WORK_BATCH | No Work 일괄 저장 API |
+| Grid 콤보 변경 | SpdMain_ComboSelChange | 없음 (dtLineCombo, dtLineAll 로컬 조회) | Line 선택 시 LINE_NAME 채움, Plant 기준 Operation 채움 (GetOperationByLine:3920) |
+| Grid 붙여넣기 | SpdMain_ClipboardPasted | 없음 | 붙여넣은 Line ID 로 LINE_NAME 채움 (3970) |
+| Grid 더블클릭 | SpdMain_CellDoubleClick | 없음 | SingleDatePopup 호출 여부 확인 필요. TO-BE 는 Grid 날짜 편집기 |
+
+## 3. division별 Grid 변형 요약
+
+| 시트 | 변형 조건 | 내용 |
+|---|---|---|
+| Daily Capa | `division.IndexOf("EE_UC") >= 0` | CAPA, M_MIN, LANE, WIDE_YN 표시 (18개) |
+| Daily Capa | EE_UC 아님, `IndexOf("EE") >= 0` | CAPA 숨김 (17개) |
+| Daily Capa | 그 외 (40, 81 계열 7개, 82) | M_MIN, LANE, WIDE_YN 숨김 (15개) |
+| Preparation Rate | `division == "40"` | 40 에서만 시트 생성 |
+| No Work | Bucket `W` | NO_WORK_DATE, DAY_OF_WEEK, VALID_YN, FIX 숨김 (14개) |
+| 전 시트 | Division 변경 | `dtExptDiv` SHEET_NAME 기준 시트 재구성. 출처 확인 필요 |
+
+- TO-BE 는 메타(SCM_MST_SHEET_COLUMNS) 공통 Grid 에 위 조건을 화면 코드로 얹어야 함. division 별 메타 행으로 옮길지 결정 필요
+
+## 4. 권한(C/R/U/D) 관련 사실
+
+| 항목 | 값 |
+|---|---|
+| TB_FX_ProgramInfo | 1행 (화면ID SCP0126) |
+| TB_FX_MenuItemInfo | 1행 |
+| TB_FX_GroupMenuAuth | 3행. 그룹별 C/R/U/D 값은 CSV 원문 확인 필요 |
+| 오버라이드 버튼 | FindButton, SaveButton, EditButton (메인 897줄, 팝업 243줄) |
+| 삭제 버튼 | 오버라이드 추출 없음. 저장 SP 9개가 DELETE 를 포함하므로 행 삭제는 저장 안에서 처리함. 행 상태 구분 방식 확인 필요 |
+| 팝업 버튼 | btnButtonList (UsrButtonList). 버튼 목록, 권한 연동 확인 필요 |
+
+## 5. 미확정 사항
+
+| No | 항목 | 확인 방법 |
+|---:|---|---|
+| 1 | FindData_Main 시트별 SP 짝, No Work 의 NO_WORK / NO_WORK_WEEK 분기 | SCP0126_CAPA.cs 1160~1257 원문 |
+| 2 | Batch Save 버튼이 BatchPopup 을 여는지 | BtnBatchSave_Click 원문 |
+| 3 | 메인 진입 시 조회조건 SP 호출 경로 | Form_Load, InitControls 원문 |
+| 4 | Save_* 8개 저장 뒤 재조회 여부 | 각 Save_* 원문 |
+| 5 | Daily Capa division 표시 컬럼 수 15/17/18 | AS-IS 실행 확인 |
+| 6 | `dtExptDiv` 시트 제외 목록 출처 | ClbDivision_SelectedIndexChanged:3717 원문 |
+| 7 | 메인 Division 라벨 Text | SCP0126_CAPA.Designer.cs 531~540 원문 |
+| 8 | SingleDatePopup 호출 위치, `cmb_Cal`, `lbl_Today_Click`, `tr_Mins_Scroll` | SCP0126_SingleDatePopup.cs, designer.cs 원문 |
+| 9 | SingleDatePopup SplitContainer Orientation, SplitterDistance | props.csv 전체 |
+| 10 | PRE_KEY_VALUES 표시 여부 | 메타 VISIBLE_FLAG, 실행 화면 |
+| 11 | TB_FX_GroupMenuAuth 3행 권한 값 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| 12 | SaveButton:252 의 SaveData 대상 | 프레임워크 PersonalSettingPopup.SaveData 매칭은 이름 일치 결과임. 로컬 SaveData(BatchPopup.cs:411) 확인 |
+
+
+# Fact Pack — SCP0126
+# SCP0126 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\Properties\Resources.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 72 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\Properties\Settings.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 31 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 4222 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 828 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 536 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 590 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 748 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.csproj | 427 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_DAILY_CAPA | MATCH | SP SCP0126_GET_DAILY_CAPA |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_NO_WORK_WEEK | MATCH | SP SCP0126_GET_NO_WORK_WEEK |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_NO_WORK | MATCH | SP SCP0126_GET_NO_WORK |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_SOP_EOP | MATCH | SP SCP0126_GET_SOP_EOP |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_RAMP_UP | MATCH | SP SCP0126_GET_RAMP_UP |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_RAMP_UP_ITVL | MATCH | SP SCP0126_GET_RAMP_UP_ITVL |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_PREP_RT | MATCH | SP SCP0126_GET_PREP_RT |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_UTIL_RT | MATCH | SP SCP0126_GET_UTIL_RT |
+| event:btnBatchSave.Click | BtnBatchSave_Click > FindData_Main | 1257 | SCP.SCP0126_GET_YLD_ELEC | MATCH | SP SCP0126_GET_YLD_ELEC |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_DAILY_CAPA | MATCH | SP SCP0126_GET_DAILY_CAPA |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_NO_WORK_WEEK | MATCH | SP SCP0126_GET_NO_WORK_WEEK |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_NO_WORK | MATCH | SP SCP0126_GET_NO_WORK |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_SOP_EOP | MATCH | SP SCP0126_GET_SOP_EOP |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_RAMP_UP | MATCH | SP SCP0126_GET_RAMP_UP |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_RAMP_UP_ITVL | MATCH | SP SCP0126_GET_RAMP_UP_ITVL |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_PREP_RT | MATCH | SP SCP0126_GET_PREP_RT |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_UTIL_RT | MATCH | SP SCP0126_GET_UTIL_RT |
+| button:FindButton | FindButton > FindData_Main | 1257 | SCP.SCP0126_GET_YLD_ELEC | MATCH | SP SCP0126_GET_YLD_ELEC |
+| button:SaveButton | SaveButton > SaveData | 411 | SCP.SCP0126_SAVE_NO_WORK_BATCH | MATCH | SP SCP0126_SAVE_NO_WORK_BATCH |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_DAILY_CAPA | MATCH | SP SCP0126_GET_DAILY_CAPA |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_NO_WORK_WEEK | MATCH | SP SCP0126_GET_NO_WORK_WEEK |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_NO_WORK | MATCH | SP SCP0126_GET_NO_WORK |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_SOP_EOP | MATCH | SP SCP0126_GET_SOP_EOP |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_RAMP_UP | MATCH | SP SCP0126_GET_RAMP_UP |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_RAMP_UP_ITVL | MATCH | SP SCP0126_GET_RAMP_UP_ITVL |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_PREP_RT | MATCH | SP SCP0126_GET_PREP_RT |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_UTIL_RT | MATCH | SP SCP0126_GET_UTIL_RT |
+| button:SaveButton | SaveButton > Save_YieldElec > FindData_Main | 1257 | SCP.SCP0126_GET_YLD_ELEC | MATCH | SP SCP0126_GET_YLD_ELEC |
+| button:SaveButton | SaveButton > Save_NoWork | 1550 | SCP.SCP0126_SAVE_NO_WORK | MATCH | SP SCP0126_SAVE_NO_WORK |
+| button:SaveButton | SaveButton > Save_NoWork_Week | 1736 | SCP.SCP0126_SAVE_NO_WORK_WEEK | MATCH | SP SCP0126_SAVE_NO_WORK_WEEK |
+| button:SaveButton | SaveButton > Save_DailyCapa | 2041 | SCP.SCP0126_SAVE_DAILY_CAPA | MATCH | SP SCP0126_SAVE_DAILY_CAPA |
+| button:SaveButton | SaveButton > Save_SopEop | 2263 | SCP.SCP0126_SAVE_SOP_EOP | MATCH | SP SCP0126_SAVE_SOP_EOP |
+| button:SaveButton | SaveButton > Save_Rampup | 2546 | SCP.SCP0126_SAVE_RAMP_UP | MATCH | SP SCP0126_SAVE_RAMP_UP |
+| button:SaveButton | SaveButton > Save_Rampup_Itvl | 2827 | SCP.SCP0126_SAVE_RAMP_UP_ITVL | MATCH | SP SCP0126_SAVE_RAMP_UP_ITVL |
+| button:SaveButton | SaveButton > Save_PrepRt | 3096 | SCP.SCP0126_SAVE_PREP_RT | MATCH | SP SCP0126_SAVE_PREP_RT |
+| button:SaveButton | SaveButton > Save_UtilRt | 3352 | SCP.SCP0126_SAVE_UTIL_RT | MATCH | SP SCP0126_SAVE_UTIL_RT |
+| button:SaveButton | SaveButton > Save_YieldElec | 3559 | SCP.SCP0126_SAVE_YLD_ELEC | MATCH | SP SCP0126_SAVE_YLD_ELEC |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData | 411 | SCP.SCP0126_SAVE_NO_WORK_BATCH | MATCH | SP SCP0126_SAVE_NO_WORK_BATCH |
+| event:this.Load | Form_Load > InitControls > GetDivision | 526 | SCM.SCM0001_GET_DIVISION | MATCH | SP SCM0001_GET_DIVISION |
+| unreached:(진입점 미연결) | GetSearchInfo | 152 | SCP.SCP0126_GET_CAPA_SEARCH_INFO | MATCH | SP SCP0126_GET_CAPA_SEARCH_INFO |
+| unreached:(진입점 미연결) | GetSearchInfo | 324 | SCP.SCP0126_GET_CAPA_SEARCH_INFO | MATCH | SP SCP0126_GET_CAPA_SEARCH_INFO |
+| unreached:(진입점 미연결) | GetPlanGroupByUserID | 358 | SCP.SCP0121_GET_SEARCH_INFO | MATCH | SP SCP0121_GET_SEARCH_INFO |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| SCM.SCM0001_GET_DIVISION | MATCH | 1 | SP SCM0001_GET_DIVISION | EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION |  |
+| SCP.SCP0121_GET_SEARCH_INFO | MATCH | 1 | SP SCP0121_GET_SEARCH_INFO | EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN |  |
+| SCP.SCP0126_GET_CAPA_SEARCH_INFO | MATCH | 2 | SP SCP0126_GET_CAPA_SEARCH_INFO | EXEC:SCP0126_GET_CAPA_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN |  |
+| SCP.SCP0126_GET_DAILY_CAPA | MATCH | 1 | SP SCP0126_GET_DAILY_CAPA | EXEC:SCP0126_GET_DAILY_CAPA, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:PLAN_GR_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, SELECT:SCP_OPMZ_DDLY_CAPA, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M |  |
+| SCP.SCP0126_GET_NO_WORK | MATCH | 1 | SP SCP0126_GET_NO_WORK | EXEC:SCP0126_GET_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP |  |
+| SCP.SCP0126_GET_NO_WORK_WEEK | MATCH | 1 | SP SCP0126_GET_NO_WORK_WEEK | EXEC:SCP0126_GET_NO_WORK_WEEK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP |  |
+| SCP.SCP0126_GET_PREP_RT | MATCH | 1 | SP SCP0126_GET_PREP_RT | EXEC:SCP0126_GET_PREP_RT, SELECT:SCP_OPMZ_PREP_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP |  |
+| SCP.SCP0126_GET_RAMP_UP | MATCH | 1 | SP SCP0126_GET_RAMP_UP | EXEC:SCP0126_GET_RAMP_UP, SELECT:SCP_OPMZ_RAMP_UP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M |  |
+| SCP.SCP0126_GET_RAMP_UP_ITVL | MATCH | 1 | SP SCP0126_GET_RAMP_UP_ITVL | EXEC:SCP0126_GET_RAMP_UP_ITVL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M |  |
+| SCP.SCP0126_GET_SOP_EOP | MATCH | 1 | SP SCP0126_GET_SOP_EOP | EXEC:SCP0126_GET_SOP_EOP, SELECT:SCP_OPMZ_SOP_EOP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M |  |
+| SCP.SCP0126_GET_UTIL_RT | MATCH | 1 | SP SCP0126_GET_UTIL_RT | EXEC:SCP0126_GET_UTIL_RT, SELECT:SCP_OPMZ_UTIL_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP |  |
+| SCP.SCP0126_GET_YLD_ELEC | MATCH | 1 | SP SCP0126_GET_YLD_ELEC | EXEC:SCP0126_GET_YLD_ELEC, SELECT:SCP_OPMZ_YLD_ELEC, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP, SELECT:SCP_OPMZ_PLAN_GR_M |  |
+| SCP.SCP0126_SAVE_DAILY_CAPA | MATCH | 1 | SP SCP0126_SAVE_DAILY_CAPA | EXEC:SCP0126_SAVE_DAILY_CAPA, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_DDLY_CAPA, INSERT:SCP_OPMZ_DDLY_CAPA, UPDATE:SCP_OPMZ_DDLY_CAPA, DELETE:SCP_OPMZ_DDLY_CAPA, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_NO_WORK | MATCH | 1 | SP SCP0126_SAVE_NO_WORK | EXEC:SCP0126_SAVE_NO_WORK, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCP_OPMZ_NO_WORK, UPDATE:SCP_OPMZ_NO_WORK, DELETE:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_NO_WORK_BATCH | MATCH | 1 | SP SCP0126_SAVE_NO_WORK_BATCH | EXEC:SCP0126_SAVE_NO_WORK_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH, CREATE:#DATERANGE, CREATE:#PATTERNWEEK, CREATE:#PATTERNTEMP, CREATE:#PATTERNDATA, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:#PATTERNWEEK, INSERT:#DATERANGE, SELECT:#PATTERNWEEK, INSERT:#PATTERNTEMP, SELECT:#DATERANGE, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, DELETE:SCP_OPMZ_NO_WORK, REF:STRING_SPLIT, INSERT:SCP_OPMZ_NO_WORK, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#DIVISION_INFO, SELECT:#PATTERNTEMP, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_NO_WORK_WEEK | MATCH | 1 | SP SCP0126_SAVE_NO_WORK_WEEK | EXEC:SCP0126_SAVE_NO_WORK_WEEK, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCM_SYS_CALENDAR_M, DELETE:SCP_OPMZ_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_PREP_RT | MATCH | 1 | SP SCP0126_SAVE_PREP_RT | EXEC:SCP0126_SAVE_PREP_RT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PREP_RT, INSERT:SCP_OPMZ_PREP_RT, UPDATE:SCP_OPMZ_PREP_RT, DELETE:SCP_OPMZ_PREP_RT, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_RAMP_UP | MATCH | 1 | SP SCP0126_SAVE_RAMP_UP | EXEC:SCP0126_SAVE_RAMP_UP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_RAMP_UP, INSERT:SCP_OPMZ_RAMP_UP, UPDATE:SCP_OPMZ_RAMP_UP, DELETE:SCP_OPMZ_RAMP_UP, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_RAMP_UP_ITVL | MATCH | 1 | SP SCP0126_SAVE_RAMP_UP_ITVL | EXEC:SCP0126_SAVE_RAMP_UP_ITVL, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, INSERT:SCP_OPMZ_RAMP_UP_ITVL, UPDATE:SCP_OPMZ_RAMP_UP_ITVL, DELETE:SCP_OPMZ_RAMP_UP_ITVL, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_SOP_EOP | MATCH | 1 | SP SCP0126_SAVE_SOP_EOP | EXEC:SCP0126_SAVE_SOP_EOP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_SOP_EOP, INSERT:SCP_OPMZ_SOP_EOP, UPDATE:SCP_OPMZ_SOP_EOP, DELETE:SCP_OPMZ_SOP_EOP, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_UTIL_RT | MATCH | 1 | SP SCP0126_SAVE_UTIL_RT | EXEC:SCP0126_SAVE_UTIL_RT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_UTIL_RT, INSERT:SCP_OPMZ_UTIL_RT, UPDATE:SCP_OPMZ_UTIL_RT, DELETE:SCP_OPMZ_UTIL_RT, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0126_SAVE_YLD_ELEC | MATCH | 1 | SP SCP0126_SAVE_YLD_ELEC | EXEC:SCP0126_SAVE_YLD_ELEC, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_YLD_ELEC, INSERT:SCP_OPMZ_YLD_ELEC, UPDATE:SCP_OPMZ_YLD_ELEC, DELETE:SCP_OPMZ_YLD_ELEC, INSERT:SCM_SYS_LOG_BATCH |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| ClbDivision_SelectedIndexChanged | dtExptDiv.Rows[i] | SHEET_NAME |
+| CreateSpread | dtExptDiv.Rows[i] | SHEET_NAME |
+| GetOperationByLine | dtPlant.Rows[0] | CODE |
+| GetOperationByLine | dtTemp.Rows[0] | OPERATION_ID |
+| GetPlanGroupByUserID | TheOne.Security.FoxUserInfoContext.Current | NowGroupID |
+| InitControls | row | CODE, NAME |
+| InitControls | rowFix | CODE, NAME |
+| InitControls | drBucketDayRow | CODE, NAME |
+| InitControls | drBucketWeekhRow | CODE, NAME |
+| RefreshLine | dtTemp.Rows[0] | ORG_DIVISION_ID |
+| RefreshLine | dtLineCombo.Rows[i] | NAME, CODE |
+| RefreshLineByCombo | dtTemp.Rows[0] | ORG_DIVISION_ID |
+| RefreshLineByCombo | dtLineCombo.Rows[i] | NAME, CODE |
+| RefreshOperationByDivision | dtOperation.Rows[i] | NAME, CODE |
+| RefreshPlantIdByCombo | dtTemp.Rows[0] | ORG_DIVISION_ID |
+| RefreshPlantIdByCombo | dtPlantCombo.Rows[i] | NAME, CODE |
+| RefreshPlantIdByDivision | dtTemp.Rows[0] | ORG_DIVISION_ID |
+| RefreshPlantIdByDivision | dtPlantCombo.Rows[i] | NAME, CODE |
+| SpdMain_ClipboardPasted | dtLineAll.Select("CODE = '" + lineId + "'")[0] | LINE_NAME |
+| SpdMain_ComboSelChange | dtLineCombo.Rows[i] | NAME, CODE |
+| SpdMain_ComboSelChange | dtLineAll.Select("CODE = '" + lineId + "'")[0] | LINE_NAME |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | RefreshPlanGroupByDivision:374, RefreshPlantIdByDivision:382, RefreshPlantIdByCombo:425, RefreshPlantIdByCombo:426, RefreshLine:466, RefreshLine:467, RefreshLineByCombo:505, RefreshOperationByDivision:539 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumn | InitSpread:661, InitSpread:674, InitSpread:698, SetSpreadInit:728 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SaveData | SaveButton:252 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:193 |
+| cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:734 |
+| cboPlanGroup | SelectedIndexChanged | CboPlanGroup_SelectedIndexChanged | InitEvent:735 |
+| clbPlant | SelectedIndexChanged | ClbPlant_SelectedIndexChanged | InitEvent:736 |
+| cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | InitEvent:737 |
+| btnExcelUpload | Click | BtnExcelUpload_Click | InitEvent:738 |
+| btnExcelForm | Click | BtnExcelForm_Click | InitEvent:739 |
+| btnBatchSave | Click | BtnBatchSave_Click | InitEvent:740 |
+| this.spdMain | CellClick | SpdMain_CellClick | InitEvent:742 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:743 |
+| this.spdMain | ActiveSheetChanged | SpdMain_ActiveSheetChanged | InitEvent:744 |
+| this.spdMain | ActiveSheetChanging | SpdMain_ActiveSheetChanging | InitEvent:745 |
+| this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:746 |
+| this.spdMain | ComboSelChange | SpdMain_ComboSelChange | InitEvent:747 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | InitEvent:751 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:237 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:339 |
+| this | Load | Form_Load | .ctor:95 |
+| this.spdMain | CellClick | SpdMain_CellClick | InitEvent:181 |
+| this | FormClosing | SCP0126_NoWork_BatchPopup_FormClosing | InitEvent:182 |
+| this.clbScmSite | SelectedIndexChanged | ClbScmSite_SelectedIndexChanged | InitEvent:183 |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | frmDatePicker_Load:113 |
+| cmb_Months | SelectedIndexChanged | cmb_Months_SelectedIndexChanged | frmDatePicker_Load:131 |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | frmDatePicker_Load:135 |
+| cmb_Months | SelectedIndexChanged | cmb_Months_SelectedIndexChanged | frmDatePicker_Load:137 |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | dgv_Dates_SelectionChanged:661 |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | dgv_Dates_SelectionChanged:665 |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | dgv_Dates_SelectionChanged:689 |
+| dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | dgv_Dates_SelectionChanged:693 |
+| this.dgv_Dates | CellEnter | dgvDates_CellEnter | InitializeComponent:140 |
+| this.dgv_Dates | SelectionChanged | dgv_Dates_SelectionChanged | InitializeComponent:141 |
+| this.dgv_Dates | MouseDoubleClick | dgv_Dates_MouseDoubleClick | InitializeComponent:142 |
+| this.btn_NextMonth | Click | btn_NextMonth_Click | InitializeComponent:204 |
+| this.btn_PrevMonth | Click | btn_PrevMonth_Click | InitializeComponent:217 |
+| this.cmb_Months | SelectedIndexChanged | cmb_Months_SelectedIndexChanged | InitializeComponent:232 |
+| this.cmb_Years | SelectedIndexChanged | cmb_Years_SelectedIndexChanged | InitializeComponent:246 |
+| this.btnCancel | Click | btnCancel_Click | InitializeComponent:288 |
+| this.splitContainer1.Panel2 | Paint | splitContainer1_Panel2_Paint | InitializeComponent:307 |
+| this.btnOK | Click | btnOK_Click | InitializeComponent:323 |
+| this.btnExit | Click | exitButton_Click | InitializeComponent:356 |
+| this | Load | frmDatePicker_Load | InitializeComponent:383 |
+| this | Paint | frmDatePicker_Paint | InitializeComponent:384 |
+
+## 6. 컨트롤 (71개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 17 | layoutControlItem9, Division, layoutControlItem3, layoutControlItem1, layoutControlItem2, lciNickName, lciModel, lciExcelUpload, lciExcelForm, lciBatchSave, lciBucketType, layoutControlItem1, lciDivision, lciWeek, lciLine … |
+| Panel | 8 | pnBack, panel5, pn_Controls, panel2, pn_Header, panel1, panel4, bg |
+| UsrCheckedList2 | 5 | clbLine, clbPlant, clbLine, clbDivision, clbScmSite |
+| Button | 5 | btn_NextMonth, btn_PrevMonth, btnCancel, btnOK, btnExit |
+| UsrLayoutControl | 4 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 4 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
+| UsrButton | 3 | btnBatchSave, btnExcelForm, btnExcelUpload |
+| UsrTextBox | 3 | txtModel, txtNickName, txtWeek |
+| Label | 3 | label2, label1, lblCaption |
+| UsrConditionPanel | 2 | usrConditionPanel1, usrConditionPanel1 |
+| UsrCombo | 2 | cboDivision, cboBucketType |
+| EmptySpaceItem | 2 | emptySpaceItem1, emptySpaceItem2 |
+| FpSpread | 2 | spdMain, spdMain |
+| SheetView | 2 | spdMain_Sheet1, spdMain_Sheet1 |
+| ComboBox | 2 | cmb_Months, cmb_Years |
+| UsrMonthRangePicker | 1 | mrpPeriod |
+| UsrComboBox | 1 | cboPlanGroup |
+| UsrButtonList | 1 | btnButtonList |
+| UsrDateRangePicker3 | 1 | drpPeriod |
+| DataGridView | 1 | dgv_Dates |
+| ToolTip | 1 | toolTip1 |
+| SplitContainer | 1 | splitContainer1 |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 440 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_ADM_EXCEL_COLUMNS | 1 | dbmeta_dbo_SCM_ADM_EXCEL_COLUMNS.csv |
+| dbo.SCM_ADM_LOOKUP_MASTER_DETAIL | 49 | dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv |
+| dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H | 124 | dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL_H.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 131 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_GroupMenuAuth | 3 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+
+## 9. 주석/비활성 처리된 호출 (1건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 527 | DM.Get_Division | commented:NOT_IN_FOXQUERY |
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0126 | Daily Capa | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | No Work | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | Preparation Rate | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | Ramp-up(From/To) | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | Ramp-up(Interval) | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 | 23/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | SOP/EOP | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | Utilization Rate | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 | 13/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0126 | Yield(Elec.) | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: No Work, Daily Capa, SOP/EOP, Ramp-up(From/To), Ramp-up(Interval), Preparation Rate, Utilization Rate, Yield(Elec.), ?_spdSheets[i], No Work Popup
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@InitSpread:661, SetSheetHeaderColumn@InitSpread:674, SetSheetHeaderColumn@InitSpread:698, SetSheetHeaderColumn@SetSpreadInit:728
+- 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): AddGridViewColumns
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| SetVisibleSheetColumns |  | 764 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ if(division.IndexOf("EE_UC") >= 0) |
+| SetVisibleSheetColumns |  | 765 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ if(division.IndexOf("EE_UC") >= 0) |
+| SetVisibleSheetColumns |  | 766 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ if(division.IndexOf("EE_UC") >= 0) |
+| SetVisibleSheetColumns |  | 767 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ if(division.IndexOf("EE_UC") >= 0) |
+| SetVisibleSheetColumns |  | 772 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ if(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 773 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ if(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 774 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ if(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 775 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ if(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 779 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ else!(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 780 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ else!(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 781 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ else!(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 782 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | if(_sActiveSheetName == "Daily Capa") ⟫ else!(division.IndexOf("EE_UC") >= 0) ⟫ else!(division.IndexOf("EE") >= 0) |
+| SetVisibleSheetColumns |  | 793 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ if(bucketType == "W") |
+| SetVisibleSheetColumns |  | 794 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ if(bucketType == "W") |
+| SetVisibleSheetColumns |  | 795 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ if(bucketType == "W") |
+| SetVisibleSheetColumns |  | 796 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ if(bucketType == "W") |
+| SetVisibleSheetColumns |  | 797 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ if(bucketType == "W") |
+| SetVisibleSheetColumns |  | 802 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ else!(bucketType == "W") |
+| SetVisibleSheetColumns |  | 803 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ else!(bucketType == "W") |
+| SetVisibleSheetColumns |  | 804 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ else!(bucketType == "W") |
+| SetVisibleSheetColumns |  | 805 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ else!(bucketType == "W") |
+| SetVisibleSheetColumns |  | 806 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtNoWork)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtDailyCapa)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtSopEop)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampup)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtRampupItvl)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtPrepRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtUtilRt)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtYield)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} \|\| {?GetSheetInfo(spdMain.Name, _spdSheets[i])} |  | else!(_sActiveSheetName == "Daily Capa") ⟫ if(_sActiveSheetName == "No Work") ⟫ else!(bucketType == "W") |
+| InitializeComponent |  | 677 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 678 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 679 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 680 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitSpread |  | 192 | 하드코딩 | AddTextColumn | Seq | SEQ |  |
+| InitSpread |  | 193 | 하드코딩 | AddTextColumn | Day Of Week | DAY_OF_WEEK |  |
+| InitSpread |  | 194 | 하드코딩 | AddTextColumn | Off Time(Day) | OFF_TIME |  |
+| InitSpread |  | 195 | 하드코딩 | AddTextColumn | Type | NO_WORK_TYPE |  |
+| InitSpread |  | 196 | 하드코딩 | AddTextColumn | Desc | DESC |  |
+| InitializeComponent |  | 443 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 444 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 445 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 446 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Daily Capa | META+코드연결 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 |
+| No Work | META+코드연결 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 |
+| No Work Popup | 코드 하드코딩 전용(메타 없음) | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Preparation Rate | META+코드연결 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Ramp-up(From/To) | META+코드연결 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 |
+| Ramp-up(Interval) | META+코드연결 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 |
+| SOP/EOP | META+코드연결 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Utilization Rate | META+코드연결 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Yield(Elec.) | META+코드연결 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (23 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","GetSearchInfo","324","ctor","fox","SCP.SCP0126_GET_CAPA_SEARCH_INFO","SCP.SCP0126_GET_CAPA_SEARCH_INFO","MATCH","SP SCP0126_GET_CAPA_SEARCH_INFO","EXEC:SCP0126_GET_CAPA_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","GetPlanGroupByUserID","358","ctor","fox","SCP.SCP0121_GET_SEARCH_INFO","SCP.SCP0121_GET_SEARCH_INFO","MATCH","SP SCP0121_GET_SEARCH_INFO","EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_DAILY_CAPA","SCP.SCP0126_GET_DAILY_CAPA","MATCH","SP SCP0126_GET_DAILY_CAPA","EXEC:SCP0126_GET_DAILY_CAPA, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:PLAN_GR_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, SELECT:SCP_OPMZ_DDLY_CAPA, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_NO_WORK_WEEK","SCP.SCP0126_GET_NO_WORK_WEEK","MATCH","SP SCP0126_GET_NO_WORK_WEEK","EXEC:SCP0126_GET_NO_WORK_WEEK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_NO_WORK","SCP.SCP0126_GET_NO_WORK","MATCH","SP SCP0126_GET_NO_WORK","EXEC:SCP0126_GET_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_SOP_EOP","SCP.SCP0126_GET_SOP_EOP","MATCH","SP SCP0126_GET_SOP_EOP","EXEC:SCP0126_GET_SOP_EOP, SELECT:SCP_OPMZ_SOP_EOP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_RAMP_UP","SCP.SCP0126_GET_RAMP_UP","MATCH","SP SCP0126_GET_RAMP_UP","EXEC:SCP0126_GET_RAMP_UP, SELECT:SCP_OPMZ_RAMP_UP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_RAMP_UP_ITVL","SCP.SCP0126_GET_RAMP_UP_ITVL","MATCH","SP SCP0126_GET_RAMP_UP_ITVL","EXEC:SCP0126_GET_RAMP_UP_ITVL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_PREP_RT","SCP.SCP0126_GET_PREP_RT","MATCH","SP SCP0126_GET_PREP_RT","EXEC:SCP0126_GET_PREP_RT, SELECT:SCP_OPMZ_PREP_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_UTIL_RT","SCP.SCP0126_GET_UTIL_RT","MATCH","SP SCP0126_GET_UTIL_RT","EXEC:SCP0126_GET_UTIL_RT, SELECT:SCP_OPMZ_UTIL_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","FindData_Main","1257","ctor","fox","SCP.SCP0126_GET_YLD_ELEC","SCP.SCP0126_GET_YLD_ELEC","MATCH","SP SCP0126_GET_YLD_ELEC","EXEC:SCP0126_GET_YLD_ELEC, SELECT:SCP_OPMZ_YLD_ELEC, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP, SELECT:SCP_OPMZ_PLAN_GR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_NoWork","1550","ctor","fox","SCP.SCP0126_SAVE_NO_WORK","SCP.SCP0126_SAVE_NO_WORK","MATCH","SP SCP0126_SAVE_NO_WORK","EXEC:SCP0126_SAVE_NO_WORK, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCP_OPMZ_NO_WORK, UPDATE:SCP_OPMZ_NO_WORK, DELETE:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_NoWork_Week","1736","ctor","fox","SCP.SCP0126_SAVE_NO_WORK_WEEK","SCP.SCP0126_SAVE_NO_WORK_WEEK","MATCH","SP SCP0126_SAVE_NO_WORK_WEEK","EXEC:SCP0126_SAVE_NO_WORK_WEEK, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCM_SYS_CALENDAR_M, DELETE:SCP_OPMZ_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_DailyCapa","2041","ctor","fox","SCP.SCP0126_SAVE_DAILY_CAPA","SCP.SCP0126_SAVE_DAILY_CAPA","MATCH","SP SCP0126_SAVE_DAILY_CAPA","EXEC:SCP0126_SAVE_DAILY_CAPA, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_DDLY_CAPA, INSERT:SCP_OPMZ_DDLY_CAPA, UPDATE:SCP_OPMZ_DDLY_CAPA, DELETE:SCP_OPMZ_DDLY_CAPA, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_SopEop","2263","ctor","fox","SCP.SCP0126_SAVE_SOP_EOP","SCP.SCP0126_SAVE_SOP_EOP","MATCH","SP SCP0126_SAVE_SOP_EOP","EXEC:SCP0126_SAVE_SOP_EOP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_SOP_EOP, INSERT:SCP_OPMZ_SOP_EOP, UPDATE:SCP_OPMZ_SOP_EOP, DELETE:SCP_OPMZ_SOP_EOP, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_Rampup","2546","ctor","fox","SCP.SCP0126_SAVE_RAMP_UP","SCP.SCP0126_SAVE_RAMP_UP","MATCH","SP SCP0126_SAVE_RAMP_UP","EXEC:SCP0126_SAVE_RAMP_UP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_RAMP_UP, INSERT:SCP_OPMZ_RAMP_UP, UPDATE:SCP_OPMZ_RAMP_UP, DELETE:SCP_OPMZ_RAMP_UP, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_Rampup_Itvl","2827","ctor","fox","SCP.SCP0126_SAVE_RAMP_UP_ITVL","SCP.SCP0126_SAVE_RAMP_UP_ITVL","MATCH","SP SCP0126_SAVE_RAMP_UP_ITVL","EXEC:SCP0126_SAVE_RAMP_UP_ITVL, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, INSERT:SCP_OPMZ_RAMP_UP_ITVL, UPDATE:SCP_OPMZ_RAMP_UP_ITVL, DELETE:SCP_OPMZ_RAMP_UP_ITVL, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_PrepRt","3096","ctor","fox","SCP.SCP0126_SAVE_PREP_RT","SCP.SCP0126_SAVE_PREP_RT","MATCH","SP SCP0126_SAVE_PREP_RT","EXEC:SCP0126_SAVE_PREP_RT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PREP_RT, INSERT:SCP_OPMZ_PREP_RT, UPDATE:SCP_OPMZ_PREP_RT, DELETE:SCP_OPMZ_PREP_RT, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_UtilRt","3352","ctor","fox","SCP.SCP0126_SAVE_UTIL_RT","SCP.SCP0126_SAVE_UTIL_RT","MATCH","SP SCP0126_SAVE_UTIL_RT","EXEC:SCP0126_SAVE_UTIL_RT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_UTIL_RT, INSERT:SCP_OPMZ_UTIL_RT, UPDATE:SCP_OPMZ_UTIL_RT, DELETE:SCP_OPMZ_UTIL_RT, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","Save_YieldElec","3559","ctor","fox","SCP.SCP0126_SAVE_YLD_ELEC","SCP.SCP0126_SAVE_YLD_ELEC","MATCH","SP SCP0126_SAVE_YLD_ELEC","EXEC:SCP0126_SAVE_YLD_ELEC, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_YLD_ELEC, INSERT:SCP_OPMZ_YLD_ELEC, UPDATE:SCP_OPMZ_YLD_ELEC, DELETE:SCP_OPMZ_YLD_ELEC, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","GetSearchInfo","152","ctor","fox","SCP.SCP0126_GET_CAPA_SEARCH_INFO","SCP.SCP0126_GET_CAPA_SEARCH_INFO","MATCH","SP SCP0126_GET_CAPA_SEARCH_INFO","EXEC:SCP0126_GET_CAPA_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","SaveData","411","ctor","fox","SCP.SCP0126_SAVE_NO_WORK_BATCH","SCP.SCP0126_SAVE_NO_WORK_BATCH","MATCH","SP SCP0126_SAVE_NO_WORK_BATCH","EXEC:SCP0126_SAVE_NO_WORK_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH, CREATE:#DATERANGE, CREATE:#PATTERNWEEK, CREATE:#PATTERNTEMP, CREATE:#PATTERNDATA, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:#PATTERNWEEK, INSERT:#DATERANGE, SELECT:#PATTERNWEEK, INSERT:#PATTERNTEMP, SELECT:#DATERANGE, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, DELETE:SCP_OPMZ_NO_WORK, REF:STRING_SPLIT, INSERT:SCP_OPMZ_NO_WORK, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#DIVISION_INFO, SELECT:#PATTERNTEMP, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","GetDivision","526","ctor","fox","SCM.SCM0001_GET_DIVISION","SCM.SCM0001_GET_DIVISION","MATCH","SP SCM0001_GET_DIVISION","EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION","",""
+```
+
+### FILE flow.csv (42 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_DAILY_CAPA","MATCH","SP SCP0126_GET_DAILY_CAPA","EXEC:SCP0126_GET_DAILY_CAPA, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:PLAN_GR_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, SELECT:SCP_OPMZ_DDLY_CAPA, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_NO_WORK_WEEK","MATCH","SP SCP0126_GET_NO_WORK_WEEK","EXEC:SCP0126_GET_NO_WORK_WEEK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_NO_WORK","MATCH","SP SCP0126_GET_NO_WORK","EXEC:SCP0126_GET_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_SOP_EOP","MATCH","SP SCP0126_GET_SOP_EOP","EXEC:SCP0126_GET_SOP_EOP, SELECT:SCP_OPMZ_SOP_EOP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_RAMP_UP","MATCH","SP SCP0126_GET_RAMP_UP","EXEC:SCP0126_GET_RAMP_UP, SELECT:SCP_OPMZ_RAMP_UP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_RAMP_UP_ITVL","MATCH","SP SCP0126_GET_RAMP_UP_ITVL","EXEC:SCP0126_GET_RAMP_UP_ITVL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_PREP_RT","MATCH","SP SCP0126_GET_PREP_RT","EXEC:SCP0126_GET_PREP_RT, SELECT:SCP_OPMZ_PREP_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_UTIL_RT","MATCH","SP SCP0126_GET_UTIL_RT","EXEC:SCP0126_GET_UTIL_RT, SELECT:SCP_OPMZ_UTIL_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","event","btnBatchSave.Click","BtnBatchSave_Click > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_YLD_ELEC","MATCH","SP SCP0126_GET_YLD_ELEC","EXEC:SCP0126_GET_YLD_ELEC, SELECT:SCP_OPMZ_YLD_ELEC, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_DAILY_CAPA","MATCH","SP SCP0126_GET_DAILY_CAPA","EXEC:SCP0126_GET_DAILY_CAPA, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:PLAN_GR_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, SELECT:SCP_OPMZ_DDLY_CAPA, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_NO_WORK_WEEK","MATCH","SP SCP0126_GET_NO_WORK_WEEK","EXEC:SCP0126_GET_NO_WORK_WEEK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_NO_WORK","MATCH","SP SCP0126_GET_NO_WORK","EXEC:SCP0126_GET_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_SOP_EOP","MATCH","SP SCP0126_GET_SOP_EOP","EXEC:SCP0126_GET_SOP_EOP, SELECT:SCP_OPMZ_SOP_EOP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_RAMP_UP","MATCH","SP SCP0126_GET_RAMP_UP","EXEC:SCP0126_GET_RAMP_UP, SELECT:SCP_OPMZ_RAMP_UP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_RAMP_UP_ITVL","MATCH","SP SCP0126_GET_RAMP_UP_ITVL","EXEC:SCP0126_GET_RAMP_UP_ITVL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_PREP_RT","MATCH","SP SCP0126_GET_PREP_RT","EXEC:SCP0126_GET_PREP_RT, SELECT:SCP_OPMZ_PREP_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_UTIL_RT","MATCH","SP SCP0126_GET_UTIL_RT","EXEC:SCP0126_GET_UTIL_RT, SELECT:SCP_OPMZ_UTIL_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","FindButton","FindButton > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_YLD_ELEC","MATCH","SP SCP0126_GET_YLD_ELEC","EXEC:SCP0126_GET_YLD_ELEC, SELECT:SCP_OPMZ_YLD_ELEC, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec","Save_YieldElec","3559","SCP.SCP0126_SAVE_YLD_ELEC","MATCH","SP SCP0126_SAVE_YLD_ELEC","EXEC:SCP0126_SAVE_YLD_ELEC, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_YLD_ELEC, INSERT:SCP_OPMZ_YLD_ELEC, UPDATE:SCP_OPMZ_YLD_ELEC, DELETE:SCP_OPMZ_YLD_ELEC, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_DAILY_CAPA","MATCH","SP SCP0126_GET_DAILY_CAPA","EXEC:SCP0126_GET_DAILY_CAPA, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:PLAN_GR_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, SELECT:SCP_OPMZ_DDLY_CAPA, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_NO_WORK_WEEK","MATCH","SP SCP0126_GET_NO_WORK_WEEK","EXEC:SCP0126_GET_NO_WORK_WEEK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_NO_WORK","MATCH","SP SCP0126_GET_NO_WORK","EXEC:SCP0126_GET_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_SOP_EOP","MATCH","SP SCP0126_GET_SOP_EOP","EXEC:SCP0126_GET_SOP_EOP, SELECT:SCP_OPMZ_SOP_EOP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_RAMP_UP","MATCH","SP SCP0126_GET_RAMP_UP","EXEC:SCP0126_GET_RAMP_UP, SELECT:SCP_OPMZ_RAMP_UP, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_RAMP_UP_ITVL","MATCH","SP SCP0126_GET_RAMP_UP_ITVL","EXEC:SCP0126_GET_RAMP_UP_ITVL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_PREP_RT","MATCH","SP SCP0126_GET_PREP_RT","EXEC:SCP0126_GET_PREP_RT, SELECT:SCP_OPMZ_PREP_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_UTIL_RT","MATCH","SP SCP0126_GET_UTIL_RT","EXEC:SCP0126_GET_UTIL_RT, SELECT:SCP_OPMZ_UTIL_RT, SELECT:PLAN_GROUP_LINE, SELECT:LINE_MASTER, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_YieldElec > FindData_Main","FindData_Main","1257","SCP.SCP0126_GET_YLD_ELEC","MATCH","SP SCP0126_GET_YLD_ELEC","EXEC:SCP0126_GET_YLD_ELEC, SELECT:SCP_OPMZ_YLD_ELEC, SELECT:PLAN_GROUP_LINE, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_SOP_EOP, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_UtilRt","Save_UtilRt","3352","SCP.SCP0126_SAVE_UTIL_RT","MATCH","SP SCP0126_SAVE_UTIL_RT","EXEC:SCP0126_SAVE_UTIL_RT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_UTIL_RT, INSERT:SCP_OPMZ_UTIL_RT, UPDATE:SCP_OPMZ_UTIL_RT, DELETE:SCP_OPMZ_UTIL_RT, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_PrepRt","Save_PrepRt","3096","SCP.SCP0126_SAVE_PREP_RT","MATCH","SP SCP0126_SAVE_PREP_RT","EXEC:SCP0126_SAVE_PREP_RT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PREP_RT, INSERT:SCP_OPMZ_PREP_RT, UPDATE:SCP_OPMZ_PREP_RT, DELETE:SCP_OPMZ_PREP_RT, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_Rampup_Itvl","Save_Rampup_Itvl","2827","SCP.SCP0126_SAVE_RAMP_UP_ITVL","MATCH","SP SCP0126_SAVE_RAMP_UP_ITVL","EXEC:SCP0126_SAVE_RAMP_UP_ITVL, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_RAMP_UP_ITVL, INSERT:SCP_OPMZ_RAMP_UP_ITVL, UPDATE:SCP_OPMZ_RAMP_UP_ITVL, DELETE:SCP_OPMZ_RAMP_UP_ITVL, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_Rampup","Save_Rampup","2546","SCP.SCP0126_SAVE_RAMP_UP","MATCH","SP SCP0126_SAVE_RAMP_UP","EXEC:SCP0126_SAVE_RAMP_UP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_RAMP_UP, INSERT:SCP_OPMZ_RAMP_UP, UPDATE:SCP_OPMZ_RAMP_UP, DELETE:SCP_OPMZ_RAMP_UP, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_SopEop","Save_SopEop","2263","SCP.SCP0126_SAVE_SOP_EOP","MATCH","SP SCP0126_SAVE_SOP_EOP","EXEC:SCP0126_SAVE_SOP_EOP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_SOP_EOP, INSERT:SCP_OPMZ_SOP_EOP, UPDATE:SCP_OPMZ_SOP_EOP, DELETE:SCP_OPMZ_SOP_EOP, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_NoWork","Save_NoWork","1550","SCP.SCP0126_SAVE_NO_WORK","MATCH","SP SCP0126_SAVE_NO_WORK","EXEC:SCP0126_SAVE_NO_WORK, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCP_OPMZ_NO_WORK, UPDATE:SCP_OPMZ_NO_WORK, DELETE:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_NoWork_Week","Save_NoWork_Week","1736","SCP.SCP0126_SAVE_NO_WORK_WEEK","MATCH","SP SCP0126_SAVE_NO_WORK_WEEK","EXEC:SCP0126_SAVE_NO_WORK_WEEK, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCM_SYS_CALENDAR_M, DELETE:SCP_OPMZ_NO_WORK, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","button","SaveButton","SaveButton > Save_DailyCapa","Save_DailyCapa","2041","SCP.SCP0126_SAVE_DAILY_CAPA","MATCH","SP SCP0126_SAVE_DAILY_CAPA","EXEC:SCP0126_SAVE_DAILY_CAPA, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_DDLY_CAPA, INSERT:SCP_OPMZ_DDLY_CAPA, UPDATE:SCP_OPMZ_DDLY_CAPA, DELETE:SCP_OPMZ_DDLY_CAPA, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","unreached","(진입점 미연결)","GetSearchInfo","GetSearchInfo","324","SCP.SCP0126_GET_CAPA_SEARCH_INFO","MATCH","SP SCP0126_GET_CAPA_SEARCH_INFO","EXEC:SCP0126_GET_CAPA_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","unreached","(진입점 미연결)","GetPlanGroupByUserID","GetPlanGroupByUserID","358","SCP.SCP0121_GET_SEARCH_INFO","MATCH","SP SCP0121_GET_SEARCH_INFO","EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData","SaveData","411","SCP.SCP0126_SAVE_NO_WORK_BATCH","MATCH","SP SCP0126_SAVE_NO_WORK_BATCH","EXEC:SCP0126_SAVE_NO_WORK_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH, CREATE:#DATERANGE, CREATE:#PATTERNWEEK, CREATE:#PATTERNTEMP, CREATE:#PATTERNDATA, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:#PATTERNWEEK, INSERT:#DATERANGE, SELECT:#PATTERNWEEK, INSERT:#PATTERNTEMP, SELECT:#DATERANGE, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, DELETE:SCP_OPMZ_NO_WORK, REF:STRING_SPLIT, INSERT:SCP_OPMZ_NO_WORK, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#DIVISION_INFO, SELECT:#PATTERNTEMP, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","event","this.Load","Form_Load > InitControls > GetDivision","GetDivision","526","SCM.SCM0001_GET_DIVISION","MATCH","SP SCM0001_GET_DIVISION","EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","button","SaveButton","SaveButton > SaveData","SaveData","411","SCP.SCP0126_SAVE_NO_WORK_BATCH","MATCH","SP SCP0126_SAVE_NO_WORK_BATCH","EXEC:SCP0126_SAVE_NO_WORK_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH, CREATE:#DATERANGE, CREATE:#PATTERNWEEK, CREATE:#PATTERNTEMP, CREATE:#PATTERNDATA, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:#PATTERNWEEK, INSERT:#DATERANGE, SELECT:#PATTERNWEEK, INSERT:#PATTERNTEMP, SELECT:#DATERANGE, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, DELETE:SCP_OPMZ_NO_WORK, REF:STRING_SPLIT, INSERT:SCP_OPMZ_NO_WORK, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#DIVISION_INFO, SELECT:#PATTERNTEMP, SELECT:SCP_OPMZ_NO_WORK, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","unreached","(진입점 미연결)","GetSearchInfo","GetSearchInfo","152","SCP.SCP0126_GET_CAPA_SEARCH_INFO","MATCH","SP SCP0126_GET_CAPA_SEARCH_INFO","EXEC:SCP0126_GET_CAPA_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN"
+```
+
+### FILE events.csv (42 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA",".ctor","193","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","734","cboDivision","SelectedIndexChanged","ClbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","735","cboPlanGroup","SelectedIndexChanged","CboPlanGroup_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","736","clbPlant","SelectedIndexChanged","ClbPlant_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","737","cboBucketType","SelectedIndexChanged","cboBucketType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","738","btnExcelUpload","Click","BtnExcelUpload_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","739","btnExcelForm","Click","BtnExcelForm_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","740","btnBatchSave","Click","BtnBatchSave_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","742","this.spdMain","CellClick","SpdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","743","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","744","this.spdMain","ActiveSheetChanged","SpdMain_ActiveSheetChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","745","this.spdMain","ActiveSheetChanging","SpdMain_ActiveSheetChanging","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","746","this.spdMain","ClipboardPasted","SpdMain_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","747","this.spdMain","ComboSelChange","SpdMain_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.cs","SCP0126_CAPA","InitEvent","751","_defaultDataModel","Changed","_defaultDataModel_Changed","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","237","this.clbDivision","SelectedIndexChanged","clbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","339","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup",".ctor","95","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","InitEvent","181","this.spdMain","CellClick","SpdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","InitEvent","182","this","FormClosing","SCP0126_NoWork_BatchPopup_FormClosing","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.cs","SCP0126_NoWork_BatchPopup","InitEvent","183","this.clbScmSite","SelectedIndexChanged","ClbScmSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","frmDatePicker_Load","113","dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","frmDatePicker_Load","131","cmb_Months","SelectedIndexChanged","cmb_Months_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","frmDatePicker_Load","135","dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","frmDatePicker_Load","137","cmb_Months","SelectedIndexChanged","cmb_Months_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","dgv_Dates_SelectionChanged","661","dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","dgv_Dates_SelectionChanged","665","dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","dgv_Dates_SelectionChanged","689","dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.cs","SCP0126_SingleDatePopup","dgv_Dates_SelectionChanged","693","dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","140","this.dgv_Dates","CellEnter","dgvDates_CellEnter","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","141","this.dgv_Dates","SelectionChanged","dgv_Dates_SelectionChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","142","this.dgv_Dates","MouseDoubleClick","dgv_Dates_MouseDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","204","this.btn_NextMonth","Click","btn_NextMonth_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","217","this.btn_PrevMonth","Click","btn_PrevMonth_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","232","this.cmb_Months","SelectedIndexChanged","cmb_Months_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","246","this.cmb_Years","SelectedIndexChanged","cmb_Years_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","288","this.btnCancel","Click","btnCancel_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","307","this.splitContainer1.Panel2","Paint","splitContainer1_Panel2_Paint","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","323","this.btnOK","Click","btnOK_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","356","this.btnExit","Click","exitButton_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","383","this","Load","frmDatePicker_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","InitializeComponent","384","this","Paint","frmDatePicker_Paint","+="
+```
+
+### FILE controls.csv (71 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","btnBatchSave","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","btnExcelForm","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","btnExcelUpload","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","txtModel","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","txtNickName","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","mrpPeriod","GSCM.Windows.Forms.Controls.UsrMonthRangePicker","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","cboPlanGroup","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","Division","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","lciNickName","DevExpress.XtraLayout.LayoutControlItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","lciModel","DevExpress.XtraLayout.LayoutControlItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","lciExcelUpload","DevExpress.XtraLayout.LayoutControlItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","lciExcelForm","DevExpress.XtraLayout.LayoutControlItem","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","lciBatchSave","DevExpress.XtraLayout.LayoutControlItem","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","spdMain","FarPoint.Win.Spread.FpSpread","this","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","cboBucketType","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","62"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","lciBucketType","DevExpress.XtraLayout.LayoutControlItem","","63"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","txtWeek","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","clbDivision","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","clbScmSite","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","btnButtonList","GSCM.Windows.Forms.Controls.UsrButtonList","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","lciDivision","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","lciWeek","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","lciLine","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","lciScmSite","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","spdMain","FarPoint.Win.Spread.FpSpread","this","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","drpPeriod","GSCM.Windows.Forms.Controls.UsrDateRangePicker3","usrLayoutControl2","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","pnBack","System.Windows.Forms.Panel","splitContainer1.Panel1","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","dgv_Dates","System.Windows.Forms.DataGridView","pnBack","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","panel5","System.Windows.Forms.Panel","pnBack","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","pn_Controls","System.Windows.Forms.Panel","pnBack","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","label2","System.Windows.Forms.Label","pn_Controls","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","label1","System.Windows.Forms.Label","pn_Controls","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","btn_NextMonth","System.Windows.Forms.Button","pn_Controls","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","btn_PrevMonth","System.Windows.Forms.Button","pn_Controls","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","cmb_Months","System.Windows.Forms.ComboBox","pn_Controls","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","cmb_Years","System.Windows.Forms.ComboBox","pn_Controls","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","panel2","System.Windows.Forms.Panel","pnBack","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","pn_Header","System.Windows.Forms.Panel","pnBack","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","lblCaption","System.Windows.Forms.Label","pn_Header","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","toolTip1","System.Windows.Forms.ToolTip","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","btnCancel","System.Windows.Forms.Button","panel1","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","splitContainer1","System.Windows.Forms.SplitContainer","bg","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","btnOK","System.Windows.Forms.Button","panel1","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","panel1","System.Windows.Forms.Panel","bg","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","panel4","System.Windows.Forms.Panel","bg","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","btnExit","System.Windows.Forms.Button","panel4","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_SingleDatePopup.designer.cs","SCP0126_SingleDatePopup","bg","System.Windows.Forms.Panel","this","59"
+```
+
+### FILE props.csv (145 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","94","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","98","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","107","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","112","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","115","usrConditionPanel1","Size","new System.Drawing.Size(1093, 69)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","117","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","133","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","137","usrLayoutControl2","Size","new System.Drawing.Size(1093, 69)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","139","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","170","btnBatchSave","Size","new System.Drawing.Size(96, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","173","btnBatchSave","Text","""Batch Save"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","206","btnExcelForm","Size","new System.Drawing.Size(96, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","209","btnExcelForm","Text","""Excel Form"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","242","btnExcelUpload","Size","new System.Drawing.Size(96, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","245","btnExcelUpload","Text","""Excel upload"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","278","txtModel","Size","new System.Drawing.Size(159, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","311","txtNickName","Size","new System.Drawing.Size(136, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","350","mrpPeriod","Size","new System.Drawing.Size(136, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","389","clbLine","Size","new System.Drawing.Size(169, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","432","clbPlant","Size","new System.Drawing.Size(164, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","447","cboPlanGroup","Size","new System.Drawing.Size(132, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","480","cboDivision","Size","new System.Drawing.Size(152, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","504","layoutControlGroup2","Size","new System.Drawing.Size(1130, 69)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","512","emptySpaceItem1","Size","new System.Drawing.Size(361, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","517","layoutControlItem9","Control","this.cboPlanGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","522","layoutControlItem9","Size","new System.Drawing.Size(200, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","524","layoutControlItem9","Text","""Plan Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","531","Division","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","535","Division","Size","new System.Drawing.Size(200, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","544","layoutControlItem3","Control","this.clbPlant"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","549","layoutControlItem3","Size","new System.Drawing.Size(200, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","551","layoutControlItem3","Text","""Plant"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","558","layoutControlItem1","Control","this.clbLine"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","563","layoutControlItem1","Size","new System.Drawing.Size(200, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","565","layoutControlItem1","Text","""Line"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","572","layoutControlItem2","Control","this.mrpPeriod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","577","layoutControlItem2","Size","new System.Drawing.Size(200, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","579","layoutControlItem2","Text","""Period"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","584","lciNickName","Control","this.txtNickName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","589","lciNickName","Size","new System.Drawing.Size(200, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","591","lciNickName","Text","""Nick Name"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","596","lciModel","Control","this.txtModel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","601","lciModel","Size","new System.Drawing.Size(200, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","603","lciModel","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","610","lciExcelUpload","Control","this.btnExcelUpload"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","615","lciExcelUpload","Size","new System.Drawing.Size(100, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","622","lciExcelForm","Control","this.btnExcelForm"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","627","lciExcelForm","Size","new System.Drawing.Size(100, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","634","lciBatchSave","Control","this.btnBatchSave"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","639","lciBatchSave","Size","new System.Drawing.Size(100, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","649","emptySpaceItem2","Size","new System.Drawing.Size(10, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","655","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","660","spdMain","Size","new System.Drawing.Size(1093, 505)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","733","cboBucketType","Size","new System.Drawing.Size(85, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","739","lciBucketType","Control","this.cboBucketType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","744","lciBucketType","Size","new System.Drawing.Size(200, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","746","lciBucketType","Text","""Bucket"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_CAPA.Designer.cs","SCP0126_CAPA","InitializeComponent","760","this","Text","""SCP0126_CAPA"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","79","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","83","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","92","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","97","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","100","usrConditionPanel1","Size","new System.Drawing.Size(1034, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","102","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","113","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","117","usrLayoutControl2","Size","new System.Drawing.Size(1034, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","119","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","155","clbLine","Size","new System.Drawing.Size(148, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","192","txtWeek","Size","new System.Drawing.Size(60, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","230","clbDivision","Size","new System.Drawing.Size(156, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","273","clbScmSite","Size","new System.Drawing.Size(148, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","308","btnButtonList","Size","new System.Drawing.Size(196, 46)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","354","layoutControlGroup2","Size","new System.Drawing.Size(1034, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","359","layoutControlItem1","Control","this.btnButtonList"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","362","layoutControlItem1","Size","new System.Drawing.Size(200, 50)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","368","lciDivision","Control","this.clbDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","371","lciDivision","Size","new System.Drawing.Size(160, 50)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","372","lciDivision","Text","""Division"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","380","lciWeek","Control","this.txtWeek"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","384","lciWeek","Size","new System.Drawing.Size(72, 50)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","385","lciWeek","Text","""Week"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","393","lciLine","Control","this.clbLine"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","397","lciLine","Size","new System.Drawing.Size(160, 50)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","398","lciLine","Text","""Line"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","406","lciScmSite","Control","this.clbScmSite"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","410","lciScmSite","Size","new System.Drawing.Size(160, 50)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0126_CAPA\SCP0126_NoWork_BatchPopup.Designer.cs","SCP0126_NoWork_BatchPopup","InitializeComponent","411","lciScmSite","Text","""Plant"""
+"current","06.UIL\GSCM.SCP.Forms.UIL
+… (truncated, 67341 chars more — 전체는 Fact Pack CSV 참조)

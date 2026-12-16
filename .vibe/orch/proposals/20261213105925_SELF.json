@@ -3,7 +3,7 @@
   "at": "2026-12-13T10:59:25+09:00",
   "ms": 1797127165735,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "요구 원장을 쓰는 도구 n개가 paths.specledger 를 읽지 않음",
   "title": "요구 원장을 쓰는 도구 3개가 paths.specLedger 를 읽지 않음",
   "evidence": "tools/packs/spec/doc-spec/gen/spec_build.py build() 는 out_dir 기본값이 <project>/Doc/spec, spec_project.py:114 는 spec_dir 기본값이 Doc/spec, tools/Harness/generative/g6_spec.js:241 은 <doc>/spec 고정. 맥락 해석기 expectDir 는 paths.specLedger 를 먼저 씀(vibe_ctx.py:484, vibe-ctx.js:244). 이 키를 채운 프로젝트는 쓰는 폴더와 읽는 폴더가 달라짐. spec_build.py, spec_project.py 는 paths.doc 도 읽지 않음",
@@ -20,12 +20,114 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:46:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:46:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:45:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self0646"
+    },
+    {
+      "at": "2026-12-16T06:46:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:49:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:49:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-16 06:48 python -u C:/Users/LG/AppData/Local/Temp/vmo_specledger/run.py. 반영 전 K1(specLedger=ledger/req) spec_build Doc\\spec, spec_project Doc/spec/screens, g6 specDir Doc/spec → 반영 뒤 K1 ledger\\req, ledger/req/screens, ledger/req. K0(키 없음)은 반영 전후 Doc/spec 같음. 자기 시험 spec_build 25/25, spec_proj · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-16T06-46-56_20261213105925SELF_claude_orch.log",
+      "sec": 140,
+      "costUsd": 1.2240676,
+      "files": [
+        "tools/Harness/generative/g6_spec.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_project.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:03:40+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9800, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205180023_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/packs/spec/doc-spec/gen/spec_build.py",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797371179856,
+  "autoFp": "629bd04a12",
+  "applyStartMs": 1797371216446,
+  "aiEndMs": 1797371356384,
+  "verifyJudge": {
+    "at": "2026-12-16T06:49:19+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0646",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797371359874,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/vmo_specledger/run.py: paths.specLedger='ledger/req' 프로젝트(K1, K1g)에서 인자 없이 실행. spec_build '요구 원장 → ...\\K1\\ledger\\req', spec_project 투영 ledger/req/screens/_projection.json, g6 specDir ledger/req"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전(06:4x 같은 스크립트): 세 도구 모두 Doc/spec(spec_project Doc/spec/screens, g6 specDir Doc/spec) → 반영 뒤: ledger/req(spec_project ledger/req/screens, g6 specDir ledger/req)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "키 없는 프로젝트(K0, K0g) 반영 전 Doc/spec → 반영 뒤 Doc/spec, spec_project Doc/spec/screens, g6 specDir Doc/spec. 바뀐 것 없음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "spec_build.py --selftest '결과 25/25 통과', spec_project.py --selftest '결과 11/11 통과', g6_spec.js --selftest 'ALL PASS 11'. 구문: py_compile pyc_ok, node --check node_ok(06:48:49)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_build.py",
+      "tools/packs/spec/doc-spec/gen/spec_project.py",
+      "tools/Harness/generative/g6_spec.js"
+    ],
+    "verify_result": "2026-12-16 06:48 python -u C:/Users/LG/AppData/Local/Temp/vmo_specledger/run.py. 반영 전 K1(specLedger=ledger/req) spec_build Doc\\spec, spec_project Doc/spec/screens, g6 specDir Doc/spec → 반영 뒤 K1 ledger\\req, ledger/req/screens, ledger/req. K0(키 없음)은 반영 전후 Doc/spec 같음. 자기 시험 spec_build 25/25, spec_project 11/11, g6 ALL PASS 11. py_compile, node --check 통과(06:48:49). 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "resolved_by": null,
+    "followups": [],
+    "note": "spec_build.py 에 ledger_dir_of(project) 추가. vibe/project.json, 없으면 project.json 을 읽어 paths.specLedger, 없으면 <doc>/spec(layout 없음·legacy-in-repo 는 Doc, vibe_ctx.py:391 spec_ledger_dir_of 와 같은 식) 반환. build() 기본 out_dir, spec_project.project() 기본 spec_dir 이 이 값을 씀. g6_spec.js run() 은 project.paths.specLedger 가 있으면 specRel 로 쓰고 절대 경로면 그대로 씀. --out, --spec 인자는 종전대로 우선. 앞선 반영 20261213111203_SELF(같은 값 중복)는 다른 내용이라 겹치지 않음(spec_build.py 자기 시험 5, 6 통과). 시험 프로젝트 폴더 %TEMP%/vmo_specledger 남음"
+  },
+  "snap": "prop_20261213105925_SELF",
+  "earlyClosed": "2026-12-16T06:49:19+09:00"
 }

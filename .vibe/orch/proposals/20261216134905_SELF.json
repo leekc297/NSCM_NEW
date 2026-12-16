@@ -1,0 +1,172 @@
+{
+  "id": "20261216134905_SELF",
+  "at": "2026-12-16T13:49:05+09:00",
+  "ms": 1797396545371,
+  "source": "self",
+  "status": "superseded",
+  "sig": "gen_patches.py 가 수동 절 파일의 수동 행을 수동 절로 적고 index.csv n행을 맞춤 rn rn",
+  "title": "gen_patches.py 가 수동 절 파일의 '수동' 행을 '수동 절'로 적고 저장소 index.csv 14행을 맞춤(v1 기대값을 refs.csv 행 수와 무관한 형태로 고침)",
+  "evidence": "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:6 '수동 절은 index.csv 판정에 넣지 않음'. gen_patches.py:614 load_manual() 이 index 를 다 채운 뒤 불리고 결과가 index 에 반영되지 않음. 2026-12-16 Grep 결과 저장소 index.csv 1569행, '수동 절' 0행. refs.csv 1613행. 앞 반영(20261216090916_SELF, 13:43)에서 같은 편집으로 v2, v3 통과. v1 은 --out 생성 결과(refs 1613행 기준) 20행인데 기대값을 저장소 index.csv(1569행 기준) 14행으로 잡아 실패함. 원래 안 20261213195723_SELF 를 고친 사슬의 2번째 안임 (반영 실패한 20261216090916_SELF 를 고친 안 · 원인 안의 verify v1 기대값이 틀림. 기대값 14는 저장소 Doc/vm_multi_project/p9/patches/index.csv(1569행, 2026-12-16 Grep 1570줄)에서 센 값임. v1 명령 gen_patches.py --out 은 지금 refs.csv(gen_patches.py:34 REFS = rcsv('refs.csv'), 2026-12-16 Grep 1614줄 = 1613행)로 다시 생성하므로 수동 절 파일의 '수동' 행이 20행으로 나옴(반영 결과 verify_items n1 note, 13:43). 반영 세션은 편집 뒤 실행에서 이 차이를 알고 기대값을 20으로 바로잡았으나 VMO 가 인정하지 않고 v1 실패로 판정해 편집 2개 파일을 되돌림(history 13:44:32). v2(저장소 index.csv '수동 절' 0 → 14, 바뀐 줄 14)와 v3(diff 3개 MD5 같음)는 통과했고 반영 전 게이트(13:40:52)에서 시험 339/339개 파일이 통과함. 지금 저장소 index.csv '수동 절'은 0행이며 되돌림이 확인됨.)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "gen_patches.py: main() 에서 load_manual() 결과(수동 절 파일 rel 목록)를 index 정렬 전에 반영함. 그 파일들의 index 행 중 처리가 '수동'이면 처리를 '수동 절', diff 파일을 '<묶음>.diff'로 바꾸고 사유 앞에 'manual/<묶음>/<파일>.diff 수동 절 / 종전: '을 붙임. by_act 집계도 '수동 절'로 셈. '그대로', '변경' 행은 바꾸지 않음. 머리 주석 6줄을 '수동 절 파일의 수동 행은 수동 절로 표시'로 고침. 선택 인자 --out <폴더> 를 더해 그 폴더에 diff, index.csv, virtual_miss.txt 를 씀. 인자가 없으면 종전처럼 patches/ 와 _gen/ 에 씀. 저장소 index.csv 는 생성기를 저장소 OUT 으로 다시 돌리지 않음. 1569행 그대로 두고 refs 742, 746, 1320, 1321, 1491, 1495, 1496, 1507, 1509, 1510, 1520, 1521, 1529, 1530 의 14행만 같은 규칙으로 처리, diff 파일, 사유 칸을 고침",
+  "verify": "1) python Doc/vm_multi_project/p9/patches/_gen/gen_patches.py --out %TEMP%/vmo_p9out 를 실행한 뒤 %TEMP%/vmo_p9out/index.csv 에서 manual/*/*.diff 수동 절 파일에 든 행을 셈. 처리 '수동'으로 남은 행: 반영 전 미측정(--out 인자 없음) → 반영 뒤 기대 0. 처리 '수동 절' 행 수 = 출력 by_act 의 '수동 절' 값과 같아야 함(2026-12-16 13:43 refs.csv 1613행 기준 20). 이 절대값은 refs.csv 행 수에 따라 바뀌므로 판정은 '수동 남은 행 0'과 '두 값 같음'으로 함. 2) 저장소 index.csv 처리 '수동 절' 행: 반영 전 0(2026-12-16 Grep) → 반영 뒤 14(refs 742, 746, 1320, 1321, 1491, 1495, 1496, 1507, 1509, 1510, 1520, 1521, 1529, 1530). '수동' 행: 반영 전 115 → 반영 뒤 101. 반영 전 사본과 diff 하면 바뀐 줄 14줄만 있고 전체 행 수 1569 는 그대로임. 3) 저장소 harness.diff, vibemanager.diff, docs.diff, _gen/virtual_miss.txt 의 MD5 가 반영 전과 같음. 세 diff 에는 다른 작업의 미커밋 변경이 있어 git diff --stat 대신 MD5 로 확인함",
+  "rollback": "gen_patches.py 와 index.csv 를 반영 전 백업(.bak)으로 되돌림. %TEMP%/vmo_p9out 폴더 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T15:52:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T15:58:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10030, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/user_manual.py), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261216_self1552"
+    },
+    {
+      "at": "2026-12-16T15:58:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:58:40+09:00",
+      "by": "VMO",
+      "what": "AI 호출을 시작하지 못함(PC 메모리 부족(커밋 86.6%(기준 85%), 측정 2026-12-16 15:57:05)). 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T16:00:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:01:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:58:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1600"
+    },
+    {
+      "at": "2026-12-16T16:01:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 16:03:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T16:03:27+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 16:0x. python -m py_compile gen_patches.py = compile-ok. v1: gen_patches.py --out %TEMP%/vmo_p9out exit 0, 출력 '수동 절' 60, 수동 절 파일 행 중 '수동' 0 (반영 전 미측정: --out 인자 없음 → 반영 뒤 0). v2: 저장소 index.csv '수동 절' 0 → 12(기대 14), '수동' 97 → 85, 행 수 1569 → 1569, 바뀐 줄 12. v3: MD5 4개  · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T16-01-24_20261216134905SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 1.0614036,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:09:09+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216160909_SELF 로 다시 올림(자동 반영). 원인 반영 결과 v2 실패(2026-12-16 16:03:27 history). 저장소 index.csv '수동 절' 기대 14, 실제 12. 빠진 refs 1529, 1530(tools/VibeManager/vm-project-create.js 298, 321줄)의 수동 절 파일 Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff 가 안 작성(13:43) 뒤 다른 작업이 작업 폴더에서 지움. git status ' D', 미커밋, vm-wizard-panel.js.diff 도 ' D'. gen_patches.py:510 load_manual() 은 지금 있는 manual/*/*.diff 만 읽음. 규칙대로면 12가 맞고, 대상 밖 파일 상태에 걸린 절대값 14를 기대값으로 잡은 것이 안의 결함임. v1, v3 통과, 반영 전 게이트 시험 339/339 통과(15:58:11)."
+    },
+    {
+      "at": "2026-12-16 16:09:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216160910_SELF"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209125653_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261216090916_SELF",
+  "repairRoot": "20261213195723_SELF",
+  "repairDepth": 2,
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797404424348,
+  "autoFp": "0c01e1f47c",
+  "applyStartMs": 1797404484208,
+  "aiEndMs": 1797404602266,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-16T16:03:27+09:00",
+    "verified": false,
+    "text": "실행 통과 2건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python gen_patches.py --out %TEMP%/vmo_p9out exit 0. by_act {'그대로':715,'변경':559,'수동':229,'보류':50,'수동 절':60}, refs 1613, index 1613. 수동 절 파일(MANUAL_SRC) 행 76 = 수동 절 60, 그대로 14, 변경 2. 수동 남은 행 0. index 수동 절 60 = by_act 수동 절 60"
+      },
+      {
+        "n": 2,
+        "result": "fail",
+        "expect": "'수동' 반영 전 97 → 반영 뒤 83, '수동 절' 0 → 14, 1569행, 바뀐 줄 14",
+        "note": "vmo_p9_check.py after: repo rows 1569 {'그대로':817,'변경':605,'수동':85,'보류':50,'수동 절':12}. 1570줄 그대로, 바뀐 줄 12. refs 742~1521 의 12행 = 수동 절. refs 1529, 1530(tools/VibeManager/vm-project-create.js)은 수동 절 파일 manual/vibemanager/vm-project-create.js.diff 가 작업 폴더에서 지워져(git status ' D', 미커밋, 다른 작업) 규칙상 '수동' 유지. '수동' 기대값 115→101 은 편집 전에 97→83 으로 바로잡음(앞선 반영 20261216105617_SELF 가 18행을 그대로로 바꿈). '수동 절' 14 는 편집 뒤 잰 값이라 고치지 않고 fail 로 적음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "MD5 반영 전 = 반영 뒤: harness.diff ae31973371923f78ec8ec0da58d4e0f6, vibemanager.diff f0b44dfd0177ded69824d1b3093699a0, docs.diff 27f9ef7d39d065e3f4fb0731735373fe, _gen/virtual_miss.txt e0008d4d41858eb83e328a897deca634"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "verify_result": "2026-12-16 16:0x. python -m py_compile gen_patches.py = compile-ok. v1: gen_patches.py --out %TEMP%/vmo_p9out exit 0, 출력 '수동 절' 60, 수동 절 파일 행 중 '수동' 0 (반영 전 미측정: --out 인자 없음 → 반영 뒤 0). v2: 저장소 index.csv '수동 절' 0 → 12(기대 14), '수동' 97 → 85, 행 수 1569 → 1569, 바뀐 줄 12. v3: MD5 4개 반영 전과 같음",
+    "obsolete": null,
+    "note": "실패 원인: refs 1529, 1530 의 수동 절 파일 manual/vibemanager/vm-project-create.js.diff 가 이 안을 만든 13:43 이후 작업 폴더에서 지워짐(git status ' D'). 같은 폴더의 vm-wizard-panel.js.diff 도 ' D'. 규칙(수동 절 파일의 '수동' 행만 바꿈)대로면 12행이 맞고, 두 행을 지워진 파일 이름으로 표시하지 않음. 반영 전 index.csv 사본 = %TEMP%/vmo_p9_index_before.csv",
+    "followups": [
+      {
+        "title": "P9 index.csv 수동 절 기대값 14 → 12: vm-project-create.js 수동 절 파일이 지워져 refs 1529, 1530 이 '수동'으로 남음",
+        "evidence": "git status: ' D Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff', ' D .../vm-wizard-panel.js.diff'. Grep 'vm-project-create' in patches/manual = 0건. 저장소 index.csv refs 1529, 1530 처리 '수동', 사유 '변수 code 해석 안 됨'",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "수동 절 파일을 지운 것이 의도인지 확인. 의도면 기대값을 '수동 절' 12, '수동' 85 로 둠. 의도가 아니면 git checkout 으로 파일을 되살리고 저장소 index.csv refs 1529, 1530 을 같은 규칙으로 '수동 절'로 바꿈",
+        "verify": "python C:/Users/LG/AppData/Local/Temp/vmo_p9_check.py after 의 repo rows '수동 절' 값. 지금 12. 파일을 되살리면 14 기대",
+        "rollback": "index.csv 2행을 '수동'으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T16:09:08+09:00",
+    "decision": "revise",
+    "cause": "반영 결과 v2 실패(2026-12-16 16:03:27 history). 저장소 index.csv '수동 절' 기대 14, 실제 12. 빠진 refs 1529, 1530(tools/VibeManager/vm-project-create.js 298, 321줄)의 수동 절 파일 Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff 가 안 작성(13:43) 뒤 다른 작업이 작업 폴더에서 지움. git status ' D', 미커밋, vm-wizard-panel.js.diff 도 ' D'. gen_patches.py:510 load_manual() 은 지금 있는 manual/*/*.diff 만 읽음. 규칙대로면 12가 맞고, 대상 밖 파일 상태에 걸린 절대값 14를 기대값으로 잡은 것이 안의 결함임. v1, v3 통과, 반영 전 게이트 시험 339/339 통과(15:58:11).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T16-08-09_claude_orch.log",
+    "costUsd": 0.6314808000000001,
+    "sec": 59
+  },
+  "supersededBy": "20261216160909_SELF"
+}

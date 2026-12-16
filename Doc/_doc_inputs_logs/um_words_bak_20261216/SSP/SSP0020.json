@@ -1,0 +1,82 @@
+{
+ "id": "SSP0020",
+ "uiName": "Delegate",
+ "menuPath": "SSP> Shipping Master> Delegate",
+ "captures": [
+  "captures/SSP0020.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0020/",
+  "Doc/asisfacts/screens/SSP0020/",
+  "Doc/gen/SSP0020/"
+ ],
+ "buttons": [
+  "Delegate:SAVE",
+  "Delegate:SEARCH",
+  "Delegate:UNSET",
+  "Delegate:USER_CHECK"
+ ],
+ "definition": "로그인 사용자가 Division 과 기간을 정해 SSP 업무를 다른 사용자(Delegatee)에게 위임하거나 해제하는 화면",
+ "pages": [
+  {
+   "title": "Delegate",
+   "keyPoint": "같은 Division 에 Active = Y 인 위임 기간과 겹치는 기간은 저장되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.16,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.62,
+     "y": 0.192
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.225
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건, 입력 칸",
+     "lines": [
+      "Delegatee: 필수. 돋보기를 누르면 사용자 찾기 팝업이 열림. 이름을 직접 입력하면 Save 때 사용자를 찾음",
+      "직접 입력한 이름으로 찾은 사용자가 없으면 \"사용자를 찾지 못했습니다. 검색창을 여시겠습니까?\", 2명 이상이면 \"다중검색된 User입니다. 검색창을 여시겠습니까?\" 확인창이 뜸. 확인을 누르면 사용자 찾기 팝업이 열림",
+      "Div: 필수. 권한이 있는 Division 이 복수 선택으로 들어감. 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜸",
+      "Period: 필수. 위임 시작일, 종료일을 고름"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save: Delegatee, Div, Period 값으로 위임을 저장함. 확인창 없이 저장되고 \"{0}개의 데이터가 저장되었습니다.\" 메시지가 뜸",
+      "Save 전 검사 메시지: Delegatee 없음 \"Delegatee를 입력해 주세요.\", 본인을 지정함 \"위임자와 수임자가 동일 합니다.\", 기간 없음 \"날짜 선택 후 입력하세요.\", 시작일이 종료일보다 늦음 \"시작일자가 종료일자보다 늦을 수 없습니다.\", Div 없음 \"선택된 Division ID가 없습니다.\"",
+      "Delegate 탭의 Active = Y 행과 같은 Div 에서 기간이 겹치면 \"중첩된 기간이 있습니다.\" 메시지가 뜨고 저장되지 않음",
+      "UnSet: Delegate 탭에서 체크한 행의 위임을 해제함. Delegate 탭에서만 보임. 체크한 행이 없으면 \"리스트에서 선택 후 설정해제 해주세요.\" 메시지가 뜸",
+      "저장, 해제 중 오류가 나면 \"실행중 에러가 발생했습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Delegate, Delegated List 탭",
+     "lines": [
+      "Delegate: 로그인 사용자가 위임한 목록. Div, From, To, Delegatee, Active, Last Updated By, Last Update Date 칸이 있음. 맨 앞 체크 칸으로 해제할 행을 고름",
+      "Delegated List: 로그인 사용자가 위임받은 목록. Delegatee 칸 자리에 Delegator 칸이 나옴",
+      "그리드 칸은 입력 불가. 위임 등록은 위쪽 입력 칸에서 함"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "로그인 사용자가 Period 와 Div 를 정해 SSP 업무를 수임자에게 위임하는 기준정보 화면임",
+  "위쪽 입력 칸(Delegatee, Div, Period), Delegate 탭(위임한 목록), Delegated List 탭(위임받은 목록)으로 구성됨. 사용자 찾기 팝업이 있음",
+  "Delegatee, Div, Period 입력 → Save → Delegate 탭 확인 순서로 작업함. 해제는 Delegate 탭에서 행 체크 → UnSet 순서로 함",
+  "SSP Change Request Confirm, SSP Change Request Confirm(Packer) 화면이 위임 정보를 조회함"
+ ]
+}

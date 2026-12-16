@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:49:20+09:00",
   "ms": 1797130160245,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "토큰 낭비 점검 tn 상세의 처음 마지막 시각을 시간순 한국 시각으로 표시",
   "title": "토큰 낭비 점검 T1 상세의 처음, 마지막 시각을 시간순, 한국 시각으로 표시",
   "evidence": "orch-tokwatch.js:135 가 a[0].start, a[a.length-1].end 를 씀. a 는 폴더 목록 순서라 시간순이 아니고 값은 UTC 원문임. 사건 20261213_114233_R12_ALL 표시값은 처음 2026-12-12T08:31, 마지막 2026-12-12T23:17 인데 세션 기록의 처음은 31fc36e7 08:28:10Z(한국 12-12 17:28), 마지막은 6afaa1cb 2026-12-13T01:57:28Z(한국 12-13 10:57)임",
@@ -19,9 +19,159 @@
   "levelWhy": "표시 값 1곳. 실패 판정은 세션 수만 써서 영향 없음",
   "incident": "20261213_114233_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:18:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:18:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0918"
+    },
+    {
+      "at": "2026-12-16T09:19:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:21:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(2.8초), 문장 규칙 위반 0 · 5.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:21:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:20:30 반영 전: t_tokwatch.js 새 표본 FAIL(처음 2026-12-12T10:00, 마지막 2026-12-12T10:00 = 목록 첫 세션 start, 끝 세션 end, UTC) → 09:20:46 반영 뒤: node --check orch-tokwatch.js, t_tokwatch.js 통과(SYNTAX_OK), t_tokwatch.js ALL PASS(처음 2026-12-12 17:28, 마지막 2026-12-13 10:57). doc_style: 'orch-tokwatch.js | 문 · 변경 9개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-19-43_20261213114920INC_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.8731736000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_task_pick_edge.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/user_rules.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:06+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:06+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:50:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:51:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0951"
+    },
+    {
+      "at": "2026-12-16T09:51:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:51:42+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:06.041Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:51:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(3초), 문장 규칙 위반 0 · 5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:51:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:20:30 반영 전: t_tokwatch.js 새 표본 FAIL(처음 2026-12-12T10:00, 마지막 2026-12-12T10:00 = 목록 첫 세션 start, 끝 세션 end, UTC) → 09:20:46 반영 뒤: node --check orch-tokwatch.js, t_tokwatch.js 통과(SYNTAX_OK), t_tokwatch.js ALL PASS(처음 2026-12-12 17:28, 마지막 2026-12-13 10:57). doc_style: 'orch-tokwatch.js | 문 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-19-43_20261213114920INC_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_task_pick_edge.js",
+        "tools/VibeManager/test/t_tokwatch.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382252581,
+  "autoFp": "074ab8dff1",
+  "testsChecked": true,
+  "applyStartMs": 1797382302283,
+  "aiEndMs": 1797382302377,
+  "verifyJudge": {
+    "at": "2026-12-16T09:51:51+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(3초), 문장 규칙 위반 0 · 5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0951",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-tokwatch.js"
+  ],
+  "synced": [
+    "orch-tokwatch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tokwatch.js 에 파일 이름 순서(q0~q4)와 시간 순서가 다른 같은 안 세션 5개 표본 추가. 반영 전 09:20:30 실행 = 'FAIL T1: 처음 = start 최솟값 ... 처음 2026-12-12T10:00, 마지막 2026-12-12T10:00' SOME FAIL. 반영 뒤 09:20:46 = PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 처음 = start 최솟값 08:28:10Z → 한국 2026-12-12 17:28, 마지막 = end 최댓값 2026-12-13T01:57:28Z → 한국 2026-12-13 10:57. 반영 뒤 출력 '처음 2026-12-12 17:28, 마지막 2026-12-13 10:57.' 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-tokwatch.js",
+      "tools/VibeManager/test/t_tokwatch.js"
+    ],
+    "verify_result": "2026-12-16 09:20:30 반영 전: t_tokwatch.js 새 표본 FAIL(처음 2026-12-12T10:00, 마지막 2026-12-12T10:00 = 목록 첫 세션 start, 끝 세션 end, UTC) → 09:20:46 반영 뒤: node --check orch-tokwatch.js, t_tokwatch.js 통과(SYNTAX_OK), t_tokwatch.js ALL PASS(처음 2026-12-12 17:28, 마지막 2026-12-13 10:57). doc_style: 'orch-tokwatch.js | 문장 21 | 위반 0'(반영 전 0), 't_tokwatch.js | 문장 70 | 위반 1 | 틀 1' = 21줄 기존 시험 이름 '…안 id 가 아니라 이번 일…', 이번 추가 줄 아님. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 1회)",
+    "obsolete": null,
+    "resolved_by": null,
+    "followups": [],
+    "note": "앞선 반영 20261212120851_INC, 20261213023714_INC, 20261214183903_INC 는 propOf 와 상태 파일 쓰기만 바꿨고 T1 처음, 마지막 표시는 그대로(a[0].start, a[a.length-1].end)였음을 orch-tokwatch.js 141줄에서 확인하고 반영함. 시각을 읽지 못한 세션은 최솟값, 최댓값 비교에서 빠지고, 모두 읽지 못하면 빈칸으로 표시함."
+  },
+  "snap": "prop_20261213114920_INC",
+  "earlyClosed": "2026-12-16T09:51:56+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382316503,
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

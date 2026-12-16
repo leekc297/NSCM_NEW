@@ -131,6 +131,11 @@
         "tools/VibeManager/test/t_orch_improve_prior.js",
         "Doc/_doc_style/t_orch_improve_prior.js.style.csv"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "plain": {
@@ -229,9 +234,7 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797241867281,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "auto": true,
   "gated": true,
   "autoTried": true,
@@ -329,5 +332,7 @@
       }
     ]
   },
-  "snap": "prop_20261214183016_SELF"
+  "snap": "prop_20261214183016_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

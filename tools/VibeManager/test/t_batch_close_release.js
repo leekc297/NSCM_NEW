@@ -53,6 +53,16 @@ const x = { list: () => [...store.values()].map(copy), get: id => copy(store.get
   chk('⑥ 라) selfKey 가 다른 지적 번호(K3) = 미룸', late('K3'), of(['K3']));
   chk('⑥ 마) 다른 대상이 섞인 안(KT) = 미룸', late('KT'), of(['KT']));
   const pk = B.pick([...store.values()]).map(p => p.id); chk('⑤ 반영 차례 = 멈춤을 고치는 안이 목록 항목 앞', pk.join() === 'S43,S46,SM,K43,KW,R1', pk);
+  // ⑦ 개선안 20261216000730_INC: AI 한도, 메모리 부족 멈춤(markHold) 구간은 정체 시간에서 뺌. 사례 B20261212_102540 lastEndMs 04:22 → 23:00 마무리, 남은 96건
+  store.clear(); put({ id: 'H1', status: 'pending' }); const t0422 = new Date(2026, 11, 15, 4, 22, 0).getTime(); const t2300 = new Date(2026, 11, 15, 23, 0, 19).getTime();
+  const runSt = () => fs.writeFileSync(path.join(od, 'batch.json'), JSON.stringify({ id: 'BH', topic: '보완', phase: 'run', at: '2026-12-15 04:00:00', ids: ['H1'], order: ['H1'], deferred: [], runMs: t0422, lastEndMs: t0422, endedN: 0 }));
+  const xh = Object.assign({}, x, { now: t2300 });
+  runSt(); const hd = B.markHold('AI 주간 한도 100% 멈춤', t2300 - 60000); chk('⑦ 가) markHold = run 단계에 held 기록', hd && hd.why === 'AI 주간 한도 100% 멈춤' && JSON.parse(fs.readFileSync(path.join(od, 'batch.json'), 'utf8')).held, hd);
+  const r7 = await B.tick(xh); const s7 = JSON.parse(fs.readFileSync(path.join(od, 'batch.json'), 'utf8'));
+  chk('⑦ 나) 멈춤 표시 뒤 23:00 tick = run 유지', r7 && r7.phase === 'run', r7);
+  chk('⑦ 다) lastEndMs = 23:00, held 지움, holdLog 1건', s7.lastEndMs === t2300 && !s7.held && Array.isArray(s7.holdLog) && s7.holdLog.length === 1 && s7.holdLog[0].why === 'AI 주간 한도 100% 멈춤', s7);
+  runSt(); const r8 = await B.tick(xh); chk('⑦ 라) markHold 없이 같은 시각 = 종전대로 마무리(closed)', r8 && r8.phase === 'closed', r8);
+  { fs.writeFileSync(path.join(od, 'batch.json'), JSON.stringify({ id: 'BQ', topic: '보완', phase: 'plan', ids: [] })); chk('⑦ 마) run 단계가 아니면 markHold 기록 안 함', B.markHold('x') === null && !JSON.parse(fs.readFileSync(path.join(od, 'batch.json'), 'utf8')).held); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e && e.stack); process.exit(1); });

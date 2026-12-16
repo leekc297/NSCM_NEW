@@ -1,0 +1,137 @@
+{
+  "id": "20261216043608_SELF",
+  "at": "2026-12-16T04:36:08+09:00",
+  "ms": 1797363368818,
+  "source": "self",
+  "status": "applied",
+  "sig": "사람 세션에서 이미 끝난 남은 일 n문구를 발굴 예외에 등록 nfne n문구 naenfefn n문구",
+  "title": "사람 세션에서 이미 끝난 남은 일 3문구를 발굴 예외에 등록(735f591e 2문구, 2ae3fef0 1문구)",
+  "evidence": "D7|session:735f591e '자가진단에서 오류가 사라졌는지는 창을 다시 로드한 뒤 vm_errors.jsonl 에 새 기록이 없는지로 확인' (세션 735f591e 12-14 13:21): .vibe/orch/vm_errors.jsonl 의 'undefined is not a function' 23건 중 마지막은 794행(2026-12-14T12:10:15)이고 수정 뒤 795~815행(12-14 13:32 ~ 12-15 23:53)에는 없음. D7|session:735f591e '| J20261127_103949 작업 정리 | 미확인 |' (12-14 13:19): 2026-12-16 확인 결과 .vibe/jobs/*/job.json 17개 중 J20261127_103949 없음. D7|session:2ae3fef0 '실제 컨설팅에서 스킬 사용 (당시 미확인) | 11-30 ~ 12-02 보고서 4건에 frontend-design 사용 기록 있음' (세션 줄 126, 12-14 13:15): 같은 행에 확인 결과가 있는 거짓 경보",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "변경 전: 행 없음. 변경 뒤 3행 추가.\n^session:735f591e$,자가진단에서 오류가 사라졌는지,\"vm_errors.jsonl 'undefined is not a function' 마지막 794행 12-14 12:10:15, 수정 13:21 뒤 795~815행(12-15 23:53까지) 0건\",2026-12-16,VMO 확인\n^session:735f591e$,J20261127_103949 작업 정리,\".vibe/jobs 작업 폴더 17개에 J20261127_103949 없음(2026-12-16 04:4x 확인)\",2026-12-16,VMO 확인\n^session:2ae3fef0$,실제 컨설팅에서 스킬 사용,\"세션 2ae3fef0 줄 126 같은 행에 11-30~12-02 보고서 4건 frontend-design 사용 기록 있음\",2026-12-16,VMO 확인",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest 는 ALL PASS 유지(반영 전 미측정). python tools/Harness/verify/improve_discover.py: 반영 전 값은 입력 scanAt 2026-12-16 04:23:31 기준 D7|session:735f591e count 3, D7|session:2ae3fef0 count 2. 반영 뒤 기대값은 735f591e count 1('이전 판과의 대조' 1건만 남음), 2ae3fef0 count 1('실제 자동 컨설팅은 아직 돌지 않아' 1건만 남음), 새 행 3개의 ignored 건수 각 1",
+  "rollback": "improve_discover_ignore.csv 에서 추가한 3행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:42:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:47:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0542"
+    },
+    {
+      "at": "2026-12-16T05:47:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:50:10+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/improve_discover_ignore.csv, tools/harness/rules/improve_discover_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 05:48:08 work_DISCOVER.json: 735f591e count 3, 2ae3fef0 count 2, 예외 7, selftest ALL PASS. 반영 뒤 05:48:47: 735f591e count 1, 2ae3fef0 count 1, 예외 10, 새 3행 ignored 각 1, selftest ALL PASS. 근거 재확인: vm_errors.jsonl 'undefined is not a function' 마지막 794행(12-14T12:10:15), 파일 822행까지 그 뒤 0건. .vibe/jobs 에 · 변경 25개 파일 · 대상 목록 밖 변경 14개: Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+      "log": ".vibe\\logs\\2026-12-16T05-47-24_20261216043608SELF_claude_orch.log",
+      "sec": 161,
+      "costUsd": 0.7780176000000001,
+      "files": [
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_16.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_22.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON01.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_3_ALERT.sql",
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/repair_plan.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/Docs/_once/ssp0020_style_fix_20261216.py",
+        "tools/VibeManager/orch-cofix.js",
+        "tools/VibeManager/test/t_orch_cofix.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:735f591e",
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367327968,
+  "autoFp": "555dc4da04",
+  "applyStartMs": 1797367644694,
+  "aiEndMs": 1797367805564,
+  "verifyJudge": {
+    "at": "2026-12-16T05:50:10+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0542",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368881298,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS, FAIL 0줄(2026-12-16 05:47~05:48)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py: D7|session:735f591e count 3 → 1(남은 표본 '이전 판과의 대조 여부는 미확인'), D7|session:2ae3fef0 count 2 → 1(남은 표본 '실제 자동 컨설팅은 아직 돌지 않아'), 예외 7 → 10, 새 3행 ignored 각 1, ignore_zero 에 두 세션 행 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/improve_discover_ignore.csv"
+    ],
+    "verify_result": "반영 전 05:48:08 work_DISCOVER.json: 735f591e count 3, 2ae3fef0 count 2, 예외 7, selftest ALL PASS. 반영 뒤 05:48:47: 735f591e count 1, 2ae3fef0 count 1, 예외 10, 새 3행 ignored 각 1, selftest ALL PASS. 근거 재확인: vm_errors.jsonl 'undefined is not a function' 마지막 794행(12-14T12:10:15), 파일 822행까지 그 뒤 0건. .vibe/jobs 에 J20261127_103949 없음",
+    "obsolete": null,
+    "note": "가린 건수 0 경고 줄은 반영 전후 10줄로 같고 새 행 경고는 없음. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행하지 않음(VMO 게이트 몫)."
+  },
+  "snap": "prop_20261216043608_SELF"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T15:51:14+09:00",
+  "end": "2026-12-16T15:56:05+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "사용자 메뉴얼의 문장을 아래와 같이 변경하였습니다. 앞으로도 이렇게 변경되도록 해주세요. \n\n팝업을 열어 고름 -> 팝업을 열어 선택\n엶 -> 호출\n만듦 -> 생성\n메시지가 뜸 -> 메시지 표시\n뜸 -> 나타남\n값만 나옴 -> 값만 조회됨\n고르지 않았으면 -> 선택하지 않았으면\n조건이 잠김 -> 조건이 비활성화\n",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T15-51-14_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

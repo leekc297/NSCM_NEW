@@ -1,0 +1,143 @@
+{
+  "id": "20261216160759_SELF",
+  "at": "2026-12-16T16:07:59+09:00",
+  "ms": 1797404879860,
+  "source": "self",
+  "status": "applied",
+  "sig": "검증 업무 규칙 글에 번호 n개만 남은 근거 줄 번호 rn rn",
+  "title": "분석서 업무 규칙 글의 '근거:' 뒤에 남은 줄 번호 1개 또는 쉼표 목록 빼기(검증 기준 = 반영 직전 현재 코드 출력)",
+  "evidence": "tools/Docs/make_docs.py:720 _LN_EVID 는 '/' 로 이은 번호 목록만 뺌. 현재 코드 출력 .vibe/orch/scratch_lineno/pre_v.json(2026-12-16 16:02, 85화면)에서 '근거:\\s*\\d{3,}' 뒤가 칸 끝, 쉼표, 쌍반점, 닫는 괄호인 칸 9건, 전부 analysis(3.VALIDATION취합)임: SSP0026 '근거: 2960', '근거: 531', '근거: 542', SCP0016 '근거: 901, 1202', SCP0018 '근거: 427', SCP0055 '근거: 200, 203', '근거: 209, 212', '근거: 200, 209, 218, 225', SCP0105 '근거: 896, 901'(c_pre_v2.txt). 설계서 7.VALIDATION 은 TO-BE 화면 기준으로 바뀌어 같은 표기 0건임. 같은 편집으로 16:03:28 after_fix.json count 0, changed 9 확인됨. 앞선 실패 2번(20261213011257_SELF, 20261216132255_SELF)은 둘 다 지난 판 파일(after.json, pre_now.json)을 비교 기준으로 잡아 기대값이 틀렸음(orch-verify.js:152-155 가 인정 안 된 바로잡음 fail 처리) (반영 실패한 20261216132255_SELF 를 고친 안 · 원인 편집은 동작함(2026-12-16 16:03:28 after_fix.json count 0, changed 9, 빠진 숫자 13종 16회). 실패는 검증 기대값 때문임. 안의 기대값 'count 18, changed 18' 은 13:12 판 pre_now.json 기준임. 그 뒤 설계서 7.VALIDATION 시트가 TO-BE 화면 기준으로 바뀌어 83화면 design 칸 수가 달라졌고(.vibe/orch/scratch_lineno/c_pre_v2.txt 16:02, LEN SCP0001 design 145 → 50 등), 설계서 쪽 9건은 반영 전에 이미 없었음. 현재 코드 출력 pre_v.json(16:02)의 count 는 9(분석서만)임. 반영 Claude 가 v3 expect 를 9로 바로잡았으나 인정되지 않아 tools/VibeManager/orch-verify.js:152-155 가 pass 를 fail 로 바꿨고, 16:03:54 편집이 되돌려짐. 지금 tools/Docs/make_docs.py:720 _LN_EVID 는 '/' 목록만 빼는 종전 형태임)",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "_LN_EVID 가 '근거:' 바로 뒤 3자리 이상 번호 1개, 또는 '/' 나 쉼표로 이은 3자리 이상 번호 목록을, 뒤가 칸 끝, 쉼표, 쌍반점, 닫는 괄호일 때 뺌. '근거: 0건', '근거: 4-2 GetChanges' 는 남김. '근거: 2921 / 2925, 사실' → '근거: 사실' 은 종전대로",
+  "verify": "cd .vibe/orch/scratch_lineno. 편집 전에 python measure.py pre_cur.json 으로 기준을 새로 만들고, 편집 뒤 python measure.py after_cur.json, python cnt_one.py after_cur.json pre_cur.json 을 실행함. pre_now.json, after.json 처럼 지난 판 파일과 비교하지 않음. 반영 전 값 = pre_v.json(16:02 현재 코드) count 9 → 반영 뒤 기대 count 0, changed 9(SSP0026 3, SCP0055 3, SCP0016 1, SCP0018 1, SCP0105 1, 모두 analysis), LEN 줄 0, 빠진 숫자 13종 ['1202','200','203','209','212','218','225','2960','427','531','542','896','901'] 16회, 그 밖의 숫자는 빠지지 않음. pre_cur.json count 가 9 와 다르면 그 수 N 을 기대값으로 씀: 반영 뒤 count 0, changed N, design 변경 0. python -m py_compile tools/Docs/make_docs.py 통과",
+  "rollback": "tools/Docs/make_docs.py:720 _LN_EVID 를 종전 정규식 r'(근거\\s*:)\\s*\\d{3,}(?:\\s*/\\s*\\d{3,})+(?=\\s*(?:$|[,;)\\n]))(?:\\s*,(?=\\s*\\S))?' 로 되돌림. VMO 백업 태그로 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 16:07:59",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261216132255_SELF 에서): 20261216132255_SELF v3 기대값 바로잡음 기록(count, changed 18 → 9)"
+    },
+    {
+      "at": "2026-12-16T16:22:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10033, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:12:37), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1622"
+    },
+    {
+      "at": "2026-12-16T16:23:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:26:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T16:26:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-16 16:23:31 pre_cur.json 측정 count 9 → 16:25:55 after_cur.json count 0, changed 9, LEN 0, dropped 13종 16회, design_changed 0, py_compile OK. measure.py 합계 total 1494 → 1494 같음(이 패턴들은 '근거: N' 을 세지 않음) · 변경 13개 파일 · 대상 목록 밖 변경 9개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/e2e.diff, Doc/vm_multi_project/p9/patches/harness.diff",
+      "log": ".vibe\\logs\\2026-12-16T16-23-17_20261216160759SELF_claude_orch.log",
+      "sec": 179,
+      "costUsd": 0.6880942,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/patches/manual/vibemanager/test__t_claim_proposal.js.diff"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261211114454_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261216132255_SELF",
+  "repairRoot": "20261213011257_SELF",
+  "repairDepth": 2,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797405762627,
+  "autoFp": "f743349222",
+  "applyStartMs": 1797405797463,
+  "aiEndMs": 1797405976659,
+  "verifyJudge": {
+    "at": "2026-12-16T16:26:29+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1622",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797405989041,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "cd .vibe/orch/scratch_lineno 에서 측정 명령 실행함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "편집 전 python measure.py pre_cur.json(16:23:31~16:24:36, screens 85), 편집 뒤 python measure.py after_cur.json(16:24:52~16:25:55), python cnt_one.py after_cur.json pre_cur.json 실행함"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "비교 기준 = 이번에 새로 만든 pre_cur.json. pre_now.json, after.json 사용 안 함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "pre_cur count 9 → after_cur count 0, changed 9(SSP0026 analysis 3, SCP0055 analysis 3, SCP0016 analysis 1, SCP0018 analysis 1, SCP0105 analysis 1), LEN 줄 0, dropped ['1202','200','203','209','212','218','225','2960','427','531','542','896','901'] 16. SSP0026 2960 칸 원문 전체 대조로 번호 앞 글이 남은 것 확인"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "pre_cur count 9 로 기대값 9 와 같음. design 변경 0(after_cur, pre_cur 칸 대조). python -m py_compile tools/Docs/make_docs.py 출력 COMPILE_OK"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "2026-12-16 16:23:31 pre_cur.json 측정 count 9 → 16:25:55 after_cur.json count 0, changed 9, LEN 0, dropped 13종 16회, design_changed 0, py_compile OK. measure.py 합계 total 1494 → 1494 같음(이 패턴들은 '근거: N' 을 세지 않음)",
+    "obsolete": null,
+    "note": "make_docs.py:721 _LN_EVID 를 r'(근거\\s*:)\\s*\\d{3,}(?:\\s*[/,]\\s*\\d{3,})*(?=\\s*(?:$|[,;)\\n]))(?:\\s*,(?=\\s*\\S))?' 로 바꾸고 720줄에 변경 주석을 더함. 전체 시험(run_all.js)은 지시에 따라 실행하지 않음"
+  },
+  "snap": "prop_20261216160759_SELF",
+  "earlyClosed": "2026-12-16T16:26:29+09:00"
+}

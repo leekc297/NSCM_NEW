@@ -212,6 +212,11 @@ const PACK_TOKENS = {
   'springboot35-mybatis': ['spring', 'spring-be', 'springboot3'],
   oracle19c: ['oracle', 'oracle19c'],
   'db-first': ['db-first'],
+  // 2026-12-16 개선안 20261214160027_SELF: tools/packs 아래 팩 4개. 분류표 pack 열에 아직 이 낱말 행 없음(팩 이름만 대응)
+  'react19-vite-tailwind': ['react19-vite-tailwind'],
+  'express-mssql': ['express-mssql'],
+  powerbuilder: ['powerbuilder'],
+  'sp-first': ['sp-first'],
 };
 const NEW_KINDS = ['greenfield', 'generative'];
 

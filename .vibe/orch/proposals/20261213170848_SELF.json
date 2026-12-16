@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:48+09:00",
   "ms": 1797149328436,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch selfcheck.js|정기점검시각lastlight를메모리에만두고initn줄에서되살리지않아",
   "title": "사용자 지시 R583 같은 문제: tools/VibeManager/orch-selfcheck.js:1862 정기 점검 시각 lastLight 를 메모리에만 두고 init(1956줄)에서 되살리지 않아, 창을 다시 로드할 때마다 60분 간격과 관계없이 정기 점검이 돎. ",
   "evidence": "규칙 R583 \"주기 점검은 앞 실행 시각을 파일에 남겨 창 다시 로드 뒤에도 남은 간격을 지키고, 실행할 때마다 실행 사유를 화면에 보임\" (원래 지시 2026-12-10 16:52 \"리로드 후에도 자가진단이 계속 발생하는 이유가 있나요?\") · tools/VibeManager/orch-selfcheck.js:1862 let lastLight = 0, lastHeavy = 0, lastDaily = 0, lastPrune = 0;",
@@ -98,7 +98,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T13:50:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T13:50:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9975, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:47:52), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1350"
+    },
+    {
+      "at": "2026-12-16T13:50:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T13:59:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9976, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T13:59:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. v1 node --check tools/VibeManager/orch-selfcheck.js: 반영 전 통과(13:51:10) → 반영 뒤 CHECK_OK(13:52:20). t_orch_selfcheck.js: 반영 전 ALL PASS(13:51:50) → 반영 뒤 ALL PASS(13:52:54), 새 항목 'PASS 12-16 R583 period.json: 정기 점검 시각, 실패 수를 되살려 60분 간격 지킴, 바뀐 때만 저장, 미래 시각과 빈 파일은 0' 포함. t_selfcheck_idle_gap.js: 반영 뒤 ALL  · 변경 62개 파일 · 대상 목록 밖 변경 60개: .claude/rules/03-analysis-docs.md, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_rules_consolidation/TRIGGER_ROUTER.md, Doc/_rules_v2/hooks/screen-analysis-workbook-standard.md, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv",
+      "log": ".vibe\\logs\\2026-12-16T13-50-53_20261213170848SELF_claude_orch.log",
+      "sec": 310,
+      "costUsd": 1.0969405999999997,
+      "files": [
+        ".claude/rules/03-analysis-docs.md",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_rules_consolidation/TRIGGER_ROUTER.md",
+        "Doc/_rules_v2/hooks/screen-analysis-workbook-standard.md",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Docs/ui_design_design.md",
+        "tools/Harness/README.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/rules/10_RULES_KEEP.md",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "Doc/_doc_inputs_logs/pr_scp_eng_control_optrun_src.txt",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0005.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0005.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0028.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0028.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0033.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0033.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0121.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0121.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0122.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0122.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0123.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0123.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0124.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0124.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0125.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0125.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0126.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0126.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0127.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0127.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0128.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0128.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0129.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0129.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0130.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0130.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0131.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0131.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0132.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0132.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0133.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0133.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0134.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0134.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0003.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0003.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0005.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0005.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0012.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0012.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0014.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SSP0014.ui.json",
+        "Doc/_doc_inputs_logs/scp0134_actv_run_src.txt",
+        "Doc/_doc_style/03-analysis-docs.md.style.csv",
+        "Doc/_doc_style/doc_basis_check.py.style.csv",
+        "Doc/_doc_style/o3.md.style.csv",
+        "tools/Docs/doc_basis_check.py",
+        "tools/Docs/manual_capture.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T14:00:55+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T13:59:39+09:00"
+    }
+  ],
   "plain": {
     "what": "주기 점검은 앞 실행 시각을 파일에 남겨 창 다시 로드 뒤에도 남은 간격을 지키고, 실행할 때마다 실행 사유를 화면에 보임 규칙을 tools/VibeManager/orch-selfcheck.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -191,7 +289,56 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797396631846,
+  "autoFp": "a260b8837c",
+  "applyStartMs": 1797396653327,
+  "aiEndMs": 1797396963492,
+  "verifyJudge": {
+    "at": "2026-12-16T13:56:07+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9976, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261216_self1350",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797397152302,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js"
+    ],
+    "verify_result": "v1 node --check tools/VibeManager/orch-selfcheck.js: 반영 전 통과(13:51:10) → 반영 뒤 CHECK_OK(13:52:20). t_orch_selfcheck.js: 반영 전 ALL PASS(13:51:50) → 반영 뒤 ALL PASS(13:52:54), 새 항목 'PASS 12-16 R583 period.json: 정기 점검 시각, 실패 수를 되살려 60분 간격 지킴, 바뀐 때만 저장, 미래 시각과 빈 파일은 0' 포함. t_selfcheck_idle_gap.js: 반영 뒤 ALL PASS(반영 전 미측정). run_all.js: 반영 뒤 'ALL OK  파일 339/339  PASS 9976  FAIL 0  재실행 0 ... 161.2s'(13:53:03~13:55:44, 반영 전 미측정). doc_style.py orch-selfcheck.js --quiet: 반영 전 위반 0 → 반영 뒤 'orch-selfcheck.js | 문장 501 | 위반 0 |'. 웹뷰 파일 아님(t_webview_syntax 해당 없음)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orch-selfcheck.js CHECK_OK, run_all.js ALL OK 339/339 PASS 9976 FAIL 0, t_orch_selfcheck.js ALL PASS. 웹뷰 파일 아니라 t_webview_syntax 해당 없음. VMO 게이트가 반영 전후를 다시 판정함"
+      }
+    ],
+    "obsolete": null,
+    "note": "period.json 에 light(정기 점검 시각), heavy(무거운 점검 시각), lightLast(실패 수, 앞 실패 수, 새 사건 수)를 저장함. init 에서 loadPeriod 로 되살리고, 시각이 없거나 미래면 0. heavy 는 result.json 기준 값과 파일 값 중 큰 쪽. 저장은 tick 뒤 saveTimes 에서 하고 값이 바뀐 때만 씀(R595, 첫 45초 tick 포함). daily.json 은 새 파일로 분리해 덮어쓰기 충돌 없음. VM 파일 변경 점검과 반영 게이트 조건은 그대로임. R583 의 '실행 사유 화면 표시'는 before_after 범위 밖이라 고치지 않음. 새 시험 항목에서 60분 경우는 시험 환경에 열린 사건(20261216_135253_R12_ALL)이 있어 10분 기대값으로 판정했고, 60분 쪽은 t_selfcheck_idle_gap.js 가 통과함",
+    "followups": []
+  },
+  "snap": "prop_20261213170848_SELF",
+  "effectiveMs": 1797397179991,
+  "effectiveAt": "2026-12-16T13:59:39+09:00"
 }

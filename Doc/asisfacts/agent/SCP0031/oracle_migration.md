@@ -1,0 +1,64 @@
+﻿# SCP0031 Oracle 전환 분석
+
+## 1. 호출 SP 인벤토리
+
+| SP | 호출 위치 | 참조 테이블, 함수 | EXEC 체인 |
+|---|---|---|---|
+| SCP0031_GET_GLOBAL_PSI | FindData_Main:575 | SCP_ANL_PSI_GLOBAL, SCM_MST_TITLESET_USER, SCM_SYS_CALENDAR_M, SCM_MST_ITEM_SN, SCM_MST_SHEET_MEASURE, SCP_ANL_WORKING_TIME, SCP_ANL_TACT_TIME, SCM_DNM_PRODUCT_RESULT_V, SCP_MST_FINAL_ITEM, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_SITE, SCM_DNM_EXFACTORY_RESULT, DM_PLN_SALES_PLAN_RESULT, SCM_MST_DIVISION, FN_GET_DIVISION_DIV, UF_FX_STRING_SPLIT, STRING_SPLIT | 하위 SP EXEC 없음. 동적 SQL 있음 (DYNAMIC@SCP0031_GET_GLOBAL_PSI) |
+| DM0003_GET_BUCKET_TYPE_CODE | GetBucketType:805 | SCM_ADM_LOOKUP_MASTER_DETAIL | 하위 EXEC 없음 |
+| SCP0009_GET_SHEET_CALENDAR_3SPAN | GetSpdTitle:827 | SCM_SYS_CALENDAR_M | 하위 EXEC 없음 |
+
+### 1-1. SCP0031_GET_GLOBAL_PSI 임시 테이블 (9종)
+
+| 임시 테이블 | 작업 |
+|---|---|
+| #TBLDYNAMICPIVOT_SCP0031 | CREATE, INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_RESULT | CREATE, INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_NICKITEM | INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_RANK | INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_ITEM | INSERT |
+| #TBLDYNAMICPIVOT_SCP0031_MEASURE | INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_TEMP | INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_LOAD | INSERT, SELECT |
+| #TBLDYNAMICPIVOT_SCP0031_FNL | INSERT, SELECT |
+
+- UPDATE:A 1건 있음. 별칭 대상 UPDATE 구문 형식은 원문 확인 필요
+
+## 2. 공통코드 분기
+
+| code | 호출 | SP | 테이블 |
+|---|---|---|---|
+| FromSiteByDivision | SetChangedControl:425 | UP_FX_GetCommonDataList, UP_FX_GetCommonDataList_SCP | SCM_MST_SITE, TB_FX_USERGROUPAUTHEXTENTION, STRING_SPLIT |
+| ToSiteByDivision | SetChangedControl:450 | UP_FX_GetCommonDataList, UP_FX_GetCommonDataList_SCP | SCM_MST_SITE, TB_FX_USERGROUPAUTHEXTENTION, STRING_SPLIT |
+
+- 두 코드 모두 NowGroupID 를 넘기고 TB_FX_USERGROUPAUTHEXTENTION 으로 사용자 그룹 권한 Site 를 거름. 두 SP 중 실제 분기 SP 는 확인 필요
+
+## 3. FoxQuery 미등록, 직접 호출 SP
+
+- FoxQuery 미등록 SP 0건. 엔드포인트 3건 MATCH, biz 2건 BIZ_MATCH
+- 직접 SQL 호출 0건
+- 엔드포인트 미추출 지점 4곳: RefreshPlanDate:390, RefreshPlanType:397, RefreshPlanSeq:407, SCPPlan.GetPeriodRange:1062. 호출 SP 확인 필요
+- 주석 처리된 호출 0건
+
+## 4. Oracle 전환 확인 포인트
+
+| 번호 | 대상 | 내용 |
+|---:|---|---|
+| 1 | SCP0031_GET_GLOBAL_PSI | STRING_SPLIT 사용. MSSQL 키워드 잔존 금지 대상. UF_FX_STRING_SPLIT 대체 함수와 함께 Oracle 함수로 바꿔야 함 |
+| 2 | SCP0031_GET_GLOBAL_PSI | 동적 피벗 SQL. Bucket, Period 에 따라 날짜 컬럼 수가 바뀜. Oracle 컬럼 1000개 한도(ORA-01792) 기간 점검 필요 |
+| 3 | SCP0031_GET_GLOBAL_PSI | # 임시 테이블 9종을 GTT 또는 WITH 절로 바꿔야 함 |
+| 4 | SCP0031_GET_GLOBAL_PSI | UPDATE:A 별칭 UPDATE. Oracle MERGE 또는 서브쿼리 UPDATE 전환 여부 원문 확인 필요 |
+| 5 | SCP0031_GET_GLOBAL_PSI | FN_GET_DIVISION_DIV 함수 Oracle 존재 여부 확인 필요 |
+| 6 | SCP0031_GET_GLOBAL_PSI | SCM_MST_TITLESET_USER 를 읽음. 사용자별 Title 설정(메타 128행) 반영 방식 확인 필요 |
+| 7 | UP_FX_GetCommonDataList, UP_FX_GetCommonDataList_SCP | STRING_SPLIT 사용 |
+| 8 | DM0003_GET_BUCKET_TYPE_CODE | SCM_ADM_LOOKUP_MASTER_DETAIL 단일 조회 |
+| 9 | SCP0009_GET_SHEET_CALENDAR_3SPAN | SCM_SYS_CALENDAR_M 단일 조회. 결과 컬럼 COLUMN_NAME, COLUMN_LABEL_NAME, DAY_CODE, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME 를 FE 가 그대로 씀 |
+
+## 5. 난이도
+
+| SP | 난이도 | 근거 |
+|---|---|---|
+| SCP0031_GET_GLOBAL_PSI | 상 | 참조 테이블 14개, 임시 테이블 9종, 동적 SQL, STRING_SPLIT 2종, 별칭 UPDATE |
+| DM0003_GET_BUCKET_TYPE_CODE | 하 | 테이블 1개 SELECT |
+| SCP0009_GET_SHEET_CALENDAR_3SPAN | 하 | 테이블 1개 SELECT |
+| UP_FX_GetCommonDataList(_SCP) | 중 | 테이블 2개, STRING_SPLIT, 코드분기 |

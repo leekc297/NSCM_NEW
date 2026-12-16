@@ -3,7 +3,7 @@
   "at": "2026-12-13T18:27:37+09:00",
   "ms": 1797154057106,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "flow.js 지점 n db 설계 확정 뒤 gn_db.js compile 자동 실행",
   "title": "flow.js 지점 4 DB 설계 확정 뒤 g4_db.js --compile 자동 실행",
   "evidence": "tools/Harness/generative/flow.js STEPS 에 컴파일 단계가 없어 지점 4 확정 뒤 바로 G5 로 넘어감. g4_db.js --compile 은 사람이 명령으로 실행해야 함",
@@ -19,13 +19,113 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:13:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:13:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0613"
+    },
+    {
+      "at": "2026-12-16T06:13:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:18:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.6초) · 20.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:18:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 06:14:47 node tools/VibeManager/test/t_gen_flow.js = ALL PASS 73 → 반영 뒤 06:16:20 = PASS 79 FAIL 1(대상 밖 templates.js 06:16:03 수정 때문에 생긴 ㉔ g3b_tobe selftest 실패). node --check flow.js, t_gen_flow.js 통과. node tools/Harness/generative/flow.js --selftest = ALL PASS 13(S12 지점 4 확정 직후 --compile 1회, S13 · 변경 21개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-13-51_20261213182737SELF_claude_orch.log",
+      "sec": 232,
+      "costUsd": 1.2413328,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/Harness/gen.js",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g3b_tobe.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209014509_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797369207935,
+  "autoFp": "97023c428b",
+  "applyStartMs": 1797369231266,
+  "aiEndMs": 1797369463275,
+  "verifyJudge": {
+    "at": "2026-12-16T06:17:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.6초) · 20.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0613",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369486254,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_flow.js 반영 뒤 06:16:20. 새로 넣은 시험 7개 PASS: 지점 4 확정 뒤 --compile 1회(G4A 다음, G5 앞), 같은 확정 재실행 호출 0, 종료 코드 1 = G5 실행 0과 막힘(종료 코드 1, blocked.step G4_COMPILE), 종료 코드 3 = 미측정 뒤 G5 계속, 확정 전 호출 0, --approve 4 = 컴파일 뒤 G5, 실제 g4_db.js 미측정(종료 코드 3) 기록. 전체 PASS 79, FAIL 1. 실패 ㉔ g3b_tobe.js --selftest(S7, S8 templates.js GRIDS = gen.js GEN_GRIDS)는 대상 밖 tools/Harness/templates.js 가 시험 중 06:16:03 에 다른 세션에서 수정된 탓이고, g3b_tobe.js --selftest 단독 실행에서도 같은 2건이 실패해 flow.js 와 관계없음. 이번 실행으로는 원래 시험 73개 중 72개만 PASS 로 확인됨"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/flow.js",
+      "tools/VibeManager/test/t_gen_flow.js"
+    ],
+    "verify_result": "반영 전 06:14:47 node tools/VibeManager/test/t_gen_flow.js = ALL PASS 73 → 반영 뒤 06:16:20 = PASS 79 FAIL 1(대상 밖 templates.js 06:16:03 수정 때문에 생긴 ㉔ g3b_tobe selftest 실패). node --check flow.js, t_gen_flow.js 통과. node tools/Harness/generative/flow.js --selftest = ALL PASS 13(S12 지점 4 확정 직후 --compile 1회, S13 종료 코드 1 = G5 실행 0 추가)",
+    "obsolete": null,
+    "note": "종료 코드 2(실행 오류)도 1 과 같이 G5 앞에서 멈추게 함. 기대값에 2 의 처리가 정해져 있지 않음. dbCompile 실행 전 state.json 을 저장함. g4_db.js approvalOf 가 state.json approvals 로 확정 여부를 보기 때문. followup 후보: tools/Harness/templates.js 수정(06:16:03, 다른 세션) 뒤 g3b_tobe.js --selftest S7, S8 실패. 그 세션이 끝난 뒤 다시 확인 필요. run_all.js 전체 시험은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261213182737_SELF",
+  "earlyClosed": "2026-12-16T06:18:06+09:00"
 }

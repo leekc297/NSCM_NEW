@@ -3,7 +3,7 @@
   "at": "2026-12-15T03:03:41+09:00",
   "ms": 1797271421499,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn hostblock n시간 멈춤 합계 비율 감지",
   "title": "자가진단 S7 이 최근 1시간의 확장 멈춤 합계 비율을 재서 짧은 멈춤이 이어지는 상태를 올림",
   "evidence": "(1) host_block.jsonl 의 2026-12-15 00:00~02:58 proc ext 멈춤 763건, 합계 2,602초로 10,735초의 24.2%. 이 중 10초 이상은 32건. (2) 같은 때 입력 checks 의 S13 per 값은 U62 0, U63 0, U64 0. (3) tools/VibeManager/orch-usercheck.js:2083~2103 extHostBlock 은 멈춤 1건이 minSec(기본 10초) 이상이고 그 구간에 보낸 프롬프트가 있을 때만 실패로 올림. 합계는 보지 않음. (4) orch-selfcheck.js, orch-watch.js, orch-ladder.js 에서 host_block, hostBlock 검색 0건. S7(orch-selfcheck.js:552~570)은 감시기 tick, 미해결 사건, 에이전트, 엔진 상태만 봄. (5) 열린 안 20261212194053_SELF 는 U62, U63, U64 중복 제거, 20261212192224_VISION 은 프로파일 상위 함수 기록, 20261214230647_VISION 은 작업 이름 기록이라 합계 판정을 다루지 않음",
@@ -106,7 +106,84 @@
   "levelWhy": "감지 조건 누락 1곳. 10초 미만 멈춤이 이어지는 상태를 판정하는 점검이 없음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:09:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:12:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10033, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1609"
+    },
+    {
+      "at": "2026-12-16T16:12:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:12:57+09:00",
+      "by": "VMO",
+      "what": "AI 호출을 시작하지 못함(PC 메모리 부족(커밋 86.2%(기준 85%), 측정 2026-12-16 16:11:06)). 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T16:16:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:17:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10033, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:12:37), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1617"
+    },
+    {
+      "at": "2026-12-16T16:17:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:21:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 91개 파일 통과, 시험 88개 통과(79초), 문장 규칙 위반 0 · 112.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T16:21:45+09:00",
+      "by": "VMO",
+      "what": "changed_files 에 결과 JSON 에 없던 대상 파일 1개 더함: tools/VibeManager/test/t_orch_dict.js"
+    },
+    {
+      "at": "2026-12-16T16:21:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 반영 전 16:17:53: t_selfcheck_hostblock.js 없음(MODULE_NOT_FOUND) → 반영 뒤 16:19:04: 8건 PASS, 'OK'. node --check orch-selfcheck.js = SYNTAX_OK. doc_style.py orch-selfcheck.js --quiet = '문장 510 | 위반 0'(반영 전 0 → 반영 뒤 0). t_orch_selfcheck.js = 'ALL PASS'. 실제 host_block.jsonl 최근 60분 = sec 519, n 61, pct 14.4,  · 변경 16개 파일 · 대상 목록 밖 변경 10개: Doc/_doc_style/orch-dict.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, _artifacts/_apply_corporate/SCP0027_PERF_20261216/branchA_V1.sql, _artifacts/_apply_corporate/SCP0027_PERF_20261216/final_item_v.sql, _artifacts/_apply_corporate/SCP0027_PERF_20261216/planA3.txt",
+      "log": ".vibe\\logs\\2026-12-16T16-17-22_20261215030341SELF_claude_orch.log",
+      "sec": 145,
+      "costUsd": 1.18368,
+      "files": [
+        "Doc/_doc_style/orch-dict.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_dict.js",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/branchA_V1.sql",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/final_item_v.sql",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/planA3.txt",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeA3.py",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeV.py",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeV2.py",
+        "tools/VibeManager/test/t_run_card_state_chip.js",
+        "tools/VibeManager/test/t_selfcheck_hostblock.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:29:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T16:28:01+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_selfcheck_hostblock.js"
   ],
@@ -209,7 +286,89 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797272626497,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797405408599,
+  "autoFp": "cdb2d20606",
+  "applyStartMs": 1797405442913,
+  "aiEndMs": 1797405588247,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-16T16:19:52+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 91개 파일 통과, 시험 88개 통과(79초), 문장 규칙 위반 0 · 112.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1617",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797405704673,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_selfcheck_hostblock.js tools/VibeManager 출력 'PASS ① 3초 200건 = 실패 1건, key S7|hostBlock {\"n\":200,\"pct\":16.7}'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'PASS ② 3초 70건 = 경고 1건 5.8'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'PASS ③ 3초 10건 = 항목 없음'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "'PASS ④ 60분보다 오래된 줄, ext 아닌 줄 = 세지 않음 {\"n\":10,\"sec\":30}'"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "'PASS ⑤ 겹친 줄 2개 = 1번만 셈 {\"n\":1,\"sec\":15}'"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "'PASS ⑥ 절전 구간과 겹친 멈춤 = 뺌 {\"n\":100,\"sec\":300}'"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "'PASS ⑦ 파일 없음 = 항목 없음, 오류 없음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_selfcheck_hostblock.js",
+      "tools/VibeManager/test/t_orch_dict.js"
+    ],
+    "verify_result": "반영 전 16:17:53: t_selfcheck_hostblock.js 없음(MODULE_NOT_FOUND) → 반영 뒤 16:19:04: 8건 PASS, 'OK'. node --check orch-selfcheck.js = SYNTAX_OK. doc_style.py orch-selfcheck.js --quiet = '문장 510 | 위반 0'(반영 전 0 → 반영 뒤 0). t_orch_selfcheck.js = 'ALL PASS'. 실제 host_block.jsonl 최근 60분 = sec 519, n 61, pct 14.4, max 63000ms, level fail",
+    "obsolete": null,
+    "note": "절전 구간은 orch-watch.js 의 메모리 배열을 쓰지 않고 orch-events.tail 의 watch.suspend 이벤트에서 읽음. orch-watch.js 는 다른 안이 고치는 중이라 손대지 않음. 시험에 분모 확인 1건(10분 전 시작, 3초 10건 = 5% 경고)을 더함. 전체 시험 run_all.js 는 묶음 끝 VMO 게이트가 실행함",
+    "followups": []
+  },
+  "snap": "prop_20261215030341_SELF",
+  "earlyClosed": "2026-12-16T16:21:45+09:00",
+  "effectiveMs": 1797406081215,
+  "effectiveAt": "2026-12-16T16:28:01+09:00"
 }

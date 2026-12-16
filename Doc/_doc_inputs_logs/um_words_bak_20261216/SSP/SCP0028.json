@@ -1,0 +1,90 @@
+{
+ "id": "SCP0028",
+ "uiName": "SSP Lot Size",
+ "menuPath": "SSP> Shipping Master> SSP Lot Size",
+ "captures": [
+  "captures/SCP0028.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0028/",
+  "Doc/asisfacts/screens/SCP0028/",
+  "Doc/gen/SCP0028/"
+ ],
+ "buttons": [
+  "main:EDIT",
+  "main:SAVE",
+  "main:SEARCH",
+  "popup:SEARCH"
+ ],
+ "definition": "Division, Operation Group, From Site, To Site, Model 조합별 출하 Lot Size, Increment, Container Split, Active 값을 조회하고 등록, 삭제하는 화면",
+ "pages": [
+  {
+   "title": "SSP Lot Size",
+   "keyPoint": "툴바의 Insert(F8), Delete(F9)는 동작하지 않음. 새 조합 등록은 입력 버튼, 삭제는 Delete 버튼 팝업에서 함.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.141,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.49,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.141,
+     "y": 0.268
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 이 나오며 EE Division 은 목록에서 빠짐. Div 를 비우고 Search 하면 \"{0} 값은 필수 입력 항목입니다.\" 메시지에 Division 이 들어가 뜸",
+      "Div 를 바꾸면 나머지 조회 조건이 초기값으로 돌아가고 그리드가 비워짐. From Site, To Site 목록은 고른 Div 기준으로 다시 구성됨",
+      "Operation group, From Site, To Site, Trans Mode: 복수 선택 가능. ALL 이면 조건을 걸지 않음",
+      "Model/Nickname: Model 또는 Nick Name 일부를 입력함. 돋보기 버튼을 누르면 모델 찾기 팝업이 열림. 팝업에서 복수 선택 가능",
+      "Active: ALL, Y, N 중 선택",
+      "화면을 열 때 자동 조회하지 않음. Search(F5)를 눌러 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "입력: 일괄입력 팝업을 엶. 팝업에서 From Site 를 ALL 이 아닌 값으로 고르고 Search 하면 등록 후보가 조회됨. From Site 가 ALL 이면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸",
+      "입력 팝업에서 후보를 체크하고 OK 를 누르면 후보 행이 그리드에 올라옴. 후보가 0건이면 \"조회된 데이터가 없습니다.\" 메시지가 뜸",
+      "Delete: 일괄삭제 팝업을 엶. 팝업을 열면 현재 Div 의 등록 건이 조회되고, 행을 체크한 뒤 OK 를 누르면 \"삭제 하시겠습니까?\" 확인 후 삭제됨. 삭제 뒤 \"삭제되었습니다.\" 메시지가 뜨고 다시 조회됨",
+      "팝업에서 조회하지 않고 OK 를 누르면 \"조회 후 추가하십시오.\", 행을 체크하지 않으면 \"행이 선택되지 않았습니다.\" 메시지가 뜸",
+      "입력, Delete 버튼은 Div 가 비어 있으면 비활성임",
+      "Save(F7): 고친 행만 저장함. 고친 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸. 저장 뒤 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 다시 조회됨",
+      "Insert(F8), Delete(F9): 버튼은 보이지만 동작 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment Lot Size 그리드",
+     "lines": [
+      "입력 가능 칸: Lot Size, Increment, Active, Container Split(제목 앞 빨간 점, 필수). 나머지 칸은 입력 불가",
+      "EDIT 버튼 권한이 없는 사용자는 그리드 전체가 읽기 전용임",
+      "Lot Size, Increment: 0보다 큰 정수. 0 이거나 비어 있으면 \"0보다 큰 정수를 입력하십시오.\" 메시지가 뜨고 해당 칸이 표시됨",
+      "Lot Size 가 Increment 보다 작으면 \"{0}은 {1} 보다 클 수 없습니다.\" 메시지에 Increment, Lot Size 가 들어가 뜨고 저장되지 않음",
+      "Active, Container Split: Y 또는 N",
+      "Div, Operation Group, From Site, To Site, Model, Nick Name 은 같은 값끼리 세로로 병합되어 보임",
+      "Created By, Creation Date, Last Updated By, Last Update Date: 저장 때 채워짐"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "출하 Lot Size 기준정보(SCP_MST_SHIPMENT_LOT_SIZE)를 관리하는 Shipping Master 화면임",
+  "위쪽 조회 조건, 버튼 줄, Shipment Lot Size 그리드 1개로 구성됨. 입력, Delete 버튼은 후보를 골라 일괄 등록, 삭제하는 팝업을 엶",
+  "조회 → 그리드에서 Lot Size, Increment, Active, Container Split 수정 → Save 순서로 작업함. 새 조합은 입력 팝업에서 후보를 골라 그리드에 올린 뒤 값을 넣고 Save 함",
+  "저장한 Lot Size 는 SSP Plan(Auto & ESS), SSP Plan(Auto & ESS)-WA_UC 화면 조회에서 읽음"
+ ]
+}

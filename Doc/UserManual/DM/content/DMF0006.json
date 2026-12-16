@@ -45,7 +45,7 @@
       "Insert(F8): 새 행의 Div 는 조회 조건 Div 값으로 채워짐",
       "Save(F7): 신규 행의 Div, Sales Site, Customer PJT, Customer Model 이 기존 행과 같으면 \"동일한 [Division], [Sales Site], [Customer PJT], [Customer MODEL]이(가) 존재합니다.\" 메시지가 뜨고 저장이 멈춤",
       "중복 비교 때 대소문자는 구분하지 않음",
-      "저장 중 오류가 나면 \"저장 중 오류가 발생했습니다.\" 메시지가 뜸"
+      "저장 중 오류가 나면 \"저장 중 오류가 발생했습니다.\" 메시지 표시"
      ]
     },
     {

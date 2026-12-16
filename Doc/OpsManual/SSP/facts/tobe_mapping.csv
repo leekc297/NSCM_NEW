@@ -1,0 +1,10 @@
+﻿screen,page,items,implemented,other
+DMF0045,demand/shipment-request,80,51,29
+SCP0033,shipping/shipment-semi-dept-day,36,26,10
+SSP0014,shipping/shipment-model-pic,50,39,11
+SSP0019,shipping/shipment-change-history,49,27,22
+SSP0021,shipping/shipment-plan-auto-ess,82,52,30
+SSP0023,shipping/shipment-plan-electrode,117,51,66
+SSP0024,shipping/shipment-master-electrode,82,78,4
+SSP0046,demand/shipment-request-ssp0046,80,48,32
+SSP0060,shipping/shipment-plan,117,95,22

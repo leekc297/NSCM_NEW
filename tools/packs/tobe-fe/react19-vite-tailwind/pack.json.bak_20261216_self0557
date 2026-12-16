@@ -1,0 +1,45 @@
+{
+  "name": "react19-vite-tailwind",
+  "axis": "tobeFe",
+  "label": "TO-BE FE React 19 + Vite 6 + Tailwind 4(TanStack Table, api-client)",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "written_at": "2026-12-05",
+  "proposal": "20261204233545_SELF",
+  "entry": { "js": "contract.js", "selftest": "selftest.js" },
+  "provides": ["tobeFacts"],
+  "contracts": {
+    "genGate": {
+      "scaffold": null,
+      "check": "contract.js genGate.check",
+      "when_missing": "미검증",
+      "reason": "scaffold = 화면 생성기 없음(미검증). check = SAMWON CLAUDE.md 금지사항 1(console.log), 2(style={{}} 인라인)와 api-client 우회(axios 직접 import, fetch 호출) 위치 목록"
+    }
+  },
+  "skills": { "required": [], "recommended": ["vercel-react-best-practices"] },
+  "requires": ["node"],
+  "members": [],
+  "values": {
+    "rootEnv": "SAMWON_ROOT",
+    "rootDefault": "C:/Projects/SAMWON_PartnerERP",
+    "webDir": "packages/web",
+    "srcDir": "packages/web/src",
+    "appFile": "packages/web/src/App.tsx",
+    "aliasPrefix": "@/",
+    "featuresAlias": "@/features/",
+    "apiClient": "@/services/api-client",
+    "apiClientFile": "packages/web/src/services/api-client.ts",
+    "httpMethods": ["get", "post", "put", "delete", "patch"],
+    "columnHelperFn": "createColumnHelper",
+    "columnKinds": ["accessor", "display"]
+  },
+  "valueSources": {
+    "framework": "SAMWON_PartnerERP/packages/web/package.json react ^19.0.0(12줄), @tanstack/react-table ^8.20.0(15줄), vite ^6.0.0(37줄), tailwindcss ^4.0.0(38줄)",
+    "alias": "SAMWON_PartnerERP/packages/web/tsconfig.json 17줄 \"@/*\": [\"./src/*\"], vite.config.ts 10줄 '@': ./src",
+    "screens": "SAMWON_PartnerERP/packages/web/src/App.tsx 10줄 React.lazy(() => import(\"@/features/screen/CM_BOARD_010\")), 283줄 <Route path=\"s/cm-board-010\" element={<SL><Screen_CM_BOARD_010 /></SL>} />",
+    "apiCalls": "SAMWON_PartnerERP/packages/web/src/features/screen/CM_BOARD_010.tsx 9줄 import api from '@/services/api-client', 51줄 api.get('/cm/board', { params: searchParams })",
+    "gridColumns": "SAMWON_PartnerERP/packages/web/src/features/screen/CM_BOARD_010.tsx 16줄 const col = createColumnHelper<Row>(), 18줄 col.accessor('SEQ', { header: 'No', size: 60 })",
+    "genGateCheck": "SAMWON_PartnerERP/CLAUDE.md 185~187줄 금지사항 1. console.log 커밋 금지, 2. style={{}} 인라인 → Tailwind CSS"
+  },
+  "writes": []
+}

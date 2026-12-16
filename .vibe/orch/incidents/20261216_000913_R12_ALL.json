@@ -1,0 +1,36 @@
+{
+  "id": "20261216_000913_R12_ALL",
+  "at": "2026-12-16T00:09:13+09:00",
+  "ms": 1797347353958,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_ai_gate.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_ai_gate.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 32 · FAIL 1 · FAIL ② reserve = 사람 지시(manual)도 상한 검사  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_ai_gate.js",
+    "file": "t_ai_gate.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:10:13+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-16 00:07:58). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-16T00:18:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-16 00:07:58)",
+  "waitAt": "2026-12-16T00:10:14+09:00"
+}

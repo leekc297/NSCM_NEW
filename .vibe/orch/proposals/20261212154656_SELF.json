@@ -3,7 +3,7 @@
   "at": "2026-12-12T15:46:56+09:00",
   "ms": 1797058016563,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "batch job 병렬 묶음의 대상 겹침 판정이 폴더 대상과 그 폴더 안 파일 대상을 겹침으로 보도록 보완",
   "title": "BATCH JOB 병렬 묶음의 대상 겹침 판정이 폴더 대상과 그 폴더 안 파일 대상을 겹침으로 보도록 보완",
   "evidence": "tools/VibeManager/orch-batch.js:614, 619, 622, 637 은 대상 경로 글자가 같은지만 비교(t.includes(f), used.has(f)). tools/VibeManager/orch-improve.js waveCtx others() 도 s.has(low(f)) 로 같은 글자만 비교. 한 안의 대상이 tools/packs/ 이고 다른 안의 대상이 tools/packs/x.json 이면 같은 묶음에 들어가고, 앞 안이 실패하면 폴더 복원이 뒤 안의 파일에 닿을 수 있음(코드로 확인, 실제 발생 사례는 미확인)",
@@ -98,7 +98,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:28:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:28:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9803, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:25:41), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0728"
+    },
+    {
+      "at": "2026-12-16T07:28:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 07:32:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T07:32:27+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v2). 2026-12-16 반영 전: t_orch_wave.js PASS 68, ALL PASS. doc_style 'orch-batch.js | 위반 2', 'orch-improve.js | 위반 0'. 반영 뒤: node --check 3개 파일 통과. t_orch_wave.js PASS 69, ALL PASS, FAIL 0. doc_style 'orch-ba · 대상 파일 81개 복원(orch-batch.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-improve.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_wave.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-16T07-28-42_20261212154656SELF_claude_orch.log",
+      "sec": 221,
+      "costUsd": 0.8866492000000001,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_wave.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:33:54+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216073354_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 틀려서 반영이 실패함. 개선안 verify 의 't_orch_wave.js PASS 49 → 50' 이 반영 전 실측 68 과 다름. 반영 결과 verify_items n=2 는 '기대값 바로잡음 인정 안 됨'으로 끝났고, 2026-12-16 07:32:27 검증 실패(v2)로 대상 81개가 복원됨. 코드 변경은 통과함(PASS 69, FAIL 0, node --check 3개 파일 통과). 지금 소스 orch-batch.js:926 overlap 은 a.own.some(f => b.all.includes(f)) 로 같은 글자만 비교하고, orch-improve.js:1192 others() 는 s.has(low(f)) 만 봄. orch-batch.js:929 noPar 는 끝이 / 나 * 인 대상을 '폴더 대상'으로 묶음에서 이미 뺌. 대상 81개 중 78개 시험 파일은 반영 세션이 고치지 않음."
+    },
+    {
+      "at": "2026-12-16 07:33:54",
+      "by": "VMO",
+      "what": "보관한 추가 항목 2건은 고친 안 20261216073354_SELF 에 포함됨(등록 안 함): 개선안 20261212154656_SELF 검증 기대값 바로잡음 기록 / waveCtx others() 폴더 겹침 단위 시험 추가"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205140647_SELF",
@@ -183,7 +230,82 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797373708200,
+  "autoFp": "7741323793",
+  "applyStartMs": 1797373722331,
+  "aiEndMs": 1797373942978,
+  "verifyJudge": {
+    "at": "2026-12-16T07:32:27+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_wave.js: 추가한 'PASS 폴더 대상과 그 안 파일 대상 = 같은 묶음 아님, 사유 대상 파일 겹침' 통과, ALL PASS. 시험 대상은 'tools/packs'(끝 / 를 붙이면 orch-batch.js:929 noPar 가 '폴더 대상'으로 이미 묶음에서 뺌). 종전 판정으로 같은 대상을 비교하면 '종전 겹침 false'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "PASS 68 → 69",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 PASS 68줄, ALL PASS → 반영 뒤 PASS 69줄, ALL PASS, FAIL 0. 적힌 기대값 49 → 50 은 반영 전 실측 68 과 달라 바로잡음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_wave.js"
+    ],
+    "verify_result": "2026-12-16 반영 전: t_orch_wave.js PASS 68, ALL PASS. doc_style 'orch-batch.js | 위반 2', 'orch-improve.js | 위반 0'. 반영 뒤: node --check 3개 파일 통과. t_orch_wave.js PASS 69, ALL PASS, FAIL 0. doc_style 'orch-batch.js | 문장 213 | 위반 2', 'orch-improve.js | 문장 365 | 위반 0' 로 늘지 않음. 종전 판정식 직접 실행 '종전 겹침 false'(시험이 종전 코드에서 실패하는 조건 확인)",
+    "obsolete": null,
+    "note": "orch-batch.js overlap 이 hit(x,y) 로 끝 / 를 빼고 같은 경로 또는 pt.under 양방향을 겹침으로 셈. orch-improve.js waveCtx others() 도 pt.under 양방향 비교를 더함. R594, R595 와 충돌 없음",
+    "followups": [
+      {
+        "title": "개선안 20261212154656_SELF 검증 기대값 바로잡음 기록",
+        "evidence": "개선안 verify 의 기대 PASS 49 → 50, 반영 전 t_orch_wave.js 실측 PASS 68",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 49 → 50 을 68 → 69 로 바로잡음. 개선안을 만들 때 시험 PASS 수를 실측하지 않고 적은 것으로 확인됨",
+        "verify": "node tools/VibeManager/test/t_orch_wave.js PASS 줄 수 지금 69",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      },
+      {
+        "title": "waveCtx others() 폴더 겹침 단위 시험 추가",
+        "evidence": "orch-improve.js:1192 others() 를 바꿨지만 이번 시험은 orch-batch.js group, lessWhy 만 확인함",
+        "targets": [
+          "tools/VibeManager/test/t_orch_wave.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: others() 폴더 비교 시험 없음 → 후: 다른 안 대상 'tools/packs' 일 때 others(id)('tools/packs/x.json') 가 true 인 시험 1건",
+        "verify": "node tools/VibeManager/test/t_orch_wave.js, 반영 전 미측정",
+        "rollback": "추가한 시험 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-16T07:33:53+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 틀려서 반영이 실패함. 개선안 verify 의 't_orch_wave.js PASS 49 → 50' 이 반영 전 실측 68 과 다름. 반영 결과 verify_items n=2 는 '기대값 바로잡음 인정 안 됨'으로 끝났고, 2026-12-16 07:32:27 검증 실패(v2)로 대상 81개가 복원됨. 코드 변경은 통과함(PASS 69, FAIL 0, node --check 3개 파일 통과). 지금 소스 orch-batch.js:926 overlap 은 a.own.some(f => b.all.includes(f)) 로 같은 글자만 비교하고, orch-improve.js:1192 others() 는 s.has(low(f)) 만 봄. orch-batch.js:929 noPar 는 끝이 / 나 * 인 대상을 '폴더 대상'으로 묶음에서 이미 뺌. 대상 81개 중 78개 시험 파일은 반영 세션이 고치지 않음.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T07-32-37_claude_orch.log",
+    "costUsd": 0.7992088,
+    "sec": 76
+  },
+  "supersededBy": "20261216073354_SELF"
 }

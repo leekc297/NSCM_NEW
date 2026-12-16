@@ -1,0 +1,30 @@
+{
+  "id": "20261216134906_SELF",
+  "at": "2026-12-16T13:49:06+09:00",
+  "ms": 1797396546501,
+  "source": "self",
+  "status": "pending",
+  "sig": "vn 기대값 n 와 새 생성 결과 n 의 차이 저장소 index.csv 가 지금 refs.csv 보다 오래됨",
+  "title": "v1 기대값 14 와 새 생성 결과 20 의 차이(저장소 index.csv 가 지금 refs.csv 보다 오래됨)",
+  "evidence": "gen_patches.py --out 실행 결과 refs 1613, index 1613. 저장소 index.csv 는 1569행. 새 생성에서 수동 절 파일의 수동 행 = 20, 저장소 index.csv 에서 = 14. 차이 6행은 claim_proposal.js, t_orbit_ask.js, vm-wizard-model.js, vm-wizard-panel.js 등의 행이며, 종전 사유는 '줄 원문이 refs.csv 와 다름(파일이 그 뒤 바뀜)'임",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "저장소 index.csv 를 지금 refs.csv 기준으로 다시 생성할지 정함. 다른 열린 안(ctx_core_root.diff, harness.diff 다시 만들기)이 끝난 뒤 생성기를 저장소 OUT 으로 한 번 돌림",
+  "verify": "python Doc/vm_multi_project/p9/patches/_gen/gen_patches.py --out %TEMP%/vmo_p9out 의 index 행 수: 지금 1613. 저장소 index.csv: 지금 1569. 다시 생성하면 저장소 index.csv 도 1613행, 수동 절 20 이 기대값",
+  "rollback": "index.csv 를 다시 생성 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216090916_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797397756104,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

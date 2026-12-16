@@ -3,7 +3,7 @@
   "at": "2026-12-13T05:43:42+09:00",
   "ms": 1797108222647,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/history.js|이력상세의작업줄note과프롬프트원문curtext목록제목n줄ittext",
   "title": "사용자 지시 R568 같은 문제: tools/VibeManager/history.js:356 이력 상세의 작업 줄(note)과 프롬프트 원문(cur.text), 목록 제목(338줄 it.text || it.note), Revision 창 메모(243줄 i",
   "evidence": "규칙 R568 \"작업 창의 프롬프트 표시는 사용자가 입력한 글과 첨부만 보이고, VM 이 덧붙인 머리말, 룰, 안내 문구는 첨부나 화면 ID 유무와 관계없이 숨김\" (원래 지시 2026-12-10 10:23 \"입력하지 않은 프롬프트가 너무 많이 보이네요. 원인 찾아서 보완해주세요.\") · tools/VibeManager/history.js:356 ${esc(cur.task)}${cur.note && cur.note !== cur.label ? ` — ${esc(cur.note)}` : ''}",
@@ -36,7 +36,53 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T12:22:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:22:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1222"
+    },
+    {
+      "at": "2026-12-16T12:22:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:24:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 21개 파일 통과, 시험 18개 통과(30초), 문장 규칙 위반 0 · 31.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T12:24:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 12:22:56 반영 전 → 12:23:43 반영 뒤. node --check tools/VibeManager/history.js: check_ok → check_ok. node tools/VibeManager/test/t_hist_console.js tools/VibeManager: exit 0, PASS 74 → exit 0, PASS 77(추가 3건 'PASS bareQ = 머리말 걷어냄, @경로 줄 남김, 구분자 없으면 그대로', 'PASS noteOf = 프롬프트 기록은 걷어낸 원문, 저장 note 는  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/history.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T12-22-10_20261213054342SELF_claude_orch.log",
+      "sec": 109,
+      "costUsd": 0.9755262,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_roles.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:27:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9945, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-16T12:42:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T12:42:01+09:00"
+    }
+  ],
   "plain": {
     "what": "작업 창의 프롬프트 표시는 사용자가 입력한 글과 첨부만 보이고, VM 이 덧붙인 머리말, 룰, 안내 문구는 첨부나 화면 ID 유무와 관계없이 숨김 규칙을 tools/VibeManager/history.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -66,7 +112,57 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797391321527,
+  "autoFp": "7131659604",
+  "applyStartMs": 1797391330032,
+  "aiEndMs": 1797391439480,
+  "verifyJudge": {
+    "at": "2026-12-16T12:24:13+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 21개 파일 통과, 시험 18개 통과(30초), 문장 규칙 위반 0 · 31.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1222",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "history.js"
+  ],
+  "appliedMs": 1797391484945,
+  "synced": [
+    "history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/history.js",
+      "tools/VibeManager/test/t_hist_console.js"
+    ],
+    "verify_result": "2026-12-16 12:22:56 반영 전 → 12:23:43 반영 뒤. node --check tools/VibeManager/history.js: check_ok → check_ok. node tools/VibeManager/test/t_hist_console.js tools/VibeManager: exit 0, PASS 74 → exit 0, PASS 77(추가 3건 'PASS bareQ = 머리말 걷어냄, @경로 줄 남김, 구분자 없으면 그대로', 'PASS noteOf = 프롬프트 기록은 걷어낸 원문, 저장 note 는 그대로, isVma 판정 유지', 'PASS 이력 상세 작업 줄, 프롬프트 원문, 목록 제목 = 사람 글만(머리말 없음)'). t_hist_own.js: exit 0 → exit 0. t_webview_syntax.js tools/VibeManager: exit 0 → exit 0. python tools/Docs/doc_style.py tools/VibeManager/history.js --quiet: 'history.js | 문장 51 | 위반 0' → 'history.js | 문장 51 | 위반 0'. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음(VMO 게이트가 묶음 끝에 1회)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check history.js 통과, t_hist_console.js, t_hist_own.js, t_webview_syntax.js exit 0 확인. run_all.js 전체 시험은 묶음 지시(다른 안 편집이 섞임)로 실행하지 않음. VMO 게이트가 판정함"
+      }
+    ],
+    "obsolete": null,
+    "note": "history.js 에 bareQ(workbench.js:3799 와 같은 기준), noteOf 를 두고 Revision 창 메모(243줄), 목록 제목(342줄), 이력 상세 작업 줄과 프롬프트 원문(360줄)에 씀. 저장 값(note, text), isVma(330줄), 검색 문자열 data-s 는 그대로임. 앞선 반영 20261213054414_SELF(현재와 단추 위치), 20261212181545_SELF(--ok 색)는 이번 대상 줄과 겹치지 않음. 시험용 bareQ, noteOf 를 module.exports 에 추가함",
+    "followups": []
+  },
+  "snap": "prop_20261213054342_SELF",
+  "earlyClosed": "2026-12-16T12:24:45+09:00",
+  "effectiveMs": 1797392521942,
+  "effectiveAt": "2026-12-16T12:42:01+09:00"
 }

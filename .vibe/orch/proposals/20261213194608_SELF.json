@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:46:08+09:00",
   "ms": 1797158768235,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "stay_list.csv 에서 move_list 이동 행이 된 n건 빼기",
   "title": "stay_list.csv 에서 move_list 이동 행이 된 59건 빼기",
   "evidence": "2026-12-13 측정: stay_list.csv 경로 중 move_list.csv 구분 이동인 것 59건. 이번 안이 추가한 57건(asset_class 분류 PROJECT)과 종전 2건. 대기 안 20261213191153_SELF 는 제외 행 101건, 20261213192200_SELF 는 남김 269건만 다룸",
@@ -18,13 +18,99 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:29:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:32:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10057, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1629"
+    },
+    {
+      "at": "2026-12-16T16:32:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:33:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T16:33:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. fu.py 반영 전 'stay_list 중 이동 59' → 반영 뒤 'stay_list 중 이동 0' (2026-12-16 16:33:11). drop_move.py 재실행 결과 drop 0, keep 423, 순번 1~423 연속, 읽고 다시 쓴 결과 원본 바이트와 같음 True · 변경 3개 파일 · 대상 목록 밖 변경 1개: _artifacts/_apply_corporate/SCP0027_PERF_20261216/selftest1209.py",
+      "log": ".vibe\\logs\\2026-12-16T16-32-38_20261213194608SELF_claude_orch.log",
+      "sec": 53,
+      "costUsd": 0.6031469999999999,
+      "files": [
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/selftest1209.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:38:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10061, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209131027_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797406152997,
+  "autoFp": "f743349222",
+  "applyStartMs": 1797406358088,
+  "aiEndMs": 1797406410934,
+  "verifyJudge": {
+    "at": "2026-12-16T16:33:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1629",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797406414175,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 C:/Users/LG/AppData/Local/Temp/p9_131027/fu.py 실행. 출력 'stay_list 중 이동 0' (반영 전 59)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 0, 반영 전 59 → 반영 뒤 0. 2026-12-16 16:33:11"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "verify_result": "fu.py 반영 전 'stay_list 중 이동 59' → 반영 뒤 'stay_list 중 이동 0' (2026-12-16 16:33:11). drop_move.py 재실행 결과 drop 0, keep 423, 순번 1~423 연속, 읽고 다시 쓴 결과 원본 바이트와 같음 True",
+    "obsolete": null,
+    "note": "앞선 반영 20261216143831_SELF, 20261216111033_SELF, 20261213182937_SELF 뒤에도 이동 행 59건이 남아 있었음(반영 전 fu.py 출력). stay_list.csv 를 고치기 직전에 다시 읽고 move_list.csv 구분 '이동' 경로 59건(분류 PROJECT, BASE|BASE-TPL|PACK|PROJECT)만 지운 뒤 순번을 다시 매김. 482행 → 423행. 사용한 스크립트 %TEMP%/p9_131027/drop_move.py. 전체 시험은 지시대로 실행하지 않음. stay_list 건수를 따로 적은 다른 문서가 있는지는 미확인"
+  },
+  "snap": "prop_20261213194608_SELF",
+  "earlyClosed": "2026-12-16T16:33:34+09:00"
 }

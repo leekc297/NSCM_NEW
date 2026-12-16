@@ -163,12 +163,24 @@
   "S16|A|DISCOVER|D7|session:13282a52": {
    "rows": 5,
    "at": "2026-12-09 07:19:19"
+  },
+  "S16|A|DISCOVER|D7|session:a30c9ee1": {
+   "rows": 4,
+   "at": "2026-12-16 04:36:07"
+  },
+  "S16|A|DISCOVER|D7|session:735f591e": {
+   "rows": 3,
+   "at": "2026-12-16 04:36:07"
+  },
+  "S16|A|DISCOVER|D7|session:2ae3fef0": {
+   "rows": 2,
+   "at": "2026-12-16 04:36:07"
   }
  },
- "lastMs": 1796768359925,
- "lastAt": "2026-12-09 07:19:19",
+ "lastMs": 1797363367691,
+ "lastAt": "2026-12-16 04:36:07",
  "lastResult": "개선안 1건",
- "summary": "항목 1개 = 원인 4개. D7|session:13282a52 문장 5건: (나) SCP0005 해시 불일치·procedures.d.ts 수정 주체 미확인(같은 원인, 23:47 TO-BE 사실 재추출 뒤 12-09 00:50:30 t_packs PASS 28 FAIL 0, 세션 줄 10239·10332), (나) 시험 파일 화면 잡힘(줄 10332 files.csv role test, _index.csv test.ts 0개, 폴더 3개 삭제), (나) 도메인 팩 같은 작업 여부(domain-mes FAIL 통과, 줄 10332), (다) 세션 13282a52 12-08 23:29 VS Code 창 다시 로드 뒤 VMO PULSE 보드 위치(top 184px, 51px) 실화면 확인은 사람 몫이라 예외에 넣지 않음. 진행 중인 attach-context.ps1(20261201113001_SELF)과 겹치지 않음. improve_discover.py 반영 전 실행은 셸 승인 대기로 못 함.",
+ "summary": "항목 3개 = 원인 3개. (나) 이미 끝났거나 거짓 경보 3문구는 예외 행 개선안 1건. (다) 세션 a30c9ee1 4건과 세션 735f591e SCP0028 이전 판 대조는 사람 확인: 분석 서버 -Xmx1024m 적용(작업 관리자 명령줄, java 조회가 이 세션에서 막혀 미확인), VMA 실화면 메모리 부족 때 글 실행, 12-10 ~/.gitconfig 변경 주체, Source Upload 창 다시 로드 뒤 push, SCP0028 CheckList 이전 판 대조. 세션 2ae3fef0 '실제 자동 컨설팅 미확인'은 12-14 13:23 뒤 컨설팅이 23:06:43 하루 1회 실행 1건뿐이고 주제가 빈 값(.vibe/orch/consult/meta.json:5)이라 작업 종료 뒤 컨설팅 경로는 아직 돌지 않음. 다음 작업 종료 뒤 컨설팅 기록에서 확인하며 예외에 넣지 않음.\n남은 원인: 없음",
  "left": {},
  "remaining": []
 }

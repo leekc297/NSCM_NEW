@@ -1,0 +1,111 @@
+{
+  "id": "20261215_230750_R12_ALL",
+  "at": "2026-12-15T23:07:50+09:00",
+  "ms": 1797343670997,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_backup_push.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_backup_push.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 24 · FAIL 1 · FAIL ③ credUser 없음 = VM 계정으로 credential 지정 {\"user\":\"leekc297\",\"url\":\"https://github.com/leekc297/NSCM_NEW.git\",\"branch\":\"main\",\"err\":\"\",\"credArg\":\"-c credential.https://github.com.username=leekc297 -c / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_backup_push.js",
+    "file": "t_backup_push.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-15T23:07:51+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-15T23:09:17+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: tools/VibeManager/workbench.js:266 vmBackupTarget 의 credArg 에 2026-12-15(커밋 7b8fbb4b9 18:28:50) '-c credential.https://github.com.helper=manager ' 가 붙었음. tools/VibeManager/test/t_backup_push.js:23 은 credArg 를 예전 문자열 '-c credential.https://github.com.username=leekc297 ' 와 === 로 비교해 FAIL. 계정, URL, err · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_orch_worklist.js · 개선안 등록 20261215230914_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261215230917_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-15T23-07-56_inc20261215230750R12ALL_claude_orch.log",
+      "sec": 69,
+      "turns": 13,
+      "costUsd": 0.8936834,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T01:02:04+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "tools/VibeManager/workbench.js:266 vmBackupTarget 의 credArg 에 2026-12-15(커밋 7b8fbb4b9 18:28:50) '-c credential.https://github.com.helper=manager ' 가 붙었음. tools/VibeManager/test/t_backup_push.js:23 은 credArg 를 예전 문자열 '-c credential.https://github.com.username=leekc297 ' 와 === 로 비교해 FAIL. 계정, URL, err 는 기대와 같음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_backup_push.js tools/VibeManager 단독 재실행(2026-12-15 23:08:43)",
+        "result": "종료코드 0 아님, PASS 24, FAIL 1 = ③ credUser 없음. 실제 credArg '-c credential.https://github.com.username=leekc297 -c credential.https://github.com.helper=manager '"
+      },
+      {
+        "grade": "A",
+        "what": "git log -S 로 helper=manager 추가 커밋 확인, open_proposals.md 에서 t_backup_push, helper=manager 검색",
+        "result": "추가 커밋 7b8fbb4b9(2026-12-15 18:28:50). 대기 개선안 중 같은 원인 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-15 23:08:43 t_backup_push.js 재실행 PASS 24 FAIL 1(사건 재현). 수정 미반영이라 수정 뒤 검증은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_backup_push.js ③ credUser 없음 시험 기대값을 helper=manager 덧붙인 credArg 로 갱신",
+      "evidence": "tools/VibeManager/workbench.js:266 credArg 반환식(2026-12-15 helper=manager 추가, 커밋 7b8fbb4b9), tools/VibeManager/test/t_backup_push.js:23 예전 문자열 비교. 재실행 23:08:43 FAIL 1건 출력",
+      "targets": [
+        "tools/VibeManager/test/t_backup_push.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "23행 t.credArg === '-c credential.https://github.com.username=leekc297 ' → t.credArg === '-c credential.https://github.com.username=leekc297 -c credential.https://github.com.helper=manager '. 머리 주석에 2026-12-15 helper=manager 덧붙임 반영 1줄 추가",
+      "verify": "node tools/VibeManager/test/t_backup_push.js tools/VibeManager. 지금 PASS 24 FAIL 1(23:08:43). 기대 PASS 25 FAIL 0, 종료코드 0",
+      "rollback": "tools/VibeManager/test/t_backup_push.js 23행을 예전 문자열로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "시험 1건이 소스 변경 뒤 기대값을 갱신하지 않음. 같은 서명 과거 사건 0건, 재발 조건 해당 없음",
+      "recurSig": {
+        "rules": [
+          "R12|S2|t_backup_push.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/workbench.js:vmBackupTarget"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "workbench.js:266 vmBackupTarget 주석이 업로드(gyucheollee297) 사유를 그대로 옮겨 적음",
+        "evidence": "workbench.js:266 주석 'gyucheollee297 토큰을 못 받음'. 백업 계정은 leekc297(workbench.js:252 VM_BACKUP). 같은 주석이 업로드 경로 workbench.js:5417 에 있음",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "266행 주석을 백업 계정 leekc297 기준 사유로 고침. 백업에 helper=manager 가 필요한 사유는 미확인이라 확인 뒤 적음",
+        "verify": "node --check tools/VibeManager/workbench.js, node tools/VibeManager/test/t_backup_push.js tools/VibeManager. 주석만 바뀌므로 결과 변화 없음. 반영 전 미측정",
+        "rollback": "266행 주석 원문 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261215230914_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261215230914_INC",
+    "at": "2026-12-15T23:09:17+09:00"
+  },
+  "progressAt": "2026-12-15T23:09:17+09:00"
+}

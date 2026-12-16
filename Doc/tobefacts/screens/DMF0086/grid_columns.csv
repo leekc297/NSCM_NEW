@@ -1,0 +1,3 @@
+﻿"page_key","menu_id","file","line","in_function","context","binding","header","width","visible","isReadOnly","dataType","format","other_props","via"
+"demand/ampc","DMF0086","features/demand/src/pages/ampc/components/modals/AmpcVersionModal.tsx","53","columns","columns","c.key","label","c.width","true","","","","sClsLblNm lClsLblNm horzAlgnCd visible","meta-map"
+"demand/ampc","DMF0086","features/demand/src/pages/ampc/utils/ampc.pivot.ts","81","buildPeriodColumns","buildPeriodColumns","periodBindingOf(String(r.YYYYMM))","String(r.COL_LABEL ?? r.YYYYMM)","Number(r.COLUMN_WIDTH) || 80","true","","DataType.Number","","align allowDragging allowMerging allowResizing allowSorting _inputEditType _display","object"

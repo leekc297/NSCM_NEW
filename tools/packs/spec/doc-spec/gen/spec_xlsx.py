@@ -66,7 +66,7 @@ ALIASES = {
         'pattern': ['패턴', '화면 패턴', '화면 유형'],
     },
     'controls.csv': {
-        'name': ['컨트롤', '컨트롤명', '컨트롤 ID', '항목ID', '항목 ID', 'ID'],
+        'name': ['컨트롤', '컨트롤명', '컨트롤 ID', '항목ID', '항목 ID', 'ID', '이름'],
         'type': ['종류', '유형', '타입', '컨트롤 종류'],
         'label': ['화면 문구', '라벨', '항목명', '문구'],
         'parent': ['영역', '소속', '소속 영역'],
@@ -77,10 +77,10 @@ ALIASES = {
     },
     'grid_columns.csv': {
         'sheet': ['그리드', '그리드명', '그리드 이름'],
-        'column': ['컬럼', '컬럼ID', '컬럼 ID', '바인딩', '필드'],
+        'column': ['컬럼', '컬럼ID', '컬럼 ID', '바인딩', '필드', '열'],
         'label': ['헤더', '헤더 문구', '컬럼명', '컬럼 이름'],
         'sort': ['순서', '표시 순서', 'No'],
-        'cell_type': ['형식', '유형', '타입', '셀 형식'],
+        'cell_type': ['형식', '유형', '타입', '셀 형식', '셀 종류'],
         'decimals': ['소수', '소수 자리', '소수점'],
         'max_length': ['최대 길이', '길이'],
         'width': ['폭', '너비'],
@@ -104,7 +104,7 @@ ALIASES = {
         'target': ['대상', '검증 대상'],
         'seq': ['순서'],
         'scope': ['시점', '검증 시점'],
-        'cond_kind': ['검증 종류', '종류'],
+        'cond_kind': ['검증 종류', '종류', '검사 종류'],
         'cond': ['검증 식', '조건', '식'],
         'min': ['최소', '최소값'],
         'max': ['최대', '최대값'],
@@ -292,6 +292,10 @@ class SpecEngine:
                 if dcol == 'sheet':
                     m = re.split(r'[:：\-]', text, maxsplit=1)
                     dval = m[1].strip() if len(m) > 1 and m[1].strip() else None
+                    if not dval:
+                        # 구분 기호 없는 제목: '그리드 열 GRD_MASTER', '그리드 GRD_MAIN'
+                        g = re.match(r'^\s*그리드\s*(?:열|컬럼)?\s+(\S.*)$', text)
+                        dval = g.group(1).strip() if g and g.group(1).strip() not in ('열', '컬럼') else None
                 return (fname, dcol, dval)
         return None
 

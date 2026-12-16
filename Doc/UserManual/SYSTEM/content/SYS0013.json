@@ -51,9 +51,9 @@
      "title": "버튼",
      "lines": [
       "Insert(F8), Delete(F9), Save(F7): 커서가 있는 그리드에 적용됨",
-      "Query 를 고르지 않고 Delete 하면 \"Query 를 선택하세요.\" 메시지가 뜸",
-      "Save 를 누르면 \"{0} 행을 저장하시겠습니까?\" 확인 창이 뜨고, 필수 칸이 비어 있으면 \"필수 입력란을 입력해 주세요.\" 메시지가 뜸",
-      "저장이 안 되면 \"저장에 실패하였습니다.\" 메시지가 뜸"
+      "Query 를 고르지 않고 Delete 하면 \"Query 를 선택하세요.\" 메시지 표시",
+      "Save 를 누르면 \"{0} 행을 저장하시겠습니까?\" 확인 창이 뜨고, 필수 칸이 비어 있으면 \"필수 입력란을 입력해 주세요.\" 메시지 표시",
+      "저장이 안 되면 \"저장에 실패하였습니다.\" 메시지 표시"
      ]
     },
     {
@@ -73,7 +73,7 @@
      "lines": [
       "View 칸 아이콘을 누르면 SQL Query 팝업이 열림",
       "팝업 위쪽에 Report Name, Description, Role 을 입력하고 SQL 칸에 SQL 문을 적음",
-      "Confirm: SQL 을 실행하지 않고 구문만 확인함. 맞으면 \"SQL구문이 확인되었습니다.\", 틀리면 \"SQL 구문이 틀렸습니다.\" 메시지가 뜸",
+      "Confirm: SQL 을 실행하지 않고 구문만 확인함. 맞으면 \"SQL구문이 확인되었습니다.\", 틀리면 \"SQL 구문이 틀렸습니다.\" 메시지 표시",
       "Columns: 결과에 보일 컬럼. 집계 방법은 SUM, MAX, MIN, COUNT 중 고르고 비워 두면 묶음 기준 컬럼이 됨",
       "Condition: SQL 안 @이름, :이름 자리에 넣을 조건 값. Save 로 저장하고 Cancel 로 닫음"
      ]
@@ -85,7 +85,7 @@
       "Register 탭에서 고른 Query 의 Report Name, Description, Role 이 입력 불가로 나옴",
       "Columns, Condition, SQL, Result 영역으로 나뉨",
       "Condition 값을 넣고 Execute 를 누르면 조건이 SQL 에 들어가 Result 에 결과가 나옴",
-      "Query 를 고르지 않고 Execute 하면 \"실행할 Query 를 선택하세요.\" 메시지가 뜸"
+      "Query 를 고르지 않고 Execute 하면 \"실행할 Query 를 선택하세요.\" 메시지 표시"
      ]
     }
    ]

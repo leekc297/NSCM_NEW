@@ -1,0 +1,12 @@
+diff --git a/tools/packs/selftest_all.js b/tools/packs/selftest_all.js
+--- a/tools/packs/selftest_all.js
++++ b/tools/packs/selftest_all.js
+@@ -21,7 +21,7 @@
+ const cp = require('child_process');
+ 
+ const PACKS = __dirname;
+-const ROOT = path.resolve(PACKS, '..', '..');
++const ROOT = require(path.join(__dirname, '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const TIMEOUT = 180000;
+ const REQ_KEYS = ['name', 'axis', 'provides', 'skills', 'requires', 'members', 'selftest'];
+ const HARD_KEYS = ['name', 'axis', 'provides', 'selftest'];

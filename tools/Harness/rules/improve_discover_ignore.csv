@@ -15,3 +15,6 @@ source,pattern,reason,decided_at,by
 ^session:13282a52$,수정 주체는 미확인,"procedures.d.ts 뒤 해시 불일치는 12-08 23:47 TO-BE 재추출로 해소, 12-09 00:50 t_packs PASS, 세션 줄 10239·10332",2026-12-09,VMO 확인
 ^session:13282a52$,시험 파일까지 화면으로 잡는,"12-09 00:50 시험 파일 3개 files.csv role test, _index.csv test.ts 0개, 세션 줄 10332",2026-12-09,VMO 확인
 ^session:13282a52$,같은 작업인지는 미확인,"domain-mes 팩 12-09 00:50 t_packs 통과, 세션 줄 10332",2026-12-09,VMO 확인
+^session:735f591e$,자가진단에서 오류가 사라졌는지,"vm_errors.jsonl 'undefined is not a function' 마지막 794행 12-14 12:10:15, 수정 13:21 뒤 795~815행(12-15 23:53까지) 0건",2026-12-16,VMO 확인
+^session:735f591e$,J20261127_103949 작업 정리,".vibe/jobs 작업 폴더 17개에 J20261127_103949 없음(2026-12-16 04:4x 확인)",2026-12-16,VMO 확인
+^session:2ae3fef0$,실제 컨설팅에서 스킬 사용,"세션 2ae3fef0 줄 126 같은 행에 11-30~12-02 보고서 4건 frontend-design 사용 기록 있음",2026-12-16,VMO 확인

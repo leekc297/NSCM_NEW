@@ -1,0 +1,12 @@
+diff --git a/tools/Harness/verify/gen_param_map_manual.py b/tools/Harness/verify/gen_param_map_manual.py
+--- a/tools/Harness/verify/gen_param_map_manual.py
++++ b/tools/Harness/verify/gen_param_map_manual.py
+@@ -26,7 +26,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+ except Exception: pass
+ P = lambda *a: os.path.join(ROOT, *a)

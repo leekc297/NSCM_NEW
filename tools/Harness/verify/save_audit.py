@@ -20,7 +20,8 @@ if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
     import os as _o, sys as _s
     try:
         _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
-        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+        _ids = [a for a in _s.argv[1:] if not a.startswith('-')]  # 첫 위치 인자 = 화면ID(개선안 20261213150445_SELF)
+        _st = _vc.stage_applies(_vc._lite_pick(), 2, _ids[0] if _ids else None)
     except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
         _st = {'applies': True, 'reason': ''}
     if not _st['applies']:
@@ -277,6 +278,13 @@ def main():
 
 
 if __name__ == '__main__':
+    # 2026-12-16 개선안 20261216044348_SELF: 허용 옵션(--asis <값>, --selftest) 밖 '-' 인자나 화면ID 없음이면 save_audit.json 을 쓰기 전에 사용법만 찍고 끝낸다
+    a = sys.argv
+    bad = [x for i, x in enumerate(a[1:], 1) if x.startswith('-') and x not in ('--asis', '--selftest') and a[i - 1] != '--asis']
+    if bad:
+        print(__doc__); sys.exit(0 if all(x in ('--help', '-h') for x in bad) else 2)
     if '--selftest' in sys.argv:
         sys.exit(selftest())
+    if len(a) < 2 or a[1].startswith('-'):
+        print(__doc__); sys.exit(2)
     main()

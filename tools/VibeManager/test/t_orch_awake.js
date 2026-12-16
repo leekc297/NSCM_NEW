@@ -6,8 +6,8 @@ const path = require('path'); const fs = require('fs'); const cp = require('chil
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : String(x === undefined ? '' : x).slice(0, 300)); if (!c) ok = false; };
 const aw = require(path.join(dir, 'orch-awake'));
-let cfg = {}, st = null, lim = false; const ch = [];
-aw.init({ cfg: () => cfg, state: () => st, aiStop: () => lim, onChange: w => ch.push(w), timer: false });
+let cfg = {}, st = null, lim = false, wk = { jobs: 0, chains: 0 }; const ch = [];
+aw.init({ cfg: () => cfg, state: () => st, aiStop: () => lim, work: () => wk, onChange: w => ch.push(w), timer: false });
 const W = () => aw.wanted();
 if (process.platform === 'win32') {
   chk('1 BATCH JOB 없음 = 끔', W().on === false && /없음/.test(W().why));
@@ -18,6 +18,15 @@ if (process.platform === 'win32') {
   st = { id: 'B1', phase: 'run' }; cfg = { batchKeepAwake: false }; chk('6 설정 꺼짐 = 끔', W().on === false && /설정 꺼짐/.test(W().why));
   cfg = { enabled: false }; chk('7 VMO 꺼짐 = 끔', W().on === false); cfg = { selfAutoApply: false }; chk('8 자동 반영 꺼짐 = 끔', W().on === false); cfg = {};
   lim = true; chk('9 AI 한도 멈춤 = 끔', W().on === false && /한도/.test(W().why)); lim = false;
+  // 개선안 20261213170859_SELF(R588): VMW 작업, 화면 체인 실행 중 = 켬. 자동 반영 꺼짐, BATCH JOB 멈춤, AI 한도보다 앞
+  st = null; wk = { jobs: 1, chains: 0 }; chk('27 VMW 작업 실행 중 = 켬(BATCH JOB 없음)', W().on === true && /VMW 작업 1개/.test(W().why), W().why);
+  wk = { jobs: 0, chains: 2 }; chk('28 화면 체인 실행 중 = 켬', W().on === true && /화면 체인 2개/.test(W().why), W().why);
+  cfg = { selfAutoApply: false }; st = { id: 'B1', phase: 'run', paused: true }; lim = true; chk('29 작업 실행 판정이 자동 반영 꺼짐, BATCH JOB 멈춤, AI 한도보다 앞', W().on === true, W().why);
+  cfg = { batchKeepAwake: false }; chk('30 설정 꺼짐이면 작업 실행 중이어도 끔', W().on === false); cfg = { enabled: false }; chk('31 VMO 꺼짐이면 끔', W().on === false);
+  cfg = {}; lim = false; st = null; wk = { jobs: 0, chains: 0 }; chk('32 작업 끝남 = 끔(sync 가 해제)', W().on === false && /없음/.test(W().why));
+  const wn = aw.workNow(); chk('33 기본 판정 = job-runner 안 올라온 프로세스에서 VMW 작업 0, 체인 수는 orch-state', wn.jobs === 0 && Number.isInteger(wn.chains), JSON.stringify(wn));
+  const J = fs.readFileSync(path.join(dir, 'job-runner.js'), 'utf8'); chk('34 job-runner 에 깨어 있기 해제 코드 없음, running 내보냄', !/orch-awake/.test(J) && /module\.exports = \{[^}]*\brunning\b/.test(J));
+  st = { id: 'B1', phase: 'run' };
   const alive = pid => { try { return /powershell/i.test(cp.execFileSync('tasklist', ['/FI', `PID eq ${pid}`, '/NH'], { encoding: 'utf8', windowsHide: true })); } catch { return false; } };
   const r1 = aw.sync(); chk('10 진행 중 sync = 도우미 프로세스 뜸', r1.on && r1.pid > 0, JSON.stringify(r1));
   const pid = r1.pid;

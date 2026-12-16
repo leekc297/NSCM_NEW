@@ -1,0 +1,101 @@
+{
+ "id": "SCP0041",
+ "uiName": "Stock OSP",
+ "menuPath": "SCP> Supply Master> Stock OSP",
+ "captures": [
+  "captures/SCP0041.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0041/",
+  "Doc/asisfacts/screens/SCP0041/",
+  "Doc/gen/SCP0041/"
+ ],
+ "buttons": [
+  "Osp Stock:FORM_DATA",
+  "Osp Stock:SEARCH",
+  "Osp Stock:UPLOAD",
+  "Osp Stock:UPLOAD_SAVE",
+  "Pack Hold Stock:SAVE",
+  "Pack Hold Stock:SEARCH"
+ ],
+ "definition": "외주(OSP) Plant 의 Model 별 재고를 Excel 로 올리고 조회하며, Pack Hold 재고의 수량과 예상 일자를 수정하는 화면",
+ "pages": [
+  {
+   "title": "Stock OSP",
+   "keyPoint": "Osp Stock 탭은 그리드에서 수정하지 않고 Excel Upload 로만 등록함. Pack Hold Stock 탭은 Status 가 HOLD 인 행만 수정됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.578,
+     "y": 0.19
+    },
+    {
+     "no": 3,
+     "x": 0.141,
+     "y": 0.228
+    },
+    {
+     "no": 4,
+     "x": 0.182,
+     "y": 0.228
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 나오며 전극(Electrode) Division 은 빠짐. 권한 Division 이 없으면 \"Division 을 선택하세요.\" 메시지가 뜸",
+      "Plant Site: 고른 Div 의 외주 Plant 만 나옴. 복수 선택 가능",
+      "Model/Nickname: 돋보기를 누르면 자재 찾기 팝업이 열림",
+      "Inventory Date: 필수. Osp Stock 탭은 기준 주 시작일 ~ 11개월 뒤, Pack Hold Stock 탭은 오늘 3개월 전 ~ 9개월 뒤가 기본값이며 탭을 바꾸면 그 탭 기본값으로 바뀜",
+      "Cutoff Date, Inspection, Status: Pack Hold Stock 탭에서만 나옴. Cutoff Date 는 필수, 기본값 오늘 ~ 오늘",
+      "Search 는 열려 있는 탭만 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Excel Form: Osp Stock 탭 업로드 양식을 내려받음. 양식 칸은 Div*, Plant Site Code*, Model*, Date(YYYYMMDD)*, Valuation Type, Qty(EOH)*, Cell From site, Comment, Box 임",
+      "Excel Upload: Excel Upload 팝업을 엶. Osp Stock 탭에서만 나옴",
+      "Save(F7): Pack Hold Stock 탭에서만 나옴. 저장 뒤 \"저장되었습니다.\" 메시지가 뜨고 다시 조회함. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Osp Stock 탭, Excel Upload 팝업",
+     "lines": [
+      "그리드는 조회 전용. Div, Plant Site, Model, Date, Qty 가 필수 항목임(제목 앞 빨간 점)",
+      "Excel Upload 팝업에서 .xlsx, .xls 파일을 고르면 바로 검증하고 Success, Error, Total 건수와 오류 행을 보여줌",
+      "오류 행이 있으면 \"오류 행이 존재하여 저장할 수 없습니다. 파일을 수정 후 다시 업로드하세요.\" 메시지가 뜸. 정상 행이 0건이면 \"저장할 데이터가 없습니다.\" 메시지가 뜸",
+      "검증이 끝나면 \"검증이 완료되었습니다. 결과 확인 후 OK 를 눌러 저장하세요.\" 메시지가 뜨고 OK 를 누르면 저장됨. 저장 뒤 \"다시 조회하시겠습니까?\" 확인 창이 뜸",
+      "파일 없이 OK 를 누르면 \"선택한 파일정보가 없습니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Pack Hold Stock 탭",
+     "lines": [
+      "입력 가능한 칸: 수량, 예상 시작일, 예상 완료일. Status 가 HOLD 인 행만 수정되고 RELEASE 행은 조회 전용",
+      "예상 시작일이 예상 완료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\" 메시지가 뜨고 값이 되돌아감. 저장 때 다시 검사함",
+      "달력에 없는 날짜를 넣으면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\" 메시지가 뜸",
+      "관리번호, 실제 완료일, 변경점 신청자, 수정자, Change Date 는 조회 전용"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "외주 Plant 재고(Osp Stock)와 Pack Hold 재고(Pack Hold Stock)를 관리하는 Supply Master 화면임",
+  "위쪽 조회 조건, Osp Stock 탭, Pack Hold Stock 탭으로 구성됨. 자재 찾기 팝업과 Excel Upload 팝업이 있음",
+  "Osp Stock 은 Excel Form 내려받기 → 파일 작성 → Excel Upload 순서로 등록함. Pack Hold Stock 은 Search → HOLD 행 수정 → Save 순서로 작업함",
+  "저장한 재고는 SCP0015, SCP0040 화면이 읽음"
+ ]
+}

@@ -12,14 +12,17 @@ const args = process.argv.slice(2); const dir = path.resolve(args.find(a => !a.s
 const only = (() => { const i = args.indexOf('--only'); return i >= 0 && args[i + 1] ? args[i + 1].split(',') : null; })();
 const SKIP = ['t_orch_agent_real.js', 't_orch_agent_diag.js']; const TIMEOUT = 300000; const MAXBUF = 32 * 1024 * 1024;
 const files = fs.readdirSync(path.join(dir, 'test')).filter(f => /^t_.*\.js$/.test(f) && !SKIP.includes(f) && (!only || only.includes(f.replace(/\.js$/, '')))).sort();
-const PAR = (() => {
+// 개선안 20261214144845_INC: 시작 때 1개로 정해도 시험 1개가 끝날 때마다 다시 계산해 늘림(줄이지는 않음). 사건 20261214_144219 = 12:52 1587MB 로 1개 시작, 12:57 3533MB 회복 뒤에도 1개로 돌아 907초
+//   VM_TEST_PAR 를 준 실행은 그 값 고정. 결과 par, parWhy = 시작 값, parMax = 가장 컸던 동시 개수, parUp = [{sec, from, to, why}]. --json 이면 30초마다 stdout 에 PROG 한 줄
+const parOf = () => {
   const v = parseInt(process.env.VM_TEST_PAR, 10); if (v >= 1) return { n: v, why: `VM_TEST_PAR=${v}` };
   // 2026-12-03 사용자 지시 '게이트 시간이 너무 길어요': 남은 메모리 4096MB 이상이면 코어 절반(최대 8). 11:20~11:24 실측 4개 111.1초, 6개 80.8초, 8개 67.0초·60.5초(181/181 통과, 남은 메모리 최저 5617MB)
   const free = Math.round(os.freemem() / 1048576); const cores = (os.cpus() || []).length || 1; const big = Math.max(4, Math.min(8, Math.floor(cores / 2)));
   return free < 3072 ? { n: 1, why: `남은 메모리 ${free}MB < 3072MB` } : free < 4096 ? { n: 4, why: `남은 메모리 ${free}MB < 4096MB` } : { n: big, why: `기본(남은 메모리 ${free}MB, 코어 ${cores})` };
-})();
+};
+const PAR = parOf();
 const HUMAN = !args.includes('--json');
-const out = { dir, at: new Date().toISOString(), files: [], pass: 0, fail: 0, skipped: SKIP, rerun: [], removed: [], par: PAR.n, parWhy: PAR.why, parRerun: [] };
+const out = { dir, at: new Date().toISOString(), files: [], pass: 0, fail: 0, skipped: SKIP, rerun: [], removed: [], par: PAR.n, parWhy: PAR.why, parMax: PAR.n, parUp: [], parRerun: [] };
 const t00 = Date.now();
 // 직전 실행의 파일별 소요(오래 걸린 시험 먼저 시작용). 저장소 밖 임시 폴더에 둠(VM 폴더 변경 감지에 걸리지 않게)
 const MSFILE = path.join(os.tmpdir(), `vm_run_all_ms_${require('crypto').createHash('md5').update(dir.toLowerCase()).digest('hex').slice(0, 12)}.json`);
@@ -37,6 +40,73 @@ const mkRec = (f, t0, stdout, stderr, code) => {
 // 2026-12-03 사용자 지시 '게이트 시간이 너무 길어요': 시험 자식에게 workbench 후속 프로세스 조회 끔(VM_TEST_NO_DESC=1), Claude 결과 뒤 입력 닫기 대기 2500 → 200ms.
 //   시험의 가짜 Claude 는 자식 프로세스를 띄우지 않음. 11:12 실측 PowerShell 조회 70회 69.2초. 종전 동작 = VM_TEST_REAL_WAIT=1
 const TEST_ENV = process.env.VM_TEST_REAL_WAIT === '1' ? process.env : Object.assign({}, process.env, { VM_TEST_NO_DESC: process.env.VM_TEST_NO_DESC || '1', VM_TEST_CLAUDE_IDLE_MS: process.env.VM_TEST_CLAUDE_IDLE_MS || '200' });
+// 개선안 20261216020630_INC: --trace <출력 JSON> = 시험마다 읽은 파일(node fs 읽기, 실행한 python 의 open, import 한 .py/.pyc, 폴더 목록)을 기록해 표로 남김.
+//   node = NODE_OPTIONS --require 추적 모듈(자식 프로세스 env 에도 넣음), python = PYTHONPATH 앞 sitecustomize.py 의 audit hook. python -I 로 띄운 자식은 기록하지 못함
+//   표 = { at, root, tests: { 't_x.js': { files: [저장소 기준 경로], dirs: [목록을 읽은 폴더] } } }. 자가진단 S2 가 VM 밖 변경으로만 무효가 됐을 때 다시 실행할 시험을 고르는 데 씀
+const TRACE_OUT = (() => { const i = args.indexOf('--trace'); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? path.resolve(args[i + 1]) : null; })();
+const TRACE_DIR = TRACE_OUT ? path.join(os.tmpdir(), `vm_trace_${process.pid}`) : null;
+const TRACE_NODE = `'use strict';const fs=require('fs');const path=require('path');let F=process.env.VM_TRACE_FILE;const TD=process.env.VM_TRACE_DIR;const B=path.basename(process.argv[1]||'');
+if(!F&&TD&&/^t_.*\\.js$/.test(B)){F=path.join(TD,B+'.log');process.env.VM_TRACE_FILE=F;}
+if(F&&!global.__vmTrace){global.__vmTrace=1;const ap=fs.appendFileSync;const seen=new Set();let busy=false;
+const note=(k,p)=>{if(busy)return;try{if(p&&typeof p==='object'&&p.href)p=require('url').fileURLToPath(p);else if(Buffer.isBuffer(p))p=p.toString();if(typeof p!=='string'||!p)return;const s=k+'\\t'+path.resolve(p);if(seen.has(s))return;seen.add(s);busy=true;ap(F,s+'\\n');}catch{}finally{busy=false;}};
+const wrap=(o,n,k)=>{const f=o[n];if(typeof f!=='function')return;o[n]=function(p,...r){note(k,p);return f.call(this,p,...r);};};
+for(const n of ['readFileSync','readFile','existsSync','statSync','stat','lstatSync','lstat','openSync','open','createReadStream','accessSync','access','copyFileSync','copyFile'])wrap(fs,n,'f');
+for(const n of ['readdirSync','readdir','opendirSync','opendir'])wrap(fs,n,'d');
+for(const n of ['readFile','stat','lstat','open','access','copyFile'])wrap(fs.promises,n,'f');for(const n of ['readdir','opendir'])wrap(fs.promises,n,'d');
+const cp=require('child_process');const keep=['VM_TRACE_FILE','VM_TRACE_DIR','NODE_OPTIONS','PYTHONPATH'];
+for(const n of ['spawn','spawnSync','execFile','execFileSync','exec','execSync','fork']){const f=cp[n];if(typeof f!=='function')continue;cp[n]=function(...a){for(const x of a)if(x&&typeof x==='object'&&!Array.isArray(x)&&x.env&&typeof x.env==='object'){for(const k of keep)if(process.env[k]&&k!=='PYTHONPATH'&&!(k in x.env))x.env[k]=process.env[k];if(process.env.PYTHONPATH){const pp=String(x.env.PYTHONPATH||'');const td=process.env.PYTHONPATH.split(path.delimiter)[0];if(!pp.split(path.delimiter).includes(td))x.env.PYTHONPATH=pp?td+path.delimiter+pp:td;}}return f.apply(this,a);};}}
+`;
+const TRACE_PY = `import os, sys
+_F = os.environ.get('VM_TRACE_FILE')
+if _F:
+    _seen = set()
+    _busy = [False]
+    def _vm_trace(ev, args):
+        if _busy[0]:
+            return
+        if ev == 'open':
+            k = 'f'
+        elif ev in ('os.listdir', 'os.scandir'):
+            k = 'd'
+        else:
+            return
+        try:
+            p = args[0] if args else None
+            if p is None:
+                p = '.'
+            if isinstance(p, int):
+                return
+            if isinstance(p, bytes):
+                p = p.decode('utf-8', 'replace')
+            s = k + '\\t' + os.path.abspath(os.fspath(p))
+            if s in _seen:
+                return
+            _seen.add(s)
+            _busy[0] = True
+            with open(_F, 'a', encoding='utf-8') as fh:
+                fh.write(s + '\\n')
+        except Exception:
+            pass
+        finally:
+            _busy[0] = False
+    sys.addaudithook(_vm_trace)
+`;
+if (TRACE_DIR) { fs.mkdirSync(TRACE_DIR, { recursive: true }); fs.writeFileSync(path.join(TRACE_DIR, 'vm_trace.js'), TRACE_NODE); fs.writeFileSync(path.join(TRACE_DIR, 'sitecustomize.py'), TRACE_PY); }
+const traceLog = f => path.join(TRACE_DIR, `${f}.log`);
+// 추적 실행 = 시험 자식 env 에 추적 폴더(VM_TRACE_DIR)를 넣음. 시험 프로세스의 추적 모듈이 자기 시험 파일 이름으로 VM_TRACE_FILE 을 정해 자식에게 물려줌. 바깥 추적의 VM_TRACE_FILE 은 비움(안쪽 run_all --trace 가 바깥 기록에 섞이지 않게)
+if (TRACE_DIR) Object.assign(TEST_ENV, { VM_TRACE_DIR: TRACE_DIR, VM_TRACE_FILE: '', NODE_OPTIONS: `${TEST_ENV.NODE_OPTIONS ? `${TEST_ENV.NODE_OPTIONS} ` : ''}--require "${path.join(TRACE_DIR, 'vm_trace.js').replace(/\\/g, '/')}"`, PYTHONPATH: TRACE_DIR + (TEST_ENV.PYTHONPATH ? path.delimiter + TEST_ENV.PYTHONPATH : '') });
+/** 추적 기록 → 저장소 기준 경로(소문자 비교는 읽는 쪽). __pycache__/x.cpython-NN.pyc 는 x.py 로 바꿈. 저장소 밖, node_modules, 추적 폴더는 뺌 */
+function traceTable(root) {
+  const tests = {}; const rootN = path.resolve(root).replace(/\\/g, '/'); const rl = rootN.toLowerCase() + '/';
+  const rel = a => { let p = path.resolve(a).replace(/\\/g, '/'); if (!p.toLowerCase().startsWith(rl)) return null; p = p.slice(rl.length); if (/(^|\/)node_modules\//i.test(p)) return null; const m = /^(.*\/)?__pycache__\/([^/.]+)\.[^/]*\.pyc$/i.exec(p); return m ? `${m[1] || ''}${m[2]}.py` : p; };
+  for (const f of files) {
+    let t = ''; try { t = fs.readFileSync(traceLog(f), 'utf8'); } catch { }
+    const fs1 = new Set(), ds = new Set();
+    for (const l of t.split(/\r?\n/)) { const i = l.indexOf('\t'); if (i < 0) continue; const p = rel(l.slice(i + 1)); if (!p) continue; (l[0] === 'd' ? ds : fs1).add(p); }
+    tests[f] = { files: [...fs1].sort(), dirs: [...ds].sort() };
+  }
+  return { at: new Date().toISOString(), root: rootN, tests };
+}
 // 비동기 실행(동시 실행용). 시간 제한·출력 상한은 종전 spawnSync 와 같음(제한 넘으면 '오류 ETIMEDOUT')
 const runOne = f => new Promise(resolve => {
   const t0 = Date.now(); let so = '', se = '', killed = null, done = false, ch = null, tm = null, late = null;
@@ -78,21 +148,23 @@ const settle = async (f, t0, rec, solo) => {
   again.parSolo = `동시 실행 실패 뒤 혼자 다시 돌려도 실패(첫 실패 ${first.failLines[0] || `종료 코드 ${first.code}`})`.slice(0, 300); return again;
 };
 (async () => {
-  if (PAR.n <= 1) {
-    for (const f of files) { const { t0, rec } = await runOne(f); finish(await settle(f, t0, rec, false)); }
-  } else {
-    // 오래 걸린 시험 먼저(직전 기록 있는 것 소요 큰 순, 기록 없는 것은 그 뒤 이름순)
-    const order = files.slice().sort((a, b) => { const x = prevMs[a], y = prevMs[b]; if (x != null && y != null) return y - x || (a < b ? -1 : 1); if (x != null) return -1; if (y != null) return 1; return a < b ? -1 : a > b ? 1 : 0; });
-    const failed = []; let next = 0;
-    const worker = async () => { while (next < order.length) { const f = order[next++]; const { t0, rec } = await runOne(f); if (rec.ok || asRemoved(f, rec)) finish(rec); else failed.push({ f, t0, rec }); } };
-    await Promise.all(Array.from({ length: Math.min(PAR.n, order.length) }, worker));
-    // 동시 실행에서 실패한 시험 = 나머지가 다 끝난 뒤 이름순으로 하나씩 혼자 다시 돌림
-    failed.sort((a, b) => (a.f < b.f ? -1 : 1));
-    for (const x of failed) finish(await settle(x.f, x.t0, x.rec, true));
-    out.files.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
-  }
+  // 시작 1개 = 이름순(종전 순차), 2개 이상 = 오래 걸린 시험 먼저(직전 기록 있는 것 소요 큰 순, 기록 없는 것은 그 뒤 이름순)
+  const order = PAR.n <= 1 ? files.slice() : files.slice().sort((a, b) => { const x = prevMs[a], y = prevMs[b]; if (x != null && y != null) return y - x || (a < b ? -1 : 1); if (x != null) return -1; if (y != null) return 1; return a < b ? -1 : a > b ? 1 : 0; });
+  const failed = []; let next = 0, live = 0; const ws = [];
+  let pAt = t00, nDone = 0;
+  const prog = () => { nDone++; if (HUMAN || Date.now() - pAt < 30000) return; pAt = Date.now(); console.log(`PROG ${nDone}/${order.length} 동시 ${out.parMax} ${Math.round((pAt - t00) / 1000)}초 (시작 ${out.par}: ${out.parWhy})`); };
+  // 시험 1개가 끝날 때마다 다시 계산. 지금보다 크면 작업자를 늘림(줄이지 않음)
+  const raise = () => { if (next >= order.length) return; const p = parOf(); if (p.n <= out.parMax) return; out.parUp.push({ sec: Math.round((Date.now() - t00) / 1000), from: out.parMax, to: p.n, why: p.why }); out.parMax = p.n; fill(); };
+  // 동시 1개일 때 난 실패 = 종전 순차대로 바로 판정(solo false). 2개 이상일 때 난 실패 = 나머지가 다 끝난 뒤 혼자 다시 돌림
+  const worker = async () => { while (next < order.length) { const f = order[next++]; const { t0, rec } = await runOne(f); if (rec.ok || asRemoved(f, rec)) finish(rec); else if (out.parMax <= 1) finish(await settle(f, t0, rec, false)); else failed.push({ f, t0, rec }); prog(); raise(); } };
+  const fill = () => { while (live < Math.min(out.parMax, order.length)) { live++; ws.push(worker()); } };
+  fill(); for (let i = 0; i < ws.length; i++) await ws[i];
+  failed.sort((a, b) => (a.f < b.f ? -1 : 1));
+  for (const x of failed) finish(await settle(x.f, x.t0, x.rec, true));
+  out.files.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
   out.sec = Math.round((Date.now() - t00) / 100) / 10; out.ok = out.files.every(x => x.ok);
   try { const ms = { ...prevMs }; for (const r of out.files) if (!r.removed) ms[r.file] = r.ms; fs.writeFileSync(MSFILE, JSON.stringify(ms)); } catch { }
+  if (TRACE_OUT) { const tt = Date.now(); try { const tb = traceTable(path.resolve(dir, '..', '..')); fs.mkdirSync(path.dirname(TRACE_OUT), { recursive: true }); fs.writeFileSync(TRACE_OUT, JSON.stringify(tb)); out.trace = { out: TRACE_OUT, tests: Object.keys(tb.tests).length, ms: Date.now() - tt }; } catch (e) { out.trace = { error: String(e.message || e).slice(0, 200) }; } try { fs.rmSync(TRACE_DIR, { recursive: true, force: true }); } catch { } }
   if (HUMAN) {
     for (const p of out.parRerun) console.log(`PAR  ${p.file}  동시 실행 중 실패, 혼자 다시 돌려 통과  첫 실패: ${(p.first.failLines[0] || `종료 코드 ${p.first.code}`).slice(0, 120)}`);
     console.log(`${out.ok ? 'ALL OK' : 'SOME FAIL'}  파일 ${out.files.filter(x => x.ok).length}/${out.files.length}  PASS ${out.pass}  FAIL ${out.fail}  재실행 ${out.rerun.length}  삭제 ${out.removed.length}  동시 ${out.par}  동시실패 단독통과 ${out.parRerun.length}  ${out.sec}s`);

@@ -23,10 +23,11 @@ foreach ($s in [regex]::Split(($kept -join "`n"), '[\r\n]+|(?<=[.!?。])\s+')) {
   if ($m.Success -and ($s -match $rxIntent)) { $id = $m.Value; break }
 }
 if (-not $id) { exit 0 }
-$root = if ($env:NSCM_ROOT) { $env:NSCM_ROOT } else { 'C:\Projects\NSCM' }
+$root = if ($env:NSCM_ROOT) { $env:NSCM_ROOT } elseif ($env:VIBE_PROJECT -and (Test-Path -LiteralPath $env:VIBE_PROJECT -PathType Container)) { $env:VIBE_PROJECT } else { Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) }
+$harnessDir = Split-Path -Parent $PSScriptRoot
 $gen = "$root\Doc\gen\$id"
 $lines = @("[Harness] 화면 $id 신규 개발 절차 (tools/Harness/prompts/new_screen.md 전문 Read 필수):",
-  "1) 골격은 사람이 아니라 생성기가 만든다: powershell -File C:\Projects\NSCM\tools\Harness\new-screen.ps1 $id  (이미 Doc\gen\$id 가 있으면 생략)",
+  "1) 골격은 사람이 아니라 생성기가 만든다: powershell -File $harnessDir\new-screen.ps1 $id  (이미 Doc\gen\$id 가 있으면 생략)",
   "2) 생성본의 TODO(이식) 지점만 채운다. 사전(rules/map_*.csv) 규칙 부분은 바꾸지 않는다.",
   "3) 저장할 때마다 check.js 가 돌고, 작업 종료 시 --final 게이트가 __asis-mapping__.md 의 미구현 0 을 요구한다.")
 if (Test-Path "$gen\GEN_NOTES.md") { $lines += ""; $lines += (Get-Content "$gen\GEN_NOTES.md" -Raw -Encoding UTF8) }

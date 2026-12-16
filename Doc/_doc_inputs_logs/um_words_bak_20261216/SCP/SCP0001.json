@@ -1,0 +1,116 @@
+{
+ "id": "SCP0001",
+ "uiName": "Plant Site",
+ "menuPath": "SCP> Supply Master> Plant Site",
+ "captures": [
+  "captures/SCP0001.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0001/",
+  "Doc/asisfacts/screens/SCP0001/"
+ ],
+ "buttons": [
+  "customer:DELETE",
+  "customer:INSERT",
+  "customer:SAVE",
+  "customer:SEARCH",
+  "location:DELETE",
+  "location:INSERT",
+  "location:SAVE",
+  "location:SEARCH",
+  "locationOsp:DELETE",
+  "locationOsp:INSERT",
+  "locationOsp:SAVE",
+  "locationOsp:SEARCH",
+  "site:DELETE",
+  "site:INSERT",
+  "site:SAVE",
+  "site:SEARCH",
+  "vendor:SEARCH"
+ ],
+ "definition": "Division 별 생산 Plant, 외주 Vendor 를 Plant Site 로 등록하고 Site 에 연결된 Location, Customer, Location(OSP) 를 관리하는 화면",
+ "pages": [
+  {
+   "title": "Plant Site",
+   "keyPoint": "Outsourcing = Y 인 Plant Site 는 Location(OSP) 탭만, Outsourcing = N 인 Plant Site 는 Location 탭만 등록할 수 있음. Delete 는 저장 전 신규 행만 지움.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    },
+    {
+     "no": 4,
+     "x": 0.145,
+     "y": 0.676
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 만 콤보에 나옴. 복수 선택 가능. 권한 Division 이 없으면 \"권한이 없습니다.\" 메시지가 뜸",
+      "Plant/Vendor, Plant Site: 복수 선택 가능. Plant Site 콤보는 고른 Div 의 값만 나옴",
+      "OSP: ALL, Y, N 중 선택. Y 는 외주 Vendor Site 만 조회함",
+      "Active: 처음 값 Y. ALL, Y, N 중 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): 커서가 있는 그리드(위 Plant Site 또는 아래 탭)에 적용됨",
+      "Delete: 저장 전 신규 행만 지움. 기존 Site 는 Active 를 N 으로 바꿔 저장함",
+      "아래 탭에서 Insert 할 때 위 그리드에서 Plant Site 를 고르지 않았으면 \"행이 선택되지 않았습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Plant Site 그리드",
+     "lines": [
+      "필수 입력: Plant/Vendor, Plant Site, Country, City, Ship Frozen(day/week), Prod Frozen(day)(제목 앞 빨간 점)",
+      "Insert 하면 Div 40, Outsourcing Y, Operation Group P, Active Y, Packer Line Active N 과 Ship Frozen, Prod Frozen 기본값이 채워짐. FP Plan Period(day) 는 Prod Frozen 값과 같게 채워짐",
+      "Plant/Vendor: 신규 행에서 더블클릭하면 Vendor 찾기 팝업이 열리고 Plant Code / Vendor Code, Company 가 같이 채워짐",
+      "Plant Site Code: Plant Code, Div, Operation Group 으로 \"Plant Code_Div-Operation Group\" 형식으로 채워짐. Div, Operation Group 은 신규 행에서만 고칠 수 있음",
+      "HQ Vendor: 더블클릭하면 Vendor 찾기 팝업이 열려 HQ Vendor Code 가 같이 채워짐. 값을 지우면 HQ Vendor Code 도 지워짐",
+      "Country, City: 더블클릭하면 지역 찾기 팝업이 열림. City 코드를 직접 입력하면 맞는 Country 가 채워짐",
+      "Packer Item Suffix: Div 40 이고 Outsourcing Y 인 행만 입력 가능. Packer Line Active: Outsourcing Y 인 행만 입력 가능",
+      "Created By, Creation Date, Last Updated By, Last Update Date: 저장 때 채워지며 입력 불가"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Location, Customer, Location(OSP) 탭",
+     "lines": [
+      "위 그리드에서 입력 칸이 아닌 셀을 더블클릭하면 그 Plant Site 의 데이터가 세 탭에 조회됨",
+      "위 그리드를 고치는 중이면 아래 탭을 고칠 수 없고 \"시트 별 편집 모드 안내.\" 메시지가 뜸. 위 그리드를 먼저 저장함",
+      "탭을 고친 뒤 저장하지 않고 다른 탭으로 옮기면 \"{0}를 수정 중이어서 시트를 변경 할 수 없습니다.\" 메시지가 뜸",
+      "Location: Location 필수. Storage 가 비어 있으면 Building, Operation 이 필수이며 비면 \"{0} 값은 필수 입력입니다.\" 메시지가 뜸. Outsourcing Y 인 Site 에 넣으면 \"Outsourcing Vendor는 Location을 등록할 수 없습니다.\" 메시지가 뜸",
+      "Location 붙여넣기 값이 콤보 목록에 없으면 \"존재하지 않는 {0}입니다.\" 메시지가 뜸",
+      "Customer: Sold-To, Ship-To, Rep 필수. Sold-To, Ship-To 칸을 더블클릭하면 고객 찾기 팝업이 열려 이름, Ship-To Region, Ship-To City 가 채워짐. 비어 있으면 \"Ship To, Sold To, Rep Y/N는 필수 컬럼입니다\" 메시지가 뜸",
+      "Customer Rep: 같은 Site 에 Rep = Y 가 2건 이상이면 \"Rep Yn = Y 인 데이터 동일 Sales Site 기준으로 하나만 존재할 수 있습니다.\" 메시지가 뜸",
+      "Location(OSP): Plant, Storage 필수. Storage 는 신규 행에서만 고를 수 있음. Outsourcing N 인 Site 에 넣으면 \"Outsourcing Vendor만 Location(OSP)을 등록할 수 있습니다.\" 메시지가 뜸",
+      "같은 키가 이미 있으면 \"중복된 키가 존재합니다.\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "생산 계획에 쓰는 Plant Site 와 Frozen 기간, Location, 납품 Customer, 외주 창고(Location(OSP))를 관리하는 공급 기준정보 화면임",
+  "위쪽 조회 조건, Plant Site 그리드, 아래 Location, Customer, Location(OSP) 탭으로 구성됨. Vendor 찾기, 지역 찾기, 고객 찾기 팝업이 있음",
+  "Plant Site 등록 → Save → Plant Site 행 더블클릭 → 아래 탭에서 행 입력 → Save 순서로 작업함"
+ ]
+}

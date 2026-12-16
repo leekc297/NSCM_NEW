@@ -503,7 +503,7 @@ def build_flows(S, L, div=None):
               ledger=L.col(c['name'], {'H1', 'H2', 'H3', 'H5', 'H8', 'H9', 'A2', 'A5', 'I3'}), basis='O1 AS-IS 표시 · O2 디자인 표준', gap=gap or not t,
               desc=f"TO-BE INPUT_TP_CD={c['tp'] or '-'} · CELL={c['ctrl'] or '-'}")
     B.add('DS', '다국어', '화면', S.name, '다국어(KO/EN) 라벨·메시지·콤보 표시',
-          ['KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치', "'_' 폴백(미등록 라벨) 노출 0"], ['KO 사용자로 화면 확인', 'EN 사용자로 같은 화면 확인'], pre=divtxt,
+          ['KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치', "'_' 로 표시되는 미등록 라벨 0"], ['KO 사용자로 화면 확인', 'EN 사용자로 같은 화면 확인'], pre=divtxt,
           ledger=L.by_rule.get('I1', []) + L.by_rule.get('I2', []) + L.by_rule.get('I4', []), basis='O2 다국어 표준')
 
     # ── 2 조회조건 ──
@@ -867,7 +867,7 @@ def build(ID):
                  ('저장 대상 테이블', ', '.join(f"{t}({'/'.join(sorted(o))})" for t, o in S.tgt_tables.items()) or '원천 없음'),
                  ('시트 구성', ('Division 별 시트 — ' + ', '.join(n for n, _ in sheets)) if S.split else "단일 시트 '테스트' — Division 별 별도 작업 없음"),
                  ('Division 판정 근거', '\n'.join(f'[{a}] {b} — {c}' for a, b, c in S.div_reasons[:30]) + (f'\n… 외 {len(S.div_reasons) - 30}건(권한·Division 차이 목록 시트)' if len(S.div_reasons) > 30 else '') if S.split else
-                  f"컬럼 표시가 Division 계열({', '.join(S.families)})마다 같고, AS-IS 에 특정 Division 코드 분기 없음 → Division 은 데이터 필터·권한 축으로만 작용(권한·Division CASCADE→CRUD 흐름에서 계열별 확인)"),
+                  f"컬럼 표시가 Division 계열({', '.join(S.families)})마다 같음. AS-IS 에 Division 코드별 분기 없음. Division 은 데이터 필터·권한 조건으로만 씀(권한·Division CASCADE·CRUD 흐름에서 계열별 확인)"),
                  ('조회조건 원천', S.search_src),
                  ('대상 Division 계열', ', '.join(S.families) + (f" (제외: {', '.join(S.div_excluded)} — AS-IS Division 콤보 원천 {S.div_src_note or '필터'})" if S.div_excluded else ' (Division 콤보 원천에서 제외 계열 확인 안 됨 — 전 계열)')),
                  ('테스트 계정', f"모드 {S.test_mode} ({S.test_mode_src}) — " + ({'single': '기본: ADMIN 또는 PLANNER 계정 1개', 'admin': 'ADMIN + 메뉴 권한 없는 사용자', 'division': '권한 × Division 별 대표 계정(화면 지정)'}[S.test_mode])

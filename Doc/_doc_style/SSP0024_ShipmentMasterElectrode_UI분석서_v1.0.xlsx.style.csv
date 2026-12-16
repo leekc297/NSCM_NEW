@@ -1,0 +1,275 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,기호,Load ─▶ InitC,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,rols ─▶ SetCh,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,rol └─▶ biz:C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,ion] ─▶ cboPl,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,nged ─▶ SetCh,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,rol ├─▶ biz:C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,ion] ─▶ cboPl,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,ite └─▶ txtMa,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,lick ─▶ txtMa,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,tton ─▶ FindD,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,Data ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,STER ─▶ [Ship,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,tton ─▶ GetSS,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,heck ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,LIST ─▶ (판정 로,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,tRow ─▶ (IsLo,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,"c"") └─▶ 셀 콤보:",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,tton ─▶ SaveD,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,Data ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,TER └─▶ FindD,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C6,기호,Data ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"1. 화면 열기 ─ Form_Load ─▶ InitControls ─▶ SetChangedControl
+└─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+2. Div 변경 ─ ClbDivision_SelectedIndexChanged ─▶ SetChangedControl
+├─▶ biz:CommonData.CommonDataList [PlantSiteByFactoryEEOperation] ─▶ cboPlantSite
+└─▶ txtMaterialId = """", txtModelId = """"
+3. (선택) BtnMaterialId_Click / BtnModelId_Click ─▶ txtMaterialId / txtModelId 값 설정
+4. 조회 ─ FindButton ─▶ FindData ─▶ SSP.SSP0024_GET_SHIP_MASTER ─▶ [Ship Master Elec] 표시
+5. ",문장
+2.전체흐름,C7,기호,Load ─▶ InitC,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,ols ├─▶ GetDi,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,sion ─▶ SCM.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,SION ─▶ clbDi,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,se) ├─▶ GetDi,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,Code ─▶ biz:C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,ion] ─▶ clbPl,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,se) └─▶ txtMa,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,ial └─▶ FindD,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,Data ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,OPUP ─▶ [Proj,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,nged ─▶ biz:C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,tton ─▶ FindD,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,Data ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+2.전체흐름,C7,기호,lick ─▶ (확인 필,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"P1. 열기 ─ Form_Load ─▶ InitControls
+├─▶ GetDivision ─▶ SCM.SCM0001_GET_DIVISION ─▶ clbDivisionId (Enabled=false)
+├─▶ GetDivisionbyPlantSiteCode ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision] ─▶ clbPlantSiteId (Enabled=false)
+└─▶ txtMaterialId = sMaterial
+└─▶ FindData ─▶ SSP.SSP0024_GET_ITEM_BY_DIVISION_POPUP ─▶ [Project] 표시
+P2. Division 변경 ─ clbDivision_SelectedIndexChanged ─▶ biz:CommonData.CommonDataList [PlantSiteByDivision]
+P3. 조회 ─ btnButtonList_UsrButtonList_Click_Detected / FindBut",문장
+3.VALIDATION취합,E15,기호,자료에 없음 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),조회 0건·SP 오류 시 메시지는 분석 자료에 없음 → 확인 필요,문장

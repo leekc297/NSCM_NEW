@@ -1,0 +1,180 @@
+{
+ "title": "BOD ITEM",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "To Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Incoterms",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Trans Mode",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "BOD Item Active",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 1013,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "BOD ITEM",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Excluded Item",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총303,051건",
+   "headers": [
+    "Div",
+    "Customer",
+    "From Site",
+    "From City",
+    "To Site",
+    "To City",
+    "Incoterms",
+    "Trans Mode",
+    "Model",
+    "Nick Name",
+    "From",
+    "To",
+    "Priority",
+    "BOD Item Active",
+    "BOD Valid",
+    "Route Valid",
+    "Route Id",
+    "Mon",
+    "Tue",
+    "Wed"
+   ],
+   "visibleRows": 34,
+   "x": 270,
+   "y": 320,
+   "w": 1620,
+   "h": 724
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0030",
+ "menu": "BOD ITEM",
+ "url": "/view/SCP0030",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:45:56.720Z"
+}

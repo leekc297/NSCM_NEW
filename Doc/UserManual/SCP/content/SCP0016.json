@@ -1,0 +1,85 @@
+{
+ "id": "SCP0016",
+ "uiName": "Shipment Plan FG Waterfall",
+ "menuPath": "SCP> Waterfall> Shipment Plan FG Waterfall",
+ "captures": [
+  "captures/SCP0016.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0016/",
+  "Doc/asisfacts/screens/SCP0016/",
+  "Doc/gen/SCP0016/"
+ ],
+ "buttons": [
+  "main:MEASURE_SELECT",
+  "main:SEARCH",
+  "spreadTitle:SEARCH",
+  "spreadTitleIso:SEARCH"
+ ],
+ "definition": "Shipment Plan FG 계획 버전 여러 개를 Measure 별로 나란히 놓고 일, 주, 월 수량을 비교하는 조회 화면",
+ "pages": [
+  {
+   "title": "Shipment Plan FG Waterfall",
+   "keyPoint": "Ver. 를 고르면 Period 가 첫 번째 버전 날짜부터 363일 뒤까지로 바뀜. 조회 기간이 버전의 계획 구간을 넘으면 종료일이 구간 마지막 날로 바뀌고 조회는 멈춤.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.66,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Ver., Operation group, Period: 필수. 비어 있으면 \"{0} 값은 필수 입력 항목입니다.\" 메시지 표시",
+      "Div: 권한이 있는 Division 만 콤보에 나옴. 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회할 수 없음",
+      "Ver.: 고른 Div 의 버전만 최신순으로 나옴. 복수 선택 가능",
+      "Operation group: 처음 값 Pack. Div 에 따라 콤보 목록이 바뀜",
+      "PJT, Model/Nickname: 돋보기 버튼을 누르면 찾기 팝업이 열림. 직접 입력 가능",
+      "Electrode: 전극 Division 에서만 입력 가능. 그 밖의 Division 에서는 ALL 고정",
+      "Period: 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지 표시. 계획 구간을 넘으면 \"SCP구간 내 Plan 조회가 가능합니다\" 메시지가 뜨고 종료일이 구간 마지막 날로 바뀜",
+      "Bucket: 일, 주, 월, ISO 주 단위 중 선택. 처음 값 Daily"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Set(첫 번째 아이콘): 그리드 컬럼 표시 여부, 순서를 정하는 팝업이 열림. 저장하면 그리드가 비워지고 새 컬럼으로 다시 구성됨",
+      "Measure(두 번째 아이콘): 그리드에 보일 Measure 를 고르는 팝업이 열림. 저장하면 \"저장되었습니다.\" 메시지가 뜨고 그리드가 비워짐. 다시 Search 함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음",
+      "Insert, Delete, Save 버튼 없음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Waterfall Shipment Plan 그리드",
+     "lines": [
+      "행: 모델, To Site, PJT, Ver., Measure 별 1행. 모든 칸 입력 불가",
+      "기간 컬럼: Bucket 이 일 단위면 일 컬럼, 주 단위면 주 컬럼, 월 단위면 월 컬럼, ISO 주 단위면 ISO 주 컬럼만 보임",
+      "Sum: 그리드 건수 오른쪽 체크박스. 체크하면 일 단위에서 주, 월 합계 컬럼이, 주 단위에서 월 합계 컬럼이 같이 보임. ISO 주 단위에서는 숨겨짐",
+      "합계 컬럼 값: Measure 가 BALANCE 인 행은 그 기간 마지막 일자 값을, 나머지 행은 합을 보여줌",
+      "월 헤더를 더블클릭하면 그 달의 주 컬럼이, 주 헤더를 더블클릭하면 그 주의 일 컬럼이 펼쳐지거나 접힘. ISO 주 단위에서는 동작하지 않음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "주차마다 만든 Shipment Plan FG 버전(SP_W_YYYYMMDD)을 같은 기간에 겹쳐 놓고 계획 수량 변화를 보는 조회 전용 화면임. 입력, 저장 기능 없음",
+  "위쪽 조회 조건, Column Set, Measure 아이콘이 있는 버튼 줄, Waterfall Shipment Plan 그리드로 구성됨. PJT 찾기, Model/Nickname 찾기 팝업이 있음",
+  "Div, Ver., Operation group, Period 입력 → Search → Bucket, Sum 으로 기간 단위 전환 → 헤더 더블클릭으로 하위 기간 펼침 순서로 봄"
+ ]
+}

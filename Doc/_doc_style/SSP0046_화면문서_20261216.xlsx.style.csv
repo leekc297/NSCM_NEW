@@ -1,0 +1,18 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+화면설계서,H58,추상어,여러 값 입력,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력,문장
+화면설계서,H59,추상어,여러 값 입력,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력,문장
+화면설계서,H65,추상어,여러 값 입력,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력,문장
+화면설계서,C255,추상어,"lect, 여러 값 입력",'일부 컬럼' → 컬럼명·건수 적기,"Wijmo MultiSelect, 여러 값 입력",문장
+To-Be설계,C11,추상어,여러 값 입력 +,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력 + 팝업,문장
+To-Be설계,C12,추상어,여러 값 입력 +,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력 + 팝업,문장
+컴포넌트,E11,추상어,여러 값 입력 +,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력 + 팝업 버튼,문장
+컴포넌트,E13,추상어,여러 값 입력 +,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력 + 팝업 버튼,문장
+컴포넌트,D32,추상어,여러 값 입력,'일부 컬럼' → 컬럼명·건수 적기,여러 값 입력,문장
+GAP(매핑),A2,주어,enance: 이 화면은 twin D,문맥으로 아는 주어 삭제,> SSP0046 provenance: 이 화면은 twin DMF0045(`features/demand/src/pages/shipment-request`)를 1순위,문장
+GAP(매핑),C128,용어,"콤마구분 payload, 208·",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"store/useShipmentRequestStore.ts:237 (setFilter, j()/raw() 콤마구분 payload, 208·210)",문장
+GAP(매핑),C140,용어,"콤마구분 payload, 208·",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"store/useShipmentRequestStore.ts:237 (setFilter, j()/raw() 콤마구분 payload, 208·210)",문장
+DoD,D6,용어,딩 금지: call-proc 3-키의,call-proc → 서버 호출(규칙 19),시트명 문자열 하드코딩 금지: call-proc 3-키의 sheet,문장
+DoD,D8,용어,메타 기반 call-proc 훅으로:,call-proc → 서버 호출(규칙 19),화면 조회는 메타 기반 call-proc 훅으로: apiClient 직접 호출 금지,문장
+DoD,C15,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),As-is InsertButton override 있음 → hotkeyConfig.insert 가 false 가 아니어야 함,문장
+DoD,C16,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),As-is DeleteButton override 있음 → hotkeyConfig.delete 가 false 가 아니어야 함,문장
+DoD,C17,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),As-is SaveButton override 있음 → hotkeyConfig.save 가 false 가 아니어야 함,문장

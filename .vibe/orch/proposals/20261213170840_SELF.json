@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:40+09:00",
   "ms": 1797149320711,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmoagent입력칸은전송뒤응답이오기전까지vm대기n초표시가없음vmavmu",
   "title": "사용자 지시 R574 같은 문제: tools/VibeManager/orchestra.js:1117 VMO Agent 입력칸은 전송 뒤 응답이 오기 전까지 'VM 대기 N초' 표시가 없음. VMA, VMU 입력칸에만 있음",
   "evidence": "규칙 R574 \"응답을 기다리는 상태는 화면 문구에서 '멈춤' 대신 '대기' 로 쓰고 프롬프트를 받는 모든 입력창에 같은 문구를 씀\" (원래 지시 2026-12-10 14:24 \"입력 시 반응 없을 때 \"VM멈춤\" 을 \"VM대기\"로 단어 변경해주세요.\") · tools/VibeManager/orchestra.js:1117 function agSend(){ const v=$('agIn').value; if(!v.trim()) return; SG.seq++; sgSet(''); ahPush(v); vscode.postMessage({type:'orch:agentAsk',text:v}); $('agIn').value='';",
@@ -58,7 +58,102 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:54:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:54:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10066, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:52:43), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1654"
+    },
+    {
+      "at": "2026-12-16T16:55:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:57:27+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_bjrun.js 실패: exit 1 · PASS 114 · FAIL 1 · FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {\"n\":4,\"deferred\":false} / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T17:03:44+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_bjrun.js 0.5초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-16T17:03:46+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 41개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T17:03:46+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_bjrun.js 실패: exit 1 · PASS 114 · FAIL 1 · FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {\"n\":4,\"deferred\":false} / SOME FAIL · AI 편집만 되돌림(대상 파일 41개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T16-55-02_20261213170840SELF_claude_orch.log",
+      "sec": 123,
+      "costUsd": 0.9303653999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_selfapply.js",
+        "tools/VibeManager/test/t_usercheck_u17_u28.js",
+        "tools/VibeManager/test/t_vma_vmo_label.js",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/ixtest/T_10_CREATE_INDEX.sql",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/ixtest/T_99_ROLLBACK.sql",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeR.out",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeR.py",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeR_sql.txt"
+      ]
+    },
+    {
+      "at": "2026-12-16T17:12:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T17:15:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10068, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1712"
+    },
+    {
+      "at": "2026-12-16T17:15:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T17:15:54+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T08:03:46.623Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 41개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T17:16:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 43개 파일 통과, 시험 40개 통과(14.2초), 문장 규칙 위반 0 · 18.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T17:16:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-16 16:55:44) → 반영 뒤(16:56:42). node --check tools/VibeManager/orchestra.js: check_ok → check_ok. node test/t_webview_syntax.js: wvs_ok PASS 154 → wvs_ok PASS 154, ALL PASS. node test/t_vma_vmo_label.js: ALL PASS → 'PASS ④ agSend 가 전송 뒤 칩을 붙임', 'PASS ④ agent user 이벤트, agentQueue 가 칩을 지움  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T16-55-02_20261213170840SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_vma_vmo_label.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T17:21:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T17:20:58+09:00"
+    }
+  ],
   "plain": {
     "what": "응답을 기다리는 상태는 화면 문구에서 '멈춤' 대신 '대기' 로 쓰고 프롬프트를 받는 모든 입력창에 같은 문구를 씀 규칙을 tools/VibeManager/orchestra.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -111,7 +206,58 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797408732331,
+  "autoFp": "a89daf3a1f",
+  "applyStartMs": 1797408952692,
+  "aiEndMs": 1797408954120,
+  "verifyJudge": {
+    "at": "2026-12-16T17:16:01+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 43개 파일 통과, 시험 40개 통과(14.2초), 문장 규칙 위반 0 · 18.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1712",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1797408983979,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_vma_vmo_label.js"
+    ],
+    "verify_result": "반영 전(2026-12-16 16:55:44) → 반영 뒤(16:56:42). node --check tools/VibeManager/orchestra.js: check_ok → check_ok. node test/t_webview_syntax.js: wvs_ok PASS 154 → wvs_ok PASS 154, ALL PASS. node test/t_vma_vmo_label.js: ALL PASS → 'PASS ④ agSend 가 전송 뒤 칩을 붙임', 'PASS ④ agent user 이벤트, agentQueue 가 칩을 지움 · agentStatus 는 지우지 않음', 'PASS ④ workbench.js 문구와 같음', 'PASS ④ 칩 동작 ... [\"보내는 중\",\"보내는 중\",\"보내는 중 · VM 대기 7초\",true,true,true]', ALL PASS. python tools/Docs/doc_style.py orchestra.js --quiet: 위반 0 → 'orchestra.js | 문장 86 | 위반 0'. run_all.js 전체 시험은 묶음 지시로 미실행(VMO 게이트가 마지막에 1회 실행).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check orchestra.js 통과(check_ok), t_webview_syntax.js 154건 통과, t_vma_vmo_label.js ALL PASS. node tools/VibeManager/test/run_all.js 는 묶음 지시('전체 시험은 실행하지 않음, VMO 게이트가 1회 실행')로 미실행"
+      }
+    ],
+    "obsolete": null,
+    "followups": [],
+    "note": "orchestra.js:171 .vmpend CSS(workbench.js:3130 과 같은 모양), orchestra.js:1121~1127 AGP, agPendOff, agPendTick, agPend 추가와 agSend 에서 agPend() 호출, orchestra.js:1496 agent kind=user 에서 agPendOff, orchestra.js:1500 agentQueue 에서 agPendOff. agentStatus(1499)는 그대로임. agentQueue 는 대기열이 바뀔 때만 오고(orch-agent.js:873~885) 창을 처음 그릴 때 1번 더 옴(workbench.js:5067). 앞선 반영 4건(20261213170854_SELF, 20261214050506_SELF, 20261214230649_VISION, 20261212181545_SELF)에 이 변경 없음. R592, R595 와 대상이 겹치지 않음. VS Code 창을 다시 로드한 뒤 실제 VMO 창 확인은 하지 않음."
+  },
+  "snap": "prop_20261213170840_SELF",
+  "earlyClosed": "2026-12-16T17:16:25+09:00",
+  "effectiveMs": 1797409258932,
+  "effectiveAt": "2026-12-16T17:20:58+09:00"
 }

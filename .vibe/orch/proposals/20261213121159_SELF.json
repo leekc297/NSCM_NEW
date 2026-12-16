@@ -3,7 +3,7 @@
   "at": "2026-12-13T12:11:59+09:00",
   "ms": 1797131519113,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "제안 엔진 vm tobe propose.js 의 도메인 팩 기본 폴더가 설치 폴더 기준 상대 위치",
   "title": "제안 엔진 vm-tobe-propose.js 의 도메인 팩 기본 폴더가 설치 폴더 기준 상대 위치",
   "evidence": "tools/VibeManager/vm-tobe-propose.js:94 PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain'). readPackNeeds 가 packsDir 인자가 없으면 이 값을 씀. 설치 폴더에서는 C:/Users/LG/.vscode/extensions/packs/domain 을 가리킴",
@@ -21,7 +21,53 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:18:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:18:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9887, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:18:04), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1118"
+    },
+    {
+      "at": "2026-12-16T11:18:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:20:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(0.9초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T11:20:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 11:20:21. node --check vm-tobe-propose.js, test/t_tobe_propose.js = SYNTAX_OK. ESLint no-undef(selfcheck-s1 undefNames, vm-tobe-propose.js) = {\"hits\":[]}. node test/t_tobe_propose.js = ALL PASS('PASS 도메인 팩 기본 폴더 = basePaths().packsDir/domain C:\\Projects\\NSCM\\tools\\packs\\domain', 'PASS 저장소 · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T11-18-35_20261213121159SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 1.1334878000000002,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T11:25:00+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9892, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    },
+    {
+      "at": "2026-12-16T11:32:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T11:31:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204215108_SELF",
@@ -31,7 +77,62 @@
     "tools/VibeManager/test/t_tobe_propose_spec.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797387501027,
+  "autoFp": "614179a368",
+  "applyStartMs": 1797387515720,
+  "aiEndMs": 1797387644182,
+  "verifyJudge": {
+    "at": "2026-12-16T11:20:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(0.9초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1118",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797387648423,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_cmp_121159/cmp.js: 저장소 .js 전부를 %TEMP% 사본으로 복사하고 needsFor('MES', {}) 비교. 반영 전 'repo len 1180 ext len 258 same false' → 반영 뒤 'repo len 1180 ext len 1180 same true'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대값 = 두 결과 같음. 반영 뒤 same true. test/t_tobe_propose.js 'PASS 저장소 밖 사본 needsFor(MES, {}) = 저장소 결과 저장소 1180자, 사본 1180자'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-16 11:20:21. node --check vm-tobe-propose.js, test/t_tobe_propose.js = SYNTAX_OK. ESLint no-undef(selfcheck-s1 undefNames, vm-tobe-propose.js) = {\"hits\":[]}. node test/t_tobe_propose.js = ALL PASS('PASS 도메인 팩 기본 폴더 = basePaths().packsDir/domain C:\\Projects\\NSCM\\tools\\packs\\domain', 'PASS 저장소 밖 사본 needsFor(MES, {}) = 저장소 결과 저장소 1180자, 사본 1180자'). t_tobe_propose_spec.js = ALL PASS, FAIL 0. t_wizard_panel.js = ALL PASS, FAIL 0. vm-tobe-propose.js --selftest = AIFILL0, AIFILL2, CATALOG PASS. v1 비교 반영 전 same false(1180 vs 258) → 반영 뒤 same true(1180 vs 1180). doc_style: vm-tobe-propose.js 위반 0 → 0, t_tobe_propose.js 위반 0. 전체 run_all.js 는 지시대로 미실행(VMO 게이트가 실행).",
+    "obsolete": null,
+    "followups": [],
+    "note": "readPackNeeds 기본 폴더 = packsDomainDir() = path.join(require('./vm-wizard-model').basePaths().packsDir, 'domain'). basePaths 실패 때만 종전 __dirname/../packs/domain 을 씀. exports.PACKS_DIR 은 같은 값을 돌려주는 getter 로 유지함(test/t_tobe_propose.js:236 사용). t_tobe_propose_spec.js, t_wizard_panel.js 는 packsDir 를 직접 넘겨 수정할 곳이 없음. Write hook 의 정의 안 된 이름 경고('PACKS_DIR' 598줄)는 defineProperty 문자열 키를 본 것이고 게이트와 같은 ESLint no-undef 결과는 0건임. 앞선 반영 7건과 겹치는 내용 없음."
+  },
+  "snap": "prop_20261213121159_SELF",
+  "earlyClosed": "2026-12-16T11:20:48+09:00",
+  "effectiveMs": 1797388274268,
+  "effectiveAt": "2026-12-16T11:31:14+09:00"
 }

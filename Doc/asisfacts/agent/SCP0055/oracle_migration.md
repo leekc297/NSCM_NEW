@@ -1,0 +1,59 @@
+﻿# SCP0055 Oracle 전환 분석
+
+## 1. 호출 SP 인벤토리
+
+| SP | 호출 엔드포인트 | 작업 | 참조 객체 |
+|---|---|---|---|
+| DM0003_GET_BUCKET_TYPE_CODE | DM.DM0003_GET_BUCKET_TYPE_CODE | SELECT | SCM_ADM_LOOKUP_MASTER_DETAIL |
+| SCP0055_GET_SHIPMENT_ALLO_PLAN | SCP.SCP0055_GET_SHIPMENT_ALLO_PLAN | SELECT, 임시 테이블 INSERT | 2장 |
+| SCP0055_GET_SHIPMENT_ALLO_NOTE | SCP.SCP0055_GET_SHIPMENT_ALLO_NOTE | SELECT | SCM_SHIP_ALLO_REPORT |
+| SCP0055_SAVE_SHIPMENT_ALLO_PLAN | SCP.SCP0055_SAVE_SHIPMENT_ALLO_PLAN | UPDATE, INSERT | SCM_SHIP_ALLO_REPORT |
+| PR_SCM_SYS_LOG_BATCH | SCP.PR_SCM_SYS_LOG_BATCH | INSERT | SCM_SYS_LOG_BATCH |
+
+- EXEC 체인: 5개 SP 모두 자기 자신 EXEC 만 추출됨. 다른 SP 호출 0건
+
+## 2. SCP0055_GET_SHIPMENT_ALLO_PLAN 참조 객체
+
+| 분류 | 객체 | 건수 |
+|---|---|---:|
+| 실테이블·뷰 | SCM_SYS_CALENDAR_M, SCP_PLAN_VERSION_V, SCM_MST_SITE, SCM_MST_ITEM_SN, SCP_ANL_SHIPMENT_PLAN_FG, SCP_MST_FINAL_ITEM, SCM_MST_SITE_ITEM, SCM_MST_SSO_USER_INFO, SCM_MST_SSO_DEPT_INFO, SCP_ANL_SHIPMENT_PLAN_SEMI, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_DNM_EXFACTORY_RESULT, SSP_ANL_SHIP_CONFIRM | 13 |
+| 임시 테이블 | #TMP_SCP0055_PLAN_FG, #TMP_SCP0055_PLAN_SEMI, #TMP_SCP0055_PLAN, #TMP_SCP0055_PLAN_TOTAL, #TMP_SCP0055_RESULT1, #TMP_SCP0055_RESULT2, #TMP_SCP0055_RESULT11, #TMP_SCP0055_RESULT22, #TMP_SCP0055_RESULT3, #TMP_SCP0055_PLAN_RESULT | 10 |
+| 함수 | STRING_SPLIT | 1 |
+| 기타 | TEMP_PLAN (테이블, CTE, 별칭 중 무엇인지 확인 필요) | 1 |
+
+## 3. 공통코드 분기
+
+| 호출 | code | 처리 SP | 테이블 |
+|---|---|---|---|
+| biz:CommonData.CommonDataList | LookupCommon | UP_FX_GetCommonDataList | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL |
+
+- InitControls 154줄 1건. 어느 콤보에 채우는지 확인 필요
+
+## 4. FoxQuery 미등록, 직접 호출 SP
+
+- FoxQuery 미등록 0건. 엔드포인트 6개 모두 MATCH 또는 BIZ_MATCH
+- 직접 SQL 호출 0건
+
+## 5. 전환 확인 포인트
+
+| 번호 | SP | 확인 포인트 | 근거 |
+|---:|---|---|---|
+| 1 | SCP0055_GET_SHIPMENT_ALLO_PLAN | STRING_SPLIT 은 MSSQL 함수. Oracle 분리 처리로 바꿔야 함 (절대 금지 ⑩) | REF:STRING_SPLIT |
+| 2 | SCP0055_GET_SHIPMENT_ALLO_PLAN | 임시 테이블 10개를 GTT 또는 WITH 절로 바꿀지 결정 필요 | INSERT:#TMP_* 10건 |
+| 3 | SCP0055_GET_SHIPMENT_ALLO_PLAN | 결과셋 4개 이상 반환. 화면이 Tables.Count >= 4 로 분기함. Oracle 커서 수 맞춰야 함 | RefreshGrid 983줄 |
+| 4 | SCP0055_GET_SHIPMENT_ALLO_PLAN | 결과 컬럼 YYYYMMDD, QTY 를 화면이 월 컬럼(yyMM)으로 펼침. 피벗 위치(DB 또는 FE) 결정 필요 | RefreshGrid 848~918줄 |
+| 5 | SCP0055_GET_SHIPMENT_ALLO_PLAN | SCP_PLAN_VERSION_V 가 뷰인지, Oracle 에 있는지 확인 필요 | 이름 _V |
+| 6 | SCP0055_SAVE_SHIPMENT_ALLO_PLAN | UPDATE 후 INSERT 구조. MERGE 전환 후보. 키 컬럼 확인 필요 | UPDATE, INSERT SCM_SHIP_ALLO_REPORT |
+| 7 | SCP0055_GET_SHIPMENT_ALLO_NOTE | SCM_SHIP_ALLO_REPORT 조회 키 확인 필요 | SELECT:SCM_SHIP_ALLO_REPORT |
+| 8 | PR_SCM_SYS_LOG_BATCH | 화면 진입점에서 호출되지 않음. 전환 대상 포함 여부 확인 필요 | flow.csv unreached |
+| 9 | DM0003_GET_BUCKET_TYPE_CODE | 다른 화면(DM)과 공용. 기존 전환본 재사용 여부 확인 필요 | 엔드포인트 접두 DM. |
+
+## 6. 난이도
+
+| SP | 난이도 | 근거 |
+|---|---|---|
+| SCP0055_GET_SHIPMENT_ALLO_PLAN | 상 | 실테이블·뷰 13개, 임시 테이블 10개, STRING_SPLIT 1건, 결과셋 4개 이상 |
+| SCP0055_SAVE_SHIPMENT_ALLO_PLAN | 중 | 테이블 1개 UPDATE, INSERT |
+| SCP0055_GET_SHIPMENT_ALLO_NOTE | 하 | 테이블 1개 SELECT |
+| DM0003_GET_BUCKET_TYPE_CODE | 하 | 테이블 1개 SELECT |
+| PR_SCM_SYS_LOG_BATCH | 하 | 테이블 1개 INSERT |

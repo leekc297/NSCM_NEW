@@ -1,0 +1,83 @@
+{
+ "proposal": {
+  "id": "20261213011257_SELF",
+  "title": "검증, 업무 규칙 글에 번호 1개만 남은 근거 줄 번호",
+  "evidence": "after.json SSP0026 '근거: 2960', '근거: 531', '근거: 542' (두 시트 합쳐 6건). 이번 안은 / 로 이은 목록만 대상이라 남음",
+  "targets": [
+   "tools/Docs/make_docs.py"
+  ],
+  "before_after": "_LN_EVID 가 '근거:' 바로 뒤 3자리 이상 숫자 1개도 빼게 함. 숫자 뒤가 칸 끝, 쉼표, 쌍반점, 닫는 괄호일 때만 적용해 '근거: 0건', '근거: 4-2 GetChanges' 는 남김",
+  "verify": "python .vibe/orch/scratch_lineno/measure.py after_one.json 실행 뒤 칸에서 '근거:\\s*\\d{3,}\\s*(칸 끝 또는 , ; ))' 건수를 셈. 지금 잰 값 6건, 기대값 0건. after.json 과 비교해 바뀐 칸 6건, 빠진 숫자는 2960, 531, 542 뿐(반영 전 미측정)",
+  "sig": "검증 업무 규칙 글에 번호 n개만 남은 근거 줄 번호",
+  "check": "FU",
+  "selfKey": "FU|20261211114454_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "기대값 바로잡음 인정 안 됨. python measure.py after_one.json(screens 85) 뒤 cnt_one.py after_one.json: count 0. 반영 전 pre_now.json count 18",
+    "expect": "편집 직전 판 85화면 기준"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 18 → 반영 뒤 0",
+    "expect": "지금 잰 값 18건(85화면), 기대값 0건"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "기대값 바로잡음 인정 안 됨. cnt_one.py after_one.json pre_now.json: changed 18, dropped ['1202','200','203','209','212','218','225','2960','427','531','542','896','901']. after.json 은 화면 63개가 없고 앞선 반영으로 이미 9칸 달라 편집 직전 판과 비교함",
+    "expect": "편집 직전 판(pre_now.json)과 비교해 바뀐 칸 18건, 빠진 숫자 2960, 531, 542, 901, 1202, 427, 200, 203, 209, 212, 218, 225, 896"
+   }
+  ],
+  "changed_files": [
+   "tools/Docs/make_docs.py"
+  ],
+  "verify_result": "2026-12-16 13:2x. 반영 전: measure.py pre_now.json → cnt_one.py count 18(SSP0026 6, SCP0016 2, SCP0018 2, SCP0055 6, SCP0105 2). 반영 뒤: measure.py after_one.json → count 0, 편집 직전 판 대비 바뀐 칸 18, 빠진 숫자 13종. py_compile COMPILE_OK. 남길 문구 확인: '근거: 0건', '근거: 4-2 GetChanges' 그대로, '근거: 2921 / 2925, 사실' → '근거: 사실'. 전체 시험 run_all.js 는 묶음 지시로 실행하지 않음",
+  "obsolete": null,
+  "followups": [
+   {
+    "title": "검증 기대값 바로잡음: 비교 기준 after.json → 편집 직전 판",
+    "evidence": "after.json 에 85화면 중 63화면 없음(LEN 0), 앞선 반영 20261216072300_SELF 로 이미 9칸 다름. 85화면 기준 대상 칸 18건(쉼표 목록 12건 포함)",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 '바뀐 칸 6건, 빠진 숫자 2960, 531, 542 뿐' → '편집 직전 판과 비교해 바뀐 칸 18건, 빠진 숫자 13종'",
+    "verify": "cnt_one.py after_one.json pre_now.json, 지금 잰 값 changed 18",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ],
+  "note": "_LN_EVID 가 '근거:' 뒤 3자리 이상 번호 1개, 또는 / 와 쉼표로 이은 번호를 칸 끝, 쉼표, 쌍반점, 닫는 괄호 앞에서 뺌. 쉼표 목록은 before_after 의 '숫자 뒤가 쉼표일 때만 적용' 조건에 걸려 함께 처리함. 측정 보조 스크립트 .vibe/orch/scratch_lineno/cnt_one.py 를 새로 만듦(저장소 소스 아님)."
+ },
+ "gate": null,
+ "history": [
+  "13:02:31 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 338/338개 파일 통과(PASS 9963, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261216_self1302",
+  "13:02:35 VMO: 반영 시작",
+  "13:04:43 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 1개(make_docs.py AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)",
+  "13:07:09 VMO 자동(게이트 통과 조건): 승인",
+  "13:11:20 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 338/338개 파일 통과(PASS 9964, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self1307",
+  "13:11:25 VMO: 반영 시작",
+  "13:14:18 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:14:18 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 3건(v1, v2, v3) 2026-12-16 13:2x. 반영 전: measure.py pre_now.json → cnt_one.py count 18(SSP0026 6, SCP0016 2, SCP0018 2, SCP0055 6, SCP0105 2). 반영 뒤: measure.py after_one.json → count 0, 편집 직전 판 대비 바뀐 칸 18, 빠진 숫자 13종. py_compile COMPILE_OK. 남길 문구 확인: '근거: 0건', '근거: 4-2 GetChanges' 그대로, · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213011257_SELF",
+ "heldFollowups": [
+  {
+   "title": "검증 기대값 바로잡음: 비교 기준 after.json → 편집 직전 판",
+   "evidence": "after.json 에 85화면 중 63화면 없음(LEN 0), 앞선 반영 20261216072300_SELF 로 이미 9칸 다름. 85화면 기준 대상 칸 18건(쉼표 목록 12건 포함)",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

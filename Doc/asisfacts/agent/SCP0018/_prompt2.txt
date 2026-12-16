@@ -1,0 +1,811 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 4개 전부 원문 등장: `biz:CommonData.CommonDataList`, `SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL`, `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO`, `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN`
+2. business_analysis.md 에 SP 3개 전부 등장: `SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL`, `SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO`, `SCP0009_GET_SHEET_CALENDAR_3SPAN`
+3. screen_design.md 에 컨트롤 15개 전부 등장: `usrButton1`, `pnlCondition`, `usrLayoutControl2`, `dCalendar`, `cboOperGroup`, `chkSum`, `btnMeasure`, `btnItem_Id`, `txtItemId`, `cboDivision`, `cboBucketType`, `clbVersion`, `clbElecType`, `spdMain_Sheet1`, `spdMain`
+4. screen_design.md 에 시트 1개 전부 등장: `Waterfall Shipment Plan`
+5. screen_design.md 에 이벤트 핸들러 10개와 엔드포인트 전부 등장: `chkSum_CheckedChanged`, `Form_Load`, `CboDivision_SelectedIndexChanged1`, `ClbVersion_SelectedIndexChanged`, `CboBucketType_SelectedIndexChanged`, `BtnItem_Id_Click`, `btnMeasure_Click`, `ChkSum_CheckedChanged`, `SpdMain_CellDoubleClick`, `SpdMain_TopChange`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0018-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0018 Waterfall Shipment Plan SEMI AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 내용 |
+|---|---|
+| 화면ID | SCP0018 |
+| 도메인 | SCP (Analysis 폴더) |
+| 폼 제목 | "Waterfall Shipment Plan SEMI" (Designer.cs:763 `this.Text`) |
+| 클래스 | SCP0018_WaterfallShipmentPlanSemi |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.csproj |
+| 화면 성격 | 조회 전용임. 저장 계열 엔드포인트 없음 |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | Properties\AssemblyInfo.cs | 34 |
+| current | SCP0018_WaterfallShipmentPlanSemi.cs | 1161 |
+| current | SCP0018_WaterfallShipmentPlanSemi.Designer.cs | 825 |
+| shared | 해당 행 없음 | - |
+| legacy | Fact Pack 본문에 해당 행 없음 | - |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 |
+|---|---|---:|---|---|
+| button:FindButton | FindButton > FindData_Main | 680 | SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL | MATCH |
+| button:FindButton | FindButton > FindData_Main > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH |
+| button:FindButton | FindButton > FindData_Main > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH |
+| event:this.btnMeasure.Click | btnMeasure_Click > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH |
+| event:this.btnMeasure.Click | btnMeasure_Click > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH |
+| event:this.cboBucketType.SelectedIndexChanged | CboBucketType_SelectedIndexChanged > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH |
+| event:this.cboBucketType.SelectedIndexChanged | CboBucketType_SelectedIndexChanged > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH |
+| event:this.Load | Form_Load > InitControls | 199 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 585 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 590 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |
+| event:this.Load | Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH |
+| event:this.Load | Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH |
+
+GetSpdTitle:999 한 줄에서 SCP0009 SP 2개 중 1개를 고름. 고르는 조건은 Fact Pack에 없음. 날짜 컬럼 생성 메서드 InitSpreadDateColumn:477 은 `cboBucketType.ControlValues == "WEEKLY_ISO"` 로 ISO, NotISO 를 나눔. GetSpdTitle 도 같은 조건을 쓰는지 확인 필요.
+
+## 3. 엔드포인트 전체 표
+
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 객체 (EXEC 전이 포함) |
+|---|---|---:|---|---|
+| `biz:CommonData.CommonDataList` [code=LookupCommon] | BIZ_MATCH | 3 | UP_FX_GetCommonDataList (코드분기) | SELECT SCM_ADM_LOOKUP_MASTER, SELECT SCM_ADM_LOOKUP_MASTER_DETAIL |
+| `SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL` | MATCH | 1 | SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL | SELECT SCM_MST_TITLESET_USER, REF FN_GET_IN_STR, CREATE #TBLDYNAMICPIVOT_SCP0018, 동적 SQL, SELECT SCM_SYS_CALENDAR_M, REF FN_SCM_SPLIT |
+| `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO` | MATCH | 1 | SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | SELECT SCM_SYS_CALENDAR_M, 임시 테이블 #T_M, #T_W, #T_D, #T_WHOLE (INSERT, SELECT, CREATE) |
+| `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN` | MATCH | 1 | SCP0009_GET_SHEET_CALENDAR_3SPAN | SELECT SCM_SYS_CALENDAR_M |
+
+### 3-1. 주석 처리된 호출 (활성 집계 제외)
+
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 1024 | SCP.GET_DATE_RANGE_1MONTH | 주석 처리됨 |
+| 1025 | SCP.SCM0001_GET_SCP_PERIOD | 주석 처리됨 |
+
+두 줄은 GetDayRange(1033 부근) 앞에 있음. 현행 기능에 넣지 않음.
+
+## 4. 이벤트 배선
+
+| 대상 | 이벤트 | 핸들러 | 배선 위치 | 엔드포인트 연결 (flow.csv) |
+|---|---|---|---|---|
+| this.chkSum | CheckedChanged | `chkSum_CheckedChanged` | Designer.cs InitializeComponent:272 | 기록 없음 |
+| this | Load | `Form_Load` | .cs .ctor:161 | CommonDataList 3건, SCP0009 SP 2개 |
+| this.cboDivision | SelectedIndexChanged | `CboDivision_SelectedIndexChanged1` | InitEvent:487 | 기록 없음 |
+| this.clbVersion | SelectedIndexChanged | `ClbVersion_SelectedIndexChanged` | InitEvent:488 | 기록 없음 |
+| this.cboBucketType | SelectedIndexChanged | `CboBucketType_SelectedIndexChanged` | InitEvent:489 | SCP0009 SP 2개 |
+| this.btnItem_Id | Click | `BtnItem_Id_Click` | InitEvent:492 | 기록 없음. 1150 줄에서 txtItemId.Text = sItemId |
+| this.btnMeasure | Click | `btnMeasure_Click` | InitEvent:493 | SCP0009 SP 2개 |
+| this.chkSum | CheckedChanged | `ChkSum_CheckedChanged` | InitEvent:494 | 기록 없음 |
+| this.spdMain | CellDoubleClick | `SpdMain_CellDoubleClick` | InitEvent:496 | 기록 없음 |
+| this.spdMain | TopChange | `SpdMain_TopChange` | InitEvent:497 | 기록 없음 |
+
+chkSum.CheckedChanged 에 핸들러 2개가 걸림. Designer.cs:272 `chkSum_CheckedChanged` 와 InitEvent:494 `ChkSum_CheckedChanged` 로 이름의 대소문자가 다름. 체크 1번에 2개가 실행됨. 두 본문이 같은지 확인 필요.
+
+## 5. Grid 구성 방식
+
+구성 방식: `HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)`
+
+| 구분 | 메서드:줄 | 내용 |
+|---|---|---|
+| 시트 생성 | CreateSpread:212 | AddSheet "Waterfall Shipment Plan", 헤더 3행, 높이 20 |
+| META | InitSpread_2:226 | SetSheetHeaderColumn(spreadInfo, 3). SCM_MST_SHEET_COLUMNS 메타로 컬럼 생성 |
+| HARDCODED | InitSpread:255~275 | AddTextColumn 20개, AddNumColumn 1개(boh) |
+| 헤더 병합 | InitSpread:278~298 | ColumnHeaderSpan 3행 병합 21개 |
+| DB루프 ISO | InitSpreadDateColumnISO:344 | GetSpdTitle 결과 행마다 AddNumColumn, 폭 100. 헤더 0행 MMDD_LABEL_NAME, 1행 COLUMN_LABEL_NAME, 2행 "SUM" |
+| DB루프 NotISO | InitSpreadDateColumnNotISO:413, 421 | COLUMN_NAME 에 "B_" 가 0보다 큰 위치에 있으면 AddTextColumn 폭 0 숨김, 아니면 AddNumColumn 폭 70 표시 |
+| 표시 변경 | InitSpreadDateColumnNotISO:427 | DAY_CODE "SAT" 파랑, "SUN" 빨강 |
+| 표시 변경 | SetSpreadColumn:524~566 | Bucket(DAILY, WEEKLY, WEEKLY_ISO, MONTHLY)과 chkSum.Checked 로 날짜 컬럼 표시 여부 결정 |
+| 표시 변경 | InitSpread_2:238~246 | division 앞 2자리가 "EE" 가 아니면 ELECTRODE_TYPE, ORIGIN_FROM_DIVISION_ID, ORIGIN_TO_DIVISION_ID 숨김 |
+
+### 5-1. SetSpreadColumn Bucket별 표시 규칙
+
+| Bucket | 조건 | Visible | 줄 |
+|---|---|---|---:|
+| DAILY | isDaily 또는 isWeekly | true | 524 |
+| DAILY | isMonthly 또는 isWeekly | chkSum.Checked | 529 |
+| WEEKLY | isDaily | false | 538 |
+| WEEKLY | isWeekly | true | 542 |
+| WEEKLY | isMonthly | chkSum.Checked | 547 |
+| WEEKLY_ISO | 전체 컬럼 | isWeeklyISO | 554 |
+| MONTHLY | isDaily 또는 isWeekly | false | 562 |
+| MONTHLY | 그 외 | true | 566 |
+
+DAILY 분기에서 isWeekly 가 524, 529 두 조건에 들어 있음. 마지막 값이 적용되는지 확인 필요. isDaily, isWeekly, isMonthly, isWeeklyISO 판별식은 Fact Pack에 없음.
+
+## 6. division별 차이
+
+grid_effective.csv 기준 최종 컬럼 수.
+
+| division | 컬럼 수 | 차이 |
+|---|---:|---|
+| 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82 | 21 | ELECTRODE_TYPE, ORIGIN_FROM_DIVISION_ID, ORIGIN_TO_DIVISION_ID 숨김 |
+| EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC | 24 | 위 3개 표시 |
+
+21개에는 하드코딩 bVisible=false 컬럼 10개(key_idx, measure, DIVISION_NAME, operation_group, from_site, to_site, bod_id, measure_order_no, from_yyyymmdd, to_yyyymmdd)가 들어 있음. 화면에 보이는 고정 컬럼은 81 계열 11개, EE 계열 14개임.
+
+메타 규칙(grid_rule) 전개값은 division 14개 공통으로 SCM_MST_SHEET_COLUMNS 14/0, SCM_MST_SHEET_MEASURE CELL 5/0, ELECTRODE 8/0 임. division별 메타 차이 없음.
+
+## 7. 확인 필요
+
+| 번호 | 항목 | 근거 |
+|---:|---|---|
+| 1 | GetSpdTitle:999 에서 SCP0009 SP 2개 중 하나를 고르는 조건 | 두 SP 가 같은 줄에 기록됨 |
+| 2 | InitSpread(하드코딩 21개)를 부르는 곳 | flow.csv 경로에는 InitSpread_2 만 있음. GetSpdTitle 호출 위치에 InitSpread:300 이 있음 |
+| 3 | 하드코딩 21개와 SetSheetHeaderColumn 메타 24행이 함께 적용되는지, 하나만 적용되는지 | InitSpread_2:226, InitSpread:255~275 |
+| 4 | 메타 규칙 14개와 grid_effective 24행 차이 | SCM_MST_SHEET_COLUMNS 24행 중 VISIBLE_FLAG, VALID_YN 조건 통과 14개 |
+| 5 | InitSpread_2 의 division 변수 출처 | cboDivision 은 UsrCombo. InitSpread_2:234 에 GetCheckedListValue 호출 있음 |
+| 6 | CommonDataList 3건(199, 585, 590)이 채우는 컨트롤과 LookupCommon 코드값 | code=LookupCommon 만 추출됨 |
+| 7 | clbElecType Enabled false(603), true(607) 분기 조건 | SetChangedControl |
+| 8 | chkSum.CheckedChanged 핸들러 2개 본문 | Designer.cs:272, InitEvent:494 |
+| 9 | `CboDivision_SelectedIndexChanged1`, `ClbVersion_SelectedIndexChanged`, `SpdMain_CellDoubleClick`, `SpdMain_TopChange` 본문 | 엔드포인트 연결 기록 없음 |
+| 10 | `BtnItem_Id_Click` 이 띄우는 팝업과 sItemId 출처 | 1150 줄 대입만 추출됨 |
+| 11 | btnMeasure 가 SCM_MST_SHEET_MEASURE(CELL 5행, ELECTRODE 8행)를 쓰는 방식 | 메타 행은 있으나 화면 코드 읽기 미추출 |
+| 12 | usrButton1(75x23) 위치와 용도 | parent 빈값, Text 없음 |
+| 13 | SetSpreadColumn DAILY 분기 isWeekly 중복 조건 | 524, 529 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0018 Web 컴포넌트 매핑
+
+## 1. 화면 배치
+
+SplitContainer 없음. 2단 세로 배치임.
+
+| 영역 | 컨트롤 | Dock | Size | 높이 비율 |
+|---|---|---|---|---:|
+| 상단 조회조건 | pnlCondition (UsrConditionPanel, HidePanel) > usrLayoutControl2 | Top / Fill | 1113 x 75 | 11.6% |
+| 하단 Grid | spdMain (FpSpread) | Fill | 1113 x 574 | 88.4% |
+
+비율은 75 / (75 + 574), 574 / (75 + 574) 로 계산함.
+
+## 2. 컨트롤 → React/Wijmo 매핑
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 컴포넌트 후보 | 비고 |
+|---|---|---|---|---|---|
+| cboDivision | UsrCombo | "Division*" (lblCombo1) | 113 x 20 | 단일 선택 콤보 | 필수 표시 |
+| cboOperGroup | UsrCombo | "Operation Group*" (layoutControlItem1) | 102 x 20 | 단일 선택 콤보 | 필수 표시 |
+| clbVersion | UsrCheckedList | "Version*" (layoutControlItem2) | 112 x 21 | 다중 선택 콤보 | 필수 표시 |
+| dCalendar | UsrDateRangePicker3 | "Period*" (layoutControlItem6) | 210 x 22 | 기간 선택 | 필수 표시 |
+| cboBucketType | UsrCombo | "Bucket" (lblBucket) | 164 x 20 | 단일 선택 콤보 | 값 DAILY, WEEKLY, WEEKLY_ISO, MONTHLY (코드 switch 기준) |
+| txtItemId | UsrMultiLineEditor | "Model" (lblItemId) | 176 x 21 | 여러 줄 입력 | |
+| btnItem_Id | UsrButton | 라벨 없음 (layoutControlItem4) | 37 x 23 | 버튼 + 모델 선택 팝업 | 팝업 종류 확인 필요 |
+| clbElecType | UsrCheckedList | "Electrode" (layoutControlItem5) | 194 x 21 | 다중 선택 콤보 | Enabled 전환 (SetChangedControl 603, 607) |
+| chkSum | UsrCheckBox | "Sum" (lciSum) | 127 x 20 | 체크박스 | 합계 컬럼 표시 |
+| btnMeasure | UsrButton | 라벨 없음 (layoutControlItem3) | 39 x 25 | 버튼 + Measure 선택 팝업 | 팝업 종류 확인 필요 |
+| usrButton1 | UsrButton | Text 없음 | 75 x 23 | 확인 필요 | parent 빈값 |
+| spdMain | FpSpread | 시트 "Waterfall Shipment Plan" | 1113 x 574 | Wijmo FlexGrid | 헤더 3행 |
+| emptySpaceItem1, 2, 4, 6 | EmptySpaceItem | - | 70x29, 70x26, 88x29, 255x26 | 배치 여백 | |
+
+## 3. 시트별 Grid 컬럼
+
+### 3-1. Waterfall Shipment Plan 고정 컬럼
+
+grid_effective.csv 와 InitSpread 하드코딩 기준. 표시 열의 81 은 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82 를, EE 는 EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC 를 가리킴.
+
+| 순서 | 필드 | 헤더 원문 | 유형 | 폭 | 정렬 | 81 표시 | EE 표시 | 근거 |
+|---:|---|---|---|---:|---|---|---|---|
+| 1 | key_idx | KEY_IDX | Text | 60 | Left | 숨김 | 숨김 | InitSpread:255 |
+| 2 | division_id | Division | Text | 40 | Center | 표시 | 표시 | 256 |
+| 3 | operation_group_name | Operation Group | Text | 65 | Left | 표시 | 표시 | 257 |
+| 4 | item_id | Model | Text | 103 | Left | 표시 | 표시 | 258 |
+| 5 | nick_name | Nick Name | Text | 65 | Left | 표시 | 표시 | 259 |
+| 6 | from_site_name | From Site | Text | 65 | Left | 표시 | 표시 | 260 |
+| 7 | boh | BOH (From Site) | Num | 75 | Right | 표시 | 표시 | 261 |
+| 8 | to_site_name | To Site | Text | 65 | Left | 표시 | 표시 | 262 |
+| 9 | transport_mode | Trans Mode | Text | 40 | Left | 표시 | 표시 | 263 |
+| 10 | lt_day | L/T(Day) | Text | 40 | Right | 표시 | 표시 | 264 |
+| 11 | version_no | Version | Text | 100 | Left | 표시 | 표시 | 265 |
+| 12 | measure_label | Measure | Text | 110 | Left | 표시 | 표시 | 266 |
+| 13 | measure | Measure | Text | 80 | Left | 숨김 | 숨김 | 267 |
+| 14 | DIVISION_NAME | Division Name | Text | 60 | Left | 숨김 | 숨김 | 268 |
+| 15 | operation_group | Operation Group | Text | 90 | Left | 숨김 | 숨김 | 269 |
+| 16 | from_site | from_site | Text | 110 | Left | 숨김 | 숨김 | 270 |
+| 17 | to_site | to_site | Text | 110 | Left | 숨김 | 숨김 | 271 |
+| 18 | bod_id | BOD ID | Text | 110 | Right | 숨김 | 숨김 | 272 |
+| 19 | measure_order_no | MEASURE_ORDER_NO | Text | 140 | Center | 숨김 | 숨김 | 273 |
+| 20 | from_yyyymmdd | from_yyyymmdd | Text | 140 | Center | 숨김 | 숨김 | 274 |
+| 21 | to_yyyymmdd | to_yyyymmdd | Text | 140 | Center | 숨김 | 숨김 | 275 |
+| 22 | ELECTRODE_TYPE | Electrode Type | 메타 | - | - | 숨김 | 표시 | META, InitSpread_2:238, 244 |
+| 23 | ORIGIN_FROM_DIVISION_ID | Origin From Div | 메타 | - | - | 숨김 | 표시 | META, 239, 245 |
+| 24 | ORIGIN_TO_DIVISION_ID | Origin To Div | 메타 | - | - | 숨김 | 표시 | META, 240, 246 |
+
+순서 22~24 의 폭, 정렬, 위치는 SCM_MST_SHEET_COLUMNS 메타 값으로 정해짐. 값은 Fact Pack에 없어 확인 필요.
+
+| division 묶음 | grid_effective 컬럼 수 | 화면 표시 고정 컬럼 |
+|---|---:|---:|
+| 81 계열 8개 | 21 | 11 |
+| EE 계열 6개 | 24 | 14 |
+
+### 3-2. 날짜 컬럼 (DB루프)
+
+| Bucket | 메서드 | 컬럼 | 헤더 0행 | 헤더 1행 | 헤더 2행 | 표시 |
+|---|---|---|---|---|---|---|
+| WEEKLY_ISO | InitSpreadDateColumnISO:344 | GetSpdTitle 행마다 Num, 폭 100 | MMDD_LABEL_NAME | COLUMN_LABEL_NAME | "SUM" | SetSpreadColumn:554 isWeeklyISO |
+| DAILY, WEEKLY, MONTHLY | InitSpreadDateColumnNotISO:413, 421 | COLUMN_NAME 에 "B_" 포함 시 Text 폭 0 숨김, 그 외 Num 폭 70 | LARGE_CLASS_LABEL_NAME 병합, "SUM" | SMALL_CLASS_LABEL_NAME 병합, "SUM" | "SUM" | SetSpreadColumn:524~566 |
+
+NotISO 날짜 컬럼 글자색: DAY_CODE "SAT" 파랑, "SUN" 빨강 (427).
+
+### 3-3. Bucket, Sum 표시 규칙
+
+| Bucket | 일 컬럼 | 주 컬럼 | 월 컬럼 |
+|---|---|---|---|
+| DAILY | 표시 | 표시 또는 chkSum.Checked (524, 529 중복) | chkSum.Checked |
+| WEEKLY | 숨김 | 표시 | chkSum.Checked |
+| WEEKLY_ISO | isWeeklyISO 값 | isWeeklyISO 값 | isWeeklyISO 값 |
+| MONTHLY | 숨김 | 숨김 | 표시 |
+
+## 4. 시트 연결 규칙
+
+| 시트 | 연결 규칙 | 설명 |
+|---|---|---|
+| Waterfall Shipment Plan | META+코드연결 | CreateSpread:212 AddSheet 로 시트 생성, InitSpread_2:226 SetSheetHeaderColumn 으로 메타 컬럼 생성, InitSpread:255~275 하드코딩 컬럼 정의 |
+| CELL (SCM_MST_SHEET_MEASURE) | 메타 5행 | 화면 코드 참조 미추출. btnMeasure 연결 확인 필요 |
+| ELECTRODE (SCM_MST_SHEET_MEASURE) | 메타 8행 | 화면 코드 참조 미추출. btnMeasure 연결 확인 필요 |
+
+시트는 1개이며 상세 Grid, 팝업 Grid 연결 없음. SpdMain_CellDoubleClick 동작은 확인 필요.
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0018 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| 순서 | 컨트롤 | 라벨 원문 | 필수 | 형태 | 값 출처 | 연동 |
+|---:|---|---|---|---|---|---|
+| 1 | cboDivision | Division* | Y | 단일 콤보 | CommonDataList 추정 불가, 확인 필요 | 변경 시 CboDivision_SelectedIndexChanged1. SetOperationGroupByDivision:852 존재 |
+| 2 | cboOperGroup | Operation Group* | Y | 단일 콤보 | 확인 필요 | Division 값에 따라 목록 변경 여부 확인 필요 |
+| 3 | clbVersion | Version* | Y | 다중 콤보 | 확인 필요 | 변경 시 ClbVersion_SelectedIndexChanged |
+| 4 | dCalendar | Period* | Y | 기간 | GetDayRange:1033 | 기본 기간 산출식 확인 필요 |
+| 5 | cboBucketType | Bucket | N | 단일 콤보 | DAILY, WEEKLY, WEEKLY_ISO, MONTHLY | 변경 시 날짜 컬럼 다시 생성 |
+| 6 | txtItemId | Model | N | 여러 줄 입력 | 직접 입력, btnItem_Id 팝업 | |
+| 7 | clbElecType | Electrode | N | 다중 콤보 | 확인 필요 | Enabled 전환 조건 확인 필요 |
+| 8 | chkSum | Sum | N | 체크박스 | - | 합계 컬럼 표시 |
+
+FindData_Main 에서 GetCheckedListValue 4건(653, 654, 661, 662)으로 다중 선택값을 파라미터로 만듦. 각 줄이 읽는 컨트롤은 확인 필요.
+
+## 2. 액션별 API 후보
+
+| 액션 | AS-IS 핸들러 | AS-IS 엔드포인트 | TO-BE API 후보 |
+|---|---|---|---|
+| 화면 진입 | Form_Load | CommonDataList 3건, SCP0009 SP 1개 | 공통 콤보 API, 날짜 헤더 조회 API |
+| 조회 | FindButton > FindData_Main | SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SCP0009 SP 1개 | 본 조회 API 1개, 날짜 헤더 조회 API 1개 |
+| Bucket 변경 | CboBucketType_SelectedIndexChanged | SCP0009 SP 1개 | 날짜 헤더 조회 API |
+| Measure 버튼 | btnMeasure_Click | SCP0009 SP 1개 | Measure 선택 팝업 + 날짜 헤더 조회 API. 팝업 데이터 출처 확인 필요 |
+| Model 버튼 | BtnItem_Id_Click | 기록 없음 | 모델 선택 공통 팝업. 팝업 종류 확인 필요 |
+| Division 변경 | CboDivision_SelectedIndexChanged1 | 기록 없음 | 확인 필요 |
+| Version 변경 | ClbVersion_SelectedIndexChanged | 기록 없음 | 확인 필요 |
+| Sum 체크 | chkSum_CheckedChanged, ChkSum_CheckedChanged | 기록 없음 | FE 컬럼 표시 전환. 서버 호출 없음 |
+| Grid 더블클릭 | SpdMain_CellDoubleClick | 기록 없음 | 확인 필요 |
+| Grid 스크롤 | SpdMain_TopChange | 기록 없음 | 확인 필요 |
+
+저장, 삭제, 엑셀 업로드 엔드포인트 없음.
+
+## 3. division별 Grid 변형
+
+| division | 컬럼 수 (grid_effective) | 차이 |
+|---|---:|---|
+| 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82 | 21 | ELECTRODE_TYPE, ORIGIN_FROM_DIVISION_ID, ORIGIN_TO_DIVISION_ID 숨김 |
+| EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC | 24 | 위 3개 표시 |
+
+판정식: division 앞 2자리 "EE" 여부 (InitSpread_2:238~246). TO-BE 에서 같은 판정을 메타 DIVISION_ID 로 옮길지, FE 코드로 둘지 결정 필요.
+
+날짜 컬럼은 Bucket 4종과 chkSum 으로 표시가 바뀜. 헤더 3행(대분류, 소분류, SUM 또는 MMDD, 주차, SUM) 구성임.
+
+## 4. 권한 (C/R/U/D)
+
+| 항목 | 사실 |
+|---|---|
+| 메뉴 권한 행 | TB_FX_GroupMenuAuth 13행. 그룹별 C/R/U/D 값 미추출 |
+| 화면 기능 | R(조회)만 있음. C, U, D 엔드포인트 0건 |
+| 버튼 | FindButton 1개가 조회 진입점. 그 외 프레임워크 버튼 사용 여부 확인 필요 |
+
+## 5. 미확정 사항
+
+| 번호 | 항목 |
+|---:|---|
+| 1 | GetSpdTitle:999 에서 SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, SCP0009_GET_SHEET_CALENDAR_3SPAN 을 고르는 조건 |
+| 2 | 하드코딩 InitSpread 21개와 메타 SetSheetHeaderColumn 24행 중 실제 적용 경로 |
+| 3 | 메타 규칙 14개와 grid_effective 24행 차이 |
+| 4 | CommonDataList 3건이 채우는 콤보와 LOOKUP 코드값 |
+| 5 | clbElecType Enabled 전환 조건 |
+| 6 | chkSum.CheckedChanged 핸들러 2개 본문 |
+| 7 | btnMeasure, btnItem_Id 팝업 종류와 SCM_MST_SHEET_MEASURE(CELL 5행, ELECTRODE 8행) 사용 방식 |
+| 8 | SpdMain_CellDoubleClick, SpdMain_TopChange 동작 |
+| 9 | SetSpreadColumn DAILY 분기 isWeekly 중복 조건(524, 529)의 최종 적용값 |
+| 10 | usrButton1 용도 |
+| 11 | FN_GET_IN_STR, FN_SCM_SPLIT Oracle 대응 함수 유무 |
+| 12 | 동적 피벗 기간 컬럼 수와 Oracle 1000칸 한도 |
+
+
+# Fact Pack — SCP0018
+# SCP0018 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.csproj | 34 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.csproj | 1161 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.csproj | 825 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData_Main | 680 | SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL | MATCH | SP SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL |
+| button:FindButton | FindButton > FindData_Main > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO |
+| button:FindButton | FindButton > FindData_Main > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+| event:this.btnMeasure.Click | btnMeasure_Click > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO |
+| event:this.btnMeasure.Click | btnMeasure_Click > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+| event:this.cboBucketType.SelectedIndexChanged | CboBucketType_SelectedIndexChanged > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO |
+| event:this.cboBucketType.SelectedIndexChanged | CboBucketType_SelectedIndexChanged > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+| event:this.Load | Form_Load > InitControls | 199 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 585 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 590 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO |
+| event:this.Load | Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle | 999 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH | 3 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER, UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |
+| SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | 1 | SP SCP0009_GET_SHEET_CALENDAR_3SPAN | EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | MATCH | 1 | SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO | EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, INSERT:#T_M, SELECT:SCM_SYS_CALENDAR_M, INSERT:#T_W, SELECT:#T_M, INSERT:#T_D, SELECT:#T_W, CREATE:#T_WHOLE, SELECT:#T_D, INSERT:#T_WHOLE, SELECT:#T_WHOLE |  |
+| SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL | MATCH | 1 | SP SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL | EXEC:SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_IN_STR, CREATE:#TBLDYNAMICPIVOT_SCP0018, DYNAMIC@SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SELECT:SCM_SYS_CALENDAR_M, REF:FN_SCM_SPLIT |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetSpdTitle | InitSpread_2:224, InitSpread:300 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| SetSheetHeaderColumn | InitSpread_2:226 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| InitSpreadDateColumn | InitSpread_2:228, InitSpread:304 | SpreadInfo.InitSpreadDateColumn | COLUMN_LABEL_NAME, COLUMN_NAME, DAY_CODE, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME |
+| GetCheckedListValue | InitSpread_2:234, SetChangedControl:577, FindData_Main:653, FindData_Main:654, FindData_Main:661, FindData_Main:662, SetOperationGroupByDivision:852, GetDayRange:1033 | CString.GetCheckedListValue | CODE |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this.chkSum | CheckedChanged | chkSum_CheckedChanged | InitializeComponent:272 |
+| this | Load | Form_Load | .ctor:161 |
+| this.cboDivision | SelectedIndexChanged | CboDivision_SelectedIndexChanged1 | InitEvent:487 |
+| this.clbVersion | SelectedIndexChanged | ClbVersion_SelectedIndexChanged | InitEvent:488 |
+| this.cboBucketType | SelectedIndexChanged | CboBucketType_SelectedIndexChanged | InitEvent:489 |
+| this.btnItem_Id | Click | BtnItem_Id_Click | InitEvent:492 |
+| this.btnMeasure | Click | btnMeasure_Click | InitEvent:493 |
+| this.chkSum | CheckedChanged | ChkSum_CheckedChanged | InitEvent:494 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:496 |
+| this.spdMain | TopChange | SpdMain_TopChange | InitEvent:497 |
+
+## 6. 컨트롤 (30개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 10 | lblCombo1, lciSum, layoutControlItem1, lblBucket, lblItemId, layoutControlItem3, layoutControlItem2, layoutControlItem5, layoutControlItem4, layoutControlItem6 |
+| EmptySpaceItem | 4 | emptySpaceItem1, emptySpaceItem2, emptySpaceItem4, emptySpaceItem6 |
+| UsrButton | 3 | usrButton1, btnMeasure, btnItem_Id |
+| UsrCombo | 3 | cboOperGroup, cboDivision, cboBucketType |
+| UsrCheckedList | 2 | clbVersion, clbElecType |
+| UsrConditionPanel | 1 | pnlCondition |
+| UsrLayoutControl | 1 | usrLayoutControl2 |
+| UsrDateRangePicker3 | 1 | dCalendar |
+| UsrCheckBox | 1 | chkSum |
+| UsrMultiLineEditor | 1 | txtItemId |
+| LayoutControlGroup | 1 | layoutControlGroup2 |
+| SheetView | 1 | spdMain_Sheet1 |
+| FpSpread | 1 | spdMain |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 4 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 24 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.SCM_MST_SHEET_MEASURE | 13 | dbmeta_dbo_SCM_MST_SHEET_MEASURE.csv |
+| dbo.TB_FX_Favorite | 3 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 13 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 27 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (2건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 1025 | SCP.SCM0001_GET_SCP_PERIOD | commented:MATCH |
+| 1024 | SCP.GET_DATE_RANGE_1MONTH | commented:MATCH |
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0018 | Waterfall Shipment Plan | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 |
+| SCM_MST_SHEET_MEASURE | SCP0018 | CELL | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 | 5/0 |
+| SCM_MST_SHEET_MEASURE | SCP0018 | ELECTRODE | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Waterfall Shipment Plan
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@InitSpread_2:226
+- 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSpreadDateColumn, SetSpreadColumn, InitSpreadDateColumnISO, InitSpreadDateColumnNotISO
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitSpread_2 |  | 238 | 표시/라벨 변경 | set:Visible | Visible = {?false} | ELECTRODE_TYPE | if(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 239 | 표시/라벨 변경 | set:Visible | Visible = {?false} | ORIGIN_FROM_DIVISION_ID | if(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 240 | 표시/라벨 변경 | set:Visible | Visible = {?false} | ORIGIN_TO_DIVISION_ID | if(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 244 | 표시/라벨 변경 | set:Visible | Visible = {?true} | ELECTRODE_TYPE | else!(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 245 | 표시/라벨 변경 | set:Visible | Visible = {?true} | ORIGIN_FROM_DIVISION_ID | else!(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 246 | 표시/라벨 변경 | set:Visible | Visible = {?true} | ORIGIN_TO_DIVISION_ID | else!(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread | Waterfall Shipment Plan | 255 | 하드코딩 | AddTextColumn | KEY_IDX | key_idx |  |
+| InitSpread | Waterfall Shipment Plan | 256 | 하드코딩 | AddTextColumn | Division | division_id |  |
+| InitSpread | Waterfall Shipment Plan | 257 | 하드코딩 | AddTextColumn | Operation Group | operation_group_name |  |
+| InitSpread | Waterfall Shipment Plan | 258 | 하드코딩 | AddTextColumn | Model | item_id |  |
+| InitSpread | Waterfall Shipment Plan | 259 | 하드코딩 | AddTextColumn | Nick Name | nick_name |  |
+| InitSpread | Waterfall Shipment Plan | 260 | 하드코딩 | AddTextColumn | From Site | from_site_name |  |
+| InitSpread | Waterfall Shipment Plan | 261 | 하드코딩 | AddNumColumn | BOH (From Site) | boh |  |
+| InitSpread | Waterfall Shipment Plan | 262 | 하드코딩 | AddTextColumn | To Site | to_site_name |  |
+| InitSpread | Waterfall Shipment Plan | 263 | 하드코딩 | AddTextColumn | Trans Mode | transport_mode |  |
+| InitSpread | Waterfall Shipment Plan | 264 | 하드코딩 | AddTextColumn | L/T(Day) | lt_day |  |
+| InitSpread | Waterfall Shipment Plan | 265 | 하드코딩 | AddTextColumn | Version | version_no |  |
+| InitSpread | Waterfall Shipment Plan | 266 | 하드코딩 | AddTextColumn | Measure | measure_label |  |
+| InitSpread | Waterfall Shipment Plan | 267 | 하드코딩 | AddTextColumn | Measure | measure |  |
+| InitSpread | Waterfall Shipment Plan | 268 | 하드코딩 | AddTextColumn | Division Name | DIVISION_NAME |  |
+| InitSpread | Waterfall Shipment Plan | 269 | 하드코딩 | AddTextColumn | Operation Group | operation_group |  |
+| InitSpread | Waterfall Shipment Plan | 270 | 하드코딩 | AddTextColumn | from_site | from_site |  |
+| InitSpread | Waterfall Shipment Plan | 271 | 하드코딩 | AddTextColumn | to_site | to_site |  |
+| InitSpread | Waterfall Shipment Plan | 272 | 하드코딩 | AddTextColumn | BOD ID | bod_id |  |
+| InitSpread | Waterfall Shipment Plan | 273 | 하드코딩 | AddTextColumn | MEASURE_ORDER_NO | measure_order_no |  |
+| InitSpread | Waterfall Shipment Plan | 274 | 하드코딩 | AddTextColumn | from_yyyymmdd | from_yyyymmdd |  |
+| InitSpread | Waterfall Shipment Plan | 275 | 하드코딩 | AddTextColumn | to_yyyymmdd | to_yyyymmdd |  |
+| InitSpreadDateColumnISO |  | 344 | DB루프 | AddNumColumn | {?dr[DefColumns.COLUMN_LABEL_NAME]} | {?dr[DefColumns.COLUMN_NAME]} | for(i <= dsSpdTitle.Tables[0].Rows.Count-1) |
+| InitSpreadDateColumnNotISO |  | 413 | DB루프 | AddTextColumn | {?dr[DefColumns.COLUMN_LABEL_NAME]} | {?dr[DefColumns.COLUMN_NAME]} | foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(COLUMN_NAME.IndexOf("B_") > 0) |
+| InitSpreadDateColumnNotISO |  | 421 | DB루프 | AddNumColumn | {?dr[DefColumns.COLUMN_LABEL_NAME]} | {?dr[DefColumns.COLUMN_NAME]} | foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(COLUMN_NAME.IndexOf("B_") > 0) |
+| InitSpreadDateColumnNotISO |  | 427 | 표시/라벨 변경 | set:ForeColor | ForeColor = {?DAY_CODE == "SAT"? Color.Blue : Color.Red} |  | foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(COLUMN_NAME.IndexOf("B_") > 0) ⟫ if(DAY_CODE == "SAT"\|\| DAY_CODE == "SUN") |
+| SetSpreadColumn |  | 524 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "DAILY" ⟫ if(isDaily \|\| isWeekly) |
+| SetSpreadColumn |  | 529 | 표시/라벨 변경 | set:Visible | Visible = {?chkSum.Checked} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "DAILY" ⟫ if(isMonthly \|\| isWeekly) |
+| SetSpreadColumn |  | 538 | 표시/라벨 변경 | set:Visible | Visible = {?false} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "WEEKLY" ⟫ if(isDaily) |
+| SetSpreadColumn |  | 542 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "WEEKLY" ⟫ else!(isDaily) ⟫ if(isWeekly) |
+| SetSpreadColumn |  | 547 | 표시/라벨 변경 | set:Visible | Visible = {?chkSum.Checked} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "WEEKLY" ⟫ if(isMonthly) |
+| SetSpreadColumn |  | 554 | 표시/라벨 변경 | set:Visible | Visible = {?isWeeklyISO} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "WEEKLY_ISO" |
+| SetSpreadColumn |  | 562 | 표시/라벨 변경 | set:Visible | Visible = {?false} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "MONTHLY" ⟫ if(isDaily \|\| isWeekly) |
+| SetSpreadColumn |  | 566 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case "MONTHLY" ⟫ else!(isDaily \|\| isWeekly) |
+| InitializeComponent |  | 718 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 719 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 720 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 721 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Waterfall Shipment Plan | META+코드연결 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 24 | 24 | 24 | 24 | 24 | 24 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (6 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitControls","199","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetChangedControl","585","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetChangedControl","590","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","FindData_Main","680","ctor","fox","SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL","SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL","MATCH","SP SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL","EXEC:SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_IN_STR, CREATE:#TBLDYNAMICPIVOT_SCP0018, DYNAMIC@SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SELECT:SCM_SYS_CALENDAR_M, REF:FN_SCM_SPLIT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","GetSpdTitle","999","ctor","fox","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, INSERT:#T_M, SELECT:SCM_SYS_CALENDAR_M, INSERT:#T_W, SELECT:#T_M, INSERT:#T_D, SELECT:#T_W, CREATE:#T_WHOLE, SELECT:#T_D, INSERT:#T_WHOLE, SELECT:#T_WHOLE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","GetSpdTitle","999","ctor","fox","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M","",""
+```
+
+### FILE flow.csv (12 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.Load","Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, INSERT:#T_M, SELECT:SCM_SYS_CALENDAR_M, INSERT:#T_W, SELECT:#T_M, INSERT:#T_D, SELECT:#T_W, CREATE:#T_WHOLE, SELECT:#T_D, INSERT:#T_WHOLE, SELECT:#T_WHOLE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.Load","Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.Load","Form_Load > InitControls","InitControls","199","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.Load","Form_Load > InitControls > SetChangedControl","SetChangedControl","585","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.Load","Form_Load > InitControls > SetChangedControl","SetChangedControl","590","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.cboBucketType.SelectedIndexChanged","CboBucketType_SelectedIndexChanged > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, INSERT:#T_M, SELECT:SCM_SYS_CALENDAR_M, INSERT:#T_W, SELECT:#T_M, INSERT:#T_D, SELECT:#T_W, CREATE:#T_WHOLE, SELECT:#T_D, INSERT:#T_WHOLE, SELECT:#T_WHOLE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.cboBucketType.SelectedIndexChanged","CboBucketType_SelectedIndexChanged > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.btnMeasure.Click","btnMeasure_Click > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, INSERT:#T_M, SELECT:SCM_SYS_CALENDAR_M, INSERT:#T_W, SELECT:#T_M, INSERT:#T_D, SELECT:#T_W, CREATE:#T_WHOLE, SELECT:#T_D, INSERT:#T_WHOLE, SELECT:#T_WHOLE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","event","this.btnMeasure.Click","btnMeasure_Click > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","button","FindButton","FindButton > FindData_Main","FindData_Main","680","SCP.SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL","MATCH","SP SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL","EXEC:SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_IN_STR, CREATE:#TBLDYNAMICPIVOT_SCP0018, DYNAMIC@SCP0018_GET_SHIPMENT_PLAN_SEMI_WATERFALL, SELECT:SCM_SYS_CALENDAR_M, REF:FN_SCM_SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","button","FindButton","FindButton > FindData_Main > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO, INSERT:#T_M, SELECT:SCM_SYS_CALENDAR_M, INSERT:#T_W, SELECT:#T_M, INSERT:#T_D, SELECT:#T_W, CREATE:#T_WHOLE, SELECT:#T_D, INSERT:#T_WHOLE, SELECT:#T_WHOLE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","button","FindButton","FindButton > FindData_Main > InitSpread_2 > GetSpdTitle","GetSpdTitle","999","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+```
+
+### FILE events.csv (10 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","272","this.chkSum","CheckedChanged","chkSum_CheckedChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi",".ctor","161","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","487","this.cboDivision","SelectedIndexChanged","CboDivision_SelectedIndexChanged1","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","488","this.clbVersion","SelectedIndexChanged","ClbVersion_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","489","this.cboBucketType","SelectedIndexChanged","CboBucketType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","492","this.btnItem_Id","Click","BtnItem_Id_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","493","this.btnMeasure","Click","btnMeasure_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","494","this.chkSum","CheckedChanged","ChkSum_CheckedChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","496","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitEvent","497","this.spdMain","TopChange","SpdMain_TopChange","+="
+```
+
+### FILE controls.csv (30 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","usrButton1","GSCM.Windows.Forms.Controls.UsrButton","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","pnlCondition","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","pnlCondition","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","dCalendar","GSCM.Windows.Forms.Controls.UsrDateRangePicker3","usrLayoutControl2","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","cboOperGroup","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","chkSum","GSCM.Windows.Forms.Controls.UsrCheckBox","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","btnMeasure","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","btnItem_Id","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","txtItemId","GSCM.Windows.Forms.Controls.UsrMultiLineEditor","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","cboBucketType","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","clbVersion","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","clbElecType","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","lblCombo1","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","lciSum","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","lblBucket","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","lblItemId","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","emptySpaceItem4","DevExpress.XtraLayout.EmptySpaceItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlItem5","DevExpress.XtraLayout.LayoutControlItem","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","layoutControlItem6","DevExpress.XtraLayout.LayoutControlItem","","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","spdMain","FarPoint.Win.Spread.FpSpread","this","62"
+```
+
+### FILE props.csv (70 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","116","usrButton1","Size","new System.Drawing.Size(75, 23)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","125","pnlCondition","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","128","pnlCondition","Size","new System.Drawing.Size(1113, 75)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","130","pnlCondition","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","145","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","150","usrLayoutControl2","Size","new System.Drawing.Size(1113, 75)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","152","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","193","dCalendar","Size","new System.Drawing.Size(210, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","234","cboOperGroup","Size","new System.Drawing.Size(102, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","267","chkSum","Size","new System.Drawing.Size(127, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","270","chkSum","Text","""Sum"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","303","btnMeasure","Size","new System.Drawing.Size(39, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","340","btnItem_Id","Size","new System.Drawing.Size(37, 23)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","376","txtItemId","Size","new System.Drawing.Size(176, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","410","cboDivision","Size","new System.Drawing.Size(113, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","446","cboBucketType","Size","new System.Drawing.Size(164, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","482","clbVersion","Size","new System.Drawing.Size(112, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","521","clbElecType","Size","new System.Drawing.Size(194, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","549","layoutControlGroup2","Size","new System.Drawing.Size(1113, 75)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","554","lblCombo1","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","558","lblCombo1","Size","new System.Drawing.Size(168, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","559","lblCombo1","Text","""Division*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","566","lciSum","Control","this.chkSum"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","570","lciSum","Size","new System.Drawing.Size(131, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","576","layoutControlItem1","Control","this.cboOperGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","579","layoutControlItem1","Size","new System.Drawing.Size(209, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","580","layoutControlItem1","Text","""Operation Group*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","590","emptySpaceItem1","Size","new System.Drawing.Size(70, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","598","emptySpaceItem2","Size","new System.Drawing.Size(70, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","603","lblBucket","Control","this.cboBucketType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","607","lblBucket","Size","new System.Drawing.Size(209, 30)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","608","lblBucket","Text","""Bucket"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","615","lblItemId","Control","this.txtItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","619","lblItemId","Size","new System.Drawing.Size(217, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","620","lblItemId","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","627","layoutControlItem3","Control","this.btnMeasure"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","632","layoutControlItem3","Size","new System.Drawing.Size(43, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","642","emptySpaceItem4","Size","new System.Drawing.Size(88, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","647","layoutControlItem2","Control","this.clbVersion"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","651","layoutControlItem2","Size","new System.Drawing.Size(168, 30)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","652","layoutControlItem2","Text","""Version*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","662","emptySpaceItem6","Size","new System.Drawing.Size(255, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","667","layoutControlItem5","Control","this.clbElecType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","671","layoutControlItem5","Size","new System.Drawing.Size(255, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","672","layoutControlItem5","Text","""Electrode"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","679","layoutControlItem4","Control","this.btnItem_Id"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","685","layoutControlItem4","Size","new System.Drawing.Size(43, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","692","layoutControlItem6","Control","this.dCalendar"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","697","layoutControlItem6","Size","new System.Drawing.Size(260, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","699","layoutControlItem6","Text","""Period*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","747","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","752","spdMain","Size","new System.Drawing.Size(1113, 574)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.Designer.cs","SCP0018_WaterfallShipmentPlanSemi","InitializeComponent","763","this","Text","""Waterfall Shipment Plan SEMI"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","238","siMain.ActiveSheet.Columns[siMain.GetColumnIndex(""ELECTRODE_TYPE"")]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","239","siMain.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_FROM_DIVISION_ID"")]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","240","siMain.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_TO_DIVISION_ID"")]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","244","siMain.ActiveSheet.Columns[siMain.GetColumnIndex(""ELECTRODE_TYPE"")]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","245","siMain.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_FROM_DIVISION_ID"")]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","246","siMain.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_TO_DIVISION_ID"")]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","524","siObj.ActiveSheet.Columns[iCol]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","529","siObj.ActiveSheet.Columns[iCol]","Visible","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","538","siObj.ActiveSheet.Columns[iCol]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","542","siObj.ActiveSheet.Columns[iCol]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","547","siObj.ActiveSheet.Columns[iCol]","Visible","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","554","siObj.ActiveSheet.Columns[iCol]","Visible","isWeeklyISO"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","562","siObj.ActiveSheet.Columns[iCol]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","566","siObj.ActiveSheet.Columns[iCol]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetChangedControl","603","clbElecType","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetChangedControl","607","clbElecType","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","BtnItem_Id_Click","1150","txtItemId","Text","sItemId"
+```
+
+### FILE grid_effective.csv (24 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Waterfall Shipment Plan","META+코드연결","bod_id","BOD ID","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","boh","BOH (From Site)","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","division_id","Division","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","DIVISION_NAME","Division Name","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","ELECTRODE_TYPE","Electrode Type","META","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시"
+"Waterfall Shipment Plan","META+코드연결","from_site","from_site","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","from_site_name","From Site","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","from_yyyymmdd","from_yyyymmdd","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","item_id","Model","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","key_idx","KEY_IDX","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","lt_day","L/T(Day)","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","measure","Measure","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","measure_label","Measure","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","measure_order_no","MEASURE_ORDER_NO","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","nick_name","Nick Name","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","operation_group","Operation Group","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","operation_group_name","Operation Group","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","ORIGIN_FROM_DIVISION_ID","Origin From Div","META","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시"
+"Waterfall Shipment Plan","META+코드연결","ORIGIN_TO_DIVISION_ID","Origin To Div","META","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시"
+"Waterfall Shipment Plan","META+코드연결","to_site","to_site","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","to_site_name","To Site","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","to_yyyymmdd","to_yyyymmdd","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Waterfall Shipment Plan","META+코드연결","transport_mode","Trans Mode","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Waterfall Shipment Plan","META+코드연결","version_no","Version","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+```
+
+### FILE grid_code.csv (93 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","CreateSpread","212","Waterfall Shipment Plan","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Waterfall Shipment Plan ¦ Waterfall Shipment Plan ¦ 3 ¦ 1 ¦ 20","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 3 ¦ 1 ¦ 20"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","CreateSpread","213","Waterfall Shipment Plan","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","CreateSpread","214","Waterfall Shipment Plan","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","222","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","226","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 3","siObj,iColumnHeaderRowCount","","spreadInfo ¦ 3"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","228","","LOCAL_METHOD","local:InitSpreadDateColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ {?spreadInfo.nIdxData}","","","siMain ¦ spreadInfo.nIdxData"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","230","","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{p:spreadInfo}","","","spreadInfo"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","238","","OVERRIDE","set:Visible","EXPR","","","ELECTRODE_TYPE","{?false}","Visible","if(!division.Substring(0, 2).Equals(""EE""))","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","239","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_FROM_DIVISION_ID","{?false}","Visible","if(!division.Substring(0, 2).Equals(""EE""))","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","240","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_TO_DIVISION_ID","{?false}","Visible","if(!division.Substring(0, 2).Equals(""EE""))","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","244","","OVERRIDE","set:Visible","EXPR","","","ELECTRODE_TYPE","{?true}","Visible","else!(!division.Substring(0, 2).Equals(""EE""))","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","245","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_FROM_DIVISION_ID","{?true}","Visible","else!(!division.Substring(0, 2).Equals(""EE""))","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread_2","246","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_TO_DIVISION_ID","{?true}","Visible","else!(!division.Substring(0, 2).Equals(""EE""))","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","252","Waterfall Shipment Plan","SHEET","InitSheet","HARDCODED","","","","Waterfall Shipment Plan","","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","255","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","KEY_IDX","key_idx","","KEY_IDX ¦ key_idx ¦ {?FPMerge.Restricted} ¦ 60 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.KEY_IDX ¦ DefColumns.KEY_IDX ¦ FPMerge.Restricted ¦ 60 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","256","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Division","division_id","","Division ¦ division_id ¦ {?FPMerge.Restricted} ¦ 40 ¦ {?true} ¦ {?FPHAlign.Center} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.DIVISION_ID ¦ DefColumns.DIVISION_ID ¦ FPMerge.Restricted ¦ 40 ¦ true ¦ FPHAlign.Center ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","257","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Operation Group","operation_group_name","","Operation Group ¦ operation_group_name ¦ {?FPMerge.Restricted} ¦ 65 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.OPERATION_GROUP_DESC ¦ DefColumns.OPERATION_GROUP_DESC ¦ FPMerge.Restricted ¦ 65 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","258","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Model","item_id","","Model ¦ item_id ¦ {?FPMerge.Restricted} ¦ 103 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.ITEM_ID ¦ DefColumns.ITEM_ID ¦ FPMerge.Restricted ¦ 103 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","259","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Nick Name","nick_name","","Nick Name ¦ nick_name ¦ {?FPMerge.Restricted} ¦ 65 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.NICK_NAME ¦ DefColumns.NICK_NAME ¦ FPMerge.Restricted ¦ 65 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","260","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","From Site","from_site_name","","From Site ¦ from_site_name ¦ {?FPMerge.Restricted} ¦ 65 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.FROM_SITE_DESCRIPTION ¦ DefColumns.FROM_SITE_DESCRIPTION ¦ FPMerge.Restricted ¦ 65 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","261","Waterfall Shipment Plan","COLUMN","AddNumColumn","HARDCODED","BOH (From Site)","boh","","BOH (From Site) ¦ boh ¦ {?FPMerge.Restricted} ¦ 75 ¦ {?true} ¦ {?FPHAlign.Right} ¦ {?FPVAlign.Center}","","","DefColumnsLabel.BOH ¦ DefColumns.BOH ¦ FPMerge.Restricted ¦ 75 ¦ true ¦ FPHAlign.Right ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","262","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","To Site","to_site_name","","To Site ¦ to_site_name ¦ {?FPMerge.Restricted} ¦ 65 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.T0_SITE_DESCRIPTION ¦ DefColumns.TO_SITE_DESCRIPTION ¦ FPMerge.Restricted ¦ 65 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","263","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Trans Mode","transport_mode","","Trans Mode ¦ transport_mode ¦ {?FPMerge.Restricted} ¦ 40 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.TRANSPORT_MODE ¦ DefColumns.TRANSPORT_MODE ¦ FPMerge.Restricted ¦ 40 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","264","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","L/T(Day)","lt_day","","L/T(Day) ¦ lt_day ¦ {?FPMerge.Restricted} ¦ 40 ¦ {?true} ¦ {?FPHAlign.Right} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.LT_DAY ¦ DefColumns.LT_DAY ¦ FPMerge.Restricted ¦ 40 ¦ true ¦ FPHAlign.Right ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","265","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Version","version_no","","Version ¦ version_no ¦ {?FPMerge.Restricted} ¦ 100 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.VERSION_NO ¦ DefColumns.VERSION_NO ¦ FPMerge.Restricted ¦ 100 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","266","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Measure","measure_label","","Measure ¦ measure_label ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.MEASURE_LABEL ¦ DefColumns.MEASURE_LABEL ¦ FPMerge.Restricted ¦ 110 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","267","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Measure","measure","","Measure ¦ measure ¦ {?FPMerge.Restricted} ¦ 80 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.MEASURE ¦ DefColumns.MEASURE ¦ FPMerge.Restricted ¦ 80 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","268","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Division Name","DIVISION_NAME","","Division Name ¦ DIVISION_NAME ¦ {?FPMerge.Restricted} ¦ 60 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.DIVISION_NAME ¦ DefColumns.DIVISION_NAME ¦ FPMerge.Restricted ¦ 60 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","269","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","Operation Group","operation_group","","Operation Group ¦ operation_group ¦ {?FPMerge.Restricted} ¦ 90 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.OPERATION_GROUP ¦ DefColumns.OPERATION_GROUP ¦ FPMerge.Restricted ¦ 90 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","270","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","from_site","from_site","","from_site ¦ from_site ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.FROM_SITE ¦ DefColumns.FROM_SITE ¦ FPMerge.Restricted ¦ 110 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","271","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","to_site","to_site","","to_site ¦ to_site ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.TO_SITE ¦ DefColumns.TO_SITE ¦ FPMerge.Restricted ¦ 110 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","272","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","BOD ID","bod_id","","BOD ID ¦ bod_id ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?false} ¦ {?FPHAlign.Right} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.BOD_ID ¦ DefColumns.BOD_ID ¦ FPMerge.Restricted ¦ 110 ¦ false ¦ FPHAlign.Right ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","273","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","MEASURE_ORDER_NO","measure_order_no","","MEASURE_ORDER_NO ¦ measure_order_no ¦ {?FPMerge.Restricted} ¦ 140 ¦ {?false} ¦ {?FPHAlign.Center} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.MEASURE_ORDER_NO ¦ DefColumns.MEASURE_ORDER_NO ¦ FPMerge.Restricted ¦ 140 ¦ false ¦ FPHAlign.Center ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","274","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","from_yyyymmdd","from_yyyymmdd","","from_yyyymmdd ¦ from_yyyymmdd ¦ {?FPMerge.Restricted} ¦ 140 ¦ {?false} ¦ {?FPHAlign.Center} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.FROM_YYYYMMDD ¦ DefColumns.FROM_YYYYMMDD ¦ FPMerge.Restricted ¦ 140 ¦ false ¦ FPHAlign.Center ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","275","Waterfall Shipment Plan","COLUMN","AddTextColumn","HARDCODED","to_yyyymmdd","to_yyyymmdd","","to_yyyymmdd ¦ to_yyyymmdd ¦ {?FPMerge.Restricted} ¦ 140 ¦ {?false} ¦ {?FPHAlign.Center} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","","DefColumnsLabel.TO_YYYYMMDD ¦ DefColumns.TO_YYYYMMDD ¦ FPMerge.Restricted ¦ 140 ¦ false ¦ FPHAlign.Center ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","278","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","","0 ¦ 0 ¦ 3 ¦ 1 ¦ 20 ¦   ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ 0 ¦ 3 ¦ 1 ¦ 20 ¦ "" "" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","279","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","key_idx","0 ¦ {?siMain.GetColumnIndex(DefColumns.KEY_IDX)} ¦ 3 ¦ 1 ¦ 20 ¦ KEY_IDX ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.KEY_IDX) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.KEY_IDX ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","280","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","division_id","0 ¦ {?siMain.GetColumnIndex(DefColumns.DIVISION_ID)} ¦ 3 ¦ 1 ¦ 20 ¦ Division ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.DIVISION_ID) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.DIVISION_ID ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","281","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","DIVISION_NAME","0 ¦ {?siMain.GetColumnIndex(DefColumns.DIVISION_NAME)} ¦ 3 ¦ 1 ¦ 20 ¦ Division Name ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.DIVISION_NAME) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.DIVISION_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","282","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","operation_group","0 ¦ {?siMain.GetColumnIndex(DefColumns.OPERATION_GROUP)} ¦ 3 ¦ 1 ¦ 20 ¦ Operation Group ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.OPERATION_GROUP) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.OPERATION_GROUP ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","283","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","operation_group_name","0 ¦ {?siMain.GetColumnIndex(DefColumns.OPERATION_GROUP_DESC)} ¦ 3 ¦ 1 ¦ 20 ¦ Operation Group ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.OPERATION_GROUP_DESC) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.OPERATION_GROUP_DESC ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","284","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","item_id","0 ¦ {?siMain.GetColumnIndex(DefColumns.ITEM_ID)} ¦ 3 ¦ 1 ¦ 20 ¦ Model ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.ITEM_ID) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.ITEM_ID ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","285","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","nick_name","0 ¦ {?siMain.GetColumnIndex(DefColumns.NICK_NAME)} ¦ 3 ¦ 1 ¦ 20 ¦ Nick Name ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.NICK_NAME) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.NICK_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","286","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","from_site","0 ¦ {?siMain.GetColumnIndex(DefColumns.FROM_SITE)} ¦ 3 ¦ 1 ¦ 20 ¦ from_site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.FROM_SITE) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.FROM_SITE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","287","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","from_site_name","0 ¦ {?siMain.GetColumnIndex(DefColumns.FROM_SITE_DESCRIPTION)} ¦ 3 ¦ 1 ¦ 20 ¦ From Site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.FROM_SITE_DESCRIPTION) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.FROM_SITE_DESCRIPTION ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","288","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","boh","0 ¦ {?siMain.GetColumnIndex(DefColumns.BOH)} ¦ 3 ¦ 1 ¦ 20 ¦ BOH (From Site) ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.BOH) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.BOH ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","289","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","to_site","0 ¦ {?siMain.GetColumnIndex(DefColumns.TO_SITE)} ¦ 3 ¦ 1 ¦ 20 ¦ to_site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.TO_SITE) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.TO_SITE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","290","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","to_site_name","0 ¦ {?siMain.GetColumnIndex(DefColumns.TO_SITE_DESCRIPTION)} ¦ 3 ¦ 1 ¦ 20 ¦ To Site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.TO_SITE_DESCRIPTION) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.T0_SITE_DESCRIPTION ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","291","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","transport_mode","0 ¦ {?siMain.GetColumnIndex(DefColumns.TRANSPORT_MODE)} ¦ 3 ¦ 1 ¦ 20 ¦ Trans Mode ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.TRANSPORT_MODE) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.TRANSPORT_MODE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","292","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","lt_day","0 ¦ {?siMain.GetColumnIndex(DefColumns.LT_DAY)} ¦ 3 ¦ 1 ¦ 20 ¦ L/T(Day) ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.LT_DAY) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.LT_DAY ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","293","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","measure_label","0 ¦ {?siMain.GetColumnIndex(DefColumns.MEASURE_LABEL)} ¦ 3 ¦ 1 ¦ 20 ¦ Measure ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.MEASURE_LABEL) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.MEASURE_LABEL ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","294","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","version_no","0 ¦ {?siMain.GetColumnIndex(DefColumns.VERSION_NO)} ¦ 3 ¦ 1 ¦ 20 ¦ Version ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.VERSION_NO) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.VERSION_NO ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","295","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","measure","0 ¦ {?siMain.GetColumnIndex(DefColumns.MEASURE)} ¦ 3 ¦ 1 ¦ 20 ¦ Measure ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.MEASURE) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.MEASURE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","296","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","measure_order_no","0 ¦ {?siMain.GetColumnIndex(DefColumns.MEASURE_ORDER_NO)} ¦ 3 ¦ 1 ¦ 20 ¦ MEASURE_ORDER_NO ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.MEASURE_ORDER_NO) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.MEASURE_ORDER_NO ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","297","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","from_yyyymmdd","0 ¦ {?siMain.GetColumnIndex(DefColumns.FROM_YYYYMMDD)} ¦ 3 ¦ 1 ¦ 20 ¦ from_yyyymmdd ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.FROM_YYYYMMDD) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.FROM_YYYYMMDD ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","298","Waterfall Shipment Plan","OTHER","ColumnHeaderSpan","EXPR","","","to_yyyymmdd","0 ¦ {?siMain.GetColumnIndex(DefColumns.TO_YYYYMMDD)} ¦ 3 ¦ 1 ¦ 20 ¦ to_yyyymmdd ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ siMain.GetColumnIndex(DefColumns.TO_YYYYMMDD) ¦ 3 ¦ 1 ¦ 20 ¦ DefColumnsLabel.TO_YYYYMMDD ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","304","Waterfall Shipment Plan","LOCAL_METHOD","local:InitSpreadDateColumn","EXPR","","","","{p:spdInfo} ¦ {?spdInfo.GetColumnIndex(DefColumns.TO_YYYYMMDD)}1","","","spdInfo ¦ nIdxDataMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpread","306","Waterfall Shipment Plan","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)}","","","siMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnISO","344","","COLUMN","AddNumColumn","DB_DRIVEN","{?dr[DefColumns.COLUMN_LABEL_NAME]}","{?dr[DefColumns.COLUMN_NAME]}","","{?dr[DefColumns.COLUMN_LABEL_NAME]} ¦ {?dr[DefColumns.COLUMN_NAME]} ¦ {?FPMerge.None} ¦ {?colWidth = 100} || 100 ¦ {?true}","sHeaderText,sFieldName,merge,fWidth,bVisible","for(i <= dsSpdTitle.Tables[0].Rows.Count-1)","cCOLUMN_LABEL_NAME ¦ cCOLUMN_NAME ¦ FPMerge.None ¦ colWidth ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnISO","350","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","0 ¦ {p:nIdxData}0 ¦ 1 ¦ 1 ¦ 20 ¦ {?dr[DefColumns.MMDD_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","for(i <= dsSpdTitle.Tables[0].Rows.Count-1)","0 ¦ iSmallStartCol + i ¦ 1 ¦ 1 ¦ 20 ¦ cMMDD_LABEL_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnISO","351","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:nIdxData}0 ¦ 1 ¦ 1 ¦ 20 ¦ {?dr[DefColumns.COLUMN_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","for(i <= dsSpdTitle.Tables[0].Rows.Count-1)","1 ¦ iSmallStartCol + i ¦ 1 ¦ 1 ¦ 20 ¦ cCOLUMN_LABEL_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnISO","352","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:nIdxData}0 ¦ 1 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","for(i <= dsSpdTitle.Tables[0].Rows.Count-1)","2 ¦ iSmallStartCol + i ¦ 1 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","413","","COLUMN","AddTextColumn","DB_DRIVEN","{?dr[DefColumns.COLUMN_LABEL_NAME]}","{?dr[DefColumns.COLUMN_NAME]}","","{?dr[DefColumns.COLUMN_LABEL_NAME]} ¦ {?dr[DefColumns.COLUMN_NAME]} ¦ {?FPMerge.None} ¦ 0 ¦ {?false}","sHeaderText,sFieldName,merge,fWidth,bVisible","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(COLUMN_NAME.IndexOf(""B_"") > 0)","COLUMN_LABEL_NAME ¦ COLUMN_NAME ¦ FPMerge.None ¦ 0 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","421","","COLUMN","AddNumColumn","DB_DRIVEN","{?dr[DefColumns.COLUMN_LABEL_NAME]}","{?dr[DefColumns.COLUMN_NAME]}","","{?dr[DefColumns.COLUMN_LABEL_NAME]} ¦ {?dr[DefColumns.COLUMN_NAME]} ¦ {?FPMerge.None} ¦ 70 ¦ {?true}","sHeaderText,sFieldName,merge,fWidth,bVisible","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(COLUMN_NAME.IndexOf(""B_"") > 0)","COLUMN_LABEL_NAME ¦ COLUMN_NAME ¦ FPMerge.None ¦ colWidth ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","427","","OVERRIDE","set:ForeColor","EXPR","","","","{?DAY_CODE == ""SAT""? Color.Blue : Color.Red}","ForeColor","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(COLUMN_NAME.IndexOf(""B_"") > 0) ⟫ if(DAY_CODE == ""SAT""|| DAY_CODE == ""SUN"")","DAY_CODE == DefColumnsLabel.Saturday ? Color.Blue : Color.Re…"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","437","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","0 ¦ {p:idxStartDateCol} || {?idxLargeStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefColumns.LARGE_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(largeSpanName != LARGE_CLASS_LABEL_NAME)","0 ¦ idxLargeStartCol ¦ 1 ¦ largeSpanCnt ¦ 20 ¦ largeSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","438","","OTHER","ColumnHeaderSpan","EXPR","","","","1 ¦ {p:idxStartDateCol} || {?idxLargeStartCol}0 ¦ 2 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(largeSpanName != LARGE_CLASS_LABEL_NAME)","1 ¦ idxLargeStartCol ¦ 2 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","444","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:idxStartDateCol} || {?idxSmallStartCol += smallSpanCnt} ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefColumns.SMALL_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(largeSpanName != LARGE_CLASS_LABEL_NAME)","1 ¦ idxSmallStartCol ¦ 1 ¦ smallSpanCnt ¦ 20 ¦ smallSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","445","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:idxStartDateCol} || {?idxSmallStartCol += smallSpanCnt} ¦ 1 ¦ 1 ¦ 30 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(largeSpanName != LARGE_CLASS_LABEL_NAME)","2 ¦ idxSmallStartCol ¦ 1 ¦ 1 ¦ 30 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","454","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:idxStartDateCol} || {?idxSmallStartCol += smallSpanCnt} ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefColumns.SMALL_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(largeSpanName != LARGE_CLASS_LABEL_NAME) ⟫ if(smallSpanName != SMALL_CLASS_LABEL_NAME)","1 ¦ idxSmallStartCol ¦ 1 ¦ smallSpanCnt ¦ 20 ¦ smallSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","455","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:idxStartDateCol} || {?idxSmallStartCol += smallSpanCnt} ¦ 1 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(largeSpanName != LARGE_CLASS_LABEL_NAME) ⟫ if(smallSpanName != SMALL_CLASS_LABEL_NAME)","2 ¦ idxSmallStartCol ¦ 1 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","467","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:idxStartDateCol} || {?idxSmallStartCol += smallSpanCnt} ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefColumns.SMALL_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","1 ¦ idxSmallStartCol ¦ 1 ¦ smallSpanCnt ¦ 20 ¦ smallSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","468","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:idxStartDateCol} || {?idxSmallStartCol += smallSpanCnt} ¦ 1 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","2 ¦ idxSmallStartCol ¦ 1 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","469","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","0 ¦ {p:idxStartDateCol} || {?idxLargeStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefColumns.LARGE_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ idxLargeStartCol ¦ 1 ¦ largeSpanCnt ¦ 20 ¦ largeSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumnNotISO","470","","OTHER","ColumnHeaderSpan","EXPR","","","","1 ¦ {p:idxStartDateCol} || {?idxLargeStartCol}0 ¦ 2 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","1 ¦ idxLargeStartCol ¦ 2 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumn","477","","LOCAL_METHOD","local:InitSpreadDateColumnISO","EXPR","","","","{p:spdInfo} ¦ {p:nIdxData}","","if(cboBucketType.ControlValues == ""WEEKLY_ISO"")","spdInfo ¦ nIdxData"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","InitSpreadDateColumn","481","","LOCAL_METHOD","local:InitSpreadDateColumnNotISO","EXPR","","","","{p:spdInfo} ¦ {p:nIdxData}","","else!(cboBucketType.ControlValues == ""WEEKLY_ISO"")","spdInfo ¦ nIdxData"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","524","","OVERRIDE","set:Visible","EXPR","","","","{?true}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case ""DAILY"" ⟫ if(isDaily || isWeekly)","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","529","","OVERRIDE","set:Visible","EXPR","","","","{?chkSum.Checked}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case ""DAILY"" ⟫ if(isMonthly || isWeekly)","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","538","","OVERRIDE","set:Visible","EXPR","","","","{?false}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case ""WEEKLY"" ⟫ if(isDaily)","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","542","","OVERRIDE","set:Visible","EXPR","","","","{?true}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case ""WEEKLY"" ⟫ else!(isDaily) ⟫ if(isWeekly)","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","547","","OVERRIDE","set:Visible","EXPR","","","","{?chkSum.Checked}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ switch(cboBucketType.ControlValues)case ""WEEKLY"" ⟫ if(isMonthly)","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","SCP0018_WaterfallShipmentPlanSemi","SetSpreadColumn","554","","OVER
+… (truncated, 3679 chars more — 전체는 Fact Pack CSV 참조)
+```
+
+### FILE meta_reads.csv (0 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+```
+
+### FILE commented_calls.csv (2 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","1025","fox","SCP.SCM0001_GET_SCP_PERIOD","SCP.SCM0001_GET_SCP_PERIOD","commented:MATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0018_WaterfallShipmentPlanSemi\SCP0018_WaterfallShipmentPlanSemi.cs","1024","fox","SCP.GET_DATE_RANGE_1MONTH","SCP.GET_DATE_RANGE_1MONTH","commented:MATCH"
+```

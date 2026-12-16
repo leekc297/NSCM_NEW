@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.
+"""make_docs: 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105, TestCases4)으로 생성한다.
 
-  python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]
+  python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트] [--design-author 이름]
 
   산출 (기존 파일은 덮어쓰지 않고 버전 +1):
     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT·조회조건·버튼·GRID·EVENT·VALIDATION·API·SP)
-    Doc/화면분석서/{ID}_{Name}_UI분석서_v{N}.0.xlsx     첫 시트 개정이력 + 10시트 (개요·전체흐름·VALIDATION취합·MATRIX_Division·MATRIX_권한·MATRIX_Measure·MATRIX_Bucket·가시성·SP_LOOKUP_콤보·이전소스_차이점)
-    (GAP분석서 — 2026-10-30 폐지, CheckList 로 대체 · 생성 안 함)
-    Doc/단위테스트/{ID}_{Name}_TestCases4_v{N}.0.xlsx   사용자 흐름형(make_testcases.py — 팀 34열 + 흐름·대상 열, Division 별 작업 화면만 Division 시트) · 원천 없으면 구 unit_test.md 양식
-    Doc/화면분석서/{ID}_{Name}_대조표_v{N}.0.xlsx     4시트 (화면·시트·SP 대조 = Doc/recon CSV 의 이 화면 행 · AS-IS↔TO-BE 매핑 = 페이지 __asis-mapping__.md) — 2026-10-21 사용자 요청
+    Doc/화면분석서/{ID}_{Name}_UI분석서_v{N}.0.xlsx     첫 시트 개정이력 + 10시트 (개요·전체흐름·VALIDATION취합·MATRIX_Division·MATRIX_권한·MATRIX_Measure·MATRIX_Bucket·표시 숨김 규칙·SP_LOOKUP_콤보·이전소스_차이점)
+    (GAP분석서: 2026-10-30 폐지, CheckList 로 대체, 생성 안 함)
+    Doc/단위테스트/{ID}_{Name}_TestCases4_v{N}.0.xlsx   사용자 흐름형(make_testcases.py: 팀 34열 + 흐름·대상 열, Division 별 작업 화면만 Division 시트) · 원천 없으면 구 unit_test.md 양식
+    Doc/화면분석서/{ID}_{Name}_대조표_v{N}.0.xlsx     4시트 (화면·시트·SP 대조 = Doc/recon CSV 의 이 화면 행 · AS-IS↔TO-BE 매핑 = 페이지 __asis-mapping__.md), 2026-10-21 사용자 요청
 
   원천: Doc/asisfacts/agent/<ID>/*.md (문서 생성 S3.agent) · Doc/asisfacts/screens/<ID>/*.csv (Fact Pack) · Doc/gap/<ID>_gap.csv
         Doc/tobefacts/db/{menu,proc_meta,proc_params,sheet_columns,sheet_measures,btn_auth,user_group}.csv · Doc/gen/<ID>/register.json
-  원칙: 서식·용어는 팀이 쓰는 문서와 같게(머지 규칙 §1-E · 맑은 고딕 10 · 자연어 · 소스 라인번호 금지 · 도구 내부 용어 금지).
+  원칙: 서식·용어는 팀이 쓰는 문서와 같게(머지 규칙 §1-E, 맑은 고딕 10, 자연어, 소스 라인번호 금지, 도구 내부 용어 금지).
         MD/CSV 가 기준이고 Excel 은 읽는 사람용 사본이다. 원천이 없는 시트는 비우지 않고 "자료 없음" 을 적는다.
 """
 import sys, os, re, csv, json, datetime, glob
@@ -36,12 +36,12 @@ try:
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
     from openpyxl.utils import get_column_letter
 except ImportError:
-    sys.exit('openpyxl 없음 — pip install openpyxl 후 재실행')
+    sys.exit('openpyxl 없음. pip install openpyxl 후 다시 실행')
 
 # ── 인자 ──────────────────────────────────────────────────────────────────────
 argv = sys.argv[1:]
 # 2026-12-10 VMO 20261202071254_SELF_2: 사용법에 없는 옵션, 값 없는 옵션이면 문서를 만들지 않고 사용법만 출력(--help, -h 만이면 0, 그 밖 2)
-VALUE_OPTS, HELP_OPTS = ('--out-design', '--out-analysis', '--out-test'), ('--help', '-h')
+VALUE_OPTS, HELP_OPTS = ('--out-design', '--out-analysis', '--out-test', '--design-author'), ('--help', '-h')
 def arg_error(a):
     i = 0
     while i < len(a):
@@ -66,6 +66,8 @@ def opt(name, default):
 OUT_DESIGN = opt('--out-design', os.path.join(ROOT, 'Doc', '화면설계서'))
 OUT_ANALYSIS = opt('--out-analysis', os.path.join(ROOT, 'Doc', '화면분석서'))
 OUT_TEST = opt('--out-test', os.path.join(ROOT, 'Doc', '단위테스트'))
+# 2026-12-16 사용자 지시: 화면설계서 작성자. 주면 설계서의 작성 표시, 개정이력 새 판 행, 작성자 빈칸인 앞 판 행에 씀(분석서, TestCases 는 문서 입력값 그대로)
+DESIGN_AUTHOR = opt('--design-author', '').strip()
 IDS = [a.upper() for a in argv if not a.startswith('--')]
 if not IDS: sys.exit(__doc__)
 TODAY = datetime.date.today().strftime('%Y-%m-%d')
@@ -96,8 +98,52 @@ WARN_FILL = PatternFill('solid', fgColor='FFF2CC'); BAD_FILL = PatternFill('soli
 TC_HDR_FILL = PatternFill('solid', fgColor='1F4E78'); TC_BODY_FILL = PatternFill('solid', fgColor='FDE9D9')
 WRAP = Alignment(wrap_text=True, vertical='top'); THIN = Border(*[Side(style='thin', color='B0B0B0')] * 4)
 
+def manual_captures(sid):
+    """2026-12-16 사용자: 화면설계서 LAYOUT 에 사용자 매뉴얼 캡처를 넣음. 원천 = Doc/UserManual/<모듈>/plan.json 의 그 화면 captures(매뉴얼이 쓴 그림).
+    plan 에 없으면 Doc/UserManual/*/captures/<ID>.png. 반환 [(그림 경로, 모듈)]"""
+    import glob as _g, json as _j
+    out = []
+    for pf in sorted(_g.glob(os.path.join(ROOT, 'Doc', 'UserManual', '*', 'plan.json'))):
+        try:
+            pl = _j.load(open(pf, encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        d = os.path.dirname(pf)
+        for g in pl.get('groups') or []:
+            for sc in g.get('screens') or []:
+                if sc.get('id') == sid:
+                    out += [(os.path.join(d, c), pl.get('module') or os.path.basename(d)) for c in sc.get('captures') or [] if os.path.isfile(os.path.join(d, c))]
+    if not out:
+        out = [(f, os.path.basename(os.path.dirname(os.path.dirname(f)))) for f in sorted(_g.glob(os.path.join(ROOT, 'Doc', 'UserManual', '*', 'captures', f'{sid}.png')))]
+    if not out:  # 매뉴얼에 없는 화면(예 메뉴 꺼진 SCP Report 4화면) = manual_capture.js 로 따로 찍은 Doc/화면설계서/_captures/<ID>.png
+        f = os.path.join(ROOT, 'Doc', '화면설계서', '_captures', f'{sid}.png')
+        out = [(f, 'TO-BE 화면')] if os.path.isfile(f) else []
+    seen = set()
+    return [x for x in out if not (os.path.normcase(x[0]) in seen or seen.add(os.path.normcase(x[0])))]
+
+
+def layout_capture(sb, sid, widths):
+    """LAYOUT 시트 맨 위 '화면 캡처' 구역: 사용자 매뉴얼 캡처 그림(열 전체 폭). 없으면 '캡처 없음' 한 줄"""
+    caps = manual_captures(sid)
+    sb.sec('화면 캡처')
+    if not caps:
+        sb.text('캡처 없음(사용자 매뉴얼에 이 화면 캡처가 없음)'); sb.gap(); return 0
+    from openpyxl.drawing.image import Image as XImage
+    from PIL import Image as PImage
+    for f, mod in caps:
+        sb.text((f"{mod} 사용자 매뉴얼 캡처: " if mod != 'TO-BE 화면' else 'TO-BE 화면 캡처(사용자 매뉴얼에 없는 화면): ') + os.path.relpath(f, ROOT).replace(os.sep, '/'))
+        W, H = PImage.open(f).size; width = int(sum(widths) * 7.2); img = XImage(f); img.width = width; img.height = int(H * width / W)
+        sb.r += 1; img.anchor = f'A{sb.r}'; sb.ws.add_image(img)
+        left = img.height * 0.75 + 10
+        while left > 0:
+            h = min(400, left); sb.ws.row_dimensions[sb.r].height = h; left -= h; sb.r += 1
+        sb.r -= 1
+    sb.gap()
+    return len(caps)
+
+
 class SB:
-    """시트 빌더 — title / sec(섹션 바) / hdr / row(머지 규칙) / kv / text"""
+    """시트 빌더: title / sec(섹션 바) / hdr / row(머지 규칙) / kv / text"""
     def __init__(self, ws, widths):
         self.ws, self.r, self.n = ws, 0, len(widths)
         for i, w in enumerate(widths, 1): ws.column_dimensions[get_column_letter(i)].width = w
@@ -371,7 +417,7 @@ def block_overview(sb, S, doc_kind):
     purpose = next((x.split(':', 1)[1].strip() for x in ov if x.startswith('주요 기능') or '주요 기능' in x), '')
     domain = next((x.split(':', 1)[1].strip() for x in ov if x.startswith('도메인')), '')
     if domain: sb.kv('업무 영역', domain)
-    sb.kv('화면 성격', purpose or next(iter(md_prose(find_sec(S.sec['business_analysis'], '목적'))), '') or '(문서 생성 전 — 분석 자료만 반영)')
+    sb.kv('화면 성격', purpose or next(iter(md_prose(find_sec(S.sec['business_analysis'], '목적'))), '') or '(문서 생성 전, 분석 자료만 반영)')
     if S.cur_files: sb.kv('현행 소스', '\n'.join(f"{f.get('file')}" for f in S.cur_files if f.get('file', '').endswith('.cs')))
     sb.kv('TO-BE SP 배선', '\n'.join(f"{r.get('sheet')} / {r.get('btn')} → {r.get('pkg') + '.' if r.get('pkg') else ''}{r.get('proc') or '(미배선)'}" for r in S.proc_meta) or '(운영 배선 없음)')
 
@@ -390,7 +436,9 @@ def prev_revisions(folder, prefix):
     return [r for r in rows if r[0] and r != REV_COLS]
 def fill_revisions(wb, folder, prefix, v):
     """앞 판 행 + 새 판 행. 새 판 작성일, 작성자 = 문서 입력값(없으면 TODAY, 빈칸). 승인자는 빈칸. 앞 판에 적힌 값은 이어 적음"""
-    ws = wb[REV_SHEET]; n = len(REV_COLS); rows = prev_revisions(folder, prefix) + [[f'{v}.0', DOC_DATE, '화면 소스, 메타 변경 반영' if v > 1 else '최초 작성', DOC_AUTHOR, '']]
+    prev = prev_revisions(folder, prefix)
+    if DESIGN_AUTHOR and prefix.endswith('_화면설계서'): prev = [r[:3] + [r[3] or DESIGN_AUTHOR] + r[4:] for r in prev]
+    ws = wb[REV_SHEET]; n = len(REV_COLS); rows = prev + [[f'{v}.0', DOC_DATE, '화면 소스, 메타 변경 반영' if v > 1 else '최초 작성', DOC_AUTHOR, '']]
     c = ws.cell(1, 1, REV_SHEET); c.font = TITLE_F
     for i, h in enumerate(REV_COLS, 1):
         c = ws.cell(3, i, h); c.fill = HDR_FILL; c.font = HDR_F; c.border = THIN; c.alignment = Alignment(vertical='center', horizontal='center', wrap_text=True)
@@ -399,9 +447,8 @@ def fill_revisions(wb, folder, prefix, v):
             c = ws.cell(k, i, x or None); c.font = BASE_F; c.border = THIN; c.alignment = WRAP if i == 3 else Alignment(horizontal='center', vertical='top', wrap_text=True)
     wb.active = wb.sheetnames.index(REV_SHEET)
 
-def block_flow(sb, S):
-    sb.title('2. 전체 흐름', '업무 흐름에서 쓰이는 단계와, 화면이 부르는 SP · 주요 테이블 · 저장 대상')
-    sb.sec('A. 업무 흐름 속 위치'); sb.hdr(['단계', '프로세스', '설명', '현재 화면'])
+def flow_steps(S):
+    """업무 분석 자료의 업무 흐름 단계 [[번호, 프로세스, 설명, '현재 화면']] (block_flow 에서 분리, 2026-12-16 TO-BE 설계서도 씀)"""
     scen = find_sec(S.sec['business_analysis'], '사용자 시나리오'); flows = find_sec(S.sec['business_analysis'], '업무 흐름도')
     steps = []
     for blk in md_codeblocks(flows):
@@ -434,9 +481,15 @@ def block_flow(sb, S):
     if not steps:
         titles = re.findall(r'^###\s+시나리오\s*(\d+)\s*[:：]\s*(.*)', S.md['business_analysis'], re.M)
         steps = [[n, clean(t), '', '현재 화면'] for n, t in titles]
+    return steps
+
+def block_flow(sb, S):
+    sb.title('2. 전체 흐름', '업무 흐름에서 쓰이는 단계와, 화면이 부르는 SP, 주요 테이블, 저장 대상')
+    sb.sec('A. 업무 흐름 속 위치'); sb.hdr(['단계', '프로세스', '설명', '현재 화면'])
+    steps = flow_steps(S)
     if steps:
         for s in steps: sb.row(s)
-    else: sb.note('업무 흐름 자료 없음 — 문서 생성(S3.agent) 후 다시 만들면 채워짐.')
+    else: sb.note('업무 흐름 자료 없음. 문서 생성(S3.agent) 뒤 다시 만들면 채워짐.')
     sb.gap(); sb.sec('B. 화면이 부르는 SP'); sb.hdr(['구분', 'SP / 데이터', '하는 일', 'TO-BE 배선', '참조 테이블'])
     pm_by = {}
     for r in S.proc_meta: pm_by.setdefault((r.get('proc') or '').upper(), r)
@@ -500,7 +553,16 @@ def action_specs(S):
     return out
 def sp_tail(sp):
     """액션 명세 호출 SP 칸 → ' → SP'. '-', 빈칸, '없음', 괄호 설명뿐인 칸('(팝업 여부 확인 필요)', '없음(클라이언트)')은 붙이지 않음. '(팝업 경유) SSP.X' 는 붙임(2026-12-13 VMO 20261211112634_SELF, SCP0020, SCP0028 Model)"""
-    return '' if re.match(r'^\s*(?:-|(?:없음)?\s*(?:\([^()]*\))?)\s*$', sp) else ' → ' + sp
+    if re.match(r'^\s*(?:-|(?:없음)?\s*(?:\([^()]*\))?)\s*$', sp): return ''
+    # 2026-12-16 VMO 20261213023834_SELF: SP 이름이 아닌 문구('–', '추출 없음', '추출 안 됨', '추출 0건', '묶음상 없음', '추출된 호출 SP 없음')는 붙이지 않음. '확인 필요' 는 ' (호출 SP 확인 필요)'
+    if re.match(r'^\s*(?:[–—]|추출\s*(?:없음|안\s*됨|0\s*건)|묶음상\s*없음|추출된\s*호출\s*SP\s*없음)\s*$', sp): return ''
+    if re.match(r'^\s*확인\s*필요\s*$', sp): return ' (호출 SP 확인 필요)'
+    return ' → ' + sp
+def act_text(act):
+    """액션 명세 행 → '처리 내용 → SP'. 처리 칸에 '확인 필요' 가 이미 있으면 ' (호출 SP 확인 필요)' 를 붙이지 않음"""
+    t = sp_tail(act['sp'])
+    if t == ' (호출 SP 확인 필요)' and '확인 필요' in act['do']: t = ''
+    return act['do'] + t
 def cond_action(ev, specs, acts):
     """조회조건 컨트롤의 연결 이벤트 칸 → '동작 · 연동' 칸 문구.
     'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 표기는 화살표 뒤 처리 함수 이름을 액션 명세 ids 와 비교(2026-12-03 VMO 20261201154713_SELF).
@@ -509,7 +571,7 @@ def cond_action(ev, specs, acts):
     act = acts.get(ev)
     if act is None and re.search(r'→|->', ev):
         fid = set(idents(re.split(r'\s*(?:→|->)\s*', ev)[-1])); act = next((a for a in specs if fid & a['ids']), None)
-    if act: return act['do'] + sp_tail(act['sp'])
+    if act: return act_text(act)
     # 2026-12-11 VMO 20261203125919_SELF: '–'로 시작하는 칸은 이벤트 없음으로 보고 뒤 설명만 남김(괄호는 벗김). SCP0028 Operation Group '–', From Site '– (...)'
     m = re.match(r'^\s*[–—]\s*(.*)$', ev)
     if m:
@@ -520,7 +582,7 @@ def cond_action(ev, specs, acts):
     hs = {x.lower() for x in re.findall(r'[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9]*', ev)}
     if hs:
         act = next((a for a in specs if hs & a['ids']), None)
-        if act: return act['do'] + sp_tail(act['sp'])
+        if act: return act_text(act)
         if not re.search(r'→|->', ev): return ev.strip()
     if m: return ev
     if re.match(r'^\s*\(.*\)\s*$', ev) or re.search(r'[^\x00-\x7f]', ev): return ev.strip()  # 괄호 설명형, 한글 설명이 든 칸 = 원문
@@ -655,9 +717,13 @@ _LN_PAREN_ONE = re.compile(r'(?<=[A-Za-z0-9_\]])\(\s*\d{3,}(?:\s*,\s*\d{3,})*\s*
 _LN_PAREN_LIST = re.compile(r'(?<=\w)\(\s*\d{3,}(?:\s*/\s*\d{3,})+\s*\)')
 _LN_ESEO = re.compile(r'(?<![\w.])\d{3,}에서\s*')
 # 2026-12-13 VMO 20261211114454_SELF: '근거:' 바로 뒤 숫자만 / 로 이은 목록('근거: 2921 / 2925')과 '표 N/M' 을 빼고, 비게 된 '근거:' 도 뺌
-_LN_EVID = re.compile(r'(근거\s*:)\s*\d{3,}(?:\s*/\s*\d{3,})+(?=\s*(?:$|[,;)\n]))(?:\s*,(?=\s*\S))?')
+# 2026-12-16 VMO 20261216160759_SELF: 번호 1개('근거: 531')와 쉼표로 이은 목록('근거: 901, 1202')도 뺌. '근거: 0건', '근거: 4-2 GetChanges' 는 남김
+_LN_EVID = re.compile(r'(근거\s*:)\s*\d{3,}(?:\s*[/,]\s*\d{3,})*(?=\s*(?:$|[,;)\n]))(?:\s*,(?=\s*\S))?')
 _LN_TABLE = re.compile(r'(?<![가-힣])(표)\s+\d{3,}(?:\s*/\s*\d{3,})+(?![\d/])')
 _LN_EVID_EMPTY = re.compile(r'[\s,;]*근거\s*:\s*(?=$|[;)\n])')
+# 2026-12-16 VMO 20261216072300_SELF: 가운뎃점으로 이은 줄 번호 괄호('(558·600)', '(398·399행)', '(:386·387)')와 '파일명 N(인자 K), N·M' 목록을 뺌. 'Rows[0·1]', '인자 3', '929·930·931 세 호출' 은 남김
+_LN_PAREN_DOT = re.compile(r'\(\s*:?\s*\d{3,}(?:\s*·\s*\d{3,})+\s*행?\s*\)')
+_LN_ARG_DOT = re.compile(r'(\b[A-Za-z_][\w.]*)\s+\d{3,}(\(\s*인자\s*\d+\s*\))\s*,\s*\d{3,}(?:\s*·\s*\d{3,})+(?![\d·])')
 def _ln_keep(t, keep):
     """같은 칸 뒤 문장이 번호를 다시 가리키면('718의 대상', '793과 795 중') 그 줄 번호는 남김"""
     def f(m):
@@ -668,6 +734,8 @@ def _ln_keep(t, keep):
 def drop_line_no(t):
     t = _LN_JUL.sub('', t); t = _LN_COLON.sub(r'\1', t); t = _LN_SLASH.sub(r'\1', t)
     t = re.sub(r'\(\s*[-+]?=?\s*\)', '', t); t = re.sub(r'\(\s*[,;]\s*', '(', t); t = re.sub(r'[,\s]*\)', ')', t)
+    t = _LN_PAREN_DOT.sub(_ln_keep(t, lambda m: ''), t)
+    t = _LN_ARG_DOT.sub(_ln_keep(t, lambda m: m.group(1) + m.group(2)), t)
     for p, k in ((_LN_REREG, lambda m: ''), (_LN_PAREN_LIST, lambda m: ''), (_LN_PAREN_ONE, lambda m: ''), (_LN_FILE_PAIR, lambda m: m.group(1)), (_LN_ESEO, lambda m: '')):  # 'events 725(-=)/821(+=)' 은 위 괄호 정리 뒤에야 'events 725/821' 이 됨
         t = p.sub(_ln_keep(t, k), t)
     for p in (_LN_EVID, _LN_TABLE): t = p.sub(_ln_keep(t, lambda m: m.group(1)), t)
@@ -712,13 +780,274 @@ def mapping_sheet(sb, mapping):
                 sb.gap()
 
 # ── 화면설계서 8시트 ────────────────────────────────────────────────────────────
+# ── 화면설계서 TO-BE 기준 (2026-12-16 사용자 지시: 화면설계서는 TO-BE UI 기준으로 생성) ──────────────
+#   원천: Doc/화면설계서/_ui/<ID>.ui.json(manual_capture.js --search 가 조회 뒤 TO-BE 화면에서 읽은 조회조건, 버튼, 그리드, 탭)
+#         + 운영 메타(Doc/tobefacts/db: 메뉴, 버튼 권한, SP 배선, 그리드 컬럼, 메시지, 패키지 참조 테이블 pkg_dependencies.csv)
+#         + TO-BE 화면 소스 파싱(Doc/tobefacts/screens/<ID>: events, endpoints, messages, controls) + 페이지 __asis-mapping__.md(메시지 조건)
+#   화면 구성 파일이 없는 화면은 종전 build_design(AS-IS 분석 자료 기준)으로 만듦
+UI_DIR = os.path.join(ROOT, 'Doc', '화면설계서', '_ui')
+def ui_facts(ID):
+    f = os.path.join(UI_DIR, ID + '.ui.json')
+    if not os.path.isfile(f): return None
+    try: return json.load(open(f, encoding='utf-8'))
+    except Exception as e:
+        print(f'[{ID}] [WARN] 화면 구성 파일 읽기 실패, AS-IS 기준으로 만듦: {e}'); return None
+def tobe_pack(ID, name): return read_csv(os.path.join(ROOT, 'Doc', 'tobefacts', 'screens', ID, name + '.csv'))
+_DB_CACHE = {}
+def db_csv(name):
+    if name not in _DB_CACHE: _DB_CACHE[name] = read_csv(os.path.join(ROOT, 'Doc', 'tobefacts', 'db', name + '.csv'))
+    return _DB_CACHE[name]
+def msg_text(mid):
+    """SCM_ADM_MSG_M 문구. 한국어, 없으면 영어"""
+    if 'msg' not in _DB_CACHE:
+        d = {}
+        for r in db_csv('msg_master'): d.setdefault(r.get('msg_id'), {})[r.get('lang_cd')] = r.get('msg_nm') or ''
+        _DB_CACHE['msg'] = d
+    m = _DB_CACHE['msg'].get(mid) or {}
+    return m.get('KO') or m.get('EN') or ''
+GRID_TOOL = re.compile(r'^(Sort|Filter|Condition|Reset Condition)$', re.I)
+BTN_PAT = [(r'^Search', 'SEARCH'), (r'^Insert', 'INSERT'), (r'^Delete', 'DELETE'), (r'^Save$', 'SAVE'), (r'^Excel', 'EXCEL'), (r'^Upload', 'UPLOAD'), (r'^Copy', 'COPY'), (r'^Confirm', 'CONFIRM'), (r'^Edit', 'EDIT')]
+BTN_DO = {'SEARCH': '조회', 'INSERT': '행 추가', 'DELETE': '행 삭제', 'SAVE': '저장', 'EXCEL': '엑셀 내려받기', 'UPLOAD': '엑셀 올리기', 'COPY': '복사', 'CONFIRM': '확정', 'EDIT': '편집'}
+INPUT_TP = {'S': '읽기 전용', 'O': '입력', 'M': '필수 입력', 'IO': '신규 행만 입력', 'IM': '신규 행만 필수 입력'}
+CELL_KIND = {'FPTextBox': '문자 입력', 'FPText': '문자', 'FPNumber': '숫자', 'FPNumberText': '숫자', 'FPComboBox': '콤보', 'FPDate': '날짜', 'FPDateTime': '날짜 시각', 'FPDateText': '날짜',
+             'FPDateMonth': '월', 'FPTextModal': '입력 + 팝업', 'FPModal': '팝업', 'FPCheckBox': '체크박스', 'FPButton': '버튼'}
+def btn_label(t): return re.sub(r'\s*\(F\d+\)\s*$', '', t or '').strip()
+def btn_code(text, codes):
+    t = btn_label(text); n = re.sub(r'[^A-Z0-9]', '', t.upper())
+    if n in codes: return n
+    for p, c in BTN_PAT:
+        if re.match(p, t, re.I): return c
+    return ''
+def grid_name(g, i): return g.get('title') or ('메인 그리드' if i == 0 else f'그리드 {i + 1}')
+def src_at(r): return f"{os.path.basename(r.get('file') or '')}:{r.get('line')}"
+def pkg_tables(S):
+    """화면 SP 배선의 패키지(또는 단독 SP)별 참조 테이블, 뷰. 원천 = 사내 DB 의존 관계(Doc/tobefacts/db/pkg_dependencies.csv)"""
+    objs = uniq([(r.get('pkg') or (r.get('proc') or '').split('.')[0]).upper() for r in S.proc_meta if r.get('proc')])
+    dep = {}
+    for r in db_csv('pkg_dependencies'): dep.setdefault(r.get('name'), set()).add((r.get('referenced_name'), r.get('referenced_type')))
+    return {o: sorted(dep.get(o, set())) for o in objs}
+def map_rows_with(md, code):
+    """페이지 대조표(__asis-mapping__.md) 표에서 code 가 나오는 행의 첫 칸(조건)"""
+    out = []
+    for ln in md.splitlines():
+        if ln.startswith('|') and re.search(r'\b' + re.escape(code) + r'\b', ln):
+            cs = [clean(x) for x in ln.strip().strip('|').split('|')]
+            if cs and cs[0] and not re.fullmatch(r'-+', cs[0]): out.append(cs[0])
+    return uniq(out)
+EV_KO = {'beginningEdit': '셀 편집 시작(입력 가능 여부 판단)', 'prepareCellForEdit': '셀 편집기 준비', 'cellEditEnding': '셀 값 입력 확인', 'cellEditEnded': '셀 값 입력 끝(연동 값 반영)',
+         'pastingCell': '붙여넣기 확인', 'pastedCell': '붙여넣기 끝(연동 값 반영)', 'formatItem': '셀 표시 서식(색, 잠금 표시)', 'updatedLayout': '그리드 표시 갱신', 'loadedRows': '행 표시 갱신',
+         'dblclick': '더블클릭', 'onRowDblClick': '행 더블클릭', 'onItemCellDblClick': '셀 더블클릭', 'onPopupCellDblClick': '셀 더블클릭(팝업 열기)', 'onBodCellDblClick': '셀 더블클릭',
+         'keydown': '키 입력 제한', 'onKeyDown': '키 입력 처리', 'beforeinput': '키 입력 제한', 'input': '입력 처리', 'compositionend': '한글 입력 처리', 'gotFocus': '그리드 선택',
+         'onFocus': '그리드 선택', 'onGridFocus': '그리드 선택', 'scrollPositionChanged': '스크롤', 'filterApplied': '필터 적용', 'initialized': '그리드 준비', 'selectionChanged': '행 선택',
+         'onRowSelect': '행 선택', 'onBodCellClick': '셀 클릭', 'click': '클릭', 'mousedown': '마우스 누름', 'onTabClick': '탭 선택', 'onDrilldown': '상세 보기 이동',
+         'onClose': '팝업 닫기', 'onOpen': '팝업 열기', 'onApply': '팝업 값 적용', 'onConfirm': '확인', 'onSave': '저장', 'onSaved': '저장 뒤 처리', 'onUploaded': '올리기 뒤 처리',
+         'onFileChange': '파일 선택', 'onSubmit': '제출', 'onSearch': '조회', 'onSelect': '선택', 'onChange': '값 변경', 'onClick': '클릭', 'onBlur': '입력칸 벗어남'}
+COND_COMP = {'CustomDropdown': '콤보', 'Dropdown': '콤보', 'MultiDropdown': '다중 선택 콤보', 'CascadeDropdown': '연동 콤보', 'PeriodField': '기간', 'PeriodRangePicker': '기간', 'DatePicker': '날짜',
+             'InputField': '입력칸', 'TextField': '입력칸', 'Checkbox': '체크박스', 'RadioGroup': '선택 버튼', 'Radio': '선택 버튼'}
+def ev_group(r):
+    el, e = r.get('element') or '', r.get('event') or ''
+    f = os.path.basename(r.get('file') or '')
+    if el in COND_COMP and ('Form' in f or 'Search' in f or 'Condition' in f): return '조회조건', COND_COMP[el], EV_KO.get(e, e)
+    if el == 'Button' and ('Form' in f or 'Search' in f): return '조회조건', '찾기 버튼', '클릭(찾기 팝업 열기)'
+    if el in ('SearchArea',) or e == 'onSearch': return '조회', '조회 영역', '조회'
+    if re.search(r'Modal|Popup|Dialog', el): return '팝업', el, EV_KO.get(e, e)
+    if el in ('g', 'g.hostElement', 'grid', 'flex', 'DataGrid') or re.search(r'Grid', el): return '그리드', '그리드', EV_KO.get(e, e)
+    if el in COND_COMP: return '화면 입력', COND_COMP[el], EV_KO.get(e, e)
+    return '화면', el, EV_KO.get(e, e)
+
+def tobe_flow(S, ui, conds, btns, codes, eps, sp_of, cond_name):
+    """TO-BE 화면 사용 순서. 화면 진입(초기값, 목록 불러오기) → 조회 → 입력 → 저장 → 그 밖 버튼. 원천 = 화면 구성 파일, 운영 메타, 화면 소스 호출"""
+    out = []; n = lambda: str(len(out) + 1)
+    init = [f"{cond_name(c)}={c.get('value')}" for c in conds if c.get('value') and cond_name(c) not in set(ui.get('auto_picked') or [])]
+    loads = uniq([(r.get('args') or '').strip() for r in eps if (r.get('callee') or '') in ('useTabComboQueries', 'useTabLookupQueries')])
+    if init or loads:
+        out.append([n(), '화면 진입', '\n'.join(x for x in [f"조회조건 초기값: {', '.join(init)}" if init else '', f"콤보, 공통 코드 불러오기 {len(loads)}건" if loads else ''] if x), '화면 구성 파일, 화면 소스 호출'])
+    req = [cond_name(c) for c in conds if c.get('required')]
+    if 'SEARCH' in codes or any(re.match(r'^Search', b.get('text') or '') for b in btns):
+        out.append([n(), '조회', '\n'.join(x for x in [f"필수 항목: {', '.join(req)}" if req else '', sp_of('SEARCH').replace('\n', ', ') or '(SP 배선 없음)'] if x), '운영 메타 SP 배선'])
+    edit = [r for r in S.sheet_cols if r.get('input_tp_cd') in ('O', 'M', 'IO', 'IM') and (r.get('valid_yn') or 'Y') != 'N']
+    ecols = uniq([r.get('column_label_name') or r.get('column_name') for r in edit])
+    if ecols or 'INSERT' in codes or 'DELETE' in codes:
+        out.append([n(), '입력', '\n'.join(x for x in [f"입력 가능 열 {len(ecols)}개: {', '.join(ecols)}" if ecols else '', '행 추가, 행 삭제 버튼 있음' if 'INSERT' in codes and 'DELETE' in codes else ('행 추가 버튼 있음' if 'INSERT' in codes else ('행 삭제 버튼 있음' if 'DELETE' in codes else ''))] if x), '그리드 컬럼 메타, 버튼 권한'])
+    sv = [c for c in sorted(codes) if c.startswith('SAVE')]
+    if sv: out.append([n(), '저장', '\n'.join(f"{c}: {sp_of(c).replace(chr(10), ', ') or '(SP 배선 없음)'}" for c in sv), '운영 메타 SP 배선'])
+    rest = [c for c in sorted(codes) if c not in ('SEARCH', 'INSERT', 'DELETE') and not c.startswith('SAVE')]
+    for c in rest: out.append([n(), BTN_DO.get(c, c), sp_of(c).replace('\n', ', ') or ('화면에서 내려받음' if c == 'EXCEL' else '(SP 배선 없음)'), '버튼 권한, SP 배선'])
+    return out
+
+def build_design_tobe(S, ui):
+    wb = openpyxl.Workbook(); wb.remove(wb.active)
+    rev_sheet(wb)
+    evs = [r for r in tobe_pack(S.ID, 'events')]; eps = [r for r in tobe_pack(S.ID, 'endpoints') if r.get('commented') != '1']
+    msgs = tobe_pack(S.ID, 'messages'); ctls = tobe_pack(S.ID, 'controls')
+    map_md = read_text(os.path.join(ROOT, S.page_dir, '__asis-mapping__.md')) if S.page_dir else ''
+    codes = {r.get('btn') for r in S.proc_meta if r.get('btn')} | {r.get('mnu_btn_cd') for r in S.btn_auth if r.get('mnu_btn_cd')}
+    conds = [c for c in ui.get('conditions') or [] if c.get('label') or c.get('value')]
+    grids = ui.get('grids') or []; tabs = ui.get('tabs') or []
+    btns = [b for b in ui.get('buttons') or [] if btn_label(b.get('text')) not in {ui.get('title'), ui.get('menu'), S.name}]  # 화면 제목 옆 즐겨찾기 버튼 제외
+    picked = set(ui.get('auto_picked') or [])
+    at = (ui.get('at') or '')[:10]
+    def bloc(b):  # 버튼 위치 이름을 그리드 이름(grid_name)과 맞춤
+        m = re.fullmatch(r'그리드 (\d+)', b.get('grid') or '')
+        return grid_name(grids[int(m.group(1)) - 1], int(m.group(1)) - 1) if m and int(m.group(1)) <= len(grids) else (b.get('grid') or '')
+    def cond_name(c): return c.get('label') or (c.get('value') or '').replace('선택 안 함 ', '').replace('선택 ', '')
+    def auth_groups(code):
+        gs = uniq([r.get('user_gr_id') for r in S.btn_auth if r.get('mnu_btn_cd') == code])
+        return ', '.join(f"{S.groups.get(g) or g}" for g in gs)
+    def sp_of(code):
+        return '\n'.join(uniq(f"{r.get('sheet')}: {(r.get('pkg') + '.') if r.get('pkg') and not (r.get('proc') or '').startswith(r.get('pkg') + '.') else ''}{r.get('proc')}" for r in S.proc_meta if r.get('btn') == code and r.get('proc')))
+    # 1.개요
+    sb = SB(wb.create_sheet('1.개요'), [22, 70, 30])
+    sb.title(f'{S.ID} ({S.name}) 화면설계서', f'{stamp()}, 출처: TO-BE 화면 {at} 로컬 실행(조회 뒤 구성), 운영 메타(메뉴, 버튼 권한, SP 배선, 그리드 컬럼, 메시지)')
+    sb.sec('1. 개요')
+    sb.kv('화면 ID / 명', f'{S.ID} / {S.name}')
+    sb.kv('메뉴 경로', S.menu_path or '(운영 메뉴에 미등록)')
+    sb.kv('페이지 폴더', S.page_dir or '(TO-BE 페이지 미생성)')
+    ov = md_prose(find_sec(S.sec['analysis'], '화면 개요'))
+    purpose = next((x.split(':', 1)[1].strip() for x in ov if '주요 기능' in x and ':' in x), '')
+    domain = next((x.split(':', 1)[1].strip() for x in ov if x.startswith('도메인') and ':' in x), '')
+    if domain: sb.kv('업무 영역', domain)
+    purpose = purpose or next((x for x in md_prose(find_sec(S.sec['business_analysis'], '목적')) if x.strip()), '')
+    # 2026-12-16: AS-IS 분석 문장 중 화면 클래스 이름(<ID>_<이름>), AS-IS SP 이름(<ID>_GET_.., PKG 없는 이름), '클래스' 가 든 문장은 뺌(설계서 본문 = TO-BE 이름만)
+    _asis_tok = re.compile(re.escape(S.ID) + r'_[A-Za-z]\w*|클래스|Form\b|biz[:\s]|\bData\.\w+|\.cs\b|AS-?IS')
+    purpose = ' '.join(x for x in re.split(r'(?<=[.다])\s+', purpose or '') if x.strip() and not _asis_tok.search(x)).strip()
+    purpose = re.sub(r'^(이|본) 화면은\s*', '', purpose)
+    if purpose: sb.kv('화면 성격', purpose)
+    sb.kv('화면 구성', f"조회조건 {len(conds)}개, 버튼 {len(btns)}개, 그리드 {len(grids)}개" + (f", 화면 탭 {len(tabs)}개({', '.join(t.get('text') for t in tabs)})" if tabs else ''))
+    gs = uniq([r.get('user_gr_id') for r in S.btn_auth])
+    sb.kv('사용 권한 그룹', ', '.join(f"{S.groups.get(g) or g}" for g in gs) or '(버튼 권한 등록 없음)')
+    sb.kv('TO-BE SP 배선', '\n'.join(f"{r.get('sheet')} / {r.get('btn')} → {r.get('proc') or '(미배선)'}" for r in S.proc_meta) or '(운영 배선 없음)')
+    # 2.전체흐름
+    sb = SB(wb.create_sheet('2.전체흐름'), [8, 30, 62, 30, 36])
+    sb.title('2. 전체 흐름', 'TO-BE 화면 사용 순서, 화면이 부르는 SP, 참조 테이블, 저장 대상')
+    sb.sec('A. 화면 사용 순서'); sb.hdr(['단계', '동작', '내용', '근거'])
+    steps = tobe_flow(S, ui, conds, btns, codes, eps, sp_of, cond_name)
+    for s in steps: sb.row(s)
+    if not steps: sb.note('화면 사용 순서 자료 없음')
+    sb.gap(); sb.sec('B. TO-BE 화면이 부르는 SP'); sb.hdr(['시트 / 버튼', '하는 일', 'SP', '패키지 참조 테이블 수'])
+    pt = pkg_tables(S)
+    for r in S.proc_meta:
+        obj = (r.get('pkg') or (r.get('proc') or '').split('.')[0]).upper()
+        sb.row([f"{r.get('sheet')} / {r.get('btn')}", BTN_DO.get(r.get('btn'), r.get('btn')), r.get('proc') or '(미배선)', len(pt.get(obj, [])) if r.get('proc') else ''])
+    if not S.proc_meta: sb.note('운영 SP 배선 없음')
+    sb.gap(); sb.sec('C. 주요 데이터 테이블'); sb.hdr(['패키지 / SP', '참조 테이블, 뷰', '건수'])
+    for o, ts in pt.items():
+        tb = [f"{n}{'(뷰)' if t == 'VIEW' else ''}" for n, t in ts]
+        for i, part in enumerate(chunks(tb)): sb.row([o if not i else '', ', '.join(part), len(tb) if not i else ''])
+        if not ts: sb.row([o, '(의존 관계 없음)', 0])
+    if not pt: sb.note('SP 배선이 없어 참조 테이블 없음')
+    sb.gap(); sb.sec('D. 저장 대상 (Measure)'); sb.hdr(['항목', '내용'])
+    if S.sheet_meas:
+        for r in S.sheet_meas[:60]: sb.row([r.get('column_label_name') or r.get('column_name') or '', ', '.join(f'{k}={v}' for k, v in r.items() if v and k in ('sheet_name', 'column_name', 'small_class_label_name', 'large_class_label_name', 'division_id', 'input_tp_cd'))])
+    else: sb.row(['해당 없음', '그리드 Measure 메타 등록 없음'])
+    # 3.LAYOUT
+    sb = SB(wb.create_sheet('3.LAYOUT'), [22, 80]); sb.title('3. 화면 구성')
+    layout_capture(sb, S.ID, [22, 80])
+    sb.hdr(['영역', '구성'])
+    if conds: sb.row(['조회 영역', ', '.join(f"{cond_name(c)}({c.get('kind')}{', 필수' if c.get('required') else ''})" for c in conds)])
+    if tabs: sb.row(['화면 탭', ', '.join(t.get('text') + ('(선택)' if t.get('selected') else '') for t in tabs)])
+    for i, g in enumerate(grids):
+        bs = [btn_label(b.get('text')) for b in btns if bloc(b) == grid_name(g, i)]
+        sb.row([grid_name(g, i), '\n'.join(x for x in [f"버튼: {', '.join(bs)}" if bs else '', f"캡처 시점 {g.get('total').replace('총', '총 ')}" if g.get('total') else (f"캡처 시점 표시 행 {g.get('visibleRows')}" if g.get('visibleRows') else '캡처 시점 0행'),
+                                             f"화면에 보인 열 {len(g.get('headers') or [])}개: {', '.join(g.get('headers') or [])}"] if x)])
+    other = [btn_label(b.get('text')) for b in btns if not b.get('grid')]
+    if other: sb.row(['화면 버튼', ', '.join(other)])
+    pops = uniq([c.get('component') for c in ctls if re.search(r'(Modal|Popup|Dialog)$', c.get('component') or '')])
+    if pops: sb.gap(); sb.sec('팝업'); [sb.text(p) for p in pops]
+    # 4.조회조건·버튼
+    sb = SB(wb.create_sheet('4.조회조건·버튼'), [22, 16, 8, 30, 36, 30]); sb.title('4. 조회조건, 버튼'); sb.sec('조회조건'); sb.hdr(['항목', '유형', '필수', '캡처 시점 값', '비고'])
+    for c in conds:
+        note = ', '.join(x for x in ['잠김' if c.get('disabled') else '', '조회 필수 값이 비어 있어 캡처 때 첫 값을 고름' if cond_name(c) in picked else ''] if x)
+        sb.row([cond_name(c), c.get('kind'), '필수' if c.get('required') else '', c.get('value') or '(빈 값)', note])
+    if not conds: sb.note('조회조건 없음')
+    sb.gap(); sb.sec('버튼'); sb.hdr(['위치', '버튼', '버튼 코드', '하는 일', '호출 SP', '사용 권한 그룹'])
+    seen = set()
+    for b in btns:
+        t = btn_label(b.get('text')); code = btn_code(b.get('text'), codes)
+        if GRID_TOOL.match(t): sp, do = '없음(화면 기능)', '그리드 정렬, 필터, 열 설정'
+        else:
+            sp = sp_of(code) if code else ''; do = BTN_DO.get(code, '')
+            if not sp: sp = '없음(화면에서 내려받음)' if code == 'EXCEL' else '(SP 배선 없음)'
+        if code: seen.add(code)
+        sb.row([bloc(b) or '화면', t + (' (비활성)' if b.get('disabled') else ''), code or '-', do, sp, auth_groups(code) if code else ''])
+    if not btns: sb.note('버튼 없음')
+    hid = sorted(c for c in codes if c not in seen)
+    if hid:
+        sb.gap(); sb.sec(f"메타에 등록됐고 캡처 시점 화면에 없는 버튼 {len(hid)}개"); sb.hdr(['버튼 코드', '하는 일', '호출 SP', '사용 권한 그룹', '', ''])
+        for c in hid: sb.row([c, BTN_DO.get(c, ''), sp_of(c) or '(SP 배선 없음)', auth_groups(c), '', ''])
+    # 5.GRID
+    sb = SB(wb.create_sheet('5.GRID'), [24, 26, 12, 16, 14, 10, 8, 20]); sb.title('5. 그리드')
+    if grids:
+        sb.sec('화면 그리드(캡처 시점)'); sb.hdr(['그리드', '건수', '화면에 보인 열', '', '', '', '', ''])
+        for i, g in enumerate(grids): sb.row([grid_name(g, i), (g.get('total') or '').replace('총', '총 ') or f"표시 행 {g.get('visibleRows')}", ', '.join(g.get('headers') or []), '', '', '', '', ''])
+        sb.gap()
+    by = {}
+    for r in S.sheet_cols:
+        if (r.get('valid_yn') or 'Y') == 'N': continue
+        by.setdefault(r.get('sheet_name'), {}).setdefault(r.get('column_name'), []).append(r)
+    for sh, cols in by.items():
+        sb.sec(f"시트 '{sh}' 컬럼 메타 {len(cols)}개"); sb.hdr(['컬럼', '표시 이름', '입력', '셀 종류', '너비', '고정', '표시', 'Division'])
+        for cn, rs in sorted(cols.items(), key=lambda x: int(x[1][0].get('sort_order_no') or 0)):
+            r = rs[0]; divs = uniq([x.get('division_id') for x in rs if x.get('division_id')])
+            sb.row([cn, r.get('column_label_name'), INPUT_TP.get(r.get('input_tp_cd'), r.get('input_tp_cd') or ''), CELL_KIND.get(r.get('cell_control_object_type_code'), r.get('cell_control_object_type_code') or ''),
+                    r.get('column_width') or '', '고정' if r.get('fixed_flag') == 'Y' else '', '표시' if r.get('visible_flag') == 'Y' else '숨김', ', '.join(divs) or '전체'])
+        sb.gap()
+    gcols = tobe_pack(S.ID, 'grid_columns')
+    if gcols:
+        sb.sec(f'화면 소스에 정의한 열 {len(gcols)}개'); sb.hdr(['열', '머리글', '너비', '읽기 전용', '형식', '', '', ''])
+        for r in gcols: sb.row([r.get('binding'), r.get('header'), r.get('width'), '예' if r.get('isReadOnly') == 'true' else '', r.get('format'), '', '', ''])
+    if not by and not gcols and not grids: sb.note('그리드 없음')
+    # 6.EVENT
+    sb = SB(wb.create_sheet('6.EVENT'), [12, 22, 30, 40, 40]); sb.title('6. 사용자 동작과 처리'); sb.hdr(['구분', '대상', '동작', '처리', '근거(파일:줄)'])
+    rows = []
+    for b in btns:
+        t = btn_label(b.get('text')); code = btn_code(b.get('text'), codes)
+        if GRID_TOOL.match(t): continue
+        rows.append(['버튼', f"{bloc(b) or '화면'} {t}", '클릭', (BTN_DO.get(code, '') + (' → ' + sp_of(code).replace('\n', ', ') if code and sp_of(code) else '')) or '(SP 배선 없음)', ''])
+    grp = {}
+    for r in evs:
+        k = ev_group(r); grp.setdefault(k, []).append(src_at(r))
+    for (g, t, a), locs in grp.items(): rows.append([g, t, a, '', ', '.join(uniq(locs))])
+    for r in rows: sb.row(r)
+    if not rows: sb.note('사용자 동작 자료 없음')
+    # 7.VALIDATION
+    sb = SB(wb.create_sheet('7.VALIDATION'), [14, 50, 44, 36]); sb.title('7. 입력 확인과 메시지')
+    req = [cond_name(c) for c in conds if c.get('required')]
+    if req: sb.sec('조회 필수 항목'); sb.text(', '.join(req)); sb.gap()
+    sb.sec('화면이 쓰는 메시지'); sb.hdr(['메시지 ID', '메시지', 'AS-IS 대조 조건', '사용 위치'])  # 조건 = 페이지 대조표 행 첫 칸(AS-IS 원문). 머리글에 AS-IS 를 넣어 대조 칸으로 둠(2026-12-16)
+    mby = {}
+    for r in msgs:
+        if re.match(r'^MSG', r.get('code') or ''): mby.setdefault(r.get('code'), []).append(src_at(r))  # LBL(라벨 ID) 제외
+    for code, locs in mby.items():
+        conds_ = map_rows_with(map_md, code) if map_md else []
+        sb.row([code, msg_text(code) or '(메시지 문구 미등록)', '\n'.join(conds_) or '미확인', ', '.join(uniq(locs))])
+    if not mby: sb.note('화면 소스에 메시지 ID 사용 없음')
+    # 8.API·SP
+    sb = SB(wb.create_sheet('8.API·SP'), [30, 44, 60]); sb.title('8. SP, API 배선'); sb.sec('TO-BE 배선 (운영 메타)'); sb.hdr(['시트 / 버튼', 'SP', '입력 파라미터'])
+    for r in S.proc_meta:
+        ps = S.proc_params.get(r.get('proc')) or []
+        sb.row([f"{r.get('sheet')} / {r.get('btn')}", r.get('proc') or '(미배선)', ', '.join(p.get('col_nm') for p in sorted(ps, key=lambda p: int(p.get('sort_ord') or 0)) if p.get('col_tp_cd', 'IN') != 'OUT')])
+    if not S.proc_meta: sb.note('운영 배선 없음')
+    sb.gap(); sb.sec('TO-BE 화면 호출'); sb.hdr(['호출', '대상', '근거(파일:줄)'])
+    for r in eps:
+        sb.row([r.get('callee') or r.get('kind'), r.get('url') if r.get('url') and not r.get('url').startswith('(') else (r.get('args') or r.get('url') or ''), src_at(r)])
+    if not eps: sb.note('화면 소스 호출 자료 없음')
+    return wb
+
 def build_design(S):
+    ui = ui_facts(S.ID)
+    if ui:
+        print(f'[{S.ID}] 화면설계서 = TO-BE 화면 기준(화면 구성 {os.path.relpath(os.path.join(UI_DIR, S.ID + ".ui.json"), ROOT)})')
+        return build_design_tobe(S, ui)
+    print(f'[{S.ID}] [WARN] 화면 구성 파일 없음, 화면설계서를 AS-IS 분석 자료 기준으로 만듦')
     wb = openpyxl.Workbook(); wb.remove(wb.active)
     rev_sheet(wb)
     sb = SB(wb.create_sheet('1.개요'), [22, 70, 30]); block_overview(sb, S, '화면설계서')
     sb = SB(wb.create_sheet('2.전체흐름'), [8, 30, 62, 30, 36]); block_flow(sb, S)
     # 3.LAYOUT
-    sb = SB(wb.create_sheet('3.LAYOUT'), [22, 80]); sb.title('3. 화면 구성'); sb.hdr(['영역', '구성'])
+    sb = SB(wb.create_sheet('3.LAYOUT'), [22, 80]); sb.title('3. 화면 구성')
+    layout_capture(sb, S.ID, [22, 80])
+    sb.hdr(['영역', '구성'])
     lay = find_sec(S.sec['screen_design'], '화면 레이아웃'); areas = []
     for blk in md_codeblocks(lay):
         cur = None
@@ -781,7 +1110,7 @@ def build_design(S):
     divs = [d for d in S.divisions if any((g.get(d) or '') not in ('', '-') for g in S.grid)]
     if sheets:
         for sh, rows in sheets.items():
-            rule = rows[0].get('sheet_rule', ''); sb.sec(f"시트 '{sh}'" + (f" — 컬럼 구성: {'관리 설정 + 코드' if '코드' in rule else '관리 설정' if 'META' in rule else rule}" if rule else ''))
+            rule = rows[0].get('sheet_rule', ''); sb.sec(f"시트 '{sh}'" + (f", 컬럼 구성: {'관리 설정 + 코드' if '코드' in rule else '관리 설정' if 'META' in rule else rule}" if rule else ''))
             sb.hdr(['컬럼(식별자)', '표시 이름', '출처'] + divs[:4] + ['비고'])
             for g in rows: sb.row([g.get('column'), g.get('label'), '관리 설정' if g.get('source') == 'META' else '코드 지정' if g.get('source') else ''] + [GRID_MARK_KO.get(g.get(d) or '', g.get(d) or '') for d in divs[:4]] + [''])
             sb.gap()
@@ -804,7 +1133,7 @@ def build_design(S):
     for r in S.proc_meta:
         ps = S.proc_params.get(r.get('proc')) or []
         sb.row([f"{r.get('sheet')} / {r.get('btn')}", f"{r.get('pkg')+'.' if r.get('pkg') else ''}{r.get('proc') or '(미배선)'}", ', '.join(p.get('col_nm') for p in sorted(ps, key=lambda p: int(p.get('sort_ord') or 0)) if p.get('col_tp_cd', 'IN') != 'OUT')])
-    if not S.proc_meta: sb.note('운영 배선 없음 — 등록 SQL 적용 전')
+    if not S.proc_meta: sb.note('운영 배선 없음(등록 SQL 적용 전)')
     sb.gap(); sb.sec('현행 SP 와 참조 테이블'); sb.hdr(['현행 호출', 'SP', '참조 테이블'])
     for e in S.endpoints_unique(): sb.row([e.get('candidate'), re.sub(r'^SP\s+', '', e.get('sp_or_sql') or ''), ', '.join(sorted({tok.split(':', 1)[1] for tok in re.split(r'[,\s]+', e.get('objects') or '') if ':' in tok}))])
     t2 = md_tables(find_sec(S.sec['tobe_design'], '호출 API'))
@@ -832,7 +1161,7 @@ def build_analysis(S):
         rs = [g for g in S.grid if g.get('sheet') == sh]
         sb.row([f"그리드 '{sh}' 컬럼 수"] + [str(sum(1 for g in rs if (g.get(d) or '') not in ('', '-', '숨김'))) for d in divs] + ['관리 설정 컬럼 기준'])
     for x in md_prose(find_sec(S.sec['tobe_design'], 'Division')) + md_prose(find_sec(S.sec['web_components'], 'Division')) + md_prose(find_sec(S.sec['analysis'], 'Division')): sb.row([x])
-    if not S.grid and not divs: sb.note('Division 축 없음 — Division 에 따른 차이가 없음.')
+    if not S.grid and not divs: sb.note('Division 축 없음. Division 별 차이 없음.')
     # 5.MATRIX_권한
     keys = sorted({(r.get('sht_nm') or '', r.get('mnu_btn_cd') or '') for r in S.btn_auth}); have = {(r.get('user_gr_id'), r.get('sht_nm') or '', r.get('mnu_btn_cd') or '') for r in S.btn_auth}
     pat = {}  # 권한이 같은 그룹끼리 1열, 권한 값이 같은 버튼끼리 시트별 1행 (ui_design.py rule_sheet 방식)
@@ -843,7 +1172,7 @@ def build_analysis(S):
     sb.hdr(['시트', '버튼'] + [', '.join(gs) for _, gs in cols] + [''] * max(0, 3 - len(cols)) + ['비고'])
     sb.grouped([[s or '-', ', '.join(bs)] + ['Y' if x else '-' for x in bits] for (s, bits), bs in sorted(bp.items(), key=lambda x: x[0][0])])
     for x in md_prose(find_sec(S.sec['screen_design'], '권한')) + md_prose(find_sec(S.sec['tobe_design'], '권한')): sb.row([x])
-    if not keys: sb.note('운영 버튼 권한 메타 없음 — 등록 전이거나 전 그룹 공통')
+    if not keys: sb.note('운영 버튼 권한 메타 없음(등록 전 또는 전 그룹 공통)')
     # 6.MATRIX_Measure
     sb = SB(wb.create_sheet('6.MATRIX_Measure'), [26, 62, 36]); sb.title('6. Measure 축'); sb.hdr(['축', '내용', 'TO-BE 방침'])
     if S.sheet_meas:
@@ -860,11 +1189,11 @@ def build_analysis(S):
     for c in S.controls:
         if not is_main(c, S.pack): continue
         k = ctrl_kind(c.get('type'))
-        if k in ('조회조건 영역', '영역', '그룹 영역', '탭', '분할 영역'): sb.row([S.label_of(c.get('name')) or c.get('name'), f'{k} — 하위 요소를 담는 컨테이너', '화면 구성']); n8 += 1
+        if k in ('조회조건 영역', '영역', '그룹 영역', '탭', '분할 영역'): sb.row([S.label_of(c.get('name')) or c.get('name'), f'{k}: 하위 요소를 담는 컨테이너', '화면 구성']); n8 += 1
     for x in md_prose(find_sec(S.sec['web_components'], '표시 차이')) + md_prose(find_sec(S.sec['screen_design'], '미확정')): sb.row([x]); n8 += 1
     if not n8: sb.note('표시 · 숨김 규칙 자료 없음')
     # 9.SP_LOOKUP_콤보
-    sb = SB(wb.create_sheet('9.SP_LOOKUP_콤보'), [36, 72, 42]); sb.title('9. SP · 공통 데이터 · 콤보'); sb.hdr(['현행 호출', '용도 · 파라미터', 'TO-BE 대응'])
+    sb = SB(wb.create_sheet('9.SP_LOOKUP_콤보'), [36, 72, 42]); sb.title('9. SP, 공통 데이터, 콤보'); sb.hdr(['현행 호출', '용도 · 파라미터', 'TO-BE 대응'])
     pm_by = {(r.get('proc') or '').upper(): r for r in S.proc_meta}
     for e in S.endpoints_unique():
         cand = e.get('candidate') or ''; sp = re.sub(r'^SP\s+', '', e.get('sp_or_sql') or '')
@@ -880,7 +1209,7 @@ def build_analysis(S):
         for f in S.cur_files:
             base = os.path.basename(f.get('file', '')); lg = next((l for l in legacy if os.path.basename(l.get('file', '')) == base), None)
             sb.row([base, f"{f.get('lines')}행", f"{lg.get('lines')}행" if lg else '없음', ('동일' if lg and lg.get('sha256') == f.get('sha256') else '차이 있음' if lg else '구버전 없음')])
-    else: sb.row(['구버전 소스', '없음', '', '비교 대상 없음 — 현행 단일'])
+    else: sb.row(['구버전 소스', '없음', '', '비교 대상 없음, 현행 소스만 있음'])
     return wb
 
 # ── GAP분석서 ───────────────────────────────────────────────────────────────────
@@ -888,7 +1217,7 @@ def build_gap(S):
     wb = openpyxl.Workbook(); wb.remove(wb.active)
     sb = SB(wb.create_sheet('1.요약'), [26, 16, 16, 16, 16, 30]); sb.title(f'{S.ID} ({S.name}) GAP 분석서', f'{stamp()} · 현행 화면의 요소·동작·호출 SP·그리드 컬럼이 TO-BE 화면에 반영됐는지 대조한 결과')
     sb.sec('판정 기준'); sb.hdr(['판정', '뜻'])
-    for k, v in STATUS_KO.items(): sb.row([v, {'COVERED': 'TO-BE 화면에 같은 기능이 있음.', 'INTENDED': 'TO-BE 설계상 다르게 만들기로 한 항목임(공통 컴포넌트로 대체 등).', 'MISSING': 'TO-BE 화면에서 아직 찾지 못했음 — 확인 후 반영이 필요함.', 'UNMAPPED': '대응 여부 자동 판정 불가, 사람 확인 필요.', 'PARTIAL': '일부만 반영됐음.'}[k]])
+    for k, v in STATUS_KO.items(): sb.row([v, {'COVERED': 'TO-BE 화면에 같은 기능이 있음.', 'INTENDED': 'TO-BE 설계상 다르게 만들기로 한 항목임(공통 컴포넌트로 대체 등).', 'MISSING': 'TO-BE 화면에서 아직 찾지 못했음. 확인 뒤 반영 필요함.', 'UNMAPPED': '대응 여부 자동 판정 불가, 사람 확인 필요.', 'PARTIAL': '일부만 반영됐음.'}[k]])
     sb.gap(); sb.sec('구분별 현황');
     statuses = ['COVERED', 'INTENDED', 'MISSING', 'UNMAPPED']; sb.hdr(['구분'] + [STATUS_KO[s] for s in statuses] + ['합계'])
     kinds = sorted({g.get('kind') for g in S.gap}, key=lambda k: list(KIND_KO).index(k) if k in KIND_KO else 99)
@@ -958,7 +1287,7 @@ def recon_rows(name, ID):
     rows = read_csv(os.path.join(RECON_DIR, name))
     return [r for r in rows if (r.get('asis_id') or '').upper() == ID or (r.get('tobe_id') or '').upper() == ID]
 def md_blocks_simple(text):
-    """MD → [('h', level, text) | ('p', text) | ('t', rows)] — 표는 md_tables 규칙, 그 외 줄은 문단"""
+    """MD → [('h', level, text) | ('p', text) | ('t', rows)]. 표는 md_tables 규칙, 그 외 줄은 문단"""
     out, lines, i = [], text.split('\n'), 0
     while i < len(lines):
         l = lines[i]
@@ -984,7 +1313,7 @@ def build_recon(S):
     sb.sec('화면 단위 대조')
     if scr:
         for k, v in scr[0].items(): sb.kv(RECON_KO.get(k, k), clean(v))
-    else: sb.text('Doc/recon 에 이 화면 행이 없음 — S1.recon(개발대상 대조표 재확인) 을 먼저 실행하세요', WARN_FILL)
+    else: sb.text('Doc/recon 에 이 화면 행이 없음. S1.recon(개발대상 대조표 재확인) 을 먼저 실행하세요', WARN_FILL)
     sb.gap(); sb.sec('요약'); sb.kv('시트 대조 행', len(sht)); sb.kv('SP 대조 행', len(sps)); sb.kv('AS-IS↔TO-BE 매핑', '있음 (4.AS-IS↔TO-BE 매핑 시트)' if mapping else '없음 (페이지 __asis-mapping__.md 미생성)')
     # 2. 시트 / 3. SP — 표
     for title, rows, widths in [('2.시트 대조', sht, [12, 12, 28, 10, 10, 10, 10, 30, 24, 24, 14]), ('3.SP 대조', sps, [12, 12, 40, 10, 10, 14, 46, 10, 12, 10, 14])]:
@@ -1047,6 +1376,22 @@ def report_words(wb, prefix):
     except Exception as e: print('[용어] ERROR 검사 못함:', e)  # 검사 실패는 숨기지 않고, 문서 생성은 계속
 
 # ── 실행 ────────────────────────────────────────────────────────────────────────
+BASIS_FAIL = []  # 2026-12-16 TO-BE 기준 검사 실패(화면ID, 사유). 하나라도 있으면 종료코드 3
+def basis_ok(sid, path):
+    """화면설계서 TO-BE 기준 검사(tools/Docs/doc_basis_check.py). 걸리면 <폴더>/_검사실패/ 로 옮기고 False"""
+    try:
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_basis_check
+        bad, _n = doc_basis_check.check_design(sid, [path])
+    except Exception as e:
+        print(f'[{sid}] [FAIL] TO-BE 기준 검사 실행 못함: {str(e)[:160]}'); BASIS_FAIL.append(f'{sid} 검사 실행 못함'); return False
+    if not bad:
+        print(f'[{sid}] TO-BE 기준 검사 통과(본문 AS-IS 항목 0곳)'); return True
+    for x in bad[:50]:
+        print(f"[{sid}] [FAIL] TO-BE 기준 검사: {x['at']} AS-IS 항목 {x['asis']} | {x['text']}")
+    d = os.path.join(os.path.dirname(path), '_검사실패'); os.makedirs(d, exist_ok=True); dst = os.path.join(d, os.path.basename(path))
+    try: os.replace(path, dst)
+    except Exception as e: print(f'[{sid}] [FAIL] 검사 실패 파일 옮기지 못함: {e}')
+    print(f'[{sid}] [FAIL] 화면설계서 본문 AS-IS 항목 {len(bad)}곳 → {os.path.relpath(dst, ROOT)}'); BASIS_FAIL.append(f'{sid} AS-IS 항목 {len(bad)}곳'); return False
 def save(wb, folder, prefix):
     v = next_version(folder, prefix)
     if REV_SHEET in wb.sheetnames: fill_revisions(wb, folder, prefix, v)
@@ -1063,7 +1408,7 @@ def save(wb, folder, prefix):
 for ID in IDS:
     S = Src(ID); nm = S.safe_name(); made = []
     DOC_DATE, DOC_AUTHOR = doc_inputs(ID)  # 화면마다 그 화면 입력값(여러 화면을 한 번에 실행해도 앞 화면 값이 남지 않음)
-    if not S.has_agent: print(f'[{ID}] 문서 생성(S3.agent) 산출 MD 없음 — 분석 자료(Fact Pack)·운영 메타·GAP 만으로 작성합니다 (설계서·분석서 일부 시트는 "자료 없음" 표기)')
+    if not S.has_agent: print(f'[{ID}] 문서 생성(S3.agent) 산출 MD 없음. 분석 자료(Fact Pack), 운영 메타, GAP 만으로 작성합니다 (설계서·분석서 일부 시트는 "자료 없음" 표기)')
     # 2026-11-12 AS-IS Live P3: AS-IS 실측(런처 실제 실행 — 캡처·호출 SP·조회조건·그리드)이 있으면 '부록' 시트로 붙인다.
     #   번호 붙은 표준 시트(설계서 8 · 분석서 10)는 그대로 — 실측이 없으면 아무것도 붙이지 않는다(내용을 지어내지 않음)
     def with_live(wb, kind):
@@ -1074,17 +1419,28 @@ for ID in IDS:
         except Exception as ex:
             print(f'[{ID}] [WARN] {kind} AS-IS 실행 화면 부록 생성 실패(문서의 나머지는 정상): {str(ex)[:160]}')
         return wb
-    made.append(save(with_live(build_design(S), '화면설계서'), OUT_DESIGN, f'{ID}_{nm}_화면설계서'))
+    _author = DOC_AUTHOR; DOC_AUTHOR = DESIGN_AUTHOR or DOC_AUTHOR
+    # 2026-12-16 사용자 지시 '화면 설계서는 TO-BE 기준'(10_RULES_KEEP.md H25): TO-BE 화면 구성(_ui/<ID>.ui.json)이 없으면 AS-IS 자료로 만들지 않고 실패로 남김.
+    #   만든 설계서는 저장 뒤 doc_basis_check.check_design 으로 본문에 AS-IS 컨트롤 이름, 소스 경로가 없는지 검사. 걸리면 _검사실패 폴더로 옮김
+    if not ui_facts(ID):
+        print(f'[{ID}] [FAIL] 화면 구성 파일 없음({os.path.relpath(os.path.join(UI_DIR, ID + ".ui.json"), ROOT)}). 화면설계서는 TO-BE 기준이라 만들지 않음. node tools/Docs/manual_capture.js 를 --search 로 먼저 실행')
+        BASIS_FAIL.append(f'{ID} 화면 구성 파일 없음')
+    else:
+        _df = save(build_design(S), OUT_DESIGN, f'{ID}_{nm}_화면설계서')
+        if basis_ok(ID, _df): made.append(_df)
+    DOC_AUTHOR = _author
     made.append(save(with_live(build_analysis(S), 'UI분석서'), OUT_ANALYSIS, f'{ID}_{nm}_UI분석서'))
     # 2026-10-30 사용자: GAP 분석 폐지(CheckList 로 대체) — GAP분석서 생성 중단(build_gap 은 이력 보존용으로 남김)
     rc = build_recon(S)
     if rc: made.append(save(rc, OUT_ANALYSIS, f'{ID}_{nm}_GAP'))
-    else: print(f'[{ID}] 대조 자료 없음(Doc/recon 행·__asis-mapping__.md) — 대조표 생략')
+    else: print(f'[{ID}] 대조 자료 없음(Doc/recon 행·__asis-mapping__.md). 대조표 생략')
     # 2026-10-27: 단위테스트 = 사용자 흐름 재구성본(make_testcases — 정합검증 원장·Fact Pack·TO-BE 메타). 원천이 없을 때만 구 unit_test.md 양식
     import make_testcases
     tc, tsm = make_testcases.build(ID)
     if tc is None:
-        print(f'[{ID}] 흐름형 단위테스트 생략 — {tsm.get("reason")} · 구 양식(unit_test.md) 시도'); tc = build_testcases(S)
+        print(f'[{ID}] 흐름형 단위테스트 생략: {tsm.get("reason")}. 구 양식(unit_test.md) 시도'); tc = build_testcases(S)
     if tc: made.append(save(tc, OUT_TEST, f'{ID}_{nm}_TestCases4'))
-    else: print(f'[{ID}] 단위테스트 자료 없음 — 단위테스트(TestCases4) 생략')
+    else: print(f'[{ID}] 단위테스트 자료 없음. 단위테스트(TestCases4) 생략')
     for m in made: print(f'{ID} → {os.path.relpath(m, ROOT)}')
+if BASIS_FAIL:  # 2026-12-16 TO-BE 기준 검사 실패가 있으면 종료코드 3
+    print(f'[FAIL] 화면설계서 TO-BE 기준 검사 {len(BASIS_FAIL)}건: ' + ', '.join(BASIS_FAIL)); sys.exit(3)

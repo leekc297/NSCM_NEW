@@ -1,0 +1,115 @@
+{
+  "id": "20261216044109_SELF",
+  "at": "2026-12-16T04:41:09+09:00",
+  "ms": 1797363669528,
+  "source": "self",
+  "status": "applied",
+  "sig": "facts_popup_meta.py 에 selftest 추가 가짜 커서로 rows run 의 개인화 없는 계정 계산 시험",
+  "title": "facts_popup_meta.py 에 --selftest 추가(가짜 커서로 rows, run 의 개인화 없는 계정 계산 시험)",
+  "evidence": "입력 key S1|tools/Harness/verify/facts_popup_meta.py(우선순위 2). rows() 26~29줄은 커서 결과를 dict 로 바꾸고 None 은 ''. run() 32~59줄의 판정 = have 41줄, users.json areas 읽기 43~51줄, 개인화 없는 계정 앞 20명 52줄, account_personal 54줄. 출력 OUT/<ID>.meta.json 55~57줄. connect 는 모듈 전역 21줄이라 selftest 에서 가짜로 바꿀 수 있음. __main__ 62~78줄은 '-' 인자를 거절(73줄)해 반영 전 --selftest 는 rc 2.",
+  "targets": [
+    "tools/Harness/verify/facts_popup_meta.py"
+  ],
+  "before_after": "반영 전 --selftest 를 넣으면 사용법 출력 뒤 rc 2. 반영 뒤 65줄 앞에 `if '--selftest' in sys.argv: sys.exit(selftest())` 추가. selftest() 표본은 다음과 같음. (1) 가짜 커서 description [('A',),('B',)], 행 [(None, 3)] 이면 rows() == [{'A':'','B':3}]. (2) 가짜 연결은 SQL 의 SCM_MST_SHEET_COLUMNS, SCM_MST_SHEET_MEASURE, SCM_MST_TITLESET_USER 를 보고 고정 행을 돌려줌. titleset 행 USER_ID 'U1'. globals() 의 connect, OUT, ROOT 를 바꿈. 바꾸는 줄에 connect( 글자를 쓰지 않음(engine_selfcheck.py:260). OUT 은 tempfile 폴더로 바꿈. ROOT 는 임시 폴더로 바꾸고 tools/E2E/users.json = {'areas':{'a':[{'id':'U1'},'u2',{'id':'U2'}]}} 를 씀. run('ZZST001','u1') 결과 no_personal_accounts == ['u2'](중복 제거, 소문자), account_personal 1행, 임시 OUT 에 ZZST001.meta.json 생김. (3) users.json 없음이면 no_personal_accounts == []. 끝에 전역을 되돌림. ALL PASS = 0, SOME FAIL = 1. 판정, 출력 파일, 종료 코드는 그대로 둠.",
+  "verify": "1) python tools/Harness/verify/facts_popup_meta.py --selftest: 반영 전 미측정(현재 코드 73줄 기준 rc 2). 반영 뒤 기대 ALL PASS, rc 0. 표본 (2)의 기대값 ['u2'] 를 ['u1','u2'] 로 바꾸면 SOME FAIL, rc 1. python -m py_compile 통과. 2) python tools/Harness/verify/selftest_scan.py --selftest = ALL PASS. clusters 에서 S1|tools/Harness/verify/facts_popup_meta.py 묶음 1 → 0. 3) python tools/Harness/verify/engine_selfcheck.py: SELFTEST_PY 실행 대상 1개 늘고 신규 실패 0. 반영 전 미측정. Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 1줄.",
+  "rollback": "selftest 함수와 __main__ 의 --selftest 분기를 지움. 또는 git checkout tools/Harness/verify/facts_popup_meta.py.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:02:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:03:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 05:01:05), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0502"
+    },
+    {
+      "at": "2026-12-16T05:03:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:09:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:09:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 05:02~05:06. facts_popup_meta.py --selftest 반영 전 rc 2 → 반영 뒤 ALL PASS rc 0, 변이 사본 SOME FAIL rc 1. py_compile 통과. selftest_scan --selftest ALL PASS, 묶음 50 → 49(facts_popup_meta 빠짐). engine_selfcheck full PASS 46.3초, SELFTEST_PY 실행 113 → 114, 신규 실패 0 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-16T05-03-50_claude_orch.log",
+      "sec": 142,
+      "costUsd": 1.0011594,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/facts_popup_meta.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S1|tools/Harness/verify/facts_popup_meta.py",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797364968528,
+  "autoFp": "ccf3fdcf5c",
+  "applyStartMs": 1797365030437,
+  "aiEndMs": 1797365172806,
+  "verifyJudge": {
+    "at": "2026-12-16T05:06:15+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0502",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797365396204,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_popup_meta.py --selftest: 반영 전 사용법 출력 뒤 rc 0 아님(코드 75줄 rc 2) → 반영 뒤 PASS 6줄, ALL PASS, rc 0. 표본 (2) 기대 ['u1','u2'] 사본: FAIL (2) no_personal_accounts == [u2], SOME FAIL 1, rc 1(사본 삭제함). python -m py_compile 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/selftest_scan.py --selftest: ALL PASS. 스캔 결과 묶음 49개(직전 기록 50개), S1|facts_popup_meta.py 묶음 없음 1 → 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 05:03:46 PASS selftest_py_ran 113 → 05:05:47 PASS, 'selftest JS 49개·PY 114개 실행(DB 필요 4개 미실행)', SELFTEST_PY 0(신규 0), 전체 신규 실패 0. Doc/verify/_ENGINE_MASTER.md 에 '- 12-16 05:06 추가:' 1줄 추가"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_popup_meta.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-16 05:02~05:06. facts_popup_meta.py --selftest 반영 전 rc 2 → 반영 뒤 ALL PASS rc 0, 변이 사본 SOME FAIL rc 1. py_compile 통과. selftest_scan --selftest ALL PASS, 묶음 50 → 49(facts_popup_meta 빠짐). engine_selfcheck full PASS 46.3초, SELFTEST_PY 실행 113 → 114, 신규 실패 0",
+    "obsolete": null,
+    "note": "selftest 함수 안에 connect( 글자 없음(engine_selfcheck.py:260 조건 충족, 실행 대상 편입 확인). Doc/verify/_ENGINE_MASTER.md 는 targets 밖이나 verify 3) 이 요구한 기록 1줄만 추가함. followups 없음"
+  },
+  "snap": "prop_20261216044109_SELF"
+}

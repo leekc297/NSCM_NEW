@@ -1,0 +1,85 @@
+{
+ "proposal": {
+  "id": "20261216090916_SELF",
+  "title": "gen_patches.py 가 수동 절 파일의 '수동' 행을 '수동 절'로 적고 index.csv 14행을 맞춤",
+  "evidence": "gen_patches.py:6 '수동 절은 index.csv 판정에 넣지 않음'. main() 에서 load_manual()(gen_patches.py:614)은 put() 이 index 를 다 채운 뒤 불리고 결과를 index 에 반영하지 않음. 2026-12-16 index.csv 조회: manual/*/*.diff 수동 절 파일 19개의 행 처리 = 수동 14, 그대로 9, 변경 9. '수동 절' 0행. 실패한 반영(20261213195723_SELF)은 5행만 손으로 고쳐 9행이 빠졌고, 다시 생성하면 되돌아감. manual/harness 의 diff 3개는 이미 저장돼 있어 할 일 없음 (반영 실패한 20261213195723_SELF 를 고친 안 · 원인 1) 개선안 verify 'manual/harness 의 diff 파일 수 지금 0 → 기대 3 이상'은 안 작성(12-13 19:57) 뒤 ddl_check.js.diff, g2_scope.js.diff(12-13 22:49), spec_scan.py.diff(12-14 00:11)가 저장돼 낡은 값임. 2026-12-16 ls 기준 5개. 반영 기록 v1 '반영 전 5 → 반영 뒤 5'를 VMO 가 실패로 판정하고 index.csv 편집을 되돌림(history 09:00:08). 2) index.csv 는 생성물임. Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:6 '수동 절은 index.csv 판정에 넣지 않음', main() 의 put()(gen_patches.py:525 부근)은 load_manual() 결과를 보지 않으므로 손 편집은 다시 생성하면 '수동'으로 돌아감. 3) 대상 행 수가 틀림. manual/*/*.diff 의 수동 절 파일 19개에 든 '수동' 행은 5행이 아닌 14행임(index.csv 2026-12-16 조회). 각 행의 refs 번호는 proposal.verify 에 있음)",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "gen_patches.py: main() 에서 load_manual() 을 index 정렬 전에 부르고, 수동 절 파일(manual 의 rel 목록)에 든 index 행 중 처리 '수동' 인 행을 처리 '수동 절', diff 파일 '<묶음>.diff', 사유 앞에 'manual/<묶음>/<파일>.diff 수동 절 / 종전: ' 을 붙여 씀. stat 도 '수동 절'로 셈. '그대로', '변경' 행은 그대로 둠. 머리 주석 6줄을 '수동 절 파일의 수동 행은 수동 절로 표시'로 고침. 선택 인자 --out <폴더> 를 더해 그 폴더에 diff, index.csv 를 씀(기본값 = 종전 patches/). 저장소 index.csv 는 생성기를 저장소 OUT 으로 다시 돌리지 않고(다른 열린 안이 같은 diff 를 고침) 위 14행의 처리, diff 파일, 사유 칸만 같은 규칙으로 고침",
+  "verify": "1) python Doc/vm_multi_project/p9/patches/_gen/gen_patches.py --out %TEMP%/vmo_p9out 실행 뒤 %TEMP%/vmo_p9out/index.csv 의 처리 '수동 절' 행 수: 반영 전 미측정(--out 인자 없음) → 반영 뒤 기대 = manual/*/*.diff 수동 절 파일의 '수동' 행 수(2026-12-16 14). 2) 저장소 index.csv 처리 '수동 절' 행: 반영 전 0 → 반영 뒤 14(refs 번호 742, 746, 1320, 1321, 1491, 1495, 1496, 1507, 1509, 1510, 1520, 1521, 1529, 1530). '수동' 행: 반영 전 115 → 반영 뒤 101. 그 밖의 행은 반영 전 사본과 diff 해서 바뀐 줄 14줄만 있어야 함. 3) 저장소 harness.diff, vibemanager.diff, docs.diff 는 바뀌지 않음(git diff --stat 0)",
+  "sig": "gen_patches.py 가 수동 절 파일의 수동 행을 수동 절로 적고 index.csv n행을 맞춤 rn",
+  "check": "FU",
+  "selfKey": "FU|20261209125653_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "--out 으로 새로 생성한 결과의 manual/*/*.diff 수동 절 파일에 든 '수동' 행 수(새 생성 기준 20). 14는 저장소 index.csv(1569행) 기준 값임",
+    "note": "기대값 바로잡음 인정 안 됨. python Doc/vm_multi_project/p9/patches/_gen/gen_patches.py --out %TEMP%/vmo_p9out 실행, 출력 by_act {수동 292, 그대로 692, 변경 559, 보류 50, 수동 절 20}, refs 1613, patched_not_in_move 0. 수동 절 파일 행 32건 = 수동 절 20, 그대로 10, 변경 2, 수동으로 남은 행 0. 반영 전에는 --out 인자가 없어 미측정. 새 생성 결과는 refs 1613행 기준이고 저장소 index.csv 는 1569행 기준이라 14가 아닌 20 이 나옴. 이 차이를 편집 뒤 실행에서 알았고 코드는 측정값에 맞춰 고치지 않음"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "저장소 index.csv 처리 '수동 절' 0 → 14, '수동' 115 → 101. refs 742, 746, 1320, 1321, 1491, 1495, 1496, 1507, 1509, 1510, 1520, 1521, 1529, 1530. 반영 전 사본(%TEMP%/vmo_index_pre_0916.csv)과 diff 한 결과 빠진 줄 14, 새 줄 14"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "harness.diff ae319733..., vibemanager.diff 6f7250c8..., docs.diff 27f9ef7d... MD5 가 반영 전과 반영 뒤 같음. 세 파일에는 반영 전부터 다른 작업의 미커밋 변경이 있어 git diff --stat 이 0 이 아니므로 MD5 로 확인함. --out 실행이라 저장소 diff 와 virtual_miss.txt(e0008d4d...)를 쓰지 않음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "verify_result": "2026-12-16 13:43 기준. python -m py_compile gen_patches.py 결과 COMPILE_OK. v1 --out %TEMP%/vmo_p9out 실행 RUN_OK, '수동 절' 20행(반영 전 미측정 → 반영 뒤 20). v2 저장소 index.csv '수동 절' 0 → 14, '수동' 115 → 101, 바뀐 줄 14. v3 diff 3개 MD5 반영 전 = 반영 뒤",
+  "obsolete": null,
+  "note": "--out 을 주면 virtual_miss.txt 도 그 폴더에 쓰게 함. 검증 실행이 저장소 _gen/virtual_miss.txt 를 덮어쓰지 않게 하려는 것이며, 인자가 없으면 종전처럼 _gen/ 에 씀. 저장소 index.csv 는 생성기를 저장소로 다시 돌리지 않고 14행의 처리, diff 파일, 사유 칸만 같은 규칙으로 고침. 저장소 index.csv 는 refs.csv 1569행 기준이고 지금 refs.csv 는 1613행임",
+  "followups": [
+   {
+    "title": "v1 기대값 14 와 새 생성 결과 20 의 차이(저장소 index.csv 가 지금 refs.csv 보다 오래됨)",
+    "evidence": "gen_patches.py --out 실행 결과 refs 1613, index 1613. 저장소 index.csv 는 1569행. 새 생성에서 수동 절 파일의 수동 행 = 20, 저장소 index.csv 에서 = 14. 차이 6행은 claim_proposal.js, t_orbit_ask.js, vm-wizard-model.js, vm-wizard-panel.js 등의 행이며, 종전 사유는 '줄 원문이 refs.csv 와 다름(파일이 그 뒤 바뀜)'임",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "저장소 index.csv 를 지금 refs.csv 기준으로 다시 생성할지 정함. 다른 열린 안(ctx_core_root.diff, harness.diff 다시 만들기)이 끝난 뒤 생성기를 저장소 OUT 으로 한 번 돌림",
+    "verify": "python Doc/vm_multi_project/p9/patches/_gen/gen_patches.py --out %TEMP%/vmo_p9out 의 index 행 수: 지금 1613. 저장소 index.csv: 지금 1569. 다시 생성하면 저장소 index.csv 도 1613행, 수동 절 20 이 기대값",
+    "rollback": "index.csv 를 다시 생성 전 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "09:09:17 VMO: 추가 항목 1건 포함됨(반영 실패한 20261213195723_SELF 에서): gen_patches.py 가 수동 절로 처리한 파일의 index.csv 행을 '수동 절'로 표시",
+  "13:37:28 VMO 자동(게이트 통과 조건): 승인",
+  "13:40:52 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9974, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/make_docs.py, tools/Docs/manual_capture.js), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1337",
+  "13:41:07 VMO: 반영 시작",
+  "13:44:32 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:44:32 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 13:43 기준. python -m py_compile gen_patches.py 결과 COMPILE_OK. v1 --out %TEMP%/vmo_p9out 실행 RUN_OK, '수동 절' 20행(반영 전 미측정 → 반영 뒤 20). v2 저장소 index.csv '수동 절' 0 → 14, '수동' 115 → 101, 바뀐 줄 14. v3 diff 3개 MD5 반영 전 = 반영 뒤 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261213195723_SELF",
+ "heldFollowups": [
+  {
+   "title": "v1 기대값 14 와 새 생성 결과 20 의 차이(저장소 index.csv 가 지금 refs.csv 보다 오래됨)",
+   "evidence": "gen_patches.py --out 실행 결과 refs 1613, index 1613. 저장소 index.csv 는 1569행. 새 생성에서 수동 절 파일의 수동 행 = 20, 저장소 index.csv 에서 = 14. 차이 6행은 claim_proposal.js, t_orbit_ask.js, vm-wizard-model.js, vm-wizard-panel.js 등의 행이며, 종전 사유는 '줄 원문이 refs.csv 와 다름(파일이 그 뒤 바뀜)'임",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

@@ -1,0 +1,13 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C19,추상어,기존 행 비활성화는 Acti,추상어 → 대상과 값으로,"GridAction.removeRow(ref, true) = 신규행만 제거. 기존 행 비활성화는 Active='N' 셀 편집",문장
+4.AS-IS↔TO-BE 매핑,D38,틀,"무제한"" 이 아니라 ""내 Ow",'A가 아니라 B' 틀 → B 만 쓰기,"구현(사유: ""미선택 = 무제한"" 이 아니라 ""내 Owner 전체""다. 표준 'ALL' sentinel 해석을 화면이 덮어쓴다)",문장
+4.AS-IS↔TO-BE 매핑,C66,용어,예외·전건 폴백 금지) 로,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,0건 매칭 = 빈 그리드(예외·전건 폴백 금지) 로 계약 고정,문장
+4.AS-IS↔TO-BE 매핑,A114,용어,§6 저장 payload 급소,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,§6 저장 payload 급소,문장
+4.AS-IS↔TO-BE 매핑,C119,기호,미 '-' 다 → 관측 차이,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Main 은 SEGMENT1~10 이 전부 필수라 빈 값이 생기지 않고 Sub 는 신규행 기본값이 이미 '-' 다 → 관측 차이 0,문장
+4.AS-IS↔TO-BE 매핑,C120,주어,이 화면은 SCP_OP,문맥으로 아는 주어 삭제,이 화면은 SCP_OPMZ_LOOKUP_* 를 저장하지만 셀콤보 SYSTEM/YesOrNo 의 원천은 SCM_ADM_LOOKUP_* 로 테이블이 다르다,문장
+4.AS-IS↔TO-BE 매핑,C121,수식어,이 같지만 정확히 EVENT,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"useProcMutation 의 onSuccess 가 => void 라 응답 본문을 주지 않는다. 배치 SAVEPOINT 라 성공 시 두 값이 같지만 정확히 EVENT 는 아니다, 공용 훅 변경은 Hard Boundary 밖이라 04_react-gap.md 에 잔여로 남긴다",문장
+4.AS-IS↔TO-BE 매핑,C126,용어,"(..., payload => {",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"saveWithValidation(..., payload => { 중복 -> DISPLAY_SEQ -> mutate }), 필수가 먼저",문장
+4.AS-IS↔TO-BE 매핑,A145,접속,건을 뽑는다. 따라서 아래 7행은,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,> 아니라 H/R/W/V 번호 체계라 파서가 0건을 뽑는다. 따라서 아래 7행은 오케스트레이터 세션이,문장
+4.AS-IS↔TO-BE 매핑,D152,틀,드주입 콤보가 아니라 메타 기반,'A가 아니라 B' 틀 → B 만 쓰기,코드주입 콤보가 아니라 메타 기반이라 gridAction 이 dataMap 을 승계한다. CELL_COMBO_DATA_TYPE NULL 컬럼 0건,문장
+4.AS-IS↔TO-BE 매핑,D153,틀,IS 패리티가 아니라 전 UI,'A가 아니라 B' 틀 → B 만 쓰기,"Key-in 조회조건은 Lookup Type 1건인데 콤마 분해가 없다. FE 는 trim 만 하고 SP P_SCP0120_GET_LOOKUP_MASTER 도 단일 부분일치라 A,B 를 넣으면 0건이 된다(AS-IS 도 동일하나 이 축은 AS-IS 패리티가 아니라 전 UI 공통 요구다). 나머지 2건은 체크리스트 다중선택·단일선택이라 Key-in 이 아니다. 조용히 통과시키지 않고 실질 잔여로 남긴다",문장

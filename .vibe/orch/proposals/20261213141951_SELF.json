@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:19:51+09:00",
   "ms": 1797139191860,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "mes pack.json selftest 값을 팩 전용 selftest.js 로 변경",
   "title": "mes pack.json selftest 값을 팩 전용 selftest.js 로 변경",
   "evidence": "tools/packs/domain/mes/pack.json selftest = ../_lib/domain_check.js. 인자 없는 실행 출력 RESULT {\"packs\":0,\"pass\":0,\"fail\":0}, 종료 코드 0. 열린 안 20261208234800_SELF 의 대상은 selftest.js 뿐이고 pack.json 은 없음",
@@ -18,12 +18,73 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:32:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:33:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:30:12), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self0632"
+    },
+    {
+      "at": "2026-12-16T06:33:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:33:58+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261213164640_SELF 으로 이미 해결됨(AI 확인: tools/packs/domain/mes/pack.json:55 selftest 값이 이미 \"selftest.js\"임(20261213164640_SELF 반영). pack.json:56 selftest_note는 옛 domain_check 설명이 아니고 selftest.js와 applyDomainCheck 역할을 설명하는 새 문구로 바뀌어 있어 지우지 않음). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209004406_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797370336596,
+  "autoFp": "629bd04a12",
+  "applyStartMs": 1797370384342,
+  "aiEndMs": 1797370434359,
+  "verifyJudge": {
+    "at": "2026-12-16T06:33:57+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "supersededBy": "20261213164640_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": true,
+    "resolved_by": "20261213164640_SELF",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only domain-mes (2026-12-16 06:33) 출력 PACK selftest \"selftest.js\", run {code:0, pass:1, fail:0}, ALL PASS 팩 1/1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 기준값 0(2026-12-13 14:18)은 앞선 반영 20261213164640_SELF 전 값임. 이번 실행 run.pass 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "기대 selftest 'selftest.js', run.code 0, run.pass 1 이상. 실행 결과 selftest \"selftest.js\", code 0, pass 1로 일치"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 06:33 node tools/packs/selftest_all.js --only domain-mes 실행. PACK domain-mes run {code:0, pass:1, fail:0, ms:94}, domain ok errors 0, RESULT packs 1 pass 1 fail 0 ok true. 고친 파일이 없어 반영 전 → 반영 뒤 값은 run.pass 1 → 1로 같음. 2026-12-13 14:18 측정값 0은 20261213164640_SELF 반영 전 값임",
+    "obsolete": null,
+    "note": "tools/packs/domain/mes/pack.json:55 selftest 값이 이미 \"selftest.js\"임(20261213164640_SELF 반영). pack.json:56 selftest_note는 옛 domain_check 설명이 아니고 selftest.js와 applyDomainCheck 역할을 설명하는 새 문구로 바뀌어 있어 지우지 않음. 파일 수정 0건"
+  }
 }

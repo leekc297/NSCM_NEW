@@ -1,0 +1,558 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms, FarPoint Spread, TheOne FoxQuery) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 As-is 분석 작성자입니다.
+아래 '사실 묶음(Fact Pack)'은 정적 파서가 소스와 DB에서 기계적으로 추출한 것입니다. **이 묶음에 있는 사실만** 사용하고, 없는 것은 추측하지 말고 '확인 필요'로 표기하세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 5개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. analysis.md 에 아래 엔드포인트 9개가 **모두** 원문 그대로 등장: `biz:CommonData.CommonDataList`, `DM.DM0003_GET_BUCKET_TYPE_CODE`, `SCP.SCP0025_GET_SHIPMENT_PLAN_FIX`, `SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD`, `SCP.SCM0001_GET_SCP_DAY_PERIOD`, `biz:AppService.GeneralRunProcedureCustomTable`, `SCP\Analysis\SCP0025_ShipmentPlanFix#SaveShipmentPlanFix`, `SCP.PR_SCM_SYS_LOG_BATCH`, `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN`
+2. analysis.md 에 아래 이벤트 핸들러 11개가 모두 등장: `chkSum_CheckedChanged`, `Form_Load`, `CboDivision_SelectedIndexChanged`, `BtnItem_Id_Click`, `cboBucketType_SelectedIndexChanged`, `SpdMain_TopChange`, `SpdMain_CellDoubleClick`, `BtnUnfix_Click`, `BtnW26_Click`, `BtnW52_Click`, `BtnWLast_Click`
+3. web_components.md 에 아래 시트 1개가 모두 등장: `Shipment Plan Fix`
+4. oracle_migration.md 에 아래 SP 7개가 모두 등장: `DM0003_GET_BUCKET_TYPE_CODE`, `SCP0025_GET_SHIPMENT_PLAN_FIX`, `SCM0001_GET_SCP_DAILY_PLAN_PERIOD`, `SCM0001_GET_SCP_DAY_PERIOD`, `SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET`, `PR_SCM_SYS_LOG_BATCH`, `SCP0009_GET_SHEET_CALENDAR_3SPAN`
+5. 주석 처리된 호출(commented_calls)은 '주석 처리됨'으로만 언급하고 현행 기능으로 쓰지 말 것.
+
+문서별 내용:
+- analysis.md: 화면 개요(ID, 도메인, 파일 구성 current/shared/legacy), 기능 흐름(진입점→메서드→엔드포인트 표), 엔드포인트 전체 표(상태·SP·참조 테이블), 이벤트 배선 표, Grid 구성 방식(`HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)`)과 division별 차이, 확인 필요 항목.
+- source_links.md: 파일 경로·줄 번호 기준 링크 표(파일, 메서드, 줄, 내용). 모든 엔드포인트 호출 지점 포함.
+- web_components.md: 컨트롤 → React/Wijmo 컴포넌트 매핑 표(라벨은 props.csv 의 LayoutControlItem.Text/컨트롤 Text 원문), 화면 배치(props.csv 의 SplitContainer Orientation·SplitterDistance·Size → 상/하·좌/우 분할 비율), 시트별 Grid 컬럼(메타 규칙 + 코드 하드코딩 + division별 표시 차이 — grid_effective 기준), 시트 연결 규칙.
+- oracle_migration.md: 호출 SP 인벤토리(참조 테이블·EXEC 체인), 공통코드 분기(code=X → 테이블), FoxQuery 미등록/직접호출 SP, Oracle 전환 시 확인 포인트. 난이도는 사실에 근거해서만.
+- tobe_design.md: 조회조건(컨트롤 기준), 액션별(버튼/이벤트) 호출 API 후보, division별 Grid 변형 요약, 권한(C/R/U/D) 관련 사실, 미확정 사항.
+
+# Fact Pack — SCP0025
+# SCP0025 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.csproj | 34 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.csproj | 1271 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.csproj | 913 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| event:btnUnfix.Click | BtnUnfix_Click > SaveData_FixInfo_U > FindData_Main > InitSpread_2 > GetSpdTitle | 280 | biz:CommonData.CommonDataList [code=SpreadTitle] | BIZ_MATCH |  |
+| event:btnUnfix.Click | BtnUnfix_Click > SaveData_FixInfo_U > FindData_Main | 541 | SCP.SCP0025_GET_SHIPMENT_PLAN_FIX | MATCH | SP SCP0025_GET_SHIPMENT_PLAN_FIX |
+| event:btnUnfix.Click | BtnUnfix_Click > SaveData_FixInfo_U | 1097 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveShipmentPlanFix] | BIZ_MATCH |  |
+| event:btnUnfix.Click | BtnUnfix_Click > SaveData_FixInfo_U | 1097 | SCP\Analysis\SCP0025_ShipmentPlanFix#SaveShipmentPlanFix | MATCH | SP SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET |
+| event:btnUnfix.Click | BtnUnfix_Click > SaveData_FixInfo_U > SCM_SYS_LOG_BATCH | 1156 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
+| event:btnUnfix.Click | BtnUnfix_Click > SaveData_FixInfo_U > FindData_Main > InitSpread_2 > GetSpdTitle | 1182 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+| button:FindButton | FindButton > FindData_Main > InitSpread_2 > GetSpdTitle | 280 | biz:CommonData.CommonDataList [code=SpreadTitle] | BIZ_MATCH |  |
+| button:FindButton | FindButton > FindData_Main | 541 | SCP.SCP0025_GET_SHIPMENT_PLAN_FIX | MATCH | SP SCP0025_GET_SHIPMENT_PLAN_FIX |
+| button:FindButton | FindButton > FindData_Main > InitSpread_2 > GetSpdTitle | 1182 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+| event:this.btnW26.Click | BtnW26_Click > GetDayRange | 743 | SCP.SCM0001_GET_SCP_DAY_PERIOD | MATCH | SP SCM0001_GET_SCP_DAY_PERIOD |
+| event:this.btnW52.Click | BtnW52_Click > GetDayRange | 743 | SCP.SCM0001_GET_SCP_DAY_PERIOD | MATCH | SP SCM0001_GET_SCP_DAY_PERIOD |
+| event:this.btnWLast.Click | BtnWLast_Click > GetDayRange | 743 | SCP.SCM0001_GET_SCP_DAY_PERIOD | MATCH | SP SCM0001_GET_SCP_DAY_PERIOD |
+| event:this.cboDivision.SelectedIndexChanged | CboDivision_SelectedIndexChanged > GetLastRange | 729 | SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD | MATCH | SP SCM0001_GET_SCP_DAILY_PLAN_PERIOD |
+| event:this.Load | Form_Load > InitControls | 192 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls | 195 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > GetBucketType | 227 | DM.DM0003_GET_BUCKET_TYPE_CODE | MATCH | SP DM0003_GET_BUCKET_TYPE_CODE |
+| event:this.Load | Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle | 280 | biz:CommonData.CommonDataList [code=SpreadTitle] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > GetLastRange | 729 | SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD | MATCH | SP SCM0001_GET_SCP_DAILY_PLAN_PERIOD |
+| event:this.Load | Form_Load > CreateSpread > GetDayRange | 743 | SCP.SCM0001_GET_SCP_DAY_PERIOD | MATCH | SP SCM0001_GET_SCP_DAY_PERIOD |
+| event:this.Load | Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle | 1182 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveShipmentPlanFix] | BIZ_MATCH | 1 |  |  |  |
+| biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH | 2 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER, UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |
+| biz:CommonData.CommonDataList [code=SpreadTitle] | BIZ_MATCH | 1 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_MST_SHEET_COLUMNS |
+| DM.DM0003_GET_BUCKET_TYPE_CODE | MATCH | 1 | SP DM0003_GET_BUCKET_TYPE_CODE | EXEC:DM0003_GET_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
+| SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 1 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD | MATCH | 1 | SP SCM0001_GET_SCP_DAILY_PLAN_PERIOD | EXEC:SCM0001_GET_SCP_DAILY_PLAN_PERIOD, SELECT:SCM_MST_DIVISION |  |
+| SCP.SCM0001_GET_SCP_DAY_PERIOD | MATCH | 1 | SP SCM0001_GET_SCP_DAY_PERIOD | EXEC:SCM0001_GET_SCP_DAY_PERIOD, REF:FN_MULTY_TIME, SELECT:SCM_SYS_CALENDAR_M, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE |  |
+| SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | 1 | SP SCP0009_GET_SHEET_CALENDAR_3SPAN | EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0025_GET_SHIPMENT_PLAN_FIX | MATCH | 1 | SP SCP0025_GET_SHIPMENT_PLAN_FIX | EXEC:SCP0025_GET_SHIPMENT_PLAN_FIX, CREATE:#TBLDYNAMICPIVOT_SCP0025, REF:FN_GET_DIVISION_DIV, INSERT:#TBLDYNAMICPIVOT_SCP0025, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_MST_BOD_N_V, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@SCP0025_GET_SHIPMENT_PLAN_FIX, SELECT:SCM_MST_DIVISION |  |
+| SCP\Analysis\SCP0025_ShipmentPlanFix#SaveShipmentPlanFix | MATCH | 1 | SP SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET | EXEC:SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#JV_ESS_SCM_SITE_MAP, REF:FN_GET_JV_REAL_ESS_VIRTUAL_SITE_MAP, INSERT:#DIVISION_LAST_PLAN_INFO, SELECT:SCP_PLAN_INFO, SELECT:SCM_MST_PLAN, SELECT:SCM_MST_PLAN_DETAIL, SELECT:SCM_MST_DIVISION, INSERT:#BOD_ITEM, SELECT:BOD_ITEM, SELECT:SCP_MST_BOD, SELECT:SCP_MST_BOD_ITEM, SELECT:#JV_ESS_SCM_SITE_MAP, SELECT:SCM_MST_BUCKET, SELECT:#DIVISION_LAST_PLAN_INFO, SELECT:#BOD_ITEM, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, DELETE:A, INSERT:SCM_SYS_LOG_BATCH, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_SITE |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| BtnUnfix_Click | dtPlanExecYn.Rows[0] | PLAN_STATUS |
+| SaveData_FixInfo_U | dr | p_active_flag, p_division_id, p_operation_group, p_item_id, p_to_site, p_from_site, p_bod_id, p_yyyymmdd, p_project_code, p_incoterms, p_qty, p_origin_from_division_id, p_origin_to_division_id, p_electrode_type, p_created_by |
+| SaveData_FixInfo_U | result.Rows[0] | result_code, result_cnt, err_message |
+| Set_FixReason | dr | FIX_REASON |
+| Set_SumValues | dsBinding.Tables[0].Columns | measure |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | InitControls:201, InitSpread_2:261, CboDivision_SelectedIndexChanged:440, FindData_Main:517, FindData_Main:520, FindData_Main:522, BtnUnfix_Click:765, SetOperationGroupByDivision:867 | CString.GetCheckedListValue | CODE |
+| GetSpdTitle | InitSpread_2:249, InitSpread:334 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| SetSheetHeaderColumn | InitSpread_2:252 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| InitSpreadDateColumn | InitSpread_2:255, InitSpread:337 | SpreadInfo.InitSpreadDateColumn | COLUMN_LABEL_NAME, COLUMN_NAME, DAY_CODE, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this.chkSum | CheckedChanged | chkSum_CheckedChanged | InitializeComponent:300 |
+| this | Load | Form_Load | .ctor:162 |
+| this.cboDivision | SelectedIndexChanged | CboDivision_SelectedIndexChanged | InitEvent:423 |
+| this.btnItem_Id | Click | BtnItem_Id_Click | InitEvent:424 |
+| this.cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | InitEvent:425 |
+| this.spdMain | TopChange | SpdMain_TopChange | InitEvent:427 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:428 |
+| btnUnfix | Click | BtnUnfix_Click | InitEvent:430 |
+| this.btnW26 | Click | BtnW26_Click | InitEvent:431 |
+| this.btnW52 | Click | BtnW52_Click | InitEvent:432 |
+| this.btnWLast | Click | BtnWLast_Click | InitEvent:433 |
+
+## 6. 컨트롤 (32개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 12 | lblCombo, lblCombo1, lblBucket, lblItemId, layoutControlItem4, layoutControlItem9, layoutControlItem3, layoutControlItem1, layoutControlItem2, layoutControlItem5, layoutControlItem7, layoutControlItem8 |
+| UsrButton | 6 | usrButton1, btnWLast, btnW52, btnW26, btnItem_Id, btnUnfix |
+| UsrCombo | 3 | cboBizType, cboDivision, cboBucketType |
+| EmptySpaceItem | 2 | emptySpaceItem1, emptySpaceItem3 |
+| UsrConditionPanel | 1 | usrConditionPanel1 |
+| UsrLayoutControl | 1 | usrLayoutControl2 |
+| UsrCheckBox | 1 | chkSum |
+| UsrMultiLineEditor | 1 | txtItem_Id |
+| UsrCheckedList | 1 | clbElecType |
+| LayoutControlGroup | 1 | layoutControlGroup2 |
+| SheetView | 1 | spdMain_Sheet1 |
+| FpSpread | 1 | spdMain |
+| UsrDateRangePicker3 | 1 | dCalendar |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 29 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 20 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_Favorite | 9 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 13 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 58 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (2건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 710 | SCP.SCM0001_GET_SCP_PERIOD | commented:MATCH |
+| 709 | SCP.GET_DATE_RANGE_1MONTH | commented:MATCH |
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0025 | Shipment Plan Fix | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Shipment Plan Fix
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@InitSpread_2:252
+- 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSpreadDateColumn, SetSpreadColumn
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitSpread_2 |  | 264 | 표시/라벨 변경 | set:Visible | Visible = {?false} | ELECTRODE_TYPE | if(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 265 | 표시/라벨 변경 | set:Visible | Visible = {?false} | ORIGIN_TO_DIVISION_ID | if(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 266 | 표시/라벨 변경 | set:Visible | Visible = {?false} | ORIGIN_FROM_DIVISION_ID | if(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 270 | 표시/라벨 변경 | set:Visible | Visible = {?true} | ELECTRODE_TYPE | else!(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 271 | 표시/라벨 변경 | set:Visible | Visible = {?true} | ORIGIN_TO_DIVISION_ID | else!(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread_2 |  | 272 | 표시/라벨 변경 | set:Visible | Visible = {?true} | ORIGIN_FROM_DIVISION_ID | else!(!division.Substring(0, 2).Equals("EE")) |
+| InitSpread | Shipment Plan Fix | 292 | 하드코딩 | AddTextColumn | Division | division_id | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 293 | 하드코딩 | AddTextColumn | Operation Group | biz_type_name | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 294 | 하드코딩 | AddTextColumn | Model | item_id | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 295 | 하드코딩 | AddTextColumn | Nick Name | nick_name | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 296 | 하드코딩 | AddTextColumn | To Site | to_site_description | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 298 | 하드코딩 | AddTextColumn | From Site | from_site_description | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 299 | 하드코딩 | AddTextColumn | Incoterms | incoterms | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 300 | 하드코딩 | AddTextColumn | Project Code | project_code | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 301 | 하드코딩 | AddTextColumn | Trans Mode | transport_mode | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 302 | 하드코딩 | AddTextColumn | L/T(Day) | lt_total | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 304 | 하드코딩 | AddTextColumn | Measure | measure | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 305 | 하드코딩 | AddTextColumn | Division | division_name | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 306 | 하드코딩 | AddTextColumn | BIZ_TYPE | biz_type | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 307 | 하드코딩 | AddTextColumn | To Site | to_site | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 308 | 하드코딩 | AddTextColumn | FROM_SITE | from_site | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpread | Shipment Plan Fix | 310 | 하드코딩 | AddTextColumn | to_yyyymmdd | to_yyyymmdd | if(spdInfo.SheetName == "Shipment Plan Fix") |
+| InitSpreadDateColumn |  | 374 | DB루프 | AddTextColumn | {?dr[DefMain.COLUMN_LABEL_NAME]} | {?dr[DefMain.COLUMN_NAME]} | foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(sColumnName.IndexOf("B_") > 0) |
+| InitSpreadDateColumn |  | 378 | DB루프 | AddNumColumn | {?dr[DefMain.COLUMN_LABEL_NAME]} | {?dr[DefMain.COLUMN_NAME]} | foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(sColumnName.IndexOf("B_") > 0) |
+| InitSpreadDateColumn |  | 382 | 표시/라벨 변경 | set:ForeColor | ForeColor = {?sDayCode == "SAT"? Color.Blue : Color.Red} |  | foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(sColumnName.IndexOf("B_") > 0) ⟫ if(sDayCode == "SAT"\|\| sDayCode == "SUN") |
+| SetSpreadColumn |  | 1206 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ if(cboBucketType.ControlValues == "DAILY") ⟫ if(siObj.GetColumnTag(iCol).IndexOf("D_") == 0 \|\| siObj.GetColumnTag(iCol).IndexOf("W_") == 0) |
+| SetSpreadColumn |  | 1210 | 표시/라벨 변경 | set:Visible | Visible = {?chkSum.Checked} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ if(cboBucketType.ControlValues == "DAILY") ⟫ if(siObj.GetColumnTag(iCol).IndexOf("M_") == 0 \|\| siObj.GetColumnTag(iCol).IndexOf("W_") == 0) |
+| SetSpreadColumn |  | 1215 | 표시/라벨 변경 | set:Visible | Visible = {?false} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == "DAILY") ⟫ if(cboBucketType.ControlValues == "WEEKLY") ⟫ if(siObj.GetColumnTag(iCol).IndexOf("D_") == 0) |
+| SetSpreadColumn |  | 1218 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == "DAILY") ⟫ if(cboBucketType.ControlValues == "WEEKLY") ⟫ else!(siObj.GetColumnTag(iCol).IndexOf("D_") == 0) ⟫ if(siObj.GetColumnTag(iCol).IndexOf("W_") == 0) |
+| SetSpreadColumn |  | 1222 | 표시/라벨 변경 | set:Visible | Visible = {?chkSum.Checked} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == "DAILY") ⟫ if(cboBucketType.ControlValues == "WEEKLY") ⟫ if(siObj.GetColumnTag(iCol).IndexOf("M_") == 0) |
+| SetSpreadColumn |  | 1227 | 표시/라벨 변경 | set:Visible | Visible = {?false} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == "DAILY") ⟫ else!(cboBucketType.ControlValues == "WEEKLY") ⟫ if(cboBucketType.ControlValues == "MONTHLY") ⟫ if(siObj.GetColumnTag(iCol).IndexOf("D_") == 0 \|\| siObj.GetColumnTag(iCol).IndexOf("W_") == 0) |
+| SetSpreadColumn |  | 1230 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == "DAILY") ⟫ else!(cboBucketType.ControlValues == "WEEKLY") ⟫ if(cboBucketType.ControlValues == "MONTHLY") ⟫ else!(siObj.GetColumnTag(iCol).IndexOf("D_") == 0 \|\| siObj.GetColumnTag(iCol).IndexOf("W_") == 0) |
+| InitializeComponent |  | 739 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 740 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 741 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 742 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Shipment Plan Fix | META+코드연결 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 19 | 19 | 19 | 19 | 19 | 19 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (11 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitControls","192","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitControls","195","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","GetBucketType","227","ctor","fox","DM.DM0003_GET_BUCKET_TYPE_CODE","DM.DM0003_GET_BUCKET_TYPE_CODE","MATCH","SP DM0003_GET_BUCKET_TYPE_CODE","EXEC:DM0003_GET_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","GetSpdTitle","280","derived","biz","CommonData.CommonDataList [code=SpreadTitle]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.SpreadTitle:Type.SpreadTitle] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","FindData_Main","541","ctor","fox","SCP.SCP0025_GET_SHIPMENT_PLAN_FIX","SCP.SCP0025_GET_SHIPMENT_PLAN_FIX","MATCH","SP SCP0025_GET_SHIPMENT_PLAN_FIX","EXEC:SCP0025_GET_SHIPMENT_PLAN_FIX, CREATE:#TBLDYNAMICPIVOT_SCP0025, REF:FN_GET_DIVISION_DIV, INSERT:#TBLDYNAMICPIVOT_SCP0025, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_MST_BOD_N_V, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@SCP0025_GET_SHIPMENT_PLAN_FIX, SELECT:SCM_MST_DIVISION","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","GetLastRange","729","ctor","fox","SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD","SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD","MATCH","SP SCM0001_GET_SCP_DAILY_PLAN_PERIOD","EXEC:SCM0001_GET_SCP_DAILY_PLAN_PERIOD, SELECT:SCM_MST_DIVISION","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","GetDayRange","743","ctor","fox","SCP.SCM0001_GET_SCP_DAY_PERIOD","SCP.SCM0001_GET_SCP_DAY_PERIOD","MATCH","SP SCM0001_GET_SCP_DAY_PERIOD","EXEC:SCM0001_GET_SCP_DAY_PERIOD, REF:FN_MULTY_TIME, SELECT:SCM_SYS_CALENDAR_M, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1097","derived","biz","AppService.GeneralRunProcedureCustomTable [procedure=SaveShipmentPlanFix]","biz:AppService.GeneralRunProcedureCustomTable","BIZ_MATCH","","","DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1097","derived","biz","SCP\Analysis\SCP0025_ShipmentPlanFix#SaveShipmentPlanFix","SCP\Analysis\SCP0025_ShipmentPlanFix#SaveShipmentPlanFix","MATCH","SP SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET","EXEC:SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#JV_ESS_SCM_SITE_MAP, REF:FN_GET_JV_REAL_ESS_VIRTUAL_SITE_MAP, INSERT:#DIVISION_LAST_PLAN_INFO, SELECT:SCP_PLAN_INFO, SELECT:SCM_MST_PLAN, SELECT:SCM_MST_PLAN_DETAIL, SELECT:SCM_MST_DIVISION, INSERT:#BOD_ITEM, SELECT:BOD_ITEM, SELECT:SCP_MST_BOD, SELECT:SCP_MST_BOD_ITEM, SELECT:#JV_ESS_SCM_SITE_MAP, SELECT:SCM_MST_BUCKET, SELECT:#DIVISION_LAST_PLAN_INFO, SELECT:#BOD_ITEM, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, DELETE:A, INSERT:SCM_SYS_LOG_BATCH, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_SITE","DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SCM_SYS_LOG_BATCH","1156","ctor","fox","SCP.PR_SCM_SYS_LOG_BATCH","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","GetSpdTitle","1182","ctor","fox","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M","",""
+```
+
+### FILE flow.csv (20 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle","GetSpdTitle","1182","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > CreateSpread > InitSpread_2 > GetSpdTitle","GetSpdTitle","280","biz:CommonData.CommonDataList [code=SpreadTitle]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > CreateSpread > GetDayRange","GetDayRange","743","SCP.SCM0001_GET_SCP_DAY_PERIOD","MATCH","SP SCM0001_GET_SCP_DAY_PERIOD","EXEC:SCM0001_GET_SCP_DAY_PERIOD, REF:FN_MULTY_TIME, SELECT:SCM_SYS_CALENDAR_M, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > InitControls","InitControls","192","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > InitControls","InitControls","195","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > InitControls > GetLastRange","GetLastRange","729","SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD","MATCH","SP SCM0001_GET_SCP_DAILY_PLAN_PERIOD","EXEC:SCM0001_GET_SCP_DAILY_PLAN_PERIOD, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.Load","Form_Load > InitControls > GetBucketType","GetBucketType","227","DM.DM0003_GET_BUCKET_TYPE_CODE","MATCH","SP DM0003_GET_BUCKET_TYPE_CODE","EXEC:DM0003_GET_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.cboDivision.SelectedIndexChanged","CboDivision_SelectedIndexChanged > GetLastRange","GetLastRange","729","SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD","MATCH","SP SCM0001_GET_SCP_DAILY_PLAN_PERIOD","EXEC:SCM0001_GET_SCP_DAILY_PLAN_PERIOD, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","btnUnfix.Click","BtnUnfix_Click > SaveData_FixInfo_U","SaveData_FixInfo_U","1097","biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveShipmentPlanFix]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","btnUnfix.Click","BtnUnfix_Click > SaveData_FixInfo_U","SaveData_FixInfo_U","1097","SCP\Analysis\SCP0025_ShipmentPlanFix#SaveShipmentPlanFix","MATCH","SP SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET","EXEC:SCP0025_SAVE_SHIPMENT_PLAN_FIX_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#JV_ESS_SCM_SITE_MAP, REF:FN_GET_JV_REAL_ESS_VIRTUAL_SITE_MAP, INSERT:#DIVISION_LAST_PLAN_INFO, SELECT:SCP_PLAN_INFO, SELECT:SCM_MST_PLAN, SELECT:SCM_MST_PLAN_DETAIL, SELECT:SCM_MST_DIVISION, INSERT:#BOD_ITEM, SELECT:BOD_ITEM, SELECT:SCP_MST_BOD, SELECT:SCP_MST_BOD_ITEM, SELECT:#JV_ESS_SCM_SITE_MAP, SELECT:SCM_MST_BUCKET, SELECT:#DIVISION_LAST_PLAN_INFO, SELECT:#BOD_ITEM, INSERT:SCP_ANL_SHIPMENT_PLAN_FIX_H, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, DELETE:A, INSERT:SCM_SYS_LOG_BATCH, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_SITE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","btnUnfix.Click","BtnUnfix_Click > SaveData_FixInfo_U > FindData_Main","FindData_Main","541","SCP.SCP0025_GET_SHIPMENT_PLAN_FIX","MATCH","SP SCP0025_GET_SHIPMENT_PLAN_FIX","EXEC:SCP0025_GET_SHIPMENT_PLAN_FIX, CREATE:#TBLDYNAMICPIVOT_SCP0025, REF:FN_GET_DIVISION_DIV, INSERT:#TBLDYNAMICPIVOT_SCP0025, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_MST_BOD_N_V, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@SCP0025_GET_SHIPMENT_PLAN_FIX, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","btnUnfix.Click","BtnUnfix_Click > SaveData_FixInfo_U > FindData_Main > InitSpread_2 > GetSpdTitle","GetSpdTitle","1182","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","btnUnfix.Click","BtnUnfix_Click > SaveData_FixInfo_U > FindData_Main > InitSpread_2 > GetSpdTitle","GetSpdTitle","280","biz:CommonData.CommonDataList [code=SpreadTitle]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","btnUnfix.Click","BtnUnfix_Click > SaveData_FixInfo_U > SCM_SYS_LOG_BATCH","SCM_SYS_LOG_BATCH","1156","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.btnW26.Click","BtnW26_Click > GetDayRange","GetDayRange","743","SCP.SCM0001_GET_SCP_DAY_PERIOD","MATCH","SP SCM0001_GET_SCP_DAY_PERIOD","EXEC:SCM0001_GET_SCP_DAY_PERIOD, REF:FN_MULTY_TIME, SELECT:SCM_SYS_CALENDAR_M, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.btnW52.Click","BtnW52_Click > GetDayRange","GetDayRange","743","SCP.SCM0001_GET_SCP_DAY_PERIOD","MATCH","SP SCM0001_GET_SCP_DAY_PERIOD","EXEC:SCM0001_GET_SCP_DAY_PERIOD, REF:FN_MULTY_TIME, SELECT:SCM_SYS_CALENDAR_M, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","event","this.btnWLast.Click","BtnWLast_Click > GetDayRange","GetDayRange","743","SCP.SCM0001_GET_SCP_DAY_PERIOD","MATCH","SP SCM0001_GET_SCP_DAY_PERIOD","EXEC:SCM0001_GET_SCP_DAY_PERIOD, REF:FN_MULTY_TIME, SELECT:SCM_SYS_CALENDAR_M, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","button","FindButton","FindButton > FindData_Main","FindData_Main","541","SCP.SCP0025_GET_SHIPMENT_PLAN_FIX","MATCH","SP SCP0025_GET_SHIPMENT_PLAN_FIX","EXEC:SCP0025_GET_SHIPMENT_PLAN_FIX, CREATE:#TBLDYNAMICPIVOT_SCP0025, REF:FN_GET_DIVISION_DIV, INSERT:#TBLDYNAMICPIVOT_SCP0025, SELECT:SCP_ANL_SHIPMENT_PLAN_FIX, SELECT:SCP_MST_BOD_N_V, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@SCP0025_GET_SHIPMENT_PLAN_FIX, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","button","FindButton","FindButton > FindData_Main > InitSpread_2 > GetSpdTitle","GetSpdTitle","1182","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","MATCH","SP SCP0009_GET_SHEET_CALENDAR_3SPAN","EXEC:SCP0009_GET_SHEET_CALENDAR_3SPAN, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","button","FindButton","FindButton > FindData_Main > InitSpread_2 > GetSpdTitle","GetSpdTitle","280","biz:CommonData.CommonDataList [code=SpreadTitle]","BIZ_MATCH","",""
+```
+
+### FILE events.csv (11 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","300","this.chkSum","CheckedChanged","chkSum_CheckedChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix",".ctor","162","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","423","this.cboDivision","SelectedIndexChanged","CboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","424","this.btnItem_Id","Click","BtnItem_Id_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","425","this.cboBucketType","SelectedIndexChanged","cboBucketType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","427","this.spdMain","TopChange","SpdMain_TopChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","428","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","430","btnUnfix","Click","BtnUnfix_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","431","this.btnW26","Click","BtnW26_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","432","this.btnW52","Click","BtnW52_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitEvent","433","this.btnWLast","Click","BtnWLast_Click","+="
+```
+
+### FILE controls.csv (32 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","usrButton1","GSCM.Windows.Forms.Controls.UsrButton","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","btnWLast","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","btnW52","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","btnW26","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","chkSum","GSCM.Windows.Forms.Controls.UsrCheckBox","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","btnItem_Id","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","txtItem_Id","GSCM.Windows.Forms.Controls.UsrMultiLineEditor","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","cboBizType","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","cboBucketType","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","clbElecType","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","btnUnfix","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","lblCombo","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","lblCombo1","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","lblBucket","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","lblItemId","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem5","DevExpress.XtraLayout.LayoutControlItem","","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem7","DevExpress.XtraLayout.LayoutControlItem","","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","spdMain","FarPoint.Win.Spread.FpSpread","this","62"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","dCalendar","GSCM.Windows.Forms.Controls.UsrDateRangePicker3","usrLayoutControl2","63"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","layoutControlItem8","DevExpress.XtraLayout.LayoutControlItem","","64"
+```
+
+### FILE props.csv (81 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","118","usrButton1","Size","new System.Drawing.Size(75, 23)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","127","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","130","usrConditionPanel1","Size","new System.Drawing.Size(1129, 75)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","132","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","149","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","154","usrLayoutControl2","Size","new System.Drawing.Size(1129, 75)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","156","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","187","btnWLast","Size","new System.Drawing.Size(56, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","190","btnWLast","Text","""W"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","223","btnW52","Size","new System.Drawing.Size(56, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","226","btnW52","Text","""W52"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","259","btnW26","Size","new System.Drawing.Size(56, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","262","btnW26","Text","""W26"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","295","chkSum","Size","new System.Drawing.Size(150, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","298","chkSum","Text","""Sum"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","331","btnItem_Id","Size","new System.Drawing.Size(39, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","367","txtItem_Id","Size","new System.Drawing.Size(109, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","401","cboBizType","Size","new System.Drawing.Size(114, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","435","cboDivision","Size","new System.Drawing.Size(162, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","471","cboBucketType","Size","new System.Drawing.Size(172, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","507","clbElecType","Size","new System.Drawing.Size(107, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","543","btnUnfix","Size","new System.Drawing.Size(98, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","546","btnUnfix","Text","""Unfix"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","571","layoutControlGroup2","Size","new System.Drawing.Size(1129, 75)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","579","emptySpaceItem1","Size","new System.Drawing.Size(28, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","587","emptySpaceItem3","Size","new System.Drawing.Size(478, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","593","lblCombo","Control","this.cboBizType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","597","lblCombo","Size","new System.Drawing.Size(221, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","598","lblCombo","Text","""Operation Group*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","605","lblCombo1","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","609","lblCombo1","Size","new System.Drawing.Size(217, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","610","lblCombo1","Text","""Division*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","617","lblBucket","Control","this.cboBucketType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","622","lblBucket","Size","new System.Drawing.Size(217, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","623","lblBucket","Text","""Bucket"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","630","lblItemId","Control","this.txtItem_Id"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","634","lblItemId","Size","new System.Drawing.Size(150, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","635","lblItemId","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","642","layoutControlItem4","Control","this.btnItem_Id"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","647","layoutControlItem4","Size","new System.Drawing.Size(43, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","654","layoutControlItem9","Control","this.chkSum"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","657","layoutControlItem9","Size","new System.Drawing.Size(154, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","665","layoutControlItem3","Control","this.clbElecType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","669","layoutControlItem3","Size","new System.Drawing.Size(168, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","670","layoutControlItem3","Text","""Electrode"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","677","layoutControlItem1","Control","this.btnUnfix"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","683","layoutControlItem1","Size","new System.Drawing.Size(102, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","685","layoutControlItem1","Text","""layoutControlItem9"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","691","layoutControlItem2","Control","this.btnW26"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","696","layoutControlItem2","Size","new System.Drawing.Size(60, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","703","layoutControlItem5","Control","this.btnW52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","708","layoutControlItem5","Size","new System.Drawing.Size(60, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","715","layoutControlItem7","Control","this.btnWLast"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","720","layoutControlItem7","Size","new System.Drawing.Size(60, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","768","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","773","spdMain","Size","new System.Drawing.Size(1129, 574)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","815","dCalendar","Size","new System.Drawing.Size(210, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","828","layoutControlItem8","Control","this.dCalendar"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","833","layoutControlItem8","Size","new System.Drawing.Size(260, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","835","layoutControlItem8","Text","""Period*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","849","this","Text","""Shipment Plan Fix"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitControls","205","clbElecType","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitControls","209","clbElecType","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitControls","221","btnWLast","Text","""W"" + dailyPlanPeriod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","264","spdInfo.ActiveSheet.Columns[siMain.GetColumnIndex(""ELECTRODE_TYPE"")]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","265","spdInfo.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_TO_DIVISION_ID"")]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","266","spdInfo.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_FROM_DIVISION_ID"")]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","270","spdInfo.ActiveSheet.Columns[siMain.GetColumnIndex(""ELECTRODE_TYPE"")]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","271","spdInfo.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_TO_DIVISION_ID"")]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","272","spdInfo.ActiveSheet.Columns[siMain.GetColumnIndex(""ORIGIN_FROM_DIVISION_ID"")]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","CboDivision_SelectedIndexChanged","443","btnWLast","Text","""W"" + dailyPlanPeriod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetOperationGroupByDivision","881","clbElecType","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetOperationGroupByDivision","885","clbElecType","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1206","siObj.ActiveSheet.Columns[iCol]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1210","siObj.ActiveSheet.Columns[iCol]","Visible","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1215","siObj.ActiveSheet.Columns[iCol]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1218","siObj.ActiveSheet.Columns[iCol]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1222","siObj.ActiveSheet.Columns[iCol]","Visible","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1227","siObj.ActiveSheet.Columns[iCol]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1230","siObj.ActiveSheet.Columns[iCol]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","BtnItem_Id_Click","1263","txtItem_Id","Text","sItemId"
+```
+
+### FILE grid_effective.csv (20 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Shipment Plan Fix","META+코드연결","biz_type","BIZ_TYPE","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Shipment Plan Fix","META+코드연결","biz_type_name","Operation Group","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","BOD_ID","BOD_ID","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Shipment Plan Fix","META+코드연결","division_id","Division","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","division_name","Division","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Shipment Plan Fix","META+코드연결","ELECTRODE_TYPE","Electrode Type","META","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시"
+"Shipment Plan Fix","META+코드연결","from_site","FROM_SITE","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Shipment Plan Fix","META+코드연결","from_site_description","From Site","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","incoterms","Incoterms","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","item_id","Model","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","lt_total","L/T(Day)","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","measure","Measure","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","nick_name","Nick Name","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","ORIGIN_FROM_DIVISION_ID","Origin From Div","META","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시"
+"Shipment Plan Fix","META+코드연결","ORIGIN_TO_DIVISION_ID","Origin To Div","META","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →숨김","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시","기본 →표시"
+"Shipment Plan Fix","META+코드연결","project_code","Project Code","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","to_site","To Site","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Shipment Plan Fix","META+코드연결","to_site_description","To Site","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+"Shipment Plan Fix","META+코드연결","to_yyyymmdd","to_yyyymmdd","META","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가","숨김 코드추가"
+"Shipment Plan Fix","META+코드연결","transport_mode","Trans Mode","META","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가","기본 코드추가"
+```
+
+### FILE grid_code.csv (75 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","CreateSpread","234","Shipment Plan Fix","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Shipment Plan Fix ¦ Shipment Plan Fix ¦ 3 ¦ 1 ¦ 35","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 3 ¦ 1 ¦ 35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","CreateSpread","235","Shipment Plan Fix","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","CreateSpread","236","Shipment Plan Fix","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","246","","SHEET","InitSheet","EXPR","","","","{?siMain.SheetName}","","","siMain.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","252","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ 3","siObj,iColumnHeaderRowCount","","siMain ¦ 3"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","255","","LOCAL_METHOD","local:InitSpreadDateColumn","EXPR","","","","{p:spdInfo} ¦ {?spdInfo.nIdxData}","","","spdInfo ¦ spdInfo.nIdxData"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","257","","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{p:spdInfo}","","","spdInfo"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","264","","OVERRIDE","set:Visible","EXPR","","","ELECTRODE_TYPE","{?false}","Visible","if(!division.Substring(0, 2).Equals(""EE""))","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","265","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_TO_DIVISION_ID","{?false}","Visible","if(!division.Substring(0, 2).Equals(""EE""))","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","266","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_FROM_DIVISION_ID","{?false}","Visible","if(!division.Substring(0, 2).Equals(""EE""))","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","270","","OVERRIDE","set:Visible","EXPR","","","ELECTRODE_TYPE","{?true}","Visible","else!(!division.Substring(0, 2).Equals(""EE""))","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","271","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_TO_DIVISION_ID","{?true}","Visible","else!(!division.Substring(0, 2).Equals(""EE""))","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread_2","272","","OVERRIDE","set:Visible","EXPR","","","ORIGIN_FROM_DIVISION_ID","{?true}","Visible","else!(!division.Substring(0, 2).Equals(""EE""))","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","289","Shipment Plan Fix","SHEET","InitSheet","HARDCODED","","","","Shipment Plan Fix","","if(spdInfo.SheetName == ""Shipment Plan Fix"")","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","292","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Division","division_id","","Division ¦ division_id ¦ {?FPMerge.Restricted} ¦ 40 ¦ {?true} ¦ {?FPHAlign.Center} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.DIVISION_ID ¦ DefMain.DIVISION_ID ¦ FPMerge.Restricted ¦ 40 ¦ true ¦ FPHAlign.Center ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","293","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Operation Group","biz_type_name","","Operation Group ¦ biz_type_name ¦ {?FPMerge.Restricted} ¦ 80 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.BIZ_TYPE_NAME ¦ DefMain.BIZ_TYPE_NAME ¦ FPMerge.Restricted ¦ 80 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","294","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Model","item_id","","Model ¦ item_id ¦ {?FPMerge.Restricted} ¦ 95 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.ITEM_ID ¦ DefMain.ITEM_ID ¦ FPMerge.Restricted ¦ 95 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","295","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Nick Name","nick_name","","Nick Name ¦ nick_name ¦ {?FPMerge.Restricted} ¦ 65 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.NICK_NAME ¦ DefMain.NICK_NAME ¦ FPMerge.Restricted ¦ 65 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","296","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","To Site","to_site_description","","To Site ¦ to_site_description ¦ {?FPMerge.Restricted} ¦ 65 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.TO_SITE_DESCRIPTION ¦ DefMain.TO_SITE_DESCRIPTION ¦ FPMerge.Restricted ¦ 65 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","298","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","From Site","from_site_description","","From Site ¦ from_site_description ¦ {?FPMerge.Restricted} ¦ 70 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.FROM_SITE_DESCRIPTION ¦ DefMain.FROM_SITE_DESCRIPTION ¦ FPMerge.Restricted ¦ 70 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","299","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Incoterms","incoterms","","Incoterms ¦ incoterms ¦ {?FPMerge.Restricted} ¦ 45 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.INCOTERMS ¦ DefMain.INCOTERMS ¦ FPMerge.Restricted ¦ 45 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","300","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Project Code","project_code","","Project Code ¦ project_code ¦ {?FPMerge.Restricted} ¦ 85 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.PROJECT_CODE ¦ DefMain.PROJECT_CODE ¦ FPMerge.Restricted ¦ 85 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","301","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Trans Mode","transport_mode","","Trans Mode ¦ transport_mode ¦ {?FPMerge.Restricted} ¦ 40 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.TRANSPORT_MODE ¦ DefMain.TRANSPORT_MODE ¦ FPMerge.Restricted ¦ 40 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","302","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","L/T(Day)","lt_total","","L/T(Day) ¦ lt_total ¦ {?FPMerge.Restricted} ¦ 45 ¦ {?true} ¦ {?FPHAlign.Right} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.LT_DAY ¦ DefMain.LT_DAY ¦ FPMerge.Restricted ¦ 45 ¦ true ¦ FPHAlign.Right ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","304","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Measure","measure","","Measure ¦ measure ¦ {?FPMerge.Restricted} ¦ 80 ¦ {?true} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.MEASURE ¦ DefMain.MEASURE ¦ FPMerge.Restricted ¦ 80 ¦ true ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","305","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","Division","division_name","","Division ¦ division_name ¦ {?FPMerge.Restricted} ¦ 80 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.DIVISION_NAME ¦ DefMain.DIVISION_NAME ¦ FPMerge.Restricted ¦ 80 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","306","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","BIZ_TYPE","biz_type","","BIZ_TYPE ¦ biz_type ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?false} ¦ {?FPHAlign.Right} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.BIZ_TYPE ¦ DefMain.BIZ_TYPE ¦ FPMerge.Restricted ¦ 110 ¦ false ¦ FPHAlign.Right ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","307","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","To Site","to_site","","To Site ¦ to_site ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.TO_SITE ¦ DefMain.TO_SITE ¦ FPMerge.Restricted ¦ 110 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","308","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","FROM_SITE","from_site","","FROM_SITE ¦ from_site ¦ {?FPMerge.Restricted} ¦ 110 ¦ {?false} ¦ {?FPHAlign.Left} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.FROM_SITE ¦ DefMain.FROM_SITE ¦ FPMerge.Restricted ¦ 110 ¦ false ¦ FPHAlign.Left ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","310","Shipment Plan Fix","COLUMN","AddTextColumn","HARDCODED","to_yyyymmdd","to_yyyymmdd","","to_yyyymmdd ¦ to_yyyymmdd ¦ {?FPMerge.Restricted} ¦ 140 ¦ {?false} ¦ {?FPHAlign.Center} ¦ {?FPVAlign.Center}","sHeaderText,sFieldName,merge,fWidth,bVisible,fph,fpv","if(spdInfo.SheetName == ""Shipment Plan Fix"")","DefMainLabel.TO_YYYYMMDD ¦ DefMain.TO_YYYYMMDD ¦ FPMerge.Restricted ¦ 140 ¦ false ¦ FPHAlign.Center ¦ FPVAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","313","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","division_id","0 ¦ {?siMain.GetColumnIndex(DefMain.DIVISION_ID)} ¦ 3 ¦ 1 ¦ 20 ¦ Division ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.DIVISION_ID) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.DIVISION_ID ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","314","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","biz_type_name","0 ¦ {?siMain.GetColumnIndex(DefMain.BIZ_TYPE_NAME)} ¦ 3 ¦ 1 ¦ 20 ¦ Operation Group ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.BIZ_TYPE_NAME) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.BIZ_TYPE_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","315","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","item_id","0 ¦ {?siMain.GetColumnIndex(DefMain.ITEM_ID)} ¦ 3 ¦ 1 ¦ 20 ¦ Model ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.ITEM_ID) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.ITEM_ID ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","316","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","nick_name","0 ¦ {?siMain.GetColumnIndex(DefMain.NICK_NAME)} ¦ 3 ¦ 1 ¦ 20 ¦ Nick Name ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.NICK_NAME) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.NICK_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","317","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","to_site_description","0 ¦ {?siMain.GetColumnIndex(DefMain.TO_SITE_DESCRIPTION)} ¦ 3 ¦ 1 ¦ 20 ¦ To Site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.TO_SITE_DESCRIPTION) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.TO_SITE_DESCRIPTION ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","319","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","from_site_description","0 ¦ {?siMain.GetColumnIndex(DefMain.FROM_SITE_DESCRIPTION)} ¦ 3 ¦ 1 ¦ 20 ¦ From Site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.FROM_SITE_DESCRIPTION) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.FROM_SITE_DESCRIPTION ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","320","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","incoterms","0 ¦ {?siMain.GetColumnIndex(DefMain.INCOTERMS)} ¦ 3 ¦ 1 ¦ 20 ¦ Incoterms ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.INCOTERMS) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.INCOTERMS ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","321","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","project_code","0 ¦ {?siMain.GetColumnIndex(DefMain.PROJECT_CODE)} ¦ 3 ¦ 1 ¦ 20 ¦ Project Code ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.PROJECT_CODE) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.PROJECT_CODE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","322","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","transport_mode","0 ¦ {?siMain.GetColumnIndex(DefMain.TRANSPORT_MODE)} ¦ 3 ¦ 1 ¦ 20 ¦ Trans Mode ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.TRANSPORT_MODE) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.TRANSPORT_MODE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","323","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","lt_total","0 ¦ {?siMain.GetColumnIndex(DefMain.LT_DAY)} ¦ 3 ¦ 1 ¦ 20 ¦ L/T(Day) ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.LT_DAY) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.LT_DAY ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","325","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","measure","0 ¦ {?siMain.GetColumnIndex(DefMain.MEASURE)} ¦ 3 ¦ 1 ¦ 20 ¦ Measure ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.MEASURE) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.MEASURE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","326","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","division_name","0 ¦ {?siMain.GetColumnIndex(DefMain.DIVISION_NAME)} ¦ 3 ¦ 1 ¦ 20 ¦ Division ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.DIVISION_NAME) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.DIVISION_NAME ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","327","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","biz_type","0 ¦ {?siMain.GetColumnIndex(DefMain.BIZ_TYPE)} ¦ 3 ¦ 1 ¦ 20 ¦ BIZ_TYPE ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.BIZ_TYPE) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.BIZ_TYPE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","328","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","to_site","0 ¦ {?siMain.GetColumnIndex(DefMain.TO_SITE)} ¦ 3 ¦ 1 ¦ 20 ¦ To Site ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.TO_SITE) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.TO_SITE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","329","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","from_site","0 ¦ {?siMain.GetColumnIndex(DefMain.FROM_SITE)} ¦ 3 ¦ 1 ¦ 20 ¦ FROM_SITE ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.FROM_SITE) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.FROM_SITE ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","331","Shipment Plan Fix","OTHER","ColumnHeaderSpan","EXPR","","","to_yyyymmdd","0 ¦ {?siMain.GetColumnIndex(DefMain.TO_YYYYMMDD)} ¦ 3 ¦ 1 ¦ 20 ¦ to_yyyymmdd ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","if(spdInfo.SheetName == ""Shipment Plan Fix"")","0 ¦ siMain.GetColumnIndex(DefMain.TO_YYYYMMDD) ¦ 3 ¦ 1 ¦ 20 ¦ DefMainLabel.TO_YYYYMMDD ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","337","Shipment Plan Fix","LOCAL_METHOD","local:InitSpreadDateColumn","EXPR","","","","{p:spdInfo} ¦ {?spdInfo.GetColumnIndex(DefMain.TO_YYYYMMDD)}1","","if(spdInfo.SheetName == ""Shipment Plan Fix"")","spdInfo ¦ nIdxDataMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpread","338","Shipment Plan Fix","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)}","","if(spdInfo.SheetName == ""Shipment Plan Fix"")","siMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","374","","COLUMN","AddTextColumn","DB_DRIVEN","{?dr[DefMain.COLUMN_LABEL_NAME]}","{?dr[DefMain.COLUMN_NAME]}","","{?dr[DefMain.COLUMN_LABEL_NAME]} ¦ {?dr[DefMain.COLUMN_NAME]} ¦ {?FPMerge.None} ¦ 0 ¦ {?false}","sHeaderText,sFieldName,merge,fWidth,bVisible","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(sColumnName.IndexOf(""B_"") > 0)","sColumnLabelname ¦ sColumnName ¦ FPMerge.None ¦ 0 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","378","","COLUMN","AddNumColumn","DB_DRIVEN","{?dr[DefMain.COLUMN_LABEL_NAME]}","{?dr[DefMain.COLUMN_NAME]}","","{?dr[DefMain.COLUMN_LABEL_NAME]} ¦ {?dr[DefMain.COLUMN_NAME]} ¦ {?FPMerge.None} ¦ 70 ¦ {?true}","sHeaderText,sFieldName,merge,fWidth,bVisible","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(sColumnName.IndexOf(""B_"") > 0)","sColumnLabelname ¦ sColumnName ¦ FPMerge.None ¦ 70 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","382","","OVERRIDE","set:ForeColor","EXPR","","","","{?sDayCode == ""SAT""? Color.Blue : Color.Red}","ForeColor","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(sColumnName.IndexOf(""B_"") > 0) ⟫ if(sDayCode == ""SAT""|| sDayCode == ""SUN"")","sDayCode == DefMainLabel.Saturday ? Color.Blue : Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","388","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","0 ¦ {p:nIdxData} || {?iLargeStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefMain.LARGE_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(sLargeSpanName != sLargeLabelName)","0 ¦ iLargeStartCol ¦ 1 ¦ iLargeSpanCnt ¦ 20 ¦ sLargeSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","389","","OTHER","ColumnHeaderSpan","EXPR","","","","1 ¦ {p:nIdxData} || {?iLargeStartCol}0 ¦ 2 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(sLargeSpanName != sLargeLabelName)","1 ¦ iLargeStartCol ¦ 2 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","394","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:nIdxData} || {?iSmallStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefMain.SMALL_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(sLargeSpanName != sLargeLabelName)","1 ¦ iSmallStartCol ¦ 1 ¦ iSmallSpanCnt ¦ 20 ¦ sSmallSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","395","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:nIdxData} || {?iSmallStartCol}0 ¦ 1 ¦ 1 ¦ 30 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ if(sLargeSpanName != sLargeLabelName)","2 ¦ iSmallStartCol ¦ 1 ¦ 1 ¦ 30 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","402","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:nIdxData} || {?iSmallStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefMain.SMALL_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(sLargeSpanName != sLargeLabelName) ⟫ if(sSmallSpanName != sSmallLabelName)","1 ¦ iSmallStartCol ¦ 1 ¦ iSmallSpanCnt ¦ 20 ¦ sSmallSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","403","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:nIdxData} || {?iSmallStartCol}0 ¦ 1 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","foreach(dr in dsSpdTitle.Tables[0].Rows) ⟫ else!(sLargeSpanName != sLargeLabelName) ⟫ if(sSmallSpanName != sSmallLabelName)","2 ¦ iSmallStartCol ¦ 1 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","413","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","1 ¦ {p:nIdxData} || {?iSmallStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefMain.SMALL_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","1 ¦ iSmallStartCol ¦ 1 ¦ iSmallSpanCnt ¦ 20 ¦ sSmallSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","414","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {p:nIdxData} || {?iSmallStartCol}0 ¦ 1 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","2 ¦ iSmallStartCol ¦ 1 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","415","","OTHER","ColumnHeaderSpan","DB_DRIVEN","","","","0 ¦ {p:nIdxData} || {?iLargeStartCol}0 ¦ 1 ¦ 0 ¦ 20 ¦ {?dsSpdTitle.Tables[0].Rows[0][2]} || {?dr[DefMain.LARGE_CLASS_LABEL_NAME]} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","0 ¦ iLargeStartCol ¦ 1 ¦ iLargeSpanCnt ¦ 20 ¦ sLargeSpanName ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","InitSpreadDateColumn","416","","OTHER","ColumnHeaderSpan","EXPR","","","","1 ¦ {p:nIdxData} || {?iLargeStartCol}0 ¦ 2 ¦ 1 ¦ 20 ¦ SUM ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","","1 ¦ iLargeStartCol ¦ 2 ¦ 1 ¦ 20 ¦ ""SUM"" ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","FindData_Main","568","","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)}","","if(tran.Tables[0].Rows.Count > 0)","siMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","cboBucketType_SelectedIndexChanged","1192","","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)}","","if(siMain != null)","siMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","chkSum_CheckedChanged","1197","","LOCAL_METHOD","local:SetSpreadColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)}","","if(siMain != null)","siMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1206","","OVERRIDE","set:Visible","EXPR","","","","{?true}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ if(cboBucketType.ControlValues == ""DAILY"") ⟫ if(siObj.GetColumnTag(iCol).IndexOf(""D_"") == 0 || siObj.GetColumnTag(iCol).IndexOf(""W_"") == 0)","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1210","","OVERRIDE","set:Visible","EXPR","","","","{?chkSum.Checked}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ if(cboBucketType.ControlValues == ""DAILY"") ⟫ if(siObj.GetColumnTag(iCol).IndexOf(""M_"") == 0 || siObj.GetColumnTag(iCol).IndexOf(""W_"") == 0)","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1215","","OVERRIDE","set:Visible","EXPR","","","","{?false}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == ""DAILY"") ⟫ if(cboBucketType.ControlValues == ""WEEKLY"") ⟫ if(siObj.GetColumnTag(iCol).IndexOf(""D_"") == 0)","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1218","","OVERRIDE","set:Visible","EXPR","","","","{?true}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == ""DAILY"") ⟫ if(cboBucketType.ControlValues == ""WEEKLY"") ⟫ else!(siObj.GetColumnTag(iCol).IndexOf(""D_"") == 0) ⟫ if(siObj.GetColumnTag(iCol).IndexOf(""W_"") == 0)","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1222","","OVERRIDE","set:Visible","EXPR","","","","{?chkSum.Checked}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == ""DAILY"") ⟫ if(cboBucketType.ControlValues == ""WEEKLY"") ⟫ if(siObj.GetColumnTag(iCol).IndexOf(""M_"") == 0)","chkSum.Checked"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1227","","OVERRIDE","set:Visible","EXPR","","","","{?false}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == ""DAILY"") ⟫ else!(cboBucketType.ControlValues == ""WEEKLY"") ⟫ if(cboBucketType.ControlValues == ""MONTHLY"") ⟫ if(siObj.GetColumnTag(iCol).IndexOf(""D_"") == 0 || siObj.GetColumnTag(iCol).IndexOf(""W_"") == 0)","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SetSpreadColumn","1230","","OVERRIDE","set:Visible","EXPR","","","","{?true}","Visible","for(iCol <= siObj.GetMaxColumnIndex()) ⟫ else!(cboBucketType.ControlValues == ""DAILY"") ⟫ else!(cboBucketType.ControlValues == ""WEEKLY"") ⟫ if(cboBucketType.ControlValues == ""MONTHLY"") ⟫ else!(siObj.GetColumnTag(iCol).IndexOf(""D_"") == 0 || siObj.GetColumnTag(iCol).IndexOf(""W_"") == 0)","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","739","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","740","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","741","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.Designer.cs","SCP0025_ShipmentPlanFix","InitializeComponent","742","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (38 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","Set_FixReason","698","dr","FIX_REASON","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","BtnUnfix_Click","766","dtPlanExecYn.Rows[0]","PLAN_STATUS","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","Set_SumValues","813","dsBinding.Tables[0].Columns","measure","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","Set_SumValues","814","dsBinding.Tables[0].Columns","measure","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1009","dr","p_active_flag","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1010","dr","p_division_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1011","dr","p_operation_group","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1012","dr","p_item_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1013","dr","p_to_site","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1014","dr","p_from_site","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1015","dr","p_bod_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1016","dr","p_yyyymmdd","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1017","dr","p_project_code","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1018","dr","p_incoterms","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1019","dr","p_qty","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1020","dr","p_origin_from_division_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1021","dr","p_origin_to_division_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1022","dr","p_electrode_type","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1023","dr","p_created_by","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1046","dr","p_active_flag","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1047","dr","p_division_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1048","dr","p_operation_group","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1049","dr","p_item_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1050","dr","p_to_site","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1051","dr","p_from_site","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1052","dr","p_bod_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1053","dr","p_yyyymmdd","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1054","dr","p_project_code","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1055","dr","p_incoterms","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1056","dr","p_qty","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1057","dr","p_origin_from_division_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1058","dr","p_origin_to_division_id","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1059","dr","p_electrode_type","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1060","dr","p_created_by","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1102","result.Rows[0]","result_code","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1105","result.Rows[0]","result_cnt","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1110","result.Rows[0]","result_code","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","SCP0025_ShipmentPlanFix","SaveData_FixInfo_U","1112","result.Rows[0]","err_message","[]"
+```
+
+### FILE commented_calls.csv (2 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","710","fox","SCP.SCM0001_GET_SCP_PERIOD","SCP.SCM0001_GET_SCP_PERIOD","commented:MATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0025_ShipmentPlanFix\SCP0025_ShipmentPlanFix.cs","709","fox","SCP.GET_DATE_RANGE_1MONTH","SCP.GET_DATE_RANGE_1MONTH","commented:MATCH"
+```

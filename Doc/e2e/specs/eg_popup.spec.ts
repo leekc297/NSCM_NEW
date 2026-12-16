@@ -298,8 +298,8 @@ const RULE_MODAL: Map<string, { modal: string; ref: string }> = (() => {
 })();
 function checkStatic(put: ReturnType<typeof makePut>, m: PopMeasure, c: Call, k: Klass) {
   // 제목 — 문서 SCPSSP-16 · 공통 I2
-  const ttlBad = !m.title ? '제목 없음' : m.underscore.length ? `'_' 폴백 [${m.underscore.join(', ')}]` : m.codes.length ? `코드 노출 [${m.codes.join(', ')}]` : /^_/.test(m.title) ? `제목 '_' 접두 '${m.title}'` : '';
-  put('TITLE', ['EG330', 'EG339', 'EG362'], ttlBad ? 'FAIL' : 'PASS', "제목 등록 문구 · '_' 폴백/코드 노출 0", `제목 '${m.title}'${ttlBad ? ' — ' + ttlBad : ''}`, '문서 SCPSSP-16·GAP-33');
+  const ttlBad = !m.title ? '제목 없음' : m.underscore.length ? `'_' 표시 [${m.underscore.join(', ')}]` : m.codes.length ? `코드 노출 [${m.codes.join(', ')}]` : /^_/.test(m.title) ? `제목 '_' 접두 '${m.title}'` : '';
+  put('TITLE', ['EG330', 'EG339', 'EG362'], ttlBad ? 'FAIL' : 'PASS', "제목 등록 문구 · '_' 표시·코드 노출 0", `제목 '${m.title}'${ttlBad ? ' — ' + ttlBad : ''}`, '문서 SCPSSP-16·GAP-33');
   // 팝업 정체 — AS-IS 제목 ↔ TO-BE 제목(토큰)
   const asisT = (k.title || '').replace(/popup/ig, ' ');
   if (!k.in_pack || !asisT.trim()) put('IDENTITY', ['EG135'], 'NA', 'AS-IS 팝업 제목과 같은 팝업', `AS-IS 제목 facts 없음(${k.in_pack ? '디자이너 제목 빈값' : 'AS-IS 원문 없음'}) · TO-BE '${m.title}'`, '');
@@ -493,7 +493,7 @@ async function checkFilter(nscm: Nscm, net: PopNet, dlg: Locator, put: ReturnTyp
     const v2 = vals.find(x => x !== v && !x.toLowerCase().includes(v.toLowerCase()) && !v.toLowerCase().includes(x.toLowerCase()));
     if (v2) {
       const cm = await run(`${v},${v2}`);
-      if (cm && !cm.timedOut) { const a = cm.d.rows.some(r => r.some(c => c.includes(v))); const b = cm.d.rows.some(r => r.some(c => c.includes(v2))); put('FILTER_COMMA', ['EG299', 'EG432', 'EG071'], ex.n >= n0 ? '판정필요' : a && b ? 'PASS' : sp?.comma === false ? '판정필요' : 'FAIL', `콤마 '${v},${v2}' → 두 값 모두 조회`, `${cm.n}행 · '${v}' ${a} · '${v2}' ${b} · AS-IS 콤마 분해=${sp?.comma}`, sp?.comma ? basis : '문서 SSP45REQ-14'); }
+      if (cm && !cm.timedOut) { const a = cm.d.rows.some(r => r.some(c => c.includes(v))); const b = cm.d.rows.some(r => r.some(c => c.includes(v2))); put('FILTER_COMMA', ['EG299', 'EG432', 'EG071'], ex.n >= n0 ? '판정필요' : a && b ? 'PASS' : sp?.comma === false ? '판정필요' : 'FAIL', `콤마 '${v},${v2}' 입력 시 두 값 조회`, `${cm.n}행 · '${v}' ${a} · '${v2}' ${b} · AS-IS 콤마 분해=${sp?.comma}`, sp?.comma ? basis : '문서 SSP45REQ-14'); }
       else put('FILTER_COMMA', ['EG299', 'EG432', 'EG071'], 'ERROR', '콤마 다중', cm ? '시간 초과' : '입력 실패', '');
     } else put('FILTER_COMMA', ['EG299', 'EG432', 'EG071'], 'NA', '콤마 다중', `컬럼 '${R0.headers[colI]}' 서로 겹치지 않는 값 2개 없음`, '');
     // 지우고 재조회 = 전체 복원(ALL)

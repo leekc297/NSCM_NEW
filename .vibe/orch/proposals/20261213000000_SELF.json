@@ -3,7 +3,7 @@
   "at": "2026-12-13T00:00:00+09:00",
   "ms": 1797087600607,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "검증 기대값 오류 편집 전 바로잡음 expectfix 맞는 변경 되돌림",
   "title": "반영 세션이 편집 전에 틀린 검증 기대값을 근거와 함께 바로잡아 적으면, 코드가 조건을 확인하고 바로잡은 값으로 판정함",
   "evidence": "orch-verify.js:122, :147, :157 과 orch-improve.js:1130~1134. 사례 20261210135828_INC(mine 0 기대, 측정 1), 20261209030416_SELF(None 0 기대, 측정 25), 20261209092211_SELF(124 기대, 측정 123), 20261204230933_SELF(대상 3파일만으로 통과할 수 없는 기대). 20261209030416_SELF 로그는 65줄에서 어긋남을 적고 105줄에서 편집함. orch-undo.js:191~205 readOps 는 실행 기록을 줄 순서대로 읽지만 순서 값은 돌려주지 않음. 합격 판정 규칙을 바꾸므로 impact core. open_proposals.md 에서 기대값, 검증 항목, verify 로 찾은 줄에 같은 안 없음 · 진단 사다리 묶음 L3|applyfail|orch-agent.js",
@@ -96,6 +96,46 @@
       "at": "2026-12-14T23:01:04+09:00",
       "by": "VMO",
       "what": "사건 20261214_225535_R12_ALL 같은 원인"
+    },
+    {
+      "at": "2026-12-16T02:14:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T02:14:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 113개 파일 통과, 시험 323/324개 파일 통과(PASS 9601, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 02:10:54), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0214"
+    },
+    {
+      "at": "2026-12-16T02:14:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T02:21:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 113개 파일 통과, 시험 324/325개 파일 통과(PASS 9631, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-verify.js, orch-undo.js · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T02:21:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 02:14~02:19. v1 t_orch_verify_expect.js 파일 없음 → PASS 29 · FAIL 0. v2 t_orch_verify.js PASS 64 ALL PASS → PASS 64 ALL PASS. v3 t_orch_undo.js PASS 84 ALL PASS → PASS 84 ALL PASS. node --check 4파일 SYNTAX_OK. python tools/Docs/doc_style.py orch-verify.js, orch-improve.js, orch-undo.js --quie · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-undo.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T02-14-30_claude_orch.log",
+      "sec": 269,
+      "costUsd": 1.8541958000000007,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-undo.js",
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/test/t_orch_verify_expect.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:16:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T07:15:53+09:00"
     }
   ],
   "newFiles": [
@@ -196,8 +236,72 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
-  "autoTried": false
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797354853134,
+  "autoFp": "e026727a29",
+  "applyStartMs": 1797354870199,
+  "aiEndMs": 1797355138894,
+  "verifyJudge": {
+    "at": "2026-12-16T02:19:03+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 113개 파일 통과, 시험 324/325개 파일 통과(PASS 9631, FAIL 2), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self0214",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-verify.js",
+    "orch-undo.js"
+  ],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797355313736,
+  "synced": [
+    "orch-verify.js",
+    "orch-improve.js",
+    "orch-undo.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_verify_expect.js tools/VibeManager → 'PASS 29 · FAIL 0'. 반영 전 파일 없음. 가 verified true expectFixed 2건, 나 None 0 → 25 true, 다 124 → 123 true, 라 true, 마 편집 뒤 글 false, 바 quote 없음 false, 사 fail 결과와 expect 다름 둘 다 false, 아 네 사례 글 없음 false 유지, 글 없이 expect 만 적은 pass 도 false, 자 셸 변경에서 쓴 줄 못 찾음 false(셸 쓰기 줄 찾으면 true), 차 expectFix false 면 false"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_verify.js tools/VibeManager: 반영 전 PASS 64, FAIL 0, ALL PASS → 반영 뒤 PASS 64, FAIL 0, ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_undo.js: 반영 전 PASS 84, FAIL 0, ALL PASS → 반영 뒤 PASS 84, FAIL 0, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-undo.js",
+      "tools/VibeManager/orch-verify.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_verify_expect.js"
+    ],
+    "verify_result": "2026-12-16 02:14~02:19. v1 t_orch_verify_expect.js 파일 없음 → PASS 29 · FAIL 0. v2 t_orch_verify.js PASS 64 ALL PASS → PASS 64 ALL PASS. v3 t_orch_undo.js PASS 84 ALL PASS → PASS 84 ALL PASS. node --check 4파일 SYNTAX_OK. python tools/Docs/doc_style.py orch-verify.js, orch-improve.js, orch-undo.js --quiet → 'orch-verify.js | 문장 51 | 위반 0', 'orch-improve.js | 문장 351 | 위반 0', 'orch-undo.js | 문장 22 | 위반 0'(반영 전 0, 0, 0). run_all 은 VMO 게이트가 실행하므로 미실행",
+    "obsolete": null,
+    "note": "before_after (1)~(6)을 반영함. 게이트를 돌리는 안(self, gated)에만 적용하고 반영 뒤 게이트 판정 코드는 고치지 않음. R594(게이트 비교) 코드에는 손대지 않음. expectFix 기본값은 코드에서 켬(cfg().expectFix !== false)이고 harness.json 은 고치지 않음. 이미 반영된 앞선 안 목록에는 이 기능이 없음(orch-verify.js 에 expectFixes 없었음). 다른 세션 파일(e8d5ed74 목록)은 건드리지 않음. targets 에 든 기존 시험 파일은 고칠 필요가 없어 그대로 둠. 이 반영의 기대값은 before_after 변경만으로 나오므로 [기대값 확인] 글은 적지 않음."
+  },
+  "snap": "prop_20261213000000_SELF",
+  "effectiveMs": 1797372953856,
+  "effectiveAt": "2026-12-16T07:15:53+09:00"
 }

@@ -9,7 +9,7 @@
 |---|---|---|
 | features/supply/src/pages/shipment-plan-semi/components/FixReasonModal.tsx | component | 79 |
 | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiForm.tsx | component | 464 |
-| features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | component | 599 |
+| features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | component | 600 |
 | features/supply/src/pages/shipment-plan-semi/hooks/useShipmentPlanSemiValidation.ts | hook | 36 |
 | features/supply/src/pages/shipment-plan-semi/index.ts | index | 2 |
 | features/supply/src/pages/shipment-plan-semi/shipment-plan-semi.columns.ts | other | 48 |
@@ -63,10 +63,10 @@
 | g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 426 |
 | g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 427 |
 | g | formatItem | formatItemHandler | addHandler | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 484 |
-| g.hostElement | click | clickHandler | addEventListener | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 508 |
-| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 578 |
-| DataGrid | initialized | handleGridInitialized | jsx | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 592 |
-| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 593 |
+| g.hostElement | dblclick | clickHandler | addEventListener | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 509 |
+| grid | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 579 |
+| DataGrid | initialized | handleGridInitialized | jsx | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 593 |
+| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/shipment-plan-semi/components/ShipmentPlanSemiGrid.tsx | 594 |
 | ShipmentPlanSemiForm | onSearch | handleSearch | jsx | features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx | 539 |
 | ShipmentPlanSemiForm | onItemSearch | <arrow> setOpenItem | jsx | features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx | 539 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/shipment-plan-semi/ShipmentPlanSemi.tsx | 579 |

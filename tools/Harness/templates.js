@@ -208,12 +208,12 @@ function page(c) {
   const cols = g => multiSheet ? `staticColumns[${g.sheetExpr}] ?? []` : 'staticColumns';
   const ag = isAg(c);
   return `${H(c)}
-${ag ? `import type { GridApi } from 'ag-grid-community';` : `import { type FlexGrid } from '@mescius/wijmo.grid';
+${ag ? `import type { GridApi } from '${gridLib(c)}';` : `import { type FlexGrid } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';`}
 import { useEffect, useRef } from 'react';
 
 import type { HotkeyConfig, PageProps } from '@foundation/models';
-${ag ? `import { SubTitle } from '@shared/ag-grid';
+${ag ? `import { SubTitle } from '${gridShared(c)}';
 import { MainTitle } from '@shared/components';` : `import { MainTitle, SubTitle } from '@shared/components';`}
 import { ${hasSave ? 'useProcMutation, useSaveWithValidation, ' : ''}useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';${(cb.InsertButton || cb.DeleteButton) && !ag ? "\nimport { GridAction } from '@foundation/utils';" : ''}${multiGrid ? `\nimport { Panel, PanelGroup, PanelSeparator } from '@shared/panel';` : ''}
 
@@ -468,9 +468,14 @@ ${c.fields.map(field).join('\n')}
 module.exports.page = page; module.exports.form = form;
 
 // 2026-12-08 VMO 20261205194526_SELF: 생성 팩 그리드(gen.js genPack.grid ← tobe_stack.json grid) = ag-grid-enterprise 면 ag-grid 틀. 그 밖(NSCM wijmo-flexgrid) = 종전 틀 그대로
-const isAg = c => !!(c.genPack && c.genPack.grid === 'ag-grid-enterprise');
+// 2026-12-16 VMO 20261213182415_SELF: tanstack-table-v8 = 같은 화면 틀(gridRef, DataGrid, SubTitle)에 공용 @shared/tanstack-table 어댑터(TS_SHARED)를 씀. isAg = ag 형 화면 틀(ag-grid-enterprise, tanstack-table-v8)
+const isTs = c => !!(c.genPack && c.genPack.grid === 'tanstack-table-v8');
+const isAg = c => !!(c.genPack && c.genPack.grid === 'ag-grid-enterprise') || isTs(c);
+// GridApi, 셀 이벤트 형식을 가져오는 곳과 공용 DataGrid, SubTitle 을 가져오는 곳
+const gridLib = c => (isTs(c) ? '@shared/tanstack-table' : 'ag-grid-community');
+const gridShared = c => (isTs(c) ? '@shared/tanstack-table' : '@shared/ag-grid');
 // 2026-12-13 VMO 20261209042905_SELF: 이 파일에 틀이 있는 그리드. G3B(generative/g3b_tobe.js)가 이 목록 밖 그리드를 제안하지 않음. gen.js GEN_GRIDS 와 같은 값(g3b_tobe.js --selftest S8 이 대조)
-module.exports.GRIDS = ['wijmo-flexgrid', 'ag-grid-enterprise'];
+module.exports.GRIDS = ['wijmo-flexgrid', 'ag-grid-enterprise', 'tanstack-table-v8'];
 // 2026-12-13 VMO 20261208231859_SELF: 컬럼 변환, 그리드, SubTitle 연결, Enterprise 모듈 등록은 공용 @shared/ag-grid(아래 agSharedFiles) 1벌. 화면 파일은 그 DataGrid, SubTitle 만 씀
 function gridTplAg(c, g) {
   const hard = g.sheets.filter(s => /하드코딩/.test(s.rule));
@@ -480,12 +485,12 @@ function gridTplAg(c, g) {
   const Row = `ResponseData<MENU_ID, SHEETS.${g.sheets[0].key}>`;
   const clickEv = ev.filter(h => /dblClick|click/.test(h.r.tobe_pattern));
   return `${H(c, `// As-is 스프레드 ${g.name} ← 시트 ${g.sheets.map(s => `'${s.name}'`).join(' / ')}${multi ? ' (activeSheet' + g.suffix + ' 전환)' : ''}
-// 생성 팩 그리드 ag-grid-enterprise(${(c.genPack && c.genPack.src) || 'tobe_stack.json'}). 공용 그리드 = @shared/ag-grid DataGrid(컬럼 변환, Enterprise 모듈 등록 포함)`)}
-import type { ${clickEv.some(h => !/dblClick/.test(h.r.tobe_pattern)) ? 'CellClickedEvent, ' : ''}${clickEv.some(h => /dblClick/.test(h.r.tobe_pattern)) ? 'CellDoubleClickedEvent, ' : ''}GridApi } from 'ag-grid-community';
+// 생성 팩 그리드 ${c.genPack.grid}(${(c.genPack && c.genPack.src) || 'tobe_stack.json'}). 공용 그리드 = ${gridShared(c)} DataGrid(${isTs(c) ? '컬럼 변환, 행 가상화 포함' : '컬럼 변환, Enterprise 모듈 등록 포함'})`)}
+import type { ${clickEv.some(h => !/dblClick/.test(h.r.tobe_pattern)) ? 'CellClickedEvent, ' : ''}${clickEv.some(h => /dblClick/.test(h.r.tobe_pattern)) ? 'CellDoubleClickedEvent, ' : ''}GridApi } from '${gridLib(c)}';
 import type { MutableRefObject } from 'react';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
-import { DataGrid } from '@shared/ag-grid';
+import { DataGrid } from '${gridShared(c)}';
 
 import type { MENU_ID, SHEETS } from '../${c.kebab}.constants';${multi ? `\nimport { use${c.Page}Store } from '../use${c.Page}Store';` : ''}
 ${hard.map(s => `
@@ -762,6 +767,303 @@ export const SubTitle = <T,>({
 };
 // '@' 키 = gen.js 가 Doc/gen/<ID>/ 바로 아래에 씀
 const agSharedFiles = () => Object.fromEntries(Object.entries(AG_SHARED).map(([k, v]) => [`@${AG_SHARED_DIR}/${k}`, v]));
+// 공용 tanstack-table 틀(2026-12-16 VMO 20261213182415_SELF). 프로젝트에 1벌(packages/shared/src/tanstack-table). 화면마다 Doc/gen/<ID>/packages/ 아래 같은 내용으로 나옴
+//   화면 파일은 ag 형 틀과 같은 이름(GridApi, DataGrid, SubTitle, CellClickedEvent)을 이 폴더에서 가져옴. GridApi = 화면 틀이 쓰는 메서드만 가진 tanstack 손잡이
+const TS_SHARED_DIR = 'packages/shared/src/tanstack-table';
+const TS_SHARED = {
+  'index.ts': `// 공용 tanstack-table 부품. TobeGen 생성(tools/Harness/templates.js tsSharedFiles). @tanstack/react-table 8, @tanstack/react-virtual 3
+export { DataGrid } from './DataGrid';
+export { SubTitle } from './SubTitle';
+export { toColumnDefs } from './toColumnDefs';
+export type { CellClickedEvent, CellDoubleClickedEvent, GridApi, GridTransaction } from './types';
+`,
+  'types.ts': `// 화면 틀이 쓰는 그리드 손잡이와 셀 이벤트 형식(ag 형 화면 틀과 같은 이름)
+export interface GridTransaction<T> {
+  add?: T[];
+  remove?: T[];
+  addIndex?: number;
+}
+
+export interface GridApi<T> {
+  applyTransaction: (tx: GridTransaction<T>) => void;
+  getSelectedRows: () => T[];
+  getRows: () => T[];
+  exportDataAsExcel: (opts: { fileName: string }) => void;
+  toggleSorting: () => void;
+  toggleFilter: () => void;
+  getFilteredCount: () => number | undefined;
+  host: () => HTMLElement | null;
+}
+
+export interface CellClickedEvent<T> {
+  data: T | undefined;
+  colDef: { field?: string };
+}
+
+export type CellDoubleClickedEvent<T> = CellClickedEvent<T>;
+`,
+  'toColumnDefs.ts': `// 메타 컬럼(RawFlexGridColumnConfig) → tanstack ColumnDef
+import type { ColumnDef } from '@tanstack/react-table';
+
+import type { RawFlexGridColumnConfig } from '@foundation/models';
+
+export const toColumnDefs = <T,>(cols: RawFlexGridColumnConfig[]): ColumnDef<T>[] =>
+  cols
+    .filter(col => col.display !== false && col.visible !== false)
+    .map(col => ({
+      id: col.colNm,
+      accessorKey: col.colNm,
+      header: col.colLblNm ?? col.colNm,
+    }));
+`,
+  'DataGrid.module.scss': `// 공용 tanstack DataGrid. 행 가상화는 부모 높이가 있어야 그림
+.grid {
+  height: 100%;
+  min-height: 300px;
+  width: 100%;
+  overflow: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.selected {
+  font-weight: bold;
+}
+`,
+  'DataGrid.tsx': `// 공용 tanstack DataGrid. 메타 컬럼(staticColumns)으로 그림. 행 가상화(@tanstack/react-virtual), 정렬, 열 필터, 행 선택
+import {
+  type ColumnFiltersState,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getSortedRowModel,
+  type RowSelectionState,
+  type SortingState,
+  useReactTable,
+} from '@tanstack/react-table';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { type MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
+import { utils, writeFile } from 'xlsx';
+
+import type { RawFlexGridColumnConfig } from '@foundation/models';
+
+import styles from './DataGrid.module.scss';
+import { toColumnDefs } from './toColumnDefs';
+import type { CellClickedEvent, GridApi, GridTransaction } from './types';
+
+const ROW_HEIGHT = 28;
+
+interface DataGridProps<T> {
+  gridRef: MutableRefObject<GridApi<T> | undefined>;
+  data: T[];
+  staticColumns: RawFlexGridColumnConfig[];
+  onCellClicked?: (event: CellClickedEvent<T>) => void;
+  onCellDoubleClicked?: (event: CellClickedEvent<T>) => void;
+}
+
+export const DataGrid = <T extends object>({
+  gridRef,
+  data,
+  staticColumns,
+  onCellClicked,
+  onCellDoubleClicked,
+}: DataGridProps<T>) => {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [rows, setRows] = useState<T[]>(data);
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [sortOn, setSortOn] = useState(true);
+  const [filterOn, setFilterOn] = useState(false);
+  const columns = useMemo(() => toColumnDefs<T>(staticColumns), [staticColumns]);
+
+  useEffect(() => setRows(data), [data]);
+
+  const table = useReactTable<T>({
+    data: rows,
+    columns,
+    state: { sorting, columnFilters, rowSelection },
+    enableSorting: sortOn,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+  });
+  const viewRows = table.getRowModel().rows;
+  const virtualizer = useVirtualizer({
+    count: viewRows.length,
+    getScrollElement: () => hostRef.current,
+    estimateSize: () => ROW_HEIGHT,
+    overscan: 10,
+  });
+
+  // 화면 틀이 쓰는 메서드만 가진 손잡이. 렌더마다 최신 상태를 보도록 다시 채움
+  gridRef.current = {
+    applyTransaction: (tx: GridTransaction<T>) =>
+      setRows(prev => {
+        const kept = tx.remove ? prev.filter(r => !tx.remove?.includes(r)) : prev;
+        if (!tx.add?.length) return kept;
+        const at = tx.addIndex ?? kept.length;
+        return [...kept.slice(0, at), ...tx.add, ...kept.slice(at)];
+      }),
+    getSelectedRows: () => table.getSelectedRowModel().rows.map(r => r.original),
+    getRows: () => rows,
+    exportDataAsExcel: ({ fileName }) => {
+      const sheet = utils.json_to_sheet(viewRows.map(r => r.original));
+      const book = utils.book_new();
+      utils.book_append_sheet(book, sheet, 'Sheet1');
+      writeFile(book, fileName);
+    },
+    toggleSorting: () => setSortOn(v => !v),
+    toggleFilter: () => setFilterOn(v => !v),
+    getFilteredCount: () => (columnFilters.length ? viewRows.length : undefined),
+    host: () => hostRef.current,
+  };
+
+  const items = virtualizer.getVirtualItems();
+  const padTop = items.length ? items[0].start : 0;
+  const padBottom = items.length ? virtualizer.getTotalSize() - items[items.length - 1].end : 0;
+
+  return (
+    <div ref={hostRef} className={styles.grid}>
+      <table className={styles.table}>
+        <thead className={styles.head}>
+          {table.getHeaderGroups().map(hg => (
+            <tr key={hg.id}>
+              {hg.headers.map(h => (
+                <th key={h.id} onClick={h.column.getToggleSortingHandler()}>
+                  {flexRender(h.column.columnDef.header, h.getContext())}
+                  {filterOn ? (
+                    <input
+                      value={(h.column.getFilterValue() as string | undefined) ?? ''}
+                      onClick={event => event.stopPropagation()}
+                      onChange={event => h.column.setFilterValue(event.target.value)}
+                    />
+                  ) : null}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {padTop > 0 ? (
+            <tr>
+              <td colSpan={columns.length} height={padTop} />
+            </tr>
+          ) : null}
+          {items.map(v => {
+            const row = viewRows[v.index];
+            return (
+              <tr
+                key={row.id}
+                className={row.getIsSelected() ? styles.selected : undefined}
+                onClick={row.getToggleSelectedHandler()}
+              >
+                {row.getVisibleCells().map(cell => {
+                  const event = { data: row.original, colDef: { field: cell.column.id } };
+                  return (
+                    <td
+                      key={cell.id}
+                      onClick={() => onCellClicked?.(event)}
+                      onDoubleClick={() => onCellDoubleClicked?.(event)}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+          {padBottom > 0 ? (
+            <tr>
+              <td colSpan={columns.length} height={padBottom} />
+            </tr>
+          ) : null}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+`,
+  'SubTitle.tsx': `// 공용 SubTitle(@shared/components, wijmo FlexGrid 기준)을 tanstack 손잡이(GridApi)로 쓰는 어댑터
+//   Excel(F2), Sort(F3), Filter(F4) = 손잡이 메서드. 나머지 버튼, 단축키, 버튼 권한 판정 = 공용 SubTitle 그대로
+import { type ComponentProps, type RefObject, useMemo, useRef } from 'react';
+
+import type { HotkeyConfig } from '@foundation/models';
+import { SubTitle as BaseSubTitle } from '@shared/components';
+
+import type { GridApi } from './types';
+
+type BaseProps = ComponentProps<typeof BaseSubTitle>;
+type BaseGrid = NonNullable<BaseProps['grid']['current']>;
+
+interface SubTitleProps<T> extends Omit<BaseProps, 'grid' | 'gridFilter' | 'countGrid'> {
+  gridRef: RefObject<GridApi<T> | undefined>;
+}
+
+const noop = () => undefined;
+
+// 공용 SubTitle 이 grid 에서 읽는 항목만 채운 객체: 화면 표시 여부, 포커스, 편집 종료, 건수 이벤트
+const createGridFacade = <T,>(gridRef: RefObject<GridApi<T> | undefined>) =>
+  ({
+    get hostElement() {
+      return gridRef.current?.host() ?? undefined;
+    },
+    containsFocus: () => !!gridRef.current?.host()?.contains(document.activeElement),
+    activeEditor: null,
+    finishEditing: () => true,
+    collectionView: null,
+    itemsSourceChanged: { addHandler: noop, removeHandler: noop },
+  }) as Partial<Record<keyof BaseGrid, unknown>> as BaseGrid;
+
+export const SubTitle = <T,>({
+  gridRef,
+  dataCount,
+  excelFileName,
+  hotkeyConfig,
+  ...props
+}: SubTitleProps<T>) => {
+  const grid = useMemo(() => ({ current: createGridFacade(gridRef) }), [gridRef]);
+  const gridFilter = useRef<BaseProps['gridFilter']['current']>(undefined);
+
+  // 공용 SubTitle 의 기본 동작(GridAction)은 wijmo 전용이라 그리드를 다루는 키는 빠짐없이 덮음
+  const config: HotkeyConfig = {
+    sort: () => gridRef.current?.toggleSorting(),
+    filter: () => gridRef.current?.toggleFilter(),
+    excel: () => {
+      const fileName = (excelFileName ?? 'Excel File') + '.xlsx';
+      gridRef.current?.exportDataAsExcel({ fileName });
+    },
+    insert: false,
+    delete: false,
+    ...hotkeyConfig,
+  };
+
+  return (
+    <BaseSubTitle
+      {...props}
+      grid={grid}
+      gridFilter={gridFilter}
+      dataCount={gridRef.current?.getFilteredCount() ?? dataCount}
+      excelFileName={excelFileName}
+      hotkeyConfig={config}
+    />
+  );
+};
+`
+};
+const tsSharedFiles = () => Object.fromEntries(Object.entries(TS_SHARED).map(([k, v]) => [`@${TS_SHARED_DIR}/${k}`, v]));
 
 function gridTpl(c, g) {
   if (isAg(c)) return gridTplAg(c, g);
@@ -843,13 +1145,13 @@ function modalTpl(c, cls) {
   const file = ctl[0] ? ctl[0].file.split('\\').pop() : cls + '.cs';
   const ag = isAg(c);
   return `${H(c, `// As-is 팝업 ${cls} (${file}) → 화면 종속 모달. 공통 lookup(features/master/src/components *Modal)으로 대체 가능하면 매핑표 §POPUP 에 명시하고 이 파일을 삭제`)}
-${ag ? `import type { GridApi } from 'ag-grid-community';
+${ag ? `import type { GridApi } from '${gridLib(c)}';
 import { useEffect, useRef, useState } from 'react';` : `import type { FlexGrid } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { useEffect, useRef, useState } from 'react';`}
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
-${ag ? `import { DataGrid } from '@shared/ag-grid';\n` : ''}import { CustomDialog${ag ? '' : ', DataGrid'}${inputs.length ? ', SearchArea' : ''} } from '@shared/components';
+${ag ? `import { DataGrid } from '${gridShared(c)}';\n` : ''}import { CustomDialog${ag ? '' : ', DataGrid'}${inputs.length ? ', SearchArea' : ''} } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 import { Button${inputs.length ? ', FormItem, InputField' : ''} } from '@shared/lges';${inputs.length ? `\nimport { Grid } from '@shared/mui';` : ''}
 
@@ -1056,7 +1358,12 @@ ${c.scRes.missing.map(r => `   - AS-IS 컨트롤 없음: '${r.tobe_name}' (${r.t
 ${(() => { const tg = c.fields.filter(f => !f.cat && /^(Checkbox|RadioGroup)$/.test(f.r.tobe_component)); return tg.length ? `13. 조회조건 Checkbox/Radio 디자인(hook #154 v2 — 2026-10-23): 조건명 = FormItem 좌측 라벨 · Checkbox 박스만(labelText 금지)·조건마다 Grid 칸 1개 · Radio 그룹명 라벨 + <Radio labelText> 선택지 가로. 정본 supply/global-psi-report GlobalPsiReportForm checkbox()/radio() · 게이트 H03
 ${tg.map(f => `   - ${f.c.name}(${f.r.tobe_component}) 라벨 '${f.label}'${f.sc && f.sc.row ? ' — 기준표 명칭' : f.labelSrc === 'designer' ? ' — AS-IS 레이아웃 라벨' : ' — **컨트롤 이름에서 만든 라벨: 조건명/그룹명 확인 필요**(기준표 → AS-IS 레이아웃 라벨 → AS-IS 글자, 없으면 사람 확인 · 임의 작명 금지)'}${f.r.tobe_component === 'RadioGroup' ? ' · 선택지 <Radio> 채우기(AS-IS 항목 순서·문구)' : ''}`).join('\n')}
 ` : ''; })()}
-${isAg(c) ? `## 공용 ag-grid (프로젝트에 1회)
+${isTs(c) ? `## 공용 tanstack-table (프로젝트에 1회)
+- \`Doc/gen/${c.ID}/${TS_SHARED_DIR}/\` ${Object.keys(TS_SHARED).length}개 파일을 FE 루트 \`${TS_SHARED_DIR}/\` 로 복사. gen.js --apply 는 페이지 폴더만 복사함. 이미 있으면 복사하지 않음
+- 의존 패키지: @tanstack/react-table 8, @tanstack/react-virtual 3, xlsx(Excel 내보내기)
+- 무료(MIT). 라이선스 키 없음
+
+` : isAg(c) ? `## 공용 ag-grid (프로젝트에 1회)
 - \`Doc/gen/${c.ID}/${AG_SHARED_DIR}/\` ${Object.keys(AG_SHARED).length}개 파일을 FE 루트 \`${AG_SHARED_DIR}/\` 로 복사. gen.js --apply 는 페이지 폴더만 복사함. 이미 있으면 복사하지 않음
 - 의존 패키지: ag-grid-community, ag-grid-enterprise, ag-grid-react 33 이상(같은 버전)
 - 라이선스 키: 환경 변수 VITE_AG_GRID_LICENSE_KEY. Enterprise 모듈 등록은 registerAgGrid() 가 DataGrid 를 불러올 때 1회 실행
@@ -1118,7 +1425,7 @@ function render(c) {
   f['index.ts'] = index(c);
   f[`components/${c.Page}Form.tsx`] = form(c);
   for (const g of c.gridPlan) { f[`components/${c.Page}Grid${g.suffix}.tsx`] = gridTpl(c, g); }
-  if (isAg(c)) Object.assign(f, agSharedFiles());
+  if (isTs(c)) Object.assign(f, tsSharedFiles()); else if (isAg(c)) Object.assign(f, agSharedFiles());
   for (const cls of c.popupClasses || []) { f[`components/modals/${modalName(cls, c.ID)}.tsx`] = modalTpl(c, cls); f[`components/modals/${modalName(cls, c.ID)}.module.scss`] = `// ${modalName(cls, c.ID)} — 인라인 style 금지(룰 03) → SCSS Module\n.actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 8px;\n}\n${isAg(c) ? '.grid {\n  height: 400px;\n  width: 100%;\n}\n' : ''}`; }
   f['__asis-mapping__.md'] = mapping(c);
   const t = tests(c); if (t) f[`__tests__/${c.Page}.asis.spec.ts`] = t;

@@ -196,7 +196,5 @@
   "repairOf": "20261212213649_SELF",
   "repairRoot": "20261212213649_SELF",
   "repairDepth": 1,
-  "autoWaitMs": 1797258897487,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": ""
 }

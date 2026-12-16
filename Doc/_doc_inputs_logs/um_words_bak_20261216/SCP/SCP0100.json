@@ -1,0 +1,92 @@
+{
+ "id": "SCP0100",
+ "uiName": "Global PSI New",
+ "menuPath": "SCP> Supply Plan> Global PSI New",
+ "captures": [
+  "captures/SCP0100.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0100/",
+  "Doc/asisfacts/screens/SCP0100/",
+  "Doc/gen/SCP0100/"
+ ],
+ "buttons": [
+  "calendar:SEARCH",
+  "planDate:SEARCH",
+  "report:COLUMN_SETUP",
+  "report:EXCEL",
+  "report:MEASURE_SELECT",
+  "report:SEARCH",
+  "searchLevel:SEARCH",
+  "searchLevelDetail:SEARCH",
+  "site:SEARCH"
+ ],
+ "definition": "Plan Date 기준 Global PSI 계획 수량을 Cell Group, Product Level, Measure 별로 월 또는 주 단위로 조회하는 리포트 화면",
+ "pages": [
+  {
+   "title": "Global PSI New",
+   "keyPoint": "Period 시작일이 Plan Date 보다 뒤이면 \"[조회 시작일] Plan Date 이전으로 설정해야 합니다.\" 메시지가 뜨고 시작일이 Plan Date 로 바뀜. Search Level, Bucket 을 바꾸면 바로 다시 조회됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.66,
+     "y": 0.283
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.31
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 을 복수 선택함. ALL 이면 권한 Division 전체임",
+      "Cell Group: 직접 입력. 쉼표로 구분해 값 2개 이상 입력 가능",
+      "PJT, Model / Nick Name: 직접 입력하거나 돋보기 버튼으로 Project 찾기, Model 찾기 팝업을 열어 고름",
+      "From Site, To Site: 복수 선택. Div 에 맞는 Site 가 콤보에 나옴",
+      "Search Mode: Search Level 이면 집계 그리드, Detail 이면 Site, Model 단위 상세 그리드로 조회함",
+      "Search Level: 집계 기준을 고름. Search Mode 가 Detail 이면 입력 불가",
+      "Period: 필수. 화면을 열면 Plan Date 월 1일부터 계획 종료일까지 채워짐",
+      "Bucket: Monthly 또는 Weekly. 그리드 기간 컬럼이 월 또는 주 단위로 바뀜",
+      "Plan Date: 필수. 주차와 같이 표시됨(예: 2026-11-16 (W47))",
+      "Plan Type: Div, Plan Date 에 있는 Plan Type 만 콤보에 나옴",
+      "Search(F5) 옆 펼침 버튼: Scale(QTY/1, QTY/1,000, QTY/1,000,000, QTY/100,000,000), Cell Qty, A/S 조건이 보임. Scale 은 다시 조회하지 않고 그리드 수량을 나눠 보여 줌"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Setting 아이콘: 그리드에 보일 컬럼과 순서를 사용자별로 저장함. 저장 실패 때 \"저장 중 오류가 발생했습니다.\" 메시지가 뜸",
+      "Measure 아이콘: 그리드에 보일 Measure 를 사용자별로 골라 저장함",
+      "Insert, Delete, Save 버튼 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "그리드",
+     "lines": [
+      "Search Level 그리드: Div, Plan Type, Cell Group, Product Level1~3, Operation Group, Measure Group, Measure Name 과 기간 수량 컬럼이 나옴. Search Level 값에 따라 Product Level 컬럼이 보이거나 숨겨짐",
+      "Detail 그리드: Div, Plan Type, Cell Group, Operation, Measure Group, Product Level1~3, Measure Name, From Site, To Site, INCOTERMS, Model, Trans Mode or Line or Project, Cell Qty 와 기간 수량 컬럼이 나옴",
+      "기간 컬럼: 헤더가 월, 주, Qty 3단으로 나옴. Plan Date 가 속한 월 헤더는 빨간 글자로 표시됨",
+      "Measure Name 별로 행 배경색이 다름. 모든 칸 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plan Date 계획 결과를 Measure(수요, 공급, 재고 등 행 항목) 별 기간 수량으로 보여 주는 조회 전용 리포트임. 저장 기능 없음",
+  "위쪽 조회 조건, 아래 그리드 1개로 구성됨. Search Mode 에 따라 그리드가 Search Level 집계 그리드 또는 Detail 그리드로 바뀜",
+  "Div, Period, Plan Date 확인 → Search Mode, Search Level 선택 → Search 순서로 조회함. Model, PJT 는 찾기 팝업에서 고를 수 있음"
+ ]
+}

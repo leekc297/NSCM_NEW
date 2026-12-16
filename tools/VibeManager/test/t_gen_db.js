@@ -49,7 +49,7 @@ ok(!design.S.tables.some(t => t.kind === 'hist') && design.M.tables.some(t => t.
 ok(ents(design.S).every(t => ['REG_ID', 'REG_DT', 'UPD_ID', 'UPD_DT'].every(k => t.cols.some(c => c.id === k))), '③ S 업무 표 등록·수정 칸 4개');
 // ④ 다국어, 번호 규칙, 파티션
 ok(!design.S.tables.some(t => t.kind === 'lang') && design.L.tables.some(t => t.name === 'ITEM_LANG') && design.L.tables.some(t => t.name === 'SYS_NUM_RULE'), '④ L = ITEM_LANG 다국어 표, SYS_NUM_RULE 번호 규칙');
-ok(!design.S.tables.some(t => t.name === 'SYS_CODE') && design.M.tables.some(t => t.name === 'SYS_CODE'), '④ 공통 코드 표 = M 부터');
+ok(design.S.tables.some(t => t.name === 'SYS_CODE' && !t.fks.length) && !design.S.tables.some(t => t.name === 'SYS_CODE_GRP') && design.M.tables.some(t => t.name === 'SYS_CODE' && t.fks.some(f => f.refTable === 'SYS_CODE_GRP')), '④ 공통 코드 표 SYS_CODE = S 부터, 코드 그룹 표와 FK = M 부터');
 ok(!ents(design.L).some(t => t.partition) && ents(design.E).some(t => t.partition), '④ 파티션 = E 만');
 // ⑤ 게이트
 for (const g of ['S', 'M', 'L', 'E']) {
@@ -192,6 +192,42 @@ for (const g of ['S', 'M', 'L', 'E']) {
 }
 ok(!auMiss.tables.length, `⑫ audit gen 표 목록 = g4_db 생성 표(S, M, L, E) 불일치 ${auMiss.tables.length}건`, auMiss.tables.join(' / '));
 ok(!auMiss.cols.length, `⑫ audit gen 칸 목록 = g4_db 등록·수정, 서명, 이력 칸 불일치 ${auMiss.cols.length}건`, auMiss.cols.join(' / '));
+
+// ⑫-2 조직 키, 번호, 다국어·통화 이름 대조(개선안 20261213141900_SELF): scale_profiles.json gen 블록 = g4_db.js 생성 이름
+//   이름만 다른 표 5개(SYS_CODE_GRP, SYS_CODE, SYS_NUM_RULE, SYS_CURRENCY, SYS_EXCH_RATE)와 orgKey keyColumns(COMPANY_CD)
+const NM_TABLES = { SYS_CODE_GRP: 'codeNumbering', SYS_CODE: 'codeNumbering', SYS_NUM_RULE: 'codeNumbering', SYS_CURRENCY: 'localeCurrency', SYS_EXCH_RATE: 'localeCurrency' };
+const nmMiss = { tables: [], keys: [], old: [] };
+for (const g of ['S', 'M', 'L', 'E']) {
+  const d = G4.build(modelOf(g), P.effective(g), 'oracle19c');
+  for (const t of d.tables.filter(x => x.kind === 'common' && NM_TABLES[x.name])) {
+    if (!genTables(NM_TABLES[t.name], g).includes(t.name)) nmMiss.tables.push(`${g} ${NM_TABLES[t.name]} 생성만 ${t.name}`);
+  }
+  const want = (catItems.find(x => x.key === 'orgKey').gen[g].keyColumns || []).join(',');
+  if (want !== d.orgCols.join(',')) nmMiss.keys.push(`${g} 프로필 ${want} / 생성 ${d.orgCols.join(',')}`);
+}
+for (const k of ['codeNumbering', 'localeCurrency']) {
+  for (const g of ['S', 'M', 'L', 'E']) for (const n of genTables(k, g).concat(genCols(k, g))) {
+    if (['TB_CODE_GRP', 'TB_CODE', 'TB_NUM_RULE', 'TB_CURRENCY', 'TB_EXCH_RATE', 'COMP_CD'].includes(n) && !nmMiss.old.includes(`${k}.${n}`)) nmMiss.old.push(`${k}.${n}`);
+  }
+}
+ok(!nmMiss.tables.length && !nmMiss.old.length, `⑫-2 codeNumbering, localeCurrency gen 표 = g4_db 생성 이름(표 5개) 불일치 ${nmMiss.tables.length + nmMiss.old.length}건`, nmMiss.tables.concat(nmMiss.old).join(' / '));
+ok(!nmMiss.keys.length, `⑫-2 orgKey keyColumns = g4_db ORG_COLS(S, M, L, E) 불일치 ${nmMiss.keys.length}건`, nmMiss.keys.join(' / '));
+
+// ⑫-3 프로필 표 생성(개선안 20261213141903_SELF): orgKey, codeNumbering, localeCurrency gen 표(inherits 펼침) = g4_db 생성 표에 있음
+//   방언 2개 모두. 생성 설계의 명명, NOT NULL, FK 검사 0건
+const pfMiss = new Set(); const pfLines = []; const pfBad = [];
+for (const g of ['S', 'M', 'L', 'E']) for (const db of ['oracle19c', 'mssql']) {
+  const d = G4.build(modelOf(g), P.effective(g), db);
+  const got = d.tables.map(t => t.name);
+  for (const k of ['orgKey', 'codeNumbering', 'localeCurrency']) for (const n of genTables(k, g)) if (!got.includes(n)) { pfMiss.add(n); pfLines.push(`${g} ${db} ${k} ${n}`); }
+  if (!d.gate) pfBad.push(`${g} ${db} ${JSON.stringify(d.checks).slice(0, 200)}`);
+}
+ok(!pfMiss.size, `⑫-3 orgKey, codeNumbering, localeCurrency gen 표 = g4_db 생성 표(S, M, L, E · 2개 방언) 생성되지 않는 표 ${pfMiss.size}개`, pfLines.join(' / '));
+ok(!pfBad.length, `⑫-3 프로필 표 추가 뒤 명명, NOT NULL, FK 검사 0건(8개 조합)`, pfBad.join(' / '));
+const dE = G4.build(modelOf('E'), P.effective('E'), 'oracle19c'); const tE = n => dE.tables.find(t => t.name === n);
+ok(tE('TB_COMPANY').pk.join() === 'TENANT_ID,GROUP_CD,COMPANY_CD' && tE('TB_COMPANY').fks[0].refTable === 'TB_GROUP' && tE('TB_PLANT').fks[0].refTable === 'TB_COMPANY' && tE('TB_GROUP').fks[0].refTable === 'TB_TENANT', '⑫-3 E 조직 표 키 = 테넌트 → 그룹 → 회사 → 사업장 FK 사슬');
+const dS = G4.build(modelOf('S'), P.effective('S'), 'oracle19c');
+ok(dS.tables.find(t => t.name === 'TB_COMPANY').pk.join() === 'COMPANY_CD' && !dS.tables.some(t => ['TB_PLANT', 'TB_MSG', 'TB_NUM_SEQ', 'TB_TENANT'].includes(t.name)), '⑫-3 S = TB_COMPANY(회사 키), 사업장·문구·채번·테넌트 표 없음');
 
 // ⑪ G4 DDL 정적 검사(ddl_check.js, 개선안 20261208230522_SELF): 위반 표본마다 위반 1건, 정상 표본 0건
 const dcPath = path.join(gen, 'ddl_check.js');

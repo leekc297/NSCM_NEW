@@ -1,0 +1,713 @@
+{
+ "module": "SSP",
+ "groups": [
+  {
+   "top": "Shipping",
+   "group": "Shipping Master",
+   "screens": [
+    {
+     "id": "SCP0005",
+     "name": "Distribution Route",
+     "menuPath": "SSP> Shipping Master> Distribution Route",
+     "captures": [
+      "captures/SCP0005.png"
+     ],
+     "captureFrom": "제목 일치 2",
+     "captureFile": 1,
+     "captureSlide": 2,
+     "inMenu": true,
+     "buttons": [
+      "Distribution Route:UPLOAD",
+      "Distribution Route:UPLOAD_SAVE",
+      "history:SEARCH",
+      "route:DELETE",
+      "route:INSERT",
+      "route:SAVE",
+      "route:SEARCH",
+      "route:SEARCH_CITY",
+      "route:SEARCH_ROUTEID"
+     ]
+    },
+    {
+     "id": "SSP0014",
+     "name": "SSP Model PIC",
+     "menuPath": "SSP> Shipping Master> SSP Model PIC",
+     "captures": [
+      "captures/SSP0014.png"
+     ],
+     "captureFrom": "제목 일치 8",
+     "captureFile": 1,
+     "captureSlide": 8,
+     "inMenu": true,
+     "buttons": [
+      "main:EDIT",
+      "main:SAVE",
+      "main:SEARCH",
+      "main:USER_CHECK"
+     ]
+    },
+    {
+     "id": "SCP0028",
+     "name": "SSP Lot Size",
+     "menuPath": "SSP> Shipping Master> SSP Lot Size",
+     "captures": [
+      "captures/SCP0028.png"
+     ],
+     "captureFrom": "제목 일치 3",
+     "captureFile": 1,
+     "captureSlide": 3,
+     "inMenu": true,
+     "buttons": [
+      "main:EDIT",
+      "main:SAVE",
+      "main:SEARCH",
+      "popup:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0020",
+     "name": "Delegate",
+     "menuPath": "SSP> Shipping Master> Delegate",
+     "captures": [
+      "captures/SSP0020.png"
+     ],
+     "captureFrom": "제목 일치 12",
+     "captureFile": 1,
+     "captureSlide": 12,
+     "inMenu": true,
+     "buttons": [
+      "Delegate:SAVE",
+      "Delegate:SEARCH",
+      "Delegate:UNSET",
+      "Delegate:USER_CHECK"
+     ]
+    },
+    {
+     "id": "SSP0024",
+     "name": "SSP Master Electrode",
+     "menuPath": "SSP> Shipping Master> SSP Master Electrode",
+     "captures": [
+      "captures/SSP0024.png"
+     ],
+     "captureFrom": "제목 일치 16",
+     "captureFile": 1,
+     "captureSlide": 16,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH",
+      "main:USER_CHECK",
+      "popup:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0025",
+     "name": "SSP Requestor PIC",
+     "menuPath": "SSP> Shipping Master> SSP Requestor PIC",
+     "captures": [
+      "captures/SSP0025.png"
+     ],
+     "captureFrom": "제목 일치 17",
+     "captureFile": 1,
+     "captureSlide": 17,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH",
+      "main:USER_CHECK",
+      "popup:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0033",
+     "name": "SSP Semi Dept Day",
+     "menuPath": "SSP> Shipping Master> SSP Semi Dept Day",
+     "captures": [
+      "captures/SCP0033.png"
+     ],
+     "captureFrom": "제목 일치 4",
+     "captureFile": 1,
+     "captureSlide": 4,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH",
+      "popup:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0005",
+     "name": "SSP Working Day",
+     "menuPath": "SSP> Shipping Master> SSP Working Day",
+     "captures": [
+      "captures/SSP0005.png"
+     ],
+     "captureFrom": "제목 일치 6",
+     "captureFile": 1,
+     "captureSlide": 6,
+     "inMenu": true,
+     "buttons": [
+      "Shipment Working Day:DELETE",
+      "Shipment Working Day:EDIT",
+      "Shipment Working Day:EXCEL",
+      "Shipment Working Day:GET_SCP_PERIOD",
+      "Shipment Working Day:INSERT",
+      "Shipment Working Day:SAVE",
+      "Shipment Working Day:SEARCH",
+      "calendar:SEARCH"
+     ]
+    }
+   ]
+  },
+  {
+   "top": "Shipping",
+   "group": "Shipping Schedule",
+   "screens": [
+    {
+     "id": "SSP0015",
+     "name": "SSP Plan(Mobility & IT)",
+     "menuPath": "SSP> Shipping Schedule> SSP Plan(Mobility & IT)",
+     "captures": [
+      "captures/SSP0015.png"
+     ],
+     "captureFrom": "제목 일치 9",
+     "captureFile": 1,
+     "captureSlide": 9,
+     "inMenu": true,
+     "buttons": [
+      "calendar:SEARCH",
+      "confirmDetail:SAVE",
+      "confirmDetail:SEARCH",
+      "holdStock:SAVE",
+      "holdStock:SEARCH",
+      "main:CHECK_CONFIRM_CHANGETIME",
+      "main:DELETE",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+      "main:EDIT",
+      "main:ERP_ERROR_CONFIRM",
+      "main:GET_BLOCK_STOCK",
+      "main:GET_ERP_SO_NO_CNT",
+      "main:GET_MES_STOCK",
+      "main:GET_ORDER_DETAIL",
+      "main:GET_REQ_DRAFTING",
+      "main:GET_SCS_STOCK",
+      "main:GET_SHIPMENT_CONFIRM_DETAIL",
+      "main:GET_SHIPMENT_CONFIRM_DETAIL_PACKER",
+      "main:GET_SHIPMENT_PSI",
+      "main:GET_SHIPMENT_PSI_COMMENTS",
+      "main:GET_SHIPMENT_PSI_PACKER",
+      "main:GET_SHIPMENT_PSI_PACKER_PAST",
+      "main:GET_SHIPMENT_RESULT",
+      "main:GET_SHIPMENT_RESULT_PACKER",
+      "main:GET_SHIPMENT_STATUS",
+      "main:GET_STOCK_LOCATION_DETAIL",
+      "main:GET_WH_STOCK",
+      "main:IF_CHECK",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SAVE_BLOCK_STOCK_DATA",
+      "main:SAVE_MES_STOCK",
+      "main:SAVE_SHIPMENT_PSI",
+      "main:SAVE_SHIPMENT_PSI_COMMENTS",
+      "main:SAVE_SHIPMENT_REQUEST_CONFIRM_40",
+      "main:SAVE_SHIPMENT_REQUEST_CONFIRM_PACKER",
+      "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+      "main:SAVE_SHIPMENT_REQUEST_DRAFTING_PACKER",
+      "main:SEARCH",
+      "main:USER_CHECK",
+      "mainPacker:SEARCH",
+      "mesStock:SAVE",
+      "mesStock:SEARCH",
+      "scsStock:SEARCH",
+      "shipmentResult:SEARCH",
+      "stockLocationDetail:SEARCH",
+      "whStock:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0046",
+     "name": "SSP Request(Auto&ESS)",
+     "menuPath": "SSP> Shipping Schedule> SSP Request(Auto&ESS)",
+     "captures": [
+      "captures/SSP0046.png"
+     ],
+     "captureFrom": "제목 일치 20",
+     "captureFile": 1,
+     "captureSlide": 20,
+     "inMenu": true,
+     "buttons": [
+      "Cell Biz:COLUMN_SETUP",
+      "Cell Biz:DELETE",
+      "Cell Biz:EXCEL",
+      "Cell Biz:INSERT",
+      "Cell Biz:MEASURE_SELECT",
+      "Cell Biz:SAVE",
+      "Cell Biz:SEARCH",
+      "Pack Biz:COLUMN_SETUP",
+      "Pack Biz:DELETE",
+      "Pack Biz:EXCEL",
+      "Pack Biz:INSERT",
+      "Pack Biz:MEASURE_SELECT",
+      "Pack Biz:SAVE",
+      "Pack Biz:SEARCH",
+      "bodPopup:SEARCH",
+      "spreadTitle:SEARCH",
+      "titleSet:SAVE",
+      "titleSet:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0023",
+     "name": "SSP Plan(Electrode)",
+     "menuPath": "SSP> Shipping Schedule> SSP Plan(Electrode)",
+     "captures": [
+      "captures/SSP0023.png"
+     ],
+     "captureFrom": "제목 일치 15",
+     "captureFile": 1,
+     "captureSlide": 15,
+     "inMenu": true,
+     "buttons": [
+      "Shipment Plan(Electrode):UPLOAD",
+      "Shipment Plan(Electrode):UPLOAD_SAVE",
+      "calendar:SEARCH",
+      "excel:SEARCH",
+      "main:CHECK_CONFIRM_CHANGETIME",
+      "main:DELETE",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+      "main:ERP_ERROR_CONFIRM",
+      "main:EXCEL",
+      "main:GET_ERP_SO_NO_CNT",
+      "main:GET_ORDER_DETAIL",
+      "main:GET_REQ_DRAFTING",
+      "main:GET_SHEET_CALENDAR_3SPAN",
+      "main:GET_SHIPMENT_PLAN",
+      "main:GET_SHIPMENT_PLAN_DETAIL",
+      "main:GET_SHIPMENT_PLAN_DETAIL_EXCEL",
+      "main:GET_SHIPMENT_PLAN_RESULT",
+      "main:GET_SHIPMENT_PLAN_STOCK_DETAIL",
+      "main:GET_SHIPMENT_STATUS",
+      "main:IF_CHECK",
+      "main:INSERT",
+      "main:MANUAL",
+      "main:SAVE",
+      "main:SAVE_SHIPMENT_PLAN_SIMU",
+      "main:SEARCH",
+      "main:UPLOAD",
+      "planDetail:SAVE",
+      "planDetail:SEARCH",
+      "requestDraftingMain:SAVE",
+      "shipmentResult:SEARCH",
+      "stockDetail:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0012",
+     "name": "SSP Plan Detail",
+     "menuPath": "SSP> Shipping Schedule> SSP Plan Detail",
+     "captures": [
+      "captures/SSP0012.png"
+     ],
+     "captureFrom": "제목 일치 7",
+     "captureFile": 1,
+     "captureSlide": 7,
+     "inMenu": true,
+     "buttons": [
+      "bodPopup:SEARCH",
+      "main:DELETE",
+      "main:EDIT",
+      "main:GET_BOD_DETAIL",
+      "main:GET_REQ_DRAFTING",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0060",
+     "name": "SSP Plan(Auto & ESS)-WA_UC",
+     "menuPath": "SSP> Shipping Schedule> SSP Plan(Auto & ESS)-WA_UC",
+     "captures": [
+      "captures/SSP0060.png"
+     ],
+     "captureFrom": "제목 일치 21",
+     "captureFile": 1,
+     "captureSlide": 21,
+     "inMenu": true,
+     "buttons": [
+      "calendar:SEARCH",
+      "confirmDetail:SEARCH",
+      "division:SEARCH",
+      "holdStock:SEARCH",
+      "main:CHECK_CONFIRM_CHANGETIME",
+      "main:CHECK_CONFIRM_CHANGETIME_DE",
+      "main:DELETE",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+      "main:EDIT",
+      "main:ERP_ERROR_CONFIRM",
+      "main:GET_ERP_SO_NO_CNT",
+      "main:GET_ORDER_DETAIL",
+      "main:GET_SHIPMENT_STATUS",
+      "main:IF_CHECK",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+      "main:SEARCH",
+      "main:SHIP_CONFIRM_CHG_BATCH_NEW_C",
+      "main:USER_CHECK",
+      "mesStock:SEARCH",
+      "mesStockDetail:SEARCH",
+      "owmsDetail:SEARCH",
+      "planDetail:SAVE",
+      "planDetail:SEARCH",
+      "requestDraftingMain:SAVE",
+      "shipmentResult:SEARCH",
+      "stockDetail:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0019",
+     "name": "SSP Change History",
+     "menuPath": "SSP> Shipping Schedule> SSP Change History",
+     "captures": [
+      "captures/SSP0019.png"
+     ],
+     "captureFrom": "제목 일치 11",
+     "captureFile": 1,
+     "captureSlide": 11,
+     "inMenu": true,
+     "buttons": [
+      "main:GET_REQ_DRAFTING",
+      "main:SEARCH",
+      "popup:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0021",
+     "name": "SSP Plan(Auto & ESS)",
+     "menuPath": "SSP> Shipping Schedule> SSP Plan(Auto & ESS)",
+     "captures": [
+      "captures/SSP0021.png"
+     ],
+     "captureFrom": "제목 일치 13",
+     "captureFile": 1,
+     "captureSlide": 13,
+     "inMenu": true,
+     "buttons": [
+      "calendar:SEARCH",
+      "confirmDetail:SEARCH",
+      "division:SEARCH",
+      "fromSite:SEARCH",
+      "holdStock:SEARCH",
+      "main:CHECK_CONFIRM_CHANGETIME",
+      "main:DELETE",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+      "main:EDIT",
+      "main:ERP_ERROR_CONFIRM",
+      "main:GET_ERP_SO_NO_CNT",
+      "main:GET_ORDER_DETAIL",
+      "main:GET_REQ_DRAFTING",
+      "main:GET_SHIPMENT_STATUS",
+      "main:IF_CHECK",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+      "main:SEARCH",
+      "main:USER_CHECK",
+      "mesStock:SEARCH",
+      "mesStockDetail:SEARCH",
+      "owmsDetail:SEARCH",
+      "planDetail:SAVE",
+      "planDetail:SEARCH",
+      "shipmentResult:SEARCH",
+      "stockDetail:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0026",
+     "name": "SSP Request(Mobility & IT)",
+     "menuPath": "SSP> Shipping Schedule> SSP Request(Mobility & IT)",
+     "captures": [
+      "captures/SSP0026.png"
+     ],
+     "captureFrom": "제목 일치 18",
+     "captureFile": 1,
+     "captureSlide": 18,
+     "inMenu": true,
+     "buttons": [
+      "Shipment Request Detail Excel:UPLOAD",
+      "Shipment Request Detail Excel:UPLOAD_SAVE",
+      "bodItem:SEARCH",
+      "cell:SAVE",
+      "cell:SEARCH",
+      "itemByDivisionPopup:SEARCH",
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH",
+      "main:UPLOAD",
+      "pack:SAVE",
+      "pack:SEARCH",
+      "requestDetail:SAVE",
+      "requestDetail:SEARCH",
+      "requestDetailExcel:SEARCH",
+      "resultDetail:SEARCH",
+      "spreadTitle:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0022",
+     "name": "SSP Request(Electrode)",
+     "menuPath": "SSP> Shipping Schedule> SSP Request(Electrode)",
+     "captures": [
+      "captures/SSP0022.png"
+     ],
+     "captureFrom": "제목 일치 14",
+     "captureFile": 1,
+     "captureSlide": 14,
+     "inMenu": true,
+     "buttons": [
+      "bodItemPopup:SEARCH",
+      "main:BOD_CHECK",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH",
+      "main:USER_CHECK",
+      "requestDetail:SEARCH",
+      "requestDetailExcel:SEARCH",
+      "spreadTitle:SEARCH",
+      "stockDetail:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0200",
+     "name": "SSP Change Request",
+     "menuPath": "SSP> Shipping Schedule> SSP Change Request",
+     "captures": [
+      "captures/SSP0200.png"
+     ],
+     "captureFrom": "제목 일치 22",
+     "captureFile": 1,
+     "captureSlide": 22,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+      "main:EDIT",
+      "main:ERP_ERROR_CONFIRM",
+      "main:ERP_IFSEQ_MERGE",
+      "main:EXCEL",
+      "main:GET_CHANGE_REQ_NO",
+      "main:GET_ERP_SO_NO_CNT",
+      "main:GET_ORDER_DETAIL",
+      "main:GET_SCP_DAY_PERIOD",
+      "main:GET_SHIPMENT_STATUS",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SAVE_SHIPMENT_REQUEST_COMPLETE",
+      "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+      "main:SEARCH",
+      "main:SEARCH_NEW",
+      "main:USER_CHECK",
+      "sub:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0003",
+     "name": "SSP Change Request Confirm",
+     "menuPath": "SSP> Shipping Schedule> SSP Change Request Confirm",
+     "captures": [
+      "captures/SSP0003.png"
+     ],
+     "captureFrom": "제목 일치 5",
+     "captureFile": 1,
+     "captureSlide": 5,
+     "inMenu": true,
+     "buttons": [
+      "delegate:SEARCH",
+      "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+      "main:EDIT",
+      "main:ERP_ERROR_CONFIRM",
+      "main:IF_CHECK",
+      "main:INSERT",
+      "main:PLAN_CHECK",
+      "main:SAVE",
+      "main:SAVE_40",
+      "main:SAVE_DE",
+      "main:SCS_CHECK",
+      "main:SEARCH",
+      "sub:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0017",
+     "name": "Inventory Raw(Mobility & IT)",
+     "menuPath": "SSP> Shipping Schedule> Inventory Raw(Mobility & IT)",
+     "captures": [
+      "captures/SSP0017.png"
+     ],
+     "captureFrom": "제목 일치 10",
+     "captureFile": 1,
+     "captureSlide": 10,
+     "inMenu": true,
+     "buttons": [
+      "main:EXCEL",
+      "main:MANUAL",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0201",
+     "name": "SSP Change Request(Packer)",
+     "menuPath": "SSP> Shipping Schedule> SSP Change Request(Packer)",
+     "captures": [
+      "captures/SSP0201.png"
+     ],
+     "captureFrom": "제목 일치 23",
+     "captureFile": 1,
+     "captureSlide": 23,
+     "inMenu": true,
+     "buttons": [
+      "main:CANCEL",
+      "main:COMPLETE",
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:GET_SCP_DAY_PERIOD",
+      "main:INSERT",
+      "main:REQ_NO",
+      "main:SAVE",
+      "main:SAVE_NEW",
+      "main:SEARCH",
+      "main:SEARCH_NEW",
+      "main:STATUS_CHECK",
+      "sub:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0202",
+     "name": "SSP Change Request Confirm(Packer)",
+     "menuPath": "SSP> Shipping Schedule> SSP Change Request Confirm(Packer)",
+     "captures": [
+      "captures/SSP0202.png"
+     ],
+     "captureFrom": "제목 일치 24",
+     "captureFile": 1,
+     "captureSlide": 24,
+     "inMenu": true,
+     "buttons": [
+      "delegate:SEARCH",
+      "main:IF_CHECK",
+      "main:PLAN_CHECK",
+      "main:SAVE",
+      "main:SAVE_40",
+      "main:SCS_CHECK",
+      "main:SEARCH",
+      "sub:SEARCH"
+     ]
+    },
+    {
+     "id": "SSP0045",
+     "name": "SSP Request SEMI",
+     "menuPath": "SSP> Shipping Schedule> SSP Request SEMI",
+     "captures": [
+      "captures/SSP0045.png"
+     ],
+     "captureFrom": "제목 일치 19",
+     "captureFile": 1,
+     "captureSlide": 19,
+     "inMenu": true,
+     "buttons": [
+      "bodPopup:SEARCH",
+      "calendar:SEARCH",
+      "main:DELETE",
+      "main:EXCEL",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    }
+   ]
+  }
+ ],
+ "captureFile": [
+  "C:\\Projects\\NSCM\\Doc\\UserManual\\SSP\\_capture_src"
+ ],
+ "sample": "c:\\Users\\LG\\Downloads\\SCM_IM_사용자매뉴얼_DM_v1.0.pptx",
+ "at": "2026-12-16 14:26",
+ "order": [
+  "SCP0005",
+  "SCP0028",
+  "SCP0033",
+  "SSP0003",
+  "SSP0005",
+  "SSP0012",
+  "SSP0014",
+  "SSP0015",
+  "SSP0017",
+  "SSP0019",
+  "SSP0020",
+  "SSP0021",
+  "SSP0022",
+  "SSP0023",
+  "SSP0024",
+  "SSP0025",
+  "SSP0026",
+  "SSP0045",
+  "SSP0046",
+  "SSP0060",
+  "SSP0200",
+  "SSP0201",
+  "SSP0202"
+ ],
+ "menuExclude": [
+  "DMF0045"
+ ],
+ "orderRule": "화면 장표 = 최신 UI 캡처 파일 화면 목록 순서, 계층도 = 사내 메뉴(SCM_ADM_MNU_M) 묶음과 SORT_ORD",
+ "notInCapture": [],
+ "notInMenu": [],
+ "scopeDiff": [
+  {
+   "id": "DMF0003",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0020",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0022",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0003_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0020_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  }
+ ]
+}

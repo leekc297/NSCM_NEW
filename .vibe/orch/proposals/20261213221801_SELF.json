@@ -3,7 +3,7 @@
   "at": "2026-12-13T22:18:01+09:00",
   "ms": 1797167881243,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "asset_class_summary.md 확인 필요 건수를 hrn confirm n 반영 뒤 값으로 갱신",
   "title": "asset_class_summary.md 확인 필요 건수를 HR045 confirm N 반영 뒤 값으로 갱신",
   "evidence": "HR045(부분 3, PROJECT) confirm 이 Y → N 으로 바뀜. 반영 뒤 합본 집계는 부분 3 Y 106, 전체 Y 430, N 695. asset_class_summary.md 13행은 107, 16행은 431, 25행은 PROJECT Y 100, N 101 임",
@@ -18,13 +18,119 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:11:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:12:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:07:16), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self0812"
+    },
+    {
+      "at": "2026-12-16T08:12:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:13:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:13:30+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v1, v2) 반영 전(08:11): csv 1,474행 Y 424 N 693, 부분별 Y 108/0/106/173/37, PROJECT Y 99 N 104, 요약 부분 3 Y 107, 합계 431, PROJECT 100/101 → 반영 뒤(08:12): 요약 부분 3 Y 106, 합계 430, PROJECT 99/102. 부분 3 과 PROJECT Y 는 csv 와 일치함. 부분 4, 부분 5, BASE, BASE-TPL, PROJECT N 은 범위 밖 차이가 남음 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T08-12-12_20261213221801SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 0.6445972,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_summary.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:22:34+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216082234_SELF 로 다시 올림(자동 반영). 원인 실패한 안(20261213221801_SELF)의 검증 기대값 '요약 표와 asset_class.csv 차이 0' 은 before_after 가 바꾸는 4칸(부분 3 Y, 합계 Y, PROJECT Y·N)만으로는 나올 수 없음. 반영 결과(result.verify_items n1·n2, 2026-12-16 08:12): 맡은 칸은 csv 와 일치, 부분 4 Y 174/173, 부분 5 행 143/135, Y 42/37, BASE Y 16/11, BASE-TPL Y 194/193, PROJECT N 102/104 차이가 남아 검증 2건 실패 뒤 되돌림(history 08:13:30). csv 는 08:01(V071, V096)과 08:14(asset_class.csv mtime 2026-12-16 08:14)에 다시 바뀌어 지금 부분 3 은 520행, Y 112 로 원 안 전제(Y 106)도 맞지 않음. 같은 요약 파일을 칸 단위 고정값으로 고치는 대기 안이 4건(20261213204521_SELF, 20261213204749_SELF, 20261216080944_SELF, 20261216080945_SELF) 있어 csv 가 바뀔 때마다 같은 실패가 되풀이됨"
+    },
+    {
+      "at": "2026-12-16 08:22:34",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216082234_SELF 에 포함됨(등록 안 함): asset_class_summary.md 표 전체를 현재 asset_class.csv 집계로 다시 맞춤(기대값 차이 정리)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203194149_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/asset_class_summary.md",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797376309983,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797376332407,
+  "aiEndMs": 1797376405842,
+  "verifyJudge": {
+    "at": "2026-12-16T08:13:30+09:00",
+    "verified": false,
+    "text": "실패 2건",
+    "why": "실행한 항목 실패 2건(v1, v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "부분 3 행 확인 필요 Y, PROJECT 확인 필요 Y 는 차이 0. 부분 4 Y(174 대 173), 부분 5 행 수(143 대 135)와 Y(42 대 37), 합계 행 수(1,482 대 1,474), PROJECT N(102 대 104) 차이는 before_after 밖이라 남음",
+        "note": "기대값 바로잡음 인정 안 됨. python csv.DictReader 대조(2026-12-16 08:12). part 3 rows 512/512, Y 106/106. PROJECT Y 99/99. 남은 차이: part 4 Y 174/173, part 5 rows 143/135, Y 42/37, BASE Y 16/11, N 439/435, BASE-TPL Y 194/193, PROJECT N 102/104. 원 기대값 '차이 0' 은 csv 08:01 판(V071, V096 변경)과 그전부터 있던 부분 5 차이 때문에 before_after 만으로 나올 수 없음. 편집 전에 기대값을 바로잡음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "요약 16행 430(표 열 합), csv 전체 Y 424",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 요약 부분 3 Y 107, 합계 431, csv 부분 3 Y 106, 전체 Y 424 → 반영 뒤 요약 부분 3 Y 106(csv 106), 합계 430(csv 424, 차이 6 은 부분 4 에서 1, 부분 5 에서 5). 안을 만든 때의 csv 전체 Y 430 이 08:01 V071 변경으로 424 가 됨"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "verify_result": "반영 전(08:11): csv 1,474행 Y 424 N 693, 부분별 Y 108/0/106/173/37, PROJECT Y 99 N 104, 요약 부분 3 Y 107, 합계 431, PROJECT 100/101 → 반영 뒤(08:12): 요약 부분 3 Y 106, 합계 430, PROJECT 99/102. 부분 3 과 PROJECT Y 는 csv 와 일치함. 부분 4, 부분 5, BASE, BASE-TPL, PROJECT N 은 범위 밖 차이가 남음",
+    "obsolete": null,
+    "note": "기대값 확인 2건(n1, n2)을 편집 전에 적음. csv 08:01 판(bak_20261216_self0800 대조)에서 V071 BASE-TPL Y → PACK N, V096 PACK → PROJECT 로 바뀜. 부분 5 차이(143 대 135, Y 42 대 37)는 그전부터 있었음. 4행 합본 1,482행도 csv 1,474행과 다르지만 범위 밖이라 고치지 않음",
+    "followups": [
+      {
+        "title": "asset_class_summary.md 표 전체를 현재 asset_class.csv 집계로 다시 맞춤(기대값 차이 정리)",
+        "evidence": "2026-12-16 08:12 대조: 요약 대 csv 값은 부분 4 Y 174/173, 부분 5 행 143/135, 부분 5 Y 42/37, 합계 행 1,482/1,474, 합계 Y 430/424, BASE Y 16/11, BASE N 439/435, BASE-TPL Y 194/193, PROJECT N 102/104. 원 개선안 20261213221801_SELF 의 기대 '차이 0' 은 before_after 만으로 나올 수 없었음",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_summary.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "부분표별 표 5행, 합계행, 분류별 표 4행, 4행 합본 행 수, 37행 검증 문장을 csv 집계값으로 바꿈. 자산 파일 8개 등록 안이 반영된 뒤 집계함",
+        "verify": "python csv.DictReader 로 part, class 별 행 수와 confirm Y/N 을 세어 요약 표와 비교. 지금 잰 값은 차이 9칸(위 evidence). 기대값은 차이 0",
+        "rollback": "asset_class_summary.md 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T08:22:33+09:00",
+    "decision": "revise",
+    "cause": "실패한 안(20261213221801_SELF)의 검증 기대값 '요약 표와 asset_class.csv 차이 0' 은 before_after 가 바꾸는 4칸(부분 3 Y, 합계 Y, PROJECT Y·N)만으로는 나올 수 없음. 반영 결과(result.verify_items n1·n2, 2026-12-16 08:12): 맡은 칸은 csv 와 일치, 부분 4 Y 174/173, 부분 5 행 143/135, Y 42/37, BASE Y 16/11, BASE-TPL Y 194/193, PROJECT N 102/104 차이가 남아 검증 2건 실패 뒤 되돌림(history 08:13:30). csv 는 08:01(V071, V096)과 08:14(asset_class.csv mtime 2026-12-16 08:14)에 다시 바뀌어 지금 부분 3 은 520행, Y 112 로 원 안 전제(Y 106)도 맞지 않음. 같은 요약 파일을 칸 단위 고정값으로 고치는 대기 안이 4건(20261213204521_SELF, 20261213204749_SELF, 20261216080944_SELF, 20261216080945_SELF) 있어 csv 가 바뀔 때마다 같은 실패가 되풀이됨",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T08-21-34_claude_orch.log",
+    "costUsd": 0.6179549999999999,
+    "sec": 59
+  },
+  "supersededBy": "20261216082234_SELF"
 }

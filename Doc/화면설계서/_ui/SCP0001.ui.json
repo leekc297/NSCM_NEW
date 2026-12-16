@@ -1,0 +1,195 @@
+{
+ "title": "Plant Site",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant/Vendor",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "OSP",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Active",
+   "required": false,
+   "kind": "콤보",
+   "value": "Y",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Location",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 727
+  },
+  {
+   "text": "Customer",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 727
+  },
+  {
+   "text": "Location(OSP)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 727
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총98건",
+   "headers": [
+    "Company",
+    "Div",
+    "Plant Code / Vendor Code",
+    "Plant/Vendor",
+    "Operation Group",
+    "Plant Site Code",
+    "Plant Site",
+    "Outsourcing",
+    "HQ Vendor Code",
+    "HQ Vendor",
+    "SCM Plant Name",
+    "Logistic Plant",
+    "Country",
+    "City"
+   ],
+   "visibleRows": 20,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 443
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Location Code",
+    "Location",
+    "Building Code",
+    "Building",
+    "Operation Code",
+    "Operation",
+    "Electrode Type",
+    "Storage",
+    "SSP Storage",
+    "Active",
+    "Created By",
+    "Creation Date",
+    "Last Updated By",
+    "Last Update Date"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 763,
+   "w": 1620,
+   "h": 281
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0001",
+ "menu": "Plant Site",
+ "url": "/view/SCP0001",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:41:29.411Z"
+}

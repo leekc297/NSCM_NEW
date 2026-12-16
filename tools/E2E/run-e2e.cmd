@@ -16,7 +16,11 @@ set "SELF=%~f0"
 cd /d %~dp0
 set KIND=%1
 if "%KIND%"=="" set KIND=smoke
-set E2EDIR=C:\Projects\NSCM\Doc\e2e
+REM 2026-12-16 VMO 20261214175458_SELF: project root = vibe_ctx.project_root() (fallback = two folders above this file)
+set "NSCM_ROOT="
+for /f "usebackq delims=" %%R in (`python -c "import sys;sys.path.insert(0,r'%~dp0..\Harness');import vibe_ctx;print(vibe_ctx.project_root())" 2^>nul`) do set "NSCM_ROOT=%%R"
+if not defined NSCM_ROOT for %%I in ("%~dp0..\..") do set "NSCM_ROOT=%%~fI"
+set "E2EDIR=%NSCM_ROOT%\Doc\e2e"
 set INDEX=%E2EDIR%\_run.log
 if not exist %E2EDIR%\results mkdir %E2EDIR%\results
 if not exist %E2EDIR%\logs mkdir %E2EDIR%\logs

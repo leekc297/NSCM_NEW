@@ -1,0 +1,12 @@
+diff --git a/tools/Role/consultant/consult_followup.js b/tools/Role/consultant/consult_followup.js
+--- a/tools/Role/consultant/consult_followup.js
++++ b/tools/Role/consultant/consult_followup.js
+@@ -211,7 +211,7 @@
+   const a = process.argv.slice(2);
+   if (a.includes('--selftest')) return selftest();
+   const arg = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+-  const root = path.resolve(arg('--root') || path.join(__dirname, '../../..'));
++  const root = path.resolve(arg('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
+   const date = arg('--date') || ymd(new Date());
+   const out = path.resolve(arg('--out') || path.join(root, 'Doc/VMO_ROLES/consultant'));
+   const res = run({ root });

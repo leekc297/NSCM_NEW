@@ -1,0 +1,954 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 13개 전부 원문 등장: `biz:CommonData.CommonDataList`, `SCP.SCP0125_GET_SEARCH_INFO`, `SCP.SCP0125_GET_MKT_FCST_ADJ`, `SCP.SCP0125_GET_STOCK_ADJ`, `SCP.SCP0125_GET_STOCK_ADJ_UC`, `SCP.SCP0125_GET_STOCK_ELEC_PLNT`, `SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC`, `SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND`, `SCP.SCP0125_GET_STOCK_SECOND_OCV`, `SCP.SCP0125_SAVE_MKT_FCST_ADJ`, `SCP.SCP0125_SAVE_STOCK_ADJ`, `SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND`, `SCP.SCP0125_SAVE_STOCK_SECOND_OCV`
+2. business_analysis.md 에 SP 12개 전부 등장: `SCP0125_GET_SEARCH_INFO`, `SCP0125_GET_MKT_FCST_ADJ`, `SCP0125_GET_STOCK_ADJ`, `SCP0125_GET_STOCK_ADJ_UC`, `SCP0125_GET_STOCK_ELEC_PLNT`, `SCP0125_GET_STOCK_ELEC_PLNT_UC`, `SCP0125_GET_MKT_FCST_ELEC_DEMAND`, `SCP0125_GET_STOCK_SECOND_OCV`, `SCP0125_SAVE_MKT_FCST_ADJ`, `SCP0125_SAVE_STOCK_ADJ`, `SCP0125_SAVE_MKT_FCST_ELEC_DEMAND`, `SCP0125_SAVE_STOCK_SECOND_OCV`
+3. screen_design.md 에 컨트롤 11개 전부 등장: `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `dpPlanDate_Days`, `txtItem`, `txtNickName`, `cboPlanDate`, `cboVersion`, `cboDivision`, `spdMain`, `spdMain_Sheet1`
+4. screen_design.md 에 시트 5개 전부 등장: `Elec. Demand`, `MKT FCST`, `STOCK`, `Stock(2nd OCV)`, `Stock(Elec. Plant)`
+5. screen_design.md 에 이벤트 핸들러 9개와 엔드포인트 전부 등장: `Form_Load`, `ClbDivision_SelectedIndexChanged`, `CboPlanDate_SelectedIndexChanged`, `spdMain_CellClick`, `SpdMain_CellDoubleClick`, `SpdMain_ActiveSheetChanged`, `spdSub_ActiveSheetChanging`, `SpdMain_ClipboardPasted`, `SpdMain_ComboSelChange`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0125-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0125 AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0125 |
+| 도메인 | SCP |
+| 폼 클래스 | SCP0125_Workbench (폼 Text "SCP0125_Workbench", Designer.cs:469) |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj |
+| .sln 등록 | 미등록 (files.csv sln_registered=N), current 로 취급함 |
+| 시트 | MKT FCST, Stock, Stock(Elec. Plant), Elec. Demand, Stock(2nd OCV) 5개 |
+| 시작 시트 | MKT FCST (InitSpread:409 ChangeSheet(0), InitSpread:410 ChangeActiveSheet) |
+| 엔드포인트 | 13개 (FoxQuery SP 12개, 공통 Biz 1개) |
+| 주석 처리된 호출 | 0건 |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs | 2405 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs | 523 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\Properties\AssemblyInfo.cs | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\Properties\Resources.Designer.cs | 72 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\Properties\Settings.Designer.cs | 31 |
+| shared | 없음 | |
+| legacy | 없음 | |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 |
+|---|---|---:|---|---|
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_MKT_FCST_ADJ` | MATCH |
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_STOCK_ADJ` | MATCH |
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_STOCK_ADJ_UC` | MATCH |
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_STOCK_ELEC_PLNT` | MATCH |
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC` | MATCH |
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND` | MATCH |
+| FindButton | FindButton > FindData_Main | 659 | `SCP.SCP0125_GET_STOCK_SECOND_OCV` | MATCH |
+| SaveButton | SaveButton > Save_Data | 1100 | `SCP.SCP0125_SAVE_MKT_FCST_ADJ` | MATCH |
+| SaveButton | SaveButton > Save_Data | 1400 | `SCP.SCP0125_SAVE_STOCK_ADJ` | MATCH |
+| SaveButton | SaveButton > Save_Data | 1661 | `SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND` | MATCH |
+| SaveButton | SaveButton > Save_Data > Save_SecondOcv | 1923 | `SCP.SCP0125_SAVE_STOCK_SECOND_OCV` | MATCH |
+| SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | GET SP 7개 재조회 | MATCH |
+| 진입점 미연결 | GetSearchInfo | 241 | `SCP.SCP0125_GET_SEARCH_INFO` | MATCH |
+| 진입점 미연결 | 필드 초기화 dtFcstType, dtIncoterms, dtStockType, dtDivision_GM, dtBefore_YN | 61~68 | `biz:CommonData.CommonDataList` [code=LookupCommon] | BIZ_MATCH |
+
+### 2-1. 조회 시트 분기 (FindData_Main)
+
+GET SP 7개의 호출 지점은 FindData_Main:659 1곳임. 활성 시트명(_sActiveSheetName) 분기 줄과 SP명 대응은 아래와 같음. 대응은 SP명 기준이며 정적 추출로 연결 근거는 미확인임.
+
+| 활성 시트 | 분기 줄 | GetCheckedListValue 호출 | SP명 대응 후보 |
+|---|---:|---:|---|
+| MKT FCST | 561 | 564 | SCP0125_GET_MKT_FCST_ADJ |
+| Stock | 572 | 577 | SCP0125_GET_STOCK_ADJ, SCP0125_GET_STOCK_ADJ_UC |
+| Stock(Elec. Plant) | 588 | 593 | SCP0125_GET_STOCK_ELEC_PLNT, SCP0125_GET_STOCK_ELEC_PLNT_UC |
+| Elec. Demand | 603 | 없음 | SCP0125_GET_MKT_FCST_ELEC_DEMAND |
+| Stock(2nd OCV) | 612 | 없음 | SCP0125_GET_STOCK_SECOND_OCV |
+
+## 3. 엔드포인트 전체 표
+
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 테이블, 뷰 (임시 테이블 제외) | 쓰기 대상 |
+|---|---|---:|---|---|---|
+| `biz:CommonData.CommonDataList` [code=LookupCommon] | BIZ_MATCH | 5 | UP_FX_GetCommonDataList | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL | 없음 |
+| `SCP.SCP0125_GET_SEARCH_INFO` | MATCH | 1 | SCP0125_GET_SEARCH_INFO | DM_MST_VERSION, SCM_MST_SITE, SCM_MST_SITE_ITEM, SCM_MST_ITEM_SN, SCM_MST_PROJECT, SCM_MST_SSO_USER_INFO, SCM_MST_SSO_DEPT_INFO, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN (STRING_SPLIT 참조) | 없음 |
+| `SCP.SCP0125_GET_MKT_FCST_ADJ` | MATCH | 1 | SCP0125_GET_MKT_FCST_ADJ | DM_PLN_NET_DEMAND, SCM_MST_ITEM_SN, SCP_OPMZ_DMD_ADJ, SCM_ADM_LOOKUP_MASTER_DETAIL | 없음 |
+| `SCP.SCP0125_GET_STOCK_ADJ` | MATCH | 1 | SCP0125_GET_STOCK_ADJ | SCM_SYS_CALENDAR_M, SCM_MST_MODELING, DM_PLN_NET_DEMAND, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCM_MST_BOM_SN_V, SCM_MST_SITE, SCP_MST_FINAL_ITEM, DM_MST_VERSION, SCM_DNM_STOCK, SCM_ITEM_M_SN, SCM_DNM_STOCK_AGING_V, SCM_DNM_INTRANSIT_C, SCM_MST_LOCATION, SCM_DNM_INTRANSIT_V, SCM_MST_FINAL_ITEM_V, SCM_MST_VMI_INT_SLOC, SCP_MST_CELL_PROD_ASSY_MAP, SCP_OPMZ_INV_ADJ, SCM_MST_ITEM_SN, SCM_ADM_LOOKUP_MASTER_DETAIL (FN_GET_ITEM_OPERATION_GROUP 참조) | 임시 테이블만 |
+| `SCP.SCP0125_GET_STOCK_ADJ_UC` | MATCH | 1 | SCP0125_GET_STOCK_ADJ_UC | SCP0125_GET_STOCK_ADJ 와 참조 목록 같음 (20개) | 임시 테이블만 |
+| `SCP.SCP0125_GET_STOCK_ELEC_PLNT` | MATCH | 1 | SCP0125_GET_STOCK_ELEC_PLNT | SCM_SYS_CALENDAR_M, SCM_MST_MODELING, DM_PLN_NET_DEMAND, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCM_MST_DIVISION, SCM_DNM_STOCK, SCM_ITEM_M_SN, SCM_MST_SITE, SCP_OPT_ENG_DEMAND_SN, SCP_OPT_ENG_BOM_ELEC_SN, SCP_OPMZ_INV_ADJ, SCM_MST_ITEM_SN, SCM_ADM_LOOKUP_MASTER_DETAIL | 임시 테이블만 |
+| `SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC` | MATCH | 1 | SCP0125_GET_STOCK_ELEC_PLNT_UC | SCP0125_GET_STOCK_ELEC_PLNT 목록에서 SCP_OPT_ENG_BOM_ELEC_SN 빠짐 (12개) | 임시 테이블만 |
+| `SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND` | MATCH | 1 | SCP0125_GET_MKT_FCST_ELEC_DEMAND | SCP_ANL_PRODUCTION_PLAN, SCM_MST_ITEM_SN, SCP_OPMZ_DMD_ELEC | 없음 |
+| `SCP.SCP0125_GET_STOCK_SECOND_OCV` | MATCH | 1 | SCP0125_GET_STOCK_SECOND_OCV | SCM_MST_ITEM_SN, SCM_MST_BOM_SN_V, SCM_MST_SITE, SCP_OPMZ_LOOKUP_MASTER_DETAIL, SCM_DNM_STOCK_SN, SCM_MST_MMD_OPERATION_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCP_OPMZ_INV_SECOND_OCV | 임시 테이블만 |
+| `SCP.SCP0125_SAVE_MKT_FCST_ADJ` | MATCH | 1 | SCP0125_SAVE_MKT_FCST_ADJ | DM_PLN_NET_DEMAND | SCP_OPMZ_DMD_ADJ (INSERT, UPDATE, DELETE), SCM_SYS_LOG_BATCH (INSERT) |
+| `SCP.SCP0125_SAVE_STOCK_ADJ` | MATCH | 1 | SCP0125_SAVE_STOCK_ADJ | 없음 | SCP_OPMZ_INV_ADJ (INSERT, UPDATE, DELETE), SCM_SYS_LOG_BATCH (INSERT) |
+| `SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND` | MATCH | 1 | SCP0125_SAVE_MKT_FCST_ELEC_DEMAND | SCP_ANL_PRODUCTION_PLAN, SCP_OPMZ_DMD_ELEC | SCP_OPMZ_DMD_ELEC (INSERT, UPDATE, DELETE), SCM_SYS_LOG_BATCH (INSERT) |
+| `SCP.SCP0125_SAVE_STOCK_SECOND_OCV` | MATCH | 1 | SCP0125_SAVE_STOCK_SECOND_OCV | 없음 | SCP_OPMZ_INV_SECOND_OCV (INSERT, UPDATE, DELETE), SCM_SYS_LOG_BATCH (INSERT) |
+
+저장 SP 4개는 PR_SCM_SYS_LOG_BATCH 를 EXEC 하고 SCM_ARR_SPL_CNT, SCM_ARR_SPL_VAL 을 참조함.
+
+## 4. 이벤트 배선 표
+
+| 대상 | 이벤트 | 핸들러 | 연결 위치 | 추출된 처리 내용 |
+|---|---|---|---|---|
+| this | Load | `Form_Load` | .ctor:164 | 처리 내용 확인 필요 |
+| cboDivision | SelectedIndexChanged | `ClbDivision_SelectedIndexChanged` | InitEvent:427 | 처리 내용 확인 필요. RefreshPlanDate, RefreshVersionNo, RefreshSiteByDivision 호출 여부 확인 필요 |
+| cboPlanDate | SelectedIndexChanged | `CboPlanDate_SelectedIndexChanged` | InitEvent:428 | 처리 내용 확인 필요 |
+| spdMain | CellClick | `spdMain_CellClick` | InitEvent:430 | 처리 내용 확인 필요 |
+| spdMain | CellDoubleClick | `SpdMain_CellDoubleClick` | InitEvent:431 | 처리 내용 확인 필요 |
+| spdMain | ActiveSheetChanged | `SpdMain_ActiveSheetChanged` | InitEvent:432 | dpPlanDate_Days.Text 를 DateTime.Now.ToShortDateString() 으로 설정함 (2039) |
+| spdMain | ActiveSheetChanging | `spdSub_ActiveSheetChanging` | InitEvent:433 | 핸들러명 접두어 spdSub, 대상 spdMain 임. 처리 내용 확인 필요 |
+| spdMain | ClipboardPasted | `SpdMain_ClipboardPasted` | InitEvent:434 | 붙여넣은 셀 Text 를 dtFcstType NAME 과 비교해 CODE 조회함 (2247). dtStockType 같은 방식 (2264) |
+| spdMain | ComboSelChange | `SpdMain_ComboSelChange` | InitEvent:435 | dtFcstType NAME → CODE (2306), dtStockType NAME → CODE (2315, 2369), dtPlant.Rows[0] PLANT_ID (2328, 2347) |
+
+## 5. Grid 구성 방식
+
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+- 메타 테이블 SCM_MST_SHEET_COLUMNS, PROGRAM_ID SCP0125 102행임. 시트별 18(Elec. Demand) + 22(MKT FCST) + 22(STOCK) + 19(Stock(2nd OCV)) + 21(Stock(Elec. Plant)) 합계와 일치함.
+- 시트 생성은 CreateSpread:312~316 AddSheet 5회임.
+- 컬럼 생성은 SpreadInfo.SetSheetHeaderColumn 호출 5곳임: InitSpread:355 MKT FCST, 375 Stock, 383 Stock(Elec. Plant), 390 Elec. Demand, 399 Stock(2nd OCV).
+- SetSpreadInit:422 에서 SetSheetHeaderColumnSCP(siObj, 1, false, "") 호출함. SetSpreadInit:418~419 는 sheetName "MKT FCST" 조건 안에 있음.
+- InitSpread:363~364 Stock 분기(360~375 줄) 안에서 drLine 의 CODE, NAME 을 읽음.
+- 코드 표시 변경은 SetVisibleSheetColumns:447~473 SetVisibleSheetColumn 9회임. division 값은 SetVisibleSheetColumns:440 GetCheckedListValue 로 얻음.
+
+### 5-1. division별 차이 (SetVisibleSheetColumns)
+
+| 시트 조건 | division 조건 | 컬럼 | 폭 | 표시 | 줄 |
+|---|---|---|---:|---|---:|
+| MKT FCST | division == "40" | PROJECT_CODE | 0 | 숨김 | 447 |
+| MKT FCST | division == "40" | PROJECT_CODE_40 | 100 | 표시 | 448 |
+| MKT FCST | 40 외 | PROJECT_CODE | 100 | 표시 | 452 |
+| MKT FCST | 40 외 | PROJECT_CODE_40 | 0 | 숨김 | 453 |
+| Stock 또는 Stock(Elec. Plant) | 시트 Stock 이고 division == "81_UC" | LINE_ID | 100 | 표시 | 461 |
+| Stock 또는 Stock(Elec. Plant) | 시트 Stock 이고 division == "81_UC" | BEFORE_DEGAS | 80 | 표시 | 462 |
+| Stock 또는 Stock(Elec. Plant) | 그 외 | LINE_ID | 0 | 숨김 | 467 |
+| Stock 또는 Stock(Elec. Plant) | 그 외 | BEFORE_DEGAS | 0 | 숨김 | 468 |
+| Elec. Demand | 조건 없음 | LINE_ID | 100 | 표시 | 473 |
+
+### 5-2. 표시 컬럼 수 (메타 + 코드 분기 반영)
+
+grid_effective.csv 는 14개 division 전부 메타 기본 수(22, 22, 21, 18, 19)로 집계함. 위 코드 분기를 반영하면 아래 수가 나옴.
+
+| 시트 | 메타 | 40 | 81_UC | 그 외 12개 division |
+|---|---:|---:|---:|---:|
+| MKT FCST | 22 | 21 (PROJECT_CODE 숨김) | 21 (PROJECT_CODE_40 숨김) | 21 (PROJECT_CODE_40 숨김) |
+| STOCK | 22 | 20 | 22 | 20 (LINE_ID, BEFORE_DEGAS 숨김) |
+| Stock(Elec. Plant) | 21 | 21 | 21 | 21 (메타에 LINE_ID, BEFORE_DEGAS 없음) |
+| Elec. Demand | 18 | 18 | 18 | 18 |
+| Stock(2nd OCV) | 19 | 19 | 19 | 19 |
+
+## 6. 확인 필요 항목
+
+1. GetSearchInfo:241 진입점 미연결로 추출됨. Form_Load, ClbDivision_SelectedIndexChanged, RefreshVersionNo 중 어디서 호출하는지 확인 필요.
+2. `SCP.SCP0125_GET_STOCK_ADJ` 와 `SCP.SCP0125_GET_STOCK_ADJ_UC`, `SCP.SCP0125_GET_STOCK_ELEC_PLNT` 와 `SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC` 를 고르는 조건 확인 필요. 호출 지점은 FindData_Main:659 1곳임.
+3. Stock(Elec. Plant) 시트 저장 SP 미확인. SCP0125_GET_STOCK_ELEC_PLNT 가 SCP_OPMZ_INV_ADJ 를 읽고 SCP0125_SAVE_STOCK_ADJ 가 같은 테이블에 씀.
+4. SaveButton 경로 중 Save_SecondOcv 뒤 FindData_Main 재호출만 추출됨. 다른 저장 SP 3개 뒤 재조회 여부 확인 필요.
+5. `biz:CommonData.CommonDataList` 5건(dtFcstType, dtIncoterms, dtStockType, dtDivision_GM, dtBefore_YN)의 LOOKUP 그룹 코드 값 확인 필요.
+6. 메타 시트명 STOCK, 코드 시트명 Stock 대소문자 다름. 프레임워크 시트명 비교 방식 확인 필요.
+7. SetVisibleSheetColumns:440 GetCheckedListValue 결과가 division 2개 이상 선택일 때 "40", "81_UC" 비교 결과 확인 필요.
+8. dtPlant, dtVersionNo, dtPlantSiteAll, drLine, dtTemp 데이터 출처 SP 확인 필요.
+9. "Plan Date" 라벨 2개(lciPlanDate → cboPlanDate, lciPlanDate_Days → dpPlanDate_Days)의 시트별 표시 전환 확인 필요.
+10. usrLayoutControl1 (657x184) parent 값 없음. 화면 사용 여부 확인 필요.
+11. Form_Load, spdMain_CellClick, SpdMain_CellDoubleClick, CboPlanDate_SelectedIndexChanged, spdSub_ActiveSheetChanging 처리 내용 확인 필요.
+12. EditButton:516, Insert_Row:732 의 버튼 연결 확인 필요.
+
+
+# 1차 분석서 — web_components.md
+# SCP0125 화면 컴포넌트 매핑
+
+## 1. 컨트롤 → React/Wijmo 매핑
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 (LayoutControlItem.Text) | 크기 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|---|
+| cboVersion | UsrComboBox | MKT FCST Ver. | 158x20 (항목 250x38) | Wijmo ComboBox | 값 목록 출처 확인 필요 |
+| cboPlanDate | UsrComboBox | Plan Date | 139x20 (항목 200x38) | Wijmo ComboBox | SelectedIndexChanged 핸들러 있음 |
+| cboDivision | UsrCombo | 미기재 (항목 컨트롤명 Division) | 152x20 (항목 200x38) | Wijmo MultiSelect 후보 | GetCheckedListValue 로 CODE 읽음. 다중 선택 여부 확인 필요 |
+| txtNickName | UsrTextBox | Nick Name | 186x22 (항목 250x38) | 텍스트 입력 | |
+| txtItem | UsrTextBox | Model | 186x22 (항목 250x38) | 텍스트 입력 | |
+| dpPlanDate_Days | UsrDatePicker | Plan Date | 89x20 (항목 150x38) | Wijmo InputDate | 기본값 오늘 (RefreshPlanDate:268, SpdMain_ActiveSheetChanged:2039) |
+| spdMain | FpSpread | 없음 | 1093x529, Dock Fill | Wijmo FlexGrid + 시트 탭 5개 | 시트 5개를 탭으로 전환함 |
+| spdMain_Sheet1 | SheetView | 없음 | | 없음 | Designer 기본 시트. 코드가 AddSheet 로 5개 생성함 |
+| usrConditionPanel1 | UsrConditionPanel | 없음 | 1093x45, Dock Top | 조회조건 영역 | UsrPanelType HidePanel |
+| usrLayoutControl2 | UsrLayoutControl | Text "usrLayoutControl2" | 1093x45, Dock Fill | 조회조건 레이아웃 | parent usrConditionPanel1 |
+| usrLayoutControl1 | UsrLayoutControl | 없음 | 657x184, Dock Fill | 확인 필요 | parent 값 없음 |
+| emptySpaceItem1, emptySpaceItem2 | EmptySpaceItem | 없음 | 10x38, 1310x10 | 여백 | |
+| imageList1 | ImageList | 없음 | | 확인 필요 | 사용처 미추출 |
+
+"Plan Date" 라벨은 cboPlanDate, dpPlanDate_Days 2개 컨트롤에 붙음. 시트별 표시 전환 여부 확인 필요.
+
+## 2. 화면 배치
+
+- props.csv 에 SplitContainer Orientation, SplitterDistance 행 0건. 분할 컨트롤 없음.
+- 상단: usrConditionPanel1 Dock Top, 높이 45.
+- 하단: spdMain Dock Fill, 높이 529.
+- 상하 비율 45 : 529 (7.8% : 92.2%, Designer 크기 기준). 좌우 분할 없음.
+- 조회조건 레이아웃 그룹 layoutControlGroup2 크기 1330x68, 패널 높이 45 와 다름. 컨트롤 배치 순서(Location)는 props.csv 에 없어 확인 필요.
+
+## 3. 시트별 Grid 컬럼
+
+규칙: 메타 SCM_MST_SHEET_COLUMNS 행은 14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 전부 '기본' 표시임. 코드 분기는 SetVisibleSheetColumns:447~473 이 바꿈. 라벨의 * 는 메타 원문임.
+
+### 3-1. `MKT FCST` (메타 22, 코드 반영 21)
+
+| 컬럼 | 라벨 | 출처 | division별 표시 |
+|---|---|---|---|
+| CELL_PROD_SITE_ID | Cell Prod site | META | 전체 |
+| CHG_QTY | Changed Qty* | META | 전체 |
+| CHG_RSN | Reason* | META | 전체 |
+| CHG_TYPE | Change Type | META | 전체 |
+| CUTOFF_YYYYMMDD | CUTOFF_YYYYMMDD | META | 전체 |
+| DIVISION_ID | Division* | META | 전체 |
+| DUE_DATE | Due Date* | META | 전체 |
+| FCST_TYPE | FCST Type | META | 전체 |
+| FCST_TYPE_NAME | FCST Type* | META | 전체 |
+| INCOTERMS | Incoterms* | META | 전체 |
+| ITEM_ID | Item* | META | 전체 |
+| LAST_UPDATE_DATE | Last Update Date | META | 전체 |
+| LAST_UPDATED_BY | Last Updated By | META | 전체 |
+| NICK_NAME | Nick Name | META | 전체 |
+| PLANT_SITE_ID | Plant site | META | 전체 |
+| PRE_CHG_QTY | PRE_CHG_QTY | META | 전체 |
+| PRE_CHG_RSN | PRE_CHG_RSN | META | 전체 |
+| PROJECT_CODE | Project Code | META + 코드 | 40 숨김 (447), 그 외 폭 100 표시 (452) |
+| PROJECT_CODE_40 | Project Code | META + 코드 | 40 폭 100 표시 (448), 그 외 숨김 (453) |
+| QTY | Origin Qty | META | 전체 |
+| SCM_SITE_ID | Sales site* | META | 전체 |
+| VERSION_NO | Version* | META | 전체 |
+
+### 3-2. `STOCK` (메타 22, 코드 반영 81_UC 22, 그 외 20)
+
+코드 시트명은 Stock, 메타 시트명은 STOCK 임.
+
+| 컬럼 | 라벨 | 출처 | division별 표시 |
+|---|---|---|---|
+| BEFORE_DEGAS | Before Degas* | META + 코드 | 81_UC 폭 80 표시 (462), 그 외 숨김 (468) |
+| CHG_QTY | Changed Qty* | META | 전체 |
+| CHG_RSN | Reason* | META | 전체 |
+| CHG_TYPE | Change Type | META | 전체 |
+| CUTOFF_YYYYMMDD | CUTOFF_YYYYMMDD | META | 전체 |
+| DIVISION_ID | Division* | META | 전체 |
+| FROM_SITE_ID | From site | META | 전체 |
+| INCOTERMS | Incoterms | META | 전체 |
+| INV_DATE | Date* | META | 전체 |
+| ITEM_ID | Item* | META | 전체 |
+| LAST_UPDATE_DATE | Last Update Date | META | 전체 |
+| LAST_UPDATED_BY | Last Updated By | META | 전체 |
+| LINE_ID | Line* | META + 코드 | 81_UC 폭 100 표시 (461), 그 외 숨김 (467). 콤보 값 drLine CODE, NAME (InitSpread:363~364) |
+| NICK_NAME | Nick Name | META | 전체 |
+| PRE_CHG_QTY | PRE_CHG_QTY | META | 전체 |
+| PRE_CHG_RSN | PRE_CHG_RSN | META | 전체 |
+| PROJECT_CODE | Project Code | META | 전체 |
+| QTY | Origin Qty | META | 전체 |
+| SCM_SITE_ID | SCM site* | META | 전체 |
+| SRCE_DIVS_CD | SRCE_DIVS_CD | META | 전체 |
+| STOCK_TYPE | Stock Type | META | 전체 |
+| STOCK_TYPE_NAME | Stock Type* | META | 전체 |
+
+### 3-3. `Stock(Elec. Plant)` (메타 21, 코드 반영 21)
+
+SetVisibleSheetColumns:467~468 이 LINE_ID, BEFORE_DEGAS 숨김을 호출하지만 이 시트 메타에 두 컬럼 없음.
+
+| 컬럼 | 라벨 | 출처 |
+|---|---|---|
+| CHG_QTY | Changed Qty* | META |
+| CHG_RSN | Reason* | META |
+| CHG_TYPE | Change Type | META |
+| CUTOFF_YYYYMMDD | CUTOFF_YYYYMMDD | META |
+| DIVISION_ID | Division* | META |
+| FROM_SITE_ID | From site | META |
+| INCOTERMS | Incoterms | META |
+| INV_DATE | Date* | META |
+| ITEM_ID | Item* | META |
+| LAST_UPDATE_DATE | Last Update Date | META |
+| LAST_UPDATED_BY | Last Updated By | META |
+| LOCATION_CODE | Location* | META |
+| NICK_NAME | Nick Name | META |
+| PRE_CHG_QTY | PRE_CHG_QTY | META |
+| PRE_CHG_RSN | PRE_CHG_RSN | META |
+| PROJECT_CODE | Project Code | META |
+| QTY | Origin Qty | META |
+| SCM_SITE_ID | SCM site* | META |
+| SRCE_DIVS_CD | SRCE_DIVS_CD | META |
+| STOCK_TYPE | Stock Type | META |
+| STOCK_TYPE_NAME | Stock Type* | META |
+
+### 3-4. `Elec. Demand` (메타 18, 코드 반영 18)
+
+| 컬럼 | 라벨 | 출처 | 비고 |
+|---|---|---|---|
+| CHG_QTY | Changed Qty* | META | |
+| CHG_RSN | Reason* | META | |
+| CHG_TYPE | Change Type | META | |
+| DIVISION_ID | Division* | META | |
+| ITEM_ID | Item* | META | |
+| LAST_UPDATE_DATE | Last Update Date | META | |
+| LAST_UPDATED_BY | Last Updated By | META | |
+| LINE_ID | Line* | META + 코드 | 폭 100 표시 (473) |
+| NICK_NAME | Nick Name | META | |
+| OPERATION_ID | Operation ID* | META | GetOperationByLine:2393 OPERATION_ID 읽음 (연결 시트 확인 필요) |
+| PLAN_START_YYYYMMDD | PLAN_START_YYYYMMDD | META | |
+| PLAN_TYPE | Plan Type* | META | |
+| PLANT_SITE_ID | Plant Site* | META | |
+| PRE_CHG_QTY | PRE_CHG_QTY | META | |
+| PRE_CHG_RSN | PRE_CHG_RSN | META | |
+| QTY | Origin Qty | META | |
+| SEQ | SEQ* | META | |
+| YYYYMMDD | Date* | META | |
+
+### 3-5. `Stock(2nd OCV)` (메타 19, 코드 반영 19)
+
+| 컬럼 | 라벨 | 출처 |
+|---|---|---|
+| CHG_QTY | Changed Qty* | META |
+| CHG_RSN | Reason* | META |
+| CHG_TYPE | Change Type | META |
+| CUTOFF_YYYYMMDD | CUTOFF_YYYYMMDD | META |
+| DIVISION_ID | Division* | META |
+| ITEM_ID | Item* | META |
+| LAST_UPDATE_DATE | Last Update Date | META |
+| LAST_UPDATED_BY | Last Updated By | META |
+| NICK_NAME | Nick Name | META |
+| OPERATION_ID | Operation ID* | META |
+| OPERATION_NAME | Operation | META |
+| PLANT_ID | Plant* | META |
+| PRE_CHG_QTY | PRE_CHG_QTY | META |
+| PRE_CHG_RSN | PRE_CHG_RSN | META |
+| QTY | Origin Qty | META |
+| SECOND_OCV_DATE | 2nd OCV Date | META |
+| SECOND_OCV_TIME | 2nd OCV Time | META |
+| STOCK_TYPE | Stock Type | META |
+| STOCK_TYPE_NAME | Stock Type* | META |
+
+### 3-6. 공통 헤더 스타일 (Designer.cs:428~431)
+
+HorizontalAlignment General, NoteIndicatorColor Red, Parent "ColumnHeaderDefaultEnhanced", VerticalAlignment General.
+
+## 4. 시트 연결 규칙
+
+| 코드 시트명 (AddSheet 줄) | 메타 시트명 | 연결 규칙 | 컬럼 생성 호출 | 조회 분기 줄 |
+|---|---|---|---|---:|
+| MKT FCST (312) | MKT FCST | META+코드연결 | SetSheetHeaderColumn InitSpread:355 | 561 |
+| Stock (313) | STOCK | META+코드연결 | SetSheetHeaderColumn InitSpread:375 | 572 |
+| Stock(Elec. Plant) (314) | Stock(Elec. Plant) | META+코드연결 | SetSheetHeaderColumn InitSpread:383 | 588 |
+| Elec. Demand (315) | Elec. Demand | META+코드연결 | SetSheetHeaderColumn InitSpread:390 | 603 |
+| Stock(2nd OCV) (316) | Stock(2nd OCV) | META+코드연결 | SetSheetHeaderColumn InitSpread:399 | 612 |
+
+- 시트 간 마스터, 디테일 연결 없음. 시트마다 조회 SP, 저장 SP 가 따로 있음.
+- 시작 시트 MKT FCST (InitSpread:410).
+- 콤보 컬럼 이름 → 코드 변환: FCST_TYPE_NAME → dtFcstType CODE, STOCK_TYPE_NAME → dtStockType CODE (SpdMain_ComboSelChange, SpdMain_ClipboardPasted). FCST_TYPE, STOCK_TYPE 컬럼에 넣는 대상 확인 필요.
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0125 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| 라벨 원문 | AS-IS 컨트롤 | TO-BE 후보 | 확인된 사실 | 미확인 |
+|---|---|---|---|---|
+| Division 항목 (Text 미기재) | cboDivision (UsrCombo) | MultiSelect 후보 | GetCheckedListValue 로 CODE 읽음 (RefreshPlanDate:256, RefreshVersionNo:283~284, RefreshSiteByDivision:294, SetVisibleSheetColumns:440, FindData_Main:564, 577, 593). SelectedIndexChanged 핸들러 있음 | 목록 출처, 다중 선택 여부, 라벨 원문 |
+| MKT FCST Ver. | cboVersion (UsrComboBox) | ComboBox | Insert_Row:732 에서 dtVersionNo 를 DIVISION_ID, CODE 로 걸러 YYYYMMDD 읽음 | 목록 출처, dtVersionNo 와 관계 |
+| Plan Date | cboPlanDate (UsrComboBox) | ComboBox | SelectedIndexChanged 핸들러 있음 | 목록 출처, 처리 내용 |
+| Plan Date | dpPlanDate_Days (UsrDatePicker) | InputDate | 기본값 오늘 (268). 시트 변경 때 오늘로 다시 설정 (2039) | cboPlanDate 와 시트별 전환 여부 |
+| Nick Name | txtNickName (UsrTextBox) | 텍스트 입력 | | SP 파라미터명 |
+| Model | txtItem (UsrTextBox) | 텍스트 입력 | | SP 파라미터명 |
+
+## 2. 액션별 호출 API 후보
+
+API 후보는 SP 1:1 대응으로 적음. API 경로명은 미확정임.
+
+| 액션 | AS-IS 진입 | 호출 SP | 비고 |
+|---|---|---|---|
+| 화면 진입 | Form_Load (.ctor:164) | CommonDataList LookupCommon 5건, SCP0125_GET_SEARCH_INFO 후보 | GetSearchInfo:241 진입점 미연결. 호출 시점 확인 필요 |
+| Division 변경 | ClbDivision_SelectedIndexChanged | 확인 필요 | RefreshPlanDate, RefreshVersionNo, RefreshSiteByDivision 연결 확인 필요 |
+| Plan Date 변경 | CboPlanDate_SelectedIndexChanged | 확인 필요 | |
+| 조회 MKT FCST | FindButton > FindData_Main (561, 659) | SCP0125_GET_MKT_FCST_ADJ | |
+| 조회 Stock | FindData_Main (572, 659) | SCP0125_GET_STOCK_ADJ, SCP0125_GET_STOCK_ADJ_UC | 선택 조건 확인 필요 |
+| 조회 Stock(Elec. Plant) | FindData_Main (588, 659) | SCP0125_GET_STOCK_ELEC_PLNT, SCP0125_GET_STOCK_ELEC_PLNT_UC | 선택 조건 확인 필요 |
+| 조회 Elec. Demand | FindData_Main (603, 659) | SCP0125_GET_MKT_FCST_ELEC_DEMAND | |
+| 조회 Stock(2nd OCV) | FindData_Main (612, 659) | SCP0125_GET_STOCK_SECOND_OCV | |
+| 저장 MKT FCST | SaveButton > Save_Data (1100) | SCP0125_SAVE_MKT_FCST_ADJ | |
+| 저장 Stock | SaveButton > Save_Data (1400) | SCP0125_SAVE_STOCK_ADJ | Stock(Elec. Plant) 저장 SP 확인 필요 |
+| 저장 Elec. Demand | SaveButton > Save_Data (1661) | SCP0125_SAVE_MKT_FCST_ELEC_DEMAND | |
+| 저장 Stock(2nd OCV) | SaveButton > Save_Data > Save_SecondOcv (1923) | SCP0125_SAVE_STOCK_SECOND_OCV | 저장 뒤 FindData_Main 재조회 |
+| 행 추가 | Insert_Row (732) | 없음 | 버튼 연결 확인 필요 |
+| 편집 | EditButton (516) | 없음 | 활성 시트 GetSheetInfo |
+| 시트 변경 | SpdMain_ActiveSheetChanged, spdSub_ActiveSheetChanging | 없음 | dpPlanDate_Days 오늘로 설정. SetVisibleSheetColumns 재호출 여부 확인 필요 |
+| 셀 콤보 선택 | SpdMain_ComboSelChange | 없음 (화면 내 변환) | NAME → CODE (dtFcstType, dtStockType), dtPlant PLANT_ID |
+| 붙여넣기 | SpdMain_ClipboardPasted | 없음 (화면 내 변환) | NAME → CODE (dtFcstType, dtStockType) |
+| 셀 클릭, 더블클릭 | spdMain_CellClick, SpdMain_CellDoubleClick | 확인 필요 | |
+
+## 3. division별 Grid 변형 요약
+
+| 시트 | 메타 컬럼 | division 40 | division 81_UC | 그 외 12개 |
+|---|---:|---|---|---|
+| MKT FCST | 22 | PROJECT_CODE_40 표시, PROJECT_CODE 숨김 (21) | PROJECT_CODE 표시, PROJECT_CODE_40 숨김 (21) | 81_UC 와 같음 (21) |
+| Stock | 22 | LINE_ID, BEFORE_DEGAS 숨김 (20) | LINE_ID 폭 100, BEFORE_DEGAS 폭 80 표시 (22) | 40 과 같음 (20) |
+| Stock(Elec. Plant) | 21 | 변형 없음 (21) | 변형 없음 (21) | 변형 없음 (21) |
+| Elec. Demand | 18 | LINE_ID 폭 100 표시 (18) | 같음 | 같음 |
+| Stock(2nd OCV) | 19 | 변형 없음 (19) | 같음 | 같음 |
+
+TO-BE 는 메타 SCM_MST_SHEET_COLUMNS 행 102개 그대로 쓰고 위 표시 전환을 화면 코드 또는 메타 division 행으로 옮겨야 함. 방식 결정 필요.
+
+## 4. 권한 (C/R/U/D) 관련 사실
+
+| 항목 | 사실 |
+|---|---|
+| 메뉴 권한 메타 | TB_FX_GroupMenuAuth 3행, TB_FX_MenuItemInfo 1행, TB_FX_ProgramInfo 1행. 행 내용 미확인 |
+| R | FindButton → GET SP 7개 |
+| C, U, D | SaveButton → 저장 SP 4개. SP 마다 INSERT, UPDATE, DELETE 함 |
+| 행 삭제 UI | 진입점 미추출. 저장 SP 안 DELETE 대상 행 표시 방식 확인 필요 |
+| 저장 로그 | 저장 SP 4개가 SCM_SYS_LOG_BATCH 에 INSERT 함 |
+
+## 5. 미확정 사항
+
+1. GetSearchInfo (SCP0125_GET_SEARCH_INFO) 호출 시점, 결과 사용처.
+2. _UC SP 2개 선택 조건.
+3. Stock(Elec. Plant) 시트 저장 SP.
+4. 저장 SP 3개(1100, 1400, 1661) 뒤 재조회 여부.
+5. 공통코드 5건 LOOKUP 그룹 코드 값.
+6. 조회조건 컨트롤 목록 출처 SP와 파라미터명 (cboDivision, cboVersion, cboPlanDate, txtNickName, txtItem, dpPlanDate_Days).
+7. "Plan Date" 컨트롤 2개 시트별 표시 전환.
+8. division 다중 선택 때 Grid 표시 전환 비교값.
+9. 메타 시트명 STOCK, 코드 시트명 Stock 대소문자 차이 처리.
+10. 권한 메타 5행 내용 (TB_FX_GroupMenuAuth 3, TB_FX_MenuItemInfo 1, TB_FX_ProgramInfo 1).
+11. dtPlant, dtPlantSiteAll, dtVersionNo, drLine, dtTemp 데이터 출처.
+12. Form_Load, spdMain_CellClick, SpdMain_CellDoubleClick, CboPlanDate_SelectedIndexChanged, spdSub_ActiveSheetChanging 처리 내용.
+
+
+# Fact Pack — SCP0125
+# SCP0125 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\Properties\Resources.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj | 72 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\Properties\Settings.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj | 31 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj | 2405 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.csproj | 523 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_MKT_FCST_ADJ | MATCH | SP SCP0125_GET_MKT_FCST_ADJ |
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ADJ | MATCH | SP SCP0125_GET_STOCK_ADJ |
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ADJ_UC | MATCH | SP SCP0125_GET_STOCK_ADJ_UC |
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ELEC_PLNT | MATCH | SP SCP0125_GET_STOCK_ELEC_PLNT |
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC | MATCH | SP SCP0125_GET_STOCK_ELEC_PLNT_UC |
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND | MATCH | SP SCP0125_GET_MKT_FCST_ELEC_DEMAND |
+| button:FindButton | FindButton > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_SECOND_OCV | MATCH | SP SCP0125_GET_STOCK_SECOND_OCV |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_MKT_FCST_ADJ | MATCH | SP SCP0125_GET_MKT_FCST_ADJ |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ADJ | MATCH | SP SCP0125_GET_STOCK_ADJ |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ADJ_UC | MATCH | SP SCP0125_GET_STOCK_ADJ_UC |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ELEC_PLNT | MATCH | SP SCP0125_GET_STOCK_ELEC_PLNT |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC | MATCH | SP SCP0125_GET_STOCK_ELEC_PLNT_UC |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND | MATCH | SP SCP0125_GET_MKT_FCST_ELEC_DEMAND |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv > FindData_Main | 659 | SCP.SCP0125_GET_STOCK_SECOND_OCV | MATCH | SP SCP0125_GET_STOCK_SECOND_OCV |
+| button:SaveButton | SaveButton > Save_Data | 1100 | SCP.SCP0125_SAVE_MKT_FCST_ADJ | MATCH | SP SCP0125_SAVE_MKT_FCST_ADJ |
+| button:SaveButton | SaveButton > Save_Data | 1400 | SCP.SCP0125_SAVE_STOCK_ADJ | MATCH | SP SCP0125_SAVE_STOCK_ADJ |
+| button:SaveButton | SaveButton > Save_Data | 1661 | SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND | MATCH | SP SCP0125_SAVE_MKT_FCST_ELEC_DEMAND |
+| button:SaveButton | SaveButton > Save_Data > Save_SecondOcv | 1923 | SCP.SCP0125_SAVE_STOCK_SECOND_OCV | MATCH | SP SCP0125_SAVE_STOCK_SECOND_OCV |
+| unreached:(진입점 미연결) | <field:dtFcstType> | 61 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtIncoterms> | 62 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtStockType> | 63 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtDivision_GM> | 64 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtBefore_YN> | 68 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | GetSearchInfo | 241 | SCP.SCP0125_GET_SEARCH_INFO | MATCH | SP SCP0125_GET_SEARCH_INFO |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH | 5 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER, UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |
+| SCP.SCP0125_GET_MKT_FCST_ADJ | MATCH | 1 | SP SCP0125_GET_MKT_FCST_ADJ | EXEC:SCP0125_GET_MKT_FCST_ADJ, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ADJ, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
+| SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND | MATCH | 1 | SP SCP0125_GET_MKT_FCST_ELEC_DEMAND | EXEC:SCP0125_GET_MKT_FCST_ELEC_DEMAND, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ELEC |  |
+| SCP.SCP0125_GET_SEARCH_INFO | MATCH | 1 | SP SCP0125_GET_SEARCH_INFO | EXEC:SCP0125_GET_SEARCH_INFO, SELECT:DM_MST_VERSION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN |  |
+| SCP.SCP0125_GET_STOCK_ADJ | MATCH | 1 | SP SCP0125_GET_STOCK_ADJ | EXEC:SCP0125_GET_STOCK_ADJ, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
+| SCP.SCP0125_GET_STOCK_ADJ_UC | MATCH | 1 | SP SCP0125_GET_STOCK_ADJ_UC | EXEC:SCP0125_GET_STOCK_ADJ_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
+| SCP.SCP0125_GET_STOCK_ELEC_PLNT | MATCH | 1 | SP SCP0125_GET_STOCK_ELEC_PLNT | EXEC:SCP0125_GET_STOCK_ELEC_PLNT, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPT_ENG_BOM_ELEC_SN, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
+| SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC | MATCH | 1 | SP SCP0125_GET_STOCK_ELEC_PLNT_UC | EXEC:SCP0125_GET_STOCK_ELEC_PLNT_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
+| SCP.SCP0125_GET_STOCK_SECOND_OCV | MATCH | 1 | SP SCP0125_GET_STOCK_SECOND_OCV | EXEC:SCP0125_GET_STOCK_SECOND_OCV, INSERT:#NICK_NAME_LIST, SELECT:SCM_MST_ITEM_SN, INSERT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_DNM_STOCK_SN, SELECT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_MMD_OPERATION_SN, SELECT:#NICK_NAME_LIST, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_INV_SECOND_OCV |  |
+| SCP.SCP0125_SAVE_MKT_FCST_ADJ | MATCH | 1 | SP SCP0125_SAVE_MKT_FCST_ADJ | EXEC:SCP0125_SAVE_MKT_FCST_ADJ, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:DM_PLN_NET_DEMAND, INSERT:SCP_OPMZ_DMD_ADJ, UPDATE:SCP_OPMZ_DMD_ADJ, DELETE:SCP_OPMZ_DMD_ADJ, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND | MATCH | 1 | SP SCP0125_SAVE_MKT_FCST_ELEC_DEMAND | EXEC:SCP0125_SAVE_MKT_FCST_ELEC_DEMAND, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPMZ_DMD_ELEC, INSERT:SCP_OPMZ_DMD_ELEC, UPDATE:SCP_OPMZ_DMD_ELEC, DELETE:SCP_OPMZ_DMD_ELEC, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0125_SAVE_STOCK_ADJ | MATCH | 1 | SP SCP0125_SAVE_STOCK_ADJ | EXEC:SCP0125_SAVE_STOCK_ADJ, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_INV_ADJ, UPDATE:SCP_OPMZ_INV_ADJ, DELETE:SCP_OPMZ_INV_ADJ, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0125_SAVE_STOCK_SECOND_OCV | MATCH | 1 | SP SCP0125_SAVE_STOCK_SECOND_OCV | EXEC:SCP0125_SAVE_STOCK_SECOND_OCV, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_INV_SECOND_OCV, UPDATE:SCP_OPMZ_INV_SECOND_OCV, DELETE:SCP_OPMZ_INV_SECOND_OCV, INSERT:SCM_SYS_LOG_BATCH |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| GetOperationByLine | dtPlant.Rows[0] | PLANT_ID |
+| GetOperationByLine | dtTemp.Rows[0] | OPERATION_ID |
+| InitControls | dr | CODE, NAME, DIVISION_ID |
+| InitControls | dtPlantSiteAll.Rows[i] | PLANT_ID, DIVISION_ID |
+| InitSpread | drLine | CODE, NAME |
+| Insert_Row | DBUtils.Filter(dtVersionNo, "DIVISION_ID = '" + division_id + "' AND CODE = '" + versionNo + "'").Rows[0] | YYYYMMDD |
+| SpdMain_ClipboardPasted | dtFcstType.Select().Where(c => c["NAME"].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault() | CODE |
+| SpdMain_ClipboardPasted | c | NAME |
+| SpdMain_ClipboardPasted | dtStockType.Select().Where(c => c["NAME"].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault() | CODE |
+| SpdMain_ComboSelChange | dtFcstType.Select().Where(c => c["NAME"].ToString() == siMain.ActiveSheet.Cells[e.Row, e.Column].Text).FirstOrDefault() | CODE |
+| SpdMain_ComboSelChange | c | NAME |
+| SpdMain_ComboSelChange | dtStockType.Select().Where(c => c["NAME"].ToString() == siMain.ActiveSheet.Cells[e.Row, e.Column].Text).FirstOrDefault() | CODE |
+| SpdMain_ComboSelChange | dtPlant.Rows[0] | PLANT_ID |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | RefreshPlanDate:256, RefreshVersionNo:283, RefreshVersionNo:284, RefreshSiteByDivision:294, SetVisibleSheetColumns:440, FindData_Main:564, FindData_Main:577, FindData_Main:593 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumn | InitSpread:355, InitSpread:375, InitSpread:383, InitSpread:390, InitSpread:399 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SetSheetHeaderColumnSCP | SetSpreadInit:422 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:164 |
+| cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:427 |
+| cboPlanDate | SelectedIndexChanged | CboPlanDate_SelectedIndexChanged | InitEvent:428 |
+| this.spdMain | CellClick | spdMain_CellClick | InitEvent:430 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:431 |
+| this.spdMain | ActiveSheetChanged | SpdMain_ActiveSheetChanged | InitEvent:432 |
+| this.spdMain | ActiveSheetChanging | spdSub_ActiveSheetChanging | InitEvent:433 |
+| this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:434 |
+| this.spdMain | ComboSelChange | SpdMain_ComboSelChange | InitEvent:435 |
+
+## 6. 컨트롤 (22개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 6 | lciVersion, lciPlanDate, Division, layoutControlItem1, layoutControlItem3, lciPlanDate_Days |
+| UsrLayoutControl | 2 | usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 2 | layoutControlGroup1, layoutControlGroup2 |
+| UsrTextBox | 2 | txtItem, txtNickName |
+| UsrComboBox | 2 | cboPlanDate, cboVersion |
+| EmptySpaceItem | 2 | emptySpaceItem1, emptySpaceItem2 |
+| UsrConditionPanel | 1 | usrConditionPanel1 |
+| UsrDatePicker | 1 | dpPlanDate_Days |
+| UsrCombo | 1 | cboDivision |
+| FpSpread | 1 | spdMain |
+| SheetView | 1 | spdMain_Sheet1 |
+| ImageList | 1 | imageList1 |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 318 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 102 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_GroupMenuAuth | 3 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0125 | Elec. Demand | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 | 18/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0125 | MKT FCST | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0125 | STOCK | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 | 22/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0125 | Stock(2nd OCV) | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 | 19/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0125 | Stock(Elec. Plant) | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: MKT FCST, Stock, Stock(Elec. Plant), Elec. Demand, Stock(2nd OCV)
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@InitSpread:355, SetSheetHeaderColumn@InitSpread:375, SetSheetHeaderColumn@InitSpread:383, SetSheetHeaderColumn@InitSpread:390, SetSheetHeaderColumn@InitSpread:399, SetSheetHeaderColumnSCP@SetSpreadInit:422
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| SetVisibleSheetColumns |  | 447 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "MKT FCST") ⟫ if(division == "40") |
+| SetVisibleSheetColumns |  | 448 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "MKT FCST") ⟫ if(division == "40") |
+| SetVisibleSheetColumns |  | 452 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "MKT FCST") ⟫ else!(division == "40") |
+| SetVisibleSheetColumns |  | 453 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "MKT FCST") ⟫ else!(division == "40") |
+| SetVisibleSheetColumns |  | 461 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "Stock"\|\| _sActiveSheetName == "Stock(Elec. Plant)") ⟫ if(_sActiveSheetName == "Stock"&& division == "81_UC") |
+| SetVisibleSheetColumns |  | 462 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "Stock"\|\| _sActiveSheetName == "Stock(Elec. Plant)") ⟫ if(_sActiveSheetName == "Stock"&& division == "81_UC") |
+| SetVisibleSheetColumns |  | 467 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "Stock"\|\| _sActiveSheetName == "Stock(Elec. Plant)") ⟫ else!(_sActiveSheetName == "Stock"&& division == "81_UC") |
+| SetVisibleSheetColumns |  | 468 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | if(_sActiveSheetName == "Stock"\|\| _sActiveSheetName == "Stock(Elec. Plant)") ⟫ else!(_sActiveSheetName == "Stock"&& division == "81_UC") |
+| SetVisibleSheetColumns |  | 473 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} \|\| {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} \|\| {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} |  | else!(_sActiveSheetName == "Stock"\|\| _sActiveSheetName == "Stock(Elec. Plant)") ⟫ if(_sActiveSheetName == "Elec. Demand") |
+| InitializeComponent |  | 428 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 429 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 430 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 431 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Elec. Demand | META+코드연결 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 |
+| MKT FCST | META+코드연결 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 |
+| STOCK | META+코드연결 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 | 22 |
+| Stock(2nd OCV) | META+코드연결 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 | 19 |
+| Stock(Elec. Plant) | META+코드연결 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (17 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","<field:dtFcstType>","61","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","<field:dtIncoterms>","62","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","<field:dtStockType>","63","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","<field:dtDivision_GM>","64","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","<field:dtBefore_YN>","68","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","GetSearchInfo","241","ctor","fox","SCP.SCP0125_GET_SEARCH_INFO","SCP.SCP0125_GET_SEARCH_INFO","MATCH","SP SCP0125_GET_SEARCH_INFO","EXEC:SCP0125_GET_SEARCH_INFO, SELECT:DM_MST_VERSION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_MKT_FCST_ADJ","SCP.SCP0125_GET_MKT_FCST_ADJ","MATCH","SP SCP0125_GET_MKT_FCST_ADJ","EXEC:SCP0125_GET_MKT_FCST_ADJ, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ADJ, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_STOCK_ADJ","SCP.SCP0125_GET_STOCK_ADJ","MATCH","SP SCP0125_GET_STOCK_ADJ","EXEC:SCP0125_GET_STOCK_ADJ, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_STOCK_ADJ_UC","SCP.SCP0125_GET_STOCK_ADJ_UC","MATCH","SP SCP0125_GET_STOCK_ADJ_UC","EXEC:SCP0125_GET_STOCK_ADJ_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_STOCK_ELEC_PLNT","SCP.SCP0125_GET_STOCK_ELEC_PLNT","MATCH","SP SCP0125_GET_STOCK_ELEC_PLNT","EXEC:SCP0125_GET_STOCK_ELEC_PLNT, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPT_ENG_BOM_ELEC_SN, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC","SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC","MATCH","SP SCP0125_GET_STOCK_ELEC_PLNT_UC","EXEC:SCP0125_GET_STOCK_ELEC_PLNT_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND","SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND","MATCH","SP SCP0125_GET_MKT_FCST_ELEC_DEMAND","EXEC:SCP0125_GET_MKT_FCST_ELEC_DEMAND, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ELEC","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","659","ctor","fox","SCP.SCP0125_GET_STOCK_SECOND_OCV","SCP.SCP0125_GET_STOCK_SECOND_OCV","MATCH","SP SCP0125_GET_STOCK_SECOND_OCV","EXEC:SCP0125_GET_STOCK_SECOND_OCV, INSERT:#NICK_NAME_LIST, SELECT:SCM_MST_ITEM_SN, INSERT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_DNM_STOCK_SN, SELECT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_MMD_OPERATION_SN, SELECT:#NICK_NAME_LIST, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_INV_SECOND_OCV","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","Save_Data","1100","ctor","fox","SCP.SCP0125_SAVE_MKT_FCST_ADJ","SCP.SCP0125_SAVE_MKT_FCST_ADJ","MATCH","SP SCP0125_SAVE_MKT_FCST_ADJ","EXEC:SCP0125_SAVE_MKT_FCST_ADJ, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:DM_PLN_NET_DEMAND, INSERT:SCP_OPMZ_DMD_ADJ, UPDATE:SCP_OPMZ_DMD_ADJ, DELETE:SCP_OPMZ_DMD_ADJ, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","Save_Data","1400","ctor","fox","SCP.SCP0125_SAVE_STOCK_ADJ","SCP.SCP0125_SAVE_STOCK_ADJ","MATCH","SP SCP0125_SAVE_STOCK_ADJ","EXEC:SCP0125_SAVE_STOCK_ADJ, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_INV_ADJ, UPDATE:SCP_OPMZ_INV_ADJ, DELETE:SCP_OPMZ_INV_ADJ, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","Save_Data","1661","ctor","fox","SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND","SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND","MATCH","SP SCP0125_SAVE_MKT_FCST_ELEC_DEMAND","EXEC:SCP0125_SAVE_MKT_FCST_ELEC_DEMAND, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPMZ_DMD_ELEC, INSERT:SCP_OPMZ_DMD_ELEC, UPDATE:SCP_OPMZ_DMD_ELEC, DELETE:SCP_OPMZ_DMD_ELEC, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","Save_SecondOcv","1923","ctor","fox","SCP.SCP0125_SAVE_STOCK_SECOND_OCV","SCP.SCP0125_SAVE_STOCK_SECOND_OCV","MATCH","SP SCP0125_SAVE_STOCK_SECOND_OCV","EXEC:SCP0125_SAVE_STOCK_SECOND_OCV, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_INV_SECOND_OCV, UPDATE:SCP_OPMZ_INV_SECOND_OCV, DELETE:SCP_OPMZ_INV_SECOND_OCV, INSERT:SCM_SYS_LOG_BATCH","",""
+```
+
+### FILE flow.csv (24 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_MKT_FCST_ADJ","MATCH","SP SCP0125_GET_MKT_FCST_ADJ","EXEC:SCP0125_GET_MKT_FCST_ADJ, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ADJ, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ADJ","MATCH","SP SCP0125_GET_STOCK_ADJ","EXEC:SCP0125_GET_STOCK_ADJ, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ADJ_UC","MATCH","SP SCP0125_GET_STOCK_ADJ_UC","EXEC:SCP0125_GET_STOCK_ADJ_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ELEC_PLNT","MATCH","SP SCP0125_GET_STOCK_ELEC_PLNT","EXEC:SCP0125_GET_STOCK_ELEC_PLNT, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPT_ENG_BOM_ELEC_SN, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC","MATCH","SP SCP0125_GET_STOCK_ELEC_PLNT_UC","EXEC:SCP0125_GET_STOCK_ELEC_PLNT_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND","MATCH","SP SCP0125_GET_MKT_FCST_ELEC_DEMAND","EXEC:SCP0125_GET_MKT_FCST_ELEC_DEMAND, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ELEC"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","FindButton","FindButton > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_SECOND_OCV","MATCH","SP SCP0125_GET_STOCK_SECOND_OCV","EXEC:SCP0125_GET_STOCK_SECOND_OCV, INSERT:#NICK_NAME_LIST, SELECT:SCM_MST_ITEM_SN, INSERT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_DNM_STOCK_SN, SELECT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_MMD_OPERATION_SN, SELECT:#NICK_NAME_LIST, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_INV_SECOND_OCV"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data","Save_Data","1100","SCP.SCP0125_SAVE_MKT_FCST_ADJ","MATCH","SP SCP0125_SAVE_MKT_FCST_ADJ","EXEC:SCP0125_SAVE_MKT_FCST_ADJ, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:DM_PLN_NET_DEMAND, INSERT:SCP_OPMZ_DMD_ADJ, UPDATE:SCP_OPMZ_DMD_ADJ, DELETE:SCP_OPMZ_DMD_ADJ, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data","Save_Data","1400","SCP.SCP0125_SAVE_STOCK_ADJ","MATCH","SP SCP0125_SAVE_STOCK_ADJ","EXEC:SCP0125_SAVE_STOCK_ADJ, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_INV_ADJ, UPDATE:SCP_OPMZ_INV_ADJ, DELETE:SCP_OPMZ_INV_ADJ, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data","Save_Data","1661","SCP.SCP0125_SAVE_MKT_FCST_ELEC_DEMAND","MATCH","SP SCP0125_SAVE_MKT_FCST_ELEC_DEMAND","EXEC:SCP0125_SAVE_MKT_FCST_ELEC_DEMAND, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCP_OPMZ_DMD_ELEC, INSERT:SCP_OPMZ_DMD_ELEC, UPDATE:SCP_OPMZ_DMD_ELEC, DELETE:SCP_OPMZ_DMD_ELEC, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv","Save_SecondOcv","1923","SCP.SCP0125_SAVE_STOCK_SECOND_OCV","MATCH","SP SCP0125_SAVE_STOCK_SECOND_OCV","EXEC:SCP0125_SAVE_STOCK_SECOND_OCV, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_INV_SECOND_OCV, UPDATE:SCP_OPMZ_INV_SECOND_OCV, DELETE:SCP_OPMZ_INV_SECOND_OCV, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_MKT_FCST_ADJ","MATCH","SP SCP0125_GET_MKT_FCST_ADJ","EXEC:SCP0125_GET_MKT_FCST_ADJ, SELECT:DM_PLN_NET_DEMAND, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ADJ, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ADJ","MATCH","SP SCP0125_GET_STOCK_ADJ","EXEC:SCP0125_GET_STOCK_ADJ, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ADJ_UC","MATCH","SP SCP0125_GET_STOCK_ADJ_UC","EXEC:SCP0125_GET_STOCK_ADJ_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_MST_FINAL_ITEM, INSERT:#NET_DEMAND, SELECT:DM_MST_VERSION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#INVENTORY_AGING_ORG, SELECT:SCM_DNM_STOCK_AGING_V, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, REF:FN_GET_ITEM_OPERATION_GROUP, SELECT:SCM_DNM_INTRANSIT_C, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:#NET_DEMAND, SELECT:SCM_MST_LOCATION, SELECT:#INVENTORY_AGING_ORG, INSERT:#SCP_INTRANSIT_I, SELECT:SCM_DNM_INTRANSIT_V, SELECT:SCM_MST_FINAL_ITEM_V, SELECT:SCM_MST_VMI_INT_SLOC, UPDATE:#SCP_INTRANSIT_I, SELECT:#SCP_INTRANSIT_I, INSERT:#CP_INFO, SELECT:SCP_MST_CELL_PROD_ASSY_MAP, SELECT:#CP_INFO, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ELEC_PLNT","MATCH","SP SCP0125_GET_STOCK_ELEC_PLNT","EXEC:SCP0125_GET_STOCK_ELEC_PLNT, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPT_ENG_BOM_ELEC_SN, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_ELEC_PLNT_UC","MATCH","SP SCP0125_GET_STOCK_ELEC_PLNT_UC","EXEC:SCP0125_GET_STOCK_ELEC_PLNT_UC, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_MODELING, SELECT:DM_PLN_NET_DEMAND, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, INSERT:#DIVISION, SELECT:SCM_MST_DIVISION, INSERT:#INVENTORY_ORG, SELECT:SCM_DNM_STOCK, SELECT:SCM_ITEM_M_SN, INSERT:#SCP_INVENTORY_I, SELECT:#INVENTORY_ORG, SELECT:SCM_MST_SITE, SELECT:#DIVISION, SELECT:SCP_OPT_ENG_DEMAND_SN, UPDATE:#SCP_INVENTORY_I, SELECT:#SCP_INVENTORY_I, SELECT:SCP_OPMZ_INV_ADJ, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_MKT_FCST_ELEC_DEMAND","MATCH","SP SCP0125_GET_MKT_FCST_ELEC_DEMAND","EXEC:SCP0125_GET_MKT_FCST_ELEC_DEMAND, SELECT:SCP_ANL_PRODUCTION_PLAN, SELECT:SCM_MST_ITEM_SN, SELECT:SCP_OPMZ_DMD_ELEC"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","button","SaveButton","SaveButton > Save_Data > Save_SecondOcv > FindData_Main","FindData_Main","659","SCP.SCP0125_GET_STOCK_SECOND_OCV","MATCH","SP SCP0125_GET_STOCK_SECOND_OCV","EXEC:SCP0125_GET_STOCK_SECOND_OCV, INSERT:#NICK_NAME_LIST, SELECT:SCM_MST_ITEM_SN, INSERT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_BOM_SN_V, SELECT:SCM_MST_SITE, SELECT:SCP_OPMZ_LOOKUP_MASTER_DETAIL, SELECT:SCM_DNM_STOCK_SN, SELECT:#OCV_EXCEPT_LIST, SELECT:SCM_MST_MMD_OPERATION_SN, SELECT:#NICK_NAME_LIST, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_OPMZ_INV_SECOND_OCV"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","unreached","(진입점 미연결)","GetSearchInfo","GetSearchInfo","241","SCP.SCP0125_GET_SEARCH_INFO","MATCH","SP SCP0125_GET_SEARCH_INFO","EXEC:SCP0125_GET_SEARCH_INFO, SELECT:DM_MST_VERSION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:STRING_SPLIT, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","unreached","(진입점 미연결)","<field:dtFcstType>","<field:dtFcstType>","61","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","unreached","(진입점 미연결)","<field:dtIncoterms>","<field:dtIncoterms>","62","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","unreached","(진입점 미연결)","<field:dtStockType>","<field:dtStockType>","63","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","unreached","(진입점 미연결)","<field:dtDivision_GM>","<field:dtDivision_GM>","64","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","unreached","(진입점 미연결)","<field:dtBefore_YN>","<field:dtBefore_YN>","68","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+```
+
+### FILE events.csv (9 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench",".ctor","164","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","427","cboDivision","SelectedIndexChanged","ClbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","428","cboPlanDate","SelectedIndexChanged","CboPlanDate_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","430","this.spdMain","CellClick","spdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","431","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","432","this.spdMain","ActiveSheetChanged","SpdMain_ActiveSheetChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","433","this.spdMain","ActiveSheetChanging","spdSub_ActiveSheetChanging","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","434","this.spdMain","ClipboardPasted","SpdMain_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitEvent","435","this.spdMain","ComboSelChange","SpdMain_ComboSelChange","+="
+```
+
+### FILE controls.csv (22 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","dpPlanDate_Days","GSCM.Windows.Forms.Controls.UsrDatePicker","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","txtItem","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","txtNickName","GSCM.Windows.Forms.Controls.UsrTextBox","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","cboPlanDate","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","cboVersion","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","lciVersion","DevExpress.XtraLayout.LayoutControlItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","lciPlanDate","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","Division","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","lciPlanDate_Days","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","spdMain","FarPoint.Win.Spread.FpSpread","this","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","imageList1","System.Windows.Forms.ImageList","","54"
+```
+
+### FILE props.csv (40 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","80","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","84","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","93","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","98","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","101","usrConditionPanel1","Size","new System.Drawing.Size(1093, 45)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","103","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","114","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","118","usrLayoutControl2","Size","new System.Drawing.Size(1093, 45)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","120","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","152","dpPlanDate_Days","Size","new System.Drawing.Size(89, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","187","txtItem","Size","new System.Drawing.Size(186, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","221","txtNickName","Size","new System.Drawing.Size(186, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","232","cboPlanDate","Size","new System.Drawing.Size(139, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","242","cboVersion","Size","new System.Drawing.Size(158, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","277","cboDivision","Size","new System.Drawing.Size(152, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","296","layoutControlGroup2","Size","new System.Drawing.Size(1330, 68)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","304","emptySpaceItem1","Size","new System.Drawing.Size(10, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","311","lciVersion","Control","this.cboVersion"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","316","lciVersion","Size","new System.Drawing.Size(250, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","318","lciVersion","Text","""MKT FCST Ver."""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","327","lciPlanDate","Control","this.cboPlanDate"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","332","lciPlanDate","Size","new System.Drawing.Size(200, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","334","lciPlanDate","Text","""Plan Date"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","343","Division","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","349","Division","Size","new System.Drawing.Size(200, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","360","emptySpaceItem2","Size","new System.Drawing.Size(1310, 10)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","365","layoutControlItem1","Control","this.txtNickName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","370","layoutControlItem1","Size","new System.Drawing.Size(250, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","372","layoutControlItem1","Text","""Nick Name"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","377","layoutControlItem3","Control","this.txtItem"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","382","layoutControlItem3","Size","new System.Drawing.Size(250, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","384","layoutControlItem3","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","391","lciPlanDate_Days","Control","this.dpPlanDate_Days"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","396","lciPlanDate_Days","Size","new System.Drawing.Size(150, 38)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","398","lciPlanDate_Days","Text","""Plan Date"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","406","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","411","spdMain","Size","new System.Drawing.Size(1093, 529)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","469","this","Text","""SCP0125_Workbench"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","RefreshPlanDate","268","dpPlanDate_Days","Text","DateTime.Now.ToShortDateString()"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ActiveSheetChanged","2039","dpPlanDate_Days","Text","DateTime.Now.ToShortDateString()"
+```
+
+### FILE grid_effective.csv (102 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Elec. Demand","META+코드연결","CHG_QTY","Changed Qty*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","CHG_RSN","Reason*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","CHG_TYPE","Change Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","ITEM_ID","Item*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","LAST_UPDATED_BY","Last Updated By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","LINE_ID","Line*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","NICK_NAME","Nick Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","OPERATION_ID","Operation ID*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","PLAN_START_YYYYMMDD","PLAN_START_YYYYMMDD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","PLAN_TYPE","Plan Type*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","PLANT_SITE_ID","Plant Site*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","PRE_CHG_QTY","PRE_CHG_QTY","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","PRE_CHG_RSN","PRE_CHG_RSN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","QTY","Origin Qty","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","SEQ","SEQ*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Elec. Demand","META+코드연결","YYYYMMDD","Date*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","CELL_PROD_SITE_ID","Cell Prod site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","CHG_QTY","Changed Qty*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","CHG_RSN","Reason*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","CHG_TYPE","Change Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","CUTOFF_YYYYMMDD","CUTOFF_YYYYMMDD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","DUE_DATE","Due Date*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","FCST_TYPE","FCST Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","FCST_TYPE_NAME","FCST Type*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","INCOTERMS","Incoterms*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","ITEM_ID","Item*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","LAST_UPDATED_BY","Last Updated By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","NICK_NAME","Nick Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","PLANT_SITE_ID","Plant site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","PRE_CHG_QTY","PRE_CHG_QTY","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","PRE_CHG_RSN","PRE_CHG_RSN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","PROJECT_CODE","Project Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","PROJECT_CODE_40","Project Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","QTY","Origin Qty","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","SCM_SITE_ID","Sales site*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"MKT FCST","META+코드연결","VERSION_NO","Version*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","BEFORE_DEGAS","Before Degas*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","CHG_QTY","Changed Qty*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","CHG_RSN","Reason*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","CHG_TYPE","Change Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","CUTOFF_YYYYMMDD","CUTOFF_YYYYMMDD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","FROM_SITE_ID","From site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","INCOTERMS","Incoterms","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","INV_DATE","Date*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","ITEM_ID","Item*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","LAST_UPDATED_BY","Last Updated By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","LINE_ID","Line*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","NICK_NAME","Nick Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","PRE_CHG_QTY","PRE_CHG_QTY","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","PRE_CHG_RSN","PRE_CHG_RSN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","PROJECT_CODE","Project Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","QTY","Origin Qty","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","SCM_SITE_ID","SCM site*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","SRCE_DIVS_CD","SRCE_DIVS_CD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","STOCK_TYPE","Stock Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"STOCK","META+코드연결","STOCK_TYPE_NAME","Stock Type*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","CHG_QTY","Changed Qty*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","CHG_RSN","Reason*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","CHG_TYPE","Change Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","CUTOFF_YYYYMMDD","CUTOFF_YYYYMMDD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","ITEM_ID","Item*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","LAST_UPDATED_BY","Last Updated By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","NICK_NAME","Nick Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","OPERATION_ID","Operation ID*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","OPERATION_NAME","Operation","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","PLANT_ID","Plant*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","PRE_CHG_QTY","PRE_CHG_QTY","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","PRE_CHG_RSN","PRE_CHG_RSN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","QTY","Origin Qty","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","SECOND_OCV_DATE","2nd OCV Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","SECOND_OCV_TIME","2nd OCV Time","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","STOCK_TYPE","Stock Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(2nd OCV)","META+코드연결","STOCK_TYPE_NAME","Stock Type*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","CHG_QTY","Changed Qty*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","CHG_RSN","Reason*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","CHG_TYPE","Change Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","CUTOFF_YYYYMMDD","CUTOFF_YYYYMMDD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","FROM_SITE_ID","From site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","INCOTERMS","Incoterms","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","INV_DATE","Date*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","ITEM_ID","Item*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","LAST_UPDATED_BY","Last Updated By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","LOCATION_CODE","Location*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","NICK_NAME","Nick Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","PRE_CHG_QTY","PRE_CHG_QTY","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","PRE_CHG_RSN","PRE_CHG_RSN","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","PROJECT_CODE","Project Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","QTY","Origin Qty","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","SCM_SITE_ID","SCM site*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","SRCE_DIVS_CD","SRCE_DIVS_CD","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","STOCK_TYPE","Stock Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Stock(Elec. Plant)","META+코드연결","STOCK_TYPE_NAME","Stock Type*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+```
+
+### FILE grid_code.csv (45 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","312","MKT FCST","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ MKT FCST ¦ MKT FCST ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMktFcst ¦ SpdSheet.shtMktFcst ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","313","Stock","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Stock ¦ Stock ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtStock ¦ SpdSheet.shtStock ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","314","Stock(Elec. Plant)","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Stock(Elec. Plant) ¦ Stock(Elec. Plant) ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtStockElec ¦ SpdSheet.shtStockElec ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","315","Elec. Demand","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Elec. Demand ¦ Elec. Demand ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtElecDemand ¦ SpdSheet.shtElecDemand ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","316","Stock(2nd OCV)","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Stock(2nd OCV) ¦ Stock(2nd OCV) ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtStockSecondOcv ¦ SpdSheet.shtStockSecondOcv ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","318","MKT FCST","SHEET","GetSheetInfo","HARDCODED","","","","{?spdMain.Name} ¦ MKT FCST","","","spdMain.Name ¦ SpdSheet.shtMktFcst"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","321","Stock","SHEET","GetSheetInfo","HARDCODED","","","","{?spdMain.Name} ¦ Stock","","","spdMain.Name ¦ SpdSheet.shtStock"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","325","Stock(Elec. Plant)","SHEET","GetSheetInfo","HARDCODED","","","","{?spdMain.Name} ¦ Stock(Elec. Plant)","","","spdMain.Name ¦ SpdSheet.shtStockElec"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","328","Elec. Demand","SHEET","GetSheetInfo","HARDCODED","","","","{?spdMain.Name} ¦ Elec. Demand","","","spdMain.Name ¦ SpdSheet.shtElecDemand"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","333","Stock(2nd OCV)","SHEET","GetSheetInfo","HARDCODED","","","","{?spdMain.Name} ¦ Stock(2nd OCV)","","","spdMain.Name ¦ SpdSheet.shtStockSecondOcv"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","CreateSpread","336","Stock(2nd OCV)","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","345","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","if(spreadInfo.SheetName == ""MKT FCST"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","355","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1","siObj,iColumnHeaderRowCount","if(spreadInfo.SheetName == ""MKT FCST"")","spreadInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","360","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ if(spreadInfo.SheetName == ""Stock"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","375","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1","siObj,iColumnHeaderRowCount","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ if(spreadInfo.SheetName == ""Stock"")","spreadInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","381","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ else!(spreadInfo.SheetName == ""Stock"") ⟫ if(spreadInfo.SheetName == ""Stock(Elec. Plant)"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","383","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1","siObj,iColumnHeaderRowCount","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ else!(spreadInfo.SheetName == ""Stock"") ⟫ if(spreadInfo.SheetName == ""Stock(Elec. Plant)"")","spreadInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","388","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ else!(spreadInfo.SheetName == ""Stock"") ⟫ else!(spreadInfo.SheetName == ""Stock(Elec. Plant)"") ⟫ if(spreadInfo.SheetName == ""Elec. Demand"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","390","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1","siObj,iColumnHeaderRowCount","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ else!(spreadInfo.SheetName == ""Stock"") ⟫ else!(spreadInfo.SheetName == ""Stock(Elec. Plant)"") ⟫ if(spreadInfo.SheetName == ""Elec. Demand"")","spreadInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","397","","SHEET","InitSheet","EXPR","","","","{?spreadInfo.SheetName}","","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ else!(spreadInfo.SheetName == ""Stock"") ⟫ else!(spreadInfo.SheetName == ""Stock(Elec. Plant)"") ⟫ else!(spreadInfo.SheetName == ""Elec. Demand"") ⟫ if(spreadInfo.SheetName == ""Stock(2nd OCV)"")","spreadInfo.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","399","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1","siObj,iColumnHeaderRowCount","else!(spreadInfo.SheetName == ""MKT FCST"") ⟫ else!(spreadInfo.SheetName == ""Stock"") ⟫ else!(spreadInfo.SheetName == ""Stock(Elec. Plant)"") ⟫ else!(spreadInfo.SheetName == ""Elec. Demand"") ⟫ if(spreadInfo.SheetName == ""Stock(2nd OCV)"")","spreadInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","409","0","SHEET","ChangeSheet","EXPR","","","","0","","","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","410","MKT FCST","SHEET","ChangeActiveSheet","HARDCODED","","","","MKT FCST","sSheetName","","SpdSheet.shtMktFcst"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetSpreadInit","418","0","SHEET","ChangeSheet","EXPR","","","","0","","if(sheetName.Equals(""MKT FCST""))","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetSpreadInit","419","0","SHEET","InitSheet","EXPR","","","","0","","if(sheetName.Equals(""MKT FCST""))","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetSpreadInit","422","0","META_BUILD","SetSheetHeaderColumnSCP","EXPR","","","","{p:siObj} ¦ 1 ¦ {?false} ¦ ","siObj,iColumnHeaderRowCount,chkAll,datePreColumnName","","siObj ¦ 1 ¦ false ¦ """""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","447","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ PROJECT_CODE ¦ 0 ¦ {?false}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""MKT FCST"") ⟫ if(division == ""40"")","siMain ¦ DefColumns.PROJECT_CODE ¦ 0 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","448","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ PROJECT_CODE_40 ¦ 100 ¦ {?true}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""MKT FCST"") ⟫ if(division == ""40"")","siMain ¦ DefColumns.PROJECT_CODE_40 ¦ 100 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","452","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ PROJECT_CODE ¦ 100 ¦ {?true}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""MKT FCST"") ⟫ else!(division == ""40"")","siMain ¦ DefColumns.PROJECT_CODE ¦ 100 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","453","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ PROJECT_CODE_40 ¦ 0 ¦ {?false}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""MKT FCST"") ⟫ else!(division == ""40"")","siMain ¦ DefColumns.PROJECT_CODE_40 ¦ 0 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","461","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ LINE_ID ¦ 100 ¦ {?true}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""Stock""|| _sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ if(_sActiveSheetName == ""Stock""&& division == ""81_UC"")","siMain ¦ DefColumns.LINE_ID ¦ 100 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","462","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ BEFORE_DEGAS ¦ 80 ¦ {?true}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""Stock""|| _sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ if(_sActiveSheetName == ""Stock""&& division == ""81_UC"")","siMain ¦ DefColumns.BEFORE_DEGAS ¦ 80 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","467","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ LINE_ID ¦ 0 ¦ {?false}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""Stock""|| _sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ else!(_sActiveSheetName == ""Stock""&& division == ""81_UC"")","siMain ¦ DefColumns.LINE_ID ¦ 0 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","468","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ BEFORE_DEGAS ¦ 0 ¦ {?false}","si,columnName,columnWidth,visible","if(_sActiveSheetName == ""Stock""|| _sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ else!(_sActiveSheetName == ""Stock""&& division == ""81_UC"")","siMain ¦ DefColumns.BEFORE_DEGAS ¦ 0 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SetVisibleSheetColumns","473","","OVERRIDE","SetVisibleSheetColumn","HARDCODED","","","","{?GetSheetInfo(spdMain.Name, SpdSheet.shtMktFcst)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStock)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockElec)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtElecDemand)} || {?GetSheetInfo(spdMain.Name, SpdSheet.shtStockSecondOcv)} || {?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ LINE_ID ¦ 100 ¦ {?true}","si,columnName,columnWidth,visible","else!(_sActiveSheetName == ""Stock""|| _sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ if(_sActiveSheetName == ""Elec. Demand"")","siMain ¦ DefColumns.LINE_ID ¦ 100 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","EditButton","516","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","if(spdMain != null)","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","561","MKT FCST","SHEET","ChangeSheet","HARDCODED","","","","MKT FCST","","if(_sActiveSheetName == ""MKT FCST"")","SpdSheet.shtMktFcst"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","572","Stock","SHEET","ChangeSheet","HARDCODED","","","","Stock","","else!(_sActiveSheetName == ""MKT FCST"") ⟫ if(_sActiveSheetName == ""Stock"")","SpdSheet.shtStock"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","588","Stock(Elec. Plant)","SHEET","ChangeSheet","HARDCODED","","","","Stock(Elec. Plant)","","else!(_sActiveSheetName == ""MKT FCST"") ⟫ else!(_sActiveSheetName == ""Stock"") ⟫ if(_sActiveSheetName == ""Stock(Elec. Plant)"")","SpdSheet.shtStockElec"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","603","Elec. Demand","SHEET","ChangeSheet","HARDCODED","","","","Elec. Demand","","else!(_sActiveSheetName == ""MKT FCST"") ⟫ else!(_sActiveSheetName == ""Stock"") ⟫ else!(_sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ if(_sActiveSheetName == ""Elec. Demand"")","SpdSheet.shtElecDemand"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","FindData_Main","612","Stock(2nd OCV)","SHEET","ChangeSheet","HARDCODED","","","","Stock(2nd OCV)","","else!(_sActiveSheetName == ""MKT FCST"") ⟫ else!(_sActiveSheetName == ""Stock"") ⟫ else!(_sActiveSheetName == ""Stock(Elec. Plant)"") ⟫ else!(_sActiveSheetName == ""Elec. Demand"") ⟫ if(_sActiveSheetName == ""Stock(2nd OCV)"")","SpdSheet.shtStockSecondOcv"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","428","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","429","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","430","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.Designer.cs","SCP0125_Workbench","InitializeComponent","431","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (23 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitControls","214","dr","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitControls","214","dtPlantSiteAll.Rows[i]","PLANT_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitControls","215","dr","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitControls","215","dtPlantSiteAll.Rows[i]","PLANT_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitControls","216","dr","DIVISION_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitControls","216","dtPlantSiteAll.Rows[i]","DIVISION_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","363","drLine","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","InitSpread","364","drLine","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","Insert_Row","732","DBUtils.Filter(dtVersionNo, ""DIVISION_ID = '"" + division_id + ""' AND CODE = '"" + versionNo + ""'"").Rows[0]","YYYYMMDD","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ClipboardPasted","2247","dtFcstType.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ClipboardPasted","2247","c","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ClipboardPasted","2264","dtStockType.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ClipboardPasted","2264","c","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2306","dtFcstType.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[e.Row, e.Column].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2306","c","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2315","dtStockType.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[e.Row, e.Column].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2315","c","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2328","dtPlant.Rows[0]","PLANT_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2347","dtPlant.Rows[0]","PLANT_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2369","dtStockType.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[e.Row, e.Column].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","SpdMain_ComboSelChange","2369","c","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","GetOperationByLine","2386","dtPlant.Rows[0]","PLANT_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0125_Workbench\SCP0125_Workbench.cs","SCP0125_Workbench","GetOperationByLine","2393","dtTemp.Rows[0]","OPERATION_ID","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

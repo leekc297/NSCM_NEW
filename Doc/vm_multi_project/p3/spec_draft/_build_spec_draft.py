@@ -40,6 +40,8 @@ TERMS = [  # (원문 표현, 요구 원장 판 표현) 앞에서부터 적용
 GENERIC = (re.compile(r'(?i)\bAS-IS\b|As-Is'), '요구 원장')
 UNRESOLVED = re.compile(r'(?i)as-?is|asis|GSCM|Roslyn|ScriptDom|MSSQL|C#|\.cs\b|\bparser\b')
 EN_GENERIC = (re.compile(r'(?i)\bAS-IS\b'), 'spec ledger')
+# 'AS-IS 가/는/를/와' 를 낱말만 바꾸면 '요구 원장 가' 가 남음. 받침 있는 '원장' 에 맞는 조사로 붙여 씀(개선안 20261213115858_SELF)
+JOSA_FIX = (re.compile(r'요구 원장 (가|는|를|와)(?![가-힣])'), {'가': '이', '는': '은', '를': '을', '와': '과'})
 MOD_RX = [rx for kind, rx, _ in doc_style.rules() if kind == '수식어']
 # 자동 정리로 남는 문장 규칙 위반은 아래 표로 고친다(원문 → 판). 생성 뒤 검사에서 나온 것만 넣는다.
 FIX = [
@@ -84,6 +86,7 @@ def convert(text, en=False):
     rx, rep = EN_GENERIC if en else GENERIC
     t, n = rx.subn(rep, t)
     g = n > 0
+    t = JOSA_FIX[0].sub(lambda m: '요구 원장' + JOSA_FIX[1][m.group(1)], t)
     if UNRESOLVED.search(t):
         return tidy(t), '미해결'
     return tidy(t), '변환(용어표)' if hit and not g else ('변환(일반 치환)' if g else '변환(용어표)')

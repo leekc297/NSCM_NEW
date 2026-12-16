@@ -1,0 +1,3 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,A82,용어,"_CITY call-proc, GET_",call-proc → 서버 호출(규칙 19),"CITY 직접 타이핑 시 city_name 파생(SetCityCode): iter-2 구현(G1): 도시팝업 경로(R11/R12)에 더해 CITY 셀 직접 편집 → utils/distributionRoute.cityLookup.ts(SEARCH_CITY call-proc, GET_COUNTRY_CITY) async 조회로 FROM/TO_CITY_NAME 파생. 매칭 없으면 name 비워 저장검증에서 차단. SP·PROC_M·버튼/API/권한 전건 등록 확인(05_register.sql iter-2 블록). 실 async 반영·잠금컬럼 갱신 육안은 사용자 확인 축.",문장

@@ -39,6 +39,22 @@ def rcsv(f):
         return []
 
 
+def compact_times(times, keep=3, limit=4):
+    """2026-12-16 사용자: 실행 시각이 10분 간격이거나 칸을 넘으면 예시 몇 개와 '10분 간격' 으로 줄임.
+    시각 limit 개 이하 = 그대로. 같은 간격 = '[시작~끝 ]N분 간격(예시 keep 개 외 M개)'. 간격이 다르면 '예시 keep 개 외 M개'"""
+    ts = [t for t in (times or []) if re.fullmatch(r'\d{2}:\d{2}', t)]
+    if len(ts) <= limit:
+        return ', '.join(times or [])
+    mins = sorted({int(t[:2]) * 60 + int(t[3:]) for t in ts}); hm = [f'{m // 60:02d}:{m % 60:02d}' for m in mins]
+    gaps = {b - a for a, b in zip(mins, mins[1:])}
+    ex = f"{', '.join(hm[:keep])} 외 {len(hm) - keep}개"
+    if len(gaps) == 1:
+        g = gaps.pop(); unit = f'{g // 60}시간' if g % 60 == 0 else f'{g}분'
+        whole = mins[0] < g and mins[-1] + g >= 1440
+        return f"{'' if whole else hm[0] + '~' + hm[-1] + ' '}{unit} 간격({ex})"
+    return ex
+
+
 def cal_info(ri):
     """DBMS_SCHEDULER 달력 문자열 → { days, every, times, hours, text }"""
     d = {}
@@ -63,7 +79,7 @@ def cal_info(ri):
     else:
         every = ''; hours = hrs or [0]
         times = [f'{h:02d}:{m:02d}' for h in (hrs or [0]) for m in mins]
-        text = f'{days} {", ".join(times)}'
+        text = f'{days} {compact_times(times)}'
     return {'days': days, 'every': every, 'times': times, 'hours': hours, 'text': text.strip()}
 
 
@@ -271,3 +287,90 @@ def batch_facts(db, mod, mod_procs):
                          'group': g, 'ext': e, 'lastOutcome': '', 'lastRun': '', 'runs': '', 'failed': '', 'basis': basis})
             tl.append(ref_row(job, 'N', tms, basis))
     return rows, tl
+
+
+def lookup_facts(db, S, sps, fe_root):
+    """2026-12-16 사용자: 모듈이 쓰는 LOOKUP 데이터(SCM_ADM_LOOKUP_MASTER, _DETAIL)를 운영자 매뉴얼에 넣음.
+    S = facts/screens.csv 행, sps = 화면 프로시저 + 배치 실행 프로시저. 사용 근거 4곳(TO-BE 원천만)
+      프로시저 = ALL_SOURCE 본문(LOOKUP 을 부르는 본문의 따옴표 값 중 LOOKUP_TYPE 과 같은 것)
+      그리드 콤보 = SCM_MST_SHEET_COLUMNS.CELL_COMBO_DATA_TYPE(콤보 SQL 이 @lookupType 을 받으면 ATTRIBUTE1 = LOOKUP_TYPE)
+      콤보 SQL = SCM_ADM_CMBO_SQL_M.SQL_DTL_CTN 의 따옴표 값
+      화면 코드 = 메뉴 ROUTE_PATH 의 FE 페이지 폴더(.ts, .tsx) 따옴표 값
+    한계: LOOKUP_TYPE 을 변수로 넘기는 호출(값이 실행 때 정해짐)은 잡지 못함. 이 한계를 반환 limits 에 적음"""
+    c = db.cur
+    c.execute(f"SELECT LOOKUP_TYPE, DESCRIPTION, LOOKUP_GROUP, VALID_YN FROM {OWNER}.SCM_ADM_LOOKUP_MASTER")
+    M = {r[0]: {'desc': r[1] or '', 'group': r[2] or '', 'valid': r[3] or ''} for r in c.fetchall() if r[0]}
+    c.execute(f"SELECT LOOKUP_TYPE, COUNT(*), SUM(CASE WHEN VALID_YN = 'Y' THEN 1 ELSE 0 END) FROM {OWNER}.SCM_ADM_LOOKUP_MASTER_DETAIL GROUP BY LOOKUP_TYPE")
+    CNT = {r[0]: (int(r[1] or 0), int(r[2] or 0)) for r in c.fetchall()}
+    c.execute(f"SELECT SQL_ID, SQL_DTL_CTN FROM {OWNER}.SCM_ADM_CMBO_SQL_M WHERE NVL(USE_YN, 'Y') = 'Y'")
+    CB = {r[0]: (r[1].read() if hasattr(r[1], 'read') else (r[1] or '')) for r in c.fetchall() if r[0]}
+    rx_q = re.compile(r"""['"]([A-Za-z][A-Za-z0-9_]{2,})['"]""")
+    rx_lt = re.compile(r"""(?i)(?:LOOKUP_TYPE\s*(?:=|IN\s*\()\s*|lookupType\s*[:=]\s*)['"]([A-Za-z0-9_]{3,})['"]""")
+    U = {}
+
+    def add(t, via, scr=None, proc=None):
+        u = U.setdefault(t, {'via': set(), 'screens': set(), 'procs': set()}); u['via'].add(via)
+        if scr:
+            u['screens'].add(scr)
+        if proc:
+            u['procs'].add(proc)
+
+    def near(txt):
+        """'LOOKUP' 글자 뒤 300자 안 + LOOKUP 상수 블록(LOOKUP_X = { … }) 안의 따옴표 값만(흔한 값 'SYSTEM', 'CITY' 오인 방지)"""
+        rg = [(m.start(), m.start() + 300) for m in re.finditer(r'(?i)lookup', txt)]
+        rg += [(m.start(), m.end()) for m in re.finditer(r'(?s)\bLOOKUP\w*\s*=\s*\{.*?\}', txt)]
+        return {m.group(1) for m in rx_q.finditer(txt) if m.group(1) in M and any(a <= m.start() < b for a, b in rg)}
+
+    def scan(txt, via, scr=None, proc=None, combo=True):
+        hit = near(txt) | set(rx_lt.findall(txt))
+        for t in hit:
+            add(t, via, scr, proc)
+        if combo:
+            for cid in {m for m in rx_q.findall(txt) if m in CB}:
+                for t in near(CB[cid]) | set(rx_lt.findall(CB[cid])):
+                    add(t, f'콤보 SQL {cid}', scr, proc)
+    scr_of = {}
+    for s in S:
+        for p in s['sps'].split():
+            scr_of.setdefault(p, set()).add(s['id'])
+    for p in sorted(set(sps)):
+        b = db.source(p)
+        b = re.sub(r'(?s)/\*.*?\*/', ' ', b); b = re.sub(r'--[^\n]*', ' ', b)
+        if 'LOOKUP' in b.upper():
+            for sc in (scr_of.get(p) or {None}):
+                scan(b, '프로시저', sc, p, combo=False)
+    ids = [s['id'] for s in S]
+    if ids:
+        c.execute(f"SELECT PROGRAM_ID, CELL_COMBO_DATA_TYPE, ATTRIBUTE1 FROM {OWNER}.SCM_MST_SHEET_COLUMNS WHERE CELL_COMBO_DATA_TYPE IS NOT NULL AND NVL(VALID_YN, 'Y') = 'Y' AND PROGRAM_ID IN ("
+                  + ','.join(f':b{i}' for i in range(len(ids))) + ')', {f'b{i}': v for i, v in enumerate(ids)})
+        for pid, ct, a1 in c.fetchall():
+            if ct in M:
+                add(ct, '그리드 콤보', pid)
+            elif ct in CB:
+                if '@lookupType' in CB[ct] and a1:
+                    add(a1, f'그리드 콤보 {ct}', pid)
+                for t in near(CB[ct]) | set(rx_lt.findall(CB[ct])):
+                    add(t, f'콤보 SQL {ct}', pid)
+        c.execute(f"SELECT MNU_ID, ROUTE_PATH FROM {OWNER}.SCM_ADM_MNU_M WHERE ROUTE_PATH IS NOT NULL AND MNU_ID IN ("
+                  + ','.join(f':b{i}' for i in range(len(ids))) + ')', {f'b{i}': v for i, v in enumerate(ids)})
+        for mid, rp in c.fetchall():
+            seg = [x for x in rp.split('/') if x]
+            d = os.path.join(fe_root, 'features', seg[0], 'src', 'pages', seg[-1]) if len(seg) >= 2 else ''
+            for dp, _dn, fs in (os.walk(d) if d and os.path.isdir(d) else []):
+                for f in fs:
+                    if f.endswith(('.ts', '.tsx')) and not f.endswith(('.test.ts', '.test.tsx', '.spec.ts')):
+                        try:
+                            scan(open(os.path.join(dp, f), encoding='utf-8', errors='replace').read(), '화면 코드', mid)
+                        except OSError:
+                            pass
+    rows = []
+    for t in sorted(U):
+        m = M.get(t); n, v = CNT.get(t, (0, 0)); smp = []
+        if m and v:
+            c.execute(f"SELECT SEGMENT1, SEGMENT2 FROM {OWNER}.SCM_ADM_LOOKUP_MASTER_DETAIL WHERE LOOKUP_TYPE = :t AND VALID_YN = 'Y' ORDER BY DISPLAY_SEQ, SEGMENT1", t=t)
+            smp = [f"{a}{'(' + b + ')' if b and b != a else ''}" for a, b in c.fetchmany(3)]
+        u = U[t]
+        rows.append({'lookupType': t, 'registered': 'Y' if m else 'N', 'desc': (m or {}).get('desc', '').replace('\n', ' '), 'group': (m or {}).get('group', ''),
+                     'masterValid': (m or {}).get('valid', ''), 'rows': n, 'validRows': v, 'sample': ', '.join(smp),
+                     'screens': ' '.join(sorted(u['screens'])), 'procs': ' '.join(sorted(u['procs'])), 'via': ' / '.join(sorted(u['via']))})
+    return rows, ['LOOKUP_TYPE 을 변수로 넘기는 호출은 실행 때 값이 정해져 원문에서 찾지 못함']

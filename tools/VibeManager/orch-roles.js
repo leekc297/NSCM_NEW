@@ -57,7 +57,7 @@ const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { ret
 const slash = s => String(s || '').replace(/\\/g, '/');
 
 function cfg() {
-  let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}; } catch { h = {}; }
+  let h = {}; try { h = require('./vibe-ctx').readHarnessOf(P()) || {}; } catch { h = {}; }
   return Object.assign({}, DEF, h.orch || {});
 }
 /** R1 역할 목록(설정 반영). workers = 담당자 수(workers.json → orch.roles.<k>.workers → 1) */
@@ -77,6 +77,17 @@ function setWorkers(k) { return KEYS.includes(k) ? null : null; }
 function tasks(k) { const a = readJson(taskF(k), []); return Array.isArray(a) ? a : []; }
 function saveTasks(k, a) { writeJson(taskF(k), a.slice(-300)); }
 function upd(k, id, patch) { const a = tasks(k); const t = a.find(x => x.id === id); if (!t) return null; Object.assign(t, patch, { updatedAt: nowLocal() }); saveTasks(k, a); changed(); return t; }
+// 개선안 20261212130858_SELF(R557): 실패를 system(예외, 실행 실패, 결과 JSON 없음, BATCH JOB 이관 실패, 게이트 예외)과 normal(AI 가 done false)로 나눠 남김.
+//   system 은 vm_errors.jsonl(orch-errlog)에 올려 VMO 자가진단(S5)이 원인 진단을 시작함
+function failMark(k, id, kind, why) { const fk = kind === 'system' ? 'system' : 'normal'; const w = String(why || '').slice(0, 300); if (fk === 'system') errlog.note('orch-roles', `roleFail.${k}`, `Role 작업 시스템 오류: ${w}`, { role: k, task: id, failKind: fk }); return { status: 'fail', failKind: fk, failWhy: w }; }
+function failTask(k, id, kind, why, patch) { return upd(k, id, Object.assign({}, patch || {}, failMark(k, id, kind, why))); }
+/** 하위 작업, BATCH JOB 실패 원인 이어받기: 하위 중 system 이 1건이라도 있으면 system */
+function inheritKind(kids) { return (kids || []).some(x => x && (x.failKind === 'system' || x.status === 'lost')) ? 'system' : 'normal'; }
+// 개선안 20261214095615_SELF(R591): AI 실행 시간 초과 = 보류. 작업 기록의 걸린 초 합(spentSec)이 orch.batchSkipMin(기본 60분) 이상이면 SKIP. 기준값 = orch-slow limitSec, skipSec. 다시 = retry
+function slowLim() { const sl = mod('orch-slow'); const c = cfg(); const mn = (v, d) => { const m = Number(v != null ? v : d); return m > 0 ? m * 60 : 0; };
+  return { lim: sl && sl.limitSec ? sl.limitSec() : mn(c.batchSlowMin, 30), skip: sl && sl.skipSec ? sl.skipSec() : mn(c.batchSkipMin, 60) }; }
+function timeoutMark(prevSpent, sec, lim) { const spent = (Number(prevSpent) || 0) + (Number(sec) || 0); const l = lim || slowLim(); const mm = s => `${Math.floor(s / 60)}분 ${s % 60}초`;
+  const skip = !!(l.skip && spent >= l.skip); return { status: 'hold', holdKind: skip ? 'timeout-skip' : 'timeout', spentSec: spent, result: skip ? `시간 초과 SKIP(걸린 시간 합 ${mm(spent)}, 기준 ${Math.round(l.skip / 60)}분)` : `시간 초과 보류(걸린 시간 ${mm(Number(sec) || 0)}, 합 ${mm(spent)})` }; }
 let seq = 0;
 /** 작업 넣기. o = { role, title, text, from(user | consult | incident | proposal), ref } */
 function add(o) {
@@ -128,7 +139,7 @@ function addFromConsult(out, ref) {
 }
 
 // ── 프롬프트 ──
-function workMode() { try { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}; return String(h.repairScope || ''); } catch { return ''; } }
+function workMode() { try { const h = require('./vibe-ctx').readHarnessOf(P()) || {}; return String(h.repairScope || ''); } catch { return ''; } }
 function modeNote(r) { return r.scope === 'febe' && workMode() === 'DB_ONLY' ? '작업 모드 = DB MODE. nscm-fe, nscm-be 파일은 고치지 않고 가이드(파일:라인, 변경 전, 변경 후, 이유, 검증법)만 Doc/VMO_ROLES/' + r.k + '/ 에 씀.' : ''; }
 function skillLine(r) { let s = ''; try { const sk = mod('orch-skills'); if (sk && sk.promptNote) s = sk.promptNote(r.k, r.skills); } catch (e) { errlog.note('orch-roles', 'skillNote', e); } return s || (r.skills.length ? `쓸 수 있는 스킬: ${r.skills.join(', ')} (Skill 도구로 불러 씀)` : ''); }
 // 2026-12-08 사용자 지시: DBA 역할에 ERD(DA#) 생성, 보완. DB 는 사전 뷰만 읽음. DA# 화면 가져오기, 내보내기는 사람이 함(DA# 명령줄, API 미확인)
@@ -188,7 +199,7 @@ function schedule() {
       if (t.status === 'wait-file' && t.cls && overlap(t.cls.files)) continue;
       { const aw = afterWhy(t); if (aw.startsWith('hold:')) { upd(r.k, t.id, { status: 'hold', result: `앞 작업 ${aw.slice(5)} 이 끝나지 못해 보류(다시 = 앞 작업을 다시 돌린 뒤)`, endAt: nowLocal() }); continue; } if (aw) { if (t.result !== `앞 작업 대기: ${aw.slice(5)}`) upd(r.k, t.id, { result: `앞 작업 대기: ${aw.slice(5)}` }); continue; } }
       running.set(t.id, { role: r.k, files: [], stage: 'classify', t0: Date.now() }); busyN++; started.push(t.id);
-      withSlot(`role_${t.id}`, () => work(r, t)).catch(e => { errlog.note('orch-roles', 'work', e); upd(r.k, t.id, { status: 'fail', result: String((e && e.message) || e).slice(0, 300), endAt: nowLocal() }); running.delete(t.id); changed(); });
+      withSlot(`role_${t.id}`, () => work(r, t)).catch(e => { errlog.note('orch-roles', 'work', e); failTask(r.k, t.id, 'system', `예외: ${String((e && e.message) || e)}`, { result: String((e && e.message) || e).slice(0, 300), endAt: nowLocal() }); running.delete(t.id); changed(); });
     }
   }
   return started;
@@ -286,7 +297,7 @@ async function work(r, t0) {
     if (res && res.limited) { upd(k, t.id, { status: 'wait', result: `멈춤: ${res.why || 'AI 한도'}` }); running.delete(t.id); holdWhy = res.why || ''; changed(); return; }
     let jo = { out: null }; try { jo = ag && ag.jsonOrRetry ? await ag.jsonOrRetry(res, { runner: run, wave: `${wave}r`, allowedTools: RO_TOOLS }) : { out: (ag && ag.lastJsonBlock ? ag.lastJsonBlock(res && res.text) : null) }; } catch (e) { jo = { out: null }; }
     c = jo.out; t = tasks(k).find(x => x.id === t.id) || t;
-    if (!c || !/^(small|batch)$/.test(String(c.size))) { upd(k, t.id, { status: 'fail', result: `분류 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, endAt: nowLocal(), log: (t.log || []).concat([`${nowLocal()} 분류 실패`]) }); running.delete(t.id); changed(); return; }
+    if (!c || !/^(small|batch)$/.test(String(c.size))) { failTask(k, t.id, 'system', `분류 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, { result: `분류 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, endAt: nowLocal(), log: (t.log || []).concat([`${nowLocal()} 분류 실패`]) }); running.delete(t.id); changed(); return; }
     c = { size: c.size, reason: String(c.reason || '').slice(0, 300), files: (Array.isArray(c.files) ? c.files : []).map(String).slice(0, 40), plan: (Array.isArray(c.plan) ? c.plan : []).map(String).slice(0, 30), need_skills: (Array.isArray(c.need_skills) ? c.need_skills : []).map(String).slice(0, 10) };
     logAdd(t, `분류 ${c.size}: ${c.reason}`); upd(k, t.id, { cls: c, files: c.files, log: t.log });
     try { const sk = mod('orch-skills'); if (sk && sk.noteNeed && c.need_skills.length) sk.noteNeed(k, c.need_skills, t.id); } catch (e) { errlog.note('orch-roles', 'noteNeed', e); }
@@ -294,7 +305,7 @@ async function work(r, t0) {
   if (c.size === 'batch') {
     const b = mod('orch-batch'); let rq = null;
     try { rq = b && b.request ? b.request({ title: `[${r.en}] ${t.title}`.slice(0, 80), text: [`역할 ${r.ko} 작업 ${t.id}`, t.text, '', '[분류 결과]', c.reason, ...(c.plan || []).map((s, i) => `${i + 1}. ${s}`), ...(c.files.length ? ['[대상 파일]', ...c.files] : [])].join('\n'), role: k }) : null; } catch (e) { rq = { error: String(e.message || e) }; }
-    if (!rq || rq.error) upd(k, t.id, { status: 'fail', result: `BATCH JOB 이관 실패: ${(rq && rq.error) || '요청 함수 없음'}`, endAt: nowLocal() });
+    if (!rq || rq.error) failTask(k, t.id, 'system', `BATCH JOB 이관 실패: ${(rq && rq.error) || '요청 함수 없음'}`, { result: `BATCH JOB 이관 실패: ${(rq && rq.error) || '요청 함수 없음'}`, endAt: nowLocal() });
     else { t = tasks(k).find(x => x.id === t.id) || t; logAdd(t, `BATCH JOB 요청 ${rq.id}`); upd(k, t.id, { status: 'batch', batchId: rq.id, result: `BATCH JOB 요청 ${rq.id}`, log: t.log }); }
     running.delete(t.id); changed(); setTimeout(kick, 50); return;
   }
@@ -318,7 +329,10 @@ async function work(r, t0) {
   t = tasks(k).find(x => x.id === t.id) || t; logAdd(t, `${ok ? '완료' : '실패'}${outside.length ? ` · 범위 밖 수정 ${outside.join(', ')}` : ''}`);
   if (vg) logAdd(t, vg.ok ? `VM 코드 게이트 통과, 설치 폴더 복사 ${vg.copied.length}개: ${vg.text}`.slice(0, 600) : `VM 코드 게이트 실패(${vg.why}), 되돌림 ${vg.reverted.join(', ') || '없음'}${vg.none.length ? `, 사본 없어 되돌리지 못함 ${vg.none.join(', ')}` : ''}`.slice(0, 600));
   const vmNote = vg ? (vg.ok ? `[VM 코드 게이트 통과, 설치 폴더 복사 ${vg.copied.length}개] ` : `[VM 코드 게이트 실패: ${vg.why}. 되돌림 ${vg.reverted.length}개${vg.none.length ? `, 되돌리지 못함 ${vg.none.length}개` : ''}] `) : '';
-  upd(k, t.id, { status: ok ? 'done' : 'fail', endAt: nowLocal(), sec: Math.round((Date.now() - (running.get(t.id) || {}).t0) / 1000) || 0, result: (vmNote + String((out && out.summary) || (res && res.text) || '')).slice(0, 600), changed: rel.slice(0, 40), outside, log: t.log, logFile: (res && res.log) || '', ...(vg ? { vmGate: { ok: vg.ok, why: vg.why || '', text: String(vg.text || '').slice(0, 600), files: vmOut, copied: vg.copied || [], reverted: vg.reverted || [], none: vg.none || [] } } : {}) });
+  const secRun = Math.round((Date.now() - (running.get(t.id) || {}).t0) / 1000) || 0;
+  if (!ok && res && res.timedOut) { const tm = timeoutMark(t.spentSec, secRun); logAdd(t, tm.result); upd(k, t.id, Object.assign(tm, { endAt: nowLocal(), sec: secRun, changed: rel.slice(0, 40), outside, log: t.log, logFile: res.log || '', ...(vg ? { vmGate: { ok: vg.ok, why: vg.why || '', text: String(vg.text || '').slice(0, 600), files: vmOut, copied: vg.copied || [], reverted: vg.reverted || [], none: vg.none || [] } } : {}) })); running.delete(t.id); changed(); setTimeout(kick, 50); return; }
+  const fm = ok ? null : !(res && res.ok) ? failMark(k, t.id, 'system', '실행 실패') : !out ? failMark(k, t.id, 'system', '결과 JSON 없음') : (vg && !vg.ok && /^게이트 예외/.test(String(vg.why || ''))) ? failMark(k, t.id, 'system', String(vg.why)) : failMark(k, t.id, 'normal', vg && !vg.ok ? `VM 코드 게이트 실패: ${vg.why || ''}` : 'AI 결과 done false');
+  upd(k, t.id, { status: ok ? 'done' : 'fail', ...(fm ? { failKind: fm.failKind, failWhy: fm.failWhy } : {}), endAt: nowLocal(), sec: Math.round((Date.now() - (running.get(t.id) || {}).t0) / 1000) || 0, result: (vmNote + String((out && out.summary) || (res && res.text) || '')).slice(0, 600), changed: rel.slice(0, 40), outside, log: t.log, logFile: (res && res.log) || '', ...(vg ? { vmGate: { ok: vg.ok, why: vg.why || '', text: String(vg.text || '').slice(0, 600), files: vmOut, copied: vg.copied || [], reverted: vg.reverted || [], none: vg.none || [] } } : {}) });
   if (ok && t.from === 'self-cap' && /^cap:/.test(t.ref)) { try { capAdd(k, { topic: t.ref.split(':').slice(2).join(':'), name: t.title.replace(/^\[기능\]\s*/, ''), files: rel.slice(0, 10), task: t.id, at: nowLocal(), use: String((out && out.summary) || '').slice(0, 300) }); } catch (e) { errlog.note('orch-roles', 'capAdd', e); } }
   try { const sk = mod('orch-skills'); if (sk && out) { if (sk.noteUse) sk.noteUse(k, out.skills_used || [], t.id); if (sk.noteNeed && Array.isArray(out.need_skills) && out.need_skills.length) sk.noteNeed(k, out.need_skills, t.id, out.lesson); } } catch (e) { errlog.note('orch-roles', 'skills', e); }
   running.delete(t.id); changed(); setTimeout(kick, 50);
@@ -334,7 +348,7 @@ async function pmSplit(r, t, run, ag) {
   let out = null; try { out = ag && ag.jsonOrRetry ? (await ag.jsonOrRetry(res, { runner: run, wave: `${wave}r`, allowedTools: RO_TOOLS })).out : null; } catch { out = null; }
   const L = out && Array.isArray(out.tasks) ? out.tasks.filter(x => x && (x.text || x.title)).slice(0, 12) : [];
   t = tasks(k).find(x => x.id === t.id) || t;
-  if (!L.length) { logAdd(t, '나누기 실패'); upd(k, t.id, { status: 'fail', result: `나누기 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, endAt: nowLocal(), log: t.log, logFile: (res && res.log) || '' }); running.delete(t.id); changed(); return; }
+  if (!L.length) { logAdd(t, '나누기 실패'); failTask(k, t.id, 'system', `나누기 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, { result: `나누기 결과 JSON 없음(${res && res.ok ? '응답 있음' : '실행 실패'})`, endAt: nowLocal(), log: t.log, logFile: (res && res.log) || '' }); running.delete(t.id); changed(); return; }
   const ids = [];
   for (const [i, x] of L.entries()) {
     const rk = KEYS.includes(x.role) && x.role !== 'pm' ? x.role : (() => { const z = route(`${x.title || ''}\n${x.text || ''}`); return z === 'pm' ? 'consultant' : z; })();
@@ -353,6 +367,7 @@ function syncPm() {
   for (const t of a) { if (t.status !== 'split' || !Array.isArray(t.children) || !t.children.length) continue;
     const ss = t.children.map(id => (all.get(id) || {}).status || 'lost'); const left = ss.filter(s => !/^(done|fail|stop|hold|lost)$/.test(s)).length; if (left) continue;
     const okN = ss.filter(s => s === 'done').length; t.status = okN === ss.length ? 'done' : 'fail'; t.endAt = nowLocal(); t.result = `나눈 작업 끝 ${okN}/${ss.length}${okN < ss.length ? ` · 끝나지 않음 ${ss.length - okN}건` : ''}`; ch = true;
+    if (t.status === 'fail') { const bad = t.children.map(id => all.get(id) || { status: 'lost' }).filter(x => x.status !== 'done'); Object.assign(t, failMark('pm', t.id, inheritKind(bad), `하위 작업 끝나지 않음 ${bad.length}건${bad.some(x => x.failKind === 'system' || x.status === 'lost') ? '(하위 시스템 오류)' : ''}`)); }
     if (t.status === 'done' && t.from === 'self-cap' && /^cap:/.test(t.ref || '')) { // 2026-12-09 PM 기능 작업은 하위 작업이 만들므로 work() 대신 여기서 기록. 원장은 기능을 찾은 Role(ref 의 cap:<Role>)
       try { const kids = t.children.map(id => all.get(id)).filter(Boolean); const ck = t.ref.split(':')[1]; capAdd(KEYS.includes(ck) ? ck : 'pm', { topic: t.ref.split(':').slice(2).join(':'), name: String(t.title || '').replace(/^\[기능\]\s*/, ''), files: [...new Set(kids.flatMap(c => Array.isArray(c.changed) ? c.changed : []))].slice(0, 10), task: t.id, at: nowLocal(), use: kids.map(c => String(c.result || '')).filter(Boolean).join(' / ').slice(0, 300) }); } catch (e) { errlog.note('orch-roles', 'capAdd pm', e); } } }
   if (ch) { saveTasks('pm', a); changed(); } return ch;
@@ -470,7 +485,8 @@ function syncBatch() {
   let n = 0;
   for (const k of KEYS) { const a = tasks(k); let ch = false;
     for (const t of a) { if (t.status !== 'batch' || !t.batchId) continue; const bid = t.batchId.replace(/^BQ/, 'B'); const h = hist.find(x => x && x.id === bid);
-      if (!h) continue; const okB = !(h.left || []).length; t.status = okB ? 'done' : 'fail'; t.endAt = h.end || nowLocal(); t.result = `BATCH JOB ${bid} 끝 ${h.ended || 0}/${h.n || 0}${(h.left || []).length ? ` · 끝나지 않음 ${h.left.length}건` : ''}`; ch = true; n++; }
+      if (!h) continue; const okB = !(h.left || []).length; t.status = okB ? 'done' : 'fail'; t.endAt = h.end || nowLocal(); t.result = `BATCH JOB ${bid} 끝 ${h.ended || 0}/${h.n || 0}${(h.left || []).length ? ` · 끝나지 않음 ${h.left.length}건` : ''}`; ch = true; n++;
+      if (!okB) { const kids = h.left.map(id => { const p = readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null); return { failKind: p && /fail|error/i.test(String(p.status || '')) ? 'system' : 'normal' }; }); Object.assign(t, failMark(k, t.id, inheritKind(kids), `BATCH JOB ${bid} 끝나지 않은 항목 ${h.left.length}건`)); } }
     if (ch) saveTasks(k, a); }
   if (n) changed(); return n;
 }
@@ -485,7 +501,8 @@ function view() {
       const act = a.filter(t => !/^(done|fail|stop|batch)$/.test(t.status)).reverse(); const fin = a.filter(t => /^(done|fail|stop|batch)$/.test(t.status)).reverse();
       return { k: r.k, ko: r.ko, en: r.en, duty: r.duty, workers: r.workers, workerMax: r.workerMax, paused: !!r.paused, busy: [...running.values()].filter(x => x.role === r.k).length,
         scan: { on: c.roleSelfScan !== false, running: scanning.has(r.k), lastEnd: sl.lastEnd, lastN: sl.lastN, lastOk: sl.lastOk, lastWhy: sl.lastWhy, lastCap: sl.lastCap, next: sl.lastAt ? nowLocal(sl.lastAt + every) : '곧', focus: SCAN[r.k] || '' },
-        n: { wait: cnt('wait') + cnt('wait-file'), run: cnt('run') + cnt('classify') + cnt('split'), done: cnt('done'), fail: cnt('fail'), batch: cnt('batch') },
+        n: { wait: cnt('wait') + cnt('wait-file'), run: cnt('run') + cnt('classify') + cnt('split'), done: cnt('done'), fail: cnt('fail'), batch: cnt('batch'), timeout: a.filter(t => t.status === 'hold' && /^timeout/.test(t.holdKind || '')).length },
+        timeoutHold: a.filter(t => t.status === 'hold' && /^timeout/.test(t.holdKind || '')).map(t => ({ id: t.id, title: t.title, kind: t.holdKind, spentSec: t.spentSec || 0, result: String(t.result || '').slice(0, 200) })),
         caps: capsOf(r.k).map(x => ({ topic: x.topic, name: x.name, at: x.at || '', files: (x.files || []).slice(0, 6) })), capOpen: a.filter(t => t.from === 'self-cap' && !/^(done|fail|stop)$/.test(t.status)).length,
         skills: sk && sk.list ? sk.list(r.k, r.skills).slice(0, 30) : r.skills.map(n => ({ name: n })), pending: sk && sk.pending ? sk.pending(r.k).map(p => ({ pkg: p.pkg, installs: p.installs || '', source: p.source || '' })) : [],
         recent: act.concat(fin).slice(0, 15).map(t => ({ id: t.id, title: t.title, status: t.status, statusKo: STATUS_KO[t.status] || t.status, at: t.at, endAt: t.endAt || '', from: t.from, result: String(t.result || '').slice(0, 200), batchId: t.batchId || '', logFile: t.logFile || '', parent: t.parent || '', after: (t.after || []).length, kids: (t.children || []).length })) }; }) };
@@ -496,4 +513,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function kick() { if (!disposed && getPaths) setTimeout(() => { try { syncBatch(); syncPm(); schedule(); if (!opts.noScan) scanDue(); } catch (e) { errlog.note('orch-roles', 'kick', e); } }, 10); }
 function init(o) { opts = o || {}; getPaths = o.paths; disposed = false; if (!(opts.mods && opts.mods['orch-skills'])) { try { require('./orch-skills').init({ paths: o.paths }); } catch (e) { errlog.note('orch-roles', 'skillsInit', e); } } for (const k of KEYS) { const a = tasks(k); let ch = false; for (const t of a) if (/^(classify|run)$/.test(t.status)) { t.status = 'wait'; t.result = '창 다시 로드로 끊김. 다시 대기'; ch = true; } if (ch) saveTasks(k, a); } if (timer) clearInterval(timer); if (o.tickMs !== 0) timer = setInterval(kick, o.tickMs || 30000); kick(); }
 function dispose() { disposed = true; if (timer) clearInterval(timer); timer = null; listeners.clear(); }
-module.exports = { publishSkills, CAPS_BUILTIN, capsOf, capAdd, capTopic, erdScan, erdModel, ROLES, KEYS, STATUS_KO, roles, roleOf, setWorkers, tasks, add, stopTask, retry, route, routeAll, splitPrompt, syncPm, SCAN, scanDue, scanPrompt, scanLed, addFromConsult, schedule, syncBatch, view, on, kick, init, dispose, persona, classifyPrompt, execPrompt, _running: running, _cfg: cfg, vmCode, _preFail: preFail };
+module.exports = { publishSkills, CAPS_BUILTIN, capsOf, capAdd, capTopic, erdScan, erdModel, ROLES, KEYS, STATUS_KO, roles, roleOf, setWorkers, tasks, add, stopTask, retry, route, routeAll, splitPrompt, syncPm, SCAN, scanDue, scanPrompt, scanLed, addFromConsult, schedule, syncBatch, view, on, kick, init, dispose, persona, classifyPrompt, execPrompt, _running: running, _cfg: cfg, vmCode, _preFail: preFail, failMark, inheritKind, timeoutMark };

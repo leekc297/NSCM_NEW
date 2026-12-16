@@ -1,0 +1,30 @@
+{
+  "id": "20261216091011_SELF",
+  "at": "2026-12-16T09:10:11+09:00",
+  "ms": 1797379811561,
+  "source": "self",
+  "status": "pending",
+  "sig": "harness.diff 의 나머지 n개 파일 절을 지금 원문 기준으로 다시 만듦 기대값 바로잡음 n건 포함",
+  "title": "harness.diff 의 나머지 25개 파일 절을 지금 원문 기준으로 다시 만듦(기대값 바로잡음 1건 포함)",
+  "evidence": "2026-12-16 반영 뒤 chk.py: harness.diff rc 1 failfiles 25(tools/Harness/verify/asis_live_doc.py, backlog_types.py, checker_regress.py, chkspeed_scan.py, dbq.py, display_sort_check.py, doc_proof.py, engine_audit.py, engine_gap_cluster.py, engine_gap_merge.py, gen_param_map.py, improve_discover.py, judge.py, llm_call.py, llm_review.py, port_review.py, proof_backlog.py, repair_plan.py, row_probe.py, set_scope.py, snap_parallel.py, sp_dml_check.py, static_gate.py, toolhealth_scan.py, weaken_check.py). 개선안 20261213195720_SELF 기대값 rc 0, 0 은 6개 파일 절만으로 나올 수 없음. 같은 3개 파일의 원인은 diff 절의 CRLF 줄 끝과 원문 LF 차이, 문맥 줄 이동",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/harness.diff"
+  ],
+  "before_after": "25개 파일 절을 지금 원문 기준(줄 끝, 문맥)으로 다시 만듦. 바꾸는 내용은 그대로 둠. 재생성 스크립트 C:/Users/LG/AppData/Local/Temp/p9chk/regen.py <diff> <파일>... 를 그대로 쓸 수 있음",
+  "verify": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py: 지금 harness.diff rc 1 failfiles 25 → 기대 rc 0 failfiles 0",
+  "rollback": "harness.diff 를 반영 전 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213195720_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797381022138,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

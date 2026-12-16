@@ -80,10 +80,19 @@ def norm(s): return re.sub(r'[^0-9a-z가-힣]', '', (s or '').lower())
 def words(s): return {w for w in re.findall(r'[0-9a-z가-힣]+', (s or '').lower()) if len(w) >= 2}
 
 
+def is_screen_src(f):
+    """화면 소스 파일 판정(R561 · 2026-12-16): .ts/.tsx 중 시험 파일(*.test.*, *.spec.*)은 뺀다. __tests__ 폴더는 os.walk 에서 뺀다"""
+    return f.endswith(('.ts', '.tsx')) and not re.search(r'\.(test|spec)\.[^.]+$', f)
+
+
+def skip_dirs(dn): return [d for d in dn if d not in ('node_modules', '__tests__')]
+
+
 def selftest():
     src = "IF @DIVISION_ID = '81' BEGIN SET @X = 'NOPE' END\nWHERE A.TYPE IN ('AA','BB') AND B.K <> 'CC' AND C.K = 'Y'\n"
     al = branch_literals(src); f1, m1 = judge_branch(al, ['81', 'aa', 'BB']); _, m2 = judge_branch(al, [])
-    cases = [('조건 값만 추출·대입 제외', sorted(al) == ['81', 'AA', 'BB', 'CC']), ('없는 값 검출', sorted(f1) == ['81', 'AA', 'BB'] and m1 == ['CC']), ('전부 없음', len(m2) == 4)]
+    cases = [('조건 값만 추출·대입 제외', sorted(al) == ['81', 'AA', 'BB', 'CC']), ('없는 값 검출', sorted(f1) == ['81', 'AA', 'BB'] and m1 == ['CC']), ('전부 없음', len(m2) == 4),
+             ('시험 파일 제외(R561)', [is_screen_src(x) for x in ('Page.tsx', 'api.ts', 'planHorizon.test.ts', 'Grid.spec.tsx', 'a.d.ts', 'x.css')] == [True, True, False, False, True, False] and skip_dirs(['__tests__', 'node_modules', 'hooks']) == ['hooks'])]
     for nm, ok in cases: print('OK ' if ok else 'NG ', nm)
     print(f'{sum(1 for _, k in cases if k)}/{len(cases)}'); return 0 if all(k for _, k in cases) else 1
 
@@ -159,9 +168,9 @@ def main():
         fd = os.path.join(ROOT, 'nscm-fe', 'features', rp[0], 'src', 'pages', rp[-1]) if len(rp) >= 2 else ''
         if fd and os.path.isdir(fd):
             for dp, dn, fn in os.walk(fd):
-                dn[:] = [d for d in dn if d != 'node_modules']
+                dn[:] = skip_dirs(dn)
                 for f in fn:
-                    if f.endswith(('.ts', '.tsx')): fe_txt += open(os.path.join(dp, f), encoding='utf-8', errors='replace').read() + '\n'
+                    if is_screen_src(f): fe_txt += open(os.path.join(dp, f), encoding='utf-8', errors='replace').read() + '\n'
     if not fe_txt:  # plan 없는 화면(2026-11-01 SCP0037 operation-lt 허위 MISSING)
         fr = os.path.join(ROOT, 'nscm-fe', 'features')
         for feat in (os.listdir(fr) if os.path.isdir(fr) else []):
@@ -170,9 +179,9 @@ def main():
             for page in os.listdir(pg):
                 fd = os.path.join(pg, page); txt = ''
                 for dp, dn, fn in os.walk(fd):
-                    dn[:] = [d for d in dn if d != 'node_modules']
+                    dn[:] = skip_dirs(dn)
                     for f in fn:
-                        if f.endswith(('.ts', '.tsx')): txt += open(os.path.join(dp, f), encoding='utf-8', errors='replace').read() + '\n'
+                        if is_screen_src(f): txt += open(os.path.join(dp, f), encoding='utf-8', errors='replace').read() + '\n'
                 if re.search(r"['\"`]" + mid + r"['\"`]", txt): fe_txt += txt
     ids |= set(re.findall(r'MSG\d{5}', fe_txt))
     pool = [(x, 'TO-BE PROC') for x in lits] + [(t, f'사전 {i}') for i in ids for t in text_of.get(i, [])] + [(x, '화면 코드') for x in re.findall(r"['\"`]([^'\"`\n]{4,200})['\"`]", fe_txt)]

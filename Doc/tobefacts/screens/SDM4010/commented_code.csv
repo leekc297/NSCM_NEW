@@ -1,0 +1,3 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/yearly-sample-demand","SDM4010","features/spms-demand/src/pages/yearly-sample-demand/useYearlySampleDemandStore.ts","122","endpoint","⭐ 컬럼 메타 fetch (SHEET_COLUMNS — 시트별, 조회조건 Division 기준 + 저장 레이아웃 적용. SDM1020 store 동형)"
+"spms-demand/yearly-sample-demand","SDM4010","features/spms-demand/src/pages/yearly-sample-demand/YearlySampleDemand.tsx","180","code","});"

@@ -11,6 +11,7 @@
     "QC_ITEM",
     "QC_LIST",
     "INV_STOCK",
+    "INV_TRANS_LIST",
     "EQP_MASTER"
   ],
   "areas": [
@@ -58,7 +59,7 @@
   "grid": {
     "source": "화면 엔터티 속성(entities.csv attr_id)",
     "row_select": "다중",
-    "edit": "기준정보 화면만 행 편집",
+    "edit": "기준정보 화면과 INV_TRANS_LIST 행 편집",
     "frozen_cols": "키 열",
     "paging": "대량 행 가상화"
   },

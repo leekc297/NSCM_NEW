@@ -1,0 +1,213 @@
+1 LG Energy Solution NSCM []
+2 개정이력 []
+3 2026-12-15 []
+4 1. 업무 개요 ['DMF0045']
+5 1. 업무 개요 - 하루 출하 주기 []
+6 2. TO-BE 변경 사항과 개선점 (1/2) []
+7 2. TO-BE 변경 사항과 개선점 (2/2) []
+8 2. TO-BE 변경 사항과 개선점 - 운영 영향 []
+9 3. 전체 업무 흐름 - 전체 프로세스 맵 (1/2) ['DMF0045', '간격']
+    3. 전체 업무 흐름 - 전체 프로세스 맵 (1/2)
+    SCS, FP 수신
+    MES, WMS 재고 수신
+    컷오프
+    출하계획 생성
+    출하 확정과 ERP 연계
+    인터페이스 송신
+    관련 화면
+    DMF0045 / SSP0015 / SSP0021 / SSP0026 / SSP0045 / SSP0046 / 외 2개
+    SSP0015 / SSP0021 / SSP0023 / SSP0060
+    SSP0021 / SSP0060
+    DMF0045 / SSP0003 / SSP0012 / SSP0015 / SSP0017 / SSP0019 / 외 10개
+    DMF0045 / SSP0003 / SSP0012 / SSP0015 / SSP0019 / SSP0021 / 외 8개
+    없음
+    배치 JOB
+    6개 / PR_SCM_DNM_SCS_PROD_PLAN / PR_SCM_DNM_SCS_PROD_RESULT / PR_SCM_DNM_SCS_SHIP_RESULT / PR_SCM_DNM_SCS_STOCK
+    9개 / PR_SSP_XIF_IWMS_STOCK_EE_R / PR_SSP_XIF_MES_STOCK_40_R / PR_SSP_XIF_MES_STOCK_81_82_R / PR_SSP_XIF_MES_STOCK_EE_R
+    2개 / PR_SSP_DAILY_PLAN_CUTOFF_CHE / PR_SSP_PLN_SHIP_PLAN_81_82
+    6개 / PR_SSP_ANL_SHIP_PLAN_ALL / PR_SSP_PLN_SHIP_PLAN_40 / PR_SSP_PLN_SHIP_PLAN_40_AZ / PR_SSP_PLN_SHIP_PLAN_40_C
+    6개 / PR_DM_SSP_SYNC / PR_SSP_ANL_ESS_SHIP_CONFIRM / PR_SSP_ANL_SHIP_ERP_DOC_BATC / PR_SSP_ANL_SHIP_ERP_PO_BATCH
+    4개 / PR_SSP_INT_SYSTEMEXEC_RUNJOB / PR_SSP_PLN_FP_SHIP_TARGET_AL / PR_SSP_PLN_FP_SHIP_TARGET_WA / PR_SSP_XIF_DW_SHIP_CHANGE_HI
+    실행 시각
+    매일 10:31, 11:31, 13:31 / 매일 16:11 / 매일 23:01 / 매일 10:31, 11:31, 13:31, 15:31 / 매일 10:32, 11:32, 13:32, 15:32
+    매일 10분 간격(00:00, 00:10, 00:20 외 141개) / 매일 06:05~10:55 10분 간격(06:05, 06:15, 06:25 외 27개) / 매일 30분 간격(00:00, 00:30, 01:00 외 45개) / 매일 5분 간격(00:00, 00:05, 00:10 외 285개) / 매일 07:05
+    매일 10분 간격(00:00, 00:10, 00:20 외 141개) / 매일 05:07~23:57 10분 간격(05:07, 05:17, 05:27 외 111개)
+    매일 30분 간격(00:00, 00:30, 01:00 외 45개) / 매일 08:00 / 매일 10:30 / 매일 11:00 / 매일 10분 간격(00:00, 00:10, 00:20 외 141개)
+    월 07:50 / 매일 1시간 간격(00:00, 01:00, 02:00 외 21개) / 매일 1분 간격(00:00, 00:01, 00:02 외 1437개) / 매일 01:00
+    매일 1분 간격(00:00, 00:01, 00:02 외 1437개) / 매일 1시간 간격(00:00, 01:00, 02:00 외 21개) / 매일 3시간 간격(00:00, 03:00, 06:00 외 5개) / 매일 07:00
+    결과 테이블
+    SCM_DNM_SCS_PROD_PLAN / SCM_DNM_SCS_PROD_RESULT / SCM_DNM_SCS_SHIP_RESULT / SCM_DNM_SCS_STOCK / SSP_DNM_FORMATION_POST_CELL / SSP_DNM_FP_AMEND_SHIPAVAL
+    SCM_ADM_LOOKUP_MASTER_DETAIL / SSP_ANL_OWMS_STOCK_C2 / SSP_DNM_GMES_STOCK_40 / SSP_DNM_GMES_STOCK_81_82 / SSP_DNM_GMES_STOCK_EE / SSP_DNM_IWMS_STOCK_EE
+    SCM_SYS_LOG_BATCH / SSP_ANL_OWMS_STOCK_C2 / SSP_MST_SHIP_PLAN_SCHEDULE
+    DM_PLN_SHIPMENT_REQ / SCM_ADM_LOOKUP_MASTER_DETAIL / SCM_MST_PLAN_DETAIL / SCM_SYS_LOG_BATCH / SSP_ANL_BOH_CUTOFF_EE / SSP_ANL_FORMATION_C
+    DM_PLN_MKT_FCST / DM_PLN_MKT_FCST_CONFIRM / SSP_ANL_ESS_PO / SSP_ANL_ESS_PO_IN / SSP_ANL_SHIP_CONFIRM / SSP_ANL_SHIP_CONFIRM_CHG_REQ
+    SCP_PLN_INTERFACE_SEND_H / SSP_INT_SYSTEMEXE / XIF_DW_SHIP_CHANGE_HISTORY_S_SN / XIF_FP_SSP_SALES_EXFACTORY_S_SN / XIF_SSP_SALES_EXFACTORY_R_SN
+10 3. 전체 업무 흐름 - 전체 프로세스 맵 (2/2) ['간격']
+11 3. 전체 업무 흐름 ['DMF0045']
+12 4. 업무 프로세스별 운영 - SCS, FP 수신 []
+13 4. 업무 프로세스별 운영 - SCS, FP 수신 운영 포인트 []
+14 4. 업무 프로세스별 운영 - MES, WMS 재고 수신 []
+15 4. 업무 프로세스별 운영 - MES, WMS 재고 수신 운영 포인트 []
+16 4. 업무 프로세스별 운영 - 컷오프 []
+17 4. 업무 프로세스별 운영 - 컷오프 운영 포인트 []
+18 4. 업무 프로세스별 운영 - 출하계획 생성 []
+19 4. 업무 프로세스별 운영 - 출하계획 생성 운영 포인트 []
+20 4. 업무 프로세스별 운영 - 출하 확정과 ERP 연계 []
+21 4. 업무 프로세스별 운영 []
+22 4. 업무 프로세스별 운영 - 인터페이스 송신 []
+23 4. 업무 프로세스별 운영 - 인터페이스 송신 운영 포인트 []
+24 4. 업무 프로세스별 운영 - 분석과 KPI []
+25 4. 업무 프로세스별 운영 - 분석과 KPI 운영 포인트 []
+26 4. 업무 프로세스별 운영 - 메일과 SMS 알림 []
+27 4. 업무 프로세스별 운영 - 메일과 SMS 알림 운영 포인트 []
+28 4. 업무 프로세스별 운영 - 데이터 보관 정리 []
+29 4. 업무 프로세스별 운영 - 데이터 보관 정리 운영 포인트 []
+30 5. 일상 운영 점검표 - 매일 []
+31 5. 일상 운영 점검표 - 주간 []
+32 6. 장애 대응 []
+33 6. 장애 대응 - 다단계 JOB 재실행 순서 []
+34 7. 로그와 모니터링 - 보는 순서 []
+35 7. 로그와 모니터링 - 조회 예시 []
+36 8. 기준 정보 관리 - 등록 순서 []
+37 9. 권한과 메뉴 관리 - 등록 순서 []
+38 9. 권한과 메뉴 관리 - 확인 사항 []
+39 10. 인터페이스 구성도 []
+40 10. 인터페이스 - JOB 목록 ['간격']
+41 11. 연락처와 담당 부서 []
+42 2026-12-15 []
+43 A. UI 메뉴 구조 - Shipping []
+44 A. UI 메뉴 구조 - 화면 목록 (1/3) []
+45 A. UI 메뉴 구조 - 화면 목록 (2/3) []
+46 A. UI 메뉴 구조 - 화면 목록 (3/3) []
+47 B. 배치 JOB 구조 - JOB 목록 (1/4) ['간격']
+48 B. 배치 JOB 구조 - JOB 목록 (2/4) ['간격']
+49 B. 배치 JOB 구조 - JOB 목록 (3/4) ['간격']
+50 B. 배치 JOB 구조 - JOB 목록 (4/4) ['간격']
+51 C. 시간대별 실행표 - 시간대 요약 []
+52 C. 시간대별 실행표 (1/4) []
+53 C. 시간대별 실행표 (2/4) []
+54 C. 시간대별 실행표 (3/4) []
+55 C. 시간대별 실행표 (4/4) []
+56 D. 데이터 구조 - 테이블 (1/7) ['DMF0045']
+57 D. 데이터 구조 - 테이블 (2/7) []
+58 D. 데이터 구조 - 테이블 (3/7) ['DMF0045']
+59 D. 데이터 구조 - 테이블 (4/7) []
+60 D. 데이터 구조 - 테이블 (5/7) ['DMF0045']
+61 D. 데이터 구조 - 테이블 (6/7) ['DMF0045']
+62 D. 데이터 구조 - 테이블 (7/7) []
+63 E. LOOKUP 데이터 - 관리 방법 ['LOOKUP']
+    E. LOOKUP 데이터 - 관리 방법
+    · 원장 = SCM_ADM_LOOKUP_MASTER(유형), SCM_ADM_LOOKUP_MASTER_DETAIL(값). SSP 사용 유형 74개 / · 관리 화면 = SYS0010 Lookup · 저장 = PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL / · 값을 바꾸면 그 유형을 쓰는 화면 콤보와 배치 결과가 바로 바뀜. 바꾸기 전 아래 표의 쓰는 
+64 E. LOOKUP 데이터 - 유형 목록 (1/6) ['LOOKUP']
+    E. LOOKUP 데이터 - 유형 목록 (1/6)
+    LOOKUP_TYPE | 설명 | 값(사용/전체) | 값 예시 | 쓰는 화면 | 쓰는 배치, 프로시저
+    AS_SITE_PLANT | AS SITE 와 PLANT를 연결(1:1 Mapping) | 13/18 | NJ02-82-AS(NJ02_82-W), A002-81-AS(A002-W), HQ05-81 | SSP0021 SSP0045 SSP0046 SSP0060 | P_SSP0021_GET_SHIPMENT_PLAN_DETAIL P_SSP0045_GET_SHIPMENT_RE
+    BASIS_START_TIME_PLANT | Plant별 시업시간 | 20/36 | G671(05:30:00), G672(05:30:00), G741(08:00:00) | - | PR_SSP_ANL_SHIP_PLAN_EE PR_SSP_KPI_SPA_OTD1 PR_SSP_MAIL_SEND
+    BIZ_TYPE | BIZ TYPE | 3/3 | P(Pack), A(Cell), E(Electrode) | SSP0012 | P_SSP0012_GET_SHIPMENT_PLAN_CONFIRM_DETAIL
+    BUCKET_TYPE_CODE | Bucket Type | 3/3 | DAILY(Daily), WEEKLY(Weekly), MONTHLY(Monthly) | SSP0015 SSP0021 SSP0022 SSP0023 SSP0026  | -
+    CELL_SHIP_FROM_TO | CELL 출하 대상 설정 ( FROM , TO)  | 25/73 | NA00(81), HQ00(81), HQ00(81) | SSP0003 SSP0015 SSP0021 SSP0023 SSP0060 | P_SSP0003_SAVE_REQ_DE_CONFIRM P_SSP0015_SAVE_SHIPMENT_REQUES
+65 E. LOOKUP 데이터 - 유형 목록 (2/6) ['LOOKUP']
+    E. LOOKUP 데이터 - 유형 목록 (2/6)
+    LOOKUP_TYPE | 설명 | 값(사용/전체) | 값 예시 | 쓰는 화면 | 쓰는 배치, 프로시저
+    COMPANY_DESC | Company descrition | 21/21 | C100(구) ESOC), G180(구) ESNJ), G380(구) ESMI) | SSP0021 SSP0022 SSP0023 SSP0060 | P_SSP0021_GET_SHIPMENT_DIVISION P_SSP0022_SHIPMENT_REQUEST_E
+    COVER_DAY_TYPE | Min / Max Cover Day 유형 구분자 | 2/2 | MIN, MAX | SSP0019 | -
+    DAILY_CUTOFF_DELAY_ALARM_MGNT | 원장에 없음 | 0/0 |  | - | PR_SSP_DAILY_PLAN_CUTOFF_CHECK_SMS_SEND
+    DEFAULT_BUCKET_DAY | MKT FCST Weekly Default Bucket Day | 16/16 | 40(MONTHLY), 40(WEEKLY), 81(MONTHLY) | SSP0026 SSP0046 | -
+    DEPARTURE_DAY | Semi Plan 수정시 출하일자 지정일 | 7/7 | MON, TUE, WED | SCP0033 | -
+66 E. LOOKUP 데이터 - 유형 목록 (3/6) ['LOOKUP']
+    E. LOOKUP 데이터 - 유형 목록 (3/6)
+    LOOKUP_TYPE | 설명 | 값(사용/전체) | 값 예시 | 쓰는 화면 | 쓰는 배치, 프로시저
+    ELECTRODE_SHIP_FROM_TO | 전극 출하 대상 설정 ( FROM , TO)  | 22/55 | HQ00(40), HQ00(40), HQ00(81) | SSP0003 SSP0015 SSP0021 SSP0022 SSP0023  | P_SSP0003_SAVE_REQ_DE_CONFIRM P_SSP0015_SAVE_SHIPMENT_REQUES
+    ELECTRODE_SHIP_REQ_AUTO_CREATE | SCP 출하계획 -> 전극 출하요청 생성 여부(To Site기준) | 12/18 | 40(HQ06-A), 40(NJ01-A), 81(LGESMI_US_LLO) | - | PR_SSP_ANL_SHIP_PLAN_EE
+    ELECTRODE_SHIP_REQ_OW_PERIOD | 전극 출하요청 OVER WRITE 구간 (SCP SHIP PLAN 으로  | 16/28 | G670(81_UC), G740(81_HM), GM00(81_UC) | - | PR_SSP_ANL_SHIP_PLAN_EE
+    ELECTRODE_SHIP_STORAGE | 전극 SITE 별 미사용 STORAGE 정보관리 | 401/904 | 3050(3050-E), G671(G671-A), G671(G671-A) | - | PR_SSP_ANL_SHIP_PLAN_EE
+    END_CUSTOMER | END_CUSTOMER | 1921/1955 | -, 40(XOS), 40(Xerotech) | SSP0046 | -
+67 E. LOOKUP 데이터 - 유형 목록 (4/6) ['LOOKUP']
+    E. LOOKUP 데이터 - 유형 목록 (4/6)
+    LOOKUP_TYPE | 설명 | 값(사용/전체) | 값 예시 | 쓰는 화면 | 쓰는 배치, 프로시저
+    LOCATION_GROUP_ROUTE | Location 그룹별 공정 Mapping | 14/15 | COATING(E2000), COATING(E2000E2300E3000E4000), COA | SSP0046 | P_SSP0046_GET_SHIPMENT_REQUEST
+    LOT_ID_MONTH | LOT_ID 기준 월(5번째 자리) | 12/12 | A(01), B(02), C(03) | - | PR_SSP_ANL_INVENTORY_RAW PR_SSP_ANL_SHIP_PLAN_40
+    LOT_ID_YEAR | LOT_ID 기준 년도(4번째 자리) | 40/40 | A(2021), A(2041), B(2022) | - | PR_SSP_ANL_INVENTORY_RAW PR_SSP_ANL_SHIP_PLAN_40
+    LT_TYPE | Distribution L/T Type | 3/4 | AVERAGE, MIN, MAX | SCP0005 | P_SCP0005_EXCEL_UPLOAD
+    MES_CHANGE_STATUS | MES 데이터 변경상태 | 4/4 | N(New), D(Deleted), C(Change) | SSP0015 SSP0022 SSP0023 | P_SSP0022_GET_STOCK_DETAIL P_SSP0023_GET_SHIPMENT_PLAN_STOCK
+68 E. LOOKUP 데이터 - 유형 목록 (5/6) ['LOOKUP']
+    E. LOOKUP 데이터 - 유형 목록 (5/6)
+    LOOKUP_TYPE | 설명 | 값(사용/전체) | 값 예시 | 쓰는 화면 | 쓰는 배치, 프로시저
+    PGM_AUTH_ID | 프로그램ID+권한 ID | 25/25 | SSP0023(SSP Planner), SSP0023(ADMIN), SSP0029(SSP  | SSP0026 SSP0060 | -
+    POUCH_WH_IN_DAY | Pouch Item Group 별 WH_IN 합산 일수 관리 | 16/16 | ECE(2), MAF(2), MAP(2) | SSP0015 | P_SSP0015_GET_SHIPMENT_PSI PR_SSP_ANL_SHIP_PLAN_40 PR_SSP_AN
+    SALES_TYPE_CODE | SALES TYPE | 14/14 | AS(A/S(Chargeable)), ASF(A/S(Free)), ETC | SSP0003 SSP0012 SSP0015 SSP0019 SSP0021  | P_SSP0015_SAVE_SHIPMENT_REQUEST_CONFIRM_PACKER P_SSP0026_SAV
+    SALES_TYPE_CODE2 | SALES TYPE | 4/4 | WS(WS(Chargeable)), WSF(WS(Free)), AS(A/S(Chargeab | SSP0012 SSP0015 SSP0019 SSP0021 SSP0026  | -
+    SALES_TYPE_CODE2_ADD | SALES TYPE ADD | 2/2 | Recall, RMA | SSP0012 SSP0015 SSP0019 SSP0021 SSP0026  | -
+69 E. LOOKUP 데이터 - 유형 목록 (6/6) ['LOOKUP']
+    E. LOOKUP 데이터 - 유형 목록 (6/6)
+    LOOKUP_TYPE | 설명 | 값(사용/전체) | 값 예시 | 쓰는 화면 | 쓰는 배치, 프로시저
+    SSP_ANL_SHIP_PLAN_P | SSP 소형 Packer PLAN  | 1/1 | 40(-) | SSP0015 SSP0017 SSP0026 SSP0202 | P_SSP0026_GET_SHIPMENT_REQUEST_PACK P_SSP0202_GET_SCS_CONFIR
+    SSP_AS_DIV_SLOC | Warranty Service Plant Storage 관리 | 50/87 | 81(HQ05-W), 81(HQ05-W), 81(WA00_81-W) | SSP0021 SSP0060 | P_SSP0021_GET_SHIPMENT_PLAN P_SSP0021_GET_STOCK_LOCATION_DET
+    SSP_PLN_FP_SHIP_TARGET_WA | FP WA 출하 타겟 법인 관리 | 1/1 | WA00(-) | SSP0003 SSP0021 SSP0060 | P_SSP0003_SAVE_REQ_CONFIRM P_SSP0021_SAVE_SHIPMENT_REQUEST_C
+    SSP_SHIPMENT_RESULT_TYPE | SSP 출하실적 Type | 4/6 | P(Plan), O(Result(LSP WM. oWMS)), E(Result(ERP)) | SSP0015 SSP0021 SSP0023 SSP0045 SSP0060 | P_SSP0015_GET_SHIPMENT_RESULT P_SSP0021_GET_SHIPMENT_RESULT 
+    SSP_SHIPMENT_RESULT_TYPE_PACKER | SSP Packer 출하실적 Type | 2/2 | P(Plan), S(Result(PSCM)) | SSP0015 | P_SSP0015_GET_SHIPMENT_RESULT_PACKER
+70 F. TO-BE 룰 목록 (1/9) []
+71 F. TO-BE 룰 목록 (2/9) []
+72 F. TO-BE 룰 목록 (3/9) []
+73 F. TO-BE 룰 목록 (4/9) []
+74 F. TO-BE 룰 목록 (5/9) []
+75 F. TO-BE 룰 목록 (6/9) []
+76 F. TO-BE 룰 목록 (7/9) []
+77 F. TO-BE 룰 목록 (8/9) []
+78 F. TO-BE 룰 목록 (9/9) []
+79 부록 G. SCS, FP 수신 []
+80 G. JOB별 배치 흐름도 []
+81 G. JOB별 배치 흐름도 []
+82 G. JOB별 배치 흐름도 []
+83 G. JOB별 배치 흐름도 []
+84 G. JOB별 배치 흐름도 ['간격']
+85 G. JOB별 배치 흐름도 ['간격']
+86 부록 G. MES, WMS 재고 수신 []
+87 G. JOB별 배치 흐름도 ['간격']
+88 G. JOB별 배치 흐름도 ['간격']
+89 G. JOB별 배치 흐름도 ['간격']
+90 G. JOB별 배치 흐름도 ['간격']
+91 G. JOB별 배치 흐름도 ['간격']
+92 G. JOB별 배치 흐름도 ['간격']
+93 G. JOB별 배치 흐름도 ['간격']
+94 G. JOB별 배치 흐름도 ['간격']
+95 G. JOB별 배치 흐름도 []
+96 부록 G. 컷오프 []
+97 G. JOB별 배치 흐름도 ['간격']
+98 G. JOB별 배치 흐름도 ['간격']
+99 부록 G. 출하계획 생성 []
+100 G. JOB별 배치 흐름도 ['간격']
+101 G. JOB별 배치 흐름도 []
+102 G. JOB별 배치 흐름도 []
+103 G. JOB별 배치 흐름도 []
+104 G. JOB별 배치 흐름도 ['간격']
+105 G. JOB별 배치 흐름도 []
+106 부록 G. 출하 확정과 ERP 연계 []
+107 G. JOB별 배치 흐름도 []
+108 G. JOB별 배치 흐름도 ['간격']
+109 G. JOB별 배치 흐름도 ['간격']
+110 G. JOB별 배치 흐름도 ['간격']
+111 G. JOB별 배치 흐름도 ['간격']
+112 G. JOB별 배치 흐름도 []
+113 부록 G. 인터페이스 송신 []
+114 G. JOB별 배치 흐름도 ['간격']
+115 G. JOB별 배치 흐름도 ['간격']
+116 G. JOB별 배치 흐름도 ['간격']
+117 G. JOB별 배치 흐름도 []
+118 부록 G. 분석과 KPI []
+119 G. JOB별 배치 흐름도 []
+120 G. JOB별 배치 흐름도 []
+121 G. JOB별 배치 흐름도 []
+122 G. JOB별 배치 흐름도 []
+123 G. JOB별 배치 흐름도 []
+124 G. JOB별 배치 흐름도 ['간격']
+125 G. JOB별 배치 흐름도 []
+126 G. JOB별 배치 흐름도 []
+127 부록 G. 메일과 SMS 알림 []
+128 G. JOB별 배치 흐름도 ['간격']
+129 G. JOB별 배치 흐름도 []
+130 G. JOB별 배치 흐름도 ['간격']
+131 부록 G. 데이터 보관 정리 []
+132 G. JOB별 배치 흐름도 []
+133 H. 산출물 - 산출물 []
+134 End of Document []

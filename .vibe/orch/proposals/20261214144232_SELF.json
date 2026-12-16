@@ -123,6 +123,11 @@
         "Doc/_doc_style/t_gate_verdict.js.style.csv",
         "tools/VibeManager/test/t_gate_verdict.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "newFiles": [
@@ -238,9 +243,7 @@
     "tools/VibeManager/test/t_selfcheck_flaky_ledger.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797228198898,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -318,5 +321,7 @@
     "note": "개선안 작성 뒤 20261212134331_SELF 가 waveFinal 에 laterFix 호출을 1곳 더 넣어 반영 전 줄 수가 개선안의 2줄과 다른 3줄이었음. 그 호출도 gateVerdict(again)로 옮겼고, 관련 안을 되돌린 뒤 다시 실행한 게이트에서도 실패한 시험을 한 번 더 돌림. coveredFails 는 합격한 판정에서만 남김(되돌린 반영의 실패는 넘기지 않음). 묶음의 from 은 편집이 남은 안 id 를 쉼표로 이은 값임. 반영 전 게이트에 시험 결과가 없으면 넘긴 실패를 판정하지 않음. 대기 안 20261212192644_INC 의 변경(testsAdded 제외)이 이번 반영에 들어감. t_wave_early_close.js 와 나머지 시험 대상은 고칠 것이 없어 그대로 둠",
     "followups": []
   },
-  "snap": "prop_20261214144232_SELF"
+  "snap": "prop_20261214144232_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

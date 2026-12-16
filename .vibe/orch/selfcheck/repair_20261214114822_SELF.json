@@ -1,0 +1,68 @@
+{
+ "proposal": {
+  "id": "20261214114822_SELF",
+  "title": "R319 Status 단계, 작업 재개 잠금 시험을 t_webview_syntax.js 에 추가",
+  "evidence": "이번 안의 targets 가 workbench.js 뿐이라 저장소 시험에 넣지 않음. 잠금 시험은 %TEMP%/r319_lock/t_lock.js 에만 있음",
+  "targets": [
+   "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "slKey, slPaint, slDone, 누름 잠금, startDone 시험 없음 → 2번 누름 요청 1번, 다시 그린 뒤 잠금 유지, startDone 뒤 풂, 확장의 startDone 송신 시험 추가",
+  "verify": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 지금 PASS 139, ALL PASS → 추가한 시험 수만큼 PASS 가 늘고 ALL PASS",
+  "sig": "rn status 단계 작업 재개 잠금 시험을 t_webview_syntax.js 에 추가",
+  "check": "FU",
+  "selfKey": "FU|20261204134509_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "반영 전 PASS 141(적힌 139와 다름) → 추가한 12건만큼 늘어 PASS 153, ALL PASS",
+    "note": "기대값 바로잡음 인정 안 됨. node --check test/t_webview_syntax.js 통과. node test/t_webview_syntax.js . (tools/VibeManager 에서): 반영 전 PASS 141, ALL PASS → 반영 뒤 PASS 153, ALL PASS. 새 줄 142~153 'PASS R319 Status slKey ...' ~ 'PASS R319 확장: 다른 메시지 = startDone 없음'"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "verify_result": "2026-12-16 12:07:12 node test/t_webview_syntax.js . 실행. 반영 전 PASS 141, ALL PASS → 반영 뒤 PASS 153, FAIL 0, ALL PASS. 첫 반영 뒤 실행은 'FAIL R319 Status 잠금 검사 The \"path\" argument must be of type string' 이었고 _html 3번째 인자의 id 를 빼서 고친 뒤 통과",
+  "obsolete": null,
+  "note": "slLockTest() 추가. lockTest() 다음에 체인으로 실행함. 생성 HTML 의 SLK~MutationObserver 줄, startDone 메시지 줄, workbench.js onDidReceiveMessage 래퍼 문구를 잘라 모의 요소로 실행함. 소스를 깨뜨려 새 시험이 실패하는지는 시간 제한으로 확인하지 않음. run_all.js 는 지시대로 실행하지 않음. 안에 적힌 반영 전 값 139와 지금 잰 141의 차이는 followups 1건",
+  "followups": [
+   {
+    "title": "개선안 20261214114822_SELF verify 기준값 139와 반영 전 실측 141 차이",
+    "evidence": "2026-12-16 12:0x 반영 전 node test/t_webview_syntax.js . 출력 PASS 141, ALL PASS",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "개선안 verify 의 반영 전 값 139 → 실측 141. 안을 만든 뒤 다른 안이 시험 2건을 더한 것으로 보이나 미확인",
+    "verify": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 지금 PASS 153",
+    "rollback": "없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "12:04:48 VMO 자동(게이트 통과 조건): 승인",
+  "12:05:01 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:32), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1204",
+  "12:05:17 VMO: 반영 시작",
+  "12:07:48 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "12:07:48 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 12:07:12 node test/t_webview_syntax.js . 실행. 반영 전 PASS 141, ALL PASS → 반영 뒤 PASS 153, FAIL 0, ALL PASS. 첫 반영 뒤 실행은 'FAIL R319 Status 잠금 검사 The \"path\" argument must be of type string' 이었고 _html 3번째 인자의 id 를 빼서 고친 뒤 통과 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261214114822_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261214114822_SELF verify 기준값 139와 반영 전 실측 141 차이",
+   "evidence": "2026-12-16 12:0x 반영 전 node test/t_webview_syntax.js . 출력 PASS 141, ALL PASS",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

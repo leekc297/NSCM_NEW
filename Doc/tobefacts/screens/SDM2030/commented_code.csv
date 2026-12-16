@@ -1,0 +1,8 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/components/ProdQtyGrid.tsx","206","code","e.cell.classList.toggle(styles.gubunCell, inGubunBlock);"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/components/ProdQtyGrid.tsx","270","code","console.log('붙여넣기 종료:', e.range);"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/components/ProdQtyGrid.tsx","296","code","ev.preventDefault();"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/components/ProdQtyGrid.tsx","297","code","ev.stopPropagation();"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/components/ProdQtyGrid.tsx","301","code","(dataItem as Record<string, unknown>)[binding] = undefined;"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/components/SampleDemandPanel.tsx","125","code","if (binding === DEMAND_CONFIRM_BINDING && !(g.editRange?.contains(e.row, e.col) ?? false)) { const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.className = styles.checkbox; checkbox.checked = toText(row[D"
+"spms-demand/confirm-spec","SDM2030","features/spms-demand/src/pages/confirm-spec/useConfirmSpecStore.ts","168","endpoint","⭐ Column 동적 fetch (SHEET_COLUMNS — 시트별. 하드코딩 fallback 금지)"

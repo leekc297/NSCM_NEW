@@ -1,0 +1,88 @@
+{
+ "id": "SCP0127",
+ "uiName": "Precede/Safety Stock Day",
+ "menuPath": "SCP> OPT Plan> Precede/Safety Stock Day",
+ "captures": [
+  "captures/SCP0127.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0127/",
+  "Doc/asisfacts/screens/SCP0127/",
+  "Doc/gen/SCP0127/"
+ ],
+ "buttons": [
+  "init:SEARCH",
+  "main:DELETE",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Division, Plan Group, SCM Site, Model, Stage 별로 Type, Day, 유효기간을 등록하고 관리하는 OPT Plan 기준정보 화면",
+ "pages": [
+  {
+   "title": "Precede/Safety Stock Day",
+   "keyPoint": "Div, Plan Group, SCM site, Stage, Type, Model, Valid From, Valid To 가 같은 행은 저장되지 않음. 저장할 때 Model 이 품목 원장과 가상 BOM 에 없으면 저장이 거부됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.205,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 이 콤보에 나옴. 바꾸면 Period 를 뺀 조회 조건이 초기화됨",
+      "SCM Site, Plan Group, Stage: 선택한 Div 에 맞는 값만 콤보에 나옴. 기본 ALL",
+      "Type: 기본 ALL",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 자재 찾기 팝업에서 고름",
+      "Period: 필수. 기본값은 이번 주 월요일부터 52주 뒤 월요일까지임",
+      "Active: ALL, Y, N 중 선택. 기본 ALL",
+      "Div 또는 Period 가 비어 있으면 \"{0} 값은 필수 입력입니다.\" 메시지 표시({0} = 빈 항목)"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): 신규 행 추가. Div 는 조회 조건 값, Active 는 Y 로 채워짐",
+      "Delete(F9): 신규 행은 바로 지워짐. 저장된 행은 삭제 표시되고 Save 때 삭제됨",
+      "Save(F7): 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시. 저장되면 \"성공적으로 저장되었습니다!\" 메시지가 뜨고 다시 조회됨",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "그리드",
+     "lines": [
+      "필수 입력: Type, Div, Plan Group, SCM site, Model, Stage, Valid From, Valid To, Day(제목 앞 빨간 점). 비어 있으면 \"{0} 값은 필수 입력입니다.\" 메시지 표시",
+      "Div, Create By, Creation Date, Last Update By, Last Update Date: 입력 불가",
+      "Type, Plan Group, SCM site, Stage, Active: 콤보에서 고름. SCM site 는 행의 Div 에 맞는 값만 조회됨",
+      "Model: 더블클릭하면 자재 찾기 팝업이 열리고 고른 값이 채워짐. 품목 원장과 가상 BOM 에 없는 Model 이면 저장 때 \"MODEL: {0}\" 와 \"유효하지 않은 모델입니다!\" 메시지 표시",
+      "Valid From, Valid To: 달력에서 고름. 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지 표시",
+      "Day: 0 이상 숫자. 음수이면 \"0 이상의 값만 입력 가능합니다.\" 메시지 표시",
+      "같은 키 조합이 그리드에 2건 이상이면 \"신규 입력 데이터 중 중복된 데이터가 있습니다.\" 메시지 표시",
+      "Plan Group 칸에 이름을 붙여넣으면 코드로 바뀌어 들어감"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plan Group, SCM Site, Model, Stage 단위로 Type 과 적용 일수(Day), 유효기간(Valid From, Valid To)을 관리함. 저장하면 SCP_OPMZ_PRECEDE_SAFETY_STOCK_DAY 에 반영됨",
+  "위쪽 조회 조건과 그리드 1개로 구성됨. 조회 조건 Model/Nickname 과 그리드 Model 칸에 자재 찾기 팝업이 있음",
+  "Div, Period 입력 → Search → Insert 또는 값 수정 → Save 순서로 작업함"
+ ]
+}

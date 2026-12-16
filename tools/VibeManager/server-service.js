@@ -149,9 +149,11 @@ function reattach() {
 }
 
 // ── 상태 측정(포트 연결 + HTTP 응답) ──
+// 2026-12-16 개선안 20261212143721_SELF: 연결 단계도 httpAlive 와 같이 늦게 처리된 시간 초과는 'lag'(확장 멈춤 중 5173 down 41건 중 34건이 멈춤 중이거나 멈춤 뒤 2초 안)
+/** 반환 true(연결) | false(거절, 지연 없는 시간 초과) | 'lag'(이벤트 루프 지연으로 판정 못 함) */
 function tcpOpen(port, host, ms) {
-  return new Promise(res => { let done = false; const fin = v => { if (done) return; done = true; try { sk.destroy(); } catch { } res(v); };
-    const sk = net.connect({ port, host }); sk.setTimeout(ms, () => fin(false)); sk.once('connect', () => fin(true)); sk.once('error', () => fin(false)); });
+  return new Promise(res => { let done = false; const t0 = Date.now(); const fin = v => { if (done) return; done = true; try { sk.destroy(); } catch { } res(v); };
+    const sk = net.connect({ port, host }); sk.setTimeout(ms, () => fin(Date.now() - t0 > ms + LAG_MS ? 'lag' : false)); sk.once('connect', () => fin(true)); sk.once('error', () => fin(false)); });
 }
 // 2026-12-12 개선안 20261211215102_REVIEW: 확장 호스트가 멈춘 동안 시간 제한이 지나면 서버가 응답했어도 시간 초과로 처리됨(12-04 ~ 12-11 8080 응답 없음 60초 초과 30건 중 29건이 멈춤 중 시작).
 //   시간 초과를 처리한 시각이 시작 + ms + LAG_MS 를 넘으면 'lag' 를 돌려주고, pollNow 는 그 포트 상태와 since 를 그대로 두고 다음 회차에 다시 잼
@@ -163,7 +165,7 @@ function httpAlive(port, host, pth, ms) {
 }
 async function probe(port) {
   for (const host of ['127.0.0.1', '::1']) {
-    if (!(await tcpOpen(port, host, 1500))) continue;
+    const op = await tcpOpen(port, host, 1500); if (op === 'lag') return 'lag'; if (!op) continue;
     if (!HEALTH[port]) return 'up';
     const r = await httpAlive(port, host, HEALTH[port], 3000); return r === 'lag' ? 'lag' : r ? 'up' : 'listen';
   }
@@ -241,7 +243,7 @@ function watchGuardLogs(recent) {
 //   (2026-11-26 처음 만든 '복사 뒤 비우기' 방식은 시험 t_spawn_logcap 6회 중 2회 1~3줄 누락으로 버림)
 const LOGPIPE = path.join(__dirname, 'logpipe.js');
 function logCapCfg() {
-  let o = {}; try { o = (JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(root), 'utf8').replace(/^﻿/, '')).orch) || {}; } catch { o = {}; }
+  let o = {}; try { o = (require('./vibe-ctx').readHarnessOf(root).orch) || {}; } catch { o = {}; }
   const mb = Number(o.serverLogMaxMB); const keep = Number(o.serverLogKeep); const kd = Number(o.logKeepDays); // 2026-12-02 사용자 지시 '날짜별로 나누고 오래된 건 지우기': 보관 일수(기본 7, 0 = 일수 기준 끔)
   return { maxBytes: (Number.isFinite(mb) && mb > 0 ? mb : 200) * 1048576, keep: Number.isFinite(keep) && keep >= 1 ? Math.floor(keep) : 5, keepDays: Number.isFinite(kd) && kd >= 0 ? kd : 7, off: mb === 0 };
 }

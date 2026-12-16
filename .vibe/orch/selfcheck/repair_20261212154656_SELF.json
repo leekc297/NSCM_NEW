@@ -1,0 +1,175 @@
+{
+ "proposal": {
+  "id": "20261212154656_SELF",
+  "title": "BATCH JOB 병렬 묶음의 대상 겹침 판정이 폴더 대상과 그 폴더 안 파일 대상을 겹침으로 보도록 보완",
+  "evidence": "tools/VibeManager/orch-batch.js:614, 619, 622, 637 은 대상 경로 글자가 같은지만 비교(t.includes(f), used.has(f)). tools/VibeManager/orch-improve.js waveCtx others() 도 s.has(low(f)) 로 같은 글자만 비교. 한 안의 대상이 tools/packs/ 이고 다른 안의 대상이 tools/packs/x.json 이면 같은 묶음에 들어가고, 앞 안이 실패하면 폴더 복원이 뒤 안의 파일에 닿을 수 있음(코드로 확인, 실제 발생 사례는 미확인)",
+  "targets": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_batch_close_release.js",
+   "tools/VibeManager/test/t_batch_dep_stall.js",
+   "tools/VibeManager/test/t_batch_slow.js",
+   "tools/VibeManager/test/t_batch_start_fast.js",
+   "tools/VibeManager/test/t_checkerscan.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_consult_batch.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_decide_popup_np.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_engine_gate.js",
+   "tools/VibeManager/test/t_followup_dup.js",
+   "tools/VibeManager/test/t_followups_failed.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_gate_flaky_rerun.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_improve_link.js",
+   "tools/VibeManager/test/t_incident_handler.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_need_user_auto.js",
+   "tools/VibeManager/test/t_no_human_stop.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_apply_recover.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_backup_gen.js",
+   "tools/VibeManager/test/t_orch_batch.js",
+   "tools/VibeManager/test/t_orch_batch_aiend.js",
+   "tools/VibeManager/test/t_orch_batch_closeidle.js",
+   "tools/VibeManager/test/t_orch_batch_gateid.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_batch_proj.js",
+   "tools/VibeManager/test/t_orch_batch_retry.js",
+   "tools/VibeManager/test/t_orch_batch_rolepark.js",
+   "tools/VibeManager/test/t_orch_batch_stuck.js",
+   "tools/VibeManager/test/t_orch_batch_yield.js",
+   "tools/VibeManager/test/t_orch_consult.js",
+   "tools/VibeManager/test/t_orch_coreauto.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_evkind.js",
+   "tools/VibeManager/test/t_orch_gatekey.js",
+   "tools/VibeManager/test/t_orch_history.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_longrun.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_postcheck.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_replay.js",
+   "tools/VibeManager/test/t_orch_roles.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   "tools/VibeManager/test/t_orch_sessionwork.js",
+   "tools/VibeManager/test/t_orch_state_deldrop.js",
+   "tools/VibeManager/test/t_orch_undo.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_verify.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_orch_watch_gone.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_plan_release.js",
+   "tools/VibeManager/test/t_preflight_batch_deps.js",
+   "tools/VibeManager/test/t_preflight_newfile.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_project_switch.js",
+   "tools/VibeManager/test/t_recover_pending_tried.js",
+   "tools/VibeManager/test/t_reload_block_ask.js",
+   "tools/VibeManager/test/t_run_end.js",
+   "tools/VibeManager/test/t_selfcheck_flaky_ledger.js",
+   "tools/VibeManager/test/t_wave_early_close.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: 경로 글자가 같을 때만 겹침 → 후: orch-proptarget.js under(dir, f) 로 한쪽이 다른 쪽 폴더 아래면 겹침. orch-improve.js waveCtx others() 도 같은 비교를 씀",
+  "verify": "node tools/VibeManager/test/t_orch_wave.js: 대상 'tools/packs/' 안과 'tools/packs/x.json' 안이 같은 묶음에 들어가지 않는 시험 1건 추가. 시험 수 반영 전 PASS 49 → 반영 뒤 기대 50. 겹침 판정 값은 반영 전 미측정",
+  "sig": "batch job 병렬 묶음의 대상 겹침 판정이 폴더 대상과 그 폴더 안 파일 대상을 겹침으로 보도록 보완",
+  "check": "FU",
+  "selfKey": "FU|20261205140647_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_orch_wave.js: 추가한 'PASS 폴더 대상과 그 안 파일 대상 = 같은 묶음 아님, 사유 대상 파일 겹침' 통과, ALL PASS. 시험 대상은 'tools/packs'(끝 / 를 붙이면 orch-batch.js:929 noPar 가 '폴더 대상'으로 이미 묶음에서 뺌). 종전 판정으로 같은 대상을 비교하면 '종전 겹침 false'"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "PASS 68 → 69",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 PASS 68줄, ALL PASS → 반영 뒤 PASS 69줄, ALL PASS, FAIL 0. 적힌 기대값 49 → 50 은 반영 전 실측 68 과 달라 바로잡음"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-batch.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "verify_result": "2026-12-16 반영 전: t_orch_wave.js PASS 68, ALL PASS. doc_style 'orch-batch.js | 위반 2', 'orch-improve.js | 위반 0'. 반영 뒤: node --check 3개 파일 통과. t_orch_wave.js PASS 69, ALL PASS, FAIL 0. doc_style 'orch-batch.js | 문장 213 | 위반 2', 'orch-improve.js | 문장 365 | 위반 0' 로 늘지 않음. 종전 판정식 직접 실행 '종전 겹침 false'(시험이 종전 코드에서 실패하는 조건 확인)",
+  "obsolete": null,
+  "note": "orch-batch.js overlap 이 hit(x,y) 로 끝 / 를 빼고 같은 경로 또는 pt.under 양방향을 겹침으로 셈. orch-improve.js waveCtx others() 도 pt.under 양방향 비교를 더함. R594, R595 와 충돌 없음",
+  "followups": [
+   {
+    "title": "개선안 20261212154656_SELF 검증 기대값 바로잡음 기록",
+    "evidence": "개선안 verify 의 기대 PASS 49 → 50, 반영 전 t_orch_wave.js 실측 PASS 68",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 49 → 50 을 68 → 69 로 바로잡음. 개선안을 만들 때 시험 PASS 수를 실측하지 않고 적은 것으로 확인됨",
+    "verify": "node tools/VibeManager/test/t_orch_wave.js PASS 줄 수 지금 69",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   },
+   {
+    "title": "waveCtx others() 폴더 겹침 단위 시험 추가",
+    "evidence": "orch-improve.js:1192 others() 를 바꿨지만 이번 시험은 orch-batch.js group, lessWhy 만 확인함",
+    "targets": [
+     "tools/VibeManager/test/t_orch_wave.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: others() 폴더 비교 시험 없음 → 후: 다른 안 대상 'tools/packs' 일 때 others(id)('tools/packs/x.json') 가 true 인 시험 1건",
+    "verify": "node tools/VibeManager/test/t_orch_wave.js, 반영 전 미측정",
+    "rollback": "추가한 시험 줄 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "07:28:30 VMO 자동(게이트 통과 조건): 승인",
+  "07:28:38 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9803, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:25:41), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0728",
+  "07:28:42 VMO: 반영 시작",
+  "07:32:26 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "07:32:27 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v2). 2026-12-16 반영 전: t_orch_wave.js PASS 68, ALL PASS. doc_style 'orch-batch.js | 위반 2', 'orch-improve.js | 위반 0'. 반영 뒤: node --check 3개 파일 통과. t_orch_wave.js PASS 69, ALL PASS, FAIL 0. doc_style 'orch-ba · 대상 파일 81개 복원(orch-batch.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-improve.js AI 편집 1건만 되돌림(반영 전과 같음) / t_orch_wave.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/orch-batch.js.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261212154656_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261212154656_SELF 검증 기대값 바로잡음 기록",
+   "evidence": "개선안 verify 의 기대 PASS 49 → 50, 반영 전 t_orch_wave.js 실측 PASS 68",
+   "targets": []
+  },
+  {
+   "title": "waveCtx others() 폴더 겹침 단위 시험 추가",
+   "evidence": "orch-improve.js:1192 others() 를 바꿨지만 이번 시험은 orch-batch.js group, lessWhy 만 확인함",
+   "targets": [
+    "tools/VibeManager/test/t_orch_wave.js"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

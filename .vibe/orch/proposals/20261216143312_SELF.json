@@ -1,0 +1,30 @@
+{
+  "id": "20261216143312_SELF",
+  "at": "2026-12-16T14:33:12+09:00",
+  "ms": 1797399192178,
+  "source": "self",
+  "status": "pending",
+  "sig": "verify_patches.py n단계가 diff 절 없는 변경 행 파일을 열다 멈춤",
+  "title": "verify_patches.py 4단계가 diff 절 없는 변경 행 파일을 열다 멈춤",
+  "evidence": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 14:30 = FileNotFoundError tools/AsisLive/asis_live_fill.py (verify_patches.py:68). 임시 사본에는 diff 절 파일만 복사됨(48~50줄)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/verify_patches.py"
+  ],
+  "before_after": "4단계에서 임시 사본에 없는 파일은 change_rows_line_same 대신 change_rows_without_diff 로 세고 계속 진행",
+  "verify": "python Doc/vm_multi_project/p9/patches/_gen/verify_patches.py 종료 = 지금 Traceback, 기대 JSON 출력",
+  "rollback": "verify_patches.py 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213191857_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797400663472,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

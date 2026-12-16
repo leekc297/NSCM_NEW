@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:08:17+09:00",
   "ms": 1797127697456,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "새 팩 n개 pack.json 의 entry.selftest 를 selftest 로 옮기고 tanstack table vn requires 의 playwright 값을 경로로 바꿈",
   "title": "새 팩 3개 pack.json 의 entry.selftest 를 selftest 로 옮기고 tanstack-table-v8 requires 의 playwright 값을 경로로 바꿈",
   "evidence": "selftest_all.js --strict 2026-12-13 11:05 출력에서 express-mssql, react19-vite-tailwind, tanstack-table-v8 의 keys.selftest 가 'entry.selftest'. tools/VibeManager/vm-project-create.js:245 toolCheck 는 '/' 가 든 이름을 저장소 경로로 봐서 'playwright(tools/E2E/node_modules)' 를 '없음'으로 냄. tools/E2E/node_modules/playwright 폴더는 있음",
@@ -20,12 +20,102 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:57:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:57:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0557"
+    },
+    {
+      "at": "2026-12-16T05:57:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:58:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:58:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 05:58:19 반영 전: selftest_all.js --strict --no-run entry.selftest 3개, toolCheck '없음'. 05:58:33 반영 뒤: entry.selftest 0개, 3팩 ok true errors 0건, toolCheck '있음'. 전체 시험 run_all.js 는 지시대로 실행하지 않음(VMO 게이트가 묶음 끝에 실행) · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-57-47_20261213110817SELF_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.7712292,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-grid/tanstack-table-v8/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204101618_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368260642,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797368267951,
+  "aiEndMs": 1797368333892,
+  "verifyJudge": {
+    "at": "2026-12-16T05:58:57+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0557",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368337407,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --strict --no-run | grep entry.selftest: 05:58:19 반영 전 PACK 3줄(express-mssql, react19-vite-tailwind, tanstack-table-v8 keys.selftest 'entry.selftest') → 반영 뒤 grep -c 0. 3팩 keys.selftest 'selftest', errors [], ok true"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "toolCheck(tanstack-table-v8 requires 의 playwright 항목): 반영 전 {name:'playwright(tools/E2E/node_modules)', kind:'경로', status:'없음'} → 반영 뒤 {name:'tools/E2E/node_modules/playwright', kind:'경로', status:'있음'}"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-be/express-mssql/pack.json",
+      "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+      "tools/packs/tobe-grid/tanstack-table-v8/pack.json"
+    ],
+    "verify_result": "2026-12-16 05:58:19 반영 전: selftest_all.js --strict --no-run entry.selftest 3개, toolCheck '없음'. 05:58:33 반영 뒤: entry.selftest 0개, 3팩 ok true errors 0건, toolCheck '있음'. 전체 시험 run_all.js 는 지시대로 실행하지 않음(VMO 게이트가 묶음 끝에 실행)",
+    "obsolete": null,
+    "note": "3팩 entry 에서 selftest 를 빼고 최상위 selftest 키로 옮김(springboot35-mybatis 와 같은 틀). tanstack-table-v8 requires 의 playwright 를 저장소 경로로 바꿈. 3팩 .js 파일 가운데 entry.selftest, requires 를 읽는 코드 0건(Grep). 백업은 VMO 가 만들어 따로 만들지 않음"
+  },
+  "snap": "prop_20261213110817_SELF",
+  "earlyClosed": "2026-12-16T05:58:57+09:00"
 }

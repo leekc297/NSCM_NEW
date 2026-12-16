@@ -1,0 +1,1073 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 29개 전부 원문 등장: `biz:FPCommonDataBLL.GeneralUpdateBatch`, `FP\Capa\CAPA#save_excel_month`, `biz:FPCommonDataBLL.GeneralExecuteNonQuery`, `FP\Capa\CAPA#validate_excel_upload`, `biz:AppService.GeneralExecuteQuery`, `SCM\COMMON\BigFilter#MyDivision`, `biz:CommonData.CommonDataList`, `FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST`, `SystemManager.UP_FX_GetReqAuthMyListAdded`, `SCP.SCP0049_GET_CAPA`, `biz:AppService.GeneralRunProcedureCustomTable`, `SCM\CAPA\Capa#SaveCapa`, `SCP.PR_SCM_SYS_LOG_BATCH`, `SCP.SCP0049_SAVE_MAIL_SEND_REQUEST`, `SCP.SCP0049_GET_SHEET_CALENDAR`, `SCP.SCP0049_GET_SHEET_USER_TITLE`, `SCP.SCP0049_GET_DAY_RANGE`, `FP_Master.PR_UI_SCP0049_FIND`, `biz:FPCommonDataBLL.GeneralExecuteQuery`, `FP\COMMON\BigFilter_FP#list_release_building`, `FP\COMMON\BigFilter#LineByShop`, `FP\COMMON\BigFilter_FP#OperationByShop`, `FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION`, `SCP.SCP0049_GET_NEW_MODEL`, `SCP.SCP0049_SAVE_NEW_MODEL`, `SCP.SCP0049_GET_SHEET_CALENDAR_POPUP`, `SCP.SCP0049_SAVE_NEW_VERSION`, `SCP.SCP0049_GET_NEW_VERSION_INFO`, `dbo.SCP0049_SAVE_CAPA`
+2. business_analysis.md 에 SP 16개 전부 등장: `PR_UI_FP01886_AUTHORITY_REQUEST`, `UP_FX_GetReqAuthMyListAdded`, `SCP0049_GET_CAPA`, `SCP0049_SAVE_CAPA`, `PR_SCM_SYS_LOG_BATCH`, `SCP0049_SAVE_MAIL_SEND_REQUEST`, `SCP0049_GET_SHEET_CALENDAR`, `SCP0049_GET_SHEET_USER_TITLE`, `SCP0049_GET_DAY_RANGE`, `PR_UI_SCP0049_FIND`, `PR_UI_FP03033_MODEL_MEASURECONVERSION`, `SCP0049_GET_NEW_MODEL`, `SCP0049_SAVE_NEW_MODEL`, `SCP0049_GET_SHEET_CALENDAR_POPUP`, `SCP0049_SAVE_NEW_VERSION`, `SCP0049_GET_NEW_VERSION_INFO`
+3. screen_design.md 에 컨트롤 60개 전부 등장: `btnCancel`, `btnOK`, `btnOpen`, `txtFileName`, `lblExcelFile`, `sprdResult`, `sprdResult_Sheet1`, `sprdDetail`, `sprdDetail_Sheet1`, `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `btnColumn2`, `cboGroup`, `clbBucket`, `checkEmpty`, `btnRequest`, `clbOperation`, `clbLine`, `clbBuilding`, `clbPlant`, `formDown`, `btnExcelUpload`, `txtPIC`, `txtElec`, `txtAuto`, `txtSmall`, `txtTotal`, `drpPeriodMonth`, `btnColumn`, `cboVersionId`, `checkRESULT`, `checkYield`, `checkTactTime`, `checkLineAssign`, `checkLoss`, `buttonVersionInfo`, `buttonNewModel`, `buttonNewVersion`, `txtNickName`, `txtMaterialId`, `txtModelId`, `clbDivision`, `spdMain`, `spdMain_Sheet1`, `spdExcel`, `spdExcel_Sheet1`, `clbGroup`, `usrMultiLineEditor1`, `cboDivision`, `btnButtonList`, `btnConfirm`, `txtVersionName`, `chkBP`, `chkRP`, `chkSCP`, `cboVersionDivision`, `drpPeriod`, `rbOpt2`, `rbOpt1`
+4. screen_design.md 에 시트 4개 전부 등장: `0`, `CAPA`, `CAPA EXCEL`, `ItemPopup`
+5. screen_design.md 에 이벤트 핸들러 41개와 엔드포인트 전부 등장: `btnCancel_Click`, `btnOK_Click`, `btnOpen_Click`, `ExcelUpload_Load`, `Form_Load`, `clbDivision_changed`, `CboGroup_SelectedIndexChanged`, `cblPlant_changed`, `clbBuilding_changed`, `cboLine_changed`, `CboVersionId_SelectedIndexChanged`, `CboVersionId_Click`, `ClbBucket_SelectedIndexChanged`, `CheckRESULT_CheckedChanged`, `SpdMain_ClipboardPasted`, `SpdMain_CellClick`, `spdMain_CellDoubleClick`, `shtMain_Changed`, `BtnNewModel_Click`, `BtnNewVersion_Click`, `BtnVersionInfo_Click`, `BtnColumn_Click`, `BtnRequest_Click`, `TxtModelId_KeyDown`, `TxtMaterialId_KeyDown`, `TxtNickName_KeyDown`, `btnExcelFormDownload_Click`, `btnExcelUpload_Click`, `btnButtonList_UsrButtonList_Click_Detected`, `ClbDivision_SelectedIndexChanged`, `ClbPlant_SelectedIndexChanged`, `ClbBuilding_SelectedIndexChanged`, `ClbLine_SelectedIndexChanged`, `BtnConfirm_Click`, `ChkBP_CheckedChanged`, `ChkRP_CheckedChanged`, `TxtVersionName_KeyDown`, `MeasureSetForm_Load`, `MeasureSetForm_SizeChanged`, `rbOpt1_Click`, `rbOpt2_Click`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0049-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0049 As-is 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0049 |
+| 도메인 | SCP |
+| 현행 구현 | FP 판(`GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL`), SCP 판(`GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA`) 2벌 |
+| 시트 | `0`(엑셀 업로드 결과), `CAPA`, `CAPA EXCEL`, `ItemPopup` |
+| 주석 처리된 호출 | commented_calls.csv 0건 |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 | 비고 |
+|---|---|---:|---|
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs | 5605 | FP 판 메인 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.designer.cs | 2324 | FP 판 디자이너 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs | 262 | 엑셀 업로드 팝업 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.designer.cs | 250 | |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs | 1660 | New Model 팝업 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.Designer.cs | 897 | |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.cs | 174 | New Version 팝업 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.Designer.cs | 301 | |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.cs | 276 | Version Info 팝업 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.Designer.cs | 530 | |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_ExcelSelect_Popup.cs | 146 | Excel Down 선택 팝업 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_ExcelSelect_Popup.Designer.cs | 111 | |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\TestCode.cs | 48 | 엔드포인트 호출 없음 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\Properties\AssemblyInfo.cs, Resources.Designer.cs | 37, 64 | |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs | 2779 | SCP 판 메인 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.designer.cs | 2278 | SCP 판 디자이너 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\Properties\AssemblyInfo.cs | 37 | |
+| shared | 없음 | | Fact Pack 에 shared 구분 0건 |
+| legacy | FPXXXXX_INSTAUTH.UIL 팝업 3종 사본 6파일 | | NewModelPopup.cs 1150줄 |
+| legacy | SCP0201_CAPA.UIL 팝업 3종 사본 6파일 | | NewModelPopup.cs 1150줄 |
+| legacy | SCX0049_CAPA.UIL 메인, 팝업 4종 사본 10파일 | | SCP0049_CAPA.cs 5436줄 |
+| legacy | GSCM.SCP.Master.UIL\POPUP 팝업 3종 사본 6파일 | | NewModelPopup.cs 1559줄 |
+
+legacy 28파일은 분석 범위에서 제외함. 본문 표는 current 18파일 기준임.
+
+### 1-2. FP 판과 SCP 판 차이 (Fact Pack 기준)
+
+| 항목 | FP 판 | SCP 판 |
+|---|---|---|
+| 저장 호출 | `biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveCapa]` → `SCM\CAPA\Capa#SaveCapa` (SaveData_Main:2445) | `dbo.SCP0049_SAVE_CAPA` 직접 호출, DataSql.ExcuteProcedure (SaveData_Main:1210) |
+| 권한 조회 | LoadAuthority:590, 621 + FindData_MyAddedAuthList:1701 | 호출 없음 |
+| Division 조회 | GetDivision:467 `SCM\COMMON\BigFilter#MyDivision` | 호출 없음 |
+| 조직 콤보 연쇄 | SetChangeControl:5563, 5572, 5581 (FoxQuery 3종) | CommonDataList code=OperationByLine 4곳 (2317, 2336, 2352, 2397) |
+| Tact Time, Loss 조회 | GetTactTime:2768, GetLossNoRun:2825 `FP_Master.PR_UI_SCP0049_FIND` | 호출 없음 |
+| 일 단위 기간 | GetDayRange:2721, GetDayRange_Day:2734 | GetDayRange:1485 |
+| 엑셀 다운로드 | FindData_Excel_DownLoad:5348, 5435 + GetExcelDown:2882 | FindData_Excel_DownLoad:2717 |
+| btnColumn2 | 있음 (InitEvent:785) | 없음 |
+| Division 이벤트 핸들러 | clbDivision_changed, cblPlant_changed, clbBuilding_changed, cboLine_changed | ClbDivision_SelectedIndexChanged, ClbPlant_SelectedIndexChanged, ClbBuilding_SelectedIndexChanged, ClbLine_SelectedIndexChanged |
+
+TO-BE 기준 판(FP 판, SCP 판) 선택은 확인 필요.
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+줄 번호의 파일은 source_links.md 에 있음. FP = FP 판 SCP0049_CAPA.cs, SCP = SCP 판 SCP0049_CAPA.cs, NM = NewModelPopup.cs, NC = NewVersionConfirmPopup.cs, NI = NewVersionInfoPopup.cs, XU = CapaExcelUploadForm.cs.
+
+| 진입점 | 경로 | 파일:줄 | 엔드포인트 | 상태 |
+|---|---|---|---|---|
+| Form_Load (FP) | InitControls > GetDivision | FP:467 | `biz:AppService.GeneralExecuteQuery [batchId=MyDivision]`, `SCM\COMMON\BigFilter#MyDivision` | BIZ_MATCH, MATCH |
+| Form_Load (FP) | InitControls > LoadAuthority | FP:590 | `biz:CommonData.CommonDataList [code=LocationGroupByCapa]` | BIZ_MATCH |
+| Form_Load (FP) | InitControls > LoadAuthority | FP:621 | `FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST` | MATCH |
+| Form_Load (FP) | InitControls > LoadAuthority > FindData_MyAddedAuthList | FP:1701 | `SystemManager.UP_FX_GetReqAuthMyListAdded` | MATCH |
+| Form_Load (FP) | InitControls > SetChangedControl | FP:691 | `biz:CommonData.CommonDataList [code=OperationByLine]` | BIZ_MATCH |
+| Form_Load (FP) | InitControls > GetDayRange | FP:2721 | `SCP.SCP0049_GET_DAY_RANGE` | MATCH |
+| Form_Load (FP) | InitControls > cblPlant_changed | FP:4835 | `biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]`, `FP\COMMON\BigFilter_FP#list_release_building` | BIZ_MATCH, MATCH |
+| Form_Load (FP) | InitControls > clbBuilding_changed | FP:4842 | `biz:AppService.GeneralExecuteQuery [batchId=LineByShop]`, `FP\COMMON\BigFilter#LineByShop` | BIZ_MATCH, MATCH |
+| Form_Load (FP) | InitControls > cboLine_changed | FP:4882 | `biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]`, `FP\COMMON\BigFilter_FP#OperationByShop` | BIZ_MATCH, MATCH |
+| Form_Load (FP) | InitControls > cboLine_changed > SetChangeControl | FP:5563, 5572, 5581 | list_release_building, LineByShop, OperationByShop | MATCH |
+| Form_Load (FP, SCP) | CreateSpread > InitSpread > SetSpreadInit > GetSpdTitle | FP:2623, SCP:1388 | `SCP.SCP0049_GET_SHEET_CALENDAR` | MATCH |
+| Form_Load (FP, SCP) | CreateSpread > InitSpread > GetUserTitle | FP:2642, SCP:1407 | `SCP.SCP0049_GET_SHEET_USER_TITLE` | MATCH |
+| Form_Load (SCP) | InitControls > SetChangedControl | SCP:390 | `biz:CommonData.CommonDataList [code=OperationByLine]` | BIZ_MATCH |
+| Form_Load (SCP) | InitControls > GetDayRange | SCP:1485 | `SCP.SCP0049_GET_DAY_RANGE` | MATCH |
+| Form_Load (SCP) | InitControls > CboGroup_SelectedIndexChanged | SCP:2317 | `biz:CommonData.CommonDataList [code=OperationByLine]` | BIZ_MATCH |
+| clbDivision, cboGroup, clbPlant, clbBuilding, clbLine 변경 (FP) | 각 핸들러 > SetChangeControl | FP:5563, 5572, 5581 | `FP\COMMON\BigFilter_FP#list_release_building`, `FP\COMMON\BigFilter#LineByShop`, `FP\COMMON\BigFilter_FP#OperationByShop` | MATCH |
+| cboGroup, clbPlant, clbBuilding, clbLine 변경 (SCP) | 각 핸들러 | SCP:2317, 2336, 2352, 2397 | `biz:CommonData.CommonDataList [code=OperationByLine]` | BIZ_MATCH |
+| clbBucket 변경 | ClbBucket_SelectedIndexChanged > GetDayRange, GetDayRange_Day | FP:2721, 2734, SCP:1485 | `SCP.SCP0049_GET_DAY_RANGE` | MATCH |
+| 조회 버튼(FindButton), txtModelId, txtMaterialId, txtNickName KeyDown | FindData_Main | FP:1911, SCP:844 | `SCP.SCP0049_GET_CAPA` | MATCH |
+| 조회 버튼 (FP) | FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | FP:1701 | `SystemManager.UP_FX_GetReqAuthMyListAdded` | MATCH |
+| 조회 버튼 (FP) | FindData_Main > GetTactTime, GetLossNoRun | FP:2768, 2825 | `FP_Master.PR_UI_SCP0049_FIND` | MATCH |
+| 조회 버튼 | FindData_Main > InitSpread | FP:2623, 2642, SCP:1388, 1407 | `SCP.SCP0049_GET_SHEET_CALENDAR`, `SCP.SCP0049_GET_SHEET_USER_TITLE` | MATCH |
+| 저장 버튼(SaveButton) (FP) | SaveData_Main | FP:2445 | `biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveCapa]`, `SCM\CAPA\Capa#SaveCapa` | BIZ_MATCH, MATCH |
+| 저장 버튼 (SCP) | SaveData_Main | SCP:1210 | `dbo.SCP0049_SAVE_CAPA` | NOT_IN_FOXQUERY |
+| 저장 버튼 | SaveData_Main > SCM_SYS_LOG_BATCH | FP:2507, SCP:1272 | `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH |
+| btnRequest.Click | BtnRequest_Click > RequestData | FP:2571, SCP:1336 | `SCP.SCP0049_SAVE_MAIL_SEND_REQUEST` | MATCH |
+| btnColumn.Click, btnColumn2.Click | BtnColumn_Click > InitSpread | FP:2623, 2642, SCP:1388, 1407 | `SCP.SCP0049_GET_SHEET_CALENDAR`, `SCP.SCP0049_GET_SHEET_USER_TITLE` | MATCH |
+| formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad | FP:5348, 5435, SCP:2717 | `SCP.SCP0049_GET_CAPA` | MATCH |
+| formDown.Click (FP) | FindData_Excel_DownLoad > InitSpread_day > SetSpreadInit_day > GetExcelDown | FP:2882 | `FP_Master.PR_UI_SCP0049_FIND` | MATCH |
+| btnExcelUpload.Click, buttonNewModel.Click (FP) | EXECUTE_GENERATE | FP:5208 | `FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION` | MATCH |
+| btnExcelUpload.Click, buttonNewModel.Click | FindData_Main 재조회 | FP:1911, SCP:844 | `SCP.SCP0049_GET_CAPA` 외 조회 체인 | MATCH |
+| NewModelPopup Form_Load | InitControls | NM:261, 282 | `biz:CommonData.CommonDataList [code=MyDivision]`, `[code=OperationByLine]` | BIZ_MATCH |
+| NewModelPopup Form_Load | InitControls > LoadAuthority | NM:333, 364, 411 | `biz:CommonData.CommonDataList [code=LocationGroupByCapa]`, `FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST`, `SystemManager.UP_FX_GetReqAuthMyListAdded` | BIZ_MATCH, MATCH |
+| NewModelPopup cboDivision, clbGroup, clbPlant, clbBuilding, clbLine 변경 | SetChangedControl 외 | NM:445, 1488, 1509, 1525, 1537 | `biz:CommonData.CommonDataList [code=OperationByLine]` | BIZ_MATCH |
+| NewModelPopup 조회 | FindData | NM:945 | `SCP.SCP0049_GET_NEW_MODEL` | MATCH |
+| NewModelPopup 조회 | FindData > InitSpread > GetSpdTitle | NM:1609 | `SCP.SCP0049_GET_SHEET_CALENDAR_POPUP` | MATCH |
+| NewModelPopup 저장 | SaveData | NM:1278 | `SCP.SCP0049_SAVE_NEW_MODEL` | MATCH |
+| NewModelPopup btnRequest.Click | BtnRequest_Click > RequestData | NM:1385 | `SCP.SCP0049_SAVE_MAIL_SEND_REQUEST` | MATCH |
+| NewVersionConfirmPopup Form_Load | InitControls | NC:76 | `biz:CommonData.CommonDataList [code=SysLookup]` | BIZ_MATCH |
+| NewVersionConfirmPopup btnConfirm.Click | BtnConfirm_Click > SaveData | NC:145 | `SCP.SCP0049_SAVE_NEW_VERSION` | MATCH |
+| NewVersionInfoPopup 조회, txtVersionName KeyDown | FindData | NI:215 | `SCP.SCP0049_GET_NEW_VERSION_INFO` | MATCH |
+| 진입점 미연결 | SaveUploadExcel | XU:64 | `biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=save_excel_month]`, `FP\Capa\CAPA#save_excel_month` | BIZ_MATCH, MATCH |
+| 진입점 미연결 | ValidateUpload | XU:82 | `biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=validate_excel_upload]`, `FP\Capa\CAPA#validate_excel_upload` | BIZ_MATCH, MATCH |
+
+## 3. 엔드포인트 전체 (29종)
+
+| # | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 테이블 (EXEC 전이 포함) |
+|---:|---|---|---:|---|---|
+| 1 | `biz:FPCommonDataBLL.GeneralUpdateBatch` [batchId=save_excel_month] | BIZ_MATCH | 1 | 없음 | 없음 |
+| 2 | `FP\Capa\CAPA#save_excel_month` | MATCH | 1 | update-batch, SQL 원문 경로 없음 | 미확인 |
+| 3 | `biz:FPCommonDataBLL.GeneralExecuteNonQuery` [batchId=validate_excel_upload] | BIZ_MATCH | 1 | 없음 | 없음 |
+| 4 | `FP\Capa\CAPA#validate_excel_upload` | MATCH | 1 | foxquery_sql\FP_Capa_CAPA_validate_excel_upload.sql | SY_SCM_ADM_EXCEL_COLUMNS, EXEC 대상 이름 빈칸 |
+| 5 | `biz:AppService.GeneralExecuteQuery` [batchId=MyDivision, LineByShop] | BIZ_MATCH | 3 | 없음 | 없음 |
+| 6 | `SCM\COMMON\BigFilter#MyDivision` | MATCH | 1 | foxquery_sql\SCM_Common_BigFilter_MyDivision.sql | SCM_MST_DIVISION, TB_FX_USERGROUPAUTHEXTENTION |
+| 7 | `biz:CommonData.CommonDataList` [code=LocationGroupByCapa 2, MyDivision 1, OperationByLine 12, SysLookup 1] | BIZ_MATCH | 16 | UP_FX_GetCommonDataList 코드 분기 | oracle_migration.md §2 |
+| 8 | `FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST` | MATCH | 2 | SP PR_UI_FP01886_AUTHORITY_REQUEST | DB 에 SP 없음 |
+| 9 | `SystemManager.UP_FX_GetReqAuthMyListAdded` | MATCH | 2 | SP UP_FX_GetReqAuthMyListAdded | SCM_MST_AUTH_REQUEST, TB_FX_GROUPINFO, SCM_MST_DIVISION, TB_FX_USER, SCM_MST_PLANT_SN, SCM_MST_VENDOR, TB_FX_USERGROUPAUTHEXTENTION |
+| 10 | `SCP.SCP0049_GET_CAPA` | MATCH | 5 | SP SCP0049_GET_CAPA | SCM_SYS_CALENDAR_M, SCM_MASTER_VERSION_INFO_H_SN, SCM_SYS_LOOKUP_VALUE_SN, SCM_LINE_HIERARCHY_V_SN, SCM_MST_ITEM_LINE_ASSIGN_SN, XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SCM_ITEM_M_SN, SCM_MST_ITEM_CLASS_M, SCM_WORK_CALENDAR_M_SN, SCM_LOSS_M_SN, HIST_SCM_WORK_CALENDAR_M_SN, HIST_SCM_LOSS_M_SN, HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SCM_MST_TACT_TIME_SN, HIST_SCM_TACT_TIME_M_SN, SCM_MST_YIELD_SN, HIST_SCM_YIELD_M_SN, SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SCM_MST_TACT_TIME_EXCEPT_SN, SCM_MST_YIELD_EXCEPT_SN |
+| 11 | `biz:AppService.GeneralRunProcedureCustomTable` [procedure=SaveCapa] | BIZ_MATCH | 1 | 없음 | 없음 |
+| 12 | `SCM\CAPA\Capa#SaveCapa` | MATCH | 1 | SP SCP0049_SAVE_CAPA | oracle_migration.md §1 |
+| 13 | `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH | 2 | SP PR_SCM_SYS_LOG_BATCH | INSERT SCM_SYS_LOG_BATCH |
+| 14 | `SCP.SCP0049_SAVE_MAIL_SEND_REQUEST` | MATCH | 3 | SP SCP0049_SAVE_MAIL_SEND_REQUEST | INSERT, UPDATE SCM_CAPA_MAIL_SEND_H_SN, SELECT SCM_MASTER_MANAGER_M_SN, EXEC PR_SCM_SYS_LOG_BATCH |
+| 15 | `SCP.SCP0049_GET_SHEET_CALENDAR` | MATCH | 2 | SP SCP0049_GET_SHEET_CALENDAR | SCM_SYS_CALENDAR_M |
+| 16 | `SCP.SCP0049_GET_SHEET_USER_TITLE` | MATCH | 2 | SP SCP0049_GET_SHEET_USER_TITLE | SCM_MST_TITLESET_USER, SCM_MST_SHEET_COLUMNS |
+| 17 | `SCP.SCP0049_GET_DAY_RANGE` | MATCH | 3 | SP SCP0049_GET_DAY_RANGE | TB_FX_USER, SCM_SYS_CALENDAR_M, SCM_ADM_LOOKUP_MASTER_DETAIL, FN_MULTY_TIME, FN_WEEKOFDAY_DATE, CTE_DATE |
+| 18 | `FP_Master.PR_UI_SCP0049_FIND` | MATCH | 3 | SP PR_UI_SCP0049_FIND | DB 에 SP 없음 |
+| 19 | `biz:FPCommonDataBLL.GeneralExecuteQuery` [batchId=list_release_building, OperationByShop] | BIZ_MATCH | 4 | 없음 | 없음 |
+| 20 | `FP\COMMON\BigFilter_FP#list_release_building` | MATCH | 2 | foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | FP_RELEASE_PLAN_INFO_H |
+| 21 | `FP\COMMON\BigFilter#LineByShop` | MATCH | 2 | foxquery_sql\FP_Common_BigFilter_LineByShop.sql | SCM_LINE_HIERARCHY_V_SN, SCM_SYS_LOOKUP_VALUE_SN |
+| 22 | `FP\COMMON\BigFilter_FP#OperationByShop` | MATCH | 2 | foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql | SCM_LINE_HIERARCHY_V, SCM_OPERATION_M |
+| 23 | `FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION` | MATCH | 1 | SP PR_UI_FP03033_MODEL_MEASURECONVERSION | DB 에 SP 없음 |
+| 24 | `SCP.SCP0049_GET_NEW_MODEL` | MATCH | 1 | SP SCP0049_GET_NEW_MODEL | SCM_MST_ITEM_LINE_ASSIGN_SN, SCM_MASTER_MANAGER_M_SN, SCM_ITEM_LANE_M_SN, SCM_LINE_M_SN, SCM_SYS_CALENDAR_M, 동적 SQL 있음 |
+| 25 | `SCP.SCP0049_SAVE_NEW_MODEL` | MATCH | 1 | SP SCP0049_SAVE_NEW_MODEL | oracle_migration.md §1 |
+| 26 | `SCP.SCP0049_GET_SHEET_CALENDAR_POPUP` | MATCH | 1 | SP SCP0049_GET_SHEET_CALENDAR_POPUP | SCM_SYS_CALENDAR_M |
+| 27 | `SCP.SCP0049_SAVE_NEW_VERSION` | MATCH | 1 | SP SCP0049_SAVE_NEW_VERSION | oracle_migration.md §1 |
+| 28 | `SCP.SCP0049_GET_NEW_VERSION_INFO` | MATCH | 1 | SP SCP0049_GET_NEW_VERSION_INFO | SCM_MASTER_VERSION_INFO_H_SN, SCM_MST_SSO_USER_INFO, SCM_MST_SSO_DEPT_INFO |
+| 29 | `dbo.SCP0049_SAVE_CAPA` | NOT_IN_FOXQUERY | 1 | FoxQuery 미등록, DB 객체(P) 존재 | `SCM\CAPA\Capa#SaveCapa` 와 같은 SP SCP0049_SAVE_CAPA |
+
+## 4. 이벤트 배선
+
+### 4-1. 메인 화면 (FP 판, SCP 판)
+
+| 대상 | 이벤트 | FP 판 핸들러 | FP 줄 | SCP 판 핸들러 | SCP 줄 |
+|---|---|---|---:|---|---:|
+| this | Load | Form_Load | .ctor:300 | Form_Load | .ctor:246 |
+| clbDivision (SCP 판 cboDivision) | SelectedIndexChanged | clbDivision_changed | InitEvent:763 | ClbDivision_SelectedIndexChanged | InitEvent:457 |
+| cboGroup | SelectedIndexChanged | CboGroup_SelectedIndexChanged | 764 | CboGroup_SelectedIndexChanged | 458 |
+| clbPlant | SelectedIndexChanged | cblPlant_changed | 765 | ClbPlant_SelectedIndexChanged | 459 |
+| clbBuilding | SelectedIndexChanged | clbBuilding_changed | 766 | ClbBuilding_SelectedIndexChanged | 460 |
+| clbLine | SelectedIndexChanged | cboLine_changed | 767 | ClbLine_SelectedIndexChanged | 461 |
+| cboVersionId | SelectedIndexChanged | CboVersionId_SelectedIndexChanged | 768 | CboVersionId_SelectedIndexChanged | 462 |
+| cboVersionId | Click | CboVersionId_Click | 769 | CboVersionId_Click | 463 |
+| clbBucket | SelectedIndexChanged | ClbBucket_SelectedIndexChanged | 771 | ClbBucket_SelectedIndexChanged | 465 |
+| checkRESULT | CheckedChanged | CheckRESULT_CheckedChanged | 772 | CheckRESULT_CheckedChanged | 466 |
+| spdMain | ClipboardPasted | SpdMain_ClipboardPasted | 774 | SpdMain_ClipboardPasted | 468 |
+| spdMain | CellClick | SpdMain_CellClick | 775 | SpdMain_CellClick | 469 |
+| spdMain | CellDoubleClick | spdMain_CellDoubleClick | 776 | spdMain_CellDoubleClick | 470 |
+| dsdm | Changed | shtMain_Changed | 779 | shtMain_Changed | 473 |
+| buttonNewModel | Click | BtnNewModel_Click | 781 | BtnNewModel_Click | 475 |
+| buttonNewVersion | Click | BtnNewVersion_Click | 782 | BtnNewVersion_Click | 476 |
+| buttonVersionInfo | Click | BtnVersionInfo_Click | 783 | BtnVersionInfo_Click | 477 |
+| btnColumn | Click | BtnColumn_Click | 784 | BtnColumn_Click | 478 |
+| btnColumn2 | Click | BtnColumn_Click | 785 | 없음 | |
+| btnRequest | Click | BtnRequest_Click | 786 | BtnRequest_Click | 479 |
+| txtModelId | KeyDown | TxtModelId_KeyDown | 788 | TxtModelId_KeyDown | 481 |
+| txtMaterialId | KeyDown | TxtMaterialId_KeyDown | 789 | TxtMaterialId_KeyDown | 482 |
+| txtNickName | KeyDown | TxtNickName_KeyDown | 790 | TxtNickName_KeyDown | 483 |
+| formDown | Click | btnExcelFormDownload_Click | designer:656 | btnExcelFormDownload_Click | designer:610 |
+| btnExcelUpload | Click | btnExcelUpload_Click | designer:698 | btnExcelUpload_Click | designer:652 |
+
+### 4-2. 팝업
+
+| 파일 | 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|---|
+| CapaExcelUploadForm.designer.cs | btnCancel | Click | btnCancel_Click | InitializeComponent:79 |
+| CapaExcelUploadForm.designer.cs | btnOK | Click | btnOK_Click | InitializeComponent:92 |
+| CapaExcelUploadForm.designer.cs | btnOpen | Click | btnOpen_Click | InitializeComponent:104 |
+| CapaExcelUploadForm.designer.cs | this | Load | ExcelUpload_Load | InitializeComponent:220 |
+| SCP0049_CAPANewModelPopup.Designer.cs | btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:538 |
+| SCP0049_CAPANewModelPopup.cs | this | Load | Form_Load | .ctor:218 |
+| SCP0049_CAPANewModelPopup.cs | cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:458 |
+| SCP0049_CAPANewModelPopup.cs | clbGroup | SelectedIndexChanged | CboGroup_SelectedIndexChanged | InitEvent:459 |
+| SCP0049_CAPANewModelPopup.cs | clbPlant | SelectedIndexChanged | ClbPlant_SelectedIndexChanged | InitEvent:460 |
+| SCP0049_CAPANewModelPopup.cs | clbBuilding | SelectedIndexChanged | ClbBuilding_SelectedIndexChanged | InitEvent:461 |
+| SCP0049_CAPANewModelPopup.cs | clbLine | SelectedIndexChanged | ClbLine_SelectedIndexChanged | InitEvent:462 |
+| SCP0049_CAPANewModelPopup.cs | txtModelId | KeyDown | TxtModelId_KeyDown | InitEvent:463 |
+| SCP0049_CAPANewModelPopup.cs | txtMaterialId | KeyDown | TxtMaterialId_KeyDown | InitEvent:464 |
+| SCP0049_CAPANewModelPopup.cs | txtNickName | KeyDown | TxtNickName_KeyDown | InitEvent:465 |
+| SCP0049_CAPANewModelPopup.cs | btnRequest | Click | BtnRequest_Click | InitEvent:466 |
+| SCP0049_CAPANewModelPopup.cs | dsdm | Changed | shtMain_Changed | InitEvent:471 |
+| SCP0049_CAPANewVersionConfirmPopup.cs | this | Load | Form_Load | .ctor:58 |
+| SCP0049_CAPANewVersionConfirmPopup.cs | btnConfirm | Click | BtnConfirm_Click | InitEvent:99 |
+| SCP0049_CAPANewVersionConfirmPopup.cs | chkBP | CheckedChanged | ChkBP_CheckedChanged | InitEvent:100 |
+| SCP0049_CAPANewVersionConfirmPopup.cs | chkRP | CheckedChanged | ChkRP_CheckedChanged | InitEvent:101 |
+| SCP0049_CAPANewVersionInfoPopup.Designer.cs | btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:280 |
+| SCP0049_CAPANewVersionInfoPopup.cs | this | Load | Form_Load | .ctor:97 |
+| SCP0049_CAPANewVersionInfoPopup.cs | txtVersionName | KeyDown | TxtVersionName_KeyDown | InitEvent:135 |
+| SCP0049_ExcelSelect_Popup.Designer.cs | this | Load | MeasureSetForm_Load | InitializeComponent:92 |
+| SCP0049_ExcelSelect_Popup.Designer.cs | this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:93 |
+| SCP0049_ExcelSelect_Popup.cs | rbOpt1 | CheckedChanged | rbOpt1_Click | MeasureSetForm_Load:86 |
+| SCP0049_ExcelSelect_Popup.cs | rbOpt2 | CheckedChanged | rbOpt2_Click | MeasureSetForm_Load:87 |
+
+핸들러 41종 집계: btnCancel_Click, btnOK_Click, btnOpen_Click, ExcelUpload_Load, Form_Load, clbDivision_changed, CboGroup_SelectedIndexChanged, cblPlant_changed, clbBuilding_changed, cboLine_changed, CboVersionId_SelectedIndexChanged, CboVersionId_Click, ClbBucket_SelectedIndexChanged, CheckRESULT_CheckedChanged, SpdMain_ClipboardPasted, SpdMain_CellClick, spdMain_CellDoubleClick, shtMain_Changed, BtnNewModel_Click, BtnNewVersion_Click, BtnVersionInfo_Click, BtnColumn_Click, BtnRequest_Click, TxtModelId_KeyDown, TxtMaterialId_KeyDown, TxtNickName_KeyDown, btnExcelFormDownload_Click, btnExcelUpload_Click, btnButtonList_UsrButtonList_Click_Detected, ClbDivision_SelectedIndexChanged, ClbPlant_SelectedIndexChanged, ClbBuilding_SelectedIndexChanged, ClbLine_SelectedIndexChanged, BtnConfirm_Click, ChkBP_CheckedChanged, ChkRP_CheckedChanged, TxtVersionName_KeyDown, MeasureSetForm_Load, MeasureSetForm_SizeChanged, rbOpt1_Click, rbOpt2_Click.
+
+## 5. Grid 구성 방식
+
+구성 방식: `HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)`
+
+| 시트 | 구성 | 근거 (FP 판 줄) |
+|---|---|---|
+| `CAPA` | META: SetSheetHeaderColumn(헤더 2행, dsUserTitle.Tables[0]) | SetSpreadInit:745 |
+| `CAPA` | 사용자 컬럼 순서: SCP0049_GET_SHEET_USER_TITLE | GetUserTitle:2642 |
+| `CAPA` | DB루프: SCP0049_GET_SHEET_CALENDAR 결과 행마다 AddNumColumnEx(폭 70, 소수 2자리) | InitSpreadDateColumn:2665 |
+| `CAPA` | DB루프 서식: DAY_CODE SAT 파랑, SUN 빨강 글자색 | InitSpreadDateColumn:2671 |
+| `CAPA` | HARDCODED: REQUEST_CHK 체크 컬럼, 헤더 "Mail REQ", 폭 60 | InitSpreadRequestColumn:2707, 2713 |
+| `CAPA` | 라벨 변경: BEF_M6 ~ BEF_M1, BEF_M6_RESULT ~ BEF_M1_RESULT 헤더를 오늘 기준 -6 ~ -1개월 "yyyy-MM" 으로 바꿈 | SetSpreadColumnTitle:4408 ~ 4420 |
+| `CAPA` | 표시 변경: checkRESULT 체크 시 BEF_M*_RESULT, BEF_BEST_RESULT, BEF_WORST_RESULT 표시, BEF_M*, BEF_BEST, BEF_WORST 숨김 | SetSpreadColumnRESULT:4388 ~ 4395 |
+| `CAPA` | 표시 변경: 태그 M_, Y_ 표시, D_ 숨김 | SetSpreadColumn:4437, 4441 |
+| `CAPA` | 표시 변경: M_ 헤더 더블클릭 시 D_ 컬럼 표시 전환 | spdMain_CellDoubleClick:4969 |
+| `CAPA` | 헤더 병합: CONFIRM_FLAG 다음 컬럼부터 끝 컬럼까지 ColumnHeaderSpanRow | InitSpreadDateColumn:2694 |
+| `CAPA EXCEL` | META: SetSheetHeaderColumn(헤더 1행) | SetSpreadInit:750, SetSpreadInit_day:5513 |
+| `CAPA EXCEL` | DB루프: 헤더 텍스트에서 "D_", "M_" 제거, DAY_CODE 빈값 LightGreen 배경 | InitSpreadDateColumn:2677, 2687 |
+| `ItemPopup` | HARDCODED: AddCheckColumn "SAVE" + AddTextColumn 23개 | NewModelPopup InitSpread:491 ~ 515 |
+| `0` | HARDCODED: Success, Success Count, Error, Error Count, Total, Total Count + sTitleSet 루프 ATTRIBUTE 컬럼 + Message | CapaExcelUploadForm InitSheet:122 ~ 153 |
+
+### 5-1. division별 차이
+
+- grid_effective.csv division 14종: 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC
+- `CAPA` 56컬럼, `CAPA EXCEL` 16컬럼, `ItemPopup` 34컬럼, `0` 8컬럼 기준 division 14종 값 같음. division별 표시 차이 없음
+- `ItemPopup` LANE_QTY 14종 모두 "코드추가 →표시? →숨김?" 표기임. NewModelPopup Form_Load:231 SetColumnVisible 조건 확인 필요
+
+## 6. 확인 필요
+
+| # | 항목 | 근거 |
+|---:|---|---|
+| 1 | TO-BE 기준 판 선택 (FP 판 5605줄, SCP 판 2779줄) | 1-2 차이표 |
+| 2 | SaveUploadExcel:64, ValidateUpload:82 진입점 미연결. 프레임워크 OnSave_Click(ExcelUploadForm2), SaveUploadTableSet 경유 호출 여부 확인 필요 | flow.csv unreached 4행 |
+| 3 | btnExcelUpload_Click 에서 CapaExcelUploadForm 을 여는지 미확인 | events.csv, flow.csv |
+| 4 | btnExcelUpload_Click, BtnNewModel_Click 경로의 EXECUTE_GENERATE:5208 PR_UI_FP03033_MODEL_MEASURECONVERSION 호출 조건 확인 필요 | flow.csv |
+| 5 | PR_UI_FP01886_AUTHORITY_REQUEST, PR_UI_SCP0049_FIND, PR_UI_FP03033_MODEL_MEASURECONVERSION 3개 DB 에 SP 없음 | 엔드포인트 목록 DB 보강 |
+| 6 | flow 표 event:cboDivision 행에 FP 판 SetChangedControl:691 이 같이 묶임. FP 판 clbDivision_changed 에서 691 호출 여부 확인 필요 | 2절 flow 원본 |
+| 7 | 4-2 SaveData 행이 PersonalSettingPopup.SaveData 로 매핑됨. 파서 이름 충돌 여부 확인 필요 | 4-2 프레임워크 메타 소비 표 |
+| 8 | ItemPopup 컬럼 중 BP_USE_FLAG, RP_USE_FLAG, SCP_USE_FLAG, CONFIRMED_BY, REQUEST_CHK, VERSION_DATE, VERSION_ID, VERSION_NAME, VERSION_TIME, VERSION_WEEK 10개 정의 파일:줄 미확인 | grid_code.csv 발췌 밖 |
+| 9 | LayoutControlItem.Text 라벨, SplitContainer 값 미확인 | props.csv 발췌 밖 |
+| 10 | GET_CAPA 결과 Tables[1] 4값, Tables[2] 1값을 txtTotal, txtAuto, txtSmall, txtElec, txtPIC 에 넣음. 각 값 뜻 확인 필요 | FindData_Main:2015 ~ 2019 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0049 웹 컴포넌트 매핑
+
+## 1. 컨트롤 → React/Wijmo 매핑 (FP 판 메인)
+
+라벨 열은 props.csv 컨트롤 Text 원문임. LayoutControlItem.Text 는 Fact Pack 발췌 밖이라 미확인.
+
+| 컨트롤 | AS-IS 타입 | 라벨 원문 | 크기 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|---|
+| clbDivision | UsrCombo | 미확인 | 158x20 | Wijmo ComboBox | SCP 판 이름 cboDivision |
+| cboGroup | UsrCombo | 미확인 | 150x20 | Wijmo ComboBox | |
+| clbPlant | UsrCheckedList2 | 미확인 | 174x21 | Wijmo MultiSelect | |
+| clbBuilding | UsrCheckedList2 | 미확인 | 160x21 | Wijmo MultiSelect | |
+| clbLine | UsrCheckedList2 | 미확인 | 175x21 | Wijmo MultiSelect | |
+| clbOperation | UsrCheckedList2 | 미확인 | 147x21 | Wijmo MultiSelect | |
+| clbBucket | UsrCheckedList2 | 미확인 | 50x21 | Wijmo MultiSelect 또는 ComboBox | 선택 시 SCP0049_GET_DAY_RANGE |
+| drpPeriodMonth | UsrMonthRangePicker | 미확인 | 152x20 | 월 범위 InputDate 2개 | |
+| cboVersionId | UsrCombo | 미확인 | 201x20 | Wijmo ComboBox | |
+| txtModelId | UsrMultiLineEditor | 미확인 | 169x21 | 여러 줄 입력 | KeyDown 조회 |
+| txtMaterialId | UsrMultiLineEditor | 미확인 | 160x21 | 여러 줄 입력 | KeyDown 조회 |
+| txtNickName | UsrMultiLineEditor | 미확인 | 190x21 | 여러 줄 입력 | KeyDown 조회 |
+| txtTotal | UsrTextBox | 미확인 | 56x21 | 읽기 전용 TextBox | Enabled false |
+| txtAuto | UsrTextBox | 미확인 | 56x21 | 읽기 전용 TextBox | Enabled false |
+| txtSmall | UsrTextBox | 미확인 | 56x21 | 읽기 전용 TextBox | Enabled false |
+| txtElec | UsrTextBox | 미확인 | 56x21 | 읽기 전용 TextBox | Enabled false |
+| txtPIC | UsrTextBox | 미확인 | 61x21 | 읽기 전용 TextBox | Enabled false |
+| checkEmpty | UsrCheckBox | "Empty Value" | 218x20 | CheckBox | |
+| checkRESULT | UsrCheckBox | "RESULT" | 95x24 | CheckBox | 초기값 true |
+| checkYield | UsrCheckBox | "Yield" | 90x24 | CheckBox | 초기값 true |
+| checkTactTime | UsrCheckBox | "Tact Time" | 93x24 | CheckBox | 초기값 true |
+| checkLineAssign | UsrCheckBox | "Line Assign" | 113x24 | CheckBox | 초기값 true |
+| checkLoss | UsrCheckBox | "Loss" | 74x20 | CheckBox | 초기값 false |
+| btnColumn | UsrButton | 미확인 | 34x22 | Button | |
+| btnColumn2 | UsrButton | "Column" | 126x22 | Button | FP 판만 있음 |
+| btnRequest | UsrButton | "Mail Request" | 106x22 | Button | |
+| formDown | UsrButton | "Excel Form" | 105x21 | Button | |
+| btnExcelUpload | UsrButton | "Upload" | 105x21 | Button | |
+| buttonVersionInfo | UsrButton | "Version Info" | 105x21 | Button | Version Info 팝업 |
+| buttonNewModel | UsrButton | "New Model" | 105x21 | Button | New Model 팝업 |
+| buttonNewVersion | UsrButton | "New Version" | 105x21 | Button | New Version 팝업 |
+| spdMain | FpSpread | | | Wijmo FlexGrid | 시트 `CAPA` |
+| spdExcel | FpSpread | | | Wijmo FlexGrid (숨김 엑셀용) | 시트 `CAPA EXCEL` |
+
+### 1-1. 팝업 컨트롤
+
+| 팝업 | 컨트롤 | 타입 | 라벨 원문 | TO-BE 후보 |
+|---|---|---|---|---|
+| CapaExcelUploadForm | txtFileName | TextBox 440x21 | | 파일 선택 입력 |
+| CapaExcelUploadForm | lblExcelFile | UsrLabel | "Excel File :" | Label |
+| CapaExcelUploadForm | btnOpen | Button 28x22 | | 파일 열기 버튼 |
+| CapaExcelUploadForm | btnOK | Button 50x22 | "OK" | Button, 초기 Enabled false |
+| CapaExcelUploadForm | btnCancel | Button 76x22 | "Cancel" | Button |
+| CapaExcelUploadForm | sprdResult | FpSpread | | FlexGrid 시트 `0` (Upload Result) |
+| CapaExcelUploadForm | sprdDetail | FpSpread | | FlexGrid 시트 `0` (Error Detail) |
+| NewModelPopup | clbGroup | UsrCombo | 미확인 | ComboBox |
+| NewModelPopup | clbPlant, clbBuilding, clbLine, clbOperation | UsrCheckedList2 | 미확인 | MultiSelect |
+| NewModelPopup | btnRequest | UsrButton | 미확인 | Button |
+| NewModelPopup | spdMain | FpSpread | | FlexGrid 시트 `ItemPopup` |
+| NewVersionConfirmPopup | btnConfirm, chkBP, chkRP | 미확인 | 미확인 | Button, CheckBox |
+| NewVersionInfoPopup | txtVersionName | 미확인 | 미확인 | TextBox |
+| SCP0049_ExcelSelect_Popup | rbOpt1, rbOpt2 | RadioButton | 미확인, 창 제목 "Excel Down" | RadioGroup |
+
+## 2. 화면 배치
+
+| 화면 | 영역 | Dock | Size | 비율 |
+|---|---|---|---|---|
+| SCP0049_CAPA | usrConditionPanel1 | Top, HidePanel | 1798x108 | 조회조건 높이 108 고정 |
+| SCP0049_CAPA | usrLayoutControl2 | Fill (조건 패널 안) | 1798x108 | |
+| SCP0049_CAPA | spdMain | 미확인 | 미확인 | 조건 패널 아래 나머지 영역 |
+| CapaExcelUploadForm | pnlFindControl | Top | 807x42 | 높이 42 / 391 |
+| CapaExcelUploadForm | sprdResult | Top | 807x38 | 높이 38 / 391 |
+| CapaExcelUploadForm | sprdDetail | Fill | 807x311 | 높이 311 / 391 |
+
+SplitContainer Orientation, SplitterDistance 값은 props.csv 발췌에 없음. 상하, 좌우 분할 비율 미확인.
+
+## 3. 시트별 Grid 컬럼 (grid_effective 기준)
+
+division 14종(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 값 같음. division별 표시 차이 없음.
+
+### 3-1. `CAPA` (spdMain, META+코드연결, 56컬럼)
+
+| 구분 | 컬럼 (라벨) | 건수 | 출처 |
+|---|---|---:|---|
+| 코드 추가 | REQUEST_CHK (Mail REQ) | 1 | InitSpreadRequestColumn:2707, 체크박스 폭 60 |
+| 필수 표시 | BEF_BEST (Best), BEF_BEST_RESULT (Best), BEF_WORST (Worst), BEF_WORST_RESULT (Worst), BEF_M1 ~ BEF_M6, BEF_M1_RESULT ~ BEF_M6_RESULT | 16 | META |
+| 기본 표시 | CATEGORY_ID (Level 1), KEY_ID (Level 2), SITE_NAME (Site), PLANT_ID (Plant), FACTORY_ID (BLD ID), FACTORY_NAME (BLD Name), LINE_ID (Line ID), LINE_NAME (Line Name), OPERATION_GROUP_NAME (Group), OPERATION_ID (Operation ID), OPERATION_NAME (Operation Name), WORK_CENTER_ID (Work Center), ELECTRODE_TYPE (Line Type), ITEM_ID (Material), LANE_QTY (Lane), UOM (UOM), DEPARTMENT (PIC(Team)), MANAGER (PIC(Person)), CONFIRM_FLAG (Finish), ERP_SEND_FLAG (ERP Send) | 20 | META |
+| 숨김 | COMPANY_ID, DATA_TABLE, DIVISION_ID, EDITORBLE_YN, LOSS_CODE, PLANT_TYPE, PROD_VERSION_TYPE (Prod version type), ROW_RANKING, SITE_ID, USER_ID_1 ~ USER_ID_10 | 19 | META |
+| 날짜 컬럼 | SCP0049_GET_SHEET_CALENDAR 결과 행 수만큼 (태그 D_, M_, Y_) | 조회 결과 | InitSpreadDateColumn:2665, 폭 70, 소수 2자리 |
+
+코드 표시, 라벨 변경 규칙:
+
+| 규칙 | 조건 | 줄 |
+|---|---|---:|
+| BEF_M6 ~ BEF_M1, BEF_M6_RESULT ~ BEF_M1_RESULT 헤더 | 오늘 -6 ~ -1개월 "yyyy-MM" | 4408 ~ 4420 |
+| BEF_M*, BEF_BEST, BEF_WORST 표시 | checkRESULT 체크 해제 | 4388, 4392, 4393 |
+| BEF_M*_RESULT, BEF_BEST_RESULT, BEF_WORST_RESULT 표시 | checkRESULT 체크 | 4389, 4394, 4395 |
+| 태그 M_, Y_ 컬럼 | 표시 | 4437 |
+| 태그 D_ 컬럼 | 숨김, M_ 헤더 더블클릭 시 표시 전환 | 4441, 4969 |
+| DAY_CODE SAT, SUN | 글자색 SAT 파랑, SUN 빨강 | 2671 |
+| 헤더 2행 병합 | CONFIRM_FLAG 다음 컬럼 ~ 마지막 컬럼 | 2694 |
+
+### 3-2. `CAPA EXCEL` (spdExcel, META+코드연결, 16컬럼)
+
+| 컬럼 | 라벨 | 구분 |
+|---|---|---|
+| REQUEST_CHK | Mail REQ | 코드 컬럼, division 값 빈칸 |
+| DIVISION_ID | Div | 기본 |
+| COMPANY_ID | Company | 기본 |
+| SITE_ID | Site | 기본 |
+| PLANT_ID | Plant | 기본 |
+| FACTORY_ID | Factory | 기본 |
+| LINE_ID | Line* | 기본 |
+| OPERATION_GROUP_NAME | Group | 기본 |
+| OPERATION_ID | Operation* | 기본 |
+| ELECTRODE_TYPE | Line Type* | 기본 |
+| ITEM_ID | Material * | 기본 |
+| CATEGORY_ID | Level 1* | 기본 |
+| KEY_ID | Level 2* | 기본 |
+| LANE_QTY | Lane* | 기본 |
+| UOM | UOM | 기본 |
+| CONFIRM_FLAG | Finish | 기본 |
+
+날짜 컬럼 헤더는 컬럼명에서 "D_", "M_" 을 뺀 값임(2677). DAY_CODE 빈값 컬럼 배경 LightGreen(2687).
+
+### 3-3. `ItemPopup` (NewModelPopup spdMain, 코드 하드코딩 전용, 34컬럼)
+
+| 컬럼 | 라벨 | 폭 | 표시 | 정의 줄 |
+|---|---|---:|---|---|
+| chk | SAVE | 50 | 표시, 체크박스 | 491 |
+| DIVISION_ID | Division | 50 | 표시 | 493 |
+| COMPANY_ID | Company | 50 | 숨김 | 494 |
+| SITE_ID | Site | 50 | 표시 | 495 |
+| PLANT_ID | Plant | 50 | 표시 | 496 |
+| FACTORY_ID | Building | 60 | 표시 | 497 |
+| LINE_ID | Line | 80 | 표시 | 498 |
+| LINE_NAME | Line Name | 80 | 표시 | 499 |
+| OPERATION_ID | Operation | 50 | 표시 | 500 |
+| ITEM_ID | Material | 90 | 표시 | 501 |
+| NICK_NAME | Nick Name | 70 | 표시, Left | 502 |
+| LANE_QTY | Lane | 50 | 표시, Form_Load:231 SetColumnVisible 변경 확인 필요 | 503 |
+| ELECTRODE_TYPE | Line Type | 80 | 표시 | 504 |
+| USER_ID_1 ~ USER_ID_10 | USER_ID_1 ~ USER_ID_10 | 80 | 숨김 | 505 ~ 514 |
+| PLANT_TYPE | PLANT_TYPE | 80 | 숨김 | 515 |
+| BP_USE_FLAG, RP_USE_FLAG, SCP_USE_FLAG | BP, RP, SCP | 미확인 | 미확인 | 미확인 |
+| REQUEST_CHK | REQ | 미확인 | 미확인 | 미확인 |
+| CONFIRMED_BY | Confirmed By | 미확인 | 미확인 | 미확인 |
+| VERSION_ID, VERSION_NAME, VERSION_DATE, VERSION_WEEK, VERSION_TIME | Version Id, Version Name, Date, Week, Time | 미확인 | 미확인 | 미확인. NewVersionInfoPopup 시트 이름 공유 여부 확인 필요 |
+
+### 3-4. `0` (CapaExcelUploadForm, 코드 하드코딩 전용)
+
+| 시트 | 컬럼 | 라벨 | 폭 | 정렬 |
+|---|---|---|---:|---|
+| Upload Result (sprdResult) | success_title | Success | 80 | Right |
+| Upload Result | success_count | Success Count | 80 | Right, 숫자 |
+| Upload Result | error_title | Error | 80 | Right |
+| Upload Result | error_count | Error Count | 80 | Right, 숫자 |
+| Upload Result | total_title | Total | 80 | Right |
+| Upload Result | total_count | Total Count | 80 | Right, 숫자 |
+| Error Detail (sprdDetail) | ATTRIBUTE1 ~ ATTRIBUTEn | sTitleSet[i] | 라벨 길이 x 6 또는 8 | Left, 병합 Restricted |
+| Error Detail | message_text | Message | 200 | Left |
+
+Upload Result 셀 [0,0], [0,2], [0,4] 텍스트 "Success", "Error", "Total", 배경 LightGray(InitSheet:136 ~ 142).
+
+## 4. 시트 연결 규칙
+
+| 연결 | 규칙 | 근거 |
+|---|---|---|
+| `CAPA` → `CAPA EXCEL` | 같은 SetSpreadInit, InitSpreadDateColumn 에서 SheetName 분기로 함께 구성함 | SetSpreadInit:745, 750 |
+| `CAPA EXCEL` 데이터 | Excel Form 버튼에서 SCP0049_GET_CAPA 재조회 후 채움. 선택 팝업 selected 0 과 그 외 2분기 | FindData_Excel_DownLoad:5319, 5348, 5406, 5435 |
+| `CAPA` 날짜 컬럼 | clbBucket 선택 → SCP0049_GET_DAY_RANGE → 조회 시 SCP0049_GET_SHEET_CALENDAR 로 컬럼 생성 | ClbBucket_SelectedIndexChanged, GetSpdTitle:2623 |
+| `CAPA` 컬럼 순서 | SCP0049_GET_SHEET_USER_TITLE (SCM_MST_TITLESET_USER) | GetUserTitle:2642 |
+| `ItemPopup` → `CAPA` | New Model 팝업 저장 뒤 메인 FindData_Main 재조회 | flow: BtnNewModel_Click > FindData_Main |
+| `0` | 엑셀 업로드 팝업 안에서만 씀. 메인 시트와 키 연결 미확인 | |
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0049 TO-BE 설계 입력
+
+## 1. 조회조건 (FP 판 컨트롤 기준)
+
+| 컨트롤 | 타입 | 데이터 출처 | 연쇄 | 초기값 |
+|---|---|---|---|---|
+| clbDivision | 단일 선택 | `SCM\COMMON\BigFilter#MyDivision` (GetDivision:467) | 변경 시 Building, Line, Operation 재조회 | 미확인 |
+| cboGroup | 단일 선택 | 미확인 | 변경 시 SetChangeControl | 미확인 |
+| clbPlant | 다중 선택 | 미확인 | 변경 시 `FP\COMMON\BigFilter_FP#list_release_building` | 미확인 |
+| clbBuilding | 다중 선택 | list_release_building | 변경 시 `FP\COMMON\BigFilter#LineByShop` | 미확인 |
+| clbLine | 다중 선택 | LineByShop | 변경 시 `FP\COMMON\BigFilter_FP#OperationByShop` | 미확인 |
+| clbOperation | 다중 선택 | OperationByShop | 없음 | 미확인 |
+| clbBucket | 선택 | 미확인 | 변경 시 SCP0049_GET_DAY_RANGE 로 기간 TO_VALUE, FROM_VALUE 설정 | Form_Load GetDayRange 결과 |
+| drpPeriodMonth | 월 범위 | | | GetDayRange 결과 |
+| cboVersionId | 단일 선택 | 미확인 | 변경 시 txtTotal, txtAuto, txtSmall, txtElec, txtPIC 비움 | 미확인 |
+| txtModelId, txtMaterialId, txtNickName | 여러 줄 입력 | | KeyDown 시 조회 실행 | 빈값 |
+| checkEmpty | 체크 | | | 미확인 |
+| checkRESULT | 체크 | | 변경 시 RESULT 컬럼 표시 전환 | true |
+| checkYield, checkTactTime, checkLineAssign | 체크 | | | true |
+| checkLoss | 체크 | | | false |
+
+SCP 판은 조직 연쇄를 CommonDataList code=OperationByLine 4곳(2317, 2336, 2352, 2397)으로 처리함.
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 핸들러 | 호출 SP | API 후보 |
+|---|---|---|---|
+| 화면 열기 | Form_Load | SCP0049_GET_DAY_RANGE, SCP0049_GET_SHEET_CALENDAR, SCP0049_GET_SHEET_USER_TITLE, 권한 SP 2개, MyDivision | 초기 데이터 조회 API 1건, 공통 콤보 API |
+| 조회 | FindButton, TxtModelId_KeyDown, TxtMaterialId_KeyDown, TxtNickName_KeyDown | SCP0049_GET_CAPA, PR_UI_SCP0049_FIND (GetTactTime, GetLossNoRun), SCP0049_GET_SHEET_CALENDAR, SCP0049_GET_SHEET_USER_TITLE | 메인 조회 API, 컬럼 정의 조회 API |
+| 저장 | SaveButton | SCP0049_SAVE_CAPA, PR_SCM_SYS_LOG_BATCH | 저장 API (p_* 17개 행 목록) |
+| Mail Request | BtnRequest_Click | SCP0049_SAVE_MAIL_SEND_REQUEST | 메일 요청 저장 API |
+| Column | BtnColumn_Click (btnColumn, btnColumn2) | SCP0049_GET_SHEET_CALENDAR, SCP0049_GET_SHEET_USER_TITLE | 컬럼 정의 조회 API 재사용 |
+| Excel Form | btnExcelFormDownload_Click | SCP0049_GET_CAPA 2분기, PR_UI_SCP0049_FIND (GetExcelDown) | 엑셀 양식 조회 API, 선택 팝업 2옵션(rbOpt1, rbOpt2) |
+| Upload | btnExcelUpload_Click | PR_UI_FP03033_MODEL_MEASURECONVERSION, SCP0049_GET_CAPA 재조회 | 업로드 API. save_excel_month, validate_excel_upload 연결 확인 필요 |
+| New Model 팝업 조회 | 팝업 FindData | SCP0049_GET_NEW_MODEL, SCP0049_GET_SHEET_CALENDAR_POPUP | 팝업 조회 API |
+| New Model 팝업 저장 | btnButtonList_UsrButtonList_Click_Detected > SaveData | SCP0049_SAVE_NEW_MODEL | 팝업 저장 API |
+| New Model 팝업 Mail Request | BtnRequest_Click | SCP0049_SAVE_MAIL_SEND_REQUEST | 메일 요청 저장 API 재사용 |
+| New Version 확정 | BtnConfirm_Click | SCP0049_SAVE_NEW_VERSION | 버전 생성 API. chkBP, chkRP 값 전달 |
+| Version Info 조회 | 팝업 FindData, TxtVersionName_KeyDown | SCP0049_GET_NEW_VERSION_INFO | 버전 정보 조회 API |
+| 엑셀 업로드 팝업 | btnOpen_Click, btnOK_Click | 프레임워크 OnOpen_Click, OnSave_Click | 공용 엑셀 업로드 컴포넌트 후보. 연결 확인 필요 |
+| 그리드 붙여넣기, 셀 클릭 | SpdMain_ClipboardPasted, SpdMain_CellClick, shtMain_Changed | 없음 | FE 처리. 계산 로직 Set_Calculator(LOSS_RATE, TACT_TIME), Set_CalculatorBestWorst 이관 필요 |
+| 헤더 더블클릭 | spdMain_CellDoubleClick | 없음 | FE 처리. D_ 컬럼 표시 전환 |
+
+## 3. division별 Grid 변형
+
+| 시트 | division 14종 차이 | 비고 |
+|---|---|---|
+| `CAPA` | 없음 | 컬럼 56개 + 날짜 컬럼 |
+| `CAPA EXCEL` | 없음 | 컬럼 16개 + 날짜 컬럼 |
+| `ItemPopup` | 없음 | LANE_QTY 표시 조건 확인 필요 |
+| `0` | 없음 | |
+
+표시 차이는 division 대신 checkRESULT 체크값, 컬럼 태그 D_, M_, Y_, 오늘 일자 기준 월 라벨로 생김.
+
+## 4. 권한(C/R/U/D) 관련 사실
+
+| 구분 | 사실 | 근거 |
+|---|---|---|
+| R | 조회 버튼 FindButton 연결 있음 | flow button:FindButton |
+| U | 저장 버튼 SaveButton 연결 있음 | flow button:SaveButton |
+| C | New Model 팝업 저장(SCP0049_SAVE_NEW_MODEL), New Version 생성(SCP0049_SAVE_NEW_VERSION) | NM:1278, NC:145 |
+| D | 삭제 버튼 연결 없음. 저장 SP 안 DELETE 문 있음 | flow, 1-1 |
+| 권한 요청 | LoadAuthority 가 PR_UI_FP01886_AUTHORITY_REQUEST 호출, MENU_AUTHORITY_ID, APPROVAL_FLAG 읽음 | FP:621, 648 ~ 653 |
+| 승인 목록 | PlannerTypeLogic 이 UP_FX_GetReqAuthMyListAdded 결과의 group_id, approval_result, division_id 읽음 | FP:524 ~ 542 |
+| 사용자 그룹 | UserInfoContext.Current.NowGroupID 를 InitControls, GetDivision, GoEdit, FindData_Main, FindData_Excel_DownLoad 에서 읽음 | meta_reads.csv |
+| 편집 | EditButton, GoEdit 메서드 있음. 진입 버튼 미확인 | meta_reads.csv |
+| SCP 판 | 권한 SP 호출 없음 | 1-2 차이표 (analysis.md) |
+
+## 5. 미확정 사항
+
+| # | 항목 |
+|---:|---|
+| 1 | TO-BE 기준 판(FP 판, SCP 판) 선택 |
+| 2 | PR_UI_FP01886_AUTHORITY_REQUEST, PR_UI_SCP0049_FIND, PR_UI_FP03033_MODEL_MEASURECONVERSION 원문 확보 |
+| 3 | 엑셀 업로드 경로에서 save_excel_month, validate_excel_upload 호출 여부 |
+| 4 | LayoutControlItem 라벨, SplitContainer 분할 값 |
+| 5 | ItemPopup 컬럼 10개 정의 위치와 NewVersionInfoPopup 시트 공유 여부 |
+| 6 | txtTotal, txtAuto, txtSmall, txtElec, txtPIC 값 뜻 (GET_CAPA Tables[1], Tables[2]) |
+| 7 | OperationByLine 분기 SP(UP_FX_GetCommonDataList, UP_FX_GetCommonDataList_SCP_ALL) 선택 조건 |
+| 8 | CAPA 시트 AddSheet 인자 "2 ¦ 1 ¦ 30" 뜻 |
+| 9 | checkEmpty, checkYield, checkTactTime, checkLineAssign, checkLoss 값이 조회 파라미터로 가는지 여부 |
+
+
+# Fact Pack — SCP0049
+# SCP0049 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 262 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 250 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\Properties\AssemblyInfo.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 37 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\Properties\Resources.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 64 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 5605 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 2324 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 1660 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 897 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 174 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 301 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 276 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 530 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_ExcelSelect_Popup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 146 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_ExcelSelect_Popup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 111 |
+| current | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\TestCode.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.UIL.csproj | 48 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.csproj | 2779 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.csproj | 2278 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\SCP0049_CAPANewModelPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\FPXXXXX_INSTAUTH.UIL.csproj | 1150 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\SCP0049_CAPANewModelPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\FPXXXXX_INSTAUTH.UIL.csproj | 897 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\SCP0049_CAPANewVersionConfirmPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\FPXXXXX_INSTAUTH.UIL.csproj | 174 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\SCP0049_CAPANewVersionConfirmPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\FPXXXXX_INSTAUTH.UIL.csproj | 301 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\SCP0049_CAPANewVersionInfoPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\FPXXXXX_INSTAUTH.UIL.csproj | 276 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\SCP0049_CAPANewVersionInfoPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\FPXXXXX_INSTAUTH.UIL\FPXXXXX_INSTAUTH.UIL.csproj | 530 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0049_CAPANewModelPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0201_CAPA.UIL.csproj | 1150 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0049_CAPANewModelPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0201_CAPA.UIL.csproj | 897 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0201_CAPA.UIL.csproj | 174 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0201_CAPA.UIL.csproj | 301 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0201_CAPA.UIL.csproj | 276 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0201_CAPA.UIL\SCP0201_CAPA.UIL.csproj | 530 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPA.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 5436 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPA.designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 2320 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 1643 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPANewModelPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 897 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 174 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 301 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 276 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 530 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_ExcelSelect_Popup.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 146 |
+| legacy | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCP0049_ExcelSelect_Popup.Designer.cs | 06.UIL\GSCM.FP.Forms.UIL\CAPA\SCX0049_CAPA.UIL\SCX0049_CAPA.UIL.csproj | 111 |
+| legacy | 06.UIL\GSCM.SCP.Master.UIL\POPUP\SCP0049_CAPANewModelPopup.cs | 06.UIL\GSCM.SCP.Master.UIL\GSCM.SCP.Master.UIL.csproj | 1559 |
+| legacy | 06.UIL\GSCM.SCP.Master.UIL\POPUP\SCP0049_CAPANewModelPopup.Designer.cs | 06.UIL\GSCM.SCP.Master.UIL\GSCM.SCP.Master.UIL.csproj | 897 |
+| legacy | 06.UIL\GSCM.SCP.Master.UIL\POPUP\SCP0049_CAPANewVersionConfirmPopup.cs | 06.UIL\GSCM.SCP.Master.UIL\GSCM.SCP.Master.UIL.csproj | 174 |
+| legacy | 06.UIL\GSCM.SCP.Master.UIL\POPUP\SCP0049_CAPANewVersionConfirmPopup.Designer.cs | 06.UIL\GSCM.SCP.Master.UIL\GSCM.SCP.Master.UIL.csproj | 301 |
+| legacy | 06.UIL\GSCM.SCP.Master.UIL\POPUP\SCP0049_CAPANewVersionInfoPopup.cs | 06.UIL\GSCM.SCP.Master.UIL\GSCM.SCP.Master.UIL.csproj | 276 |
+| legacy | 06.UIL\GSCM.SCP.Master.UIL\POPUP\SCP0049_CAPANewVersionInfoPopup.Designer.cs | 06.UIL\GSCM.SCP.Master.UIL\GSCM.SCP.Master.UIL.csproj | 530 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| event:btnRequest.Click | BtnRequest_Click > RequestData | 1385 | SCP.SCP0049_SAVE_MAIL_SEND_REQUEST | MATCH | SP SCP0049_SAVE_MAIL_SEND_REQUEST |
+| event:cboDivision.SelectedIndexChanged | ClbDivision_SelectedIndexChanged > SetChangedControl | 390 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:cboDivision.SelectedIndexChanged | ClbDivision_SelectedIndexChanged > SetChangedControl | 445 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:cboDivision.SelectedIndexChanged | ClbDivision_SelectedIndexChanged > SetChangedControl | 691 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged | 2317 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged > SetChangeControl | 5563 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged > SetChangeControl | 5563 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged > SetChangeControl | 5572 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged > SetChangeControl | 5572 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged > SetChangeControl | 5581 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:cboGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged > SetChangeControl | 5581 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:clbBucket.SelectedIndexChanged | ClbBucket_SelectedIndexChanged > GetDayRange | 1485 | SCP.SCP0049_GET_DAY_RANGE | MATCH | SP SCP0049_GET_DAY_RANGE |
+| event:clbBucket.SelectedIndexChanged | ClbBucket_SelectedIndexChanged > GetDayRange | 2721 | SCP.SCP0049_GET_DAY_RANGE | MATCH | SP SCP0049_GET_DAY_RANGE |
+| event:clbBucket.SelectedIndexChanged | ClbBucket_SelectedIndexChanged > GetDayRange_Day | 2734 | SCP.SCP0049_GET_DAY_RANGE | MATCH | SP SCP0049_GET_DAY_RANGE |
+| event:clbBuilding.SelectedIndexChanged | ClbBuilding_SelectedIndexChanged | 1525 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | ClbBuilding_SelectedIndexChanged | 2352 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed | 4842 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed | 4842 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed > SetChangeControl | 5563 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed > SetChangeControl | 5563 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed > SetChangeControl | 5572 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed > SetChangeControl | 5572 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed > SetChangeControl | 5581 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | clbBuilding_changed > SetChangeControl | 5581 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:clbDivision.SelectedIndexChanged | clbDivision_changed > SetChangeControl | 5563 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:clbDivision.SelectedIndexChanged | clbDivision_changed > SetChangeControl | 5563 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:clbDivision.SelectedIndexChanged | clbDivision_changed > SetChangeControl | 5572 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:clbDivision.SelectedIndexChanged | clbDivision_changed > SetChangeControl | 5572 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:clbDivision.SelectedIndexChanged | clbDivision_changed > SetChangeControl | 5581 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:clbDivision.SelectedIndexChanged | clbDivision_changed > SetChangeControl | 5581 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:clbGroup.SelectedIndexChanged | CboGroup_SelectedIndexChanged | 1488 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | ClbLine_SelectedIndexChanged | 1537 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | ClbLine_SelectedIndexChanged | 2397 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | cboLine_changed | 4882 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | cboLine_changed | 4882 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:clbLine.SelectedIndexChanged | cboLine_changed > SetChangeControl | 5563 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | cboLine_changed > SetChangeControl | 5563 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:clbLine.SelectedIndexChanged | cboLine_changed > SetChangeControl | 5572 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | cboLine_changed > SetChangeControl | 5572 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:clbLine.SelectedIndexChanged | cboLine_changed > SetChangeControl | 5581 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:clbLine.SelectedIndexChanged | cboLine_changed > SetChangeControl | 5581 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:clbPlant.SelectedIndexChanged | ClbPlant_SelectedIndexChanged | 1509 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbPlant.SelectedIndexChanged | ClbPlant_SelectedIndexChanged | 2336 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed | 4835 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed | 4835 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed > SetChangeControl | 5563 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed > SetChangeControl | 5563 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed > SetChangeControl | 5572 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed > SetChangeControl | 5572 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed > SetChangeControl | 5581 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:clbPlant.SelectedIndexChanged | cblPlant_changed > SetChangeControl | 5581 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| button:FindButton | FindButton > FindData | 215 | SCP.SCP0049_GET_NEW_VERSION_INFO | MATCH | SP SCP0049_GET_NEW_VERSION_INFO |
+| button:FindButton | FindButton > FindData > PlannerTypeLogic > FindData_MyAddedAuthList | 411 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| button:FindButton | FindButton > FindData_Main | 844 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| button:FindButton | FindButton > FindData | 945 | SCP.SCP0049_GET_NEW_MODEL | MATCH | SP SCP0049_GET_NEW_MODEL |
+| button:FindButton | FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| button:FindButton | FindButton > FindData_Main > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| button:FindButton | FindButton > FindData > InitSpread > GetSpdTitle | 1609 | SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | SP SCP0049_GET_SHEET_CALENDAR_POPUP |
+| button:FindButton | FindButton > FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| button:FindButton | FindButton > FindData_Main | 1911 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| button:FindButton | FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| button:FindButton | FindButton > FindData_Main > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| button:FindButton | FindButton > FindData_Main > GetTactTime | 2768 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| button:FindButton | FindButton > FindData_Main > GetLossNoRun | 2825 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| button:SaveButton | SaveButton > SaveData_Main | 1210 | dbo.SCP0049_SAVE_CAPA | NOT_IN_FOXQUERY |  |
+| button:SaveButton | SaveButton > SaveData_Main > SCM_SYS_LOG_BATCH | 1272 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
+| button:SaveButton | SaveButton > SaveData | 1278 | SCP.SCP0049_SAVE_NEW_MODEL | MATCH | SP SCP0049_SAVE_NEW_MODEL |
+| button:SaveButton | SaveButton > SaveData_Main | 2445 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveCapa] | BIZ_MATCH |  |
+| button:SaveButton | SaveButton > SaveData_Main | 2445 | SCM\CAPA\Capa#SaveCapa | MATCH | SP SCP0049_SAVE_CAPA |
+| button:SaveButton | SaveButton > SaveData_Main > SCM_SYS_LOG_BATCH | 2507 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData | 215 | SCP.SCP0049_GET_NEW_VERSION_INFO | MATCH | SP SCP0049_GET_NEW_VERSION_INFO |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > PlannerTypeLogic > FindData_MyAddedAuthList | 411 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData | 945 | SCP.SCP0049_GET_NEW_MODEL | MATCH | SP SCP0049_GET_NEW_MODEL |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > SaveData | 1278 | SCP.SCP0049_SAVE_NEW_MODEL | MATCH | SP SCP0049_SAVE_NEW_MODEL |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > InitSpread > GetSpdTitle | 1609 | SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | SP SCP0049_GET_SHEET_CALENDAR_POPUP |
+| event:this.btnColumn.Click | BtnColumn_Click > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.btnColumn.Click | BtnColumn_Click > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.btnColumn.Click | BtnColumn_Click > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.btnColumn.Click | BtnColumn_Click > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.btnColumn2.Click | BtnColumn_Click > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.btnColumn2.Click | BtnColumn_Click > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.btnColumn2.Click | BtnColumn_Click > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.btnColumn2.Click | BtnColumn_Click > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.btnConfirm.Click | BtnConfirm_Click > SaveData | 145 | SCP.SCP0049_SAVE_NEW_VERSION | MATCH | SP SCP0049_SAVE_NEW_VERSION |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main | 844 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main | 1911 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > GetTactTime | 2768 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > FindData_Main > GetLossNoRun | 2825 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:this.btnExcelUpload.Click | btnExcelUpload_Click > EXECUTE_GENERATE | 5208 | FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION | MATCH | SP PR_UI_FP03033_MODEL_MEASURECONVERSION |
+| event:this.btnRequest.Click | BtnRequest_Click > RequestData | 1336 | SCP.SCP0049_SAVE_MAIL_SEND_REQUEST | MATCH | SP SCP0049_SAVE_MAIL_SEND_REQUEST |
+| event:this.btnRequest.Click | BtnRequest_Click > RequestData | 2571 | SCP.SCP0049_SAVE_MAIL_SEND_REQUEST | MATCH | SP SCP0049_SAVE_MAIL_SEND_REQUEST |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main | 844 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main | 1911 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > GetTactTime | 2768 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > FindData_Main > GetLossNoRun | 2825 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:this.buttonNewModel.Click | BtnNewModel_Click > EXECUTE_GENERATE | 5208 | FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION | MATCH | SP PR_UI_FP03033_MODEL_MEASURECONVERSION |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad | 2717 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad > InitSpread_day > SetSpreadInit_day > GetExcelDown | 2882 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad | 5348 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.formDown.Click | btnExcelFormDownload_Click > FindData_Excel_DownLoad | 5435 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:this.Load | Form_Load > InitControls | 76 | biz:CommonData.CommonDataList [code=SysLookup] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls | 261 | biz:CommonData.CommonDataList [code=MyDivision] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls | 282 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > LoadAuthority | 333 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > LoadAuthority | 364 | FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST | MATCH | SP PR_UI_FP01886_AUTHORITY_REQUEST |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 390 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > LoadAuthority > FindData_MyAddedAuthList | 411 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:this.Load | Form_Load > InitControls > GetDivision | 467 | biz:AppService.GeneralExecuteQuery [batchId=MyDivision] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > GetDivision | 467 | SCM\COMMON\BigFilter#MyDivision | MATCH | [sql] foxquery_sql\SCM_Common_BigFilter_MyDivision.sql |
+| event:this.Load | Form_Load > InitControls > LoadAuthority | 590 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > LoadAuthority | 621 | FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST | MATCH | SP PR_UI_FP01886_AUTHORITY_REQUEST |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 691 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.Load | Form_Load > InitControls > GetDayRange | 1485 | SCP.SCP0049_GET_DAY_RANGE | MATCH | SP SCP0049_GET_DAY_RANGE |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > GetSpdTitle | 1609 | SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | SP SCP0049_GET_SHEET_CALENDAR_POPUP |
+| event:this.Load | Form_Load > InitControls > LoadAuthority > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:this.Load | Form_Load > InitControls > CboGroup_SelectedIndexChanged | 2317 | biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:this.Load | Form_Load > InitControls > GetDayRange | 2721 | SCP.SCP0049_GET_DAY_RANGE | MATCH | SP SCP0049_GET_DAY_RANGE |
+| event:this.Load | Form_Load > InitControls > cblPlant_changed | 4835 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > cblPlant_changed | 4835 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:this.Load | Form_Load > InitControls > clbBuilding_changed | 4842 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > clbBuilding_changed | 4842 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:this.Load | Form_Load > InitControls > cboLine_changed | 4882 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > cboLine_changed | 4882 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:this.Load | Form_Load > InitControls > cboLine_changed > SetChangeControl | 5563 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > cboLine_changed > SetChangeControl | 5563 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
+| event:this.Load | Form_Load > InitControls > cboLine_changed > SetChangeControl | 5572 | biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > cboLine_changed > SetChangeControl | 5572 | FP\COMMON\BigFilter#LineByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql |
+| event:this.Load | Form_Load > InitControls > cboLine_changed > SetChangeControl | 5581 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > cboLine_changed > SetChangeControl | 5581 | FP\COMMON\BigFilter_FP#OperationByShop | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData > PlannerTypeLogic > FindData_MyAddedAuthList | 411 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main | 844 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData | 945 | SCP.SCP0049_GET_NEW_MODEL | MATCH | SP SCP0049_GET_NEW_MODEL |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData > InitSpread > GetSpdTitle | 1609 | SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | SP SCP0049_GET_SHEET_CALENDAR_POPUP |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main | 1911 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > GetTactTime | 2768 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:txtMaterialId.KeyDown | TxtMaterialId_KeyDown > FindButton > FindData_Main > GetLossNoRun | 2825 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData > PlannerTypeLogic > FindData_MyAddedAuthList | 411 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main | 844 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData | 945 | SCP.SCP0049_GET_NEW_MODEL | MATCH | SP SCP0049_GET_NEW_MODEL |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData > InitSpread > GetSpdTitle | 1609 | SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | SP SCP0049_GET_SHEET_CALENDAR_POPUP |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main | 1911 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > GetTactTime | 2768 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:txtModelId.KeyDown | TxtModelId_KeyDown > FindButton > FindData_Main > GetLossNoRun | 2825 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData > PlannerTypeLogic > FindData_MyAddedAuthList | 411 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main | 844 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData | 945 | SCP.SCP0049_GET_NEW_MODEL | MATCH | SP SCP0049_GET_NEW_MODEL |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 1388 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > InitSpread > GetUserTitle | 1407 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData > InitSpread > GetSpdTitle | 1609 | SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | SP SCP0049_GET_SHEET_CALENDAR_POPUP |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > PlannerTypeLogic > FindData_MyAddedAuthList | 1701 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main | 1911 | SCP.SCP0049_GET_CAPA | MATCH | SP SCP0049_GET_CAPA |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 2623 | SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | SP SCP0049_GET_SHEET_CALENDAR |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > InitSpread > GetUserTitle | 2642 | SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | SP SCP0049_GET_SHEET_USER_TITLE |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > GetTactTime | 2768 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:txtNickName.KeyDown | TxtNickName_KeyDown > FindButton > FindData_Main > GetLossNoRun | 2825 | FP_Master.PR_UI_SCP0049_FIND | MATCH | SP PR_UI_SCP0049_FIND |
+| event:txtVersionName.KeyDown | TxtVersionName_KeyDown > FindButton > FindData | 215 | SCP.SCP0049_GET_NEW_VERSION_INFO | MATCH | SP SCP0049_GET_NEW_VERSION_INFO |
+| unreached:(진입점 미연결) | SaveUploadExcel | 64 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=save_excel_month] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | SaveUploadExcel | 64 | FP\Capa\CAPA#save_excel_month | MATCH | [update-batch]  |
+| unreached:(진입점 미연결) | ValidateUpload | 82 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=validate_excel_upload] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | ValidateUpload | 82 | FP\Capa\CAPA#validate_excel_upload | MATCH | [sql] foxquery_sql\FP_Capa_CAPA_validate_excel_upload.sql |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:AppService.GeneralExecuteQuery [batchId=LineByShop] | BIZ_MATCH | 2 |  |  |  |
+| biz:AppService.GeneralExecuteQuery [batchId=MyDivision] | BIZ_MATCH | 1 |  |  |  |
+| biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveCapa] | BIZ_MATCH | 1 |  |  |  |
+| biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH | 2 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, UP_FX_GetCommonDataList:SELECT:SCM_MST_OPERATION_SN, UP_FX_GetCommonDataList:REF:STRING_SPLIT |
+| biz:CommonData.CommonDataList [code=MyDivision] | BIZ_MATCH | 1 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_MST_DIVISION, UP_FX_GetCommonDataList:SELECT:TB_FX_USERGROUPAUTHEXTENTION |
+| biz:CommonData.CommonDataList [code=OperationByLine] | BIZ_MATCH | 12 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_LINE_HIERARCHY_V_SN, UP_FX_GetCommonDataList:SELECT:SCM_MST_OPERATION_SN, UP_FX_GetCommonDataList:REF:STRING_SPLIT, UP_FX_GetCommonDataList_SCP_ALL:SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, UP_FX_GetCommonDataList_SCP_ALL:SELECT:SCM_MST_OPERATION_SN |
+| biz:CommonData.CommonDataList [code=SysLookup] | BIZ_MATCH | 1 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_SYS_LOOKUP_VALUE_SN |
+| biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=validate_excel_upload] | BIZ_MATCH | 1 |  |  |  |
+| biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH | 2 |  |  |  |
+| biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop] | BIZ_MATCH | 2 |  |  |  |
+| biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=save_excel_month] | BIZ_MATCH | 1 |  |  |  |
+| dbo.SCP0049_SAVE_CAPA | NOT_IN_FOXQUERY | 1 |  |  | DB 객체 존재(P) → FoxQuery 없이 직접 호출: CREATE:#TMP_SCP0049_SAVE_DATA, CREATE:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, CREATE:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCM_MST_LINE_SN, INSERT:#TMP_SCP0049_SAVE_DATA, DELETE:X, SELECT:#TMP_SCP0049_SAVE_DATA, UPDATE:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_MASTER_MANAGER_M_SN, EXEC:PR_SCP_CAPA_HIST_DATASET, MERGE:SCM_WORK_CALENDAR_M_SN, DELETE:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCM_LOSS_M_SN, UPDATE:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, UPDATE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN |
+| FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST | MATCH | 2 | SP PR_UI_FP01886_AUTHORITY_REQUEST | EXEC:PR_UI_FP01886_AUTHORITY_REQUEST | ⚠ DB에 SP 없음 |
+| FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION | MATCH | 1 | SP PR_UI_FP03033_MODEL_MEASURECONVERSION | EXEC:PR_UI_FP03033_MODEL_MEASURECONVERSION | ⚠ DB에 SP 없음 |
+| FP_Master.PR_UI_SCP0049_FIND | MATCH | 3 | SP PR_UI_SCP0049_FIND | EXEC:PR_UI_SCP0049_FIND | ⚠ DB에 SP 없음 |
+| FP\Capa\CAPA#save_excel_month | MATCH | 1 | [update-batch]  |  |  |
+| FP\Capa\CAPA#validate_excel_upload | MATCH | 1 | [sql] foxquery_sql\FP_Capa_CAPA_validate_excel_upload.sql | SELECT:SY_SCM_ADM_EXCEL_COLUMNS, EXEC: |  |
+| FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
+| FP\COMMON\BigFilter_FP#OperationByShop | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql | SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M |  |
+| FP\COMMON\BigFilter#LineByShop | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql | SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN |  |
+| SCM\CAPA\Capa#SaveCapa | MATCH | 1 | SP SCP0049_SAVE_CAPA | EXEC:SCP0049_SAVE_CAPA, CREATE:#TMP_SCP0049_SAVE_DATA, CREATE:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, CREATE:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCM_MST_LINE_SN, INSERT:#TMP_SCP0049_SAVE_DATA, DELETE:X, SELECT:#TMP_SCP0049_SAVE_DATA, UPDATE:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_MASTER_MANAGER_M_SN, EXEC:PR_SCP_CAPA_HIST_DATASET, MERGE:SCM_WORK_CALENDAR_M_SN, DELETE:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCM_LOSS_M_SN, UPDATE:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, UPDATE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, DELETE:SCM_ITEM_LANE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, SELECT:SCM_LINE_M_SN, MERGE:SCM_ITEM_LANE_M_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_SN, MERGE:SCM_MST_ITEM_CONV_CALC_USE_SN, SELECT:SCM_MST_ITEM_CONV_CALC_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, SELECT:SCM_LOSS_M_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, MERGE:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, MERGE:SCM_MST_TACT_TIME_EXCEPT_SN, MERGE:SCM_MST_YIELD_SN, MERGE:SCM_MST_YIELD_EXCEPT_SN, DELETE:SCM_MST_YIELD_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, EXEC:PR_SCP_CAPA_LINE_ASSIGN_DELETE_DATASET, INSERT:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, SELECT:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, SELECT:SCM_MST_TACT_TIME_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, INSERT:SCM_SYS_LOG_BATCH, CREATE:#TMP_CAPA_HIST, INSERT:#TMP_CAPA_HIST, SELECT:#TMP_CAPA_HIST, INSERT:HIS_ITEM_LINE_ASSIGN_M_SN, INSERT:HIS_ITEM_LINE_ASSIGN_EXCEPT_M_SN, INSERT:HIS_TACT_TIME_M_SN, INSERT:HIS_TACT_TIME_EXCEPT_M_SN, INSERT:HIS_YIELD_M_SN, SELECT:SCM_MST_YIELD_SN, INSERT:HIS_YIELD_EXCEPT_M_SN |  |
+| SCM\COMMON\BigFilter#MyDivision | MATCH | 1 | [sql] foxquery_sql\SCM_Common_BigFilter_MyDivision.sql | SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USERGROUPAUTHEXTENTION |  |
+| SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 2 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0049_GET_CAPA | MATCH | 5 | SP SCP0049_GET_CAPA | EXEC:SCP0049_GET_CAPA, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_LOOKUP, CREATE:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD, INSERT:#TMP_SCP0049_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_STD_ITEM_DATA, INSERT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:#TMP_SCP0049_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SELECT:SCM_ITEM_M_SN, DELETE:TD, SELECT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_TACT, INSERT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_YIELD, INSERT:#TMP_SCP0049_STD_ITEM_YIELD, CREATE:#TMP_SCP0049_AVG_DATA, CREATE:#TMP_SCP0049_AVG, CREATE:#TMP_SCP0049_AVG_MIN_MAX, CREATE:#TMP_SCP0049_DMY, CREATE:#TMP_SCP0049_ADD_STD, CREATE:#TMP_SCP0049_LTY, CREATE:#TMP_SCP0049_LTY_RESULT, CREATE:#TMP_SCP0049_ALL, INSERT:#TMP_SCP0049_AVG_DATA, SELECT:#TMP_SCP0049_LOOKUP, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LOSS_M_SN, SELECT:HIST_SCM_WORK_CALENDAR_M_SN, SELECT:HIST_SCM_LOSS_M_SN, SELECT:HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SELECT:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:HIST_SCM_TACT_TIME_M_SN, SELECT:SCM_MST_YIELD_SN, SELECT:#TMP_SCP0049_STD_ITEM_YIELD, SELECT:HIST_SCM_YIELD_M_SN, INSERT:#TMP_SCP0049_AVG, SELECT:#TMP_SCP0049_AVG_DATA, INSERT:#TMP_SCP0049_AVG_MIN_MAX, INSERT:#TMP_SCP0049_DAILY, INSERT:#TMP_SCP0049_MM, INSERT:#TMP_SCP0049_YEAR, INSERT:#TMP_SCP0049_LTY, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:#TMP_SCP0049_DMY, SELECT:#TMP_SCP0049_DAILY, SELECT:#TMP_SCP0049_MM, SELECT:#TMP_SCP0049_YEAR |  |
+| SCP.SCP0049_GET_DAY_RANGE | MATCH | 3 | SP SCP0049_GET_DAY_RANGE | EXEC:SCP0049_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE |  |
+| SCP.SCP0049_GET_NEW_MODEL | MATCH | 1 | SP SCP0049_GET_NEW_MODEL | EXEC:SCP0049_GET_NEW_MODEL, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_NEW_MODEL_MONTH, DYNAMIC@SCP0049_GET_NEW_MODEL, INSERT:#TMP_SCP0049_NEW_MODEL, SELECT:#TMP_SCP0049_NEW_MODEL_MONTH, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_ITEM_LANE_M_SN, SELECT:SCM_LINE_M_SN, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0049_GET_NEW_VERSION_INFO | MATCH | 1 | SP SCP0049_GET_NEW_VERSION_INFO | EXEC:SCP0049_GET_NEW_VERSION_INFO, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO |  |
+| SCP.SCP0049_GET_SHEET_CALENDAR | MATCH | 2 | SP SCP0049_GET_SHEET_CALENDAR | EXEC:SCP0049_GET_SHEET_CALENDAR, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0049_GET_SHEET_CALENDAR_POPUP | MATCH | 1 | SP SCP0049_GET_SHEET_CALENDAR_POPUP | EXEC:SCP0049_GET_SHEET_CALENDAR_POPUP, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0049_GET_SHEET_USER_TITLE | MATCH | 2 | SP SCP0049_GET_SHEET_USER_TITLE | EXEC:SCP0049_GET_SHEET_USER_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS |  |
+| SCP.SCP0049_SAVE_MAIL_SEND_REQUEST | MATCH | 3 | SP SCP0049_SAVE_MAIL_SEND_REQUEST | EXEC:SCP0049_SAVE_MAIL_SEND_REQUEST, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_CAPA_MAIL_SEND_H_SN, REF:UF_FX_STRING_SPLIT, SELECT:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_CAPA_MAIL_SEND_H_SN, UPDATE:SCM_CAPA_MAIL_SEND_H_SN, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0049_SAVE_NEW_MODEL | MATCH | 1 | SP SCP0049_SAVE_NEW_MODEL | EXEC:SCP0049_SAVE_NEW_MODEL, CREATE:#TMP_SCP0049_SAVE_NEW_MODEL, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#TMP_SCP0049_SAVE_NEW_MODEL, REF:UF_FX_STRING_SPLIT, DELETE:PD, SELECT:#TMP_SCP0049_SAVE_NEW_MODEL, SELECT:SCM_MST_LINE_SN, EXEC:PR_SCP_CAPA_HIST_DATASET, EXEC:PR_SCP_CAPA_LINE_ASSIGN_DELETE_DATASET, DELETE:#TMP_SCP0049_SAVE_NEW_MODEL, SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_BOM_ENG_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_SN, DELETE:SCM_ITEM_LANE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, SELECT:SCM_LINE_M_SN, MERGE:SCM_ITEM_LANE_M_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:SCM_SYS_LOG_BATCH, CREATE:#TMP_CAPA_HIST, INSERT:#TMP_CAPA_HIST, SELECT:#TMP_CAPA_HIST, SELECT:SCM_SYS_CALENDAR_M, INSERT:HIS_ITEM_LINE_ASSIGN_M_SN, INSERT:HIS_ITEM_LINE_ASSIGN_EXCEPT_M_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:HIS_TACT_TIME_M_SN, SELECT:SCM_MST_TACT_TIME_SN, INSERT:HIS_TACT_TIME_EXCEPT_M_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, INSERT:HIS_YIELD_M_SN, SELECT:SCM_MST_YIELD_SN, INSERT:HIS_YIELD_EXCEPT_M_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, DELETE:X |  |
+| SCP.SCP0049_SAVE_NEW_VERSION | MATCH | 1 | SP SCP0049_SAVE_NEW_VERSION | EXEC:SCP0049_SAVE_NEW_VERSION, SELECT:SCM_LOSS_M_SN, INSERT:#TMP_SCP0049_VER_LOOKUP, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_VER_DAY_OF_MONTH, SELECT:SCM_SYS_CALENDAR_M, CREATE:#TMP_SCP0049_VER_MM, CREATE:#TMP_SCP0049_VER_STD_SUM, CREATE:#TMP_SCP0049_VER_STD_CAL, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_MASTER_MANAGER_M_SN, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCM_MASTER_VERSION_INFO_H_SN, INSERT:#TMP_SCP0049_VER_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, INSERT:#TMP_SCP0049_VER_STD_ITEM, SELECT:#TMP_SCP0049_VER_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ITEM_M_SN, INSERT:#TMP_SCP0049_VER_STD_ITEM_TACT, SELECT:#TMP_SCP0049_VER_STD_ITEM, INSERT:#TMP_SCP0049_VER_STD_ITEM_YIELD, INSERT:SCM_WORK_CAL_VER_H_SN, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LINE_M_SN, INSERT:SCM_LOSS_VER_H_SN, INSERT:SCM_ITEM_LINE_ASSIGN_VER_H_SN, INSERT:SCM_LINE_ASSIGN_EXCT_VER_H_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:SCM_TACT_TIME_VER_H_SN, SELECT:SCM_MST_TACT_TIME_SN, INSERT:SCM_TACT_TIME_EXCT_VER_H_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, INSERT:SCM_YIELD_VER_H_SN, SELECT:SCM_MST_YIELD_SN, INSERT:SCM_YIELD_EXCT_VER_H_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:SCM_MASTER_MANAGER_VER_H_SN, INSERT:#TMP_SCP0049_VER_MM, SELECT:#TMP_SCP0049_VER_LOOKUP, INSERT:#TMP_SCP0049_VER_STD_SUM, SELECT:#TMP_SCP0049_VER_MM, INSERT:#TMP_SCP0049_VER_STD_CAL, SELECT:#TMP_SCP0049_VER_STD_SUM, SELECT:#TMP_SCP0049_VER_DAY_OF_MONTH, SELECT:#TMP_SCP0049_VER_STD_CAL, INSERT:SCM_LOSS_REPORT_VER_H_SN, INSERT:SCM_SYS_LOG_BATCH |  |
+| SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | 2 | SP UP_FX_GetReqAuthMyListAdded | EXEC:UP_FX_GETREQAUTHMYLISTADDED, SELECT:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_GROUPINFO, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USER, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:TB_FX_USERGROUPAUTHEXTENTION |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| CAPA_Export_Excel | dr | CODE, NAME |
+| CboVersionId_Click | drCurrentRow | CODE, NAME |
+| ClbBucket_SelectedIndexChanged | dt.Rows[0] | TO_VALUE, FROM_VALUE |
+| EditButton | UserInfoContext.Current | NowGroupID |
+| FindData | s | DIVISION_ID |
+| FindData | dtInstance_FP_div.Rows[i] | PLANT_ID, FACTORY_ID |
+| FindData_Excel_DownLoad | UserInfoContext.Current | NowGroupID |
+| FindData_Main | UserInfoContext.Current | NowGroupID |
+| FindData_Main | s | DIVISION_ID |
+| FindData_Main | dtInstance_FP_div.Rows[i] | PLANT_ID, FACTORY_ID, SHOP_GROUP_ID |
+| GetDivision | Filter | USER_ID, NowGroupId |
+| GetDivision | UserInfoContext.Current | NowGroupID |
+| GetDivision | dataRow | CODE, NAME, SORT_ORDER |
+| GetDivision | dr | CODE, NAME |
+| GoEdit | UserInfoContext.Current | NowGroupID |
+| InitControls | Filter | SCREEN_EXCEPTION |
+| InitControls | dt.Rows[0] | TO_VALUE, FROM_VALUE |
+| InitControls | UserInfoContext.Current | NowGroupID |
+| InitControls | dataRow | CODE, NAME, SORT_ORDER |
+| InitControls | dr | CODE, NAME |
+| InitControls | drCurrentRow | CODE, NAME |
+| InitControls | drBucketMonthRow | CODE, NAME |
+| InitControls | drBucketDayRow | CODE, NAME |
+| LoadAuthority | k | code |
+| LoadAuthority | UserInfoContext.Current | USER_ID, UserName |
+| LoadAuthority | s | MENU_AUTHORITY_ID, APPROVAL_FLAG |
+| OnOpen_Click | svR.Columns | success_count, error_count |
+| PlannerTypeLogic | UserInfoContext.Current | USER_ID |
+| PlannerTypeLogic | s | group_id, approval_result, division_id |
+| RequestData | ds.Tables[0].Rows[0] | result_code |
+| SaveData | UserInfoContext.Current | USER_ID |
+| SaveData_Main | dRow | p_division_id, p_company_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_electrode_type, p_item_id, p_loss_code, p_data_table, p_data_type, p_day_name, p_day_qty, p_lane_qty, p_confirm_flag, p_update_id |
+| SaveData_Main | result.Rows[0] | result_code, result_cnt, err_message |
+| SaveUploadExcel | r | PROGRAM_ID, SHEET_NAME, CREATION_DATE |
+| Set_Calculator | dtmp[0] | LOSS_RATE, TACT_TIME |
+| Set_CalculatorBestWorst | a | value |
+| Set_CalculatorBestWorst | dtTempResultValue.Rows[DtIdx++] | Value |
+| Set_CalculatorBestWorst | dtTempValue.Rows[DtIdx2++] | Value |
+| Set_CalculatorBestWorstValidate | a | value |
+| Set_CalculatorValidate | dtmp[0] | LOSS_RATE, TACT_TIME |
+| SetChangeControl | Filter | SHOP_GROUP_ID, PLANT_ID, FACTORY_ID, LINE_ID, OPERATION_ID |
+| ValidateUpload | paramDict | PROGRAM_ID, SHEET_NAME, USER_ID |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| FP_UpdateBatch | SaveUploadExcel:64 | DataService.FP_UpdateBatch | COUNT, RESULT |
+| ReadResult | SaveUploadExcel:65 | DataService.ReadResult | COUNT, EXCEPTION, RESULT |
+| SaveUploadTableSet | OnOpen_Click:185 | ExcelUpload.SaveUploadTableSet | UPLOAD_STATUS_CODE |
+| OnOpen_Click | btnOpen_Click:251 | ExcelUploadForm.OnOpen_Click | error_count, success_count |
+| OnSave_Click | btnOK_Click:255 | ExcelUploadForm2.OnSave_Click | ERR_MESSAGE |
+| GetInnerTable | GetDivision:467, SetChangeControl:5535, SetChangeControl:5547, SetChangeControl:5555, SetChangeControl:5563, SetChangeControl:5572, SetChangeControl:5581 | DataService.GetInnerTable | ACTIVE_FLAG, ALL_LINE, AMEND_FLAG, AMEND_INSTANCE, AMEND_MAIN_FLAG, AMEND_UI_NAME, CODE, CONFIRM_AREA, DIVISION_ID, DIVISION_NAME, FACTORY_ID, FACTORY_NAME, INSTANCE_ID, INSTANCE_NAME, IN_ACT, IS_SAME_PLAN_ID, LINE_AUTH, LINE_ID, LINE_NAME, NAME, OPERATION_ID, OPERATION_NAME, PLANT_ID, PLANT_NAME, SHOP_GROUP_ID, SITE_ID, SITE_NAME, SORT_ORDER, USE_FLAG, USE_WOW_STATUS, VERSION_YN |
+| GetCheckedListValue | SetChangedControl:671, SetChangedControl:675, SetChangedControl:679, SetChangedControl:684, SetChangedControl:689, FindData_Main:1852, FindData_Main:1884, FindData_Main:1885 | CString.GetCheckedListValue | CODE |
+| GetSpdTitle | SetSpreadInit:742, InitSpread:528, SetSpreadInit:439 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| SetSheetHeaderColumn | SetSpreadInit:745, SetSpreadInit:750, SetSpreadInit_day:5513, SetSpreadInit:442, SetSpreadInit:446 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| InitSpreadDateColumn | SetSpreadInit:753, SetSpreadInit_day:5516, SetSpreadInit:449 | SpreadInfo.InitSpreadDateColumn | COLUMN_LABEL_NAME, COLUMN_NAME, DAY_CODE, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME |
+| LoadData | BtnNewModel_Click:5012, BtnNewVersion_Click:5038, BtnVersionInfo_Click:5056, BtnNewModel_Click:2474, BtnNewVersion_Click:2493, BtnVersionInfo_Click:2511 | UsrCheckedListBox.LoadData | APPLFACTORY, APPLSITE, CODE, FACTORY, NAME, OPERGROUP, PANELFACTORY, PANELSITE, RESOURCE, SCHGROUP, SHIFTTYPE, SITE, ShiftType |
+| SetFilter | SetChangeControl:5543 | BaseForm.SetFilter | AllYn, Col, SheetName, Value |
+| SaveData | SaveButton:908, btnButtonList_UsrButtonList_Click_Detected:1457, BtnConfirm_Click:106 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this.btnCancel | Click | btnCancel_Click | InitializeComponent:79 |
+| this.btnOK | Click | btnOK_Click | InitializeComponent:92 |
+| this.btnOpen | Click | btnOpen_Click | InitializeComponent:104 |
+| this | Load | ExcelUpload_Load | InitializeComponent:220 |
+| this | Load | Form_Load | .ctor:300 |
+| clbDivision | SelectedIndexChanged | clbDivision_changed | InitEvent:763 |
+| cboGroup | SelectedIndexChanged | CboGroup_SelectedIndexChanged | InitEvent:764 |
+| clbPlant | SelectedIndexChanged | cblPlant_changed | InitEvent:765 |
+| clbBuilding | SelectedIndexChanged | clbBuilding_changed | InitEvent:766 |
+| clbLine | SelectedIndexChanged | cboLine_changed | InitEvent:767 |
+| cboVersionId | SelectedIndexChanged | CboVersionId_SelectedIndexChanged | InitEvent:768 |
+| cboVersionId | Click | CboVersionId_Click | InitEvent:769 |
+| clbBucket | SelectedIndexChanged | ClbBucket_SelectedIndexChanged | InitEvent:771 |
+| checkRESULT | CheckedChanged | CheckRESULT_CheckedChanged | InitEvent:772 |
+| this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:774 |
+| this.spdMain | CellClick | SpdMain_CellClick | InitEvent:775 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitEvent:776 |
+| dsdm | Changed | shtMain_Changed | InitEvent:779 |
+| this.buttonNewModel | Click | BtnNewModel_Click | InitEvent:781 |
+| this.buttonNewVersion | Click | BtnNewVersion_Click | InitEvent:782 |
+| this.buttonVersionInfo | Click | BtnVersionInfo_Click | InitEvent:783 |
+| this.btnColumn | Click | BtnColumn_Click | InitEvent:784 |
+| this.btnColumn2 | Click | BtnColumn_Click | InitEvent:785 |
+| this.btnRequest | Click | BtnRequest_Click | InitEvent:786 |
+| txtModelId | KeyDown | TxtModelId_KeyDown | InitEvent:788 |
+| txtMaterialId | KeyDown | TxtMaterialId_KeyDown 
+… (truncated, 29401 chars more — 전체는 Fact Pack CSV 참조)
+
+### FILE endpoints.csv (67 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","SaveUploadExcel","64","derived","biz","FPCommonDataBLL.GeneralUpdateBatch [batchId=save_excel_month]","biz:FPCommonDataBLL.GeneralUpdateBatch","BIZ_MATCH","","","DataService.FP_UpdateBatch > DataService.FP_UpdateBatch2 > DataService.UpdateBatch2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","SaveUploadExcel","64","derived","biz","FP\Capa\CAPA#save_excel_month","FP\Capa\CAPA#save_excel_month","MATCH","[update-batch] ","","DataService.FP_UpdateBatch > DataService.FP_UpdateBatch2 > DataService.UpdateBatch2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","ValidateUpload","82","derived","biz","FPCommonDataBLL.GeneralExecuteNonQuery [batchId=validate_excel_upload]","biz:FPCommonDataBLL.GeneralExecuteNonQuery","BIZ_MATCH","","","DataService.FP_ExecuteNonQuery > DataService.ExecuteNonQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","ValidateUpload","82","derived","biz","FP\Capa\CAPA#validate_excel_upload","FP\Capa\CAPA#validate_excel_upload","MATCH","[sql] foxquery_sql\FP_Capa_CAPA_validate_excel_upload.sql","SELECT:SY_SCM_ADM_EXCEL_COLUMNS, EXEC:","DataService.FP_ExecuteNonQuery > DataService.ExecuteNonQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetDivision","467","derived","biz","AppService.GeneralExecuteQuery [batchId=MyDivision]","biz:AppService.GeneralExecuteQuery","BIZ_MATCH","","","DataService.GetInnerTable[case ""MY_DIVISION_ID"":""MY_DIVISION_ID""] > DataService.CommonExecuteQuery > DataService.CommonExecuteQuery2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetDivision","467","derived","biz","SCM\COMMON\BigFilter#MyDivision","SCM\COMMON\BigFilter#MyDivision","MATCH","[sql] foxquery_sql\SCM_Common_BigFilter_MyDivision.sql","SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USERGROUPAUTHEXTENTION","DataService.GetInnerTable[case ""MY_DIVISION_ID"":""MY_DIVISION_ID""] > DataService.CommonExecuteQuery > DataService.CommonExecuteQuery2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","LoadAuthority","590","derived","biz","CommonData.CommonDataList [code=LocationGroupByCapa]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LocationGroupByCapa:Type.LocationGroupByCapa] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","LoadAuthority","621","ctor","fox","FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST","FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST","MATCH","SP PR_UI_FP01886_AUTHORITY_REQUEST","EXEC:PR_UI_FP01886_AUTHORITY_REQUEST","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangedControl","691","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","FindData_MyAddedAuthList","1701","ctor","fox","SystemManager.UP_FX_GetReqAuthMyListAdded","SystemManager.UP_FX_GetReqAuthMyListAdded","MATCH","SP UP_FX_GetReqAuthMyListAdded","EXEC:UP_FX_GETREQAUTHMYLISTADDED, SELECT:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_GROUPINFO, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USER, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:TB_FX_USERGROUPAUTHEXTENTION","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","FindData_Main","1911","ctor","fox","SCP.SCP0049_GET_CAPA","SCP.SCP0049_GET_CAPA","MATCH","SP SCP0049_GET_CAPA","EXEC:SCP0049_GET_CAPA, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_LOOKUP, CREATE:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD, INSERT:#TMP_SCP0049_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_STD_ITEM_DATA, INSERT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:#TMP_SCP0049_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SELECT:SCM_ITEM_M_SN, DELETE:TD, SELECT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_TACT, INSERT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_YIELD, INSERT:#TMP_SCP0049_STD_ITEM_YIELD, CREATE:#TMP_SCP0049_AVG_DATA, CREATE:#TMP_SCP0049_AVG, CREATE:#TMP_SCP0049_AVG_MIN_MAX, CREATE:#TMP_SCP0049_DMY, CREATE:#TMP_SCP0049_ADD_STD, CREATE:#TMP_SCP0049_LTY, CREATE:#TMP_SCP0049_LTY_RESULT, CREATE:#TMP_SCP0049_ALL, INSERT:#TMP_SCP0049_AVG_DATA, SELECT:#TMP_SCP0049_LOOKUP, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LOSS_M_SN, SELECT:HIST_SCM_WORK_CALENDAR_M_SN, SELECT:HIST_SCM_LOSS_M_SN, SELECT:HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SELECT:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:HIST_SCM_TACT_TIME_M_SN, SELECT:SCM_MST_YIELD_SN, SELECT:#TMP_SCP0049_STD_ITEM_YIELD, SELECT:HIST_SCM_YIELD_M_SN, INSERT:#TMP_SCP0049_AVG, SELECT:#TMP_SCP0049_AVG_DATA, INSERT:#TMP_SCP0049_AVG_MIN_MAX, INSERT:#TMP_SCP0049_DAILY, INSERT:#TMP_SCP0049_MM, INSERT:#TMP_SCP0049_YEAR, INSERT:#TMP_SCP0049_LTY, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:#TMP_SCP0049_DMY, SELECT:#TMP_SCP0049_DAILY, SELECT:#TMP_SCP0049_MM, SELECT:#TMP_SCP0049_YEAR","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SaveData_Main","2445","derived","biz","AppService.GeneralRunProcedureCustomTable [procedure=SaveCapa]","biz:AppService.GeneralRunProcedureCustomTable","BIZ_MATCH","","","DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SaveData_Main","2445","derived","biz","SCM\CAPA\Capa#SaveCapa","SCM\CAPA\Capa#SaveCapa","MATCH","SP SCP0049_SAVE_CAPA","EXEC:SCP0049_SAVE_CAPA, CREATE:#TMP_SCP0049_SAVE_DATA, CREATE:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, CREATE:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCM_MST_LINE_SN, INSERT:#TMP_SCP0049_SAVE_DATA, DELETE:X, SELECT:#TMP_SCP0049_SAVE_DATA, UPDATE:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_MASTER_MANAGER_M_SN, EXEC:PR_SCP_CAPA_HIST_DATASET, MERGE:SCM_WORK_CALENDAR_M_SN, DELETE:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCM_LOSS_M_SN, UPDATE:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, UPDATE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, DELETE:SCM_ITEM_LANE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, SELECT:SCM_LINE_M_SN, MERGE:SCM_ITEM_LANE_M_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_SN, MERGE:SCM_MST_ITEM_CONV_CALC_USE_SN, SELECT:SCM_MST_ITEM_CONV_CALC_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, SELECT:SCM_LOSS_M_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, MERGE:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_SAVE_LOSS_UTIL_TACT, MERGE:SCM_MST_TACT_TIME_EXCEPT_SN, MERGE:SCM_MST_YIELD_SN, MERGE:SCM_MST_YIELD_EXCEPT_SN, DELETE:SCM_MST_YIELD_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, EXEC:PR_SCP_CAPA_LINE_ASSIGN_DELETE_DATASET, INSERT:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, SELECT:#TMP_SCP0049_SAVE_LOSS_UTIL_LOSS, SELECT:SCM_MST_TACT_TIME_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, INSERT:SCM_SYS_LOG_BATCH, CREATE:#TMP_CAPA_HIST, INSERT:#TMP_CAPA_HIST, SELECT:#TMP_CAPA_HIST, INSERT:HIS_ITEM_LINE_ASSIGN_M_SN, INSERT:HIS_ITEM_LINE_ASSIGN_EXCEPT_M_SN, INSERT:HIS_TACT_TIME_M_SN, INSERT:HIS_TACT_TIME_EXCEPT_M_SN, INSERT:HIS_YIELD_M_SN, SELECT:SCM_MST_YIELD_SN, INSERT:HIS_YIELD_EXCEPT_M_SN","DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SCM_SYS_LOG_BATCH","2507","ctor","fox","SCP.PR_SCM_SYS_LOG_BATCH","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","RequestData","2571","ctor","fox","SCP.SCP0049_SAVE_MAIL_SEND_REQUEST","SCP.SCP0049_SAVE_MAIL_SEND_REQUEST","MATCH","SP SCP0049_SAVE_MAIL_SEND_REQUEST","EXEC:SCP0049_SAVE_MAIL_SEND_REQUEST, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_CAPA_MAIL_SEND_H_SN, REF:UF_FX_STRING_SPLIT, SELECT:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_CAPA_MAIL_SEND_H_SN, UPDATE:SCM_CAPA_MAIL_SEND_H_SN, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetSpdTitle","2623","ctor","fox","SCP.SCP0049_GET_SHEET_CALENDAR","SCP.SCP0049_GET_SHEET_CALENDAR","MATCH","SP SCP0049_GET_SHEET_CALENDAR","EXEC:SCP0049_GET_SHEET_CALENDAR, SELECT:SCM_SYS_CALENDAR_M","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetUserTitle","2642","ctor","fox","SCP.SCP0049_GET_SHEET_USER_TITLE","SCP.SCP0049_GET_SHEET_USER_TITLE","MATCH","SP SCP0049_GET_SHEET_USER_TITLE","EXEC:SCP0049_GET_SHEET_USER_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetDayRange","2721","ctor","fox","SCP.SCP0049_GET_DAY_RANGE","SCP.SCP0049_GET_DAY_RANGE","MATCH","SP SCP0049_GET_DAY_RANGE","EXEC:SCP0049_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetDayRange_Day","2734","ctor","fox","SCP.SCP0049_GET_DAY_RANGE","SCP.SCP0049_GET_DAY_RANGE","MATCH","SP SCP0049_GET_DAY_RANGE","EXEC:SCP0049_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetTactTime","2768","ctor","fox","FP_Master.PR_UI_SCP0049_FIND","FP_Master.PR_UI_SCP0049_FIND","MATCH","SP PR_UI_SCP0049_FIND","EXEC:PR_UI_SCP0049_FIND","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetLossNoRun","2825","ctor","fox","FP_Master.PR_UI_SCP0049_FIND","FP_Master.PR_UI_SCP0049_FIND","MATCH","SP PR_UI_SCP0049_FIND","EXEC:PR_UI_SCP0049_FIND","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","GetExcelDown","2882","ctor","fox","FP_Master.PR_UI_SCP0049_FIND","FP_Master.PR_UI_SCP0049_FIND","MATCH","SP PR_UI_SCP0049_FIND","EXEC:PR_UI_SCP0049_FIND","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","cblPlant_changed","4835","derived","biz","FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","biz:FPCommonDataBLL.GeneralExecuteQuery","BIZ_MATCH","","","SCP0049_CAPA.SetChangeControl[case DefColumns.PLANT_ID:DefColumns.PLANT_ID] > DataService.GetInnerTable[case ""FACTORY_ID_BY_SHOP"":""FACTORY_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","cblPlant_changed","4835","derived","biz","FP\COMMON\BigFilter_FP#list_release_building","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H","SCP0049_CAPA.SetChangeControl[case DefColumns.PLANT_ID:DefColumns.PLANT_ID] > DataService.GetInnerTable[case ""FACTORY_ID_BY_SHOP"":""FACTORY_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","clbBuilding_changed","4842","derived","biz","AppService.GeneralExecuteQuery [batchId=LineByShop]","biz:AppService.GeneralExecuteQuery","BIZ_MATCH","","","SCP0049_CAPA.SetChangeControl[case DefColumns.FACTORY_ID:DefColumns.FACTORY_ID] > DataService.GetInnerTable[case ""LINE_ID_BY_SHOP"":""LINE_ID_BY_SHOP""] > DataService.CommonExecuteQuery > DataService.CommonExecuteQuery2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","clbBuilding_changed","4842","derived","biz","FP\COMMON\BigFilter#LineByShop","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN","SCP0049_CAPA.SetChangeControl[case DefColumns.FACTORY_ID:DefColumns.FACTORY_ID] > DataService.GetInnerTable[case ""LINE_ID_BY_SHOP"":""LINE_ID_BY_SHOP""] > DataService.CommonExecuteQuery > DataService.CommonExecuteQuery2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","cboLine_changed","4882","derived","biz","FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","biz:FPCommonDataBLL.GeneralExecuteQuery","BIZ_MATCH","","","SCP0049_CAPA.SetChangeControl[case DefColumns.LINE_ID:DefColumns.LINE_ID] > DataService.GetInnerTable[case ""OPERATION_ID_BY_SHOP"":""OPERATION_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","cboLine_changed","4882","derived","biz","FP\COMMON\BigFilter_FP#OperationByShop","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M","SCP0049_CAPA.SetChangeControl[case DefColumns.LINE_ID:DefColumns.LINE_ID] > DataService.GetInnerTable[case ""OPERATION_ID_BY_SHOP"":""OPERATION_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","EXECUTE_GENERATE","5208","ctor","fox","FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION","FP_Master.PR_UI_FP03033_MODEL_MEASURECONVERSION","MATCH","SP PR_UI_FP03033_MODEL_MEASURECONVERSION","EXEC:PR_UI_FP03033_MODEL_MEASURECONVERSION","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","FindData_Excel_DownLoad","5348","ctor","fox","SCP.SCP0049_GET_CAPA","SCP.SCP0049_GET_CAPA","MATCH","SP SCP0049_GET_CAPA","EXEC:SCP0049_GET_CAPA, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_LOOKUP, CREATE:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD, INSERT:#TMP_SCP0049_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_STD_ITEM_DATA, INSERT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:#TMP_SCP0049_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SELECT:SCM_ITEM_M_SN, DELETE:TD, SELECT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_TACT, INSERT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_YIELD, INSERT:#TMP_SCP0049_STD_ITEM_YIELD, CREATE:#TMP_SCP0049_AVG_DATA, CREATE:#TMP_SCP0049_AVG, CREATE:#TMP_SCP0049_AVG_MIN_MAX, CREATE:#TMP_SCP0049_DMY, CREATE:#TMP_SCP0049_ADD_STD, CREATE:#TMP_SCP0049_LTY, CREATE:#TMP_SCP0049_LTY_RESULT, CREATE:#TMP_SCP0049_ALL, INSERT:#TMP_SCP0049_AVG_DATA, SELECT:#TMP_SCP0049_LOOKUP, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LOSS_M_SN, SELECT:HIST_SCM_WORK_CALENDAR_M_SN, SELECT:HIST_SCM_LOSS_M_SN, SELECT:HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SELECT:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:HIST_SCM_TACT_TIME_M_SN, SELECT:SCM_MST_YIELD_SN, SELECT:#TMP_SCP0049_STD_ITEM_YIELD, SELECT:HIST_SCM_YIELD_M_SN, INSERT:#TMP_SCP0049_AVG, SELECT:#TMP_SCP0049_AVG_DATA, INSERT:#TMP_SCP0049_AVG_MIN_MAX, INSERT:#TMP_SCP0049_DAILY, INSERT:#TMP_SCP0049_MM, INSERT:#TMP_SCP0049_YEAR, INSERT:#TMP_SCP0049_LTY, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:#TMP_SCP0049_DMY, SELECT:#TMP_SCP0049_DAILY, SELECT:#TMP_SCP0049_MM, SELECT:#TMP_SCP0049_YEAR","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","FindData_Excel_DownLoad","5435","ctor","fox","SCP.SCP0049_GET_CAPA","SCP.SCP0049_GET_CAPA","MATCH","SP SCP0049_GET_CAPA","EXEC:SCP0049_GET_CAPA, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_LOOKUP, CREATE:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD, INSERT:#TMP_SCP0049_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_STD_ITEM_DATA, INSERT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:#TMP_SCP0049_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SELECT:SCM_ITEM_M_SN, DELETE:TD, SELECT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_TACT, INSERT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_YIELD, INSERT:#TMP_SCP0049_STD_ITEM_YIELD, CREATE:#TMP_SCP0049_AVG_DATA, CREATE:#TMP_SCP0049_AVG, CREATE:#TMP_SCP0049_AVG_MIN_MAX, CREATE:#TMP_SCP0049_DMY, CREATE:#TMP_SCP0049_ADD_STD, CREATE:#TMP_SCP0049_LTY, CREATE:#TMP_SCP0049_LTY_RESULT, CREATE:#TMP_SCP0049_ALL, INSERT:#TMP_SCP0049_AVG_DATA, SELECT:#TMP_SCP0049_LOOKUP, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LOSS_M_SN, SELECT:HIST_SCM_WORK_CALENDAR_M_SN, SELECT:HIST_SCM_LOSS_M_SN, SELECT:HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SELECT:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:HIST_SCM_TACT_TIME_M_SN, SELECT:SCM_MST_YIELD_SN, SELECT:#TMP_SCP0049_STD_ITEM_YIELD, SELECT:HIST_SCM_YIELD_M_SN, INSERT:#TMP_SCP0049_AVG, SELECT:#TMP_SCP0049_AVG_DATA, INSERT:#TMP_SCP0049_AVG_MIN_MAX, INSERT:#TMP_SCP0049_DAILY, INSERT:#TMP_SCP0049_MM, INSERT:#TMP_SCP0049_YEAR, INSERT:#TMP_SCP0049_LTY, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:#TMP_SCP0049_DMY, SELECT:#TMP_SCP0049_DAILY, SELECT:#TMP_SCP0049_MM, SELECT:#TMP_SCP0049_YEAR","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangeControl","5563","derived","biz","FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","biz:FPCommonDataBLL.GeneralExecuteQuery","BIZ_MATCH","","","DataService.GetInnerTable[case ""FACTORY_ID_BY_SHOP"":""FACTORY_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangeControl","5563","derived","biz","FP\COMMON\BigFilter_FP#list_release_building","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H","DataService.GetInnerTable[case ""FACTORY_ID_BY_SHOP"":""FACTORY_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangeControl","5572","derived","biz","AppService.GeneralExecuteQuery [batchId=LineByShop]","biz:AppService.GeneralExecuteQuery","BIZ_MATCH","","","DataService.GetInnerTable[case ""LINE_ID_BY_SHOP"":""LINE_ID_BY_SHOP""] > DataService.CommonExecuteQuery > DataService.CommonExecuteQuery2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangeControl","5572","derived","biz","FP\COMMON\BigFilter#LineByShop","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN","DataService.GetInnerTable[case ""LINE_ID_BY_SHOP"":""LINE_ID_BY_SHOP""] > DataService.CommonExecuteQuery > DataService.CommonExecuteQuery2",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangeControl","5581","derived","biz","FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","biz:FPCommonDataBLL.GeneralExecuteQuery","BIZ_MATCH","","","DataService.GetInnerTable[case ""OPERATION_ID_BY_SHOP"":""OPERATION_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangeControl","5581","derived","biz","FP\COMMON\BigFilter_FP#OperationByShop","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M","DataService.GetInnerTable[case ""OPERATION_ID_BY_SHOP"":""OPERATION_ID_BY_SHOP""] > DataService.FP_ExecuteQuery2 > DataService.FP_ExecuteQuery > DataService.ExecuteQuery",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","InitControls","261","derived","biz","CommonData.CommonDataList [code=MyDivision]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.MyDivision:Type.MyDivision] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","InitControls","282","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","LoadAuthority","333","derived","biz","CommonData.CommonDataList [code=LocationGroupByCapa]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LocationGroupByCapa:Type.LocationGroupByCapa] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","LoadAuthority","364","ctor","fox","FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST","FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST","MATCH","SP PR_UI_FP01886_AUTHORITY_REQUEST","EXEC:PR_UI_FP01886_AUTHORITY_REQUEST","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","FindData_MyAddedAuthList","411","ctor","fox","SystemManager.UP_FX_GetReqAuthMyListAdded","SystemManager.UP_FX_GetReqAuthMyListAdded","MATCH","SP UP_FX_GetReqAuthMyListAdded","EXEC:UP_FX_GETREQAUTHMYLISTADDED, SELECT:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_GROUPINFO, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USER, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:TB_FX_USERGROUPAUTHEXTENTION","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","SetChangedControl","445","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","FindData","945","ctor","fox","SCP.SCP0049_GET_NEW_MODEL","SCP.SCP0049_GET_NEW_MODEL","MATCH","SP SCP0049_GET_NEW_MODEL","EXEC:SCP0049_GET_NEW_MODEL, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_NEW_MODEL_MONTH, DYNAMIC@SCP0049_GET_NEW_MODEL, INSERT:#TMP_SCP0049_NEW_MODEL, SELECT:#TMP_SCP0049_NEW_MODEL_MONTH, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_ITEM_LANE_M_SN, SELECT:SCM_LINE_M_SN, SELECT:SCM_SYS_CALENDAR_M","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","SaveData","1278","ctor","fox","SCP.SCP0049_SAVE_NEW_MODEL","SCP.SCP0049_SAVE_NEW_MODEL","MATCH","SP SCP0049_SAVE_NEW_MODEL","EXEC:SCP0049_SAVE_NEW_MODEL, CREATE:#TMP_SCP0049_SAVE_NEW_MODEL, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#TMP_SCP0049_SAVE_NEW_MODEL, REF:UF_FX_STRING_SPLIT, DELETE:PD, SELECT:#TMP_SCP0049_SAVE_NEW_MODEL, SELECT:SCM_MST_LINE_SN, EXEC:PR_SCP_CAPA_HIST_DATASET, EXEC:PR_SCP_CAPA_LINE_ASSIGN_DELETE_DATASET, DELETE:#TMP_SCP0049_SAVE_NEW_MODEL, SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_BOM_ENG_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_SN, DELETE:SCM_ITEM_LANE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, SELECT:SCM_LINE_M_SN, MERGE:SCM_ITEM_LANE_M_SN, MERGE:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:SCM_SYS_LOG_BATCH, CREATE:#TMP_CAPA_HIST, INSERT:#TMP_CAPA_HIST, SELECT:#TMP_CAPA_HIST, SELECT:SCM_SYS_CALENDAR_M, INSERT:HIS_ITEM_LINE_ASSIGN_M_SN, INSERT:HIS_ITEM_LINE_ASSIGN_EXCEPT_M_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:HIS_TACT_TIME_M_SN, SELECT:SCM_MST_TACT_TIME_SN, INSERT:HIS_TACT_TIME_EXCEPT_M_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, INSERT:HIS_YIELD_M_SN, SELECT:SCM_MST_YIELD_SN, INSERT:HIS_YIELD_EXCEPT_M_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, DELETE:X","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","RequestData","1385","ctor","fox","SCP.SCP0049_SAVE_MAIL_SEND_REQUEST","SCP.SCP0049_SAVE_MAIL_SEND_REQUEST","MATCH","SP SCP0049_SAVE_MAIL_SEND_REQUEST","EXEC:SCP0049_SAVE_MAIL_SEND_REQUEST, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_CAPA_MAIL_SEND_H_SN, REF:UF_FX_STRING_SPLIT, SELECT:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_CAPA_MAIL_SEND_H_SN, UPDATE:SCM_CAPA_MAIL_SEND_H_SN, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","CboGroup_SelectedIndexChanged","1488","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","ClbPlant_SelectedIndexChanged","1509","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","ClbBuilding_SelectedIndexChanged","1525","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","ClbLine_SelectedIndexChanged","1537","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewModelPopup.cs","SCP0049_CAPANewModelPopup","GetSpdTitle","1609","ctor","fox","SCP.SCP0049_GET_SHEET_CALENDAR_POPUP","SCP.SCP0049_GET_SHEET_CALENDAR_POPUP","MATCH","SP SCP0049_GET_SHEET_CALENDAR_POPUP","EXEC:SCP0049_GET_SHEET_CALENDAR_POPUP, SELECT:SCM_SYS_CALENDAR_M","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.cs","SCP0049_CAPANewVersionConfirmPopup","InitControls","76","derived","biz","CommonData.CommonDataList [code=SysLookup]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.SysLookup:Type.SysLookup] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionConfirmPopup.cs","SCP0049_CAPANewVersionConfirmPopup","SaveData","145","ctor","fox","SCP.SCP0049_SAVE_NEW_VERSION","SCP.SCP0049_SAVE_NEW_VERSION","MATCH","SP SCP0049_SAVE_NEW_VERSION","EXEC:SCP0049_SAVE_NEW_VERSION, SELECT:SCM_LOSS_M_SN, INSERT:#TMP_SCP0049_VER_LOOKUP, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_VER_DAY_OF_MONTH, SELECT:SCM_SYS_CALENDAR_M, CREATE:#TMP_SCP0049_VER_MM, CREATE:#TMP_SCP0049_VER_STD_SUM, CREATE:#TMP_SCP0049_VER_STD_CAL, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_MASTER_MANAGER_M_SN, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCM_MASTER_VERSION_INFO_H_SN, INSERT:#TMP_SCP0049_VER_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, INSERT:#TMP_SCP0049_VER_STD_ITEM, SELECT:#TMP_SCP0049_VER_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:SCM_ITEM_M_SN, INSERT:#TMP_SCP0049_VER_STD_ITEM_TACT, SELECT:#TMP_SCP0049_VER_STD_ITEM, INSERT:#TMP_SCP0049_VER_STD_ITEM_YIELD, INSERT:SCM_WORK_CAL_VER_H_SN, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LINE_M_SN, INSERT:SCM_LOSS_VER_H_SN, INSERT:SCM_ITEM_LINE_ASSIGN_VER_H_SN, INSERT:SCM_LINE_ASSIGN_EXCT_VER_H_SN, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, INSERT:SCM_TACT_TIME_VER_H_SN, SELECT:SCM_MST_TACT_TIME_SN, INSERT:SCM_TACT_TIME_EXCT_VER_H_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, INSERT:SCM_YIELD_VER_H_SN, SELECT:SCM_MST_YIELD_SN, INSERT:SCM_YIELD_EXCT_VER_H_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:SCM_MASTER_MANAGER_VER_H_SN, INSERT:#TMP_SCP0049_VER_MM, SELECT:#TMP_SCP0049_VER_LOOKUP, INSERT:#TMP_SCP0049_VER_STD_SUM, SELECT:#TMP_SCP0049_VER_MM, INSERT:#TMP_SCP0049_VER_STD_CAL, SELECT:#TMP_SCP0049_VER_STD_SUM, SELECT:#TMP_SCP0049_VER_DAY_OF_MONTH, SELECT:#TMP_SCP0049_VER_STD_CAL, INSERT:SCM_LOSS_REPORT_VER_H_SN, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPANewVersionInfoPopup.cs","SCP0049_CAPANewVersionInfoPopup","FindData","215","ctor","fox","SCP.SCP0049_GET_NEW_VERSION_INFO","SCP.SCP0049_GET_NEW_VERSION_INFO","MATCH","SP SCP0049_GET_NEW_VERSION_INFO","EXEC:SCP0049_GET_NEW_VERSION_INFO, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","SetChangedControl","390","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","FindData_Main","844","ctor","fox","SCP.SCP0049_GET_CAPA","SCP.SCP0049_GET_CAPA","MATCH","SP SCP0049_GET_CAPA","EXEC:SCP0049_GET_CAPA, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_LOOKUP, CREATE:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD, INSERT:#TMP_SCP0049_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_STD_ITEM_DATA, INSERT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:#TMP_SCP0049_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SELECT:SCM_ITEM_M_SN, DELETE:TD, SELECT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_TACT, INSERT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_YIELD, INSERT:#TMP_SCP0049_STD_ITEM_YIELD, CREATE:#TMP_SCP0049_AVG_DATA, CREATE:#TMP_SCP0049_AVG, CREATE:#TMP_SCP0049_AVG_MIN_MAX, CREATE:#TMP_SCP0049_DMY, CREATE:#TMP_SCP0049_ADD_STD, CREATE:#TMP_SCP0049_LTY, CREATE:#TMP_SCP0049_LTY_RESULT, CREATE:#TMP_SCP0049_ALL, INSERT:#TMP_SCP0049_AVG_DATA, SELECT:#TMP_SCP0049_LOOKUP, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LOSS_M_SN, SELECT:HIST_SCM_WORK_CALENDAR_M_SN, SELECT:HIST_SCM_LOSS_M_SN, SELECT:HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SELECT:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:HIST_SCM_TACT_TIME_M_SN, SELECT:SCM_MST_YIELD_SN, SELECT:#TMP_SCP0049_STD_ITEM_YIELD, SELECT:HIST_SCM_YIELD_M_SN, INSERT:#TMP_SCP0049_AVG, SELECT:#TMP_SCP0049_AVG_DATA, INSERT:#TMP_SCP0049_AVG_MIN_MAX, INSERT:#TMP_SCP0049_DAILY, INSERT:#TMP_SCP0049_MM, INSERT:#TMP_SCP0049_YEAR, INSERT:#TMP_SCP0049_LTY, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:#TMP_SCP0049_DMY, SELECT:#TMP_SCP0049_DAILY, SELECT:#TMP_SCP0049_MM, SELECT:#TMP_SCP0049_YEAR","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","SaveData_Main","1210","derived","fox","dbo.SCP0049_SAVE_CAPA","dbo.SCP0049_SAVE_CAPA","NOT_IN_FOXQUERY","","","DataSql.ExcuteProcedure","SP 직접호출 또는 미등록 — DB 단계에서 확인"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","SCM_SYS_LOG_BATCH","1272","ctor","fox","SCP.PR_SCM_SYS_LOG_BATCH","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","RequestData","1336","ctor","fox","SCP.SCP0049_SAVE_MAIL_SEND_REQUEST","SCP.SCP0049_SAVE_MAIL_SEND_REQUEST","MATCH","SP SCP0049_SAVE_MAIL_SEND_REQUEST","EXEC:SCP0049_SAVE_MAIL_SEND_REQUEST, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_CAPA_MAIL_SEND_H_SN, REF:UF_FX_STRING_SPLIT, SELECT:SCM_MASTER_MANAGER_M_SN, SELECT:SCM_CAPA_MAIL_SEND_H_SN, UPDATE:SCM_CAPA_MAIL_SEND_H_SN, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","GetSpdTitle","1388","ctor","fox","SCP.SCP0049_GET_SHEET_CALENDAR","SCP.SCP0049_GET_SHEET_CALENDAR","MATCH","SP SCP0049_GET_SHEET_CALENDAR","EXEC:SCP0049_GET_SHEET_CALENDAR, SELECT:SCM_SYS_CALENDAR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","GetUserTitle","1407","ctor","fox","SCP.SCP0049_GET_SHEET_USER_TITLE","SCP.SCP0049_GET_SHEET_USER_TITLE","MATCH","SP SCP0049_GET_SHEET_USER_TITLE","EXEC:SCP0049_GET_SHEET_USER_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","GetDayRange","1485","ctor","fox","SCP.SCP0049_GET_DAY_RANGE","SCP.SCP0049_GET_DAY_RANGE","MATCH","SP SCP0049_GET_DAY_RANGE","EXEC:SCP0049_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","CboGroup_SelectedIndexChanged","2317","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","ClbPlant_SelectedIndexChanged","2336","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","ClbBuilding_SelectedIndexChanged","2352","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","ClbLine_SelectedIndexChanged","2397","derived","biz","CommonData.CommonDataList [code=OperationByLine]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.OperationByLine:Type.OperationByLine] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","FindData_Excel_DownLoad","2717","ctor","fox","SCP.SCP0049_GET_CAPA","SCP.SCP0049_GET_CAPA","MATCH","SP SCP0049_GET_CAPA","EXEC:SCP0049_GET_CAPA, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MASTER_VERSION_INFO_H_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#TMP_SCP0049_LOOKUP, CREATE:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD, INSERT:#TMP_SCP0049_STD, SELECT:SCM_LINE_HIERARCHY_V_SN, REF:STRING_SPLIT, CREATE:#TMP_SCP0049_STD_ITEM_DATA, INSERT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:#TMP_SCP0049_STD, SELECT:SCM_MST_ITEM_LINE_ASSIGN_SN, SELECT:XIF_ERP_ITEM_LINE_ASSIGN_S_SN, SELECT:SCM_ITEM_M_SN, DELETE:TD, SELECT:#TMP_SCP0049_STD_ITEM_DATA, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_TACT, INSERT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:#TMP_SCP0049_STD_ITEM, CREATE:#TMP_SCP0049_STD_ITEM_YIELD, INSERT:#TMP_SCP0049_STD_ITEM_YIELD, CREATE:#TMP_SCP0049_AVG_DATA, CREATE:#TMP_SCP0049_AVG, CREATE:#TMP_SCP0049_AVG_MIN_MAX, CREATE:#TMP_SCP0049_DMY, CREATE:#TMP_SCP0049_ADD_STD, CREATE:#TMP_SCP0049_LTY, CREATE:#TMP_SCP0049_LTY_RESULT, CREATE:#TMP_SCP0049_ALL, INSERT:#TMP_SCP0049_AVG_DATA, SELECT:#TMP_SCP0049_LOOKUP, SELECT:SCM_WORK_CALENDAR_M_SN, SELECT:SCM_LOSS_M_SN, SELECT:HIST_SCM_WORK_CALENDAR_M_SN, SELECT:HIST_SCM_LOSS_M_SN, SELECT:HIST_SCM_ITEM_LINE_ASSIGN_M_SN, SELECT:SCM_MST_TACT_TIME_SN, SELECT:#TMP_SCP0049_STD_ITEM_TACT, SELECT:HIST_SCM_TACT_TIME_M_SN, SELECT:SCM_MST_YIELD_SN, SELECT:#TMP_SCP0049_STD_ITEM_YIELD, SELECT:HIST_SCM_YIELD_M_SN, INSERT:#TMP_SCP0049_AVG, SELECT:#TMP_SCP0049_AVG_DATA, INSERT:#TMP_SCP0049_AVG_MIN_MAX, INSERT:#TMP_SCP0049_DAILY, INSERT:#TMP_SCP0049_MM, INSERT:#TMP_SCP0049_YEAR, INSERT:#TMP_SCP0049_LTY, SELECT:SCM_MST_ITEM_LINE_ASSIGN_EXCEPT_SN, SELECT:SCM_MST_TACT_TIME_EXCEPT_SN, SELECT:SCM_MST_YIELD_EXCEPT_SN, INSERT:#TMP_SCP0049_DMY, SELECT:#TMP_SCP0049_DAILY, SELECT:#TMP_SCP0049_MM, SELECT:#TMP_SCP0049_YEAR","",""
+```
+
+### FILE flow.csv (188 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","unreached","(진입점 미연결)","ValidateUpload","ValidateUpload","82","biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=validate_excel_upload]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","unreached","(진입점 미연결)","ValidateUpload","ValidateUpload","82","FP\Capa\CAPA#validate_excel_upload","MATCH","[sql] foxquery_sql\FP_Capa_CAPA_validate_excel_upload.sql","SELECT:SY_SCM_ADM_EXCEL_COLUMNS, EXEC:"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","unreached","(진입점 미연결)","SaveUploadExcel","SaveUploadExcel","64","biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=save_excel_month]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\CapaExcelUploadForm.cs","CapaExcelUploadForm","unreached","(진입점 미연결)","SaveUploadExcel","SaveUploadExcel","64","FP\Capa\CAPA#save_excel_month","MATCH","[update-batch] ",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > CreateSpread > InitSpread > SetSpreadInit > GetSpdTitle","GetSpdTitle","2623","SCP.SCP0049_GET_SHEET_CALENDAR","MATCH","SP SCP0049_GET_SHEET_CALENDAR","EXEC:SCP0049_GET_SHEET_CALENDAR, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > CreateSpread > InitSpread > SetSpreadInit > GetSpdTitle","GetSpdTitle","1388","SCP.SCP0049_GET_SHEET_CALENDAR","MATCH","SP SCP0049_GET_SHEET_CALENDAR","EXEC:SCP0049_GET_SHEET_CALENDAR, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > CreateSpread > InitSpread > GetUserTitle","GetUserTitle","2642","SCP.SCP0049_GET_SHEET_USER_TITLE","MATCH","SP SCP0049_GET_SHEET_USER_TITLE","EXEC:SCP0049_GET_SHEET_USER_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > CreateSpread > InitSpread > GetUserTitle","GetUserTitle","1407","SCP.SCP0049_GET_SHEET_USER_TITLE","MATCH","SP SCP0049_GET_SHEET_USER_TITLE","EXEC:SCP0049_GET_SHEET_USER_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > SetChangedControl","SetChangedControl","691","biz:CommonData.CommonDataList [code=OperationByLine]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > SetChangedControl","SetChangedControl","390","biz:CommonData.CommonDataList [code=OperationByLine]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > LoadAuthority","LoadAuthority","621","FP_Master.PR_UI_FP01886_AUTHORITY_REQUEST","MATCH","SP PR_UI_FP01886_AUTHORITY_REQUEST","EXEC:PR_UI_FP01886_AUTHORITY_REQUEST"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > LoadAuthority","LoadAuthority","590","biz:CommonData.CommonDataList [code=LocationGroupByCapa]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > LoadAuthority > FindData_MyAddedAuthList","FindData_MyAddedAuthList","1701","SystemManager.UP_FX_GetReqAuthMyListAdded","MATCH","SP UP_FX_GetReqAuthMyListAdded","EXEC:UP_FX_GETREQAUTHMYLISTADDED, SELECT:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_GROUPINFO, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USER, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:TB_FX_USERGROUPAUTHEXTENTION"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > GetDayRange","GetDayRange","2721","SCP.SCP0049_GET_DAY_RANGE","MATCH","SP SCP0049_GET_DAY_RANGE","EXEC:SCP0049_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > GetDayRange","GetDayRange","1485","SCP.SCP0049_GET_DAY_RANGE","MATCH","SP SCP0049_GET_DAY_RANGE","EXEC:SCP0049_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed","cboLine_changed","4882","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed","cboLine_changed","4882","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed > SetChangeControl","SetChangeControl","5572","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed > SetChangeControl","SetChangeControl","5572","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed > SetChangeControl","SetChangeControl","5563","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed > SetChangeControl","SetChangeControl","5563","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed > SetChangeControl","SetChangeControl","5581","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cboLine_changed > SetChangeControl","SetChangeControl","5581","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > clbBuilding_changed","clbBuilding_changed","4842","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > clbBuilding_changed","clbBuilding_changed","4842","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cblPlant_changed","cblPlant_changed","4835","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > cblPlant_changed","cblPlant_changed","4835","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > CboGroup_SelectedIndexChanged","CboGroup_SelectedIndexChanged","2317","biz:CommonData.CommonDataList [code=OperationByLine]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > GetDivision","GetDivision","467","biz:AppService.GeneralExecuteQuery [batchId=MyDivision]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","this.Load","Form_Load > InitControls > GetDivision","GetDivision","467","SCM\COMMON\BigFilter#MyDivision","MATCH","[sql] foxquery_sql\SCM_Common_BigFilter_MyDivision.sql","SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USERGROUPAUTHEXTENTION"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbDivision.SelectedIndexChanged","clbDivision_changed > SetChangeControl","SetChangeControl","5572","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbDivision.SelectedIndexChanged","clbDivision_changed > SetChangeControl","SetChangeControl","5572","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbDivision.SelectedIndexChanged","clbDivision_changed > SetChangeControl","SetChangeControl","5563","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbDivision.SelectedIndexChanged","clbDivision_changed > SetChangeControl","SetChangeControl","5563","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbDivision.SelectedIndexChanged","clbDivision_changed > SetChangeControl","SetChangeControl","5581","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbDivision.SelectedIndexChanged","clbDivision_changed > SetChangeControl","SetChangeControl","5581","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0049_CAPA\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged","CboGroup_SelectedIndexChanged","2317","biz:CommonData.CommonDataList [code=OperationByLine]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged > SetChangeControl","SetChangeControl","5572","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged > SetChangeControl","SetChangeControl","5572","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged > SetChangeControl","SetChangeControl","5563","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged > SetChangeControl","SetChangeControl","5563","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged > SetChangeControl","SetChangeControl","5581","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","cboGroup.SelectedIndexChanged","CboGroup_SelectedIndexChanged > SetChangeControl","SetChangeControl","5581","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed","cblPlant_changed","4835","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed","cblPlant_changed","4835","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed > SetChangeControl","SetChangeControl","5572","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed > SetChangeControl","SetChangeControl","5572","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed > SetChangeControl","SetChangeControl","5563","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed > SetChangeControl","SetChangeControl","5563","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed > SetChangeControl","SetChangeControl","5581","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbPlant.SelectedIndexChanged","cblPlant_changed > SetChangeControl","SetChangeControl","5581","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed","clbBuilding_changed","4842","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed","clbBuilding_changed","4842","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed > SetChangeControl","SetChangeControl","5572","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed > SetChangeControl","SetChangeControl","5572","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed > SetChangeControl","SetChangeControl","5563","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed > SetChangeControl","SetChangeControl","5563","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed > SetChangeControl","SetChangeControl","5581","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBuilding.SelectedIndexChanged","clbBuilding_changed > SetChangeControl","SetChangeControl","5581","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed","cboLine_changed","4882","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed","cboLine_changed","4882","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed > SetChangeControl","SetChangeControl","5572","biz:AppService.GeneralExecuteQuery [batchId=LineByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed > SetChangeControl","SetChangeControl","5572","FP\COMMON\BigFilter#LineByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_LineByShop.sql","SELECT:SCM_LINE_HIERARCHY_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed > SetChangeControl","SetChangeControl","5563","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed > SetChangeControl","SetChangeControl","5563","FP\COMMON\BigFilter_FP#list_release_building","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql","SELECT:FP_RELEASE_PLAN_INFO_H"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed > SetChangeControl","SetChangeControl","5581","biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=OperationByShop]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbLine.SelectedIndexChanged","cboLine_changed > SetChangeControl","SetChangeControl","5581","FP\COMMON\BigFilter_FP#OperationByShop","MATCH","[sql] foxquery_sql\FP_Common_BigFilter_FP_OperationByShop.sql","SELECT:SCM_LINE_HIERARCHY_V, SELECT:SCM_OPERATION_M"
+"current","06.UIL\GSCM.FP.Forms.UIL\CAPA\SCP0049_CAPA.UIL\SCP0049_CAPA.cs","SCP0049_CAPA","event","clbBucket.SelectedIndexChanged","ClbBucket_SelectedIndexChanged > GetDayRange","GetDayRange","2721","SCP.SCP0049_GET_DAY_RANGE","MATCH","SP SCP0049_GET_DAY_RANGE","EXEC:SCP0
+… (truncated, 144099 chars more — 전체는 Fact Pack CSV 참조)

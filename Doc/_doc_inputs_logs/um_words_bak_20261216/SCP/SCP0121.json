@@ -1,0 +1,104 @@
+{
+ "id": "SCP0121",
+ "uiName": "Plan Group Master",
+ "menuPath": "SCP> OPT Plan> Plan Group Master",
+ "captures": [
+  "captures/SCP0121.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0121/",
+  "Doc/asisfacts/screens/SCP0121/"
+ ],
+ "buttons": [
+  "main:DELETE",
+  "main:EDIT",
+  "main:INSERT",
+  "main:PLAN_GROUP_REG",
+  "main:SAVE",
+  "main:SEARCH",
+  "ownerPopup:SEARCH",
+  "planGroupPopup:SAVE",
+  "planGroupPopup:SEARCH",
+  "searchInfo:SEARCH"
+ ],
+ "definition": "최적화 계획용 Plan Group 을 등록하고 라인, Operation 별로 Plan Group 과 Model 을 지정하는 화면",
+ "pages": [
+  {
+   "title": "Plan Group Master",
+   "keyPoint": "같은 Line, 같은 Plan Group 에 All(-) 과 Model 을 같이 지정할 수 없음. 한 Line 에 Plan Group 이 2개 이상이면 All(-) 을 쓸 수 없음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.596,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    },
+    {
+     "no": 4,
+     "x": 0.535,
+     "y": 0.255
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한 Division 이 없으면 \"Division 을 선택하세요.\" 메시지가 뜸",
+      "Operation group, Plant, Building, Line, Plan Group: 복수 선택 가능, 고르지 않으면 ALL",
+      "Operation group, Plant, Building 을 바꾸면 Line 목록이 그 값에 맞게 다시 구성됨"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): 선택한 행의 Div, Plant, BLD ID, BLD Name, Line ID, Line Name, Operation ID 를 복사해 위에 새 행을 만듦. 행을 고르지 않으면 추가되지 않음",
+      "Save(F7): 저장되면 \"{0}개의 데이터가 저장되었습니다.\", 실패하면 \"저장 중 오류가 발생했습니다.\" 메시지가 뜸. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Insert, Save 는 EDIT 권한이 있는 사용자만 동작함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Plan Group Master 그리드",
+     "lines": [
+      "입력 가능한 칸: Plan Group(콤보), Model. Div. 부터 Operation ID 까지는 입력 불가",
+      "Model: 칸을 더블클릭하면 Model 찾기 팝업이 열리고 고른 Model 1건이 들어감. 비우면 All(-) 로 저장됨",
+      "새 행에서 Plan Group 을 비우면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸",
+      "기존 행의 Plan Group 을 지우고 저장하면 그 지정이 삭제됨",
+      "Line, Plan Group, Model 이 같은 행이 2건 이상이면 \"중복된 항목이 있습니다.\" 메시지가 뜸",
+      "All(-) 과 Model 혼재: \"동일 Line에 동일Plan Group에 All(-)과 모델을 같이 지정할 수 없습니다.\" 메시지가 뜸",
+      "Plan Group 2개 이상인 Line 에 All(-): \"동일 Line에 2개 이상의 Plan Group을 지정할 경우, All(-)을 사용할 수 없다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Plan Group Reg. 팝업",
+     "lines": [
+      "PLAN_GROUP_REG 권한이 있을 때 버튼이 보임. 조회 조건 Div 의 Plan Group 목록이 조회됨",
+      "필수 입력: Plan Group Name, Type, Owner, Active(제목 앞 빨간 점). Plan Group ID 는 저장 때 채번됨",
+      "Owner: 칸을 더블클릭하면 Owner 선택 팝업이 열림. 왼쪽 후보에서 오른쪽으로 옮긴 사용자가 Owner 가 되며, 오른쪽이 비어 있으면 \"선택된 행이 없습니다.\" 메시지가 뜸",
+      "Insert, Save, Close 버튼이 있음. 신규 행 Active 기본값은 Y 이고, 사용 중지는 Active 를 N 으로 바꿔 저장함",
+      "팝업에서 저장하면 메인 화면 Plan Group 조회 조건과 그리드 콤보가 다시 구성됨"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plan Group 마스터(SCP_OPMZ_PLAN_GR_M) 와 Line 별 Plan Group 지정(SCP_OPMZ_PLAN_GR_LINE_M) 을 관리하는 OPT Plan 화면임",
+  "위쪽 조회 조건, Plan Group Master 그리드로 구성됨. Plan Group Reg. 버튼으로 Plan Group 등록 팝업, 그리드 Model 칸에서 Model 찾기 팝업을 엶",
+  "Plan Group Reg. 에서 Plan Group 등록 → Search → 라인 행에 Plan Group, Model 지정 → Save 순서로 작업함",
+  "저장한 Plan Group 은 SCP0030, SCP0039, SCP0120, SCP0122~SCP0124, SCP0126~SCP0133 화면이 읽음"
+ ]
+}

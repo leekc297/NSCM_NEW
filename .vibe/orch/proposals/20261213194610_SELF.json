@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:46:10+09:00",
   "ms": 1797158770728,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "move_list.csv 에 tools/ene/lib/rowlink.ts 이동 행 추가",
   "title": "move_list.csv 에 tools/E2E/lib/rowlink.ts 이동 행 추가",
   "evidence": "이동 행인 rowlink.selftest.js:5, rowlink.u4.selftest.js:5, rowlink.u5.selftest.js:5 가 같은 폴더의 rowlink.ts 를 읽음. rowlink.ts 는 move_list.csv 에 행이 없고 stay_list.csv:162 에 PROJECT 로 있음. 이동 뒤 시험 3개가 읽을 파일이 VibeCore 에 없음",
@@ -19,13 +19,94 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:38:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:38:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10061, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:38:12), 정의 정합 통과 · 백업 태그 20261216_self1638"
+    },
+    {
+      "at": "2026-12-16T16:39:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:43:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10061, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T16:43:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 16:4x. 반영 전 python vmo_rowlink_fix.py check: before move rows 0, stay has 1, stay total 423 → 반영 뒤 apply: after move rows 1, move total 16494, stay has 0, stay total 422. vmo_rowlink_cmp.py(백업 .bak_20261216_self1638 대비 번호 칸 제외): gone ['tools/E2E/lib/rowlink.ts'] added 0, seq contiguous Tr · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T16-39-04_20261213194610SELF_claude_orch.log",
+      "sec": 78,
+      "costUsd": 0.8043176000000001,
+      "files": [
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209131027_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797406725101,
+  "autoFp": "7a3b77c7dc",
+  "applyStartMs": 1797406744786,
+  "aiEndMs": 1797406822357,
+  "verifyJudge": {
+    "at": "2026-12-16T16:40:28+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10061, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self1638",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797406993370,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I %TEMP%/vmo_rowlink_fix.py Doc/vm_multi_project/p9 check → 'before move rows 0'. apply 뒤 'after move rows 1 move total 16494 stay has 0 stay total 422'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 0 → 반영 뒤 1. 기대 1과 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv",
+      "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "verify_result": "2026-12-16 16:4x. 반영 전 python vmo_rowlink_fix.py check: before move rows 0, stay has 1, stay total 423 → 반영 뒤 apply: after move rows 1, move total 16494, stay has 0, stay total 422. vmo_rowlink_cmp.py(백업 .bak_20261216_self1638 대비 번호 칸 제외): gone ['tools/E2E/lib/rowlink.ts'] added 0, seq contiguous True, BOM 유지 True. 게이트 S1·S2·S4 는 VMO 가 실행(이번 미실행)",
+    "obsolete": null,
+    "note": "move_list 이동 행 = 이동,tools/E2E/lib/rowlink.ts,tools/E2E/lib/rowlink.ts,BASE-TPL,,asset_class:1307,sha256 250576a0…635e,10589. 분류 칸은 rowlink.u4.selftest.js 이동 행(move_list.csv:16432)처럼 원장 PROJECT 를 BASE-TPL 로 적음. stay_list 는 이전 반영 방식대로 번호 칸을 1~422로 다시 매김. CRLF, BOM 유지",
+    "followups": []
+  },
+  "snap": "prop_20261213194610_SELF"
 }

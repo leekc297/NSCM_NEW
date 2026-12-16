@@ -1,0 +1,6 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+DoD,D6,용어,딩 금지: call-proc 3-키의,call-proc → 서버 호출(규칙 19),시트명 문자열 하드코딩 금지: call-proc 3-키의 sheet,문장
+DoD,D8,용어,메타 기반 call-proc 훅으로:,call-proc → 서버 호출(규칙 19),화면 조회는 메타 기반 call-proc 훅으로: apiClient 직접 호출 금지,문장
+게이트,A27,용어,0행 → fallback '_The,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"- WARN VR2 MSG01462: VALIDATION 취합 판정: 실행(RUN), Action 버튼 SEQ1 AS-IS - [메시지 미등록], [메시지 미등록] TO-BE 미등록, tobe_msg_master.csv 에 MSG01459~MSG01468 0행 → fallback '_The previous @plan-control.constants.ts:176",문장
+게이트,A28,용어,0행 → fallback '_Thi,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"- WARN VR2 MSG01463: VALIDATION 취합 판정: 실행(RUN), Action 버튼 SEQ4 AS-IS - [메시지 미등록], [메시지 미등록] TO-BE 미등록, 마스터 0행 → fallback '_This Plan ID has already been processed.' 표시 예상( @plan-control.constants.ts:177",문장
+게이트,A29,용어,0행 → fallback '_The,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"- WARN VR2 MSG01464: VALIDATION 취합 판정: 실행(RUN), Action 버튼 SEQ7 AS-IS - [메시지 미등록], [메시지 미등록] TO-BE 미등록, 마스터 0행 → fallback '_The Engine Run for the selected Plan ID has not  @plan-control.constants.ts:178",문장

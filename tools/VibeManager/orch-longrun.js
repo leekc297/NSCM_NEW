@@ -22,7 +22,7 @@ const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const stateFile = () => path.join(P().vibeDir, 'orch', 'longrun', 'state.json');
 const factsDir = () => path.join(P().root, 'Doc', 'asisfacts');
-const cfg = () => { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); };
+const cfg = () => { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); };
 const enabled = () => cfg().longRunEnabled !== false;
 const mtime = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
 const factsMs = () => mtime(path.join(factsDir(), 'endpoint_usage.csv'));

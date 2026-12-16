@@ -10,6 +10,14 @@
 """
 import os, re, csv, glob, sys
 
+
+def _compact(times):
+    try:
+        from ops_tobe import compact_times
+        return compact_times(times)
+    except Exception:
+        return ' '.join(times)
+
 # 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
 _HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
 try:
@@ -27,7 +35,7 @@ OPS = [
     ('C1', '업무 개요', 'ai', 'body'), ('CT', 'TO-BE 변경 사항과 개선점', 'ai', 'body'), ('C2', '전체 업무 흐름', 'ai', 'body'), ('C3', '업무 프로세스별 운영', 'ai', 'body'),
     ('C9', '일상 운영 점검표', 'ai', 'body'), ('C10', '장애 대응', 'ai', 'body'), ('C11', '로그와 모니터링', 'ai', 'body'), ('C12', '기준 정보 관리', 'ai', 'body'),
     ('C13', '권한과 메뉴 관리', 'ai', 'body'), ('C8', '인터페이스', 'gen', 'body'), ('C14', '연락처와 담당 부서', 'layout', 'body'),
-    ('C4', 'UI 메뉴 구조', 'gen', 'app'), ('C5', '배치 JOB 구조', 'gen', 'app'), ('C6', '시간대별 실행표', 'gen', 'app'), ('C7', '데이터 구조', 'gen', 'app'),
+    ('C4', 'UI 메뉴 구조', 'gen', 'app'), ('C5', '배치 JOB 구조', 'gen', 'app'), ('C6', '시간대별 실행표', 'gen', 'app'), ('C7', '데이터 구조', 'gen', 'app'), ('CLK', 'LOOKUP 데이터', 'gen', 'app'),
     ('CTR', 'TO-BE 룰 목록', 'gen', 'app'), ('A', 'JOB별 배치 흐름도', 'gen', 'app'), ('C15', '산출물', 'gen', 'app'),
 ]
 # 예전 장 이름(이미 쓴 content 제목을 새 번호로 바꿀 때 씀)
@@ -188,7 +196,7 @@ def collect(d, plan, S, B, common_rx, tobe, TL):
 
 def facts(d):
     f = lambda n: rcsv(os.path.join(d, 'facts', n))
-    return {'TR': f('tobe_rules.csv'), 'TM': f('tobe_mapping.csv'), 'S': f('screens.csv'), 'J': f('jobs.csv'), 'T': f('timeline.csv'), 'L': f('job_links.csv'), 'SPT': f('sp_tables.csv'), 'TB': f('tables.csv'), 'B': f('batch.csv'), 'E': f('flow_edges.csv')}
+    return {'TR': f('tobe_rules.csv'), 'TM': f('tobe_mapping.csv'), 'S': f('screens.csv'), 'J': f('jobs.csv'), 'T': f('timeline.csv'), 'L': f('job_links.csv'), 'SPT': f('sp_tables.csv'), 'TB': f('tables.csv'), 'LK': f('lookups.csv'), 'ADM': f('admin_screens.csv'), 'B': f('batch.csv'), 'E': f('flow_edges.csv')}
 
 
 def processes(F, content):
@@ -240,6 +248,8 @@ def gen_chapter(cid, plan, F, content, key):
     S, J, T, L, TB = F['S'], F['J'], F['T'], F['L'], F['TB']
     if cid == 'C4':
         sl = []
+        # 2026-12-16 사용자: 메뉴 목록에서 뺄 화면 = content.menuExclude(예 SSP 의 DMF0045). 다른 장은 그대로
+        mx = set(content.get('menuExclude') or []); S = [s for s in S if s['id'] not in mx]
         for top in dict.fromkeys(s['top'] for s in S):
             gs = list(dict.fromkeys(s['group'] for s in S if s['top'] == top)); hub = f'top:{top}'
             # 2026-11-24 사용자 지적(별 모양 그림 시인성 나쁨) → 계층 구조형(Level1 → Level2 → 화면)
@@ -268,6 +278,28 @@ def gen_chapter(cid, plan, F, content, key):
     if cid == 'C7':
         return [{'kind': 'table', 'title': '7. 데이터 구조 - 테이블', 'columns': ['테이블', '구분', '쓰는 화면', '읽는 화면', '쓰는 배치 SP', '역할'],
                  'rows': [[t['table'], t['kind'], t['screenWrites'][:30], t['screenReads'][:30], t['batchWrites'][:40], tn.get(t['table'], '')[:60]] for t in TB], 'src': [src('tables.csv'), src('sp_tables.csv')]}]
+    if cid == 'CLK':  # 2026-12-16 사용자: 모듈이 쓰는 LOOKUP 데이터(facts/lookups.csv = ops_tobe.lookup_facts)
+        mx = set(content.get('menuExclude') or []); LK = []
+        for r in F.get('LK') or []:
+            scr = [x for x in r['screens'].split() if x not in mx]
+            prc = [x for x in r['procs'].split() if not any(x.upper().startswith(f'PKG_{m}.') for m in mx)]
+            if scr or prc:
+                LK.append(dict(r, screens=' '.join(scr), procs=' '.join(prc)))
+        if not LK:
+            return [{'kind': 'text', 'title': 'LOOKUP 데이터', 'lines': ['해당 없음(prep 의 facts/lookups.csv 0행)'], 'src': [src('lookups.csv')]}]
+        adm = [a for a in (F.get('ADM') or []) if 'SCM_ADM_LOOKUP_MASTER' in a['writes'].split()]
+        unreg = [r['lookupType'] for r in LK if r['registered'] != 'Y']
+        lines = [f"원장 = SCM_ADM_LOOKUP_MASTER(유형), SCM_ADM_LOOKUP_MASTER_DETAIL(값). {key} 사용 유형 {len(LK)}개",
+                 ('관리 화면 = ' + ', '.join(f"{a['id']} {a['name']}" for a in adm) + (f" · 저장 = {adm[0]['saveProcs']}" if adm[0]['saveProcs'] else '')) if adm else '관리 화면 = 미확인(SYSTEM 메뉴 중 LOOKUP 원장을 저장하는 화면 없음)',
+                 '값을 바꾸면 그 유형을 쓰는 화면 콤보와 배치 결과가 바로 바뀜. 바꾸기 전 아래 표의 쓰는 화면과 배치를 확인',
+                 '사용 근거 = 프로시저 본문, 그리드 칸 콤보 메타(SCM_MST_SHEET_COLUMNS), 콤보 SQL(SCM_ADM_CMBO_SQL_M), 화면 코드 상수. LOOKUP_TYPE 을 변수로 넘기는 호출은 찾지 못함',
+                 f"점검 쿼리 = SELECT LOOKUP_TYPE, SEGMENT1, SEGMENT2, VALID_YN, DISPLAY_SEQ FROM SCM_ADM_LOOKUP_MASTER_DETAIL WHERE LOOKUP_TYPE = :유형 ORDER BY DISPLAY_SEQ"]
+        if unreg:
+            lines.append(f"원장에 없는 유형 {len(unreg)}개 = {', '.join(unreg)}(본문에서 이름으로 부름. 등록 여부 확인 필요)")
+        return [{'kind': 'text', 'title': 'LOOKUP 데이터 - 관리 방법', 'lines': lines, 'src': [src('lookups.csv'), src('admin_screens.csv')]},
+                {'kind': 'table', 'title': 'LOOKUP 데이터 - 유형 목록', 'columns': ['LOOKUP_TYPE', '설명', '값(사용/전체)', '값 예시', '쓰는 화면', '쓰는 배치, 프로시저'],
+                 'rows': [[r['lookupType'], (r['desc'] or ('원장에 없음' if r['registered'] != 'Y' else ''))[:40], f"{r['validRows']}/{r['rows']}", r['sample'][:50],
+                           r['screens'][:40] or '-', ' '.join(x.split('.')[-1] for x in r['procs'].split())[:60] or '-'] for r in LK], 'src': [src('lookups.csv')]}]
     if cid == 'C8':
         ext = {}
         for j in J:
@@ -321,7 +353,7 @@ def gen_chapter(cid, plan, F, content, key):
             for j in js:
                 for t in tl.get(j['job'], []):
                     if t['days'] != '스케줄 없음':
-                        v = f"{t['days']} {t['times'] or t['every']}".strip()
+                        v = f"{t['days']} {_compact(t['times'].split()) if t['times'] else t['every']}".strip()   # 2026-12-16 10분 간격 등 긴 시각 목록 줄임
                         if v not in times:
                             times.append(v)
             procs.append({'name': p, 'screens': scr or ['없음'], 'jobs': [f'{len(js)}개'] + [re.sub(r'^JOB_(?:LGCE_SCMPROD_)?', '', j['job'])[:28] for j in js[:4]], 'times': times[:5] or ['스케줄 없음'], 'tables': w[:6] or ['없음']})

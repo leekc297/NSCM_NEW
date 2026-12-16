@@ -1,0 +1,143 @@
+{
+ "id": "SSP0060",
+ "uiName": "SSP Plan(Auto & ESS)-WA_UC",
+ "menuPath": "SSP> Shipping Schedule> SSP Plan(Auto & ESS)-WA_UC",
+ "captures": [
+  "captures/SSP0060.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0060/",
+  "Doc/asisfacts/screens/SSP0060/",
+  "Doc/gen/SSP0060/"
+ ],
+ "buttons": [
+  "calendar:SEARCH",
+  "confirmDetail:SEARCH",
+  "division:SEARCH",
+  "holdStock:SEARCH",
+  "main:CHECK_CONFIRM_CHANGETIME",
+  "main:CHECK_CONFIRM_CHANGETIME_DE",
+  "main:DELETE",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+  "main:EDIT",
+  "main:ERP_ERROR_CONFIRM",
+  "main:GET_ERP_SO_NO_CNT",
+  "main:GET_ORDER_DETAIL",
+  "main:GET_SHIPMENT_STATUS",
+  "main:IF_CHECK",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+  "main:SEARCH",
+  "main:SHIP_CONFIRM_CHG_BATCH_NEW_C",
+  "main:USER_CHECK",
+  "mesStock:SEARCH",
+  "mesStockDetail:SEARCH",
+  "owmsDetail:SEARCH",
+  "planDetail:SAVE",
+  "planDetail:SEARCH",
+  "requestDraftingMain:SAVE",
+  "shipmentResult:SEARCH",
+  "stockDetail:SEARCH"
+ ],
+ "definition": "Auto & ESS(WA_UC) 출하계획 PSI 를 Plan Date 기준으로 조회하고, 출하계획 상세를 고쳐 변경 요청(확정)하는 화면",
+ "pages": [
+  {
+   "title": "SSP Plan(Auto & ESS)-WA_UC",
+   "keyPoint": "최신 Plan Date 가 아닌 Plan 은 편집할 수 없으며 조회하면 \"이전 Plan은 편집할 수 없습니다.\" 메시지가 뜸. Shipment Plan Detail 저장은 확정 출하 계획 변경 요청이므로 확인 창에서 한 번 더 확인함.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.143,
+     "y": 0.137
+    },
+    {
+     "no": 2,
+     "x": 0.528,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.272
+    },
+    {
+     "no": 4,
+     "x": 0.143,
+     "y": 0.66
+    },
+    {
+     "no": 5,
+     "x": 0.143,
+     "y": 0.745
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Company, Plan Date, Period: 필수. 하나라도 비면 \"필수 입력란을 입력해 주세요.\" 메시지가 뜸",
+      "Plan Date: Plan 일자 목록에서 고름. 고르면 Period 가 그 Plan 구간(시작일부터 14일 뒤까지)으로 채워지며 달력으로 바꿀 수 있음",
+      "From Site, Product Level1: 복수 선택 가능",
+      "Bucket: Daily, Weekly, Monthly 중 선택",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업을 엶"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Measure(Insert 왼쪽 아이콘): 위 PSI 그리드에 커서가 있을 때 Measure 선택 팝업을 엶",
+      "Insert(F8): Shipment Plan Detail 탭에서 선택 행을 복사해 새 행을 넣음. 선택 행 Status 가 C 또는 빈 값일 때만 들어가며 Shipment Qty 는 0 으로 채워짐",
+      "Save(F7): 커서가 있는 그리드(위 PSI 또는 아래 Shipment Plan Detail)를 저장함",
+      "Delete(F9): 이 화면에서는 동작 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "PSI 그리드",
+     "lines": [
+      "Sum: 체크하면 주, 월 SUM 칸이 보임. Tot PSI: 체크하면 추가 PSI Measure 행이 보임",
+      "BOH 숫자를 더블클릭하면 재고 종류에 맞는 아래 탭(Stock Location Detail, oWMS Detail, MES Stock)이 조회됨",
+      "일자 칸을 더블클릭하면 그 행 경로와 그 일자로 Shipment Plan Detail 이 조회됨",
+      "편집 권한이 있고 최신 Plan 일 때 Measure 코드 SHIP_PLAN_DETAIL 행 중 To Site 가 있는 행의 Plan Date ~ 확정일(CONFIRM_DAY) 일자 칸만 입력 가능. SUM 칸은 입력 불가",
+      "음수가 있으면 해당 칸을 표시하고 \"수량은 0 이상의 값이어야 합니다.\" 메시지가 뜸",
+      "저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 Shipment Request 팝업이 열림. 팝업에서 Change Reason, Reason Detail(필수)을 넣고 Save 를 누르면 변경 요청이 저장됨. Auto Set 은 입력한 사유를 그리드 행에 채움"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "아래 상세 조회 조건",
+     "lines": [
+      "Shipment Date(필수 표시), Model/Nickname, Requestor, Product Level1 로 활성 탭을 다시 조회함. 탭에 따라 Result Type, Box ID 칸이 보임",
+      "Requestor: 돋보기 버튼으로 사용자 찾기 팝업을 엶",
+      "신규: Shipment Plan Detail 탭에서 Div, MKT Owner 만 채운 빈 행을 넣음",
+      "Search: 활성 탭만 다시 조회함. 수정 중인 행이 있으면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 뜸"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "Shipment Plan Detail 등 아래 탭",
+     "lines": [
+      "Shipment Plan Detail 필수 입력: Model, From Site, To Site, Incoterms, FCST Type, Shipment Qty, Shipment Date, Trans Mode, Change Reason, Reason Detail(제목 앞 빨간 점)",
+      "입력 가능 칸: Shipment Qty, Shipment Date, Trans Mode, Building, Remarks, Change Reason, Reason Detail",
+      "필수 칸이 비면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸",
+      "Shipment Date 가 변경 가능 기간 밖이면 \"변경요청은 현재일 기준 D+{0} 출하일부터 가능합니다.\" 메시지가 뜸",
+      "저장 때 \"확정 출하 계획 변경 요청을 하시겠습니까?\" 확인 창이 뜨고, 확인하면 저장 뒤 ERP 연계 확인을 거쳐 위, 아래 그리드를 다시 조회함",
+      "Change Request No 를 누르면 요청 정보 팝업, SO No 를 더블클릭하면 ERP Order Detail 팝업이 열림(조회만 됨)",
+      "고친 값이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Stock Location Detail, oWMS Detail, MES Stock, MES Stock Detail, Shipment Result 탭은 조회만 됨"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Div, Company, Plan Date 기준으로 Model, From Site 별 출하계획 PSI(BOH, Measure 별 일자 수량)를 조회하고 아래 상세 탭에서 출하계획 상세, 재고, 실적을 확인하는 화면임",
+  "위쪽 조회 조건, PSI 그리드, 아래 상세 조회 조건과 Shipment Plan Detail, Stock Location Detail, oWMS Detail, MES Stock, MES Stock Detail, Shipment Result 탭으로 구성됨",
+  "조회 → PSI 수량 칸 더블클릭(또는 아래 Search) → Shipment Plan Detail 에서 수량, 출하일, 변경 사유 입력 → Save(F7) → 확인 순서로 작업함",
+  "SSP Request(Auto&ESS) 화면에서 저장한 출하 요청(DM_PLN_SHIPMENT_REQ)을 읽으며, SSP Plan Detail(SSP0012) 화면과 테이블 1개를 같이 씀"
+ ]
+}

@@ -4,6 +4,7 @@
 //   순서 = G1 → G2 → 확정 1 범위 → G3 → 확정 2 도메인 모델 → G3B → 확정 3 TO-BE 구성 → G4 → G4A → 확정 4 DB 설계
 //          → G5 → G6 → 확정 5 화면 설계(G5 API 계약과 같이) → G7 → G8 → G9
 //   단계 실행 = 같은 폴더 g*.js CLI(node <모듈> <루트>). 게이트 = 종료 코드 0. G3B 는 tobe_proposal.json status 도 봄
+//   확정 4 직후 = g4_db.js <루트> --compile 1회, state.json dbCompile 기록. 종료 코드 1 = G5 앞에서 멈춤, 3 = 미측정 표시 뒤 계속(개선안 20261213182737_SELF)
 //   승인 = 확정 지점 앞 단계가 끝나면 다음 단계를 막고 승인 대기(종료 코드 3)
 //          사람 확정 = --approve <지점 번호> [--by <이름>] [--plan <안 id>](지점 3 은 g3b_tobe.js --commit 으로 확정)
 //          시험용 자동 확정 = --test-confirm 또는 project.json generative.testMode true. approvals.jsonl 에 auto true 로 기록
@@ -106,6 +107,24 @@ function judge(step, root, res) {
 
 function approvalAfter(stepId) { return APPROVALS.find(a => a.after === stepId) || null; }
 
+// 지점 4 DB 설계 확정 직후 g4_db.js <루트> --compile 1회(개선안 20261213182737_SELF)
+//   결과 = state.json dbCompile. 종료 코드 0 = 통과, 3 = 미측정(표시하고 계속), 1 = 컴파일 오류(G5 앞에서 멈춤), 그 밖 = 오류(멈춤)
+//   같은 확정(시각)에서 통과, 미측정으로 끝났으면 다시 실행하지 않음. 오류로 멈췄으면 다음 실행 때 다시 컴파일
+const COMPILE = { point: 4, after: 'G4A', step: 'G4', args: ['--compile'] };
+function dbCompile(root, st, runStep) {
+  const ap = st.approvals[String(COMPILE.point)];
+  if (!ap) return null;
+  const prev = st.dbCompile;
+  if (prev && prev.approvalAt === ap.at && (prev.status === 'done' || prev.status === 'unmeasured')) return prev;
+  saveState(root, st); // g4_db.js --compile 은 state.json approvals 로 확정 여부를 봄
+  const t = now();
+  const res = runStep(STEPS[idx(COMPILE.step)], root, COMPILE.args);
+  const status = res.code === 0 ? 'done' : res.code === 3 ? 'unmeasured' : 'failed';
+  const why = res.code === 0 ? '' : res.code === 3 ? '컴파일 미측정(종료 코드 3)' : res.code === 1 ? '컴파일 오류(종료 코드 1)' : `컴파일 실행 오류(종료 코드 ${res.code})`;
+  st.dbCompile = { point: COMPILE.point, cmd: `g4_db.js <루트> ${COMPILE.args.join(' ')}`, status, code: res.code, ms: res.ms, at: t, approvalAt: ap.at, why, tail: tail(res.stdout + '\n' + res.stderr) };
+  return st.dbCompile;
+}
+
 // 지점 확정 기록. 지점 3 사람 확정은 g3b_tobe.js --commit 실행
 function confirm(root, st, ap, o) {
   const rec = { point: ap.no, name: ap.name, after: ap.after, decision: ap.decision, by: o.by, at: o.at || now(), auto: !!o.auto };
@@ -115,8 +134,8 @@ function confirm(root, st, ap, o) {
     const p = readJson(path.join(root, 'vibe', 'gen', 'tobe_proposal.json'));
     const plan = o.plan || (p && p.recommended) || '';
     if (!plan) throw new Error('지점 3 확정할 안 없음(tobe_proposal.json 권장안 없음, --plan 필요)');
-    // g3b_tobe.js CLI 는 --by 를 받지 않음(tobe_stack.json by = '사람 확정'). 확정한 사람은 approvals.jsonl 에 남김
-    const r = (o.runStep || spawnStep)(step, root, ['--commit', plan]);
+    // 확정한 사람을 g3b_tobe.js --by 로 넘겨 tobe_stack.json by 에도 남김(approvals.jsonl 에도 남김)
+    const r = (o.runStep || spawnStep)(step, root, ['--commit', plan].concat(o.by ? ['--by', o.by] : []));
     if (r.code !== 0) throw new Error(`g3b_tobe.js --commit ${plan} 실패(종료 코드 ${r.code}) ${tail(r.stdout + '\n' + r.stderr)}`);
     rec.plan = plan;
   }
@@ -130,6 +149,7 @@ function resetFrom(root, st, fromId, at) {
   const i = idx(fromId);
   if (i < 0) throw new Error(`단계 없음: ${fromId}`);
   for (const s of STEPS.slice(i)) delete st.steps[s.id];
+  if (i <= idx(COMPILE.after)) delete st.dbCompile;
   for (const a of APPROVALS) {
     if (idx(a.after) >= i && st.approvals[String(a.no)]) {
       delete st.approvals[String(a.no)];
@@ -196,6 +216,14 @@ function run(root, opts) {
         return Object.assign({ code: 3, resultFile: STATE_REL }, st);
       }
     }
+    if (step.id === COMPILE.after) {
+      const c = dbCompile(r, st, runStep);
+      if (c && c.status === 'failed') {
+        st.status = 'blocked'; st.current = step.id; st.blocked = { step: 'G4_COMPILE', why: c.why };
+        saveState(r, st);
+        return Object.assign({ code: 1, resultFile: STATE_REL }, st);
+      }
+    }
   }
   st.status = untilI === STEPS.length - 1 ? 'done' : 'paused';
   st.current = STEPS[untilI].id;
@@ -240,7 +268,7 @@ function selftest() {
     const r3 = run(d1, { runStep: mkRunner(ran1), approve: [2] });
     ok(r3.code === 3 && r3.waiting.point === 3 && !ran1.some(x => x.startsWith('G4')), 'S3 지점 3 대기 = G4 진입 0');
     run(d1, { runStep: mkRunner(ran1), approve: [3], plan: 'P2', by: '김확정', until: 'G4A' });
-    ok(ran1.includes('G3B --commit P2') && ran1.includes('G4'), 'S4 지점 3 사람 확정 = g3b --commit P2 실행 뒤 G4 진입');
+    ok(ran1.includes('G3B --commit P2 --by 김확정') && ran1.includes('G4'), 'S4 지점 3 사람 확정 = g3b --commit P2 --by 김확정 실행 뒤 G4 진입');
     const log1 = readApprovals(d1);
     ok(log1.length === 3 && log1.every(x => x.auto === false) && log1[0].by === '홍길동' && log1[2].by === '김확정' && log1[2].plan === 'P2', 'S5 approvals.jsonl 사람 확정 3건, auto false, 지점 3 확정자 김확정 안 P2');
     let thrown = false; try { run(d1, { runStep: mkRunner(ran1), approve: [5] }); } catch (e) { thrown = /앞 단계 G6/.test(e.message); }
@@ -260,6 +288,10 @@ function selftest() {
     ok(f3b.code === 0 && ran3b.join() === 'G2,G3', 'S10 재개 = 실패 단계 G2 부터');
     run(d3, { runStep: mkRunner(ran3b), testConfirm: true, from: 'G2', until: 'G2' });
     ok(readApprovals(d3).filter(x => x.action === 'reset').map(x => x.point).join() === '1,2', 'S11 --from G2 = 지점 1, 2 승인 취소 기록');
+    ok(ran2.filter(x => x === 'G4 --compile').length === 1 && ran2.indexOf('G4 --compile') === ran2.indexOf('G4A') + 1 && loadState(d2).dbCompile.status === 'done', 'S12 지점 4 확정 직후 g4_db.js --compile 1회, dbCompile 기록');
+    const d4 = mk(); const ran4 = [];
+    const c4 = run(d4, { runStep: (s, rt, a) => { const x = mkRunner(ran4)(s, rt, a); return a.includes('--compile') ? Object.assign(x, { code: 1 }) : x; }, testConfirm: true, until: 'G6' });
+    ok(c4.code === 1 && c4.blocked.step === 'G4_COMPILE' && !ran4.includes('G5'), 'S13 컴파일 종료 코드 1 = G5 실행 0, 막힘');
   } finally {
     for (const d of dirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* 임시 폴더 */ } }
   }

@@ -1,0 +1,77 @@
+{
+ "id": "SCP0023",
+ "uiName": "Outsourcing Capacity",
+ "menuPath": "SCP> Supply Master> Outsourcing Capacity",
+ "captures": [
+  "captures/SCP0023.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0023/",
+  "Doc/asisfacts/screens/SCP0023/"
+ ],
+ "buttons": [
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "외주 Plant Site 별 Vendor, Model 의 일 생산 가능 수량(Daily Capacity)을 조회하고 수정하는 화면",
+ "pages": [
+  {
+   "title": "Outsourcing Capacity",
+   "keyPoint": "Plant 마다 Model 이 Total 인 행의 Daily Capacity 가 비어 있으면 저장되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.648,
+     "y": 0.19
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.228
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 전극(Electrode) Division 은 콤보에 나오지 않음. Div 를 바꾸면 Plant Site 목록이 다시 구성됨",
+      "Plant Site: 선택한 Div 의 외주 Plant 만 나옴. 복수 선택 가능, 고르지 않으면 ALL",
+      "Model/Nickname: 돋보기를 누르면 자재 찾기 팝업이 열리고, 고른 Model 과 Nick Name 이 조회 조건으로 들어감",
+      "Div 를 비우고 조회하면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸",
+      "수정 중인 행이 있는 상태에서 조회하면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save(F7): \"{0} 행을 저장하시겠습니까?\" 확인 뒤 저장하고 다시 조회함. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Outsourcing Capacity 그리드",
+     "lines": [
+      "입력 가능한 칸은 Daily Capacity 1개임(제목 앞 빨간 점). 나머지 칸은 조회 전용",
+      "Daily Capacity: 1 이상의 정수만 입력됨. 1 미만이나 숫자가 아닌 값은 1 로 바뀌고 \"{0} 이상의 값만 입력 가능합니다.\" 메시지가 뜸",
+      "Model 이 Total 인 행은 Plant 합계 행임. 비어 있으면 저장 때 \"Plant의 Total이 입력되지 않았습니다.({0})\" 메시지가 뜨고 {0} 에 Plant Site Code 가 들어감",
+      "Created By, Creation Date, Last Updated By, Last Update Date: 저장 때 채워짐"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "외주 Plant 의 Model 별 일 생산 가능 수량을 관리하는 Supply Master 화면임",
+  "위쪽 조회 조건, Outsourcing Capacity 그리드로 구성됨. Model/Nickname 칸에서 자재 찾기 팝업을 엶",
+  "Div, Plant Site 선택 → Search → Daily Capacity 수정 → Save 순서로 작업함",
+  "저장한 Daily Capacity 는 SCP0013, SCP0015, SCP0027, SCP0029, SCP0048, SCP0051, SCP0057 화면이 읽음"
+ ]
+}

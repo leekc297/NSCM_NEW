@@ -14,5 +14,11 @@ try {
   chk('plan 과 run 새 옵션 안내(개선안 20261212085717_SELF)', /diff, plan/.test(a) && /--repeat/.test(a) && /--arraysize/.test(a) && /--session/.test(a), a.slice(0, 80));
   const b = typeof f === 'function' ? f('SSP0046 버튼 오류') : 'x';
   chk("'SSP0046 버튼 오류' = 안내 없음", b === '', JSON.stringify(b));
+  // 개선안 20261216043948_SELF: VMA 창(wb.free)과 화면 ID 없는 경로도 안내를 붙임
+  const src = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8').split(/\r?\n/);
+  const freeLine = src.find((l) => /^\s*if \(wb\.free\) return /.test(l)) || '';
+  chk('VMA 창 경로(if (wb.free) return) = perfNote(text) 붙임', /perfNote\(text\)/.test(freeLine), freeLine.trim().slice(0, 60));
+  const noIdLine = src.find((l) => /^\s*if \(!id\) return `\$\{linkNote\}/.test(l)) || '';
+  chk('화면 ID 없는 경로(if (!id) return) = perfNote(text) 붙임', /perfNote\(text\)/.test(noIdLine), noIdLine.trim().slice(0, 60));
 } catch (e) { chk('workbench 불러오기', false, e && e.message); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

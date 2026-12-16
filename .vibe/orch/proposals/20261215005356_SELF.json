@@ -3,7 +3,7 @@
   "at": "2026-12-15T00:53:56+09:00",
   "ms": 1797263636684,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ladder applyfail scan 첫 대상 파일 묶음 게이트 시험 파일 묶음 고친 안 대기 rn",
   "title": "진단 사다리가 게이트 시험 실패를 실패한 시험 파일로 묶고 고친 안이 대기 중이면 다시 진단하지 않으며, 파일 묶음을 기대하는 시험 t_applyfail_cause_gone.js 를 함께 맞춤",
   "evidence": "level L2, levelWhy 안 1건이 대상 파일 누락으로 1번 실패. orch-ladder.js:132-135 가 모든 반영 실패를 첫 대상 파일 이름(fileOf)으로 묶고 wait 판정이 없음(2026-12-15 00:51 복원본에서 확인). ladder.json 에 'L3|applyfail| (신규)', 'L3|applyfail|gate5_ledger.json (신규)' key 가 있음. 앞 안 20261212234951_SELF 는 검증 7항목 pass 뒤 대상 밖 시험 t_applyfail_cause_gone.js 충돌로 반영 안 됨. 충돌 줄 = 37줄(묶음 찾기), 76줄(종전 판정 근거 4건). 두 줄을 메모리에서 바꿔 돌린 결과 ALL PASS(앞 안 result.note). 앞 편집 원문 = .vibe/logs/2026-12-15T00-46-16_claude_orch.log:136, 138, 140(orch-ladder.js 3곳), 142(새 시험) (반영 실패한 20261212234951_SELF 를 고친 안 · 원인 대상 파일 누락. tools/VibeManager/test/t_applyfail_cause_gone.js(개선안 20261214225751_SELF 의 시험, 2026-12-15 00:38:44 저장)가 이 안의 targets 21개에 없음. 이 시험 37줄 lad() 는 묶음을 'L3|applyfail|<첫 대상 파일>' key 로만 찾고 76줄은 근거 4건을 기대함. 안대로 게이트 실패를 'L3|applyfail|gate:<t_이름.js>' 로 옮기면 ALL PASS 에서 SOME FAIL 로 바뀜(.vibe/logs/2026-12-15T00-46-16_claude_orch.log:158). 반영 세션은 대상 밖 파일이라 고치지 않고 applied false 로 끝냈고 VMO 가 00:51:16 에 복원함. orch-ladder.js 변경은 검증 7항목 pass(result.verify_items))",
@@ -40,7 +40,158 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:25:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:26:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9892, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:24:57), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1126"
+    },
+    {
+      "at": "2026-12-16T11:27:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:31:18+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 23개(orch-ladder.js AI 편집 3건만 되돌림(반영 전과 같음) / t_applyfail_cause_gone.js AI 편집 2건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T11:32:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:35:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9895, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1132"
+    },
+    {
+      "at": "2026-12-16T11:36:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:40:04+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_applyfail_cause_gone.js 실패: exit 1 · PASS 10 · FAIL 11 · FAIL ① 대조: 함수가 없는 종전 판정 = 근거 11건 {\"n\":0,\"why\":\"\"} / FAIL ③ S2 에 t_orch_agent.js fail = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ③ S2 실행기 오류(S2|runner) = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ④ S2 시각이 마지막 실패보다 앞 = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ⑤ 같은 안만 . 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T11:42:45+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_applyfail_cause_gone.js 0.9초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-16T11:42:45+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_applyfail_cause_gone.js 실패: exit 1 · PASS 10 · FAIL 11 · FAIL ① 대조: 함수가 없는 종전 판정 = 근거 11건 {\"n\":0,\"why\":\"\"} / FAIL ③ S2 에 t_orch_agent.js fail = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ③ S2 실행기 오류(S2|runner) = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ④ S2 시각이 마지막 실패보다 앞 = 11 · AI 편집만 되돌림(대상 파일 23개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T11-36-05_20261215005356SELF_claude_orch.log",
+      "sec": 170,
+      "costUsd": 1.2165813999999997,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/t_orch_selfcheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_applyfail_cause_gone.js",
+        "tools/VibeManager/test/t_consult_batch.js",
+        "tools/VibeManager/test/t_flow_panel_novscode.js",
+        "tools/VibeManager/test/t_improve_by_role.js",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_server_probe_lag.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/packs/specpack_v1.json",
+        "Doc/_doc_style/vm-settings-panel.js.style.csv",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/cloud_body_after.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/cloud_body_before.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/gen_cloud.py",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/rehearsal.py",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/rehearsal_fw.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/rehearsal_rv.sql",
+        "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T11:45:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:48:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9895, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1145"
+    },
+    {
+      "at": "2026-12-16T11:49:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:50:31+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 22개(orch-ladder.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/orch-ladder.js.bak_prerestore_20261216_115031) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T11:51:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:54:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9897, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1151"
+    },
+    {
+      "at": "2026-12-16T11:54:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:57:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 22개 통과(37.6초), 문장 규칙 위반 0 · 41.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-16T11:57:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 11:56:16. node --check orch-ladder.js, t_orch_ladder_applyfail_gate.js, t_applyfail_cause_gone.js = SYNTAX_OK. t_orch_ladder_applyfail_gate.js 반영 전 파일 없음 → PASS 14 'ALL PASS'. t_applyfail_cause_gone.js 반영 전 ALL PASS → 'ALL PASS', ⑧ 대조 {\"n\":3,\"why\":\"반영 실패 3건 ≥ 2\"}. t_orch_ladder.js 반영 전 AL · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T11-54-51_20261215005356SELF_claude_orch.log",
+      "sec": 108,
+      "costUsd": 1.1676692000000002,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_applyfail_cause_gone.js",
+        "tools/VibeManager/test/t_no_human_stop.js",
+        "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:03:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 0"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js"
   ],
@@ -74,7 +225,63 @@
   "repairOf": "20261212234951_SELF",
   "repairRoot": "20261212234951_SELF",
   "repairDepth": 1,
-  "autoWaitMs": 1797264842613,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797389500073,
+  "autoFp": "61e66a19f1",
+  "applyStartMs": 1797389691080,
+  "aiEndMs": 1797389799107,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-16T11:56:41+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 25개 파일 통과, 시험 22개 통과(37.6초), 문장 규칙 위반 0 · 41.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1151",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797389843527,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_orch_ladder_applyfail_gate.js: 반영 전 파일 없음 → PASS 14, ALL PASS. node test/t_applyfail_cause_gone.js: 반영 전 ALL PASS → ALL PASS, ⑧ 대조 줄 '종전 판정 = 게이트 묶음 근거 3건' {\"n\":3}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node test/t_orch_ladder.js: 반영 전 ALL PASS → ALL PASS. node test/t_orch_ladder_applyfail_repair.js: 반영 전 PASS 10 → PASS 10, FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_applyfail_cause_gone.js",
+      "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js"
+    ],
+    "verify_result": "2026-12-16 11:56:16. node --check orch-ladder.js, t_orch_ladder_applyfail_gate.js, t_applyfail_cause_gone.js = SYNTAX_OK. t_orch_ladder_applyfail_gate.js 반영 전 파일 없음 → PASS 14 'ALL PASS'. t_applyfail_cause_gone.js 반영 전 ALL PASS → 'ALL PASS', ⑧ 대조 {\"n\":3,\"why\":\"반영 실패 3건 ≥ 2\"}. t_orch_ladder.js 반영 전 ALL PASS → 'ALL PASS'. t_orch_ladder_applyfail_repair.js 반영 전 PASS 10 → PASS 10. doc_style orch-ladder.js 반영 전 위반 0 → '문장 165 | 위반 0'. 새 시험을 반영 전 orch-ladder.js 로 돌린 FAIL 12 는 앞 세션 값이고 이번에 다시 재지 않음. run_all.js 는 묶음 지시에 따라 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "orch-ladder.js 3곳 Edit(firstTarget, gateTestOf, fixWaitOf 정의, 묶음 이름, 대기 표시). 대기 처리는 기존 update 310줄 cd.wait 를 씀. 새 시험은 .vibe/logs/2026-12-15T00-46-16_claude_orch.log:142 원문에서 머리 주석에 안 id 만 더함. t_applyfail_cause_gone.js 37줄, 76줄만 고침. 작업용 임시 파일 .vibe/orch/tmp_edits_20261216.txt 는 지움",
+    "followups": []
+  },
+  "snap": "prop_20261215005356_SELF",
+  "earlyClosed": "2026-12-16T11:57:24+09:00"
 }

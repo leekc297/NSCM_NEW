@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:38+09:00",
   "ms": 1797149318628,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/jobs.js|확인필요로바꾼이름이vmw상태알림대기사유에는사람확인필요로남음",
   "title": "사용자 지시 R573 같은 문제: tools/VibeManager/jobs.js:460 '확인 필요' 로 바꾼 이름이 VMW 상태, 알림, 대기 사유에는 '사람 확인 필요' 로 남음",
   "evidence": "규칙 R573 \"사용자가 조치한 확인 필요 항목과 원인, 대상이 같거나 비슷한 건은 앞 조치 결과를 적용해 처리하고 알림을 다시 올리지 않음\" (원래 지시 2026-12-10 14:03 \"사람 확인 필요에 대해서 동일건이나 유사건에 대해서 방금 조치을 했는데, 지금 다시 유사항목이 사람 확인 필요로 다시 alert 이 발생합니다. 유사 사례의 경우에 alert 이 발생하지 않도록 해주세요. 그리고 \"사람 확인 필요\" 의 명칭을 변경할게요. \"확인 필요\"\") · tools/VibeManager/jobs.js:460 const SK = {wait:'대기',busy:'다른 곳에서 실행 중',admit:'입장 대기',run:'실행',done:'완료',warn:'완료(경고)',hold:'사람 확인 필요',fail:'실패'",
@@ -49,7 +49,124 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:15:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:15:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0915"
+    },
+    {
+      "at": "2026-12-16T09:16:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 09:18:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:20:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 33개 파일 통과, 시험 31개 통과(74.1초), 문장 규칙 위반 0 · 130.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 09:20:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216092022_SELF"
+    },
+    {
+      "at": "2026-12-16T09:20:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 09:17:23. node --check jobs.js: 반영 전 통과 → 반영 뒤 CHECK_OK. doc_style.py jobs.js --quiet: 반영 전 위반 0 → 반영 뒤 '위반 0'. grep -c '사람 확인' jobs.js: 2 → 0. node test/t_webview_syntax.js .: 반영 뒤 PASS 141줄, 'ALL PASS'. t_jobs_focus, t_jobs_recent, t_jobs_prog_scroll, t_job_list, t_job_verdict: 반영 뒤 각 ' · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-16-24_20261213170838SELF_claude_orch.log",
+      "sec": 96,
+      "costUsd": 0.8192482,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-propstate.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_openfail.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_orch_state_tail.js",
+        "tools/VibeManager/test/t_proc_registry.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:05+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 31개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:47:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:48:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0948"
+    },
+    {
+      "at": "2026-12-16T09:49:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 09:51:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:53:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 31개 통과(77.2초), 문장 규칙 위반 0 · 88.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 09:53:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216095310_SELF"
+    },
+    {
+      "at": "2026-12-16T09:53:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 09:50:07 반영 전 → 09:50:43 반영 뒤. node --check tools/VibeManager/jobs.js: 통과 → 통과(check_ok). python tools/Docs/doc_style.py tools/VibeManager/jobs.js --quiet: 'jobs.js | 문장 89 | 위반 0' → '위반 0'. t_job_list.js ALL PASS → ALL PASS. t_jobs_focus.js ALL PASS → ALL PASS('PASS R573 hold 이름 = 확인 필요( · 변경 15개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-49-00_20261213170838SELF_claude_orch.log",
+      "sec": 141,
+      "costUsd": 0.8554142000000002,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-longsess.js",
+        "tools/VibeManager/orch-propstate.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_jobs_focus.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_openfail.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_orch_state_tail.js",
+        "tools/VibeManager/test/t_proc_registry.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "plain": {
     "what": "사용자가 조치한 확인 필요 항목과 원인, 대상이 같거나 비슷한 건은 앞 조치 결과를 적용해 처리하고 알림을 다시 올리지 않음 규칙을 tools/VibeManager/jobs.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -93,7 +210,80 @@
     "tools/VibeManager/test/t_webview_kit.js",
     "tools/VibeManager/test/t_webview_syntax.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382060960,
+  "autoFp": "aa07110c94",
+  "applyStartMs": 1797382140080,
+  "aiEndMs": 1797382281344,
+  "verifyJudge": {
+    "at": "2026-12-16T09:51:41+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 31개 통과(77.2초), 문장 규칙 위반 0 · 88.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0948",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_jobs_focus.js"
+    ],
+    "verify_result": "2026-12-16 09:50:07 반영 전 → 09:50:43 반영 뒤. node --check tools/VibeManager/jobs.js: 통과 → 통과(check_ok). python tools/Docs/doc_style.py tools/VibeManager/jobs.js --quiet: 'jobs.js | 문장 89 | 위반 0' → '위반 0'. t_job_list.js ALL PASS → ALL PASS. t_jobs_focus.js ALL PASS → ALL PASS('PASS R573 hold 이름 = 확인 필요(SK, FK)' 추가). t_jobs_recent.js ALL PASS → ALL PASS. t_webview_syntax.js 반영 뒤 ALL PASS(반영 전 미측정). run_all.js 전체 시험은 묶음 지시로 실행하지 않음(blocked).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check jobs.js 통과, t_webview_syntax.js ALL PASS, 관련 시험 3개 ALL PASS. run_all.js 전체 시험은 묶음 지시('전체 시험 실행하지 않음, 묶음 끝에 VMO 게이트 1회')로 실행하지 않음"
+      }
+    ],
+    "obsolete": null,
+    "note": "jobs.js:461 SK.hold, jobs.js:578 FK.hold 를 '확인 필요'로 바꿈. 앞선 반영 20261213170856_SELF(R586)는 시간 칸 위치만 고쳐 이 안과 겹치지 않음. targets 의 다른 시험 파일은 jobs.js 이름 문구를 대조하지 않아 고치지 않음. before_after 의 다른 파일 문구는 targets 밖이라 followups 로 넘김.",
+    "followups": [
+      {
+        "title": "R573 '사람 확인 필요' 이름을 VMW 실행기, 작업 뒤 알림, BATCH JOB, 자가진단 문구에서도 '확인 필요'로 바꿈",
+        "evidence": "job-runner.js:20 STATUS_KO hold '사람 확인 필요' · orch-afterwork.js:34 JOB_RES hold · extension.js:600 · orch-batch.js:330, 494, 832, 834 · orch-longrun.js:196 · orch-selfcheck.js:1833, 1835, 1901 · orch-dict.js:113 은 이미 '확인 필요'",
+        "targets": [
+          "tools/VibeManager/job-runner.js",
+          "tools/VibeManager/orch-afterwork.js",
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-longrun.js",
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_afterwork_joblabel.js",
+          "tools/VibeManager/test/t_followups_failed.js",
+          "tools/VibeManager/test/t_orch_batch_retry.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "위 파일의 '사람 확인 필요' 문구를 '확인 필요'로 바꾸고, 문구를 대조하는 시험 3개(t_afterwork_joblabel.js:23, t_followups_failed.js:109, t_orch_batch_retry.js:57-60)의 기대값을 맞춤. job-runner.js, orch-batch.js 는 지금 다른 반영(20261213170901_SELF, 20261215000632_SELF)이 끝난 뒤 고침",
+        "verify": "grep -n \"사람 확인 필요\" 대상 파일: 지금 13곳 이상 → 기대 0곳. node tools/VibeManager/test/t_afterwork_joblabel.js, t_followups_failed.js, t_orch_batch_retry.js: 반영 전 미측정",
+        "rollback": "대상 파일 .bak_<날짜>_self<시각> 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213170838_SELF",
+  "earlyClosed": "2026-12-16T09:53:09+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382389500,
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

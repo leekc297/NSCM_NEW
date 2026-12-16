@@ -44,11 +44,11 @@ tools/VibeManager/quick.json,Q042,🎼 VMO - VimaestroOrchestra,quick 항목(Mod
 tools/VibeManager/quick.json,Q043,🗂️ VMW - VimaestroWork,quick 항목(Module),BASE,,N,"quick.json 2763줄, VM 명령 vibeManager.openJobs",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/quick.json,Q044,🧰 VMU - VimaestroUI,quick 항목(Module),BASE,,N,"quick.json 2770줄, VM 명령 vibeManager.openWorkbench",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/quick.json,Q045,🧭 VMA - VimaestroAgent,quick 항목(Module),BASE,,N,"quick.json 2777줄, VM 명령 vibeManager.openWorkbenchFree",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q046,📋 대조표,"quick 항목(대조표, 리포트)",BASE-TPL,,Y,"quick.json 2792줄, S1.recondash 대조표, AS-IS 화면 목록 기준",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q046,📋 대조표,"quick 항목(대조표, 리포트)",BASE,,Y,"quick.json 2792줄, S1.recondash 대조표, AS-IS 화면 목록 기준",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
 tools/VibeManager/quick.json,Q047,📈 E2E 리포트,"quick 항목(대조표, 리포트)",BASE,,N,"quick.json 2798줄, S7.html E2E 리포트",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/quick.json,Q048,🧾 대조표 검증 커버리지 (전 화면),"quick 항목(대조표, 리포트)",BASE-TPL,,Y,"quick.json 2805줄, Doc/verify/_trace_all.md 대조표 커버리지",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
 tools/VibeManager/quick.json,Q049,📊 Agent 게이트 집계,"quick 항목(대조표, 리포트)",BASE,,N,"quick.json 2812줄, VM 명령 vibeManager.gateReport",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q050,📜 이관 룰셋,quick 항목(이관 기준),BASE-TPL,,N,"quick.json 2827줄, VM 규칙 10_RULES_KEEP.md 열기, 문서 안 NSCM 값 섞임",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q050,📜 이관 룰셋,quick 항목(이관 기준),BASE,,N,"quick.json 2827줄, VM 규칙 10_RULES_KEEP.md 열기, 문서 안 NSCM 값 섞임",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
 tools/VibeManager/quick.json,Q051,📑 조회조건 기준 (SCP·SSP),quick 항목(이관 기준),PROJECT,,N,"quick.json 2833줄, 40_SEARCH_COND.md SCP·SSP 화면별 조회조건",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/quick.json,Q052,🔄 BE & FE Finish & Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2847줄, BE 8080·FE 5173 재기동 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
 tools/VibeManager/quick.json,Q053,🔁 BE & FE Start,quick 항목(Server(Start/Finish)),PACK,react18-nscm;springboot3,N,"quick.json 2862줄, BE 8080·FE 5173 기동 묶음",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
@@ -84,12 +84,12 @@ tools/VibeManager/quick.json,Q082,♻ 작업 종료 뒤 개선안 이어 진행 
 tools/VibeManager/quick.json,Q083,🔁 VMO 보완 뒤 재수행 (재수행 / 수행 없음),quick 항목(설정 항목),BASE,,N,"quick.json 3172줄, S8.vmoRerun 고르기",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/quick.json,Q084,🖥️ AS-IS 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화 / 캡처),quick 항목(설정 항목),PACK,csharp-winforms,Y,"quick.json 3179줄, S8.asisView AS-IS 런처 실측 화면 방식",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/quick.json,Q085,🌐 TO-BE 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화),quick 항목(설정 항목),BASE,,N,"quick.json 3186줄, S8.tobeView 브라우저 실측 화면 방식",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
-tools/VibeManager/quick.json,Q086,🔩 하네스 (harness.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3200줄, tools/Harness/harness.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q087,🗄️ AS-IS (asisfacts.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,Y,"quick.json 3207줄, tools/AsisFacts/asisfacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q088,🏗️ TO-BE (tobefacts.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3213줄, tools/TobeFacts/tobefacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q089,🎭 E2E (e2e.config.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3219줄, tools/E2E/e2e.config.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q086,🔩 하네스 (harness.json),"quick 항목(룰, Hook, 하네스)",BASE,,N,"quick.json 3200줄, tools/Harness/harness.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q087,🗄️ AS-IS (asisfacts.json),"quick 항목(룰, Hook, 하네스)",BASE,,Y,"quick.json 3207줄, tools/AsisFacts/asisfacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q088,🏗️ TO-BE (tobefacts.json),"quick 항목(룰, Hook, 하네스)",BASE,,N,"quick.json 3213줄, tools/TobeFacts/tobefacts.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q089,🎭 E2E (e2e.config.json),"quick 항목(룰, Hook, 하네스)",BASE,,N,"quick.json 3219줄, tools/E2E/e2e.config.json 설정 값",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
 tools/VibeManager/quick.json,Q090,👥 E2E 사용자 관리 (users.json),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,N,"quick.json 3225줄, tools/E2E/users.json 계정 명부",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
-tools/VibeManager/quick.json,Q091,🔌 DB 접속 (.env.asis),"quick 항목(룰, Hook, 하네스)",BASE-TPL,,Y,"quick.json 3233줄, .env.asis 접속 값 파일",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
+tools/VibeManager/quick.json,Q091,🔌 DB 접속 (.env.asis),"quick 항목(룰, Hook, 하네스)",BASE,,Y,"quick.json 3233줄, .env.asis 접속 값 파일",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,Y
 tools/VibeManager/quick.json,Q092,✎ 단계 정의 (steps.json),"quick 항목(룰, Hook, 하네스)",BASE,,N,"quick.json 3239줄, VM 명령 vibeManager.editSteps",항목 명령·대상 파일·안내 문구의 기술 낱말과 NSCM 값 확인,N
 tools/VibeManager/steps.json,S1,1. AS-IS 분석 (C# 파서 · 대조표),단계,BASE-TPL,csharp-winforms;mssql,Y,"steps.json 5줄, 작업 10개, 단계 틀 공통, 제목에 C# 파서","플랜 5.3 단계 틀 = CORE, 제목의 기술 낱말 확인",Y
 tools/VibeManager/steps.json,S1L,2. AS-IS 실측 (런처 구동),단계,BASE-TPL,csharp-winforms,Y,"steps.json 141줄, 작업 27개, 단계 틀 공통, 런처 구동은 팩 작업","플랜 5.3 단계 틀 = CORE, 제목의 기술 낱말 확인",Y

@@ -140,6 +140,9 @@ chk('없는 종류 = 예외', thrown);
   chk('inherit 에 뺌, 넣음 키', JSON.stringify(pn.inherit.exclude) === '["b.md#B2"]' && JSON.stringify(pn.inherit.include) === '["g.md#J1"]', JSON.stringify(pn.inherit));
   const bad = wm.inheritPreview(['oracle19c', 'none-pack'], 'conversion', { rows: rows.concat([R('z.md', 'S1', 'BASE', '', 'N')]), exclude: ['S1', 'XX'] });
   chk('겹치는 id, 없는 id, 없는 팩 = 오류 3건', !bad.ok && bad.errors.length === 3, JSON.stringify(bad.errors));
+  // 2026-12-16 개선안 20261214160027_SELF: tools/packs 팩 4개 = 팩 낱말 대응 있음, 오류 0
+  const p4 = wm.inheritPreview(['react19-vite-tailwind', 'express-mssql', 'powerbuilder', 'sp-first'], 'conversion', { rows, specRows });
+  chk('팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 오류 0', p4.ok && p4.errors.length === 0, JSON.stringify(p4.errors));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vm_inh_'));
   try {
     const pf = path.join(tmp, 'project.json'); fs.writeFileSync(pf, JSON.stringify({ id: 'X', packs: { tobeDb: 'oracle19c' } }));

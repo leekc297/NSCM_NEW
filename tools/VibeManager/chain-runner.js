@@ -31,7 +31,7 @@ function makeGate(limitFn, opt) {
   return { acquire: (onLimit) => new Promise(res => { waiters.push({ res, onLimit: typeof onLimit === 'function' ? onLimit : null }); pump(); }), pump, busy: () => active >= lim(), limit: lim, active: () => active, waiting: () => waiters.length };
 }
 let gateRoot = '';
-const claudeGate = makeGate(() => { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(gateRoot), 'utf8').replace(/^﻿/, '')); return (h.orch && h.orch.jobMaxClaude) || 2; } catch { return 2; } });
+const claudeGate = makeGate(() => { try { const h = require('./vibe-ctx').readHarnessOf(gateRoot); return (h.orch && h.orch.jobMaxClaude) || 2; } catch { return 2; } });
 
 // 2026-11-30 사용자: UI 설계서처럼 시험 없이 문서만 만드는 업무는 동시 10개. quick.json 항목의 maxClaude 가 있으면 공용 상한 대신 그 업무만 쓰는 대기열(gateKey = 업무 이름)
 //   2026-12-10 R320: o.readMax() 가 있으면 quick.json 값을 다시 읽어(2초 보관) 진행 중 작업에도 적용. 읽지 못하거나 0 이면 마지막 값

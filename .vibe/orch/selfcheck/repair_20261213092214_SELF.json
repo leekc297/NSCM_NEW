@@ -1,0 +1,46 @@
+{
+ "proposal": {
+  "id": "20261213092214_SELF",
+  "title": "doc-spec pack.json planned 에 이미 있는 생성기 4개가 추가 예정으로 남음",
+  "evidence": "tools/packs/spec/doc-spec/pack.json planned 의 spec_xlsx.py, spec_md.py, spec_build.py, spec_crosscheck.py 가 gen 폴더에 있음(2026-12-13 09:21 ls). selftest.js 출력 'INFO 생성기 4개 중 아직 없음 0개'. planned_note 는 '생성기는 뒤 개선안에서 추가'로 남음",
+  "targets": [
+   "tools/packs/spec/doc-spec/pack.json"
+  ],
+  "before_after": "planned 4개 → members 로 이동(저장소 루트 기준 경로, edit false), planned 빈 배열, planned_note 를 현재 상태로 고침",
+  "verify": "node tools/packs/spec/doc-spec/selftest.js: 지금 'T4 members | 3개', 'INFO 생성기 4개 중 아직 없음 0개' → 'T4 members | 7개 · 없음 0개', 'INFO 생성기 0개 중 아직 없음 0개', 결과 4/4 통과",
+  "sig": "doc spec pack.json planned 에 이미 있는 생성기 n개가 추가 예정으로 남음",
+  "check": "FU",
+  "selfKey": "FU|20261205174122_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "node tools/packs/spec/doc-spec/selftest.js 반영 전(05:58:37) → 반영 뒤(05:59:02) 같음: 'PASS T4 members | 3개 · 없음 0개', 'PASS T5 생성기 자기 시험 | 4개 중 통과 4개', '결과 5/5 통과'. 기대값 'T4 members 7개', 'INFO 생성기 0개', '결과 4/4'는 planned → members 이동을 전제로 한 값임. 이동이 selftest.js:56-72 T5(20261205171908_SELF, 2026-12-13 11:10 반영)와 충돌해 이동하지 않았으므로 기대와 다름"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/spec/doc-spec/pack.json"
+  ],
+  "verify_result": "2026-12-16 05:59:02 node -e JSON.parse → 'json ok'. node tools/packs/spec/doc-spec/selftest.js → 반영 전 '결과 5/5 통과'(T4 3개, T5 4개 중 통과 4개) → 반영 뒤 '결과 5/5 통과'(같음)",
+  "obsolete": null,
+  "note": "일부 충돌이라 남은 부분만 반영함. planned 4개를 members 로 옮기고 planned 를 비우는 부분은 하지 않음. 근거 = tools/packs/spec/doc-spec/selftest.js:56-72 T5 가 pack.planned 의 생성기마다 python --selftest 를 실행함(20261205171908_SELF, CHANGELOG.md:1951-1955, 2026-12-13 11:10 반영, 이 안 작성 09:22 이후). 옮기면 생성기 4개 자기 시험과 T5 판정이 빠짐. 반영한 것 = planned_note 1줄을 현재 상태(생성기 4개 있음, T5 가 목록을 씀)로 고침. 기대값이 이동 전제라 v1 은 fail 로 냄. 이 문장 변경을 되돌려도 selftest 결과는 같음"
+ },
+ "gate": null,
+ "history": [
+  "05:58:18 VMO 자동(게이트 통과 조건): 승인",
+  "05:58:21 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0558",
+  "05:58:24 VMO: 반영 시작",
+  "05:59:30 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 05:59:02 node -e JSON.parse → 'json ok'. node tools/packs/spec/doc-spec/selftest.js → 반영 전 '결과 5/5 통과'(T4 3개, T5 4개 중 통과 4개) → 반영 뒤 '결과 5/5 통과'(같음) · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213092214_SELF",
+ "heldFollowups": [],
+ "followups": [],
+ "openFixes": []
+}

@@ -1,0 +1,104 @@
+{
+ "id": "SCP0007",
+ "uiName": "BOD",
+ "menuPath": "SCP> Supply Master> BOD",
+ "captures": [
+  "captures/SCP0007.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0007/",
+  "Doc/asisfacts/screens/SCP0007/",
+  "Doc/gen/SCP0007/"
+ ],
+ "buttons": [
+  "bod:DELETE",
+  "bod:INSERT",
+  "bod:SAVE",
+  "bod:SEARCH",
+  "countryCity:SEARCH",
+  "routeCnt:SEARCH"
+ ],
+ "definition": "출하 Site(From Site)와 도착 Site(To Site) 사이의 물류 경로(BOD), Incoterms, 운송 Route, 적용 기간을 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "BOD",
+   "keyPoint": "Insert(F8) 는 Status 가 Completed 일 때만 됨. FROM 은 월요일, TO 는 일요일로 입력해야 저장됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.15,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    },
+    {
+     "no": 4,
+     "x": 0.575,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 기본값 ALL",
+      "From Site, To Site, Incoterms, SSP Incoterms, Trans Mode: 콤보에서 고름. 기본값 ALL",
+      "Status: Required, Completed 중 선택. 기본값 Completed",
+      "Active: ALL, Y, N 중 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): 새 행 추가. Status 가 Required 이면 \"Input Status가 Completed일때만 입력이 가능합니다.\" 메시지 표시",
+      "새 행 기본값: To Site VMI = N, Active = Y, Before = 0, Additional Lead Time = 0, TO = 2099-12-27. 조회 조건 Div 를 1개 골랐으면 Div 가 채워지고 잠김",
+      "Delete(F9): Insert 로 추가하고 저장하지 않은 행만 지움. 저장된 행은 지워지지 않음",
+      "Save(F7): 추가, 수정한 행을 저장함. 바뀐 행이 없으면 저장하지 않고 안내가 나타남",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "BOD 그리드",
+     "lines": [
+      "필수 입력: Div, From Site, To Site, Incoterms, SSP Incoterms, Priority, Route Id, FROM, TO, Active(제목 앞 빨간 점)",
+      "From Site, To Site 를 고르면 From City, To City, To Site VMI 가 채워지고 Route Count 가 다시 조회됨",
+      "To Site 가 PLANT 이면 Incoterms 가 채워짐. From Site 와 To Site 앞자리가 같으면 EXW, 다르면 DAP. To Site 가 PLANT 가 아니면 Incoterms 가 비워지고 SSP Incoterms 입력 불가",
+      "Customer, From City, To City, Route Count, L/T Type, Mon~Sun, Lead Time, Distribution Total Lead Time, BOD_ID, Route Valid: 입력 불가",
+      "Safety Stock: To Site VMI = Y 인 행만 입력 가능"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Route Id 와 저장 검증",
+     "lines": [
+      "Route Id 칸을 더블클릭하면 Distribution Route 팝업이 열림. From Country, From City, To Country, To City, Trans Mode 는 입력 불가로 표시만 됨",
+      "팝업에서 행을 더블클릭하거나 OK 를 누르면 Route Id, Trans Mode, Priority, Mon~Sun, Route Valid, Distribution Total Lead Time, L/T Type 이 채워지고 Active = Y 가 됨",
+      "Before, Additional Lead Time 이 비었거나 0 보다 작으면 \"{0} 이상의 값만 입력 가능합니다.\" 메시지 표시",
+      "Remarks 가 150 Byte 이상이면 \"입력할 수 있는 자리수를 초과하였습니다.\" 메시지 표시",
+      "FROM, TO 가 날짜 형식이 아니면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\", FROM 이 TO 보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지 표시",
+      "FROM 이 월요일이 아니거나 TO 가 일요일이 아니면 가까운 월요일, 일요일로 값이 바뀌고 \"{0} 기간을 다시 선택하여 주십시오.({1})\" 메시지 표시. 바뀐 값을 확인하고 다시 Save 함",
+      "From Site 와 To Site 가 같으면 \"From Site와 To Site는 동일할 수 없습니다.\" 메시지 표시",
+      "저장 중 키가 겹치면 \"저장시 중복 오류가 발생하였습니다.\" 메시지 표시"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "From Site → To Site 구간별로 Incoterms, Priority, Route Id, 적용 기간(FROM ~ TO)을 등록하는 SCP 기준정보 화면임",
+  "위쪽 조회 조건, 아래 BOD 그리드 1개, Route Id 를 고르는 Distribution Route 팝업으로 구성됨",
+  "Status Completed 로 조회 → Insert(F8) → Div, From Site, To Site 입력 → Route Id 더블클릭해 Route 선택 → FROM, TO, Active 입력 → Save(F7) 순서로 작업함",
+  "From Site, To Site 목록은 Intransit Inventory 화면의 Plant Site, Sales Site 콤보에도 쓰임"
+ ]
+}

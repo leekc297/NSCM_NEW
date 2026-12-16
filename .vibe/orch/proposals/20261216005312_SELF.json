@@ -1,0 +1,157 @@
+{
+  "id": "20261216005312_SELF",
+  "at": "2026-12-16T00:53:12+09:00",
+  "ms": 1797349992178,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/ssp_batch_vt/gen_run.py|클라우드에서실행하는배치시험파일n곳의spool이상대경로이고n행은치환변수",
+  "title": "사용자 지시 R596 같은 문제: tools/Analysis/ssp_batch_vt/gen_run.py:58 클라우드에서 실행하는 배치 시험 파일 3곳의 SPOOL 이 상대 경로이고, 155행은 치환 변수로 만든 파일 이름이라 SPOOL 이 열리는지 확인한 기록이 없음",
+  "evidence": "규칙 R596 \"사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함\" (원래 지시 2026-12-14 13:46 \"쿼리 실행 시 아래와 같이 오류 메세지 계속 발생 합니다. The filename, directory name, or volume label syntax is incorrect. SP2-0556: 파일 이름이 부적합합니다. TAG,DB_NAME,D_FROM,D_TO,SAVED_AT \"U\") · tools/Analysis/ssp_batch_vt/gen_run.py:58 'SPOOL SSP_VT_01_PREPARE.log\\n'  /  143행: f'SPOOL SSP_VT_{f[:-4]}.log\\n'  /  155행: SPOOL SSP_VT_EVIDENCE_%(K)s_%(E)s.html",
+  "targets": [
+    "tools/Analysis/ssp_batch_vt/gen_run.py"
+  ],
+  "before_after": "세 SPOOL 앞에 C:\\TRANFILE\\RECEIVE\\SSP_VT\\ 를 붙이고, 155행 파일 이름은 생성 뒤 sqlplus 로 SPOOL 1회 열어 SP2-0556 이 없는지 확인함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/ssp_batch_vt/gen_run.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:42:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:47:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0542"
+    },
+    {
+      "at": "2026-12-16T05:47:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 05:52:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T05:52:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 05:52:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216055207_SELF"
+    },
+    {
+      "at": "2026-12-16T05:52:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 05:48:22 생성 파일 SPOOL 13줄이 모두 상대 경로(SPOOL SSP_VT_01_PREPARE.log 등) → 반영 뒤 05:49:56 python gen_run.py 출력 '{1: 173, 2: 123, 3: 14, ...} 339 339', SPOOL 13줄이 'SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VT_...' 로 바뀜. python -m py_compile gen_run.py 반영 전후 COMPILE_OK. 생성된 RUN 파일 13개는 SP 원문 줄 번호 차이 112줄이 섞여 HEAD 내용 · 변경 19개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_perf_job.js, Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+      "log": ".vibe\\logs\\2026-12-16T05-47-37_20261216005312SELF_claude_orch.log",
+      "sec": 265,
+      "costUsd": 1.2033816,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/DbConn/_scratch/gen_ssp0200_err.py",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/repair_plan.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        ".gitattributes",
+        "Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+        "tools/Docs/_once/ssp0020_style_fix_20261216.py",
+        "tools/VibeManager/orch-cofix.js",
+        "tools/VibeManager/test/t_orch_cofix.js",
+        "tools/VibeManager/test/t_trim_done_fix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함 규칙을 tools/Analysis/ssp_batch_vt/gen_run.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R596|tools/Analysis/ssp_batch_vt/gen_run.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367327971,
+  "autoFp": "555dc4da04",
+  "applyStartMs": 1797367657228,
+  "aiEndMs": 1797367922536,
+  "verifyJudge": {
+    "at": "2026-12-16T05:52:05+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0542",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797367925773,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Analysis/ssp_batch_vt/gen_run.py"
+    ],
+    "verify_result": "반영 전 05:48:22 생성 파일 SPOOL 13줄이 모두 상대 경로(SPOOL SSP_VT_01_PREPARE.log 등) → 반영 뒤 05:49:56 python gen_run.py 출력 '{1: 173, 2: 123, 3: 14, ...} 339 339', SPOOL 13줄이 'SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VT_...' 로 바뀜. python -m py_compile gen_run.py 반영 전후 COMPILE_OK. 생성된 RUN 파일 13개는 SP 원문 줄 번호 차이 112줄이 섞여 HEAD 내용으로 되돌림(git status 0건). sqlplus /nolog SPOOL 열기 시험은 실행 권한 확인에 막혀 미실행. run_all.js 는 지시대로 VMO 게이트에 맡김.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 run_all.js 는 'VMO 게이트가 판정(지금 실행하지 않음)' 항목이고 같은 묶음 다른 안의 편집이 섞여 실행하지 않음. 대상이 웹뷰 파일이 아니라 t_webview_syntax 해당 없음. 대신 python -m py_compile 통과"
+      }
+    ],
+    "obsolete": null,
+    "note": "SPOOL 폴더는 before_after 의 C:\\TRANFILE\\RECEIVE\\SSP_VT\\ 대신 C:\\TRANFILE\\RECEIVE\\ 로 둠. 근거: 클라우드에 SSP_VT 폴더가 있는지 확인하지 못했고, 2026-12-14 회신에서 없는 폴더 SPOOL 이 SP2-0556 으로 실패했으며, HOST mkdir 을 쓰지 않는다는 기존 지시가 있음. 파일 이름이 이미 SSP_VT_ 로 시작해 다른 파일과 겹치지 않음. 155행 이름은 Python % 로 생성할 때 채워지는 고정 이름이며 SQL*Plus 치환 변수가 아님. sqlplus 열기 확인은 권한 확인에 막혀 미실행.",
+    "followups": [
+      {
+        "title": "SSP 배치 시험 클라우드 실행 파일(RUN 13개) 다시 생성",
+        "evidence": "05:49 python tools/Analysis/ssp_batch_vt/gen_run.py 실행 결과 SPOOL 13줄 말고도 P_BEGIN 원문 줄 번호, 길이 값 112줄이 HEAD 와 다름(예 CUTOFF-01 536, 29305 → 541, 29727). 이번 안 범위 밖이라 HEAD 로 되돌림",
+        "targets": [
+          "Doc/verify/_common/SSP_BATCH_VT/RUN"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "RUN/*.sql SPOOL 상대 경로, 예전 원문 줄 번호 → 절대 경로 C:\\TRANFILE\\RECEIVE\\, 현재 원문 줄 번호",
+        "verify": "python tools/Analysis/ssp_batch_vt/gen_run.py 뒤 grep '^SPOOL [^O]' RUN/*.sql 13줄 모두 C:\\TRANFILE\\RECEIVE\\ 로 시작. sqlplus /nolog 로 SPOOL C:\\TRANFILE\\RECEIVE\\SSP_VT_EVIDENCE_1_SKIP.html 을 열어 SP2-0556 없음 확인(반영 전 미측정)",
+        "rollback": "git 의 HEAD 판 RUN 파일로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261216005312_SELF",
+  "earlyClosed": "2026-12-16T05:52:05+09:00"
+}

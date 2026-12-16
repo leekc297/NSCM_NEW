@@ -1,0 +1,137 @@
+{
+  "id": "20261215231345_SELF",
+  "at": "2026-12-15T23:13:45+09:00",
+  "ms": 1797344025042,
+  "source": "self",
+  "status": "applied",
+  "sig": "에이전트 코드 조치 담당 사건도 자기 개선안 효력 시각부터 시한을 셈",
+  "title": "에이전트, 코드 조치 담당 사건도 자기 개선안 효력 시각부터 시한을 셈",
+  "evidence": "orch-worklist.js build 의 agent/code 분기(ownWait → propWait)는 applied 안에 '' 를 돌려줌. sinceMs 가 need-user 와 autoapply 계약 경로에만 들어가서 status open, acting 사건은 반영 직후에도 사건 마지막 기록 + 60분으로 넘김. 이번 안 대상(needUserContract 경로) 밖이라 고치지 않음",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_agent_dupof.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "before_after": "변경 전 = agent/code 분기 시한 = 사건 마지막 기록 + worklistDueMin. 변경 후 = 자기 안(inc.proposal)이 applied 이고 효력 시각이 있으면 max(마지막 기록, 효력 시각) + worklistDueMin",
+  "verify": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager --own 에 사례(status open, 자기 안 applied 효력 5분 전, 마지막 기록 300분 전 = 다시 넘김 0건) 추가. 반영 전 미측정",
+  "rollback": "orch-worklist.js, t_orch_worklist.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T14:15:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T14:15:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:13:57), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1415"
+    },
+    {
+      "at": "2026-12-16T14:16:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T14:17:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 7개 통과(3.7초), 문장 규칙 위반 0 · 4.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-12-16T14:17:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 14:16:59 기준. node --check orch-worklist.js, t_orch_worklist.js 통과. --own 반영 전 → 반영 뒤: I_EFF 다시 넘김 1건(overdue true, handed 1) → 0건(overdue false, dueMs = T + 55분), 기존 8건 PASS 유지. t_orch_worklist.js 전체 실행 = ALL PASS, '^FAIL', 'SOME FAIL' 0건. python tools/Docs/doc_style.py tools/VibeManager/ · 변경 13개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/CHANGELOG.md, Doc/_doc_inputs_logs/recap_20261216_p/SCP0041.png, Doc/_doc_inputs_logs/recap_20261216_p/SCP0041.ui.json, Doc/_doc_inputs_logs/recap_preset_20261216.json, tools/Docs/manual_capture.js",
+      "log": ".vibe\\logs\\2026-12-16T14-16-04_20261215231345SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.9268384000000001,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_worklist.js",
+        "tools/VibeManager/test/t_vmo_engine.js",
+        "tools/VibeManager/vmo-engine.js",
+        "Doc/_doc_inputs_logs/recap_20261216_p/SCP0041.png",
+        "Doc/_doc_inputs_logs/recap_20261216_p/SCP0041.ui.json",
+        "Doc/_doc_inputs_logs/recap_preset_20261216.json",
+        "tools/Docs/manual_capture.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261215011508_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "testsAdded": [
+    "tools/VibeManager/test/t_agent_all_incidents.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_agent_dupof.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797398133543,
+  "autoFp": "7f8ca4a527",
+  "applyStartMs": 1797398164538,
+  "aiEndMs": 1797398254434,
+  "verifyJudge": {
+    "at": "2026-12-16T14:17:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 10개 파일 통과, 시험 7개 통과(3.7초), 문장 규칙 위반 0 · 4.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1415",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797398262070,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager --own. 반영 전(사례 추가 전) 8건 PASS. 사례 I_EFF 추가 뒤 코드 고치기 전 = 'FAIL own: 자기 안 applied 효력 5분 전 ... overdue true, handed 1'(다시 넘김 1건). 코드 반영 뒤 = 'PASS own: 자기 안 applied 효력 5분 전 = 시한을 효력 시각부터 셈, 다시 넘기지 않음 {... dueMs 1797090420000, overdue false}', 'ALL PASS'(다시 넘김 0건)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_worklist.js"
+    ],
+    "verify_result": "2026-12-16 14:16:59 기준. node --check orch-worklist.js, t_orch_worklist.js 통과. --own 반영 전 → 반영 뒤: I_EFF 다시 넘김 1건(overdue true, handed 1) → 0건(overdue false, dueMs = T + 55분), 기존 8건 PASS 유지. t_orch_worklist.js 전체 실행 = ALL PASS, '^FAIL', 'SOME FAIL' 0건. python tools/Docs/doc_style.py tools/VibeManager/orch-worklist.js --quiet 반영 전 '문장 81 | 위반 0' → 반영 뒤 '문장 81 | 위반 0'. run_all.js 전체 시험은 지시대로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "agent/code 분기에 ownSinceMs(inc, imp)를 넣음. 자기 안(inc.proposal)이 applied 일 때 effectiveMsOf(없으면 appliedMs)를 sinceMs 로 씀. 기존 due 식 max(last, sinceMs) + dueMs 를 그대로 씀. 효력 시각이 없는 applied(I_DONE)는 종전대로 시한 뒤 넘김. targets 의 시험 파일 6개(t_agent_all_incidents, t_fs_retry, t_orch_agent_dupof, t_orch_hotreload, t_orch_plans, t_orch_propstate)는 이번 변경과 관계가 없어 고치지 않음. 앞선 반영 20261213140918_SELF 는 harness 값 읽기 변경이라 이번 before_after 와 겹치지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261215231345_SELF",
+  "earlyClosed": "2026-12-16T14:17:42+09:00"
+}

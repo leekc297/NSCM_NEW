@@ -3,7 +3,7 @@
   "at": "2026-12-14T22:06:26+09:00",
   "ms": 1797253586977,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "lnplan cacgbcbccbcjea_vision step b",
   "title": "진단 사다리의 재발을 '지금 유효한 개념이 전환을 끝낸 뒤 다시 참' 으로 세고, 개념 문서의 단계를 원장이 읽게 함(U3 판정 기준은 유지) · 단계 1",
   "evidence": "L4 단계 원장 20261212212940_VISION 단계 1/5 · 문서 .vibe/orch/vision/concept_20261212_L4_struct_usercheck_U3.md",
@@ -38,7 +38,61 @@
   "levelWhy": "L4 단계 원장 20261212212940_VISION 단계 1",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T12:40:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:40:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9947, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:35:38), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1240"
+    },
+    {
+      "at": "2026-12-16T12:40:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:42:06+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 21개(orch-ladder.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/orch-ladder.js.bak_prerestore_20261216_124205 / SKILL.md 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 .claude/skills/vmo-concept-review/SKILL.md.bak_prerestore_20261216_124205 / t_orch_plans.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_plans.js.bak_prerestore_20261216_124205) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T12:43:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:43:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9947, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:35:38), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1243"
+    },
+    {
+      "at": "2026-12-16T12:43:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:50:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9951, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-16T12:50:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 12:3x 반영 전 parseSteps 12-10 U3 문서 0개, 12-11 U3 문서 0개 → 반영 뒤 4개, 5개. node --check orch-ladder.js 통과. t_orch_plans.js ALL PASS(40). 12:44:59 doc_style.py orch-ladder.js --quiet '문장 168 | 위반 0' (0 → 0). 12:47:27 run_all.js 'ALL OK 파일 337/337 PASS 9951 FAIL 0 ... 동시실패 단독통과 1 147.8s'(t_orch_ba · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T12-43-45_claude_orch.log",
+      "sec": 237,
+      "costUsd": 0.7644745999999999,
+      "files": [
+        ".claude/skills/vmo-concept-review/SKILL.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_plans.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "L4plan",
   "selfKey": "L4plan|20261212212940_VISION|1",
@@ -65,5 +119,57 @@
     "tools/VibeManager/test/t_orch_worklist.js"
   ],
   "plan": "20261212212940_VISION",
-  "planStep": 1
+  "planStep": 1,
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797392593541,
+  "autoFp": "5302739af7",
+  "applyStartMs": 1797392625431,
+  "interrupted": true,
+  "aiEndMs": 1797392862577,
+  "verifyJudge": {
+    "at": "2026-12-16T12:47:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9951, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self1243",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797393019492,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e parseSteps(concept_20261210/11_L4_struct_usercheck_U3.md) 반영 전 0, 0 → 반영 뒤 4, 5. node tools/VibeManager/test/t_orch_plans.js tools/VibeManager rc=0, PASS 40, 'PASS 한 줄 단계 형식: 12-10 U3 문서 4개, 12-11 U3 문서 5개(종전 0개, 0개) [4,5]', \"PASS 단계를 못 읽은 L4 안 = null 반환, 이력 '단계 줄 없음, 한 번에 반영' 1건(두 번 불러도 1건)\", ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      ".claude/skills/vmo-concept-review/SKILL.md",
+      "tools/VibeManager/test/t_orch_plans.js"
+    ],
+    "verify_result": "2026-12-16 12:3x 반영 전 parseSteps 12-10 U3 문서 0개, 12-11 U3 문서 0개 → 반영 뒤 4개, 5개. node --check orch-ladder.js 통과. t_orch_plans.js ALL PASS(40). 12:44:59 doc_style.py orch-ladder.js --quiet '문장 168 | 위반 0' (0 → 0). 12:47:27 run_all.js 'ALL OK 파일 337/337 PASS 9951 FAIL 0 ... 동시실패 단독통과 1 147.8s'(t_orch_batch_yield.js 는 동시 실행에서 실패하고 혼자 다시 돌려 통과, 이번 변경과 상관없는 파일)",
+    "obsolete": null,
+    "note": "targets 중 test 파일 18개는 이번 변경과 상관없어 고치지 않음. 한 줄 형식은 '- 단계 N:' 줄이 하나도 없을 때만 읽음. U3 판정 기준은 그대로임.",
+    "followups": []
+  },
+  "snap": "prop_20261214220626_SELF"
 }

@@ -96,16 +96,16 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **useTabComboQueries** | `@shared/hooks` | 252 |  |  |
-| **useTabProcQuery** | `@shared/hooks` | 231 |  | filters 는 매 렌더 새로 만들지 말 것 — 아래 useLayoutEffect 는 filters 참조가 바뀌면 값이 같아도 "사용자가 재조회했다"로 판정해 캐시를 비운다. store selector / useState 값 / useMemo / 모 |
-| **useTabBtnPermissions** | `@shared/hooks` | 124 |  |  |
+| **useTabComboQueries** | `@shared/hooks` | 269 |  |  |
+| **useTabProcQuery** | `@shared/hooks` | 250 |  | filters 는 매 렌더 새로 만들지 말 것 — 아래 useLayoutEffect 는 filters 참조가 바뀌면 값이 같아도 "사용자가 재조회했다"로 판정해 캐시를 비운다. store selector / useState 값 / useMemo / 모 |
+| **useTabBtnPermissions** | `@shared/hooks` | 137 |  |  |
 | **useTabid** | `@shared/stores` | 77 |  |  |
-| **useSaveWithValidation** | `@shared/hooks` | 71 |  |  |
+| **useSaveWithValidation** | `@shared/hooks` | 75 |  |  |
 | **useTabLookupQueries** | `@shared/hooks` | 58 |  |  |
 | **useProcMutation** | `@shared/hooks` | 34 |  |  |
 | **useTabComboQueryResults** | `@shared/hooks` | 10 |  | `useTabComboQueries` 와 같은 쿼리를 구독하되 `data` 뿐 아니라 `isPending`/`isError` 도 함께 돌려준다. 콤보 데이터가 아직 안 온 것(로딩 중)과 조회했지만 실패한 것을 구분해야 하는 호출부용 (예: DataG |
+| **useInvalidateCombos** | `@shared/hooks` | 6 |  | 콤보 캐시 무효화 — 콤보의 원천 마스터를 저장한 화면이 저장 성공 직후 호출한다. 콤보는 staleTime 0 이지만 그건 "화면을 새로 열 때 다시 받는다"는 뜻이다. MDI 는 keep-alive 라 저장한 그 화면은 리마운트되지 않으므로, 방금 |
 | **useTitleAreaLanguage** | `@shared/hooks` | 6 |  | 디자인 시스템 TitleArea(SubTitleArea) 의 `language` 값 — 건수 표기 「총 N건」 / 「Total N rows」 를 고른다. 디자인 시스템은 `language` 기본값이 'ko' 이고 'ko' 가 아니면 모두 영어(Tota |
-| **useInvalidateCombos** | `@shared/hooks` | 5 |  | 콤보 캐시 무효화 — 콤보의 원천 마스터를 저장한 화면이 저장 성공 직후 호출한다. 콤보는 staleTime 0 이지만 그건 "화면을 새로 열 때 다시 받는다"는 뜻이다. MDI 는 keep-alive 라 저장한 그 화면은 리마운트되지 않으므로, 방금 |
 | **useTabLookupQuery** | `@shared/hooks` | 1 |  | @deprecated useTabLookupQueries 사용하세요 |
 | **useClearAppData** | `@shared/hooks` | 0 |  |  |
 | **useDataGridUtils** | `@shared/components` | 0 |  |  |
@@ -220,16 +220,16 @@ props/params:
 - `src?: string — 요청 출처 표식. URL 쿼리(`admin/combo?src=grid`)와 쿼리 키에만 붙고 본문에는 안 실린다 — 본문 키는 BE makeComboQuery 가 등록 SQL 의`
 - `sheetName?: string — 그리드 시트명 — 지정 시 각 콤보 파라미터에 sheetName 으로 기본 주입해`
 
-### useTitleAreaLanguage  <sub>packages/shared/src/hooks/useTitleAreaLanguage.ts:11</sub>
-
-```ts
-(): "ko" | "en"
-```
-
 ### useInvalidateCombos  <sub>packages/shared/src/hooks/useCustomQueryClient.ts:312</sub>
 
 ```ts
 (): any
+```
+
+### useTitleAreaLanguage  <sub>packages/shared/src/hooks/useTitleAreaLanguage.ts:11</sub>
+
+```ts
+(): "ko" | "en"
 ```
 
 ### useTabLookupQuery  <sub>packages/shared/src/hooks/useCustomQueryClient.ts:407</sub>

@@ -3,7 +3,7 @@
   "at": "2026-12-15T02:34:14+09:00",
   "ms": 1797269654391,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "restore backup copyfile retry absent unlink 사본 실패 orch undo",
   "title": "반영 전 사본, 되돌리기의 파일 복사를 일시 잠김 때 다시 시도하고, 사본을 뜨지 못한 파일을 '없던 파일'로 적어 되돌릴 때 지우는 결함을 고침",
   "evidence": "(1) .vibe/orch/vm_errors.jsonl 2026-12-14T13:32:23 orch-improve.restore '20261204034729_SELF workbench.js 복원 실패: UNKNOWN: unknown error, copyfile'. events.jsonl 같은 시각 apply.cut status pending, 13:33:24 에 같은 안을 다시 시작함. 끊긴 반영의 편집이 workbench.js 에 남았을 수 있는 상태로 다음 시도의 반영 전 사본을 뜸(남은 편집 내용은 미확인). (2) tools/VibeManager/orch-undo.js:271 restoreFile 의 fs.copyFileSync, :269 덮기 전 보관 fs.writeFileSync, :248 writeText 의 쓰기, 이름 바꾸기, 복사가 다시 시도 없이 1번만 실행됨. 같은 UNKNOWN 복사 실패는 replayTake 에 3건(12-09 18:10, 12-09 22:44, 12-10 05:35)이 있었고 orch-replay.js:17~28 에만 다시 시도가 들어감. (3) tools/VibeManager/orch-improve.js:603 backupTargets 는 fs.copyFileSync 가 어떤 오류로 실패해도 catch 에서 absent.push(rel) 로 적음. :890 restoreTargets 는 absent 파일이 있으면 fs.unlinkSync 로 지움. 있던 파일의 사본 복사가 UNKNOWN, EBUSY 로 실패하고 그 반영을 되돌리면 원본이 지워지는 경로임. 폴더 대상(:622 backupDir)은 같은 실패를 skipped 로 적어 이 문제가 없음. 이 경로로 지워진 실제 사례는 찾지 못함(snap/*/before.json 의 absent 에서 주요 VM 모듈, 시험 이름 검색 0건). 열린 개선안 목록에 같은 안 없음",
@@ -97,7 +97,84 @@
   "levelWhy": "복원 실패 사건 1건(2026-12-14 13:32:23)과 같은 경로의 소스 결함 1곳. 같은 원인의 고침 뒤 재발은 확인하지 않아 L3 로 올리지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:09:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:11:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0609"
+    },
+    {
+      "at": "2026-12-16T06:11:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:25:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 83개 파일 통과, 시험 77개 통과(86초), 문장 규칙 위반 0 · 509.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 fs-retry.js, orch-improve.js, orch-undo.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T06:25:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-12-16 06:15~06:16. node --check fs-retry.js, orch-undo.js, orch-improve.js와 시험 3개 파일 구문 통과. t_fs_retry.js ALL PASS → ALL PASS(새 확인 2건 PASS). t_orch_undo.js ALL PASS → ALL PASS(새 확인 2건 PASS). t_orch_backup_gen.js ALL PASS → ALL PASS(새 확인 2건 PASS). 처음 실행에서 시험 2개가 ENOENT로 실패함. 원인은 시험 끝의 임시 폴더 삭제(r · 변경 36개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-11-34_20261215023414SELF_claude_orch.log",
+      "sec": 328,
+      "costUsd": 1.2212530000000001,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/E2E/gen-e2e.js",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/asis_fp.py",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/g2_asis.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/port_review.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/Harness/verify/scenario_env.py",
+        "tools/Harness/verify/sp_dml_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/fs-retry.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-undo.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json",
+        "tools/packs/domain/scm/pack.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-16T07:16:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T07:15:53+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -184,7 +261,84 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797270857458,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368993720,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797369094819,
+  "aiEndMs": 1797369423027,
+  "verifyJudge": {
+    "at": "2026-12-16T06:17:07+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 83개 파일 통과, 시험 77개 통과(86초), 문장 규칙 위반 0 · 509.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0609",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "fs-retry.js",
+    "orch-improve.js",
+    "orch-undo.js"
+  ],
+  "appliedMs": 1797369937425,
+  "synced": [
+    "fs-retry.js",
+    "orch-improve.js",
+    "orch-undo.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 'fs\\.(copyFileSync|writeFileSync)\\(' orch-undo.js: 반영 전 copyFileSync 2곳(:250 writeText, :273 복원), writeFileSync 2곳(:250, :271) → 반영 뒤 0곳(No matches found). node test/t_orch_undo.js tools/VibeManager: 반영 전 ALL PASS(새 확인 없음) → 반영 뒤 ALL PASS, 새 확인 2건 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_orch_undo.js 'PASS 복원 복사 UNKNOWN 2번 뒤 성공 = whole, 반영 전 내용 whole 시도 3'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "t_orch_undo.js 'PASS 복원 복사 계속 실패 = fail, 덮기 전 파일 남음 {how:fail, why:복원 실패: EBUSY, keep:cp2.js.bak_prerestore_20261216_061612}'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "node test/t_orch_backup_gen.js tools/VibeManager: 반영 전 ALL PASS(새 확인 없음) → 반영 뒤 'PASS 있는 파일 복사 계속 EBUSY = absent 에 없고 skipped, skipWhy 에 있음', ALL PASS"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "t_orch_backup_gen.js 'PASS 없는 파일 = 종전대로 absent'. node test/t_fs_retry.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 'PASS copyFileSyncRetry: UNKNOWN 2번 뒤 성공 시도 3', 'PASS copyFileSyncRetry: ENOENT = 1번에 던짐 시도 1', 'PASS orch-*.js 직접 쓰기 수가 파일별 상한 안 파일 44개'(orch-undo.js 상한 2 → 0), ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/fs-retry.js",
+      "tools/VibeManager/orch-undo.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_fs_retry.js",
+      "tools/VibeManager/test/t_orch_undo.js",
+      "tools/VibeManager/test/t_orch_backup_gen.js"
+    ],
+    "verify_result": "2026-12-16 06:15~06:16. node --check fs-retry.js, orch-undo.js, orch-improve.js와 시험 3개 파일 구문 통과. t_fs_retry.js ALL PASS → ALL PASS(새 확인 2건 PASS). t_orch_undo.js ALL PASS → ALL PASS(새 확인 2건 PASS). t_orch_backup_gen.js ALL PASS → ALL PASS(새 확인 2건 PASS). 처음 실행에서 시험 2개가 ENOENT로 실패함. 원인은 시험 끝의 임시 폴더 삭제(rmSync) 줄 뒤에 새 확인을 넣은 것이고, 삭제 줄을 파일 끝으로 옮긴 뒤 통과함. orch-undo.js 직접 복사, 쓰기 호출 4곳 → 0곳. python tools/Docs/doc_style.py ... --quiet: fs-retry.js 위반 0, orch-undo.js 위반 0, orch-improve.js 위반 0(반영 전 0, 0, 0과 같음). 전체 시험 run_all.js는 묶음 지시대로 미실행이고 VMO 게이트가 실행함",
+    "obsolete": null,
+    "note": "반영 전 확인: 앞선 반영 5건(20261213000000_SELF, 20261215023415_SELF, 20261212192216_VISION, 20261212144520_INC, 20261214225437_SELF)이 바꾼 orch-improve.js :603 backupTargets, :623 backupDir, :1385 selfBackup과 orch-undo.js :250, :271, :273은 다시 시도 없는 fs.copyFileSync, fs.writeFileSync 그대로였음. 이 안의 변경은 들어가 있지 않았음. orch-improve.js 편집 직전에 해당 줄을 다시 읽고 3곳만 고침. backupTargets 크기 확인 줄(:602)은 그대로 둠. 이후 stat이 ENOENT, ENOTDIR로 실패하면 absent, 그 밖의 stat 실패와 복사 실패는 skipped와 skipWhy '<파일>(사본 실패 <코드>)'에 적음. orch-undo.js writeText는 writeFileAtomic을 씀. 임시 파일 이름이 .tmp_undo에서 <file>.<pid>.t로 바뀜. 반환 값과 사유 글은 그대로임. 편집용 임시 스크립트 2개를 %TEMP%/vmo_edit_20261215023414.py, %TEMP%/vmo_edit2_20261215023414.py로 남김. followups 없음"
+  },
+  "snap": "prop_20261215023414_SELF",
+  "earlyClosed": "2026-12-16T06:25:37+09:00",
+  "effectiveMs": 1797372953856,
+  "effectiveAt": "2026-12-16T07:15:53+09:00"
 }

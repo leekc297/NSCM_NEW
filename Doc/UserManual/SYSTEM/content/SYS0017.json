@@ -78,7 +78,7 @@
       "탭 이름 옆 괄호 숫자는 건수(캡처 1건)",
       "Message Setup: Category, Language, Mail Title, Mail Content. Category 는 위 그리드에서 고른 값으로 입력 불가",
       "Language: 공통 코드 MailLanguage 값(예: Korean). Mail Title, Mail Content: 필수",
-      "Mail Content 칸을 열면 \"Mail Content *\" 입력 창이 뜸. 4000 byte 를 넘으면 메시지가 뜸",
+      "Mail Content 칸을 열면 \"Mail Content *\" 입력 창이 나타남. 4000 byte 를 넘으면 메시지 표시",
       "Mail Setup: Department, User ID(Name) 로 사용자를 찾아 수신자로 추가, 제거함. 지정한 수신자는 Department 로 걸러 볼 수 있음"
      ]
     }

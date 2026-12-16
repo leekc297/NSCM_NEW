@@ -26,6 +26,13 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
 _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
 def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
+def _harness_cfg():  # 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = ROOT 기준 절대 경로(vibe_ctx abs_harness_paths)
+    h = json.load(open(_harness_path(), encoding='utf-8-sig'))
+    try:
+        from vibe_ctx import abs_harness_paths
+        return abs_harness_paths(h, ROOT)
+    except ImportError:
+        return h
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, P('tools', 'DbConn'))
 # 기대값 원천과 프로젝트 종류 단계 분기(개선안 20261205161950_SELF, 플랜 3.8.2 단계 차이 표, 3.8절 580줄 원천 없는 행 수)
@@ -880,7 +887,7 @@ def _asis_toggle_prefixes(asis_id):
     """2026-11-18: AS-IS 원문에서 '...Columns[..].Visible = chkX.Checked' 바로 앞 3줄 안의 IndexOf("P_") 접두 → {접두: (chkX, '파일:행')}"""
     out = {}
     try:
-        root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+        root = _harness_cfg().get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         root = P('GSCM')
     for f in read_csv(XP('screens', asis_id, 'files.csv')):
@@ -905,7 +912,7 @@ def _asis_toggle_prefixes(asis_id):
 def _asis_empty_handler(asis_id, name):
     """2026-11-18: AS-IS 화면 원문(Doc/asisfacts/screens/<ID>/files.csv · harness asisSrcRoot)에서 메서드 본문이 주석·빈 줄뿐이면 '파일:행' · 아니면 ''"""
     try:
-        root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+        root = _harness_cfg().get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         root = P('GSCM')
     for f in read_csv(XP('screens', asis_id, 'files.csv')):
@@ -1280,7 +1287,7 @@ def main():
         elif r['source'] == 'COLUMN' and calls_n == 0: why = '그리드 컬럼 검사인데 서버 호출 0건(조회 전)'
         if not why: continue
         r['note'] = ((r.get('note') or '') + f" | 원판정:FAIL(P1 게이트)")[:600]
-        r['result'] = 'ERROR'; r['evidence'] = (f"[측정 전제 미충족] {why} — 화면 결함이 아니라 측정 실패로 분류(P1 게이트) · 원 실측: {ev[:600]}")[:1500]
+        r['result'] = 'ERROR'; r['evidence'] = (f"[측정 전제 미충족] {why} — 측정 실패로 분류(P1 게이트) · 원 실측: {ev[:600]}")[:1500]
         stat['PRECOND_ERROR'] += 1
 
     # T559(2026-11-25 SCP0005 H11 1행): 저장 중 로딩 0회 FAIL 은 AS-IS 저장 경로에 진행 창이 있을 때만 차이다.
@@ -2576,7 +2583,7 @@ def main():
                 sys.path.insert(0, _dd)
         import doc_archive
         try:
-            _hp = json.load(open(_harness_path(), encoding='utf-8-sig')).get('paths') or {}
+            _hp = _harness_cfg().get('paths') or {}
         except (OSError, ValueError):
             _hp = {}
         _hp = _hp if isinstance(_hp, dict) else {}
@@ -2879,7 +2886,7 @@ def main():
             if not m0:
                 return ''
             try:
-                _rt = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+                _rt = _harness_cfg().get('asisSrcRoot') or P('GSCM')
             except (OSError, ValueError):
                 _rt = P('GSCM')
             for f_ in read_csv(XP('screens', asis_id, 'files.csv')):
@@ -3228,7 +3235,7 @@ def main():
         #   AI 검토는 검사기 결함 후보(unverified_resolve ai_review_rows → 🧪 보완)로만 쓰이고, 고친 검사기가 그 행을 다시 재야 판정이 바뀐다.
         #   되돌리기 = harness.json llmJudgeApply true 또는 환경변수 LLM_JUDGE_APPLY=1
         try:
-            _ja = json.load(open(_harness_path(), encoding='utf-8-sig')).get('llmJudgeApply', False)
+            _ja = _harness_cfg().get('llmJudgeApply', False)
         except (OSError, ValueError):
             _ja = False
         _ja = {'1': True, '0': False}.get(os.environ.get('LLM_JUDGE_APPLY', ''), bool(_ja))
@@ -3331,7 +3338,7 @@ def main():
         _ap = [(x['object_name'], x['param_name']) for x in read_csv(XP('db', 'db_params.csv')) if x['object_name'] in [a for a in _asps if a] and x['type'].strip() == 'P' and x['is_output'] == '0']
         _user_t = [c for _, c in _tp if _nz(c) not in _SES]; _user_a = [c for _, c in _ap if _nz(c) not in _SES]
         if _sprocs and all(_asps) and _tp and _ap and not _user_t and not _user_a:
-            _why = (f"조회 프로시저에 사용자 입력 인자 없음 — TO-BE {', '.join(_sprocs)}({', '.join(c for _, c in _tp)}) · AS-IS {', '.join(a for a in _asps)}({', '.join(c for _, c in _ap)}) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님)")
+            _why = (f"조회 프로시저에 사용자 입력 인자 없음 — TO-BE {', '.join(_sprocs)}({', '.join(c for _, c in _tp)}) · AS-IS {', '.join(a for a in _asps)}({', '.join(c for _, c in _ap)}) · 조회영역 칸은 입력 영역이라 검사 대상 아님")
             for r in rows:
                 if r['result'] not in ('FAIL', 'ERROR', '판정필요', 'NOT_RUN'): continue
                 if (r['rule_id'] in ('G1', 'G2', 'G8') and r['source'] in ('SEARCH', 'RULE_SCREEN')) or (r['rule_id'] == 'A4' and '단일 재조회' in (r.get('evidence') or '')) or (r['source'] == 'RULE_SCREEN' and re.search(r'EG\d+ (Div 선택|CR-070 공통버튼 Div)|Division 컬럼 \S+/', r.get('target') or '')):   # Div 를 하나씩 골라 조회 결과·Measure 후보를 보는 검사(EG022·EG271)도 같은 이유로 대상 아님

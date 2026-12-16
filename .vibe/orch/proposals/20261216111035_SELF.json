@@ -1,0 +1,30 @@
+{
+  "id": "20261216111035_SELF",
+  "at": "2026-12-16T11:10:35+09:00",
+  "ms": 1797387035284,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_local_wsl.py split_list 대상 줄 n줄과 비고 n줄 차이 확인",
+  "title": "make_local_wsl.py split_list 대상 줄 7줄과 비고 8줄 차이 확인",
+  "evidence": "move_list 비고 'NSCM 값 8줄', p9fix.py 낱말 검색으로 잡은 줄 7줄",
+  "targets": [
+    "Doc/vm_multi_project/p9/split_list.csv"
+  ],
+  "before_after": "빠진 1줄을 찾아 split_list 에 대상 줄 1행 추가",
+  "verify": "split_list 의 tools/AsisLocal/make_local_wsl.py 행 수. 지금 7, 이 안의 변경만으로 8",
+  "rollback": "split_list.csv 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213192200_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797388242221,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

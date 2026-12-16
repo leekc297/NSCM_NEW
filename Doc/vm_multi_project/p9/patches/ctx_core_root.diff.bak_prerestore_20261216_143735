@@ -1,0 +1,254 @@
+diff --git a/tools/VibeManager/vibe-ctx.js b/tools/VibeManager/vibe-ctx.js
+index e822d1d..afb26a8 100644
+--- a/tools/VibeManager/vibe-ctx.js
++++ b/tools/VibeManager/vibe-ctx.js
+@@ -272,6 +272,8 @@ function resolve(o) {
+   }
+   let screenIdRe = null; if (pj.screenId) { try { screenIdRe = new RegExp(pj.screenId); } catch (e) { pick.warnings.push(`project.json screenId 정규식 오류: ${e.message}`); } }
+   out.project = {
++    // core 가 객체({ version, root })일 때만 넘김(개선안 20261209103402_SELF). NSCM core '>=3.0' 문자열 = 키 수 종전 그대로
++    ...(isObj(pj.core) ? { core: pj.core } : {}),
+     id: pj.id || 'NSCM', name: pj.name || '', kind: pj.kind || 'conversion', layout, packs: pj.packs || {}, paths: pjPaths,
+     screenId: pj.screenId || '', screenIdRe, git: pj.git || {}, inherit: pj.inherit || {}, skills: pj.skills || {}, screens: isObj(pj.screens) ? pj.screens : {},
+     source: pick.source, file: pick.projectFile, warnings: pick.warnings
+@@ -317,9 +319,19 @@ function listDir(dir, prefix, opt, layer) {
+  * @param opt { includeBak=false, hash=false, recursive=false }
+  * @returns { layers: [{ name, root }], items: { key: { label, dirs, files, subdirs } } }
+  */
++//   계층(개선안 20261209103402_SELF) = CORE → PACK → PROJECT. 같은 이름이면 뒤 계층이 이김.
++//   CORE 위치 출처가 legacy(legacy-in-repo 이고 VIBE_CORE, core.root 없음)면 종전대로 PROJECT 1계층. opt.env = 환경변수(없으면 process.env)
+ function assetLists(ctx, opt) {
+   opt = Object.assign({ includeBak: false, hash: false, recursive: false }, opt || {});
+-  const root = ctx.root; const layers = [{ name: (ctx.project && ctx.project.id) || 'NSCM', root }];
++  const root = ctx.root; const proj = { name: (ctx.project && ctx.project.id) || 'NSCM', root };
++  const core = coreRootOf(root, ctx.project, opt.env);
++  const layers = [];
++  if (core.source !== 'legacy') {
++    proj.kind = 'PROJECT';
++    if (!sameDir(core.root, root)) layers.push({ name: 'CORE', root: core.root, kind: 'CORE' });
++    for (const p of packList(ctx, { env: opt.env })) if (!p.missing && !p.error) layers.push({ name: `PACK:${p.dir}/${p.name}`, root: path.dirname(p.file), kind: 'PACK' });
++  }
++  layers.push(proj);
+   const items = {};
+   for (const a of ASSET_DIRS) {
+     const merged = new Map(); const subMap = new Map(); const dirs = [];
+@@ -340,8 +352,11 @@ function assetLists(ctx, opt) {
+ //   project.json packs 의 축마다 <도구 폴더>/packs/<축 이름 kebab>/<팩 이름>/pack.json 을 읽음. 도구 폴더 = legacy-in-repo 면 <root>/tools, 그 밖 = paths.tools
+ //   Python tools/Harness/vibe_ctx.py pack_list 와 같은 키·값(오류 문구 고정)
+ const axisDir = a => String(a).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+-function packsDirOf(ctx) {
++//   CORE 위치를 VIBE_CORE 나 project.json core.root 로 지정하면 <CORE>/packs(P9 이동 목록 tools/packs → packs). 지정 없으면 종전 계산
++function packsDirOf(ctx, env) {
+   const root = (ctx && ctx.root) || ''; const pj = (ctx && ctx.project) || {};
++  const core = coreRootOf(root, pj, env);
++  if (core.explicit) return path.join(core.root, 'packs');
+   if (isLegacy(pj)) return path.join(root, 'tools', 'packs');
+   const t = pjPathsOf(pj).tools || 'tools';
+   return path.join(path.isAbsolute(t) ? t : path.join(root, t), 'packs');
+@@ -355,7 +370,7 @@ const strList = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') :
+  */
+ function packList(ctx, opt) {
+   opt = opt || {};
+-  const base = opt.packsDir || packsDirOf(ctx);
++  const base = opt.packsDir || packsDirOf(ctx, opt.env);
+   const packs = ctx && ctx.project && isObj(ctx.project.packs) ? ctx.project.packs : {};
+   const out = [];
+   for (const axis of Object.keys(packs)) {
+@@ -459,8 +474,29 @@ const isLegacy = pj => (pj.layout || LEGACY_LAYOUT) === LEGACY_LAYOUT;
+ /** 프로젝트 루트. NSCM = 저장소 루트와 같은 글자 */
+ function projectRoot(env, cwd, registryHome) { return litePick(env, cwd, registryHome).root; }
+ /** 도구 폴더. legacy-in-repo = <root>/tools, 그 밖 = project.json paths.tools */
++// ── CORE 위치(개선안 20261209103402_SELF, 설계 Doc/vm_multi_project/p9/core_root_design.md) ──
++//   순서 = 환경변수 VIBE_CORE → project.json core.root(core 가 객체일 때, 상대 경로면 프로젝트 루트 기준)
++//        → legacy-in-repo 면 프로젝트 루트(종전 값) → 기본 C:\Projects\VibeCore
++//   explicit = VIBE_CORE 나 core.root 로 지정함. 지정했을 때만 toolsRoot, packsDirOf 값이 CORE 쪽으로 바뀜
++//   Python tools/Harness/vibe_ctx.py core_root_of 와 같은 키·값
++const CORE_DEFAULT_ROOT = 'C:\\Projects\\VibeCore';
++function coreRootOf(root, pj, env) {
++  env = env == null ? process.env : env; pj = isObj(pj) ? pj : {};
++  const ab = v => (path.isAbsolute(v) ? path.normalize(v) : path.join(root || '', v));
++  const e = typeof env.VIBE_CORE === 'string' ? env.VIBE_CORE.trim() : '';
++  if (e) return { root: ab(e), source: 'env:VIBE_CORE', explicit: true };
++  const c = isObj(pj.core) && typeof pj.core.root === 'string' ? pj.core.root.trim() : '';
++  if (c) return { root: ab(c), source: 'project:core.root', explicit: true };
++  if (isLegacy(pj)) return { root: root || '', source: 'legacy', explicit: false };
++  return { root: CORE_DEFAULT_ROOT, source: 'default', explicit: false };
++}
++/** CORE 폴더. NSCM(legacy-in-repo, 지정 없음) = 프로젝트 루트 */
++function coreRoot(env, cwd, registryHome) { const p = litePick(env, cwd, registryHome); return coreRootOf(p.root, p.project, env).root; }
++/** 도구 폴더. CORE 지정 = <CORE>/tools. 지정 없음 = 종전(legacy-in-repo = <root>/tools, 그 밖 = project.json paths.tools) */
+ function toolsRoot(env, cwd, registryHome) {
+   const p = litePick(env, cwd, registryHome);
++  const core = coreRootOf(p.root, p.project, env);
++  if (core.explicit) return path.join(core.root, 'tools');
+   const rel = isLegacy(p.project) ? 'tools' : (pjPathsOf(p.project).tools || 'tools');
+   return path.isAbsolute(rel) ? rel : path.join(p.root, rel);
+ }
+@@ -533,5 +569,5 @@ function screenIdRule(env, cwd, registryHome) {
+ }
+ 
+ module.exports = { resolve, pickRoot, assetLists, loadProject, findUp, legacyRoot, normDrive, docPathsLocal, registryFile, PROJECT_FILE, LEGACY_LAYOUT, ASSET_DIRS,
+-  projectRoot, toolsRoot, harnessFile, harnessFileOf, readHarnessOf, loadHarness, mergeHarness, HARNESS_DEFAULT_FILE, HARNESS_PATH_KEYS, absHarnessPaths, screenIdRule, liteReset, packList, packsDirOf, skillsFor, STAGE_SKILLS, STAGE_AXES, PROJECT_SETTINGS, settingClass,
++  projectRoot, toolsRoot, coreRoot, coreRootOf, CORE_DEFAULT_ROOT, harnessFile, harnessFileOf, readHarnessOf, loadHarness, mergeHarness, HARNESS_DEFAULT_FILE, HARNESS_PATH_KEYS, absHarnessPaths, screenIdRule, liteReset, packList, packsDirOf, skillsFor, STAGE_SKILLS, STAGE_AXES, PROJECT_SETTINGS, settingClass,
+   NEW_KINDS, stagesOf, stageApplies, isGreenfieldScreen, specLedgerDirOf };
+diff --git a/tools/Harness/vibe_ctx.py b/tools/Harness/vibe_ctx.py
+index 6d0c672..0372b17 100644
+--- a/tools/Harness/vibe_ctx.py
++++ b/tools/Harness/vibe_ctx.py
+@@ -559,6 +559,9 @@ def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=Non
+         'screens': pj.get('screens') if isinstance(pj.get('screens'), dict) else {},
+         'source': pick['source'], 'file': pick['projectFile'], 'warnings': pick['warnings']
+     }
++    # core 가 객체({version, root})일 때만 넘김(개선안 20261209103402_SELF). NSCM core '>=3.0' 문자열 = 키 수 종전 그대로
++    if isinstance(pj.get('core'), dict):
++        out['project']['core'] = pj.get('core')
+     # 기대값 원천과 TO-BE 원장(개선안 20261205161947_SELF, vibe-ctx.js 와 같은 값)
+     #   specDir = 원천 문서 폴더(paths.spec, 없으면 <doc>/spec), expectDir = 전환 outDir, 신규 요구 원장 폴더 <doc>/spec(개선안 20261205180027_SELF, 결정 K1)
+     #   project.json paths.specLedger 가 있으면 요구 원장 폴더 = 그 값(개선안 20261205180023_SELF)
+@@ -579,10 +582,13 @@ def _axis_dir(a):
+     return re.sub(r'[A-Z]', lambda m: '-' + m.group(0).lower(), str(a))
+ 
+ 
+-def packs_dir_of(ctx):
+-    """<도구 폴더>/packs. legacy-in-repo = <root>/tools, 그 밖 = project.json paths.tools"""
++def packs_dir_of(ctx, env=None):
++    """<도구 폴더>/packs. CORE 지정(VIBE_CORE, core.root) = <CORE>/packs. 지정 없음 = legacy-in-repo <root>/tools, 그 밖 project.json paths.tools"""
+     root = (ctx or {}).get('root') or ''
+     pj = (ctx or {}).get('project') or {}
++    core = core_root_of(root, pj, env)
++    if core['explicit']:
++        return _join(core['root'], 'packs')
+     if (pj.get('layout') or LEGACY_LAYOUT) == LEGACY_LAYOUT:
+         return _join(root, 'tools', 'packs')
+     paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+@@ -594,9 +600,9 @@ def _str_list(v):
+     return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
+ 
+ 
+-def pack_list(ctx, packs_dir=None):
++def pack_list(ctx, packs_dir=None, env=None):
+     """project.json packs 축마다 pack.json 요약 목록. 키 = axis, dir, name, file, missing, error, label, provides, skills, members"""
+-    base = packs_dir or packs_dir_of(ctx)
++    base = packs_dir or packs_dir_of(ctx, env)
+     pj = (ctx or {}).get('project') or {}
+     packs = pj.get('packs') if isinstance(pj.get('packs'), dict) else {}
+     out = []
+@@ -686,10 +692,46 @@ def project_root(env=None, cwd=None):
+     return _lite_pick(env, cwd)['root']
+ 
+ 
++# CORE 위치(개선안 20261209103402_SELF, 설계 Doc/vm_multi_project/p9/core_root_design.md)
++#   순서 = 환경변수 VIBE_CORE → project.json core.root(core 가 객체일 때, 상대 경로면 프로젝트 루트 기준)
++#        → legacy-in-repo 면 프로젝트 루트(종전 값) → 기본 C:\Projects\VibeCore
++#   explicit = VIBE_CORE 나 core.root 로 지정함. vibe-ctx.js coreRootOf 와 같은 키·값
++CORE_DEFAULT_ROOT = 'C:\\Projects\\VibeCore'
++
++
++def core_root_of(root, pj, env=None):
++    env = os.environ if env is None else env
++    pj = pj if isinstance(pj, dict) else {}
++
++    def ab(v):
++        return os.path.normpath(v) if _is_abs(v) else _join(root or '', v)
++    e = env.get('VIBE_CORE')
++    e = e.strip() if isinstance(e, str) else ''
++    if e:
++        return {'root': ab(e), 'source': 'env:VIBE_CORE', 'explicit': True}
++    core = pj.get('core')
++    c = core.get('root') if isinstance(core, dict) else None
++    c = c.strip() if isinstance(c, str) else ''
++    if c:
++        return {'root': ab(c), 'source': 'project:core.root', 'explicit': True}
++    if _is_legacy(pj):
++        return {'root': root or '', 'source': 'legacy', 'explicit': False}
++    return {'root': CORE_DEFAULT_ROOT, 'source': 'default', 'explicit': False}
++
++
++def core_root(env=None, cwd=None):
++    """CORE 폴더. NSCM(legacy-in-repo, 지정 없음) = 프로젝트 루트"""
++    p = _lite_pick(env, cwd)
++    return core_root_of(p['root'], p['project'], env)['root']
++
++
+ def tools_root(env=None, cwd=None):
+-    """도구 폴더. legacy-in-repo = <root>/tools, 그 밖 = project.json paths.tools"""
++    """도구 폴더. CORE 지정 = <CORE>/tools. 지정 없음 = 종전(legacy-in-repo = <root>/tools, 그 밖 = project.json paths.tools)"""
+     p = _lite_pick(env, cwd)
+     pj = p['project']
++    core = core_root_of(p['root'], pj, env)
++    if core['explicit']:
++        return _join(core['root'], 'tools')
+     paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+     rel = 'tools' if (pj.get('layout') or LEGACY_LAYOUT) == LEGACY_LAYOUT else (paths.get('tools') or 'tools')
+     return rel if _is_abs(rel) else _join(p['root'], rel)
+diff --git a/tools/VibeManager/test/t_vibe_ctx.js b/tools/VibeManager/test/t_vibe_ctx.js
+index b1236ba..7cbecc4 100644
+--- a/tools/VibeManager/test/t_vibe_ctx.js
++++ b/tools/VibeManager/test/t_vibe_ctx.js
+@@ -18,6 +18,7 @@
+ //     H4 readHarnessOf, docPathsLocal = H1, H2 와 같은 값(루트 지정, 기억 안 함)
+ //     H5 harness.json 경로 키의 상대 값 = 프로젝트 루트 기준 절대 경로, 그 밖의 값은 그대로
+ //     P1 경량 5함수 JS 값 = Python tools/Harness/vibe_ctx.py 값(7사례)
++//     R1~R6 CORE 위치(개선안 20261209103402_SELF): NSCM 지정 없음 = 종전, VIBE_CORE, core.root, 기본값, assetLists 계층 CORE → PACK → PROJECT, JS·Python 같은 값
+ //     T1 resolve 1,000회 소요와 종전 계산 1,000회 소요 출력(TIME 줄)
+ 'use strict';
+ const fs = require('fs');
+@@ -360,6 +361,58 @@ try {
+     if (Array.isArray(pyOut)) js.forEach((list, i) => { const pl2 = pyOut[i] || []; if (pl2.length !== list.length) diffs.push(`사례 ${i} 축 수 JS ${list.length} Python ${pl2.length}`); list.forEach((p, j) => { if (JSON.stringify(p) !== JSON.stringify(pl2[j])) diffs.push(`사례 ${i} ${p.axis}: JS=${JSON.stringify(p).slice(0, 120)} Python=${JSON.stringify(pl2[j] || null).slice(0, 120)}`); }); });
+     ok(Array.isArray(pyOut) && diffs.length === 0, `K1 JS·Python 팩 목록 2사례(${js[0].length}+${js[1].length}축) 차이 ${Array.isArray(pyOut) ? diffs.length : '(Python 실행 실패 ' + String(sp.stderr || (sp.error && sp.error.message) || '').split('\n').slice(-2).join(' ') + ')'}${diffs.length ? ': ' + diffs.slice(0, 2).join(' | ') : ''}`);
+   }
++  // R1~R6 CORE 위치(개선안 20261209103402_SELF, 설계 Doc/vm_multi_project/p9/core_root_design.md)
++  //   순서 = VIBE_CORE → project.json core.root → legacy-in-repo 면 프로젝트 루트(종전) → 기본 C:\Projects\VibeCore
++  {
++    const E0 = {}; const nscmCtx = run({ cfg: mkCfg(), workspaceFolders: [REPO], env: E0 });
++    // R1 NSCM 지정 없음 = 종전 값 3개(coreRoot = 루트, toolsRoot, packsDirOf) + assetLists 1계층
++    const c1 = vc.coreRootOf(REPO, nscmCtx.project, E0); const al1 = vc.assetLists(nscmCtx, { env: E0 });
++    ok(c1.source === 'legacy' && c1.explicit === false && vc.coreRoot(E0, REPO, REG_EMPTY) === vc.projectRoot(E0, REPO, REG_EMPTY)
++      && vc.toolsRoot(E0, REPO, REG_EMPTY) === path.join(REPO, 'tools') && vc.packsDirOf(nscmCtx, E0) === path.join(REPO, 'tools', 'packs')
++      && al1.layers.length === 1 && al1.layers[0].name === 'NSCM' && nscmCtx.project.core === undefined,
++      `R1 NSCM 지정 없음 = 종전 source=${c1.source} toolsRoot=${vc.toolsRoot(E0, REPO, REG_EMPTY)} packsDir=${vc.packsDirOf(nscmCtx, E0)} 계층 ${al1.layers.length} project.core=${nscmCtx.project.core}`);
++    // R2 VIBE_CORE = <CORE>/tools, <CORE>/packs
++    const CR = mk('r_core'); const E2 = { VIBE_CORE: CR };
++    ok(vc.coreRoot(E2, REPO, REG_EMPTY) === path.normalize(CR) && vc.toolsRoot(E2, REPO, REG_EMPTY) === path.join(CR, 'tools') && vc.packsDirOf(nscmCtx, E2) === path.join(CR, 'packs')
++      && vc.coreRootOf(REPO, nscmCtx.project, E2).source === 'env:VIBE_CORE',
++      `R2 VIBE_CORE toolsRoot=${vc.toolsRoot(E2, REPO, REG_EMPTY)} packsDir=${vc.packsDirOf(nscmCtx, E2)}`);
++    // R3 project.json core.root 상대 경로 = 프로젝트 루트 기준, VIBE_CORE 가 앞, core 문자열 = 지정 아님
++    const PR = mk('r_proj'); writePj(PR, Object.assign(PJ('PR'), { core: { version: '>=3.0', root: '../r_core' } }));
++    const PS = mk('r_projstr'); writePj(PS, Object.assign(PJ('PS'), { core: '>=3.0' }));
++    const CR2 = mk('r_core2');
++    ok(vc.coreRoot(E0, PR, REG_EMPTY) === path.join(normDrive(PR), '..', 'r_core') && vc.coreRootOf(PR, { core: { root: '../r_core' } }, E0).source === 'project:core.root'
++      && vc.coreRoot({ VIBE_CORE: CR2 }, PR, REG_EMPTY) === path.normalize(CR2) && vc.coreRoot(E0, PS, REG_EMPTY) === normDrive(PS) && vc.toolsRoot(E0, PS, REG_EMPTY) === path.join(normDrive(PS), 'tools'),
++      `R3 core.root=${vc.coreRoot(E0, PR, REG_EMPTY)} VIBE_CORE 우선=${vc.coreRoot({ VIBE_CORE: CR2 }, PR, REG_EMPTY)} 문자열 core=${vc.coreRoot(E0, PS, REG_EMPTY)}`);
++    // R4 다른 layout 지정 없음 = 기본 C:\Projects\VibeCore, toolsRoot·packsDirOf 는 종전(paths.tools)
++    const NL = mk('r_nolegacy'); writePj(NL, { id: 'NL', layout: 'tools-outside', paths: { tools: 'tl' } });
++    const nlCtx = run({ cfg: mkCfg(), workspaceFolders: [], cwd: NL, env: E0 });
++    ok(vc.coreRoot(E0, NL, REG_EMPTY) === vc.CORE_DEFAULT_ROOT && vc.CORE_DEFAULT_ROOT === 'C:\\Projects\\VibeCore' && vc.toolsRoot(E0, NL, REG_EMPTY) === path.join(normDrive(NL), 'tl')
++      && vc.packsDirOf(nlCtx, E0) === path.join(normDrive(NL), 'tl', 'packs'),
++      `R4 다른 layout 지정 없음 coreRoot=${vc.coreRoot(E0, NL, REG_EMPTY)} toolsRoot=${vc.toolsRoot(E0, NL, REG_EMPTY)} packsDir=${vc.packsDirOf(nlCtx, E0)}`);
++    // R5 assetLists 계층 CORE → PACK → PROJECT, 같은 이름이면 뒤 계층이 이김
++    const AC = mk('r5_core'); const AP = mk('r5_proj');
++    writePj(AP, Object.assign(PJ('AP'), { core: { root: AC }, packs: { tobeFe: 'p1' } }));
++    const wf = (base, rel, body) => { const f = path.join(base, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); };
++    wf(AC, '.claude/rules/a.md', 'core'); wf(AC, '.claude/rules/b.md', 'core'); wf(AP, '.claude/rules/b.md', 'proj');
++    wf(AC, 'packs/tobe-fe/p1/pack.json', '{"label":"P1"}'); wf(AC, 'packs/tobe-fe/p1/.claude/rules/c.md', 'pack'); wf(AC, 'packs/tobe-fe/p1/.claude/rules/a.md', 'pack');
++    const apCtx = run({ cfg: mkCfg(), workspaceFolders: [AP], env: E0 }); const al5 = vc.assetLists(apCtx, { env: E0 });
++    const rules = Object.fromEntries(al5.items['.claude/rules'].files.map(f => [f.name, f.layer]));
++    ok(al5.layers.map(l => l.kind).join(',') === 'CORE,PACK,PROJECT' && rules['a.md'] === 'PACK:tobe-fe/p1' && rules['b.md'] === 'AP' && rules['c.md'] === 'PACK:tobe-fe/p1' && apCtx.project.core.root === AC,
++      `R5 계층 ${al5.layers.map(l => l.name).join(' → ')} 파일 ${JSON.stringify(rules)}`);
++    // R6 JS·Python 같은 키·값(coreRoot, toolsRoot, packsDir 5사례)
++    const cases = [{ env: E0, cwd: REPO }, { env: E2, cwd: REPO }, { env: E0, cwd: PR }, { env: E0, cwd: NL }, { env: { VIBE_CORE: 'rel_core' }, cwd: PS }];
++    const py = `import sys, json\nsys.path.insert(0, sys.argv[1])\nimport vibe_ctx as v\nout = []\nfor c in json.loads(sys.argv[2]):\n    v._lite_reset()\n    e, d = c['env'], c['cwd']\n    ctx = v.resolve(cfg={}, workspace_folders=[d], env=e)\n    out.append({'coreRoot': v.core_root(e, d), 'toolsRoot': v.tools_root(e, d), 'packsDir': v.packs_dir_of(ctx, e), 'src': v.core_root_of(ctx['root'], ctx['project'], e)['source']})\nsys.stdout.write(json.dumps(out, ensure_ascii=False))\n`;
++    const pyCmd = mkCfg().get('pythonCommand') || 'python';
++    const sp = require('child_process').spawnSync(pyCmd, ['-c', py, path.join(REPO, 'tools', 'Harness'), JSON.stringify(cases)], { encoding: 'utf8', timeout: 30000, windowsHide: true, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
++    let pyOut = null; try { pyOut = JSON.parse(sp.stdout); } catch { }
++    const diffs = [];
++    cases.forEach((c, i) => {
++      const ctx = run({ cfg: mkCfg(), workspaceFolders: [c.cwd], env: c.env });
++      const js = { coreRoot: vc.coreRoot(c.env, c.cwd, REG_EMPTY), toolsRoot: vc.toolsRoot(c.env, c.cwd, REG_EMPTY), packsDir: vc.packsDirOf(ctx, c.env), src: vc.coreRootOf(ctx.root, ctx.project, c.env).source };
++      if (!pyOut || JSON.stringify(js) !== JSON.stringify(pyOut[i])) diffs.push(`사례 ${i} JS=${JSON.stringify(js)} Python=${JSON.stringify(pyOut && pyOut[i])}`);
++    });
++    ok(Array.isArray(pyOut) && diffs.length === 0, `R6 JS·Python CORE 위치 ${cases.length}사례 차이 ${Array.isArray(pyOut) ? diffs.length : '(Python 실행 실패 ' + String(sp.stderr || '').split('\n').slice(-2).join(' ') + ')'}${diffs.length ? ': ' + diffs.slice(0, 2).join(' | ') : ''}`);
++  }
+   // T1 소요: resolve 1,000회 vs 종전 계산 1,000회 (NSCM 저장소, 같은 설정)
+   {
+     const N = 1000; const c = mkCfg(); const ws = [{ uri: { fsPath: REPO } }];

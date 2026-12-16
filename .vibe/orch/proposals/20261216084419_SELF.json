@@ -1,0 +1,144 @@
+{
+  "id": "20261216084419_SELF",
+  "at": "2026-12-16T08:44:19+09:00",
+  "ms": 1797378259015,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 n 기준선에 n n 이후 수정된 자산 파일 n개의 해시 반영 검증 상대값 rn",
+  "title": "게이트 6 기준선에 12-04 이후 수정된 자산 파일 7개의 해시 반영(검증을 대상 7개 기준 상대값으로)",
+  "evidence": "rt_build.py --dry 2026-12-16 08:43 gate6 verdict hash_diff_by_p3 16. 이 중 대상 7개: tools/Harness/rules/vmo_generators.csv(12-16 05:11), tools/Harness/prompts/vmo_work_asislive.md, vmo_work_formscen.md, vmo_work_gencand.md(12-10 04:10), .claude/hooks/README.md(12-14 15:15), .claude/hooks/attach-context.ps1(12-14 15:22), .claude/hooks/auto-improve-on-stop.js(12-04 11:17). 고친 개선안 반영 기록: vmo_generators.csv = 20261216043948_SELF(cl_records.jsonl 12-16 05:17), 프롬프트 3개 = 20261201064117_SELF(worklog CL:2026-12-10:f7xgy1), README.md = 20261210200115_SELF(worklog CL:2026-12-14:elixsa), attach-context.ps1 = 20261210124646_SELF(events.jsonl 2026-12-14T15:25:47), auto-improve-on-stop.js = 20261130144533_SELF(worklog CL:2026-12-04:1q8plw5). 앞 반영(12-16 08:35)은 기대값 0이 안 밖 9개 파일에 걸려 불합격함 (반영 실패한 20261213214002_SELF 를 고친 안 · 원인 검증 기대값 'hash_diff_by_p3 0'이 안 밖 자산 파일 상태에 걸린 절대값이었음. 안 작성(2026-12-13 21:40) 뒤 confirmed_requirements.csv, design_decisions.csv, diff_rule_map.csv, tobe_rule_registry.csv(12-16 01:46), improve_discover_ignore.csv(12-16 05:48), tobe_catalog.csv(12-15 21:55), vmo_work_areas.csv(12-16 07:48), .claude/hooks/attach-context.sh(12-14 15:29), .claude/hooks/check-vm-doc-style.py(12-14 15:15)가 바뀌어 반영 뒤 값이 16 → 9로 나옴. 대상 7개는 hash_diff 목록에서 빠짐(repair 입력 result.verify_items[0].note, verify_result 2026-12-16 08:35:10). VMO가 기대값 0 → 9 바로잡음을 인정하지 않아 불합격 처리함(history 08:35:34). 2026-12-16 08:43 되돌린 상태에서 rt_build)",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "assets.items 에서 위 7개 파일의 sha256 을 지금 디스크 값으로 바꾸고, assets.updates 에 id 20261213214002_SELF rehashed 7건(before, after, last_applied)을 더함. 안 밖 9개 파일 항목은 건드리지 않음",
+  "verify": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry 출력의 'hash_diff <경로>' 줄 중 대상 7개 경로 줄 수: 반영 전 7(2026-12-16 08:43) → 반영 뒤 기대 0. gate6 verdict hash_diff_by_p3: 반영 직전 값 N → 반영 뒤 기대 N-7(2026-12-16 08:43 N=16 → 9). 안 밖 파일 줄은 기대값에 넣지 않음",
+  "rollback": "baseline.json 을 반영 전 백업으로 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T13:37:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T13:40:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9974, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/make_docs.py, tools/Docs/manual_capture.js), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1337"
+    },
+    {
+      "at": "2026-12-16T13:41:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T13:42:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T13:42:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 13:41:29 반영 전 rt_build --dry: gate6 verdict hash_diff 16, hash_diff_by_p3 16, 대상 7개 줄 7. 13:42:33 반영 뒤: 'gate6 verdict {\"name_diff\": 0, \"hash_diff\": 9, \"hash_diff_by_p3\": 9, ...}', 대상 7개 경로 줄 grep -c = 0. python json.load baseline.json = json ok. 게이트 6 pass 는 false(안 밖 9개, roundtrip_diff  · 변경 28개 파일 · 대상 목록 밖 변경 19개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/Docs/make_docs.py, tools/VibeManager/CHANGELOG.md, Doc/_doc_inputs_logs/recap_20261216/SCM0014.png, Doc/_doc_inputs_logs/recap_20261216/SCM0014.ui.json",
+      "log": ".vibe\\logs\\2026-12-16T13-41-14_20261216084419SELF_claude_orch.log",
+      "sec": 93,
+      "costUsd": 0.8522236,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "Doc/_doc_inputs_logs/recap_20261216/SCM0014.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCM0014.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0001.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0001.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0002.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0002.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0006.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0006.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0007.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0007.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0009.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0009.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0010.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0010.ui.json",
+        "Doc/_doc_style/_cmp_now.bak.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-16T13:47:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9975, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203201719_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261213214002_SELF",
+  "repairRoot": "20261213214002_SELF",
+  "repairDepth": 1,
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797395842411,
+  "autoFp": "3126c9e8a5",
+  "applyStartMs": 1797396074106,
+  "aiEndMs": 1797396167086,
+  "verifyJudge": {
+    "at": "2026-12-16T13:42:51+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797396171150,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry. 대상 7개 경로 hash_diff 줄 수 반영 전 7(2026-12-16 13:41:29) → 반영 뒤 0(13:42:33). gate6 verdict hash_diff_by_p3 16 → 9(기대 N-7 = 9)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "안 밖 파일 줄은 기대값에 넣지 않음. 반영 뒤 남은 9줄은 confirmed_requirements.csv, design_decisions.csv, diff_rule_map.csv, improve_discover_ignore.csv, tobe_catalog.csv, tobe_rule_registry.csv, vmo_work_areas.csv, attach-context.sh, check-vm-doc-style.py로 안 밖 파일만 남음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "2026-12-16 13:41:29 반영 전 rt_build --dry: gate6 verdict hash_diff 16, hash_diff_by_p3 16, 대상 7개 줄 7. 13:42:33 반영 뒤: 'gate6 verdict {\"name_diff\": 0, \"hash_diff\": 9, \"hash_diff_by_p3\": 9, ...}', 대상 7개 경로 줄 grep -c = 0. python json.load baseline.json = json ok. 게이트 6 pass 는 false(안 밖 9개, roundtrip_diff 47 때문, 이 안 범위 밖)",
+    "obsolete": null,
+    "note": "assets.items 7개 sha256 을 2026-12-16 13:4x 디스크 값으로 바꾸고 assets.updates 에 id 20261213214002_SELF rehashed 7건(before, after, last_applied)을 더함. 안 밖 9개 파일 항목은 그대로임. 전체 시험은 묶음 끝 VMO 게이트가 돌림",
+    "followups": []
+  },
+  "snap": "prop_20261216084419_SELF",
+  "earlyClosed": "2026-12-16T13:42:51+09:00"
+}

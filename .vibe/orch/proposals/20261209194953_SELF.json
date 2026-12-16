@@ -32,7 +32,14 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-15T23:03:04+09:00",
+      "by": "VMO",
+      "what": "진단 사다리 묶음 L3|usercheck|U21 같은 원인: 진단 사다리 U21 L3 재발을 원인 부류마다 판정하고 묶음 key 를 부류별(L3|usercheck|U21|<부류>)로 나눔",
+      "evidence": "orch-ladder.js:162 sameItem 이 U21 이면 늘 참, :166 key `L3|usercheck|${uid}`, :283 L4 판정만 u21CausesOf 로 부류 대조. 묶음 why 의 반영 완료 2건(20261201162150_SELF, 20261120225006_SELF)이 게이트 시험 부류를 고친 안이 아님. 대기 안 20261209194953_SELF '사다리 재발(L3|usercheck|U21)을 L3 안이 고친 원인 부류 key 만 셈' 과 원인, 대상이 같음."
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204121911_INC",
@@ -52,5 +59,5 @@
     "tools/VibeManager/test/t_orch_usercheck.js",
     "tools/VibeManager/test/t_orch_worklist.js"
   ],
-  "waitNote": "앞 차례 대기: 20261211155710_SELF(다시 세운 20261213043228_SELF)"
+  "waitNote": "앞 차례 대기: 20261213071018_SELF(다시 세운 20261216133710_SELF)"
 }

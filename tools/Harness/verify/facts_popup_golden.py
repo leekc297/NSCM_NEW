@@ -130,8 +130,58 @@ def main(run, mid):
     return out
 
 
+def selftest():
+    """DB 없이 끝나는 판정만 확인(nk, body_args, ERROR 3분기, popup_source.csv 행 수). ALL PASS = 0, SOME FAIL = 1."""
+    import tempfile
+    global FACTS
+    fails = []
+
+    def ok(name, cond):
+        print(('PASS ' if cond else 'FAIL ') + name)
+        if not cond:
+            fails.append(name)
+
+    ok('(1) nk', nk('Dept_ID-1') == 'deptid1')
+    ok('(2) body_args 리스트 값 뺌', body_args('{"divisionId":"D1","x":null,"l":[1]}') == {concept('divisionId'): 'D1', concept('x'): ''})
+    ok('(3) body_args json 아님, 리스트', body_args('not json') == {} and body_args('[1]') == {})
+    old = FACTS
+    fdir, rdir = tempfile.mkdtemp(), tempfile.mkdtemp()
+    try:
+        FACTS = fdir
+        with open(os.path.join(fdir, 'ZZST001.json'), 'w', encoding='utf-8') as f:
+            json.dump({'classes': {'C1': {'sps': [{'sp': 'USP_X', 'save': False}]}}}, f)
+
+        def put(rows):
+            with open(os.path.join(rdir, 'popup_rowsets.json'), 'w', encoding='utf-8') as f:
+                json.dump(rows, f, ensure_ascii=False)
+
+        def csv_rows():
+            with open(os.path.join(rdir, 'popup_source.csv'), encoding='utf-8-sig', newline='') as f:
+                return list(csv.DictReader(f))
+
+        base = {'call': 'c1', 'cls': 'C1', 'trig': 't', 'rows': 2, 'account': 'a'}
+        put([base])
+        o = main(rdir, 'ZZST001')
+        ok('(4) SP 원문 없음 = ASIS ERROR 1행', len(o) == 1 and o[0]['axis'] == 'ASIS' and o[0]['result'] == 'ERROR' and o[0]['actual'] == 'AS-IS SP 원문 없음')
+        ok('(7) csv 행 수 = 결과(4)', len(csv_rows()) == len(o))
+        put([{**base, 'cls': 'NONE', 'title': 'team', 'columns': ['X']}])
+        o = main(rdir, 'DMF0005')
+        ok('(5) 키 컬럼 없음 = DOC ERROR 2행', len(o) == 2 and {x['basis'] for x in o} == {'GAPPI-22', 'DM-13'} and all(x['axis'] == 'DOC' and x['result'] == 'ERROR' and '키 컬럼 없음' in x['actual'] for x in o))
+        ok('(7) csv 행 수 = 결과(5)', len(csv_rows()) == len(o))
+        put([{**base, 'cls': 'NONE', 'title': 'team', 'columns': ['DEPT_ID'], 'rows': MAX_SET + 1}])
+        o = main(rdir, 'DMF0005')
+        ok('(6) 저장 상한 초과 = DOC ERROR 2행', len(o) == 2 and all(x['axis'] == 'DOC' and x['result'] == 'ERROR' and f'저장 상한 {MAX_SET}' in x['actual'] for x in o))
+        ok('(7) csv 행 수 = 결과(6)', len(csv_rows()) == len(o))
+    finally:
+        FACTS = old
+    print('ALL PASS' if not fails else f'SOME FAIL {len(fails)}')
+    return 0 if not fails else 1
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
         print(__doc__)
         sys.exit(0)

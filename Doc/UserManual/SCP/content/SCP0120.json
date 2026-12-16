@@ -1,0 +1,106 @@
+{
+ "id": "SCP0120",
+ "uiName": "Constraint Mgmt",
+ "menuPath": "SCP> OPT Plan> Constraint Mgmt",
+ "captures": [
+  "captures/SCP0120.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0120/",
+  "Doc/asisfacts/screens/SCP0120/"
+ ],
+ "buttons": [
+  "lookupDetail:DELETE",
+  "lookupDetail:EDIT",
+  "lookupDetail:INSERT",
+  "lookupDetail:SAVE",
+  "lookupDetail:SEARCH",
+  "lookupMaster:DELETE",
+  "lookupMaster:EDIT",
+  "lookupMaster:INSERT",
+  "lookupMaster:SAVE",
+  "lookupMaster:SEARCH"
+ ],
+ "definition": "OPT 계획 제약 기준값을 Lookup Type 과 Lookup Values 로 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "Constraint Mgmt",
+   "keyPoint": "Save 는 커서가 있는 그리드 1개만 저장함. 다른 그리드에도 바뀐 행이 있으면 \"There are unsaved data.\" 확인창이 뜨고, 확인하면 커서가 있는 그리드만 저장됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.137
+    },
+    {
+     "no": 2,
+     "x": 0.5,
+     "y": 0.19
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.207
+    },
+    {
+     "no": 4,
+     "x": 0.143,
+     "y": 0.705
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Lookup Type: 직접 입력함",
+      "Plan Group: 내가 Owner 인 Plan Group 만 나옴. 고른 Plan Group 의 Lookup Values 행만 보임. 고르지 않으면 내 Plan Group 전체가 보임",
+      "Active: 기본값 Y. ALL, Y, N 중 선택",
+      "Admin 그룹 사용자에게만 Admin = Y 인 Lookup Type 이 보임. Admin 그룹 사용자가 Plan Group 을 고르지 않으면 Lookup Values 전체가 보임"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Search(F5): 조회 권한이 없으면 \"No permission.\" 메시지 표시. 조회하면 Lookup Values 그리드가 비워짐",
+      "Bulk Insert: Lookup Values 에 빈 행을 한 번에 추가함. 팝업의 Number of Rows to Add 에 1~1000 을 입력함(기본값 100). 숫자가 아니면 \"This is not a valid numeric format. {0}\" 메시지 표시",
+      "Insert(F8), Delete(F9): 커서가 있는 그리드에 적용됨. Delete 한 기존 행은 Save 때 삭제됨",
+      "Lookup Type 을 고르지 않고 Lookup Values 에 Insert 하거나 Bulk Insert 를 누르면 \"Please select a Lookup Type first.\" 메시지 표시",
+      "Save(F7): 바뀐 행이 없으면 \"No changes to save.\" 메시지 표시. 저장되면 \"{0} data saved.\" 메시지 표시",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Lookup Type 그리드",
+     "lines": [
+      "필수 입력: Lookup Type, Description, System, Segment1~Segment9, Admin(제목 앞 빨간 점)",
+      "System, Active, Admin 은 콤보에서 고름",
+      "Segment1~Segment9, Attribute1~Attribute15 에 입력한 값이 Lookup Values 그리드의 칸 제목이 됨. 값이 -, * 이거나 비어 있으면 그 칸은 Lookup Values 에서 숨겨짐",
+      "같은 Lookup Type 이 이미 있으면 \"The same Lookup Type exists.\" 메시지가 뜨고 저장되지 않음",
+      "Lookup Type 셀을 더블클릭하면 아래 Lookup Values 가 조회됨. 아래에 저장하지 않은 행이 있으면 \"There is data being modified. Would you like to retrieve it?\" 확인창이 나타남",
+      "Created By, Creation Date, Last Updated By, Last Update Date 는 저장 때 채워짐"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Lookup Values 그리드",
+     "lines": [
+      "칸 제목은 위에서 고른 Lookup Type 의 Segment, Attribute 값으로 바뀜. Segment 칸은 제목 끝에 * 가 붙고 필수 입력임",
+      "필수 칸이 비어 있으면 \"{0} value is required.\" 메시지 표시",
+      "Segment 값 조합이 같은 행이 있으면 \"Duplicate key exists.\" 메시지가 뜨고 저장되지 않음",
+      "Display Seq: 정수만 입력함. 정수가 아니면 \"Only integer values can be entered!\" 메시지 표시. 비워 두면 0 으로 저장됨",
+      "Active: Y 또는 N"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "OPT 계획 제약 기준을 Lookup Type(SCP_OPMZ_LOOKUP_MASTER)으로 정의하고 Type 별 값을 Lookup Values(SCP_OPMZ_LOOKUP_MASTER_DETAIL)로 등록하는 기준정보 화면임",
+  "위쪽 조회 조건, Lookup Type 그리드, 아래 Lookup Values 그리드로 구성됨. Lookup Type 의 Segment, Attribute 값이 Lookup Values 그리드의 칸 제목이 됨",
+  "Lookup Type 등록 → Save → Lookup Type 셀 더블클릭 → Lookup Values 입력 → Save 순서로 작업함",
+  "등록한 값은 SCP0006, SCP0020, SCP0123, SCP0125, SCP0126 화면이 읽음"
+ ]
+}

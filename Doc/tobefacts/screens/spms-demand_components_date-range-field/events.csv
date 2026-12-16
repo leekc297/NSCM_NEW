@@ -1,0 +1,3 @@
+﻿"page_key","menu_id","file","line","in_function","element","event","handler","via"
+"spms-demand/components/date-range-field","","features/spms-demand/src/components/date-range-field/DateRangeField.tsx","33","DateRangeField","DatePickerCalendar","onChange","<arrow> onChange,date?.format","jsx"
+"spms-demand/components/date-range-field","","features/spms-demand/src/components/date-range-field/DateRangeField.tsx","50","DateRangeField","DatePickerCalendar","onChange","<arrow> onChange,date?.format","jsx"

@@ -68,6 +68,11 @@
         "tools/VibeManager/orch-history.js",
         "tools/VibeManager/test/t_orch_history_kind.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "plain": {
@@ -116,9 +121,7 @@
     "tools/VibeManager/test/t_vm_settings_env.js",
     "tools/VibeManager/test/t_vmo_engine.js"
   ],
-  "autoWaitMs": 1797233046048,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "auto": true,
   "gated": true,
   "autoTried": true,
@@ -176,5 +179,7 @@
     "note": "개선안이 적은 BQ ④ 기대값 2개 외에 BQ ⑤ 기대값 1개(원래 안을 찾지 못하는 FU 부모, 칸 없음)도 같은 규칙으로 request 가 되어 바꾸고, 부모 칸이 defect 이면 defect 인 표본을 더함. targets 의 나머지 시험 파일 17개는 고칠 것이 없어 바꾸지 않음. 바뀐 192절 = FU 안 절 183개, 승인 번호 없이 기록으로 판정된 되돌림 절 9개. v2 확인용 취합은 writeMd false 로 돌려 WORKLOG.md 는 쓰지 않았고 worklog.jsonl, stats.json 은 갱신됨. 설치 폴더의 옛 코드가 복사 전에 다시 취합하면 7개 절이 defect 로 돌아가고, 복사 뒤 취합에서 request 가 됨.",
     "followups": []
   },
-  "snap": "prop_20261214160357_SELF_2"
+  "snap": "prop_20261214160357_SELF_2",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

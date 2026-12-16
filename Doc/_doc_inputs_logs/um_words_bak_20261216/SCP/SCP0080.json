@@ -1,0 +1,85 @@
+{
+ "id": "SCP0080",
+ "uiName": "Model Code Master",
+ "menuPath": "SCP> Supply Master> Model Code Master",
+ "captures": [
+  "captures/SCP0080.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0080/",
+  "Doc/asisfacts/screens/SCP0080/",
+  "Doc/gen/SCP0080/"
+ ],
+ "buttons": [
+  "main:DELETE",
+  "main:EDIT",
+  "main:EXCEL",
+  "main:INSERT",
+  "main:PIC_CHECK",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Division 별 생산 Model 의 관리 코드(Cell Nickname, Product level 등)와 담당자(PIC)를 조회하고 수정하는 화면",
+ "pages": [
+  {
+   "title": "Model Code Master",
+   "keyPoint": "PIC ID 는 SSP Planner 권한이 있는 사용자만 넣을 수 있음. 권한이 없으면 칸이 비워지고 저장되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.648,
+     "y": 0.19
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.228
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 나오며 전극(Electrode) Division 은 빠짐. Div 를 바꾸면 그리드 컬럼 구성이 바뀜",
+      "Operation: 고른 Div 의 Operation 이 나옴. 복수 선택 가능",
+      "Model/Nickname: 돋보기를 누르면 자재 찾기 팝업이 열림",
+      "Model Attribute: FCST, Production, Active, BOM 중 복수 선택. 고른 속성이 있는 Model 만 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save(F7): EDIT 권한이 있을 때만 나옴. 저장 전에 바뀐 행의 PIC ID 를 다시 검사함. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Model Code 그리드",
+     "lines": [
+      "Div, Operation, Model Type, Production Model, NickName, Assy Code 는 조회 전용",
+      "Div 81 계열 입력 칸: Cell Nickname, Replacement code, Product level1~3, ID, Replacement Y/N, Discontinuation of SCP, Prototype, Biz Type, End Customer, Marketing department, Pack Group, Demand management, Supply management, Remark",
+      "Div 82 입력 칸: Application, Cell Nickname, Product level1~3, ID, Discontinuation of SCP, Prototype, Biz Type, Pack Group, Remark. 두 번째 Application 칸은 직접 입력이 막혀 있고 더블클릭하면 CommonPopup 에서 고름",
+      "Div 40 입력 칸: Product level4, ID, Discontinuation of SCP, Prototype, Biz Type, End Customer, Cell Group, Pack Group, Process (S&OP Report), Remark",
+      "ID(PIC): 직접 입력하거나 더블클릭해 사용자 찾기 팝업에서 고름. SSP Planner 권한이 없는 사용자면 \"SSP Planner 권한이 없는 사용자 입니다 .\" 메시지가 뜨고 ID, Name 이 비워짐",
+      "Div 81 계열에서 End Customer 가 50자를 넘으면 \"Basic End Customer: 50 Over Digits!\" 메시지가 뜨고 저장되지 않음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "SCP_MST_FINAL_ITEM 품목의 그룹 코드 컬럼과 담당자 ID 를 Division 단위로 관리하는 Supply Master 화면임",
+  "위쪽 조회 조건, Model Code 그리드로 구성됨. 그리드 컬럼은 Div 40, 81 계열, 82, 그 외 Division 마다 다름. 자재 찾기, 사용자 찾기, CommonPopup 팝업이 있음",
+  "Div 선택 → Search → 관리 코드, PIC ID 입력 → Save 순서로 작업함. 행 추가, 삭제는 없음",
+  "저장한 값은 SCP0006, SCP0013, SCP0015, SCP0030, SCP0110, SCP0125, SCP0133 등 SCP 화면 47개가 읽음"
+ ]
+}

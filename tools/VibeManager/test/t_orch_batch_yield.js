@@ -42,6 +42,19 @@ const setBatch = o => fs.writeFileSync(BF, JSON.stringify(Object.assign({ id: 'B
     y.history = y.history.slice(0, -1); y.repair = { decision: 'retry', at: loc(t1) }; im.save(y);
     chk('history 없이 repair.at 만 1분 전 = 양보', /BATCH JOB 반영 대기 1건 먼저/.test(sc.batchYield('inc_R12')), sc.batchYield('inc_R12'));
     y.status = 'applying'; delete y.repair; delete y.retryN; im.save(y); }
+  // 개선안 20261216000303_INC 재현: run 시작 T, 목록 항목 기록 없음, 목록 밖 긴급 안 1건을 T+40분에 반영, 지금 T+45분 = 양보 유지
+  { const c = im.add({ title: '배치 항목 y3', evidence: '시험', targets: ['tools/VibeManager/zz_y3.js'], sig: 'byield-y3', before_after: '없음 → 있음' }, 'self');
+    const u = im.add({ title: '긴급 안 u', evidence: '시험', targets: ['tools/VibeManager/zz_u.js'], sig: 'byield-u', before_after: '없음 → 있음' }, 'self');
+    const now = Date.now(); const T = now - 45 * 60000;
+    { const x = im.get(c.id); x.status = 'pending'; x.history = []; x.autoTried = false; delete x.repair; delete x.applyStartMs; im.save(x); }
+    { const x = im.get(u.id); x.status = 'applied'; x.applyStartMs = T + 38 * 60000; x.appliedMs = T + 40 * 60000; im.save(x); }
+    setBatch({ order: [c.id], runMs: T, lastEndMs: T });
+    chk('000303 전: 긴급 안 기록 없음 + 45분 = 양보 안 함', sc.batchYield('review_x') === '', sc.batchYield('review_x'));
+    setBatch({ order: [c.id], runMs: T, lastEndMs: T, urgentIds: [u.id], urgentN: 1 });
+    chk('000303 후: 긴급 안 T+40분 반영 = 양보(반영 대기 1건)', sc.batchYield('review_x') === 'BATCH JOB 반영 대기 1건 먼저', sc.batchYield('review_x'));
+    { const x = im.get(u.id); x.appliedMs = T - 60000; x.applyStartMs = T - 120000; im.save(x); }
+    chk('000303: run 시작 전 반영한 긴급 안은 안 셈', sc.batchYield('review_x') === '', sc.batchYield('review_x'));
+    { const x = im.get(c.id); x.status = 'rejected'; im.save(x); const y = im.get(u.id); y.status = 'rejected'; im.save(y); } }
   setBatch({ order: [a.id, b.id], paused: true }); chk('일시 중지 = 양보 안 함', sc.batchYield('selfdiag') === '');
   setBatch({ order: [], phase: 'plan' }); chk('플랜 단계 = 양보', /플랜/.test(sc.batchYield('selfdiag')));
   setBatch({ order: [], phase: 'confirm' }); chk('사용자 확인 단계 = 양보 안 함', sc.batchYield('selfdiag') === '');

@@ -3,7 +3,7 @@
   "at": "2026-12-14T23:32:08+09:00",
   "ms": 1797258728142,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "전제가 없어져 반려된 안의 자동 반영 알림을 반려 로 표시",
   "title": "전제가 없어져 반려된 안의 자동 반영 알림을 '반려'로 표시",
   "evidence": "orch-selfcheck.js autoApplyNext 의 알림은 approve 반환 ok 가 true 면 '자가 보완 반영: 제목. 개선안 탭에서 되돌릴 수 있음'을 보냄. 20261214183016_SELF 의 반려 처리는 { ok: true, status: 'rejected' } 를 돌려줌. 차례에서 빼는 조건도 applied, planned, superseded 만 봐서 rejected 는 pushBack 으로 감",
@@ -101,7 +101,166 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:54:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:54:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10066, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:52:43), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1654"
+    },
+    {
+      "at": "2026-12-16T16:55:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T17:00:11+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_bjrun.js 실패: exit 1 · PASS 114 · FAIL 1 · FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {\"n\":4,\"deferred\":false} / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T17:03:46+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_bjrun.js 0.5초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-16T17:03:48+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 84개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T17:03:48+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_bjrun.js 실패: exit 1 · PASS 114 · FAIL 1 · FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {\"n\":4,\"deferred\":false} / SOME FAIL · AI 편집만 되돌림(대상 파일 84개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T16-55-05_20261214233208SELF_claude_orch.log",
+      "sec": 172,
+      "costUsd": 1.1678926000000003,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_selfapply.js",
+        "tools/VibeManager/test/t_usercheck_u17_u28.js",
+        "tools/VibeManager/test/t_vma_vmo_label.js",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/ixtest/T_10_CREATE_INDEX.sql",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/ixtest/T_99_ROLLBACK.sql",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeR.out",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeR.py",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeR_sql.txt"
+      ]
+    },
+    {
+      "at": "2026-12-16T17:04:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T17:06:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10066, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1704"
+    },
+    {
+      "at": "2026-12-16T17:07:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T17:07:12+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T08:03:48.246Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 84개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T17:08:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 시험 실패: S2 t_orch_bjrun.js 실패: exit 1 · PASS 114 · FAIL 1 · FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {\"n\":4,\"deferred\":false} / SOME FAIL. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T17:10:28+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 84개(orch-selfcheck.js AI 편집 4건만 되돌림(반영 전과 같음) / t_orch_selfapply.js AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T17:12:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T17:15:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10068, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1712"
+    },
+    {
+      "at": "2026-12-16T17:15:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T17:21:03+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 84개(orch-selfcheck.js 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: python -c \"\nimport io\nf='tools/VibeManager/orch-selfcheck.js'\ns=open(f,encoding='utf-8',newline='').read()\na='\\`자가 보완 반영). 덮기 전 파일 tools/VibeManager/orch-selfcheck.js.bak_prerestore_20261216_172102 / t_orch_selfapply.js 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 tools/VibeManager/test/t_orch_selfapply.js.bak_prerestore_20261216_172103) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T17:22:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T17:25:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10072, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1722"
+    },
+    {
+      "at": "2026-12-16T17:25:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 17:28:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T17:29:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 85개 파일 통과, 시험 83개 통과(83.9초), 문장 규칙 위반 0 · 90.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 17:29:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216172952_SELF"
+    },
+    {
+      "at": "2026-12-16T17:29:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: t_orch_selfapply.js PASS 104/FAIL 0 → PASS 105/FAIL 0, 새 시험 PASS(2026-12-16 17:27:34). node --check orch-selfcheck.js, t_orch_selfapply.js → SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → 'orch-selfcheck.js | 문장 512 | 위반 0 |' (반영 전 0 → 0). 고친 줄을  · 변경 14개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-selfcheck.js.style.csv, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261216_1650_클라우드회신분석.md, _artifacts/_apply_corporate/SCP0027_PERF_20261216/probeH.out, _artifacts/_apply_corporate/SCP0027_PERF_20261216/probeH.py",
+      "log": ".vibe\\logs\\2026-12-16T17-25-13_20261214233208SELF_claude_orch.log",
+      "sec": 173,
+      "costUsd": 0.9108272000000001,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfapply.js",
+        "Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261216_1650_클라우드회신분석.md",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeH.out",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeH.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261214183016_SELF",
@@ -191,7 +350,72 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797259939132,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797409320236,
+  "autoFp": "865105fe5b",
+  "applyStartMs": 1797409513259,
+  "aiEndMs": 1797409686673,
+  "verifyJudge": {
+    "at": "2026-12-16T17:28:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "interrupted": true,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 85개 파일 통과, 시험 83개 통과(83.9초), 문장 규칙 위반 0 · 90.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1722",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797409789972,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfapply.js tools/VibeManager (17:26:58~17:27:34): PASS 105, FAIL 0, ALL PASS. 새 항목 'PASS 반려로 끝난 자동 반영: 알림에 반려 · 자가 보완 반영 알림 없음 · 차례 목록에 id 없음' rr={id:20261216172733_SELF, ok:true, status:rejected}, nt=['전제가 없어져 반려: 전제 없어진 안 시험'], back 목록 8건에 그 id 없음. 반영 전(17:25:51~17:26:22) PASS 104, FAIL 0, ALL PASS, 이 항목은 없었음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfapply.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_orch_selfapply.js PASS 104/FAIL 0 → PASS 105/FAIL 0, 새 시험 PASS(2026-12-16 17:27:34). node --check orch-selfcheck.js, t_orch_selfapply.js → SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → 'orch-selfcheck.js | 문장 512 | 위반 0 |' (반영 전 0 → 0). 고친 줄을 끄고 실패를 보는 확인은 권한 승인 요청으로 실행되지 않았음. 소스는 그대로임(grep 1건, node --check OK, 17:27:48)",
+    "obsolete": null,
+    "note": "autoApplyNext 에 rejectedN 을 더함. after.status === 'rejected' 면 dropOrder 하고 알림 '전제가 없어져 반려: 제목'. 시험 파일은 sc.init 에 notify(scNotes)를 연결하고 im.approve 를 잠깐 바꿔 { ok: true, status: 'rejected' } 표본을 만듦. 그 밖의 targets 시험 파일은 고칠 필요 없어 그대로 둠. 전체 run_all.js 는 묶음 끝 VMO 게이트가 돌림",
+    "followups": [
+      {
+        "title": "반려 알림 종류 값을 applied 대신 별도 종류로",
+        "evidence": "orch-selfcheck.js:2237 notifier 둘째 인자가 r.ok 기준이라 반려 알림도 'applied' 로 나감. orch-notify 묶음에서 반영 알림과 같은 종류로 셈",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_selfapply.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 반려 알림 종류 'applied'. 후: rejectedN 이면 'rejected'",
+        "verify": "node tools/VibeManager/test/t_orch_selfapply.js tools/VibeManager 에서 반려 표본 알림 종류 확인. 반영 전 미측정",
+        "rollback": "해당 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261214233208_SELF",
+  "earlyClosed": "2026-12-16T17:29:51+09:00"
 }

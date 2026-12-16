@@ -1,0 +1,73 @@
+{
+ "proposal": {
+  "id": "20261212174231_SELF",
+  "title": "t_project_roundtrip.js 10행 주석의 메모 키 5종을 6종으로",
+  "evidence": "tools/VibeManager/test/t_project_roundtrip.js:10 'P2 메모 키 5종(vm-state-key.js KEYS)'. KEYS 는 6종이고 시험 출력도 '메모 키 6종'",
+  "targets": [
+   "tools/VibeManager/test/t_project_roundtrip.js"
+  ],
+  "before_after": "10행 주석 '메모 키 5종' → '메모 키 6종'. 코드 변경 없음",
+  "verify": "Grep '메모 키 5종' tools/VibeManager/test/t_project_roundtrip.js → 지금 1건, 반영 뒤 기대 0건. node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager → 지금 ALL PASS 19/19, 반영 뒤 기대 같음",
+  "sig": "t_project_roundtrip.js n행 주석의 메모 키 n종을 n종으로",
+  "check": "FU",
+  "selfKey": "FU|20261204124405_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "Grep '메모 키 5종' tools/VibeManager/test/t_project_roundtrip.js: 반영 전 1건(10행) → 반영 뒤 0건(grep -c 출력 0, 12:30:25)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "ALL PASS 23/23",
+    "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager: 반영 전 ALL PASS 23/23(12:30:11) → 반영 뒤 ALL PASS 23/23(12:30:25). 적힌 기대값 19/19 는 반영 전 측정값 23/23 과 달라 23/23 으로 바로잡음. 주석만 바꿔 시험 수 변화 없음"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/test/t_project_roundtrip.js"
+  ],
+  "verify_result": "반영 전 → 반영 뒤. grep '메모 키 5종' 1건 → 0건. t_project_roundtrip.js ALL PASS 23/23 → ALL PASS 23/23(시험 출력 'PASS P2 메모 키 6종 NSCM 값 전후 같음 (다른 값 0)'). vm-state-key.js KEYS 길이 6. node --check 통과. 2026-12-16 12:30:11 ~ 12:30:25",
+  "obsolete": null,
+  "note": "10행 주석만 Edit 로 고침. 코드 변경 없음. run_all.js 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트가 실행)",
+  "followups": [
+   {
+    "title": "개선안 20261212174231_SELF 검증 기대값 'ALL PASS 19/19' 가 현재 시험 수 23 과 다름",
+    "evidence": "node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager 출력 'ALL PASS 23/23'(2026-12-16 12:30:11). 안 작성(12-12) 뒤 시험 4건이 늘어남",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 19/19 → 23/23. 대상 파일 변경 없음. 개선안 verify 문구 기록만 차이",
+    "verify": "같은 명령으로 ALL PASS 23/23 확인(지금 잰 값 23/23)",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "12:29:34 VMO 자동(게이트 통과 조건): 승인",
+  "12:29:47 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9945, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:27:04), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1229",
+  "12:30:03 VMO: 반영 시작",
+  "12:30:42 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "12:30:42 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 반영 전 → 반영 뒤. grep '메모 키 5종' 1건 → 0건. t_project_roundtrip.js ALL PASS 23/23 → ALL PASS 23/23(시험 출력 'PASS P2 메모 키 6종 NSCM 값 전후 같음 (다른 값 0)'). vm-state-key.js KEYS 길이 6. node --check 통과. 2026-12-16 12:30:11 ~ 12:30:25 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261212174231_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261212174231_SELF 검증 기대값 'ALL PASS 19/19' 가 현재 시험 수 23 과 다름",
+   "evidence": "node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager 출력 'ALL PASS 23/23'(2026-12-16 12:30:11). 안 작성(12-12) 뒤 시험 4건이 늘어남",
+   "targets": []
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

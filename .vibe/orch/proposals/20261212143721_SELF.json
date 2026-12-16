@@ -3,7 +3,7 @@
   "at": "2026-12-12T14:37:21+09:00",
   "ms": 1797053841278,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "확장이 멈춘 동안 시간 초과된 포트 연결 확인 tcpopen 을 꺼짐 으로 보지 않음",
   "title": "확장이 멈춘 동안 시간 초과된 포트 연결 확인(tcpOpen)을 '꺼짐'으로 보지 않음",
   "evidence": "server-service.js:139~142 tcpOpen 이 1,500ms 소켓 시간 제한으로 false 를 돌려주고, 127.0.0.1 과 ::1 이 둘 다 false 면 probe 가 'down' 을 돌려줌. 시간 제한 처리 방식이 httpAlive 와 같음. 최근 7일 poll 기록(12-12 14:34 측정): 5173 down 41건 중 34건이 멈춤 중이거나 멈춤 뒤 2초 안, 그중 9건은 30초 안에 down 이 아닌 상태로 바뀜. 8080 down 4건 중 3건, 30초 안 회복 0건. 9건의 원인이 tcpOpen 시간 초과인지는 미확인",
@@ -26,7 +26,189 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:29:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:29:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9892, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:24:57), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1129"
+    },
+    {
+      "at": "2026-12-16T11:30:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:31:19+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 9개(server-service.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/server-service.js.bak_prerestore_20261216_113119) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T11:32:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:35:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9895, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1132"
+    },
+    {
+      "at": "2026-12-16T11:36:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:39:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(20.6초), 문장 규칙 위반 0 · 35.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 server-service.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T11:39:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 11:38 실행. node --check server-service.js, t_server_probe_lag.js = SYNTAX_OK. t_server_probe_lag.js: 반영 전 5/5 PASS(새 시험 없음) → 새 시험 넣고 소스 수정 전 'FAIL 연결 단계 지연 시간 초과 = lag, 상태 유지 {state:down}' → 반영 뒤 6/6 PASS 'ALL PASS'. t_server_service.js: ALL PASS(종료 뒤 상태 down, 팩 포트 측정 포함). python tools/Do · 변경 31개 파일 · 대상 목록 밖 변경 11개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/t_orch_selfcheck.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/vm-settings-panel.js.style.csv, _artifacts/_diagnostics/SCP0009_PERF_20261216/cloud_body_after.sql",
+      "log": ".vibe\\logs\\2026-12-16T11-36-14_20261212143721SELF_claude_orch.log",
+      "sec": 173,
+      "costUsd": 0.7582628000000001,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/t_orch_selfcheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_consult_batch.js",
+        "tools/VibeManager/test/t_flow_panel_novscode.js",
+        "tools/VibeManager/test/t_improve_by_role.js",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_server_probe_lag.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-panel.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/packs/specpack_v1.json",
+        "Doc/_doc_style/vm-settings-panel.js.style.csv",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/cloud_body_after.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/cloud_body_before.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/gen_cloud.py",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/rehearsal.py",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/rehearsal_fw.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/rehearsal_rv.sql",
+        "tools/VibeManager/test/t_orch_ladder_applyfail_gate.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T11:42:47+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 9개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T11:42:47+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_applyfail_cause_gone.js 실패: exit 1 · PASS 10 · FAIL 11 · FAIL ① 대조: 함수가 없는 종전 판정 = 근거 11건 {\"n\":0,\"why\":\"\"} / FAIL ③ S2 에 t_orch_agent.js fail = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ③ S2 실행기 오류(S2|runner) = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ④ S2 시각이 마지막 실패보다 앞 = 11건 그대로 {\"n\":0,\"why\":\"\"} / FAIL ⑤ 같은 안만  · AI 편집 되돌림(대상 파일 9개) · 설치 폴더 다시 복사 1개 · 5건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_applyfail_cause_gone.js 실패 줄 5개만 남음(FAIL 11)"
+    },
+    {
+      "at": "2026-12-16T12:50:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:50:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9951, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:50:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1250"
+    },
+    {
+      "at": "2026-12-16T12:51:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:51:09+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/test/t_project_roundtrip.js)"
+    },
+    {
+      "at": "2026-12-16T12:52:53+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 9개(server-service.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/server-service.js.bak_prerestore_20261216_125253 / t_server_probe_lag.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/test/t_server_probe_lag.js.bak_prerestore_20261216_125253) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T12:54:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T13:01:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 338/338개 파일 통과(PASS 9963, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261216_self1254"
+    },
+    {
+      "at": "2026-12-16T13:01:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T13:03:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(19.4초), 문장 규칙 위반 0 · 20.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 server-service.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T13:03:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 13:02:49 · node --check server-service.js, t_server_probe_lag.js 통과 · t_server_probe_lag.js 반영 전 5/5 PASS → 반영 뒤 6/6 PASS(ALL PASS) · t_server_service.js ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/server-service.js --quiet: '문장 40 | 위반 0'(반영 전 0 → 반영 뒤 0) · run_all.js 는 지 · 변경 30개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T13-01-24_20261212143721SELF_claude_orch.log",
+      "sec": 102,
+      "costUsd": 0.6021390000000001,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_server_probe_lag.js",
+        "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_fp.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_live_auto.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_live_rows.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__gen_param_map_manual.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_audit.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_diff.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_diff_targets.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/domain___lib__domain_check.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/selftest_all.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/spec__doc-spec__gen__spec_xlsx.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/AsisLive__asis_live_fill.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/CloudPkg__cloud_pkg.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/DbConn__golden.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__consult_followup.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__doc_drift.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__noop_apply.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__pivot_col_limit.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__test_combo_sql_lint.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__test_pivot_col_limit.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dbeng__batch_duration_rank.py.diff",
+        "tools/Harness/verify/genflow_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T13:05:30+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T13:04:39+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261211215102_REVIEW",
@@ -40,7 +222,59 @@
     "tools/VibeManager/test/t_server_service.js",
     "tools/VibeManager/test/t_spawn_logcap.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797393243006,
+  "autoFp": "e2013c6302",
+  "applyStartMs": 1797393684021,
+  "interrupted": true,
+  "aiEndMs": 1797393786356,
+  "verifyJudge": {
+    "at": "2026-12-16T13:03:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 11개 파일 통과, 시험 8개 통과(19.4초), 문장 규칙 위반 0 · 20.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1254",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "server-service.js"
+  ],
+  "synced": [
+    "server-service.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_server_probe_lag.js: 반영 전 PASS 5건(연결 단계 시험 없음) → 반영 뒤 PASS 6건 'PASS 연결 단계 지연 시간 초과 = lag, 상태 유지 {state:up, since 유지}', ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/server-service.js",
+      "tools/VibeManager/test/t_server_probe_lag.js"
+    ],
+    "verify_result": "2026-12-16 13:02:49 · node --check server-service.js, t_server_probe_lag.js 통과 · t_server_probe_lag.js 반영 전 5/5 PASS → 반영 뒤 6/6 PASS(ALL PASS) · t_server_service.js ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/server-service.js --quiet: '문장 40 | 위반 0'(반영 전 0 → 반영 뒤 0) · run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "tcpOpen 이 시작+ms+LAG_MS(2,000ms) 넘어 시간 초과를 처리하면 'lag' 반환, probe 가 'lag' 를 그대로 돌려줌(server-service.js:154~159, 168). 거절과 지연 없는 시간 초과는 false 유지. 나머지 시험 대상(t_orch_hotreload, t_proc_registry 등)은 고칠 필요 없음. 옛 코드에서 새 시험이 실패하는지는 미측정(코드상 ::1 연결 거절로 down 이 됨). 앞선 반영 20261213140918_SELF, 20261204105007_SELF 는 tcpOpen 을 건드리지 않음(고치기 전 154줄 원문 확인).",
+    "followups": []
+  },
+  "snap": "prop_20261212143721_SELF",
+  "earlyClosed": "2026-12-16T13:03:30+09:00",
+  "waveMax": 5,
+  "appliedMs": 1797393810685,
+  "effectiveMs": 1797393879854,
+  "effectiveAt": "2026-12-16T13:04:39+09:00"
 }

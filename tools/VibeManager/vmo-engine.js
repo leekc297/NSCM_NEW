@@ -21,7 +21,9 @@ const plain = o => JSON.parse(JSON.stringify(o || {}));
 function enable(on) { REG.on = on === true; if (!REG.on) stop(); return REG.on; }
 const enabled = () => !!REG.on;
 
-function failAll(e, why) { for (const w of e.wait.values()) { clearTimeout(w.t); w.reject(new Error(why)); } e.wait.clear(); }
+// 개선안 20261215235709_INC: code 가 있으면 거절 오류에 붙임(stop = 'ENGINE_STOPPED'). 부르는 쪽이 창 종료로 끝낸 거절을 VM 오류로 남기지 않음
+const STOP_CODE = 'ENGINE_STOPPED';
+function failAll(e, why, code) { for (const w of e.wait.values()) { clearTimeout(w.t); const err = new Error(why); if (code) err.code = code; w.reject(err); } e.wait.clear(); }
 // 기다리는 호출이 있으면 자식과 IPC 가 프로세스를 붙잡음(ref), 없으면 놓음(unref). 시험 프로세스가 엔진 때문에 끝나지 않는 일을 막음
 function idle(e) { try { if (e.wait.size) { e.child.ref(); if (e.child.channel) e.child.channel.ref(); } else { e.child.unref(); if (e.child.channel) e.child.channel.unref(); } } catch { /* 끝난 엔진 */ } }
 function engine() {
@@ -54,13 +56,13 @@ function call(spec, o) {
     try { e.child.send(Object.assign({ id }, plain(spec))); } catch (err) { e.wait.delete(id); clearTimeout(t); idle(e); reject(err); }
   });
 }
-function kill(e) {
-  if (!e) return; e.alive = false; if (REG.eng === e) REG.eng = null; failAll(e, '엔진 멈춤');
+function kill(e, why, code) {
+  if (!e) return; e.alive = false; if (REG.eng === e) REG.eng = null; failAll(e, why || '엔진 멈춤', code);
   try { e.child.kill(); } catch { /* 이미 끝남 */ }
   try { if (e.pid) require('./proc-registry').killTree(e.pid, false); } catch { /* 이미 끝남 */ } // S2 시험 실행기 같은 손자 프로세스까지
 }
 /** 엔진을 끝냄(켜짐 상태는 그대로. 다음 호출이 새 엔진을 띄움) */
-function stop() { kill(REG.eng); }
+function stop() { kill(REG.eng, '엔진 끝냄(창 닫힘)', STOP_CODE); }
 /** 엔진 pid 응답. 꺼져 있으면 거절 */
 function ping() { return call({ module: 'vmo-engine.js', fn: '_childPing' }, { timeoutMs: 60000 }); }
 /** 상태(상황판, 시험용) */
@@ -100,5 +102,5 @@ function childMain() {
   }
 }
 
-module.exports = { enable, enabled, call, ping, stop, status, plain, _childPing, CHILD_FLAG };
+module.exports = { enable, enabled, call, ping, stop, status, plain, _childPing, CHILD_FLAG, STOP_CODE };
 if (IS_CHILD) childMain();

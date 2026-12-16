@@ -51,7 +51,7 @@ function corpTitleSheets(spName, menuMeta, excludeSheets) {
 //   시트 참조만으로는 타이틀 호출을 증명할 수 없다. btn ≠ SEARCH 면 FE 원문에 그 버튼 코드 문자열이 있어야 한다. (2026-10-20 DMF0020 오판 교정)
 function consumesPair(src, pair) {
   if (!consumesSheet(src, pair.sheet)) return false; if (!pair.btn || pair.btn === 'SEARCH') return true;
-  const body = Object.entries(src).filter(([f]) => !/[\\/]__tests__[\\/]/.test(f)).map(([, t]) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')).join('\n');
+  const body = Object.entries(src).filter(([f]) => !/[\\/]__tests__[\\/]/.test(f) && !/\.(test|spec)\.tsx?$/.test(f)).map(([, t]) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')).join('\n');
   return new RegExp(`['"\`/]${pair.btn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\`/]`).test(body);
 }
 function corpAllTitlePairs(menuMeta) { return menuMeta.filter(r => { const n = r.proc_nm || r.proc || ''; return TITLE_SP_RE.test(n) && !TITLE_EXCLUDE_RE.test(n); }).map(r => ({ sheet: r.sheet, btn: r.btn || 'SEARCH', proc: r.proc })); }
@@ -62,7 +62,7 @@ function corpAllTitleSheets(menuMeta) { return [...new Set(menuMeta.filter(r => 
 function consumesSheet(src, sheet) {
   const constTxt = Object.entries(src).filter(([f]) => /constants\.ts$/.test(f)).map(([, t]) => t).join('\n');
   const keys = [...constTxt.matchAll(/(\w+)\s*[=:]\s*'([^']+)'/g)].filter(m => m[2] === sheet).map(m => m[1]);
-  const body = Object.entries(src).filter(([f]) => !/constants\.ts$/.test(f) && !/[\\/]__tests__[\\/]/.test(f)).map(([, t]) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')).join('\n');
+  const body = Object.entries(src).filter(([f]) => !/constants\.ts$/.test(f) && !/[\\/]__tests__[\\/]/.test(f) && !/\.(test|spec)\.tsx?$/.test(f)).map(([, t]) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')).join('\n');
   if (keys.some(k => new RegExp(`\\b[A-Z][A-Z0-9_]*\\.${k}\\b`).test(body))) return true;
   const esc = sheet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`['"\`/]${esc}['"\`/]`).test(body);

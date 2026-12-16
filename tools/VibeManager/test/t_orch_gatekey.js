@@ -68,4 +68,14 @@ chk('33 자릿수가 달라 잘리는 자리가 밀려도 같은 실패(자리 1
 chk('34 잘린 문장 앞쪽 실패 이름이 다르면 새 실패', same(cut(a1), cut(A('20261214061020_INC', '20261214061022_INC', 3, { name: '다른 확인' })), cut(A('20261214071020_INC', '20261214071022_INC', 3, { name: '다른 확인' }))) === false);
 chk('35 안 잘린 반영 전 문장에 실패 줄이 더해지면 새 실패', same(p1, `${p2} / FAIL 셋째`, `${p3} / FAIL 셋째`) === false && same(p1, cut(long(15332)), cut(long(972))) === false);
 chk('36 반영 전 문장이나 다시 돌린 문장이 없으면 새 실패', same('', p2, p3) === false && same(p1, p2, '') === false && same(undefined, p2, p3) === false);
+// 개선안 20261212152828_SELF: run_all.js 가 실패 줄을 200자에서 자르고 ' / ' 로 다음 줄을 붙임. 초 값 자릿수(0.9s, 10.1s)가 바뀌면 잘리는 위치가 밀려 문장 가운데가 달라짐
+const longL = sec => `FAIL R2 팩 긴이름(asisLang) selftest 종료 코드 0 ${sec}s ${'설명 '.repeat(80)}`.slice(0, 200);
+const L2 = (sec, o) => T(2, [longL(sec), `FAIL ${(o && o.name) || '둘째 확인'} ${sec}s`]);
+const m1 = L2('0.9'), m2 = L2('10.1');
+chk('37 200자에서 잘린 실패 줄 뒤에 다른 줄(300자 안), 0.9s 와 10.1s = 새 실패 0건(앞뒤 바꿔도 같음)', m1.length < 300 && longL('0.9').length === 200 && K(m1, m2) === 0 && K(m2, m1) === 0 && gateNewBad({ detail: [m1] }, { detail: [m2] }).length === 0, `${m1.length}자, 새 실패 ${K(m1, m2)}건`);
+const L3 = (sec, o) => T(3, [longL(sec), `FAIL ${(o && o.name) || '둘째 확인'} ${sec}s ${'뒤 '.repeat(20)}`, `FAIL 셋째 ${sec}s ${'끝 '.repeat(30)}`]);
+chk('38 200자에서 잘린 줄 뒤에 줄이 붙고 300자에서도 잘림, 0.9s 와 10.1s = 새 실패 0건', L3('0.9').length > 300 && K(cut(L3('0.9')), cut(L3('10.1'))) === 0 && K(cut(L3('10.1')), cut(L3('0.9'))) === 0, `새 실패 ${K(cut(L3('0.9')), cut(L3('10.1')))}건`);
+chk('39 잘린 줄은 같고 뒤 줄 실패 이름이 다르면 새 실패', K(m1, L2('10.1', { name: '다른 확인' })) === 1 && K(cut(L3('0.9')), cut(L3('10.1', { name: '다른 확인' }))) === 1);
+chk('40 잘린 줄 앞부분이 다르면 새 실패', K(m1, m2.replace('긴이름', '짧은이름')) === 1);
+chk('41 반영 전 2줄, 반영 뒤 같은 2줄에 줄이 더 붙으면 새 실패', K(m1, `${m2} / FAIL 셋째`) === 1);
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -19,7 +19,7 @@ import { judgePeriodReverse } from '../../../tools/E2E/lib/shellcheck';
 import { dropdownOptions, parseCsv, probe } from '../../../tools/E2E/lib/probe';
 import { judgeLabel, loadLabelAliases } from '../../../tools/E2E/lib/labelalias';  // TO-BE 라벨 별칭(CR-092 SCP·SSP Valid→Active, 2026-10-30)
 import { clickSheetTab, closeVisibleDialogs, condColForOpts, ensureRows, findCondAny as findCond, periodReverseTry, periodShiftEnd, pickComboOption, tagPopup, waitAlert } from '../../../tools/E2E/lib/smoke-extra';
-import { useScreenLookups, evalExpr, evalRules, loadAccountCtx, parseRules, type CondCtx } from '../../../tools/E2E/lib/condeval';  // 계정 그룹 컨텍스트(D3 GROUP 조건 · 2026-10-30)  // 모드 전환 뒤 숨은 조건까지(2026-10-29)
+import { factsCtx, screenFact, useScreenLookups, evalExpr, evalRules, loadAccountCtx, parseRules, type CondCtx } from '../../../tools/E2E/lib/condeval';  // 계정 그룹 컨텍스트(D3 GROUP 조건 · 2026-10-30)  // 모드 전환 뒤 숨은 조건까지(2026-10-29)
 import { staleKids } from '../../../tools/E2E/lib/cellclear';
 import { extraButtons } from '../../../tools/E2E/lib/extrabtn';
 import { combine, loadFormScen, loadResults, runFormScen, saveResult, scenariosOfRow, setVars } from '../../../tools/E2E/lib/formscen';  // 2026-11-16 폼 저장형 화면 시나리오
@@ -86,7 +86,7 @@ const spPairKind = (tobeProc: string): string => {
 };
 const asisEntryCall = (tobeProc: string): string => {
   try {
-    const sd = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID);
+    const sd = screenFact(ID);
     const ents = parseCsv(fs.readFileSync(path.join(sd, 'actions_entries.csv'), 'utf8').replace(/^﻿/, '')).filter(e => /^(Form_Load|OnLoad|InitControl|InitForm)$/i.test(e.handler || ''));
     const meths = new Map(ents.map(e => [e.method, e]));
     const pairs = parseCsv(fs.readFileSync(path.join(ROOT, 'tools', 'Harness', 'rules', 'sp_pair.csv'), 'utf8').replace(/^﻿/, '')).filter(z => (z.menu_id || '').toUpperCase() === ID && (z.tobe_proc || '').toUpperCase() === tobeProc.toUpperCase());
@@ -112,7 +112,9 @@ const mctxOf = () => { const n = CUR.nscm; if (!n) return undefined; const rows 
 // 2026-11-07 T142: 스냅샷 행(원장 target '<ID> 스냅샷 …' · _snap.spec 전용)은 규칙 묶음 판정(A5 컬럼 구성·H4 가로 스크롤 등 RULE_SCREEN 전체 put)이 덮지 않는다 —
 //   chain6b 에서 골든 없는 헤더·미승인 화면샷 행이 @trace 결과로 PASS 가 돼 '승인대기' 에서 빠졌다(SCP0037/0084/0122/0131)
 const SNAP_IDS = new Set(ID && fs.existsSync(LEDGER) ? parseCsv(fs.readFileSync(LEDGER, 'utf8')).filter(r => /스냅샷/.test(r.target || '')).map(r => r.row_id) : []);
-const put = (row_id: string, result: Res['result'], evidence: string) => { if (SNAP_IDS.has(row_id)) return; results.push({ row_id, result, evidence: evidence.slice(0, 900), tobe_ref: 'E2E @trace', cond: COND_HASH.get(row_id), mctx: mctxOf(), run: RUN_ID }); };
+// VMO 20261213025307_SELF: AS-IS 단계가 대상 아닌 프로젝트(factsCtx().na)면 TRACE 행(AS-IS 원문에서만 나옴)은 NA 와 사유로 기록
+const FACTS_NA = factsCtx().na;
+const put = (row_id: string, result: Res['result'], evidence: string) => { if (SNAP_IDS.has(row_id)) return; if (FACTS_NA) { result = 'NA'; evidence = `${FACTS_NA} ${evidence}`; } results.push({ row_id, result, evidence: evidence.slice(0, 900), tobe_ref: 'E2E @trace', cond: COND_HASH.get(row_id), mctx: mctxOf(), run: RUN_ID }); };
 // 동적 facts(실행 시 수집) — 조회조건 콤보 code↔name · 팝업 선택 행 필드 · 사이트 유형 표본 → Doc/verify/<ID>/dyn_facts.json (2026-10-27 사용자 요청: 정합검증에 필요한 동적 데이터도 facts 로 보존)
 const DYN: { combos: Record<string, { c: string; v: string }[]>; popupFields: Record<string, string[]>; at: string } = { combos: {}, popupFields: {}, at: '' };
 const dynFlush = (nscm?: Nscm) => { if (!ID) return; try { const p0 = path.join(DIR, 'dyn_facts.json'); const prev = fs.existsSync(p0) ? JSON.parse(fs.readFileSync(p0, 'utf8')) as typeof DYN : { combos: {}, popupFields: {}, at: '' };
@@ -172,12 +174,12 @@ async function divFixedOf(root: import('@playwright/test').Locator, id: string):
   const dis = await cb.evaluate((e: Element) => (e as HTMLInputElement).disabled || e.getAttribute('aria-disabled') === 'true' || !!e.closest('.Mui-disabled')).catch(() => false);
   if (!dis) return null;
   const shown = ((await cb.inputValue().catch(() => '')) || (await root.innerText().catch(() => ''))).replace(/\s+/g, ' ').trim().slice(0, 40);
-  let asis = ''; try { for (const a of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^﻿/, ''))) if (a.kind === 'STATE' && /Division[^.]*\.Enabled$/i.test(a.target || '') && /^false$/i.test(String(a.value || '').trim())) { asis = `${a.target}=false · ${a.method}:${a.line}`; break; } } catch { /* 사실 없음 */ }
+  let asis = ''; try { for (const a of parseCsv(fs.readFileSync(screenFact(id, 'actions.csv'), 'utf8').replace(/^﻿/, ''))) if (a.kind === 'STATE' && /Division[^.]*\.Enabled$/i.test(a.target || '') && /^false$/i.test(String(a.value || '').trim())) { asis = `${a.target}=false · ${a.method}:${a.line}`; break; } } catch { /* 사실 없음 */ }
   return { shown, asis };
 }
 
 // 2026-11-20 T501~T504(SCP0028): 팝업을 여는 AS-IS 기능 버튼 경로(this.<btn>.Click → 팝업 → OK → FindInput·FindDelete) 사실 — 'BTN 팝업 경로' 시험과 G4·W4 E4 가 함께 쓴다
-const BTNPOP = (() => { try { const ents = ID ? parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), 'utf8').replace(/^﻿/, '')) : []; return { ents, ps: ID ? popupButtonPaths(ROOT, ID) : [] as BtnPath[] }; } catch { return { ents: [] as Record<string, string>[], ps: [] as BtnPath[] }; } })();
+const BTNPOP = (() => { try { const ents = ID ? parseCsv(fs.readFileSync(screenFact(ID, 'actions_entries.csv'), 'utf8').replace(/^﻿/, '')) : []; return { ents, ps: ID ? popupButtonPaths(ROOT, ID) : [] as BtnPath[] }; } catch { return { ents: [] as Record<string, string>[], ps: [] as BtnPath[] }; } })();
 const viaPopBtn = (meth: string): BtnPath | null => (meth ? onlyViaPopupButtons(BTNPOP.ents, BTNPOP.ps, meth) : null);
 const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** T501: AS-IS 버튼 글자(Designer Text)와 같은 이름의 TO-BE 버튼 — 단축키 붙은 공용 툴바 단추('Delete(F9)' · T430)·대화상자·그리드·조회영역 안 버튼은 제외 */
@@ -418,7 +420,7 @@ async function h2RuntimeEdit(nscm: Nscm, cr: Record<string, string>, atoms: { fl
 }
 
 /** T541·T542(2026-11-25 SCP0005): AS-IS 화면 원문(files.csv current 의 .cs · Designer·AssemblyInfo 제외) 줄 목록 */
-const ASIS_SRC = (() => { const out: { file: string; lines: string[] }[] = []; try { for (const f of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'files.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const rel = String(f.file || ''); if (!/\.cs$/i.test(rel) || /\.Designer\.cs$|AssemblyInfo\.cs$/i.test(rel) || !/^(current|only)$/.test(String(f.variant || ''))) continue; /* 2026-12-01 T776(SSP0014 E4): files.csv variant 'only'(사본이 1개인 화면) 도 원문으로 읽음 */ const fp = path.join(ROOT, 'GSCM', ...rel.split('\\')); if (fs.existsSync(fp)) out.push({ file: path.basename(fp), lines: fs.readFileSync(fp, 'utf8').split(/\r?\n/) }); } } catch { /* 사실 없음 = 빈 목록 */ } return out; })();
+const ASIS_SRC = (() => { const out: { file: string; lines: string[] }[] = []; try { for (const f of parseCsv(fs.readFileSync(screenFact(ID, 'files.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const rel = String(f.file || ''); if (!/\.cs$/i.test(rel) || /\.Designer\.cs$|AssemblyInfo\.cs$/i.test(rel) || !/^(current|only)$/.test(String(f.variant || ''))) continue; /* 2026-12-01 T776(SSP0014 E4): files.csv variant 'only'(사본이 1개인 화면) 도 원문으로 읽음 */ const fp = path.join(ROOT, 'GSCM', ...rel.split('\\')); if (fs.existsSync(fp)) out.push({ file: path.basename(fp), lines: fs.readFileSync(fp, 'utf8').split(/\r?\n/) }); } } catch { /* 사실 없음 = 빈 목록 */ } return out; })();
 /** T541: AS-IS 원문에서 칸 값·후보를 쓰는 문장(행 값 대입 · SetValue·SetText · 콤보 설정 · Cells[..].Value/Text) 위치 — 칸 번호 변수(x = GetColumnIndex(DefColumns.칸)) 포함 */
 /** 2026-11-26 T659: AS-IS 지역 변수 → 그 변수에 대입되는 그리드 칸(원문 `v = …GetValue(…GetColumnIndex(DefColumns.X))`). 대입 칸이 하나일 때만(여럿·없음 = '')
  *  DMF0005 `sDivision` = DIVISION_ID(cs 대입 28곳 모두 같은 칸) — 종전 이름 관례(s+Division → DIVISION)로는 그리드 칸을 못 찾아 E4 위반 입력 생성 불가 71행 */
@@ -467,9 +469,9 @@ function emptyEquiv(v: string): string {
   return '';
 }
 /** T700: AS-IS 필수 칸(머리글 끝 '*' · Save 때 DataUtil.checkRequiredOfSpread 가 CheckValid 보다 먼저 검사)과 칸 최대 길이(grid_columns_asis.csv) */
-const ASIS_REQ = (() => { const req = new Set<string>(); const max: Record<string, number> = {}; try { for (const g of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'grid_columns_asis.csv'), 'utf8').replace(/^﻿/, ''))) { const c = String(g.column || '').toUpperCase(); if (!c) continue; if (/\*\s*$/.test(String(g.label || ''))) req.add(c); const n = Number(g.max_length || ''); if (n > 0 && !(c in max)) max[c] = n; } } catch { /* 사실 없음 = 필수 칸 모름 */ } return { req, max }; })();
+const ASIS_REQ = (() => { const req = new Set<string>(); const max: Record<string, number> = {}; try { for (const g of parseCsv(fs.readFileSync(screenFact(ID, 'grid_columns_asis.csv'), 'utf8').replace(/^﻿/, ''))) { const c = String(g.column || '').toUpperCase(); if (!c) continue; if (/\*\s*$/.test(String(g.label || ''))) req.add(c); const n = Number(g.max_length || ''); if (n > 0 && !(c in max)) max[c] = n; } } catch { /* 사실 없음 = 필수 칸 모름 */ } return { req, max }; })();
 /** T701(2026-11-27 SCP0005 H2 V-0810a59e·V-c099fa4f): AS-IS 기존 행에서 늘 잠긴 칸(edit_expect existing_row 'N' · 조건 없음) — 편집색 칠하기 범위에 들어가도 입력 불가 칸이라 TO-BE 기대 = CR-016 입력 불가 칸 흰색 */
-const ASIS_LOCKED_EXISTING = (() => { const s = new Set<string>(); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'edit_expect.csv'), 'utf8').replace(/^﻿/, ''))) if (String(z.existing_row || '') === 'N' && !String(z.existing_cond || '').trim().startsWith('RULES') && !String(z.ambiguous || '').trim()) s.add(String(z.column || '').toUpperCase()); } catch { /* 사실 없음 */ } return s; })();
+const ASIS_LOCKED_EXISTING = (() => { const s = new Set<string>(); try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'edit_expect.csv'), 'utf8').replace(/^﻿/, ''))) if (String(z.existing_row || '') === 'N' && !String(z.existing_cond || '').trim().startsWith('RULES') && !String(z.ambiguous || '').trim()) s.add(String(z.column || '').toUpperCase()); } catch { /* 사실 없음 */ } return s; })();
 /** T700(2026-11-27 SCP0005 MSG00167 3행 · H2 cs:1305/1313 2행): 잠긴 파생 칸(City Name)을 비우는 입력.
  *  종전 = 원천 칸(City)을 '' 로 비움 → AS-IS SetCityCode(cs:1347~1357)가 Country 도 비워 필수 검사(cs:653)가 먼저 막고 CheckValid(cs:1303) 에 닿지 않았다(AS-IS 도 같은 입력이면 같은 결과).
  *  원천 칸이 AS-IS 필수(*)면 '' 대신 없는 코드(Z…)를 넣어 파생 칸만 비게 하고, 함께 비워진 다른 필수 칸은 원래 값으로 되돌린다(AS-IS Country 칸 직접 입력은 셀 변경 이벤트 분기 없음 cs:1066~1071).
@@ -533,11 +535,11 @@ function asisSumGuard(meth: string, msg: string): { cols: string[]; n: number; r
   return null;
 }
 /** T550(2026-11-25): AS-IS 메시지 사전(Doc/asisfacts/db/meta/dbo.TB_FX_MessageInfo.csv Ko·En·Ch) — ASIS 문장 행은 원장에 문구가 없고 같은 메시지 TRACE 대조가 없을 수 있다 */
-const ASIS_MSG = (() => { const m = new Map<string, string[]>(); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'db', 'meta', 'dbo.TB_FX_MessageInfo.csv'), 'utf8').replace(/^﻿/, ''))) if (z.MessageID) m.set(z.MessageID, [z.Ko, z.En, z.Ch].filter(Boolean)); } catch { /* 사전 없음 */ } return (id: string) => m.get(id) || []; })();
+const ASIS_MSG = (() => { const m = new Map<string, string[]>(); try { for (const z of parseCsv(fs.readFileSync(path.join(factsCtx().dir, 'db', 'meta', 'dbo.TB_FX_MessageInfo.csv'), 'utf8').replace(/^﻿/, ''))) if (z.MessageID) m.set(z.MessageID, [z.Ko, z.En, z.Ch].filter(Boolean)); } catch { /* 사전 없음 */ } return (id: string) => m.get(id) || []; })();
 /** T542: AS-IS 셀 상한(cell_rules.csv max) */
-const CELLMAX = (() => { const o: Record<string, string> = {}; try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'cell_rules.csv'), 'utf8').replace(/^\uFEFF/, ''))) if (z.column && z.max && !(z.column in o)) o[z.column] = z.max; } catch { /* 사실 없음 */ } return o; })();
+const CELLMAX = (() => { const o: Record<string, string> = {}; try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'cell_rules.csv'), 'utf8').replace(/^\uFEFF/, ''))) if (z.column && z.max && !(z.column in o)) o[z.column] = z.max; } catch { /* 사실 없음 */ } return o; })();
 /** T540: AS-IS Save 진입점(SaveButton · btnSave Click)에서 닿는 메서드 */
-const H2_SAVE_REACH = (() => { const s = new Set<string>(); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) if (/^SaveButton$|btnSave\b.*Click|^this\.btnSave/i.test(String(z.entry || '')) || /^SaveButton$/i.test(String(z.handler || ''))) s.add(String(z.method || '')); } catch { /* 사실 없음 */ } return s; })();
+const H2_SAVE_REACH = (() => { const s = new Set<string>(); try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) if (/^SaveButton$|btnSave\b.*Click|^this\.btnSave/i.test(String(z.entry || '')) || /^SaveButton$/i.test(String(z.handler || ''))) s.add(String(z.method || '')); } catch { /* 사실 없음 */ } return s; })();
 /** T540(2026-11-25 SCP0005 H2 V-17e451a7·V-e63ff383): 저장 검증 메서드(Save 진입점 경로)가 조건 만족 행의 규칙 칸을 오류 색(InvalidColor)으로 칠하는 규칙 — 조회 상태에는 그 색이 없다.
  *  조건을 만족하는 기존 행 하나에서 규칙·조건 밖 편집 가능 칸을 다른 값으로 바꿔 수정 표시를 만들고, 쓰기 요청을 막은 채 Save → 규칙 칸 색이 바뀌는지(오류 표시 클래스 · AS-IS 색 · Save 전과 다른 배경) 잰다.
  *  끝에 화면을 다시 열어 편집을 버린다 */
@@ -816,7 +818,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       if (!want.length) { put(x.row_id, '판정필요', `AS-IS 버튼 메서드 미식별 — TO-BE 보이는 버튼: ${vis.join(', ').slice(0, 200)}`); continue; }
       // 2026-11-10 T193(SCP0108 3번 · 사용자 판정 '결함 아님'): AS-IS Delete 가 신규 행만 지우는데(asisDeleteNewOnly) Insert 는 무동작(빈 재정의 또는 실행 문장 0)이면
       //   AS-IS 에서도 Delete 가 지울 행이 생기지 않는다 — TO-BE Delete 버튼 누락은 결함 아님(SCP0108_CAPA_LOB_Report.cs:1284-1286 Insert 빈 본문 · 1302-1304 FlagI 만 삭제)
-      if (miss.some(b => /^delete$/i.test(b))) { try { const acts0 = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8').replace(/^﻿/, '')); const ents0 = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), 'utf8').replace(/^﻿/, '')); const dn = asisDeleteNewOnly(acts0); const insNo = asisInsertNoop(acts0, ents0); if (dn.newOnly && insNo.noop) { miss = miss.filter(b => !/^delete$/i.test(b)); tabNote += ` · Delete 누락 결함 아님(AS-IS Delete 신규 행 전용 ${dn.ref} · Insert 무동작 ${insNo.ref} → 지울 행이 생기지 않음 · T193)`; } } catch { /* 사실 파일 없음 */ } }
+      if (miss.some(b => /^delete$/i.test(b))) { try { const acts0 = parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8').replace(/^﻿/, '')); const ents0 = parseCsv(fs.readFileSync(screenFact(ID, 'actions_entries.csv'), 'utf8').replace(/^﻿/, '')); const dn = asisDeleteNewOnly(acts0); const insNo = asisInsertNoop(acts0, ents0); if (dn.newOnly && insNo.noop) { miss = miss.filter(b => !/^delete$/i.test(b)); tabNote += ` · Delete 누락 결함 아님(AS-IS Delete 신규 행 전용 ${dn.ref} · Insert 무동작 ${insNo.ref} → 지울 행이 생기지 않음 · T193)`; } } catch { /* 사실 파일 없음 */ } }
       // 없어야 할 버튼(EG410) — AS-IS 목록은 재정의 버튼 위주라 상속 버튼이 빠질 수 있어 확인 대상(ERROR) · 누락 FAIL 이 먼저
       const extra = extraButtons(vis, want, excl);
       put(x.row_id, miss.length ? 'FAIL' : extra.length ? 'ERROR' : 'PASS', `${extra.length ? `[확인 대상] AS-IS 목록에 없는 기능 버튼 노출 ${extra.join('·')} · ` : ''}AS-IS 버튼 ${want.join('·')} → TO-BE ${miss.length ? `누락 ${miss.join('·')}` : '전부 노출'}${tabNote}${excl.length ? ` · 대조표 제외 결정 ${excl.join('·')}(비교 제외)` : ''} (보이는 버튼: ${vis.join(', ').slice(0, 220)})${(condOf(x).custom || []).length ? ` · AS-IS ButtonList 항목 ${condOf(x).custom!.join('·')} 은 수동 대조` : ''}`);
@@ -943,7 +945,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
         // 변화 0 인데 잴 수단이 없었으면(하위 빈값 그대로 · 후보 목록 못 읽음) 측정 실패 = ERROR — 화면 결함(FAIL)로 쓰지 않는다(T3)
         const measurable = after.some(kd => !blank(kd.before) || (kd.optsBefore && kd.optsAfter));
         // 하위 선택 값 초기화(EG084) — AS-IS 핸들러가 그 하위를 비우면 값이 남아 있을 때 FAIL. 재요청만으로 PASS 하던 빈틈
-        const acts0 = (() => { try { return parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8')); } catch { return [] as Record<string, string>[]; } })();
+        const acts0 = (() => { try { return parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8')); } catch { return [] as Record<string, string>[]; } })();
         const stale = staleKids(after.map(kd => ({ name: kd.name, before: kd.before, after: kd.after, asisClears: acts0.some(a => a.kind === 'VALUE_CLEAR' && (c.handlers || []).includes(a.method) && (a.target || '').includes(kd.name) && !acts0.some(z => z.kind === 'VALUE_SET' && z.method === a.method && (z.target || '').includes(kd.name) && Number(z.line) > Number(a.line))) }))); /* 2026-11-10 T219(SSP0060 v5 C1 'Company 변경 → AS-IS 는 cboPlanDate 비우는데 값 유지' 허위): 같은 핸들러에서 비운 뒤 다시 선택(cs:7199 SelectedIndex=-1 → cs:7228 SelectedIndex=0 첫 후보)하면 최종 상태는 비움이 아님 */
         const res: Res['result'] = stale.length ? 'FAIL' : !wantKids ? (comboReq.length ? 'PASS' : '판정필요') : missingKids.length === wantKids ? 'FAIL' : ok ? 'PASS' : measurable ? 'FAIL' : 'ERROR';
         const via = c.rebindVia === 'memory' ? ' · AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보 재요청 0건 정상)' : '';
@@ -1001,10 +1003,10 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     //   A5 표시 여부는 화면에 보이는 모든 그리드의 표시 컬럼 합집합으로 본다(다른 그리드에 있으면 표시된 것)
     // T203: 컬럼마다 AS-IS 소속 시트(grid_effective) → 같은 이름의 TO-BE 그리드(DataGrid props 시트 이름)에서만 표시 여부를 본다
     const gridSh = (await gridSheetsResolved(p, ID).catch(() => [])) || []; const nSh = (t: string) => String(t || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
-    const colSheets = (() => { const m = new Map<string, string[]>(); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'grid_effective.csv'), 'utf8').replace(/^﻿/, ''))) { const k = String(z.column || '').toUpperCase(); if (!k) continue; const a0 = m.get(k) || []; if (z.sheet && !a0.includes(z.sheet)) a0.push(z.sheet); m.set(k, a0); } } catch { /* 사실 없음 */ } return m; })();
+    const colSheets = (() => { const m = new Map<string, string[]>(); try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'grid_effective.csv'), 'utf8').replace(/^﻿/, ''))) { const k = String(z.column || '').toUpperCase(); if (!k) continue; const a0 = m.get(k) || []; if (z.sheet && !a0.includes(z.sheet)) a0.push(z.sheet); m.set(k, a0); } } catch { /* 사실 없음 */ } return m; })();
     // 2026-11-17 사용자의견(SCP0104 v22 1번 'WIDTH = 0 으로 설정되어 있으면 표시하지 않음. 오류 아님'): AS-IS 메타 COLUMN_WIDTH 0 은 VISIBLE_FLAG Y 여도 화면에 안 보임 → 기대 '숨김'
     const asisW0 = new Set<string>();
-    { const gp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'grid_columns_asis.csv'); if (fs.existsSync(gp)) for (const g of parseCsv(fs.readFileSync(gp, 'utf8'))) if ((g.source || '') === 'META' && String(g.width ?? '').trim() === '0') asisW0.add(`${nSh(g.sheet || '')}|${(g.column || '').toUpperCase()}`); }
+    { const gp = screenFact(ID, 'grid_columns_asis.csv'); if (fs.existsSync(gp)) for (const g of parseCsv(fs.readFileSync(gp, 'utf8'))) if ((g.source || '') === 'META' && String(g.width ?? '').trim() === '0') asisW0.add(`${nSh(g.sheet || '')}|${(g.column || '').toUpperCase()}`); }
     const shownIn = (b: string): { shown: boolean | null; how: string; sheet?: string } => { const shs = colSheets.get(b.toUpperCase()) || []; const gs = gridSh.filter(g => shs.some(h => nSh(h) === nSh(g.sheet))); if (gs.length) return { shown: gs.some(g => g.cols.some(c2 => c2.toUpperCase() === b.toUpperCase())), how: `시트 '${gs[0].sheet}' 그리드(${gs[0].how})`, sheet: gs[0].sheet }; if (vis.some(c2 => c2.toUpperCase() === b.toUpperCase())) return { shown: true, how: '메인 그리드' }; return { shown: null, how: `AS-IS 시트 ${shs.join('/') || '?'} 의 TO-BE 그리드를 화면에서 찾지 못함` }; };
     const colInfoOf = async (b: string) => probe.colInfo(p, b);
     // A5 ENTRY — AS-IS 유효 그리드 컬럼 집합 ⊆ TO-BE 그리드(숨김 포함) · Division 별 '숨김' 은 제외
@@ -1087,7 +1089,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       put(x.row_id, missing.length || extra.length ? 'FAIL' : 'PASS', `그리드 컬럼 구성(AS-IS Div ${divKey || '40'} 기준 ${a5Diff.length}컬럼 대조): ${missing.length ? `누락(AS-IS 표시인데 TO-BE 미표시) ${missing.length}개 = ${missing.join(', ')}` : '누락 없음'} · ${extra.length ? `추가(AS-IS 숨김인데 TO-BE 표시) ${extra.length}개 = ${extra.join(', ')}` : '추가 없음'}`);
     }
     // 2026-11-17: 잘린 RULES 조건 → 원천 edit_expect.csv 의 같은 컬럼 조건 중 잘린 앞부분으로 시작하는 전문
-    const EE_FULL = (() => { try { return parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'edit_expect.csv'), 'utf8')); } catch { return [] as Record<string, string>[]; } })();
+    const EE_FULL = (() => { try { return parseCsv(fs.readFileSync(screenFact(ID, 'edit_expect.csv'), 'utf8')); } catch { return [] as Record<string, string>[]; } })();
     const fullCond = (col: string, cut: string): string => {
       const head = String(cut || '').replace(/…$/, '');
       for (const r of EE_FULL.filter(q => (q.column || '').toUpperCase() === String(col || '').toUpperCase()))
@@ -1133,10 +1135,10 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     const nr = hasInsert ? await probe.findRow(p, 'new') : null;
     // 2026-11-19 SSP0014 미검증 해소(T354): TO-BE Insert 가 없고 AS-IS Insert 도 실행 문장이 없으면(InsertButton 본문 주석뿐 — SSP0014 cs:254~257) 신규행 자체가 없는 화면 = D4 NA(근거 actions.csv).
     //   AS-IS 에 Insert 실행 문장이 있으면 종전처럼 판정필요(TO-BE 가 Insert 를 뺀 것인지 사람 확인)
-    const insNoopD4 = !hasInsert ? (() => { const ep = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), ap = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'); if (!fs.existsSync(ep) || !fs.existsSync(ap)) return { noop: false, ref: '' }; return asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8')), parseCsv(fs.readFileSync(ep, 'utf8'))); })() : { noop: false, ref: '' };
+    const insNoopD4 = !hasInsert ? (() => { const ep = screenFact(ID, 'actions_entries.csv'), ap = screenFact(ID, 'actions.csv'); if (!fs.existsSync(ep) || !fs.existsSync(ap)) return { noop: false, ref: '' }; return asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8')), parseCsv(fs.readFileSync(ep, 'utf8'))); })() : { noop: false, ref: '' };
     if (!hasInsert) for (const { x } of cols.filter(t => t.x.rule_id === 'D4')) put(x.row_id, insNoopD4.noop ? 'NA' : '판정필요', insNoopD4.noop ? `Insert 버튼 비노출 · AS-IS Insert 도 무동작(${insNoopD4.ref}) — 신규행이 없는 화면이라 신규행 기본값(D4) 대상 없음` : 'Insert 버튼 비노출 — 신규행 기본값(D4) 측정 대상 없음');
-    else if (!nr && !insDlg && (() => { const insNoop = (() => { const ep = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), ap = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'); if (!fs.existsSync(ep) || !fs.existsSync(ap)) return { noop: false, ref: '' }; return asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8')), parseCsv(fs.readFileSync(ep, 'utf8'))); })(); return insNoop.noop; })()) for (const { x } of cols.filter(t => ['D4', 'E1', 'C3', 'C2', 'C6', 'H2'].includes(t.x.rule_id))) put(x.row_id, 'NA', 'Insert 무동작 = AS-IS 파리티(실행 문장 없음) — 신규 행 없음이 정상');
-    else if (!nr) { const ig = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { return { guarded: false, guard: '', ref: '' }; } })(); /* T190 — AS-IS Insert 전제 guard 를 못 맞춘 신규행 없음 = 측정 실패 */ for (const { x } of cols.filter(t => ['D4', 'E1', 'C3', 'C2', 'C6', 'H2'].includes(t.x.rule_id))) put(x.row_id, insDlg || ig.guarded ? 'ERROR' : 'FAIL', insDlg ? `[측정 경로 없음] Insert 가 대화상자를 띄움(신규 행 직접 생성 아님) '${insDlg}'` : ig.guarded ? `[측정 경로 없음] 조회 후 Insert 했으나 신규행 없음 — AS-IS Insert 전제(${ig.ref} · ${ig.guard}) 를 검사기가 맞추지 못함 · 신규행 검사 미측정` : '조회 후 Insert 했으나 신규행 없음'); }
+    else if (!nr && !insDlg && (() => { const insNoop = (() => { const ep = screenFact(ID, 'actions_entries.csv'), ap = screenFact(ID, 'actions.csv'); if (!fs.existsSync(ep) || !fs.existsSync(ap)) return { noop: false, ref: '' }; return asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8')), parseCsv(fs.readFileSync(ep, 'utf8'))); })(); return insNoop.noop; })()) for (const { x } of cols.filter(t => ['D4', 'E1', 'C3', 'C2', 'C6', 'H2'].includes(t.x.rule_id))) put(x.row_id, 'NA', 'Insert 무동작 = AS-IS 파리티(실행 문장 없음) — 신규 행 없음이 정상');
+    else if (!nr) { const ig = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { return { guarded: false, guard: '', ref: '' }; } })(); /* T190 — AS-IS Insert 전제 guard 를 못 맞춘 신규행 없음 = 측정 실패 */ for (const { x } of cols.filter(t => ['D4', 'E1', 'C3', 'C2', 'C6', 'H2'].includes(t.x.rule_id))) put(x.row_id, insDlg || ig.guarded ? 'ERROR' : 'FAIL', insDlg ? `[측정 경로 없음] Insert 가 대화상자를 띄움(신규 행 직접 생성 아님) '${insDlg}'` : ig.guarded ? `[측정 경로 없음] 조회 후 Insert 했으나 신규행 없음 — AS-IS Insert 전제(${ig.ref} · ${ig.guard}) 를 검사기가 맞추지 못함 · 신규행 검사 미측정` : '조회 후 Insert 했으나 신규행 없음'); }
     if (hasInsert && !nr) return;
     // Insert 가 맨 위에 넣으면 기존행 인덱스가 밀린다 — 기존행은 CRUD_TYPE 로 다시 찾는다
     const ex2 = hasInsert ? await probe.findRow(p, 'existing') : ex;
@@ -1467,9 +1469,9 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     // 위반 입력은 신규행에 넣는다(기존행은 키 컬럼이 잠겨 FROM/TO·Site 위반을 만들 수 없다) — Insert 가 있으면 1행 추가해 공용으로 쓴다
     const nrE4 = (await nscm.subButtonVisible('Insert')) ? await (async () => { await nscm.clickInsert({ timeout: 10_000, noWaitAfter: true }).catch(() => undefined); await p.waitForTimeout(800); await nscm.clearDialogs(); const q = await probe.findRow(p, 'new'); if (q) await fillPrereq(p, ID, q.row, { isNew: true }); return q; })() : null;  // T176 선행 칸 먼저
     const f1Row = (ID ? parseCsv(fs.readFileSync(LEDGER, 'utf8')) : []).find(r => r.source === 'RULE_SCREEN' && r.rule_id === 'F1');
-    const saveReach = (() => { const s = new Set<string>(); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) if (/^SaveButton$|btnSave\b.*Click|^this\.btnSave/i.test(String(z.entry || '')) || /^SaveButton$/i.test(String(z.handler || ''))) s.add(String(z.method || '')); } catch { /* 사실 없음 = 종전 판별만 */ } return s; })();
+    const saveReach = (() => { const s = new Set<string>(); try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) if (/^SaveButton$|btnSave\b.*Click|^this\.btnSave/i.test(String(z.entry || '')) || /^SaveButton$/i.test(String(z.handler || ''))) s.add(String(z.method || '')); } catch { /* 사실 없음 = 종전 판별만 */ } return s; })();
     // CR-103: AS-IS 편집 버튼 진입점(EditButton · btnEdit Click)에서 닿는 메서드 — Save 진입점에서도 닿는 것은 저장 검증이라 제외(saveReach 가 먼저 걸러진다)
-    const editReach = (() => { const by = new Map<string, boolean[]>(); const isEdit = (z: Record<string, string>) => /^EditButton$|btnEdit\b.*Click|^this\.btnEdit/i.test(String(z.entry || '')) || /^EditButton$/i.test(String(z.handler || '')); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const m = String(z.method || ''); if (!m) continue; if (!by.has(m)) by.set(m, []); by.get(m)!.push(isEdit(z)); } } catch { /* 사실 없음 */ } /* 그 메서드에 닿는 진입점이 전부 편집 버튼일 때만 — 셀 변경·다른 버튼에서도 닿으면 그 경로의 메시지일 수 있어 제외 */ const s = new Set<string>(); for (const [m, v] of by) if (v.length && v.every(Boolean)) s.add(m); return s; })();
+    const editReach = (() => { const by = new Map<string, boolean[]>(); const isEdit = (z: Record<string, string>) => /^EditButton$|btnEdit\b.*Click|^this\.btnEdit/i.test(String(z.entry || '')) || /^EditButton$/i.test(String(z.handler || '')); try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const m = String(z.method || ''); if (!m) continue; if (!by.has(m)) by.set(m, []); by.get(m)!.push(isEdit(z)); } } catch { /* 사실 없음 */ } /* 그 메서드에 닿는 진입점이 전부 편집 버튼일 때만 — 셀 변경·다른 버튼에서도 닿으면 그 경로의 메시지일 수 있어 제외 */ const s = new Set<string>(); for (const [m, v] of by) if (v.length && v.every(Boolean)) s.add(m); return s; })();
     const seenRid = new Set<string>();
     // T551(2026-11-25): 저장 오류 응답 분기 메시지 행 — 항목 순회 뒤 가짜 오류 응답으로 한꺼번에 구동
     const lookupRows: { rid: string; e: { meth: string; msg: string; tobe: string; text: string }; g: LookupGuard; file: string }[] = [];  // T771
@@ -1542,7 +1544,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
         const ctlE = BTNPOP.ents.find(z => String(z.handler || '') === e.meth && /^this\.\w+\.Click$/.test(String(z.entry || '').trim()));
         const ctl = ctlE ? ((/^this\.(\w+)\.Click$/.exec(String(ctlE.entry).trim()) || [])[1] || '') : '';
         if (adm && adm.a && ctl) {
-          const btxt = (() => { try { const z = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'props.csv'), 'utf8').replace(/^﻿/, '')).find(q => q.target === ctl && q.prop === 'Text'); return z ? String(z.value || '').replace(/^"+|"+$/g, '').trim() : ''; } catch { return ''; } })();
+          const btxt = (() => { try { const z = parseCsv(fs.readFileSync(screenFact(ID, 'props.csv'), 'utf8').replace(/^﻿/, '')).find(q => q.target === ctl && q.prop === 'Text'); return z ? String(z.value || '').replace(/^"+|"+$/g, '').trim() : ''; } catch { return ''; } })();
           const ref = `${adm.f.file}:${adm.a.dialogLine + 1}(${adm.a.popup || '대화창'}.ShowDialog) → :${adm.a.msgLine + 1}(${e.msg})`;
           const head = `${e.msg}${e.tobe ? `→${e.tobe}` : ''} · AS-IS ${ctl}('${btxt || '-'}') → ${e.meth} · ${ref} = 대화창을 닫으면(업로드 여부와 관계없이) 메시지`;
           await nscm.clearDialogs(); await collectMsgs(nscm, 600, []);
@@ -1616,7 +1618,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
         if (bad) { for (const z of restore) await probe.setByEditor(p, row, z.col, z.v).catch(() => false); put(rid, 'ERROR', `[전제 상태 TO-BE 입력 불가] ${e.msg}: 위반 입력 ${viol.note} 중 ${bad} · ${isNewRow ? '신규행' : '기존행'} r${row} · 시도 ${st.join(', ')}`); break; }
         preNote = st.join(', '); pre = true;
       } else if (!(await probe.editable(p, row, viol.col))) {
-        const ee = (() => { try { return parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'edit_expect.csv'), 'utf8').replace(/^﻿/, '')).find(z => String(z.column || '').toUpperCase() === viol.col.toUpperCase()); } catch { return undefined; } })();
+        const ee = (() => { try { return parseCsv(fs.readFileSync(screenFact(ID, 'edit_expect.csv'), 'utf8').replace(/^﻿/, '')).find(z => String(z.column || '').toUpperCase() === viol.col.toUpperCase()); } catch { return undefined; } })();
         const asisLocked = !!ee && String((isNewRow ? ee.new_row : ee.existing_row) || '') === 'N';
         if (!asisLocked) { put(rid, 'FAIL', `${e.msg}: 위반 대상 ${viol.col} ${isNewRow ? '신규행' : '기존행'} 편집 불가 — 위반 입력 경로 없음(AS-IS 는 편집 가능${ee ? ` · edit_expect ${isNewRow ? 'new_row' : 'existing_row'} '${(isNewRow ? ee.new_row : ee.existing_row) || '-'}'` : ''})`); break; }
         if (viol.kind !== 'empty') { put(rid, 'ERROR', `[측정 경로 없음] ${e.msg}: 위반 대상 ${viol.col} 는 AS-IS 도 잠긴 칸(${ee?.ref || 'edit_expect'}) — '${viol.kind}' 위반은 원천 칸 입력 경로 미구현`); break; }
@@ -2094,8 +2096,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       const ev: string[] = []; let ok = true;
       // 2026-11-10 T185(SCP0108 1번 허위 FAIL): AS-IS InsertButton 이 빈 본문 재정의(SCP0108_CAPA_LOB_Report.cs:1284-1286 · members.csv 에 있고 actions.csv 문장 0)면
       //   AS-IS Insert 는 무동작 — TO-BE 도 신규행이 없으면 AS-IS 와 같다(종전엔 'Insert → I 행' 을 무조건 기대해 FAIL)
-      const asisInsertEmpty = (() => { try { const sd = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID); const mem = parseCsv(fs.readFileSync(path.join(sd, 'members.csv'), 'utf8').replace(/^﻿/, '')); const acts = parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8').replace(/^﻿/, '')); const m = mem.find(r => Object.values(r).includes('InsertButton') && /override/.test(Object.values(r).join(' ')) && String(Object.values(r)[0] || '') !== 'legacy'); return m && !acts.some(a => a.method === 'InsertButton') ? `${String(Object.values(m)[1] || '').split(/[\\/]/).pop()}:${Object.values(m)[7] || ''}` : ''; } catch { return ''; } })();
-      if (await nscm.subButtonVisible('Insert')) { await nscm.clickInsert({ timeout: 10_000, noWaitAfter: true }).catch(() => undefined); await p.waitForTimeout(800); await nscm.clearDialogs(); const nr = await probe.findRow(p, 'new'); ev.push(`Insert → 신규행 CRUD_TYPE='${nr?.crud ?? '없음'}'${!nr && asisInsertEmpty ? ` — AS-IS InsertButton 빈 재정의(${asisInsertEmpty}) · Insert 무동작 = TO-BE 동일` : ''}`); if (asisInsertEmpty ? !!nr && nr.crud !== 'I' : (!nr || nr.crud !== 'I')) { const igF5 = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { return { guarded: false, guard: '', ref: '' }; } })(); if (!nr && igF5.guarded) ev.push(`(Insert 신규행 없음 — AS-IS Insert 전제 ${igF5.ref} 미충족 가능 · 판정 보류 T197)`); else ok = false; } }
+      const asisInsertEmpty = (() => { try { const sd = screenFact(ID); const mem = parseCsv(fs.readFileSync(path.join(sd, 'members.csv'), 'utf8').replace(/^﻿/, '')); const acts = parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8').replace(/^﻿/, '')); const m = mem.find(r => Object.values(r).includes('InsertButton') && /override/.test(Object.values(r).join(' ')) && String(Object.values(r)[0] || '') !== 'legacy'); return m && !acts.some(a => a.method === 'InsertButton') ? `${String(Object.values(m)[1] || '').split(/[\\/]/).pop()}:${Object.values(m)[7] || ''}` : ''; } catch { return ''; } })();
+      if (await nscm.subButtonVisible('Insert')) { await nscm.clickInsert({ timeout: 10_000, noWaitAfter: true }).catch(() => undefined); await p.waitForTimeout(800); await nscm.clearDialogs(); const nr = await probe.findRow(p, 'new'); ev.push(`Insert → 신규행 CRUD_TYPE='${nr?.crud ?? '없음'}'${!nr && asisInsertEmpty ? ` — AS-IS InsertButton 빈 재정의(${asisInsertEmpty}) · Insert 무동작 = TO-BE 동일` : ''}`); if (asisInsertEmpty ? !!nr && nr.crud !== 'I' : (!nr || nr.crud !== 'I')) { const igF5 = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { return { guarded: false, guard: '', ref: '' }; } })(); if (!nr && igF5.guarded) ev.push(`(Insert 신규행 없음 — AS-IS Insert 전제 ${igF5.ref} 미충족 가능 · 판정 보류 T197)`); else ok = false; } }
       else { ev.push('Insert 버튼 비노출'); }
       // Insert 가 맨 위에 넣으면 기존행 인덱스가 밀린다 — CRUD_TYPE 로 다시 찾는다. DIVISION_ID 는 Insert 전용(기존행 잠금) 컬럼이라 수정 판정 대상에서 뺀다(2026-10-27)
       const ex2 = await probe.findRow(p, 'existing');
@@ -2122,13 +2124,13 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
           }
           const exD = await probe.findRow(p, 'existing');
           // 2026-11-06 T107(SCP0127 F5 허위 FAIL): CR-057(Active 토글형 Delete)은 AS-IS Delete 가 Active/VALID_YN 을 토글하는 화면에만 — AS-IS 가 D Flag(siMain.Delete)면 AS-IS 대로 D 가 정답
-          const asisToggle = (() => { try { const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8').replace(/^\uFEFF/, '')); return acts.some(a => /delete/i.test(String(a.method || a['method'] || Object.values(a)[2] || '')) && /VALID_YN|USE_YN|ACTIVE_YN|DEL_YN/i.test(JSON.stringify(a))); } catch { return false; } })();
+          const asisToggle = (() => { try { const acts = parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8').replace(/^\uFEFF/, '')); return acts.some(a => /delete/i.test(String(a.method || a['method'] || Object.values(a)[2] || '')) && /VALID_YN|USE_YN|ACTIVE_YN|DEL_YN/i.test(JSON.stringify(a))); } catch { return false; } })();
           // 2026-11-07 T140(SCP0037 F5 \uD5C8\uC704 FAIL): AS-IS DeleteButton \uC774 `action == CAppSetting.FlagI` \uBD84\uAE30 \uC548\uC5D0\uC11C\uB9CC siMain.Delete() \uB97C \uBD80\uB974\uB294 \uD654\uBA74\uC740 \uAE30\uC874\uD589 Delete \uAC00 \uBB34\uB3D9\uC791\uC774\uB2E4
           //   (SCP0037_OperationLT.cs:294-296 \u00B7 TO-BE OperationLT.tsx:136 \uB3C4 INSERT \uD589\uB9CC) \u2192 \uAE30\uC874\uD589\uC5D0 D Flag \uAC00 \uC548 \uC0DD\uAE30\uB294 \uAC83\uC774 AS-IS \uC640 \uAC19\uB2E4 \u2014 actions.csv \uC0AC\uC2E4\uB85C \uD310\uC815
-          const asisNewOnly = (() => { try { const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8').replace(/^\uFEFF/, '')); return acts.some(a => /DeleteButton/i.test(String(a.method || '')) && /FlagI/.test(String(a.guard || '') + ' ' + String(a.target || '')) && /BRANCH/i.test(String(a.kind || ''))) || asisDeleteNewOnly(acts).newOnly; } catch { return false; } })(); // 2026-11-09 T173(SSP0025 2번): DeleteButton → this.Delete() 위임 · Rows.Remove · guard == StringI 까지(newrow.asisDeleteNewOnly = asis_delete.py)
+          const asisNewOnly = (() => { try { const acts = parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8').replace(/^\uFEFF/, '')); return acts.some(a => /DeleteButton/i.test(String(a.method || '')) && /FlagI/.test(String(a.guard || '') + ' ' + String(a.target || '')) && /BRANCH/i.test(String(a.kind || ''))) || asisDeleteNewOnly(acts).newOnly; } catch { return false; } })(); // 2026-11-09 T173(SSP0025 2번): DeleteButton → this.Delete() 위임 · Rows.Remove · guard == StringI 까지(newrow.asisDeleteNewOnly = asis_delete.py)
           // 2026-11-10 T211(SSP0060 v4 F5 허위 FAIL): AS-IS 화면 본체 클래스(<ID>_… · Popup 제외)의 DeleteButton 이 빈 재정의(SSP0060_ShipmentPlan.cs:2708-2710 '{ }' · actions.csv 문장 0)면
           //   AS-IS Delete 는 무동작 — 기존행에 D 가 안 생기는 것이 AS-IS 와 같다(Insert 빈 재정의 T185 와 같은 사실 판정)
-          const asisDeleteEmpty = (() => { try { const sd = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID); const mem = parseCsv(fs.readFileSync(path.join(sd, 'members.csv'), 'utf8').replace(/^﻿/, '')).filter(r => r.member === 'DeleteButton' && /override/.test(r.modifiers || '') && (r.variant || '') !== 'legacy' && new RegExp(`^${ID}_`, 'i').test(r.class || '') && !/Popup/i.test(r.class || '')); const acts = parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8').replace(/^﻿/, '')); return mem.length && mem.every(m => !acts.some(a => a.method === 'DeleteButton' && a.class === m.class)) ? mem.map(m => `${String(m.file || '').split(/[\/]/).pop()}:${m.line}-${m.end_line}`).join(',') : ''; } catch { return ''; } })();
+          const asisDeleteEmpty = (() => { try { const sd = screenFact(ID); const mem = parseCsv(fs.readFileSync(path.join(sd, 'members.csv'), 'utf8').replace(/^﻿/, '')).filter(r => r.member === 'DeleteButton' && /override/.test(r.modifiers || '') && (r.variant || '') !== 'legacy' && new RegExp(`^${ID}_`, 'i').test(r.class || '') && !/Popup/i.test(r.class || '')); const acts = parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8').replace(/^﻿/, '')); return mem.length && mem.every(m => !acts.some(a => a.method === 'DeleteButton' && a.class === m.class)) ? mem.map(m => `${String(m.file || '').split(/[\/]/).pop()}:${m.line}-${m.end_line}`).join(',') : ''; } catch { return ''; } })();
           if (exD) {
             const actCols = asisToggle ? vb.filter(b => /ACTIVE|USE_YN|VALID_YN|DEL_YN/i.test(b)) : []; const act0 = await Promise.all(actCols.map(async c => (await probe.value(p, exD.row, c)) ?? ''));
             const pt = await probe.cellCenter(p, exD.row, focusCol); if (pt) await p.mouse.click(pt.x, pt.y);
@@ -2154,7 +2156,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     if (f3Rows.length) {
       const nr = await probe.findRow(p, 'new');
       // 2026-12-02 T813(SSP0005 T-f1230888 '신규행 false'): AS-IS Insert 가 행을 만들지 않는 화면은 기존 행 편집 칸끼리 붙여넣는다(값이 다른 편집 칸 2개를 앞 60칸에서 찾음, 저장하지 않음)
-      const insNo = !nr && ex ? (() => { try { const sd = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID); return asisInsertNoop(parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8')), parseCsv(fs.readFileSync(path.join(sd, 'actions_entries.csv'), 'utf8'))); } catch { return { noop: false, ref: '' }; } })() : { noop: false, ref: '' };
+      const insNo = !nr && ex ? (() => { try { const sd = screenFact(ID); return asisInsertNoop(parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8')), parseCsv(fs.readFileSync(path.join(sd, 'actions_entries.csv'), 'utf8'))); } catch { return { noop: false, ref: '' }; } })() : { noop: false, ref: '' };
       if (ex && !nr && insNo.noop) {
         const vals: { b: string; v: string }[] = [];
         for (const b of ((await probe.visibleBindings(p)) || []).filter(z => !/^(CRUD_TYPE|CHK|CHECK|SEL|ROW_STATUS)/i.test(z)).slice(0, 60)) { if ((await probe.editable(p, ex.row, b)) !== true) continue; const v = String((await probe.value(p, ex.row, b)) ?? ''); if (v.trim()) vals.push({ b, v }); if (vals.some(z => z.v !== vals[0].v)) break; }
@@ -2194,7 +2196,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       }
       // 2026-11-10 T192(SSP0003 8번 허위 FAIL): 기준표 'Title' TO-BE 필수 O 를 조회 필수로 썼으나 AS-IS txtTitle 은 ReadOnly=true(Designer.cs:916 · 비고 '자동입력 표시') —
       //   사용자가 입력하는 조회조건이 아니라 선택 요청 정보 표시 칸이라 AS-IS checkRequiredOfSearch 대상이 아니다. AS-IS 원문 ReadOnly 컨트롤(props.csv)은 필수 후보에서 뺀다
-      { const ro = (() => { try { return new Set(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'props.csv'), 'utf8').replace(/^﻿/, '')).filter(r0 => String(Object.values(r0)[0] || '') !== 'legacy').map(r0 => Object.values(r0)).filter(v => v[6] === 'ReadOnly' && /^true$/i.test(String(v[7] || '').trim())).map(v => String(v[5]))); } catch { return new Set<string>(); } })();
+      { const ro = (() => { try { return new Set(parseCsv(fs.readFileSync(screenFact(ID, 'props.csv'), 'utf8').replace(/^﻿/, '')).filter(r0 => String(Object.values(r0)[0] || '') !== 'legacy').map(r0 => Object.values(r0)).filter(v => v[6] === 'ReadOnly' && /^true$/i.test(String(v[7] || '').trim())).map(v => String(v[5]))); } catch { return new Set<string>(); } })();
         const asisOf = (lab: string) => (plan?.fields as { label: string; labels?: string[]; asis?: string }[] | undefined || []).find(f2 => [f2.label, ...(f2.labels || [])].includes(lab))?.asis || '';
         const dropped = req.filter(f => ro.has(asisOf(f.label))); if (dropped.length) { console.log(`[E3] AS-IS ReadOnly 표시 칸 필수 후보 제외: ${dropped.map(f => `${f.label}(${asisOf(f.label)})`).join(', ')}`); req = req.filter(f => !ro.has(asisOf(f.label))); } }
       if (!req.length) for (const x of asisE3s) put(x.row_id, 'NA', `필수 조회조건 없음(플랜 required 0 · 기준표 필수 표시 0) — 조회조건 필수 검증 대상 아님(AS-IS checkRequired 는 필수 컨트롤이 있을 때만 동작)`);
@@ -2338,8 +2340,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       const nw = await probe.findRow(p, 'new'); const n1 = await probe.rowCount(p);
       const pos = !nw ? '신규행 없음' : nw.row === 0 ? '맨 위(0)' : nw.row === n1 - 1 ? `맨 아래(${nw.row})` : `${nw.row}`;
       const ok = !!nw && (n0 === 0 ? nw.row === n1 - 1 : nw.row === sel);
-      const igD6 = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { return { guarded: false, guard: '', ref: '' }; } })(); // T197
-      put(x.row_id, !nw && (alert || igD6.guarded) ? 'ERROR' : !nw && (() => { const insNoop = (() => { const ep = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), ap = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'); if (!fs.existsSync(ep) || !fs.existsSync(ap)) return { noop: false, ref: '' }; return asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8')), parseCsv(fs.readFileSync(ep, 'utf8'))); })(); return insNoop.noop; })() ? 'NA' : ok || /맨 위/.test(String(pos)) ? 'PASS' : 'FAIL', `${!nw && alert ? '[측정 경로 없음] Insert 가 대화상자를 띄움 · ' : ''}조회 ${n0}행 · r${sel} 셀 클릭 후 Insert → 신규행 ${pos} · 행 ${n0}→${n1}${alert ? ` · 알림 '${alert.slice(0, 60)}'` : ''} — AS-IS SpreadInfo.Insert(): 활성 행 위치(r${sel})에 삽입${ok ? ' 일치' : /맨 위/.test(String(pos)) ? ' — TO-BE 룰 CR-074(사용자 판정 2026-10-27): 세트(그룹) 구조 없는 목록 그리드의 Insert 는 맨 위(공용 DataGrid 기본) → AS-IS 와 달라도 PASS' : ' — 위치 다름'}`);
+      const igD6 = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(screenFact(ID, 'actions.csv'), 'utf8').replace(/^﻿/, ''))); } catch { return { guarded: false, guard: '', ref: '' }; } })(); // T197
+      put(x.row_id, !nw && (alert || igD6.guarded) ? 'ERROR' : !nw && (() => { const insNoop = (() => { const ep = screenFact(ID, 'actions_entries.csv'), ap = screenFact(ID, 'actions.csv'); if (!fs.existsSync(ep) || !fs.existsSync(ap)) return { noop: false, ref: '' }; return asisInsertNoop(parseCsv(fs.readFileSync(ap, 'utf8')), parseCsv(fs.readFileSync(ep, 'utf8'))); })(); return insNoop.noop; })() ? 'NA' : ok || /맨 위/.test(String(pos)) ? 'PASS' : 'FAIL', `${!nw && alert ? '[측정 경로 없음] Insert 가 대화상자를 띄움 · ' : ''}조회 ${n0}행 · r${sel} 셀 클릭 후 Insert → 신규행 ${pos} · 행 ${n0}→${n1}${alert ? ` · 알림 '${alert.slice(0, 60)}'` : ''} — AS-IS SpreadInfo.Insert(): 활성 행 위치(r${sel})에 삽입${ok ? ' 일치' : /맨 위/.test(String(pos)) ? ' — TO-BE 룰 CR-074(사용자 판정 2026-10-27): 세트(그룹) 구조 없는 목록 그리드의 Insert 는 맨 위(공용 DataGrid 기본) → AS-IS 와 달라도 PASS' : ' — 위치 다름'}`);
     }
   });
 
@@ -2605,8 +2607,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       return { hold: cannot.length ? null : hold, by, cannot };
     };
     // 2026-10-30 v13: AS-IS 잠금 문장의 정규형 조건(facts_lockrules v2 → lock_rules.csv cond: GROUP/DIV/COL(SELF)/COL(X)) 이 있으면 그것으로 행 값 평가 — evalGuard2(패턴 나열)가 못 푼 14행(qty==Empty·division_id·measureFlag) ERROR 해소
-    const lockRules = ID ? parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'lock_rules.csv'), 'utf8')) : [];
-    const dynRe = (() => { try { return parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dyn_columns.csv'), 'utf8')).map(d => ({ fam: d.family_id, re: d.binding_regex })); } catch { return [] as { fam: string; re: string }[]; } })();
+    const lockRules = ID ? parseCsv(fs.readFileSync(screenFact(ID, 'lock_rules.csv'), 'utf8')) : [];
+    const dynRe = (() => { try { return parseCsv(fs.readFileSync(screenFact(ID, 'dyn_columns.csv'), 'utf8')).map(d => ({ fam: d.family_id, re: d.binding_regex })); } catch { return [] as { fam: string; re: string }[]; } })();
     // 2026-11-27 lock_rules file 일치(T688): 본체 파일이 여럿인 화면(DMF0042 등)은 다른 파일 같은 줄 규칙을 쓰지 않게 파일 이름까지 맞춤(file 칸 없는 옛 파일은 줄만)
     const condOfLine = (where: string) => { const fm = /([\w.]+)\.cs:(\d+)/.exec(where); const ln = fm ? fm[2] : undefined; const lr = ln ? lockRules.find(l => l.line === ln && (l.cond || '').trim() && (!l.file || l.file === fm![1])) : undefined; return lr ? { cond: lr.cond, columns: lr.columns || '', locked: lr.locked || '', lockExpr: lr.lock_expr || '' } : null; };
     const resolveSelf = async (col: string, columns: string): Promise<string> => { const fam = /<DYNAMIC:[^>]+>/.exec(columns + ' ' + col); if (!fam) return col; const d = dynRe.find(z => z.fam === fam[0]); const bs = d ? await probe.dynColumns(p, d.re) : []; if (bs[0]) await probe.unfreezeIfNeeded(p, bs[0]).catch(() => null); return bs[0] || col; };
@@ -2623,7 +2625,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     const d3Items: { rid: string; col: string; locked: boolean; guard: string; where: string; cond?: string; columns?: string; lockExpr?: string }[] = [];
     for (const { x, c } of trc('D3').filter(t => (t.c.et === 'COL' || t.c.et === 'LEDGER') && t.c.d3 && t.c.d3.length)) for (const d of c.d3 || []) { const lr = lockRules.find(l => l.line === String(d.line) && (l.cond || '').trim() && l.variant !== 'Y' /* lock_rules file 일치(T688): TRACE d3 = 메뉴 기준 클래스 줄 */); d3Items.push({ rid: x.row_id, col: (c.name || '').split(',')[0], locked: lr && lr.locked !== 'EXPR' ? lr.locked === 'Y' : d.locked === 'Y', guard: d.guard, where: `${d.meth}:${d.line}`, cond: lr?.cond, columns: lr?.columns, lockExpr: lr && lr.locked === 'EXPR' ? lr.lock_expr : '' }); }
     // 다중 시트 화면 — 잠금 규칙이 해석된 시트(edit_expect.sheet)가 활성 탭(첫 mainSheets)이 아니면 이 그리드에서 잴 수 없다(2026-10-31 SCP0041) → ERROR 로 분류
-    const eeSheet = (() => { try { return (parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'edit_expect.csv'), 'utf8'))[0] || {}).sheet || ''; } catch { return ''; } })();
+    const eeSheet = (() => { try { return (parseCsv(fs.readFileSync(screenFact(ID, 'edit_expect.csv'), 'utf8'))[0] || {}).sheet || ''; } catch { return ''; } })();
     const planSheets = (() => { try { return ((JSON.parse(fs.readFileSync(path.join(ROOT, 'Doc', 'e2e', 'specs', `${ID}.plan.json`), 'utf8')).mainSheets || []) as { name: string }[]).map(s => s.name); } catch { return [] as string[]; } })();
     const nrmS = (s: string) => (s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
     const d3OffSheet = planSheets.length > 1 && eeSheet && nrmS(eeSheet) !== nrmS(planSheets[0]);
@@ -2688,7 +2690,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
           const differ = a.s !== b.s || a.e !== b.e;
           // 2026-10-28 자기검증 공백 보완: 편집되는 분기의 후보 집합 = 그 분기 AS-IS 원천(combo_values.json) — PLANT 분기(SSP 편집)·신규행 = dtIncotermsEdit
           //   (종전엔 편집 잠금 전환만 보고 후보 목록은 대조하지 않아, 분기 후보 오류를 놓쳤다)
-          const cv = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'combo_values.json'), 'utf8')).vars as Record<string, { rows?: { CODE: string; NAME: string }[] }>; } catch { return {}; } })();
+          const cv = (() => { try { return JSON.parse(fs.readFileSync(screenFact(ID, 'combo_values.json'), 'utf8')).vars as Record<string, { rows?: { CODE: string; NAME: string }[] }>; } catch { return {}; } })();
           const editRows = cv['dtIncotermsEdit']?.rows || null;
           const editSide = a.e ? a : b.e ? b : null;
           let setNote = '', setBad = false;
@@ -2967,7 +2969,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       // T554(2026-11-25 SCP0005 I3 V-5a7b8946): 고정 ERROR '언어 전환 비교 미구현' 만 적었다. 언어 전환은 _verify.spec I2(언어 시험 계정 · 잠금)만 하고 그 덤프 lang_texts.json 에 명칭 칸 값이 없다.
       //   기대값 = AS-IS 조회 SP 에 언어 인자가 없으면(Doc/asisfacts/db/modules 헤더 인자) 명칭은 저장값 그대로 → 언어별 같은 값. 덤프에 'nameVals'({칸: {행 키: 값}})가 있으면 KO·EN·CN 을 행 키로 비교하고, 없으면 ERROR 에 기대값과 사유를 적는다
       //   judge.py:1605 가 i18n_lang EN·CN 데이터 PASS 로 I3 를 PASS 로 올린다 — 여기 FAIL 과 엇갈리면 judge 쪽 우선순위 확인 필요
-      const getSps = (() => { const o: { sp: string; lang: string[] }[] = []; try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'endpoints.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const sp = String(z.candidate || '').split('.').pop() || ''; if (!/_GET_/i.test(sp) || o.some(q => q.sp === sp)) continue; const fp = path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules', `dbo.${sp}.sql`); if (!fs.existsSync(fp)) continue; const t = fs.readFileSync(fp, 'utf8'); const hd = (/CREATE\s+(?:OR\s+ALTER\s+)?PROC(?:EDURE)?[\s\S]*?\bAS\b/i.exec(t) || [''])[0]; o.push({ sp, lang: [...hd.matchAll(/@(\w*(?:lang|locale|culture)\w*)/gi)].map(m => m[1]) }); } } catch { /* 사실 없음 */ } return o; })();
+      const getSps = (() => { const o: { sp: string; lang: string[] }[] = []; try { for (const z of parseCsv(fs.readFileSync(screenFact(ID, 'endpoints.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const sp = String(z.candidate || '').split('.').pop() || ''; if (!/_GET_/i.test(sp) || o.some(q => q.sp === sp)) continue; const fp = path.join(factsCtx().dir, 'db', 'modules', `dbo.${sp}.sql`); if (!fs.existsSync(fp)) continue; const t = fs.readFileSync(fp, 'utf8'); const hd = (/CREATE\s+(?:OR\s+ALTER\s+)?PROC(?:EDURE)?[\s\S]*?\bAS\b/i.exec(t) || [''])[0]; o.push({ sp, lang: [...hd.matchAll(/@(\w*(?:lang|locale|culture)\w*)/gi)].map(m => m[1]) }); } } catch { /* 사실 없음 */ } return o; })();
       const sameExp = getSps.length > 0 && getSps.every(q => !q.lang.length);
       const dump = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, 'lang_texts.json'), 'utf8')) as Record<string, { nameVals?: Record<string, Record<string, string>> }>; } catch { return {} as Record<string, { nameVals?: Record<string, Record<string, string>> }>; } })();
       const expTxt = getSps.length ? `AS-IS 조회 SP ${getSps.map(q => `${q.sp}(언어 인자 ${q.lang.join(',') || '없음'})`).join(', ')} → ${sameExp ? '명칭 = 저장값 · 언어별 같은 값' : '언어별 값 다를 수 있음(기대값 미정)'}` : 'AS-IS 조회 SP 원문 없음(기대값 미정)';
@@ -3075,7 +3077,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
           const col = /INCOTERMS_SSP/.test(x.target) ? 'INCOTERMS_SSP' : 'INCOTERMS'; const isNew = !/기존행/.test(x.evidence + x.expected);
           // 2026-11-18 SCP0111 V-48843285·V-9cbd9cd8·T-4297bda0: To Site PLANT/비PLANT 분기는 SCP0007 계열 규칙 — 이 화면 AS-IS 편집 기대(edit_expect · facts_lockrules)에
           //   이 칸 규칙이 있고 TO_SITE_CODE 칸이 없으면 W5 D1(RULES 계산)이 판정한다 — 여기서 T300 ERROR 로 덮지 않는다
-          if (!toCands.length && (() => { try { return parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'edit_expect.csv'), 'utf8').replace(/^﻿/, '')).some(z => (z.column || '').toUpperCase() === col && !/TO_SITE_CODE/.test(`${z.new_row_cond} ${z.existing_cond}`)); } catch { return false; } })()) continue;
+          if (!toCands.length && (() => { try { return parseCsv(fs.readFileSync(screenFact(ID, 'edit_expect.csv'), 'utf8').replace(/^﻿/, '')).some(z => (z.column || '').toUpperCase() === col && !/TO_SITE_CODE/.test(`${z.new_row_cond} ${z.existing_cond}`)); } catch { return false; } })()) continue;
           if (!a || !b2) { put(x.row_id, 'ERROR', `[전제 미충족 T300] To Site 후보에서 PLANT('${plant}')/비PLANT('${sales}') 입력 실패 — 조건부 잠금 재현 불가(후보 ${toCands.length})`); continue; }
           if (isNew) {
             // AS-IS: PLANT 면 INCOTERMS 잠금·INCOTERMS_SSP 해제 / 아니면 INCOTERMS 해제·INCOTERMS_SSP 잠금
@@ -3548,7 +3550,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
   test('H2 조건부 배경색 = AS-IS 행 조건(color_rules)', async ({ nscm }) => {
     const ledger = ID ? parseCsv(fs.readFileSync(LEDGER, 'utf8')) : [];
     const h2 = ledger.filter(r => r.source === 'ASIS' && r.rule_id === 'H2' && /SetBGColor|SetBackColor|SetCellColor/.test(`${r.target} ${r.expected}`));
-    const crp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'color_rules.csv');
+    const crp = screenFact(ID, 'color_rules.csv');
     if (!h2.length || !fs.existsSync(crp)) return;
     test.setTimeout(900_000);
     const p = nscm.page;
@@ -3556,7 +3558,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     type PlanAcc = { id: string; divisions?: string[] };
     const plan = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'Doc', 'e2e', 'specs', `${ID}.plan.json`), 'utf8')) as { accounts?: PlanAcc[] }; } catch { return {} as { accounts?: PlanAcc[] }; } })();
     const accs = [...new Set([ACCT.account, ...(plan.accounts || []).map(a => String(a.id || '').toLowerCase())].filter(Boolean))];
-    const dynRe = (() => { const dp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dyn_columns.csv'); const gs = fs.existsSync(dp) ? parseCsv(fs.readFileSync(dp, 'utf8')).map(x => x.binding_regex).filter(Boolean) : []; return gs.length ? gs.map(g => `(${g})`).join('|') : '^[WMDY]?_?\\d{6,8}$'; })();
+    const dynRe = (() => { const dp = screenFact(ID, 'dyn_columns.csv'); const gs = fs.existsSync(dp) ? parseCsv(fs.readFileSync(dp, 'utf8')).map(x => x.binding_regex).filter(Boolean) : []; return gs.length ? gs.map(g => `(${g})`).join('|') : '^[WMDY]?_?\\d{6,8}$'; })();
     let cur = ACCT.account; let curDiv = '';
     try {
       for (const x of h2) {
@@ -3661,7 +3663,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
   //   잠금식(lock_expr · AS-IS '!isEdit' = 권한 그룹 조건)도 행·계정 문맥으로 계산한다. 조건 만족 행 0 = ERROR(측정 경로 없음)
   test('D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)', async ({ nscm }) => {
     const ledger = ID ? parseCsv(fs.readFileSync(LEDGER, 'utf8')) : [];
-    const lrp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'lock_rules.csv');
+    const lrp = screenFact(ID, 'lock_rules.csv');
     if (!fs.existsSync(lrp)) return;
     const lockRules = parseCsv(fs.readFileSync(lrp, 'utf8').replace(/^﻿/, ''));
     type It = { rid: string; col: string; cond: string; locked: string; lockExpr: string; where: string };
@@ -3704,7 +3706,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
         const ac = loadAccountCtx(ID, cur); const ev: string[] = []; let fail = false; let judged = 0; const cannot = new Set<string>();
         // 행 값은 한 번에 읽는다(행마다 브라우저 왕복하면 3000행 × 규칙 수만큼 걸린다 — 2026-11-18 첫 실행 2.8분)
         // 동적 칸(<DYNAMIC:…>) 잠금은 실제 월 칸(binding)으로 펼친다 — COL(SELF) 는 그 칸 값(2026-11-18 v36: 펼치지 않아 '그리드에 없음' → 조건 만족 0 ERROR 10행)
-        const dynRe = (() => { try { const gs = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dyn_columns.csv'), 'utf8')).map(d => d.binding_regex).filter(Boolean); return gs.length ? gs.map(g => `(${g})`).join('|') : '^[WMDY]?_?\\d{6,8}$'; } catch { return '^[WMDY]?_?\\d{6,8}$'; } })();
+        const dynRe = (() => { try { const gs = parseCsv(fs.readFileSync(screenFact(ID, 'dyn_columns.csv'), 'utf8')).map(d => d.binding_regex).filter(Boolean); return gs.length ? gs.map(g => `(${g})`).join('|') : '^[WMDY]?_?\\d{6,8}$'; } catch { return '^[WMDY]?_?\\d{6,8}$'; } })();
         const dynBs = its.some(it => /<DYNAMIC:/.test(it.col)) ? ((await probe.allBindings(p)) || []).filter(b => new RegExp(dynRe).test(b)) : [];
         const names = [...new Set([...its.flatMap(it => [...`${it.cond} ${it.lockExpr}`.matchAll(/COL\((\w+)\)/g)].map(m => m[1])).filter(n => n !== 'SELF'), ...its.map(it => it.col).filter(c => !/<DYNAMIC:/.test(c)), ...dynBs])];
         const data = await p.evaluate(`(() => { const c = ${probe.CTL_SRC}; if (!c) return []; const ns = ${JSON.stringify(names)}; const o = []; for (let i = 0; i < Math.min(c.rows.length, 3000); i++) { const d = c.rows[i].dataItem; const r = {}; if (d) for (const k of ns) r[k] = d[k] == null ? '' : String(d[k]); o.push(d ? r : null); } return o; })()`).catch(() => []) as (Record<string, string> | null)[];

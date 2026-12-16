@@ -3,7 +3,7 @@
   "at": "2026-12-14T14:48:45+09:00",
   "ms": 1797227325975,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "시험 실행기가 메모리 부족으로 n개씩 돌기 시작하면 메모리가 회복돼도 끝까지 n개로 돌아 n초 상한을 넘기는 결함",
   "title": "시험 실행기가 메모리 부족으로 1개씩 돌기 시작하면 메모리가 회복돼도 끝까지 1개로 돌아 900초 상한을 넘기는 결함",
   "evidence": "사건 20261214_144219_R12_ALL. events.jsonl 2026-12-14 13:06:55 게이트 907초, 13:11:29 273초(안 20261205202756_SELF). 안 history 'S2 시험 실행기 결과 없음: exit -2 [시간 초과]'. mem.jsonl freeMB 12:48:03 8185, 12:52:23 1587, 12:57:23 3533, 13:02:23 3602. tools/VibeManager/test/run_all.js:15-20(PAR 한 번 계산), :81-82(1개면 순차 반복). %TEMP%/vm_run_all_ms_ea0a5417430f.json 의 현재 시험 306개 합계 959.8초. selfTestTimeoutSec 900(orch-selfcheck.js:22)",
@@ -19,10 +19,93 @@
   "levelWhy": "실행 실패 1건(시험 실행기 900초 시간 초과)의 원인 수정. 최근 U49 사건 6건(12-13 2건, 12-14 4건)은 반영 전후 게이트를 합친 감지기 오판(20261213100521_INC)으로 기록돼 있어 원인이 다름. 같은 원인의 재발 2건 이상은 확인되지 않음",
   "incident": "20261214_144219_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:46:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:47:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9808, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:44:19), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0746"
+    },
+    {
+      "at": "2026-12-16T07:47:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T07:54:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(33.1초) · 33.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T07:54:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 07:48~07:53. node --check 2개 OK. t_run_all_par.js 반영 전 ALL PASS(07:48:37), 반영 뒤 ALL PASS(07:52:50, (마) 1587MB 시작 par 1, 회복 parMax 4·parUp 1건, 계속 부족 parMax 1·parUp 0건, VM_TEST_PAR=1 parMax 1·parUp 0건, --json 출력은 RESULT, PROG 줄만). 반영 전 백업 run_all.js 로 대역 시험 = (마) 3건 FAIL(07:52:13, 동시 1 고정). · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T07-47-37_20261214144845INC_claude_orch.log",
+      "sec": 349,
+      "costUsd": 1.28898,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_run_all_par.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:57:15+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "kind": "detector",
   "changeKind": "defect",
-  "autoWaitMs": 1797228560193,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797374788398,
+  "autoFp": "801c94809e",
+  "testsChecked": true,
+  "applyStartMs": 1797374857304,
+  "aiEndMs": 1797375206499,
+  "verifyJudge": {
+    "at": "2026-12-16T07:53:29+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(33.1초) · 33.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0746",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375243490,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check run_all.js CHECK1_OK, t_run_all_par.js CHECK2_OK. node test/t_run_all_par.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS, (마) 6건 PASS. 출력 'PASS (마) 3533MB 회복 = parMax 4, parUp 1건(1 → 4) {\"parMax\":4,\"parUp\":[{\"sec\":1,\"from\":1,\"to\":4,\"why\":\"남은 메모리 3533MB < 4096MB\"}]}'. 반영 전 백업(bak_20261216_self0746)으로 같은 시험을 돌린 값은 (마) 3건 FAIL, 출력 'FAIL (마) 3533MB 회복 = parMax 4, parUp 1건(1 → 4) {}', 동시 개수 1 고정. node test/t_run_all_changed.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS. 대역 기대값 1587MB → 3533MB 일 때 1 고정 → 4, 측정과 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/run_all.js",
+      "tools/VibeManager/test/t_run_all_par.js"
+    ],
+    "verify_result": "2026-12-16 07:48~07:53. node --check 2개 OK. t_run_all_par.js 반영 전 ALL PASS(07:48:37), 반영 뒤 ALL PASS(07:52:50, (마) 1587MB 시작 par 1, 회복 parMax 4·parUp 1건, 계속 부족 parMax 1·parUp 0건, VM_TEST_PAR=1 parMax 1·parUp 0건, --json 출력은 RESULT, PROG 줄만). 반영 전 백업 run_all.js 로 대역 시험 = (마) 3건 FAIL(07:52:13, 동시 1 고정). t_run_all_changed.js 반영 전 ALL PASS(07:48:39) → 반영 뒤 ALL PASS(07:52:52). 추가 t_run_all_errtail.js, t_run_all_fastenv.js ALL PASS(07:53:02). 전체 run_all.js 는 묶음 마지막 VMO 게이트가 실행하므로 미실행",
+    "obsolete": null,
+    "note": "run_all.js 는 다른 안(20261216020630_INC --trace 등)이 이미 고친 현재 파일을 다시 읽고 PAR 정의, out 칸, 실행 루프만 Edit 로 바꿈. %TEMP%/u49_repro 사본은 trace 기능이 들어오기 전 판이라 그대로 복사하지 않음. 시작 1개면 이름순, 2개 이상이면 직전 소요 큰 순으로 돌림. 결과 files 는 둘 다 이름순. 대역 시험의 freemem 대역은 --require 로 run_all.js 프로세스에만 걸림. vmo_work_areas.csv 는 읽거나 고치지 않음. followups 없음"
+  },
+  "snap": "prop_20261214144845_INC",
+  "earlyClosed": "2026-12-16T07:54:03+09:00"
 }

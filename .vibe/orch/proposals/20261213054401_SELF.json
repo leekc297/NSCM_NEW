@@ -3,7 +3,7 @@
   "at": "2026-12-13T05:44:01+09:00",
   "ms": 1797108241679,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/run rule.js|모든ai호출앞에붙는문구에창다시로드확인을남은항목에서빼라는지시가없음정본nr",
   "title": "사용자 지시 R571 같은 문제: tools/VibeManager/run-rule.js:12 모든 AI 호출 앞에 붙는 문구에 창 다시 로드 확인을 남은 항목에서 빼라는 지시가 없음. 정본 10_RULES_KEEP.md 79줄(A 19번)에만 있음",
   "evidence": "규칙 R571 \"VM 이 띄운 AI 의 보고와 추천 프롬프트는 VS Code 창 다시 로드 뒤 실제 창 확인을 남은 항목에 넣지 않고 본문에 1줄로만 적음\" (원래 지시 2026-12-10 13:10 \"창을 다시 로드한뒤에 확인을 하는 것은 남은 항목에서 제외해주세요.\") · tools/VibeManager/run-rule.js:12 남은 항목이 1건이라도 있으면 완료라고 쓰지 않고 남은 항목 목록을 적음",
@@ -23,7 +23,102 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T12:06:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:06:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:32), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1206"
+    },
+    {
+      "at": "2026-12-16T12:07:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:09:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(12.4초), 문장 규칙 위반 0 · 13.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js"
+    },
+    {
+      "at": "2026-12-16T12:09:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 12:07:51 반영 전 → 12:08:32 반영 뒤. node --check run-rule.js: CHECK_OK → CHECK_OK(t_orch_busy.js 도 통과). python tools/Docs/doc_style.py run-rule.js --quiet: 'run-rule.js | 문장 15 | 위반 0' → 'run-rule.js | 문장 16 | 위반 0'. 대상 시험 t_orch_busy, t_longsess, t_tokwatch, t_wb_priority, t_wb_vma_bgonly: 각  · 변경 13개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T12-07-04_20261213054401SELF_claude_orch.log",
+      "sec": 122,
+      "costUsd": 0.7643315999999999,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_jv_bj_cols.js",
+        "tools/VibeManager/test/t_orch_busy.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_project_roundtrip.js",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:15:56+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 6개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T12:15:56+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_orch_propstate.js 실패: exit 1 · PASS 15 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL · AI 편집 되돌림(대상 파일 6개) · 설치 폴더 다시 복사 1개 · 5건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_orch_propstate.js 관련 안 20261213164132_SELF 은 먼저 종료한 안이 아님"
+    },
+    {
+      "at": "2026-12-16T12:20:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:20:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1220"
+    },
+    {
+      "at": "2026-12-16T12:20:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:20:47+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T03:15:56.013Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 6개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T12:21:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(10.6초), 문장 규칙 위반 0 · 11.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 run-rule.js"
+    },
+    {
+      "at": "2026-12-16T12:21:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 12:07:51 반영 전 → 12:08:32 반영 뒤. node --check run-rule.js: CHECK_OK → CHECK_OK(t_orch_busy.js 도 통과). python tools/Docs/doc_style.py run-rule.js --quiet: 'run-rule.js | 문장 15 | 위반 0' → 'run-rule.js | 문장 16 | 위반 0'. 대상 시험 t_orch_busy, t_longsess, t_tokwatch, t_wb_priority, t_wb_vma_bgonly: 각  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T12-07-04_20261213054401SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_orch_busy.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:27:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9945, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "plain": {
     "what": "VM 이 띄운 AI 의 보고와 추천 프롬프트는 VS Code 창 다시 로드 뒤 실제 창 확인을 남은 항목에 넣지 않고 본문에 1줄로만 적음 규칙을 tools/VibeManager/run-rule.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -40,7 +135,56 @@
     "tools/VibeManager/test/t_wb_priority.js",
     "tools/VibeManager/test/t_wb_vma_bgonly.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797391226427,
+  "autoFp": "f79b343fad",
+  "applyStartMs": 1797391247831,
+  "aiEndMs": 1797391247922,
+  "verifyJudge": {
+    "at": "2026-12-16T12:20:52+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(10.6초), 문장 규칙 위반 0 · 11.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1220",
+  "needsReload": false,
+  "hotLoaded": [
+    "run-rule.js"
+  ],
+  "reloadFiles": [],
+  "synced": [
+    "run-rule.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/run-rule.js",
+      "tools/VibeManager/test/t_orch_busy.js"
+    ],
+    "verify_result": "2026-12-16 12:07:51 반영 전 → 12:08:32 반영 뒤. node --check run-rule.js: CHECK_OK → CHECK_OK(t_orch_busy.js 도 통과). python tools/Docs/doc_style.py run-rule.js --quiet: 'run-rule.js | 문장 15 | 위반 0' → 'run-rule.js | 문장 16 | 위반 0'. 대상 시험 t_orch_busy, t_longsess, t_tokwatch, t_wb_priority, t_wb_vma_bgonly: 각 ALL PASS → 각 ALL PASS. 새 시험 'PASS 실행 룰 18) 창 다시 로드 확인은 남은 항목에 넣지 않음'. NOTE 끝: '... SQL 실행 검증은 하지 않음 18) VS Code 창 다시 로드 뒤 실제 창 확인은 남은 항목에 넣지 않고 본문에 1줄만 적음(A-19)'. run_all.js 는 지시대로 미실행(묶음 마지막 VMO 게이트가 실행)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "v1 은 VMO 게이트 판정 항목. node --check run-rule.js 는 반영 전후 통과. run_all.js 전체 시험은 같은 묶음 7건 편집이 섞여 이번 요청 지시로 미실행, 묶음 마지막 VMO 게이트가 실행. run-rule.js 는 웹뷰 파일이 아니라 t_webview_syntax.js 해당 없음"
+      }
+    ],
+    "obsolete": null,
+    "followups": [],
+    "note": "run-rule.js NOTE 끝에 18) 1구와 머리 주석 1줄 추가, 1)~17) 문구 변경 없음. t_orch_busy.js 에 18) 문구와 17)→18) 순서 시험 1건 추가. targets 중 t_longsess, t_tokwatch, t_wb_priority, t_wb_vma_bgonly 는 NOTE 를 쓰는 시험이라 반영 전후 통과만 확인하고 고치지 않음."
+  },
+  "snap": "prop_20261213054401_SELF",
+  "earlyClosed": "2026-12-16T12:21:04+09:00",
+  "waveMax": 5,
+  "appliedMs": 1797391264594
 }

@@ -1,0 +1,6 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/confirm-qty","SDM2040","features/spms-demand/src/pages/confirm-qty/components/ProdQtyGrid.tsx","201","code","e.cell.classList.toggle(styles.gubunCell, inGubunBlock);"
+"spms-demand/confirm-qty","SDM2040","features/spms-demand/src/pages/confirm-qty/components/SampleDemandPanel.tsx","132","code","const clampedRate = Math.max(0, Math.min(100, Number.isFinite(rate) ? rate : 0));"
+"spms-demand/confirm-qty","SDM2040","features/spms-demand/src/pages/confirm-qty/ConfirmQty.tsx","139","code","const setProgress = useUIStore.getState().setProgress;"
+"spms-demand/confirm-qty","SDM2040","features/spms-demand/src/pages/confirm-qty/ConfirmQty.tsx","267","code","if (payload.lineId.trim() === '') { alertMsg(MSG.NO_SELECTION, '_라인은 필수 입력 사항입니다.'); return; } if (payload.prodDate.trim() === '') { alertMsg(MSG.NO_SELECTION, '_생산일은 필수 입력 사항입니다.'); return; }"
+"spms-demand/confirm-qty","SDM2040","features/spms-demand/src/pages/confirm-qty/useConfirmQtyStore.ts","137","endpoint","⭐ Column 동적 fetch (SHEET_COLUMNS — 시트별. 하드코딩 fallback 금지)"

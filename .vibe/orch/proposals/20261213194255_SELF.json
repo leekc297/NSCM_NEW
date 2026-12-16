@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:42:55+09:00",
   "ms": 1797158575895,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "이미 줄에 있는 보류 재개 요청 bqn_samwon_pb 의 gate 칸을 채움",
   "title": "이미 줄에 있는 보류 재개 요청 BQ20261205_SAMWON_PB 의 gate 칸을 채움",
   "evidence": ".vibe/orch/batch_requests.json 의 BQ20261205_SAMWON_PB 는 gate 없음(2026-12-13 19:41 조회). 묶인 110건 중 20261205151600_SELF(pending)의 targets 에 Doc/vm_multi_project/p7/GATE_PASS 가 있음. orch-batch.js:147 gateCheck 는 요청에 gate 가 없으면 바로 끝나므로, 이 요청이 마무리될 때 p7/GATE_PASS 가 없어도 GATE 판정 요청이 올라가지 않음. orch-batch.js:130 은 새로 만드는 요청에만 적용됨",
@@ -18,13 +18,92 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:00:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:00:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0800"
+    },
+    {
+      "at": "2026-12-16T08:00:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T08:01:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T08:01:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. v1 node -e 출력: 반영 전 undefined → 반영 뒤 Doc/vm_multi_project/p7/GATE_PASS. 같은 실행에서 JSON 파싱 성공, 요청 4건, gate 보유 4건(p8, p13, p10, p7) 확인. 2026-12-16 08:01:03 · 변경 1개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T08-00-40_20261213194255SELF_claude_orch.log",
+      "sec": 42,
+      "costUsd": 0.5037766,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205201830_INC",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375628295,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797375640884,
+  "aiEndMs": 1797375682838,
+  "verifyJudge": {
+    "at": "2026-12-16T08:01:31+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0800",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375691669,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e \"...a.find(r=>r.id==='BQ20261205_SAMWON_PB').gate\" 반영 전 undefined(2026-12-16 08:00:48) → 반영 뒤 Doc/vm_multi_project/p7/GATE_PASS(08:01:03)"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/batch_requests.json"
+    ],
+    "verify_result": "v1 node -e 출력: 반영 전 undefined → 반영 뒤 Doc/vm_multi_project/p7/GATE_PASS. 같은 실행에서 JSON 파싱 성공, 요청 4건, gate 보유 4건(p8, p13, p10, p7) 확인. 2026-12-16 08:01:03",
+    "obsolete": null,
+    "note": "BQ20261205_SAMWON_PB 의 ids 배열 뒤에 gate 칸 1줄만 Edit 로 추가함(155~156줄). 다른 칸, 다른 요청 3건 변경 없음. 전체 시험은 묶음 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261213194255_SELF",
+  "earlyClosed": "2026-12-16T08:01:31+09:00"
 }

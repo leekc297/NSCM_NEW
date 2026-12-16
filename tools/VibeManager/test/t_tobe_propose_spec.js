@@ -55,6 +55,13 @@ chk('기능마다 근거(패턴, 화면 수)', s.needs.every(n => n.why && n.pat
   chk('빈 원장 = 필요 기능 0', tp.needsFromSpec('').needs.length === 0 && tp.needsFromSpec([]).total === 0);
 }
 
+// 5) 요구 원장 계약 옛 값 별칭(개선안 20261213092326_SELF): 조회 → 조회 그리드, 마스터디테일 → 마스터-디테일
+{
+  const r = tp.needsFromSpec([{ pattern: '조회' }, { pattern: '마스터디테일' }]);
+  chk('옛 값 별칭 unknown 0', r.unknown.length === 0, JSON.stringify(r.unknown));
+  chk('옛 값 별칭 patterns 2', r.patterns.length === 2, JSON.stringify(r.patterns));
+}
+
 // 5) propose 입력: spec 으로 안 3개와 coverage 계산
 {
   const r = tp.propose({ spec: CSV3, scale: 'M', tenancy: 'single' });

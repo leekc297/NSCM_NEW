@@ -92,4 +92,24 @@ chk('runId 없음, 실행 중과 칸=값을 같이 적음', JSON.stringify(rs.no
 { const fs = require('fs'); const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   chk('작성 안내에 where 예가 있고 사건 조치, 사다리 진단이 그 안내를 씀', /where:\{stale:true, restaleNo:2\}/.test(rs.EVENT_NOTE) && ['orch-agent.js', 'orch-ladder.js'].every(f => /orch-recursig'\)\.EVENT_NOTE/.test(rd(f)))); }
 
+// 개선안 20261212213934_INC: 한글, 공백이 든 사건 서명 규칙(20261210_202327_R12_ALL 'R12|S13|U21|대상 어긋남')
+{ const s = rs.norm({ rules: ['R12|S13|U21|대상 어긋남'] });
+  chk('한글 규칙 = rules 1개, unparsed 없음, broad 아님', s && s.rules.length === 1 && s.rules[0] === 'R12|S13|U21|대상 어긋남' && !('unparsed' in s) && !('broad' in s), JSON.stringify(s));
+  const incs = [{ rule: 'R12', sig: 'R12|S13|U21|대상 어긋남|20261212213934_INC|1797000000000', ms: 5000 }, { rule: 'R12', sig: 'R12|S13|U21|게이트 시험|20261211080113_INC|1797000000001', ms: 5000 }];
+  const h = rs.hits({ rules: ['R12|S13|U21|대상 어긋남'] }, { incidents: incs, events: [], sinceMs: 0 });
+  chk('sig 대상 어긋남 사건 1건 셈, 게이트 시험 사건은 세지 않음', h.n === 1 && h.rules['R12|S13|U21|대상 어긋남'] === 1 && h.items.length === 1, JSON.stringify(h));
+  const u = rs.norm({ rules: ['U21 다시 남'], funcs: ['orch-usercheck.js:applyFailCause'] });
+  chk("'U21 다시 남' = rules 0개, unparsed 1개(원문)", u && u.rules.length === 0 && u.unparsed && u.unparsed.length === 1 && u.unparsed[0] === 'U21 다시 남', JSON.stringify(u));
+  chk('읽지 못한 규칙만 있는 서명 = null(셈 0)', rs.norm({ rules: ['U21 다시 남'] }) === null);
+  chk('빈 칸, 줄바꿈 든 규칙은 버리고 unparsed', (() => { const z = rs.norm({ rules: ['R12||x', 'R12|a\nb', 'R14'] }); return z.rules.join() === 'R14' && z.unparsed.length === 2; })());
+  chk('넓은 조건 판정 그대로(R12|S13 = broad)', (rs.norm({ rules: ['R12|S13'] }).broad || []).join() === 'rule:R12|S13'); }
+// 7) 개선안 20261214231131_SELF(L4 원장 20261213190743_VISION 단계 1): 20261211160454_SELF 조건 원문 2개(.vibe/logs/2026-12-11T15-57-16_claude_orch.log:244)
+//    종전 저장값 {type: selfcheck.autoapply} 1개가 반영 시도 46줄 전부를 셈. 지금은 세지 않고 unparsed 로 남아야 함
+{ const A = "selfcheck.autoapply ok true 이고 title 에 '와 같음' 또는 '기존 안과 같음'"; const B = 'selfcheck.autoapply ok true 이고 같은 selfKey FU|<부모 id> 안이 앞서 applied';
+  const F = [{ file: 'orch-improve.js', fn: 'similarOpen' }, { file: 'orch-improve.js', fn: 'add' }, { file: 'orch-history.js', fn: 'fixKindOf' }, { file: 'orch-history.js', fn: 'fixKindOfProposal' }];
+  const s = rs.norm({ rules: [], funcs: F, events: [A, B] });
+  chk('20261211160454_SELF 조건 원문 2개 = events 0개, unparsed 2개(원문)', s && s.events.length === 0 && s.unparsed && s.unparsed.length === 2 && s.unparsed[0] === A && s.unparsed[1] === B, JSON.stringify(s));
+  const auto = [1, 2, 3].map(i => ({ ms: 1797000000000 + i, type: 'selfcheck.autoapply', ok: true, title: '반영 시도' }));
+  chk('그 서명으로 selfcheck.autoapply 3줄 = 0건', rs.hits(s, { incidents: [], events: auto, sinceMs: 0 }).n === 0); }
+
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

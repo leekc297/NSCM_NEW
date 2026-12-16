@@ -40,6 +40,8 @@ chk('VMO 가 띄운 실행(첫 요청 vm-orchestra.md 글)은 세션으로 보�
   chk('sdk-cli 이고 실행 룰 글이 없으면 뺌', !run('sdk-cli', '다른 도구 호출'));
   // 2026-12-10 개선안 20261201140640_SELF(R332): 실행 금지 요청 규칙 17) 이 붙고 1) ~ 16) 은 그대로
   chk('실행 룰 17) 쿼리만 요청 = DB 실행 없음, 미실행 표시', /17\) 사용자가 실행하지 말라고 하거나 쿼리만 달라고 하면 DB 실행\(SELECT, EXPLAIN PLAN, CALL, EXEC, DML 포함\) 없이/.test(NOTE) && /미실행으로 적음/.test(NOTE) && /8\) 산출물 자체 검증은 보고 전/.test(NOTE) && /16\) 보고는/.test(NOTE) && NOTE.indexOf('16) ') < NOTE.indexOf('17) '));
+  // 2026-12-16 개선안 20261213054401_SELF(R571): 18) 창 다시 로드 뒤 확인은 남은 항목에서 뺌, 1) ~ 17) 은 그대로
+  chk('실행 룰 18) 창 다시 로드 확인은 남은 항목에 넣지 않음', /18\) VS Code 창 다시 로드 뒤 실제 창 확인은 남은 항목에 넣지 않고 본문에 1줄만 적음\(A-19\)/.test(NOTE) && /남은 항목이 1건이라도 있으면 완료라고 쓰지 않고/.test(NOTE) && NOTE.indexOf('17) ') < NOTE.indexOf('18) '));
   fs.rmSync(f5);
 }
 W(path.join(home, '.claude', 'projects', key, 's4.jsonl'), [JSON.stringify({ type: 'custom-title', customTitle: '보완 세션' }), JSON.stringify({ type: 'last-prompt', lastPrompt: '계속 진행' }), line(1, 'claude-desktop', 'Edit', { file_path: path.join(root, 'tools', 'VibeManager', 'd.js') })].join('\n'));

@@ -1,0 +1,31 @@
+{
+  "id": "20261215235348_REVIEW",
+  "at": "2026-12-15T23:53:48+09:00",
+  "ms": 1797346428316,
+  "source": "review",
+  "status": "pending",
+  "sig": "digest selfcheck newfail notice split",
+  "title": "실행 집계에서 자가진단 실패를 새 사건 기준으로 따로 세고, 알림을 사건 집계에서 뺌",
+  "evidence": "집계 selfchecks 8행 모두 fail == n(개선안 반영 게이트 S2 포함 814/814, S2 없음 219/219, 정기 42/42, 115/115 등). orch-improve.js:479 'if (e.fail > 0) o.fail++' 이고 e.fail 은 어긋난 점검 항목 수임. events.jsonl 자가진단 244줄 중 fail 0 줄 0건, newIncidents 1 이상 줄 14건(예 6865줄 fail 5 newIncidents 0). .vibe/orch/selfcheck/result.json 지금 fail 묶음 S2, S3, S5, S8, S13, S17. 사건 집계 orch-improve.js:499-501 이 watch.list 의 notice true 항목도 total, byRule, topRepeats 에 더하고 n 은 count 합계, statuses 는 파일 수로 셈. 12-10~12-15 incidents 파일 notice true 46건(R18 23, R5 16, R19 7). 집계 topRepeats 1위 R19|awake 91, 2위 R18|hold 63, 6위 R18|orphan 13 은 모두 알림(예 20261215_215432_R18_ALL '알림(사건 아님). Claude 조치 없음')",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js"
+  ],
+  "before_after": "전: selfchecks 행 fail = 어긋난 항목이 1개 이상인 회차 수(항상 n). incidents total, byRule, topRepeats 에 notice 포함. 후: selfchecks 행에 newFail(newIncidents 1 이상 회차 수)과 failItemsMedian(회차별 e.fail 중앙값)을 더하고 fail 은 그대로 둠. incidents 는 notice true 를 빼고 세고, notices: { total, byRule, topRepeats } 를 따로 냄. topRepeats 행에 files(파일 수)를 더해 count 합계 n 과 구분함",
+  "verify": "node tools/VibeManager/test/t_orch_improve.js 에 시험 2개 추가: ① selfcheck 이벤트 fail 5 newIncidents 0, fail 3 newIncidents 1 두 줄 → n 2, fail 2, newFail 1, failItemsMedian 4 ② notice true 사건 1건, 일반 사건 1건 → incidents.total 1, notices.total 1, topRepeats 에 notice 서명 없음. 반영 전 미측정(이번 세션에서 시험 실행 승인 없음). 반영 뒤 기대 = 기존 chk 유지, 새 chk 2개 PASS",
+  "rollback": "tools/VibeManager/orch-improve.js 와 test/t_orch_improve.js 를 반영 전 .bak 로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 함수 1개(orch-improve.js digest)의 셈 결함. 같은 서명 과거 사건과 반복 수정 기록이 없어 L3 조건에 맞지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "앞 차례 대기: 20261214065558_SELF"
+}

@@ -1,0 +1,178 @@
+{
+ "title": "Shipment Plan FG Waterfall",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Ver.",
+   "required": true,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 634,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Operation group",
+   "required": true,
+   "kind": "콤보",
+   "value": "Pack",
+   "disabled": false,
+   "x": 981,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "PJT",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1393,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Electrode",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": true,
+   "x": 634,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.11.16 ~ 2027.11.14",
+   "disabled": false,
+   "x": 981,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Daily",
+   "disabled": false,
+   "x": 1393,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1,016건",
+   "headers": [
+    "Div",
+    "Operation Group",
+    "Model",
+    "Nick Name",
+    "Electrode Type",
+    "Origin To Div",
+    "To Site",
+    "BOH (To Site)",
+    "Incoterms",
+    "Team",
+    "PJT Code",
+    "PJT",
+    "PJT Owner",
+    "Item Type",
+    "From Site",
+    "Trans Mode",
+    "L/T(Day)",
+    "Ver.",
+    "Measure",
+    "2026-11",
+    "W47",
+    "16",
+    "17"
+   ],
+   "visibleRows": 36,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0016",
+ "menu": "Shipment Plan FG Waterfall",
+ "url": "/view/SCP0016",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [
+  "Ver."
+ ],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:43:27.454Z"
+}

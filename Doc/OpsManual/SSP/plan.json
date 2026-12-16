@@ -1,0 +1,312 @@
+{
+ "key": "SSP",
+ "mods": [
+  "SSP"
+ ],
+ "at": "2026-12-16 10:01",
+ "template": {
+  "file": "c:\\Users\\LG\\Downloads\\GSCM-DM-CV-2(운영자매뉴얼).pptx",
+  "roles": {
+   "cover": 0,
+   "rev": 1,
+   "toc": 3,
+   "body": 5,
+   "table": 6,
+   "divider": 11,
+   "end": 81
+  },
+  "outline": [
+   {
+    "no": "1",
+    "title": "인터페이스 구성도",
+    "subs": [
+     "NERP I/F",
+     "MDM I/F",
+     "BPMS",
+     "ERP"
+    ],
+    "slides": [
+     6,
+     38,
+     39,
+     40
+    ],
+    "tables": []
+   },
+   {
+    "no": "2",
+    "title": "개발 프로그램 목록",
+    "subs": [
+     "UI",
+     "Batch"
+    ],
+    "slides": [
+     7,
+     8,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "tables": [
+     [
+      "Level1 Menu",
+      "Level2 Menu",
+      "Program ID",
+      "화면명",
+      "프로시저명",
+      "내용"
+     ],
+     [
+      "프로시저명",
+      "내용"
+     ],
+     [
+      "프로시저명",
+      "내용",
+      "프로시저명",
+      "내용"
+     ]
+    ]
+   },
+   {
+    "no": "3",
+    "title": "Batch Job 목록",
+    "subs": [],
+    "slides": [
+     9,
+     47,
+     48,
+     49
+    ],
+    "tables": [
+     [
+      "BATCH_JOB",
+      "JOB Schedule",
+      "프로시져 호출",
+      "프로시져 설명"
+     ],
+     [
+      "name",
+      "description",
+      "step_id",
+      "step_name",
+      "STEP",
+      "name",
+      "Period",
+      "freq_interval",
+      "freq_subday_interval",
+      "HHMISS"
+     ],
+     [
+      "NAME",
+      "내용",
+      "주기",
+      "실행"
+     ]
+    ]
+   },
+   {
+    "no": "4",
+    "title": "I/F 점검",
+    "subs": [],
+    "slides": [
+     10,
+     11,
+     50,
+     51,
+     52
+    ],
+    "tables": []
+   },
+   {
+    "no": "4",
+    "title": "배치 프로세스 흐름도",
+    "subs": [],
+    "slides": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     20,
+     23,
+     54
+    ],
+    "tables": []
+   },
+   {
+    "no": "5",
+    "title": "배치 수행 점검",
+    "subs": [],
+    "slides": [
+     18,
+     55,
+     56,
+     62,
+     63,
+     64
+    ],
+    "tables": []
+   },
+   {
+    "no": "6",
+    "title": "수신 웹서비스 개발 프로세스",
+    "subs": [],
+    "slides": [
+     25
+    ],
+    "tables": []
+   },
+   {
+    "no": "5",
+    "title": "기타 참고사항",
+    "subs": [],
+    "slides": [
+     59,
+     60,
+     65
+    ],
+    "tables": []
+   },
+   {
+    "no": "6",
+    "title": "기타 운영자 전달사항",
+    "subs": [],
+    "slides": [
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ],
+    "tables": [
+     [
+      "시스템 명",
+      "PI 담당자",
+      "CNS 담당자"
+     ]
+    ]
+   },
+   {
+    "no": "7",
+    "title": "산출물 목록",
+    "subs": [],
+    "slides": [
+     74
+    ],
+    "tables": []
+   }
+  ],
+  "layouts": [
+   "표지",
+   "본문",
+   "제목 슬라이드",
+   "제목 및 내용"
+  ],
+  "slides": 82,
+  "dividerExample": "N : N 매핑"
+ },
+ "modules": [
+  {
+   "mod": "SSP",
+   "groups": [
+    {
+     "top": "Shipping",
+     "group": "Shipping Master",
+     "screens": [
+      "SCP0005",
+      "SSP0014",
+      "SCP0028",
+      "SSP0020",
+      "SSP0024",
+      "SSP0025",
+      "SCP0033",
+      "SSP0005"
+     ]
+    },
+    {
+     "top": "Shipping",
+     "group": "Shipping Schedule",
+     "screens": [
+      "DMF0045",
+      "SSP0015",
+      "SSP0046",
+      "SSP0023",
+      "SSP0012",
+      "SSP0060",
+      "SSP0019",
+      "SSP0021",
+      "SSP0026",
+      "SSP0022",
+      "SSP0200",
+      "SSP0003",
+      "SSP0017",
+      "SSP0201",
+      "SSP0202",
+      "SSP0045"
+     ]
+    }
+   ],
+   "screens": 24,
+   "noFacts": [],
+   "edges": 124,
+   "batchJobs": 45,
+   "batchSteps": 45,
+   "batchBasis": {
+    "TO-BE 잡": 45
+   }
+  }
+ ],
+ "struct": {
+  "jobs": 45,
+  "schedules": 51,
+  "links": 0,
+  "sps": 51,
+  "spFound": 51,
+  "tables": 104,
+  "tobeRules": 131,
+  "tobeMapped": 9,
+  "processes": [
+   "기준 정보 동기화",
+   "인터페이스 수신",
+   "계획 생성",
+   "컷오프",
+   "인터페이스 송신",
+   "분석과 KPI",
+   "메일과 SMS 알림",
+   "기타"
+  ],
+  "lookups": 74,
+  "lookupLimits": [
+   "LOOKUP_TYPE 을 변수로 넘기는 호출은 실행 때 값이 정해져 원문에서 찾지 못함"
+  ]
+ },
+ "scopeDiff": [
+  {
+   "id": "DMF0003",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0020",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0003_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0020_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  }
+ ]
+}

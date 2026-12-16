@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:09:05+09:00",
   "ms": 1797048545770,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/impl_engine.py|화면폴더의시험파일까지fetxt에넣어구현흔적을찾음화면소스에없고시험파일주석에",
   "title": "사용자 지시 R561 같은 문제: tools/Harness/verify/impl_engine.py:78 화면 폴더의 시험 파일까지 fe_txt 에 넣어 구현 흔적을 찾음. 화면 소스에 없고 시험 파일 주석에만 있는 MSG 코드도 '있음'이 됨(예: project-l",
   "evidence": "규칙 R561 \"TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌\" (원래 지시 2026-12-09 00:47 \"planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요\") · tools/Harness/verify/impl_engine.py:78 if f.endswith(('.ts', '.tsx')):",
@@ -18,7 +18,69 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:54:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:54:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0554"
+    },
+    {
+      "at": "2026-12-16T05:54:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:55:38+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/impl_engine.py, tools/harness/verify/impl_engine.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 05:54:52 python -m py_compile tools/Harness/verify/impl_engine.py → COMPILE_OK. 제외 조건 표본: planHorizon.test.ts False, x.spec.tsx False, y.asis.spec.ts False, a.tsx True, index.ts True. --selftest 없음('[ERROR] ... --SELFTEST/mapping_trace_instances.csv 없음' 출력). v1 run_all.js 는 VMO 게이트 판정 항목이 · 변경 26개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-54-39_20261212130905SELF_claude_orch.log",
+      "sec": 56,
+      "costUsd": 0.4640538,
+      "files": [
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/golden.py",
+        "tools/Harness/actions-checklist.js",
+        "tools/Harness/check-pkg.js",
+        "tools/Harness/check.js",
+        "tools/Harness/gap.js",
+        "tools/Harness/gen-pkg.js",
+        "tools/Harness/gen-register-sql.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/mine-examples.js",
+        "tools/Harness/new-screen.ps1",
+        "tools/Harness/pipeline.js",
+        "tools/Harness/repair-loop.js",
+        "tools/Harness/snapshot.js",
+        "tools/Harness/suggest-rules.js",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/impl_engine.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/Recon/recon.js",
+        "tools/TobeFacts/src/fe.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌 규칙을 tools/Harness/verify/impl_engine.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +90,49 @@
   "check": "S13",
   "selfKey": "S13|R561|tools/Harness/verify/impl_engine.py",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368071429,
+  "autoFp": "d5d13e3bb5",
+  "applyStartMs": 1797368079471,
+  "aiEndMs": 1797368135286,
+  "verifyJudge": {
+    "at": "2026-12-16T05:55:38+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0554",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368881470,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Harness/verify/impl_engine.py"
+    ],
+    "verify_result": "2026-12-16 05:54:52 python -m py_compile tools/Harness/verify/impl_engine.py → COMPILE_OK. 제외 조건 표본: planHorizon.test.ts False, x.spec.tsx False, y.asis.spec.ts False, a.tsx True, index.ts True. --selftest 없음('[ERROR] ... --SELFTEST/mapping_trace_instances.csv 없음' 출력). v1 run_all.js 는 VMO 게이트 판정 항목이고 묶음의 다른 안 편집이 섞여 실행하지 않음. 반영 전 → 반영 뒤 값 미측정(게이트가 잼)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트가 반영 전후로 판정하는 항목. 지시에 따라 전체 시험 run_all.js 를 실행하지 않음"
+      }
+    ],
+    "obsolete": null,
+    "note": "impl_engine.py 77~79줄: os.walk 에서 __tests__, node_modules 폴더 제외. 파일 이름이 .test., .spec., .asis.spec. 이면 fe_txt 에 넣지 않음(i18n_static.py:145 조건과 같음)",
+    "followups": []
+  },
+  "snap": "prop_20261212130905_SELF"
 }

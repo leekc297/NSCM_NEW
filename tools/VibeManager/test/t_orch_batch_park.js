@@ -112,6 +112,25 @@ chk('보류한 안은 대기 아님(자동 묶음, 미룬 항목에 서지 않�
       fs.writeFileSync(RQ, JSON.stringify([{ id: 'BQR3', after: 'Doc/none3/GATE', title: '보완 프로젝트: 보완', text: 'r', ids: [], origin: 'regroup', unpark: true, sessions: [], group: '보완' }]));
       const p1 = mkp('p1', 1, { selfKey: 'S11|L1', targets: SF }); const p2 = mkp('p2', 2, { selfKey: 'S9|x', targets: SF }); const o4 = B.focusPark(null, Object.assign({ now: Date.now() }, set([p1, p2])), [p1, p2]);
       chk('재취합 보류 = S11|L1 은 빼고 S9 는 종전대로 보류', o4.join() === 'p2' && !p1.park && !!p2.park, [o4, p1, p2]); }
+    // 개선안 20261214214914_SELF: 실패 중인 S1, S2, S4 점검의 사건(sig R12|<key>, 끝나지 않음)에 연결된 안(사건의 proposal) = 대상이 시험 파일이 아니어도 urgent
+    { const ID = path.join(od, 'incidents'); fs.mkdirSync(ID, { recursive: true }); const inc = (n, sig, status, proposal) => fs.writeFileSync(path.join(ID, `${n}.json`), JSON.stringify({ id: n, rule: 'R12', sig, status, proposal, ms: Date.now() }));
+      const RF = path.join(od, 'selfcheck', 'result.json'); fs.writeFileSync(RF, JSON.stringify({ checks: { S1: { items: [{ level: 'fail', key: 'S1|orch-z.js' }] }, S2: { items: [{ level: 'fail', key: 'S2|t_packs.js' }, { level: 'fail', key: 'S2|t_y2.js' }, { level: 'warn', key: 'S2|flaky|t_f.js' }] }, S4: { items: [{ level: 'fail', key: 'S4|q' }] } } })); const t9 = new Date(Date.now() + 5000); fs.utimesSync(RF, t9, t9);
+      inc('20261213_172713_R12_ALL', 'R12|S2|t_packs.js', 'acting', 'g1'); inc('20261213_180000_R12_ALL', 'R12|S2|t_y2.js', 'acting', 'g2'); inc('20261213_180001_R12_ALL', 'R12|S2|t_none.js', 'acting', 'g4');
+      inc('20261213_180002_R12_ALL', 'R12|S2|flaky|t_f.js', 'acting', 'g5'); inc('20261213_180003_R12_ALL', 'R12|S4|q', 'resolved', 'g6'); inc('20261213_180004_R12_ALL', 'R12|S1|orch-z.js', 'acting', 'g7');
+      const GL = ['tools/packs/domain/scm/glossary.csv']; const OJ = ['tools/VibeManager/orch-usercheck.js']; const w = { batchWait: 'B20261212_102540', autoWaitMs: Date.now() + 9e5, waitNote: 'BATCH JOB B20261212_102540 마무리 뒤 일괄 진행' };
+      const g1 = mkp('g1', 1, Object.assign({ incident: '', selfKey: 'FU|20261209005116_SELF', targets: GL }, w)); const g2 = mkp('g2', 2, { targets: OJ }); const g3 = mkp('g3', 3, { incident: '20261213_172713_R12_ALL', selfKey: 'FU|g1', targets: GL });
+      const g4 = mkp('g4', 4, { targets: GL }); const g5 = mkp('g5', 5, { targets: GL }); const g6 = mkp('g6', 6, { targets: GL }); const g7 = mkp('g7', 7, Object.assign({ targets: OJ, park: { group: '보완' } }, w)); const g8 = mkp('g8', 8, { targets: GL });
+      const L5 = [in1(), g1, g2, g3, g4, g5, g6, g7, g8];
+      fs.writeFileSync(RQ, '[]'); fs.writeFileSync(path.join(od, 'batch.json'), JSON.stringify({ id: 'BGATE', topic: '보완', phase: 'run', at: '', ms: Date.now(), newMs: Date.now(), ids: ['in1'], order: ['in1'], deferred: ['g1'], planTries: 0, runMs: Date.now(), lastEndMs: Date.now(), endedN: 0 })); await B.tick(set(L5));
+      const sd = () => (JSON.parse(fs.readFileSync(path.join(od, 'batch.json'), 'utf8')).deferred || []); const pk5 = B.pick(L5).map(p => p.id);
+      chk('가) 실패 중인 S2|t_packs.js 사건의 proposal 안(incident 빈칸, 대상 glossary.csv) = urgent, batchWait, autoWaitMs 풀림, deferred 에서 빠짐, 반영 차례 맨 앞', urg(g1) && !g1.batchWait && !g1.autoWaitMs && !sd().includes('g1') && ['g1', 'g2'].includes(pk5[0]) && pk5.indexOf('g1') < pk5.indexOf('in1'), [g1, sd(), pk5]);
+      chk('나) 대상에 orch-*.js 가 있는 같은 모양의 안 = urgent, 미루지 않음', urg(g2) && !g2.batchWait && !sd().includes('g2'), [g2, sd()]);
+      chk('다) 같은 사건의 추가 항목 안(사건의 proposal 아님) = 미룸', !urg(g3) && g3.batchWait === 'BGATE', g3);
+      chk('라) result.json 에 key 없음, 마) warn 흔들림 항목, 바) 사건 resolved = 미룸', [g4, g5, g6].every(p => !urg(p) && p.batchWait === 'BGATE'), [g4, g5, g6]);
+      chk('사) 보류(park) 안 = park, batchWait 그대로', !!g7.park && g7.batchWait === 'B20261212_102540' && !!g7.autoWaitMs, g7);
+      inc('20261213_172713_R12_ALL', 'R12|S2|t_packs.js', 'acting', 'g8'); fs.writeFileSync(path.join(od, 'batch.json'), JSON.stringify({ id: 'BGATE', topic: '보완', phase: 'run', at: '', ms: Date.now(), newMs: Date.now(), ids: ['in1'], order: ['in1'], deferred: [], planTries: 0, runMs: Date.now(), lastEndMs: Date.now(), endedN: 0 })); g8.batchWait = 'BGATE'; g8.autoWaitMs = Date.now() + 9e5; await B.tick(set(L5));
+      chk('아) tick 사이에 사건의 proposal 이 g1 → g8 로 바뀜 = 다음 tick 에서 g8 만 urgent, batchWait 풀림', urg(g8) && !urg(g1) && !g8.batchWait, [g8.batchWait, urg(g1)]);
+      fs.rmSync(ID, { recursive: true, force: true }); }
     s2([]); const iso = ms => new Date(ms).toISOString(); const bad = ms => mkp('20261202152255_INC', 0, { status: 'superseded', targets: ['tools/VibeManager/orch-agent.js'], gate: { ok: false, newBad: ['S2 t_offthread.js 실패: exit 1'] }, history: [{ at: iso(ms), what: '반영 실패. 게이트에서 새로 어긋난 항목 1건' }] });
     const now = Date.now(); const c = mkp('c', 1); const fx = mkp('fx', 0, { status: 'applied', appliedMs: now - 1000 });
     const u = L => { if (B.noteBad) B.noteBad(L, now); return urg(c); };

@@ -53,5 +53,6 @@
  "orch-selfcheck.engine S9 | 엔진 멈춤": "2026-12-14T10:56:57+09:00",
  "orch-improve.restore | N_SELF workbench.js 복원 실패: UNKNOWN: unknown error, copyfile '<path>' -> '<path>'": "2026-12-14T13:32:23+09:00",
  "orch-slow.writeSt | UNKNOWN: unknown error, open '<path>'": "2026-12-14T17:31:39+09:00",
- "orch-selfcheck.engine S1 | 엔진 멈춤": "2026-12-14T20:17:47+09:00"
+ "orch-selfcheck.engine S1 | 엔진 멈춤": "2026-12-14T20:17:47+09:00",
+ "orch-selfcheck.engine S16 | 엔진 멈춤": "2026-12-15T23:47:28+09:00"
 }

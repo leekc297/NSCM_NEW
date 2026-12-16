@@ -1,0 +1,87 @@
+{
+ "id": "SCP0128",
+ "uiName": "Precede/Safety Stock Qty",
+ "menuPath": "SCP> OPT Plan> Precede/Safety Stock Qty",
+ "captures": [
+  "captures/SCP0128.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0128/",
+  "Doc/asisfacts/screens/SCP0128/"
+ ],
+ "buttons": [
+  "init:SEARCH",
+  "main:DELETE",
+  "main:EXCEL",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Plan Group, SCM site, Model, Stage, Type 별 Precede/Safety Stock 수량을 유효 기간 단위로 등록하는 화면",
+ "pages": [
+  {
+   "title": "Precede/Safety Stock Qty",
+   "keyPoint": "Div, SCM site, Plan Group, Stage, Model, Type, Valid From, Valid To 가 같은 행은 1건만 저장됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.142,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.544,
+     "y": 0.242
+    },
+    {
+     "no": 3,
+     "x": 0.142,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 나옴. 목록 첫 항목이 기본값임",
+      "Div 를 바꾸면 SCM Site, Stage, Plan Group 목록이 선택한 Division 값으로 좁혀짐. 수정 중인 데이터가 있으면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 뜸",
+      "SCM Site, Plan Group: 복수 선택 가능. ALL 포함",
+      "Type, Stage: 1개 선택. ALL 포함",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업을 열어 고름",
+      "Period: 필수. 기본값 이번 주 월요일 ~ 52주 뒤 월요일",
+      "Div 나 Period 가 비어 있으면 \"[Period] 값은 필수 입력입니다.\" 형식 메시지가 뜸",
+      "Active: ALL, Y, N 중 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): 새 행 추가. Div 는 조회 조건 Div 값, Active 는 Y 로 채워짐",
+      "Save(F7): 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸. 저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜸",
+      "Delete(F9), Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Precede/Safety Stock Qty 그리드",
+     "lines": [
+      "필수 입력: Type, Plan Group, SCM site, Model, Stage, Valid From, Valid To, Qty, Active. 빈 칸이 있으면 \"[Qty] 값은 필수 입력입니다.\" 형식 메시지가 뜸",
+      "Div, Create By, Creation Date, Last Update By, Last Update Date: 입력 불가",
+      "Type, Plan Group, SCM site, Stage, Active: 콤보에서 고름",
+      "Model: 직접 입력하거나 칸을 더블클릭해 Model 찾기 팝업에서 고름",
+      "Valid From, Valid To: 날짜가 아니면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\" 메시지가 뜸. Valid From 이 Valid To 보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다. 리스트 확인 후 입력하십시오.\" 메시지가 뜸",
+      "Qty: 0 이상 정수. 음수면 \"0 이상의 값만 입력 가능합니다.\" 메시지, 2,147,483,647 을 넘으면 \"정수값만 입력가능합니다!\" 메시지가 뜸",
+      "키 8개(Div, SCM site, Plan Group, Stage, Model, Type, Valid From, Valid To)가 같은 행이 그리드에 이미 있으면 \"신규 입력 데이터 중 중복된 데이터가 있습니다.\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "OPT Plan 에서 쓰는 Precede/Safety Stock 기준 수량(Qty)을 등록하는 기준정보 화면임. 저장 테이블은 SCP_OPMZ_SAFETY_STOCK 임",
+  "위쪽 조회 조건과 그리드 1개로 구성됨. Model 찾기 팝업이 조회 조건 Model/Nickname 과 그리드 Model 칸에 있음",
+  "Search(F5) → Insert(F8)로 행 추가 → 필수 칸 입력 → Save(F7) 순서로 작업함"
+ ]
+}

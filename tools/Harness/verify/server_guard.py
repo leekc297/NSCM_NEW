@@ -214,11 +214,12 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--selftest', action='store_true')
     ap.add_argument('--storm', action='store_true', help='FE 개발 서버 CPU 측정만(6초)')
+    ap.add_argument('--storm-port', type=int, default=5173, help='--storm 으로 잴 FE 포트(VM R16 이 팩 계약 포트를 넘김, 개선안 20261212163907_SELF)')
     a = ap.parse_args()
     if a.selftest:
         b = selftest(); print('selftest', 'OK' if not b else 'FAIL', *b, sep='\n'); return 1 if b else 0
     if a.storm:
-        s = fe_storm(); print(f'FE 5173 CPU 코어 {s[1]}% (pid {s[0]}), 쉬는 상태면 FE 재기동 필요' if s else 'FE 5173 CPU 코어 90% 미만'); return 2 if s else 0
+        sp = a.storm_port; s = fe_storm(sp); print(f'FE {sp} CPU 코어 {s[1]}% (pid {s[0]}), 쉬는 상태면 FE 재기동 필요' if s else f'FE {sp} CPU 코어 90% 미만'); return 2 if s else 0
     if os.environ.get('VERIFY_SERVER_GUARD', '').lower() == 'off':
         return 0
     items = server_items(); ports = [int(x) for x in a.ports.split(',') if x.strip().isdigit()]

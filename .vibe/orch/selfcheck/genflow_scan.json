@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-16 13:13:17",
+ "tool": "tools/Harness/verify/genflow_scan.py",
+ "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\g5flow_20261213",
+ "areas": [
+  "GENWAIT",
+  "GENGATE"
+ ],
+ "state": "C:\\Users\\LG\\AppData\\Local\\Temp\\g5flow_20261213\\vibe\\gen\\state.json",
+ "status": "scanned",
+ "flow_status": "waiting",
+ "current": "G6",
+ "totals": {
+  "GENWAIT": 1,
+  "GENGATE": 0
+ },
+ "fingerprint": "e0c9323ee60d3fea",
+ "clusters": [
+  {
+   "key": "GENWAIT|point5",
+   "kind": "GENWAIT",
+   "kind_name": "생성 흐름 승인 대기 정체",
+   "what": "확정 지점 5 화면 설계 확정 승인 대기(단계 G6 뒤, 다음 G7)",
+   "count": 1,
+   "refs": [
+    "vibe/gen/state.json"
+   ],
+   "since": "2026-12-13T05:18:24.830Z",
+   "samples": [
+    {
+     "ref": "vibe/gen/state.json",
+     "point": 5,
+     "after": "G6",
+     "next": "G7",
+     "how": "node flow.js <루트> --approve 5 --by <이름>",
+     "updatedAt": "2026-12-13T05:18:24.830Z"
+    }
+   ]
+  }
+ ],
+ "cluster_count": 1
+}

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T14:51:30+09:00",
+  "end": "2026-12-16T15:00:57+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "추가 조치 진행해 주세요. 1) SCMP_APP 권한 또는 콤보 SQL 보완(위 3번) 2) TO-BE 기준 검사가 사내 프로시저 파라미터 이름을 AS-IS 이름으로 세지 않게 보완. 검사 도구는 다른 세션이 고치는 파일이라 손대지 않았습니다. 3) Report 4화면의 사용자매뉴얼 내용 작성",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T14-51-30_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

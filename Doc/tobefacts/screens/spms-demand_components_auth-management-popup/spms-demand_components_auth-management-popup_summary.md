@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.module.scss | style | 150 |
-| features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | page | 855 |
+| features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | page | 951 |
 | features/spms-demand/src/components/auth-management-popup/authManagementPopup.utils.test.ts | test | 74 |
 | features/spms-demand/src/components/auth-management-popup/authManagementPopup.utils.ts | other | 62 |
 | features/spms-demand/src/components/auth-management-popup/index.ts | index | 3 |
@@ -18,12 +18,12 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| {MENU_ID}/{?SHEETS.POPUP_ORG}//call-proc | hook | 1 | N | AuthManagementPopup.tsx:98 |
-| {MENU_ID}/{?SHEETS.POPUP_USER}//call-proc | hook | 1 | N | AuthManagementPopup.tsx:112 |
-| {MENU_ID}/{?SHEETS.POPUP_AUTH_WRITE}//call-proc | hook | 2 | N | AuthManagementPopup.tsx:120 AuthManagementPopup.tsx:145 |
-| {MENU_ID}/{?SHEETS.POPUP_AUTH_READ}//call-proc | hook | 2 | N | AuthManagementPopup.tsx:128 AuthManagementPopup.tsx:152 |
-| {MENU_ID}/{?SHEETS.POPUP_AUTH_REQ}//call-proc | hook | 1 | N | AuthManagementPopup.tsx:137 |
-| {MENU_ID}/{?SHEETS.POPUP_AUTH_REQ}/REJECT/call-proc | hook | 1 | N | AuthManagementPopup.tsx:159 |
+| {MENU_ID}/{?SHEETS.POPUP_ORG}//call-proc | hook | 1 | N | AuthManagementPopup.tsx:112 |
+| {MENU_ID}/{?SHEETS.POPUP_USER}//call-proc | hook | 1 | N | AuthManagementPopup.tsx:126 |
+| {MENU_ID}/{?SHEETS.POPUP_AUTH_WRITE}//call-proc | hook | 2 | N | AuthManagementPopup.tsx:134 AuthManagementPopup.tsx:159 |
+| {MENU_ID}/{?SHEETS.POPUP_AUTH_READ}//call-proc | hook | 2 | N | AuthManagementPopup.tsx:142 AuthManagementPopup.tsx:166 |
+| {MENU_ID}/{?SHEETS.POPUP_AUTH_REQ}//call-proc | hook | 1 | N | AuthManagementPopup.tsx:151 |
+| {MENU_ID}/{?SHEETS.POPUP_AUTH_REQ}/REJECT/call-proc | hook | 1 | N | AuthManagementPopup.tsx:173 |
 | /admin/menu/{MENU_ID}/column | http | 4 | Y | useAuthManagementPopupStore.ts:45 useAuthManagementPopupStore.ts:48 useAuthManagementPopupStore.ts:51 useAuthManagementPopupStore.ts:54 |
 
 ## 3. procedures.d.ts 등재 시트
@@ -32,24 +32,24 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| InputField | onChange | <arrow> setUserKeyword | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 655 |
-| InputField | onKeyDown | <arrow> handleSearchUser | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 656 |
-| Button | onClick | handleSearchUser | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 665 |
-| OrgTree | onSelect | handleSelectDept | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 676 |
-| DataGrid | initialized | restoreMultiRangeSelection | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 690 |
-| Button | onClick | <arrow> handleAddAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 703 |
-| Button | onClick | <arrow> handleRemoveAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 711 |
-| Button | onClick | <arrow> handleAddAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 721 |
-| Button | onClick | <arrow> handleRemoveAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 729 |
-| DataGrid | initialized | restoreMultiRangeSelection | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 744 |
-| Button | onClick | <arrow> handleMoveAuth,t | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 754 |
-| Button | onClick | <arrow> handleMoveAuth,t | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 769 |
-| DataGrid | initialized | restoreMultiRangeSelection | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 789 |
-| DataGrid | formatItem | formatRequestProcess | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 801 |
-| Button | onClick | <arrow> handleApproveRequest | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 816 |
-| Button | onClick | <arrow> handleApproveRequest | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 823 |
-| Button | onClick | <arrow> handleRejectRequest | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 830 |
-| Button | onClick | <arrow> handleSave | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 847 |
+| grid.hostElement | click | <arrow> grid.hitTest,Number | addEventListener | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 641 |
+| grid.hostElement | click | <arrow> grid.hitTest,Number | addEventListener | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 666 |
+| grid.hostElement | click | <arrow> grid.hitTest,Number | addEventListener | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 691 |
+| InputField | onChange | <arrow> setUserKeyword | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 747 |
+| InputField | onKeyDown | <arrow> handleSearchUser | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 748 |
+| Button | onClick | handleSearchUser | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 757 |
+| OrgTree | onSelect | handleSelectDept | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 768 |
+| DataGrid | initialized | handleUserGridInitialized | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 782 |
+| Button | onClick | <arrow> handleAddAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 795 |
+| Button | onClick | <arrow> handleRemoveAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 803 |
+| Button | onClick | <arrow> handleAddAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 813 |
+| Button | onClick | <arrow> handleRemoveAuth | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 821 |
+| DataGrid | initialized | handleAuthMgmtUserGridInitialized | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 836 |
+| Button | onClick | <arrow> handleMoveAuth,t | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 846 |
+| Button | onClick | <arrow> handleMoveAuth,t | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 861 |
+| DataGrid | initialized | handleAuthMgmtUserGridInitializedTwo | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 881 |
+| DataGrid | formatItem | formatRequestProcess | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 893 |
+| Button | onClick | <arrow> handleSave | jsx | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 943 |
 | Tree | onClick | handleClick | jsx | features/spms-demand/src/components/auth-management-popup/OrgTree.tsx | 32 |
 
 ## 5. 컴포넌트 사용 집계
@@ -94,15 +94,15 @@
 | LBL00863 | 1 |
 
 ## 8. 주석 속 As-is 참조
-- 화면ID: SDM1010(1)
-- SP/PKG: P_SES_DIVISION_ID(1), P_SES_USER_ID(1), P_SES_(1), P_SDM1010_GET_POP_USER_ORG(1)
+- 화면ID: SDM1010(2)
+- SP/PKG: P_SES_DIVISION_ID(1), P_SES_USER_ID(1), P_SDM1010_GET_POP_USER_BY_DEPT2(1), P_ADMIN_USER_ID(1), P_INCLUDE_ADMIN_YN(1), P_SES_(1), P_SDM1010_GET_POP_USER_ORG(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| jsx | 요청 그리드 PROCESS 셀 버튼 — 하단 OK 버튼과 같은 <Button> 컴포넌트를 그대로 써서 | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 510 |
-| jsx | formatItem 이 만드는 순수 DOM이라 <Button> 을 직접 못 앉히므로, formatItem 이 셀 안에 빈 | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 513 |
-| jsx | 컨테이너 div만 만들어 두고 그 div로 실제 <Button> 들을 createPortal 한다(JSX는 아래 requestPanel | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 514 |
-| jsx | PROCESS 셀 버튼 — formatRequestProcess 가 만들어 둔 컨테이너 div로 실제 <Button> 을 portal. 입력/조회는 OK와 같은, 반려는 보조 버튼 표준 <Button> appearance/priority. | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 803 |
+| jsx | 요청 그리드 PROCESS 셀 버튼 — 하단 OK 버튼과 같은 <Button> 컴포넌트를 그대로 써서 | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 524 |
+| jsx | formatItem 이 만드는 순수 DOM이라 <Button> 을 직접 못 앉히므로, formatItem 이 셀 안에 빈 | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 527 |
+| jsx | 컨테이너 div만 만들어 두고 그 div로 실제 <Button> 들을 createPortal 한다(JSX는 아래 requestPanel | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 528 |
+| jsx | PROCESS 셀 버튼 — formatRequestProcess 가 만들어 둔 컨테이너 div로 실제 <Button> 을 portal. 입력/조회는 OK와 같은, 반려는 보조 버튼 표준 <Button> appearance/priority. | features/spms-demand/src/components/auth-management-popup/AuthManagementPopup.tsx | 895 |
 
 ## 10. __asis-mapping__.md 상태
 - (매핑 파일 없음)

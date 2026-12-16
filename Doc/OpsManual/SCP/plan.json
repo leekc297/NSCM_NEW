@@ -1,0 +1,364 @@
+{
+ "key": "SCP",
+ "mods": [
+  "SCP"
+ ],
+ "at": "2026-12-15 22:00",
+ "template": {
+  "file": "c:\\Users\\LG\\Downloads\\GSCM-DM-CV-2(운영자매뉴얼).pptx",
+  "roles": {
+   "cover": 0,
+   "rev": 1,
+   "toc": 3,
+   "body": 5,
+   "table": 6,
+   "divider": 11,
+   "end": 81
+  },
+  "outline": [
+   {
+    "no": "1",
+    "title": "인터페이스 구성도",
+    "subs": [
+     "NERP I/F",
+     "MDM I/F",
+     "BPMS",
+     "ERP"
+    ],
+    "slides": [
+     6,
+     38,
+     39,
+     40
+    ],
+    "tables": []
+   },
+   {
+    "no": "2",
+    "title": "개발 프로그램 목록",
+    "subs": [
+     "UI",
+     "Batch"
+    ],
+    "slides": [
+     7,
+     8,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "tables": [
+     [
+      "Level1 Menu",
+      "Level2 Menu",
+      "Program ID",
+      "화면명",
+      "프로시저명",
+      "내용"
+     ],
+     [
+      "프로시저명",
+      "내용"
+     ],
+     [
+      "프로시저명",
+      "내용",
+      "프로시저명",
+      "내용"
+     ]
+    ]
+   },
+   {
+    "no": "3",
+    "title": "Batch Job 목록",
+    "subs": [],
+    "slides": [
+     9,
+     47,
+     48,
+     49
+    ],
+    "tables": [
+     [
+      "BATCH_JOB",
+      "JOB Schedule",
+      "프로시져 호출",
+      "프로시져 설명"
+     ],
+     [
+      "name",
+      "description",
+      "step_id",
+      "step_name",
+      "STEP",
+      "name",
+      "Period",
+      "freq_interval",
+      "freq_subday_interval",
+      "HHMISS"
+     ],
+     [
+      "NAME",
+      "내용",
+      "주기",
+      "실행"
+     ]
+    ]
+   },
+   {
+    "no": "4",
+    "title": "I/F 점검",
+    "subs": [],
+    "slides": [
+     10,
+     11,
+     50,
+     51,
+     52
+    ],
+    "tables": []
+   },
+   {
+    "no": "4",
+    "title": "배치 프로세스 흐름도",
+    "subs": [],
+    "slides": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     20,
+     23,
+     54
+    ],
+    "tables": []
+   },
+   {
+    "no": "5",
+    "title": "배치 수행 점검",
+    "subs": [],
+    "slides": [
+     18,
+     55,
+     56,
+     62,
+     63,
+     64
+    ],
+    "tables": []
+   },
+   {
+    "no": "6",
+    "title": "수신 웹서비스 개발 프로세스",
+    "subs": [],
+    "slides": [
+     25
+    ],
+    "tables": []
+   },
+   {
+    "no": "5",
+    "title": "기타 참고사항",
+    "subs": [],
+    "slides": [
+     59,
+     60,
+     65
+    ],
+    "tables": []
+   },
+   {
+    "no": "6",
+    "title": "기타 운영자 전달사항",
+    "subs": [],
+    "slides": [
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ],
+    "tables": [
+     [
+      "시스템 명",
+      "PI 담당자",
+      "CNS 담당자"
+     ]
+    ]
+   },
+   {
+    "no": "7",
+    "title": "산출물 목록",
+    "subs": [],
+    "slides": [
+     74
+    ],
+    "tables": []
+   }
+  ],
+  "layouts": [
+   "표지",
+   "본문",
+   "제목 슬라이드",
+   "제목 및 내용"
+  ],
+  "slides": 82,
+  "dividerExample": "N : N 매핑"
+ },
+ "modules": [
+  {
+   "mod": "SCP",
+   "groups": [
+    {
+     "top": "Supply",
+     "group": "Supply Master",
+     "screens": [
+      "SCP0006",
+      "SCP0027",
+      "SCP0048",
+      "SCP0053",
+      "SCP0097",
+      "SCP0007",
+      "SCP0098",
+      "SCP0022",
+      "SCP0030",
+      "SCP0110",
+      "SCP0020",
+      "SCP0023",
+      "SCP0019",
+      "SCP0096",
+      "SCP0001",
+      "SCP0041",
+      "SCP0002",
+      "SCP0080",
+      "SCP0087",
+      "SCP0037",
+      "SCP0049"
+     ]
+    },
+    {
+     "top": "Supply",
+     "group": "Supply Plan",
+     "screens": [
+      "SCP0134",
+      "SCP0013",
+      "SCP0011",
+      "SCP0009",
+      "SCP0010",
+      "SCP0031",
+      "SCP0095",
+      "SCP0100",
+      "SCP0111",
+      "SCP0024",
+      "SCP0025"
+     ]
+    },
+    {
+     "top": "Supply",
+     "group": "OPT Plan",
+     "screens": [
+      "SCP0123",
+      "SCP0126",
+      "SCP0125",
+      "SCP0120",
+      "SCP0124",
+      "SCP0121",
+      "SCP0122",
+      "SCP0127",
+      "SCP0128",
+      "SCP0129",
+      "SCP0130",
+      "SCP0131",
+      "SCP0132",
+      "SCP0133"
+     ]
+    },
+    {
+     "top": "Supply",
+     "group": "Validation",
+     "screens": [
+      "SCP0039",
+      "SCM0014"
+     ]
+    },
+    {
+     "top": "Supply",
+     "group": "Capa Plan",
+     "screens": [
+      "SCP0114",
+      "SCP0104",
+      "SCP0105",
+      "SCP0106",
+      "SCP0108",
+      "SCP0107"
+     ]
+    },
+    {
+     "top": "Supply",
+     "group": "Waterfall",
+     "screens": [
+      "SCP0016",
+      "SCP0017",
+      "SCP0018"
+     ]
+    }
+   ],
+   "screens": 57,
+   "noFacts": [],
+   "edges": 138,
+   "batchJobs": 125,
+   "batchSteps": 126,
+   "batchBasis": {
+    "TO-BE 잡": 125
+   }
+  }
+ ],
+ "struct": {
+  "jobs": 125,
+  "schedules": 186,
+  "links": 0,
+  "sps": 75,
+  "spFound": 75,
+  "tables": 239,
+  "tobeRules": 138,
+  "tobeMapped": 15,
+  "processes": [
+   "기준 정보 동기화",
+   "인터페이스 수신",
+   "계획 생성",
+   "인터페이스 송신",
+   "분석과 KPI",
+   "메일과 SMS 알림",
+   "기타"
+  ]
+ },
+ "scopeDiff": [
+  {
+   "id": "DMF0003",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0020",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0003_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0020_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  }
+ ]
+}

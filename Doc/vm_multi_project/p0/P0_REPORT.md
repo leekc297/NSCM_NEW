@@ -13,7 +13,7 @@
 | 1 해시 목록 | baseline.json assets | 룰 hook 문서 160파일(.bak 3 제외 157), 하네스 규칙 144파일(.bak 93 제외 51), 프롬프트 29파일(.bak 19 제외 10), .claude/hooks 28파일(.bak 9 제외 19), .claude/rules 6파일(.bak 2 제외 4) |
 | 2 Fact Pack 계약 | factpack_v1.json, factpack_header_variants.csv | CSV 종류 68(전체 18, 화면별 49, 화면 목록 1). 화면 폴더 445, 읽은 CSV 11,747개. 열 911개 = 공통 384, 확장_SCM메타 396, 확장_FarPoint 101, 확장_FoxQuery 30. 헤더가 다른 종류 2(cell_rules.csv 3판, dyn_columns.csv 2판), 변형 행 5 |
 | 2 읽는 도구 | consumers.csv | 2,019행, 파일 303개, CSV 종류 92 |
-| 3 자산 분류표 | asset_class.csv, asset_class_summary.md | 1,441행 = BASE 479, BASE-TPL 263, PACK 300, PROJECT 399. 확인 필요 Y 429, 미기재 357(부분표 2) |
+| 3 자산 분류표 | asset_class.csv, asset_class_summary.md | 1,482행 = BASE 485, BASE-TPL 254, PACK 301, PROJECT 442(2026-12-16 08:14 asset_class.csv 갱신 기준). 확인 필요 Y 430, 미기재 357(부분표 2) |
 | 4 PowerBuilder 대조 | pb_gap.md | 소스 3,865개(srd 2,352, srw 941, srf 349, sru 139, srs 64, srm 11, srp 6, srj 1, sra 1, zip 1). 표본 11개. 계약 보완 후보 7건. 판 표시 기준 2025 형식 0개 |
 | 5 SAMWON 도구 검토 | samwon_tool_review.md | 계약 요소 10개 중 맞음 3(endpoints 결함 1 포함), 부분 5, 없음 2. 표본 3화면 대조 24건 중 일치 21, 출력 안 됨 2, 이름 잘림 1. 한글 SP 이름 20종이 3종으로 잘림 |
 | 6 NSCM 고정 값 지도 | nscm_constants.csv | 15,830행, 파일 876개. 화면 ID 규칙 13,646, 폴더 이름 1,055(FEBE 569, GSCM 486), DB 이름 778, 계정 220, 경로 131 |

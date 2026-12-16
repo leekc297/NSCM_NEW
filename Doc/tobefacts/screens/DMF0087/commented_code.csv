@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"demand/sales-price-scheme","DMF0087","features/demand/src/pages/sales-price-scheme/hooks/useSalesPriceSchemeSave.ts","26","endpoint","main / SAVE 직접 호출 — 저장 인자가 CLOB 이라 공용 useProcMutation({ data: rows })로는 값이 실리지 않는다"

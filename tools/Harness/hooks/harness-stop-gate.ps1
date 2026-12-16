@@ -12,8 +12,16 @@ if ($payload.stop_hook_active) { exit 0 }   # 이미 게이트로 재개된 턴 
 # 2026-11-19 VMO 개선안 20261119193539_REVIEW_2(사용자 승인): VMO 에이전트가 띄운 Claude(env VIBE_ORCH=1)는 화면을 만들지 않으므로 최종 게이트를 건너뛴다.
 #   종전: 에이전트 호출 끝에 이 hook 이 정적 게이트를 띄워 결과 JSON 을 낸 뒤 result 줄 없이 exit 1 로 끝나거나(18:29 R7 사건) 호출 시간에 61초가 더해졌다
 if ($env:VIBE_ORCH -eq '1') { exit 0 }
-$fe = "C:\Projects\NSCM\nscm-fe"; $harness = "C:\Projects\NSCM\tools\Harness"
-if (-not (Test-Path "$fe\.git") -and -not (Test-Path "C:\Projects\NSCM\.git")) { exit 0 }
+# 2026-12-16 VMO 20261214175458_SELF: 프로젝트 루트 = VIBE_PROJECT(폴더 또는 vibe\project.json 경로) → 이 파일 세 단계 위($PSScriptRoot\..\..\..)
+$root = $null
+if ($env:VIBE_PROJECT) {
+  $vp = $env:VIBE_PROJECT
+  if (Test-Path -LiteralPath $vp -PathType Container) { $root = (Resolve-Path -LiteralPath $vp).Path }
+  elseif ((Test-Path -LiteralPath $vp -PathType Leaf) -and $vp -match 'project\.json$') { $root = Split-Path (Split-Path (Resolve-Path -LiteralPath $vp).Path -Parent) -Parent }
+}
+if (-not $root) { $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..')).TrimEnd('\') }
+$fe = "$root\nscm-fe"; $harness = "$root\tools\Harness"
+if (-not (Test-Path "$fe\.git") -and -not (Test-Path "$root\.git")) { exit 0 }
 $scope = ''
 try { $cfgPath = if ($env:NSCM_HARNESS_JSON) { $env:NSCM_HARNESS_JSON } else { "$harness\harness.json" }; $scope = ([IO.File]::ReadAllText($cfgPath) | ConvertFrom-Json).repairScope } catch { $scope = '' }
 $baseF = if ($env:NSCM_GATE_BASELINE) { $env:NSCM_GATE_BASELINE } else { "$harness\gate_baseline.tsv" }
@@ -56,11 +64,11 @@ foreach ($d in $dirs) {
   $constFile = Get-ChildItem -Path $full -Filter '*.constants.ts' -File -ErrorAction SilentlyContinue | Select-Object -First 1
   if (-not $constFile) { continue }
   $m = [regex]::Match((Get-Content $constFile.FullName -Raw), "MENU_ID = '([A-Z0-9_]+)'")
-  if (-not $m.Success -or -not (Test-Path "C:\Projects\NSCM\Doc\gen\$($m.Groups[1].Value)")) { continue }
+  if (-not $m.Success -or -not (Test-Path "$root\Doc\gen\$($m.Groups[1].Value)")) { continue }
   $targets += "$($m.Groups[1].Value) $d"
   if ($env:NSCM_GATE_DRYRUN) { continue }
   # 2026-11-19 VMO 개선안 20261119193539_REVIEW(사용자 승인): 화면별 게이트 시작·끝을 VMO 사건 기록(.vibe/orch/events.jsonl)에 남긴다. 기록 실패는 게이트에 영향 없음
-  $evF = "C:\Projects\NSCM\.vibe\orch\events.jsonl"; $gid = $m.Groups[1].Value; $gt0 = Get-Date
+  $evF = "$root\.vibe\orch\events.jsonl"; $gid = $m.Groups[1].Value; $gt0 = Get-Date
   $ev = { param($type, $extra) try { $o = [ordered]@{ at = (Get-Date -Format "yyyy-MM-ddTHH:mm:sszzz"); ms = [DateTimeOffset]::Now.ToUnixTimeMilliseconds(); type = $type; src = "hook"; pid = $PID; script = "harness-stop-gate.ps1"; screen = $gid; label = "Stop hook 최종 게이트 $gid" }; foreach ($k in $extra.Keys) { $o[$k] = $extra[$k] }; [IO.File]::AppendAllText($evF, (($o | ConvertTo-Json -Compress -Depth 3) + "`n"), (New-Object Text.UTF8Encoding($false))) } catch { } }
   & $ev "proc.start" @{ cmd = "node check.js --page $d --final" }
   $out = & node "$harness\check.js" --page $full --final 2>&1 | Out-String

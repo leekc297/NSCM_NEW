@@ -3,7 +3,7 @@
   "at": "2026-12-12T15:28:28+09:00",
   "ms": 1797056908968,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "시험 실행기가 실패 줄을 n자에서 잘라 초 값 자릿수가 바뀌면 게이트 문장 중간이 달라짐",
   "title": "시험 실행기가 실패 줄을 200자에서 잘라 초 값 자릿수가 바뀌면 게이트 문장 중간이 달라짐",
   "evidence": "tools/VibeManager/test/run_all.js:35 failLines.slice(0, 5).map(l => l.slice(0, 200)). 200자 넘는 실패 줄에 초 값이 있으면 잘리는 위치가 밀리고, 뒤에 ' / ' 로 다음 줄이 붙어 gateNewBad 의 앞부분 비교로 걸러지지 않음. 실제 발생 기록은 미확인(소스에서 확인한 자리)",
@@ -86,7 +86,52 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:34:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:38:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9803, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0734"
+    },
+    {
+      "at": "2026-12-16T07:38:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T07:41:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 71개 파일 통과, 시험 67개 통과(76초), 문장 규칙 위반 0 · 81.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T07:41:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 07:39:09 반영 전: t_orch_gatekey.js FAIL 37(새 실패 1건), FAIL 38(새 실패 1건), SOME FAIL → 07:39:57 반영 뒤: node --check orch-improve.js, t_orch_gatekey.js SYNTAX_OK · t_orch_gatekey.js PASS 41, ALL PASS · 07:40:10 t_orch_improve.js PASS 131, FAIL 줄 0, 종료 코드 0 · python tools/Docs/doc_style.py tools/V · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/Harness/verify/genflow_scan.py",
+      "log": ".vibe\\logs\\2026-12-16T07-38-19_20261212152828SELF_claude_orch.log",
+      "sec": 129,
+      "costUsd": 1.0120102000000002,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_gatekey.js",
+        "tools/Harness/verify/genflow_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:45:11+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9808, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-16T08:21:16+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T08:19:52+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205120126_SELF",
@@ -159,7 +204,62 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797374045618,
+  "autoFp": "7741323793",
+  "applyStartMs": 1797374299509,
+  "aiEndMs": 1797374428327,
+  "verifyJudge": {
+    "at": "2026-12-16T07:40:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 71개 파일 통과, 시험 67개 통과(76초), 문장 규칙 위반 0 · 81.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0734",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1797374517966,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_orch_gatekey.js 에 37~41 추가. 37 = 200자에서 잘린 줄 뒤에 다른 줄이 붙은 264자 문장 0.9s 와 10.1s, 38 = 같은 모양으로 300자에서도 잘린 문장. node tools/VibeManager/test/t_orch_gatekey.js tools/VibeManager 반영 전 07:39:09 'FAIL 37 … 264자, 새 실패 1건', 'FAIL 38 … 새 실패 1건', 'SOME FAIL' → 반영 뒤 07:39:57 PASS 41, 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "새 실패 건수: 37, 38 모두 반영 전 1건 → 반영 뒤 0건(앞뒤 바꿔도 0건). 새 실패로 남아야 하는 39(뒤 줄 이름 다름), 40(잘린 줄 앞부분 다름), 41(줄이 더 붙음)은 1건으로 통과. t_orch_improve.js PASS 131, FAIL 0, 종료 코드 0(07:40:10)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_gatekey.js"
+    ],
+    "verify_result": "2026-12-16 07:39:09 반영 전: t_orch_gatekey.js FAIL 37(새 실패 1건), FAIL 38(새 실패 1건), SOME FAIL → 07:39:57 반영 뒤: node --check orch-improve.js, t_orch_gatekey.js SYNTAX_OK · t_orch_gatekey.js PASS 41, ALL PASS · 07:40:10 t_orch_improve.js PASS 131, FAIL 줄 0, 종료 코드 0 · python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet 'orch-improve.js | 문장 365 | 위반 0 |'(반영 전 0 → 반영 뒤 0). 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "before_after 대로 run_all.js 의 200자 자르기는 그대로 두고, 비교 쪽 orch-improve.js 에 gateLines 를 더해 gateSame 에서 먼저 확인함. gateLines 가 같은 실패로 보지 않으면 종전 gateHead 비교로 넘어감. S2 시험 문장은 머리(파일, exit)와 ' / ' 조각마다 비교. 200자 이상 조각과 300자에서 잘린 문장의 마지막 조각은 GATE_TAIL 로 끊긴 끝을 빼고 앞부분으로 비교. 조각 수가 다르면 적은 쪽이 300자에서 잘렸을 때만 같은 실패로 봄. R594(번호, 시각 빼고 대조, FAIL 건수가 늘면 새 실패)와 어긋나지 않음: FAIL 건수 증가 판정은 gateOld 의 failN 비교가 그대로 함. run_all.js 와 나머지 test 대상 파일은 바꿀 필요가 없어 고치지 않음. 실제 게이트 기록에서 이 결함이 일어났는지는 미확인(개선안 근거대로 소스에서 확인한 자리).",
+    "followups": []
+  },
+  "snap": "prop_20261212152828_SELF",
+  "earlyClosed": "2026-12-16T07:41:59+09:00",
+  "effectiveMs": 1797376792814,
+  "effectiveAt": "2026-12-16T08:19:52+09:00"
 }

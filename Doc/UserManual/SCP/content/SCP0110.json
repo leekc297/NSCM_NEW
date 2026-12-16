@@ -1,0 +1,100 @@
+{
+ "id": "SCP0110",
+ "uiName": "Demand Group Master",
+ "menuPath": "SCP> Supply Master> Demand Group Master",
+ "captures": [
+  "captures/SCP0110.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0110/",
+  "Doc/asisfacts/screens/SCP0110/"
+ ],
+ "buttons": [
+  "groupName:DELETE",
+  "groupName:INSERT",
+  "groupName:SAVE",
+  "groupName:SEARCH",
+  "modelList:DELETE",
+  "modelList:INSERT",
+  "modelList:SAVE",
+  "modelList:SEARCH"
+ ],
+ "definition": "Operation group 별 Demand Group 을 등록하고 Project, Model 에 Group 을 연결하는 화면",
+ "pages": [
+  {
+   "title": "Demand Group Master",
+   "keyPoint": "Group 1개에는 Project 1개만 연결할 수 있음. 서로 다른 Project 의 Model 을 같은 Group 으로 저장하면 \"복수의 Project를 같은 그룹으로 저장할 수 없습니다\" 메시지 표시.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.543,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    },
+    {
+     "no": 4,
+     "x": 0.553,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 중 코드에 81 또는 82 가 들어간 Division 만 나옴(전극 EE 제외)",
+      "Operation group: Pack, Cell 중 선택. Pack 이 기본값",
+      "Group Name: Group 이름을 입력함",
+      "PJT, Model/Nickname: 돋보기를 누르면 Project 찾기, 자재 찾기 팝업이 열리고 고른 값이 조회 조건으로 들어감",
+      "수정 중인 행이 있는 상태에서 Div, Operation group 을 바꾸면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 나타남"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9): 왼쪽 Group Master 그리드에만 적용됨. Model List 는 행 추가, 삭제 없음",
+      "Insert 하면 조회 조건의 Div, Operation group 이 새 행에 들어가고 Group ID 는 저장 때 채번됨",
+      "Save(F7): 두 그리드의 바뀐 행을 같이 저장함. 성공하면 \"성공적으로 저장되었습니다.\", 실패하면 \"저장에 실패하였습니다.\" 메시지 표시. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Insert, Delete, Save 는 SAVE 권한이 있을 때만 동작함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Group Master 그리드",
+     "lines": [
+      "필수 입력: Operation Group, Group Name(제목 앞 빨간 점)",
+      "입력 가능한 칸: Group Name, Only Stock(Y 또는 N). Div, Operation Group, Group ID 는 입력 불가",
+      "같은 Div, Operation Group 안에서 Group Name 이 겹치면 \"저장시 중복 오류가 발생하였습니다.\" 메시지 표시",
+      "Delete 한 기존 행은 저장 때 사용 안 함(valid_yn = N)으로 바뀜"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Model List 그리드",
+     "lines": [
+      "Div, PJT Code, PJT Name, Model 별로 연결된 Group 을 보여줌",
+      "입력 가능한 칸은 Group 1개임. 콤보에는 조회한 Div, Operation group 의 Group 만 나옴",
+      "왼쪽 Group Master 를 저장하면 Group 콤보 목록이 다시 구성됨"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Demand Group(SCP_MST_ITEM_GROUP) 을 관리하고 Model List(SCP_MST_ITEM_GROUP_DETAIL) 의 Project, Model 에 Group 을 지정하는 Supply Master 화면임",
+  "위쪽 조회 조건, 왼쪽 Group Master 그리드, 오른쪽 Model List 그리드로 구성됨. PJT, Model/Nickname 칸에서 Project 찾기, 자재 찾기 팝업을 호출",
+  "Group Master 에서 Group 등록 → Save → Model List 에서 Group 선택 → Save 순서로 작업함",
+  "저장한 Group 은 SCP0006, SCP0015 화면이 읽음"
+ ]
+}

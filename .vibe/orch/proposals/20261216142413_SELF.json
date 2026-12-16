@@ -1,0 +1,37 @@
+{
+  "id": "20261216142413_SELF",
+  "at": "2026-12-16T14:24:13+09:00",
+  "ms": 1797398653972,
+  "source": "self",
+  "status": "pending",
+  "sig": "분석 팩 대응표 pack_view.grid 에 handsontable 추가",
+  "title": "분석-팩 대응표 PACK_VIEW.grid 에 handsontable 추가",
+  "evidence": "t_wizard_panel.js 업무 분야 없음 + tanstack table 8 분석 결과 안 그리드 [\"tanstack-table-v8\",\"handsontable\"](2026-12-16 14:23). handsontable 은 PACK_VIEW.grid 에 없어 fitsPack(vm-tobe-analyze.js:367)이 비교하지 않음",
+  "targets": [
+    "tools/VibeManager/vm-tobe-analyze.js",
+    "tools/VibeManager/test/t_wizard_panel.js",
+    "tools/VibeManager/test/t_tobe_analyze.js",
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "before_after": "PACK_VIEW.grid 6개 팩 → handsontable { 'fe.grid': 'handsontable' } 추가 7개(표시값은 analyzeFe 의 handsontable display 확인 뒤 정함). 시험 '안 그리드 중 대응표 팩은 전부 tanstack-table-v8' → '안 그리드 전부 tanstack-table-v8'",
+  "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager. 지금 값 업무 분야 없음 안 그리드 [tanstack-table-v8, handsontable] → 기대 [tanstack-table-v8] 만. PACK_VIEW.grid 키 수 6 → 7",
+  "rollback": "PACK_VIEW.grid 에서 handsontable 항목 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216123739_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_analyze.js",
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "autoWaitMs": 1797399927428,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

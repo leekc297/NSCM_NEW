@@ -9,13 +9,15 @@ const vibe = fs.mkdtempSync(path.join(os.tmpdir(), 'procreg-')); reg.init(vibe);
 const ledger = () => fs.readFileSync(reg.ledgerFile(), 'utf8').trim().split('\n').map(l => JSON.parse(l));
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// 개선안 20261212130859_SELF(R560): 고정 대기 대신 조건이 맞을 때까지 50ms 간격으로 최대 ms 확인. 기대값은 그대로 단언함
+const waitFor = async (fn, ms = 10000) => { const end = Date.now() + ms; for (;;) { let v = false; try { v = fn(); } catch { } if (v) return true; if (Date.now() >= end) return false; await wait(50); } };
 (async () => {
   // 1) 모든 VM 파일이 child_process 를 원장 경유로 부름(logpipe.js = 확장 밖 별도 프로세스라 제외)
   const bad = fs.readdirSync(dir).filter(f => /\.js$/.test(f) && !['proc-registry.js', 'logpipe.js'].includes(f)).filter(f => /require\((['"])child_process\1\)/.test(fs.readFileSync(path.join(dir, f), 'utf8')));
   chk('VM js 에 child_process 직접 require 없음', bad.length === 0, bad);
   // 2) spawn = 시작 기록, live 에 있음
   const c = reg.cp('t_reg'); const ch = c.spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { windowsHide: true, stdio: 'ignore' });
-  await wait(300); chk('spawn 시작 기록', ledger().some(r => r.ev === 'start' && r.pid === ch.pid && r.mod === 't_reg' && r.kind === 'spawn'), ledger());
+  await waitFor(() => ledger().some(r => r.ev === 'start' && r.pid === ch.pid)); chk('spawn 시작 기록', ledger().some(r => r.ev === 'start' && r.pid === ch.pid && r.mod === 't_reg' && r.kind === 'spawn'), ledger());
   chk('살아 있는 목록', reg.live().some(r => r.pid === ch.pid && !r.keep));
   // 3) keep(모듈 지정, detached) 은 killAll 에서 빠짐
   const k1 = reg.cp('t_keep', { keep: true }).spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { windowsHide: true, stdio: 'ignore' });
@@ -23,12 +25,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await wait(300);
   const done = reg.killAll({ sync: true, why: '시험' });
   chk('killAll = keep 아닌 것만', done.includes(ch.pid) && !done.includes(k1.pid) && !done.includes(k2.pid), done);
-  await wait(500); chk('killAll 뒤 프로세스 끝남', !alive(ch.pid)); chk('keep 프로세스는 살아 있음', alive(k1.pid) && alive(k2.pid));
+  await waitFor(() => !alive(ch.pid) && ledger().some(r => r.ev === 'end' && r.pid === ch.pid)); chk('killAll 뒤 프로세스 끝남', !alive(ch.pid)); chk('keep 프로세스는 살아 있음', alive(k1.pid) && alive(k2.pid));
   chk('kill, end 기록', ledger().some(r => r.ev === 'kill' && r.pid === ch.pid && r.why === '시험') && ledger().some(r => r.ev === 'end' && r.pid === ch.pid && r.by === '시험'), ledger().slice(-4));
   reg.killTree(k1.pid, true); reg.killTree(k2.pid, true);
   // 4) execFile 콜백 동작 그대로 + 끝 기록
   const so = await new Promise(r => c.execFile(process.execPath, ['-e', 'console.log(42)'], { windowsHide: true }, (e, o) => r(String(o).trim())));
-  chk('execFile 콜백 결과 그대로', so === '42', so); await wait(200);
+  chk('execFile 콜백 결과 그대로', so === '42', so); await waitFor(() => [...reg.history(0).values()].some(r => r.mod === 't_reg' && r.end > 0));
   chk('history 에 시작·끝', [...reg.history(0).values()].some(r => r.mod === 't_reg' && r.end > 0));
   // 4-2) 개선안 20261210040501_SELF: 원 파일과 날짜 파일을 함께 읽음. sinceMs 앞에 끝난 날짜 파일은 뺌
   { const v2 = fs.mkdtempSync(path.join(os.tmpdir(), 'procday-')); const od = path.join(v2, 'orch'); fs.mkdirSync(od); const D = 86400000; const n0 = Date.now(); const p2 = n => String(n).padStart(2, '0'); const y = ms => { const d = new Date(ms); return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()); };

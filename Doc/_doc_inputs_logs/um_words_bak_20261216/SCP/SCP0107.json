@@ -1,0 +1,81 @@
+{
+ "id": "SCP0107",
+ "uiName": "TEEP Report",
+ "menuPath": "SCP> Capa Plan> TEEP Report",
+ "captures": [
+  "captures/SCP0107.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0107/",
+  "Doc/asisfacts/screens/SCP0107/"
+ ],
+ "buttons": [
+  "ASSEMBLY:EXCEL",
+  "ASSEMBLY:SEARCH",
+  "ELTR:EXCEL",
+  "ELTR:SEARCH",
+  "spreadTitle:SEARCH"
+ ],
+ "definition": "CAPA 계획 버전별로 Plant, Building, Line, Operation 의 TEEP 지표를 전월 실적과 월, 연 단위 계획으로 조회하는 화면",
+ "pages": [
+  {
+   "title": "TEEP Report",
+   "keyPoint": "선택한 버전의 진행상태가 2nd Cut-off 가 아니면 Search 때 \"진행상태 {0} 이전에는 조회 할 수 없습니다\" 메시지가 뜨고 조회되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.146,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.675,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "필수 조건 없음. 화면을 열면 Operation group 은 Electrode 로 선택되며 조회는 Search 를 눌러야 됨",
+      "Operation group: Electrode, Cell, Module/Pack 중 선택. Electrode 는 ELTR 그리드, Cell 과 Module/Pack 은 ASSEMBLY 그리드로 조회됨",
+      "Div: 복수 선택 가능. 권한을 가진 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회되지 않음",
+      "Plan Month: 2nd Cut-off 버전이 있는 월만 콤보에 나옴. Ver. 옆 칸에 Plan Type 이 표시되며 입력 불가",
+      "Operation group, Div, Plan Month, Ver. 를 바꾸면 Site, Plant, Building, Line, Operation, Line Type 이 ALL 로 돌아가고 그리드가 비워짐",
+      "Operation: Electrode 가 아닐 때 나옴. Line Type: Cell 일 때만 나옴"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Setting(그리드 모양 아이콘): 그리드에 보일 컬럼을 고르는 팝업이 열림. 설정은 Operation group 그리드(ASSEMBLY, ELTR)마다 따로 저장됨",
+      "Column Setting 에서 OK 를 누르면 그리드가 비워짐. Search 를 다시 눌러 조회함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "TEEP 그리드",
+     "lines": [
+      "Div, Plant Name, Building Name, Line Name, Operation Name, Level 1, Level 2 기준으로 행이 나뉨. ASSEMBLY 그리드에는 Line Type 컬럼이 있음",
+      "Previous Month: 전월 BP, RP, Result 값",
+      "Base 뒤로 Plan Month 다음 달부터 월 컬럼이 펼쳐지고 그 뒤에 연 단위 컬럼이 붙음",
+      "모든 칸 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "2nd Cut-off 로 확정한 CAPA 계획 버전의 Line 별 TEEP 지표(BP, RP, Result, Base, 월별 계획)를 보는 조회 전용 화면임",
+  "위쪽 조회 조건, Column Setting 버튼, 기간 피벗 그리드로 구성됨. Insert, Delete, Save 버튼은 없음",
+  "Operation group, Div, Plan Month, Ver. 선택 → Site 이하 조건 선택 → Search 순서로 작업함"
+ ]
+}

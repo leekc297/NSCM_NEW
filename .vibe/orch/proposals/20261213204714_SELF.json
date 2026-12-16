@@ -3,7 +3,7 @@
   "at": "2026-12-13T20:47:14+09:00",
   "ms": 1797162434015,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "core 로 옮긴 ene selftest n개가 nscm 에 남는 .ts 파일을 core 폴더에서 찾아 실패",
   "title": "CORE 로 옮긴 E2E selftest 7개가 NSCM 에 남는 .ts 파일을 CORE 폴더에서 찾아 실패",
   "evidence": "2026-12-13 20:44:55 사본 실행 ENOENT: condplan(smoke-extra.ts), langlock(langlock.ts), nscm.required(nscm.ts), pagereg(pagereg.ts), popk3(popupprobe.ts), rowlink 와 rowlink.u5(rowlink.ts). stay_list.csv 155, 157, 158, 160, 162, 167줄에서 6개 파일은 NSCM 에 남음. rowlink.ts 이동은 20261213194610_SELF 가 다룸",
@@ -19,13 +19,158 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:43:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:44:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-16T16:45:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:45:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10061, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:43:09), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1645"
+    },
+    {
+      "at": "2026-12-16T16:45:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 16:49:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T16:49:52+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 반영 전 2026-12-16 16:46:53 run_lib_selftests.py: files 47 fail 7 → 반영 뒤 16:48:03 files 43 fail 3(패치 단계를 빠뜨린 재구성: m1upload 는 GSCM/...ExcelUploadForm2.cs ENOENT, rowlink.u4 는 Doc/tobefacts/db/sheet_columns.csv ENOENT, rowlink.u5 는 25/29) → e2e.diff lib 부분 14개 파일 다시 적용 뒤 16:48:56  · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T16-45-39_20261213204714SELF_claude_orch.log",
+      "sec": 248,
+      "costUsd": 1.4109242,
+      "files": [
+        "Doc/_doc_style/orch-ledger.js.style.csv",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_ledger.js",
+        "Doc/verify/SCP0027/VQ_REPLY_SCP0027_20261216_164639.xlsx",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/ixbom.py",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/probeIX.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:54:13+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216165413_SELF 로 다시 올림(자동 반영). 원인 안의 편집은 통과함. 2026-12-16 16:48:56 run_lib_selftests.py 'files 43 fail 0', NSCM 쪽 5개 selftest 통과. 실패는 검증 2번 기대값 2(rowlink, rowlink.u5)와 실제 0의 차이뿐임. 앞선 개선안 20261213194610_SELF 가 넣은 rowlink.ts 이동 행(Doc/vm_multi_project/p9/move_list.csv:16495)이 재구성 사본에 들어가 rowlink 계열 2건도 해소됨. 검증 기대값이 틀린 안이라 기대값을 지금 값으로 다시 잡음. 반영 실패 뒤 편집은 되돌려져 move_list.csv 1772, 1839, 1867, 1897, 1909행은 지금 '이동'임"
+    },
+    {
+      "at": "2026-12-16 16:54:13",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216165413_SELF 에 포함됨(등록 안 함): 개선안 20261213204714_SELF 검증 기대값 2 와 실제 0 의 차이"
+    },
+    {
+      "at": "2026-12-16 16:54:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216165414_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209153723_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797407111962,
+  "autoFp": "7a3b77c7dc",
+  "applyStartMs": 1797407139769,
+  "aiEndMs": 1797407387593,
+  "verifyJudge": {
+    "at": "2026-12-16T16:49:52+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python rebuild_core_lib.py(move_list 이동 행 89개대로 VibeCore/tools/E2E/lib 를 맞춤, 5개 selftest 삭제, 51개 복사) → patch_core_lib.py(e2e.diff 의 lib 부분을 git apply --reject 로 적용, 14개 파일 덮어씀. condplan, pagereg selftest 부분은 CORE 사본에 파일이 없어 건너뜀) → run_lib_selftests.py(VIBE_PROJECT, VIBE_CORE = 사본, 파일별 node 실행). 출력 '2026-12-16 16:48:56 files 43 fail 0'. node_modules 정션 2개는 연결된 상태를 확인함(VibeCore/tools/E2E/node_modules → C:\\Projects\\NSCM\\tools\\E2E\\node_modules, NSCM/nscm-fe/node_modules → C:\\Projects\\NSCM\\nscm-fe\\node_modules). 사본 전체를 다시 복사하지 않고 lib 폴더만 다시 맞춤."
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 2026-12-16 16:46:53 'files 47 fail 7'(condplan: smoke-extra.ts, langlock: langlock.ts, nscm.required: nscm.ts, pagereg: pagereg.ts, popk3: popupprobe.ts, rowlink와 rowlink.u5: rowlink.ts, 7건 모두 ENOENT) → 반영 뒤 16:48:56 'files 43 fail 0'. 이 안이 없앤 5건(대상 .ts ENOENT)은 0건이 됨. 적힌 기대값 2(rowlink, rowlink.u5)와 다른 이유는 앞선 반영 20261213194610_SELF 의 rowlink.ts 이동 행(move_list.csv:16495)이 재구성 사본에 들어갔기 때문임. 반영 전 사본에는 rowlink.ts 가 없었음. 기대값 확인 줄을 편집 전에 쓰지 않았음.",
+        "expect": "0(rowlink.ts 는 20261213194610_SELF 로 이미 이동 행이 있음)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/move_list.csv",
+      "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "verify_result": "반영 전 2026-12-16 16:46:53 run_lib_selftests.py: files 47 fail 7 → 반영 뒤 16:48:03 files 43 fail 3(패치 단계를 빠뜨린 재구성: m1upload 는 GSCM/...ExcelUploadForm2.cs ENOENT, rowlink.u4 는 Doc/tobefacts/db/sheet_columns.csv ENOENT, rowlink.u5 는 25/29) → e2e.diff lib 부분 14개 파일 다시 적용 뒤 16:48:56 files 43 fail 0. NSCM 사본에서 남긴 5개 selftest 를 실행: condplan ALL PASS, langlock 11/11, nscm.required [PASS] 7건, pagereg ALL PASS, popk3 52/52. 목록 확인 16:49:16: move_list 16494행(이동 1915, 남김 303, 제외 14276, 칸 수 9), stay_list 427행(칸 수 7). 저장소 git diff 는 권한 승인 대기로 실행하지 못함.",
+    "obsolete": null,
+    "note": "move_list.csv 1772(condplan), 1839(langlock), 1867(nscm.required), 1897(pagereg), 1909(popk3) selftest 행의 구분을 이동에서 남김으로 바꾸고 비고에 사유를 덧붙임. stay_list.csv 에 423~427행을 '대상 파일 같은 쪽 남김'으로 추가함. 줄바꿈 CRLF 와 BOM 은 유지함. 검증 도구는 %TEMP%/p9_tools 아래 run_lib_selftests.py, rebuild_core_lib.py, patch_core_lib.py 이고 사본 VibeCore/tools/E2E/lib 를 고침(저장소 밖).",
+    "followups": [
+      {
+        "title": "NSCM 에 남긴 condplan.selftest, popk3.selftest 가 CORE 로 옮기는 .ts 파일을 같은 폴더에서 읽음",
+        "evidence": "tools/E2E/lib/condplan.selftest.js:5 가 condplan.ts 를 읽음(move_list.csv:1773 이동). popk3.selftest.js:5, 6 이 popk3.ts(move_list.csv:1912 이동)와 condcol.ts 를 읽음. 지금 NSCM 사본에는 세 파일이 남아 있어 2026-12-16 16:49 실행에서 통과함(ALL PASS, 52/52). 전환 때 NSCM 쪽 원본을 지우는지는 미확인.",
+        "targets": [
+          "tools/E2E/lib/condplan.selftest.js",
+          "tools/E2E/lib/popk3.selftest.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "같은 폴더(__dirname)에서만 .ts 를 읽음 → 파일이 없으면 VIBE_CORE 또는 VIBE_PROJECT 의 tools/E2E/lib 에서 읽음",
+        "verify": "NSCM 사본에서 condplan.ts, popk3.ts, condcol.ts 를 뺀 뒤 두 selftest 실행. 반영 전 미측정. 기대 rc 0",
+        "rollback": "두 selftest 파일의 읽기 줄을 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "개선안 20261213204714_SELF 검증 기대값 2 와 실제 0 의 차이",
+        "evidence": "verify 의 기대 2(rowlink, rowlink.u5)는 rowlink.ts 가 CORE 에 없는 상태를 전제로 함. 앞선 반영 20261213194610_SELF 가 move_list.csv:16495 에 rowlink.ts 이동 행을 넣어 두어 재구성 사본의 실패는 0건임(2026-12-16 16:48:56)",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대 2 → 0",
+        "verify": "run_lib_selftests.py: files 43 fail 0(2026-12-16 16:48:56)",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T16:54:12+09:00",
+    "decision": "revise",
+    "cause": "안의 편집은 통과함. 2026-12-16 16:48:56 run_lib_selftests.py 'files 43 fail 0', NSCM 쪽 5개 selftest 통과. 실패는 검증 2번 기대값 2(rowlink, rowlink.u5)와 실제 0의 차이뿐임. 앞선 개선안 20261213194610_SELF 가 넣은 rowlink.ts 이동 행(Doc/vm_multi_project/p9/move_list.csv:16495)이 재구성 사본에 들어가 rowlink 계열 2건도 해소됨. 검증 기대값이 틀린 안이라 기대값을 지금 값으로 다시 잡음. 반영 실패 뒤 편집은 되돌려져 move_list.csv 1772, 1839, 1867, 1897, 1909행은 지금 '이동'임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T16-53-33_claude_orch.log",
+    "costUsd": 0.4766826,
+    "sec": 39
+  },
+  "supersededBy": "20261216165413_SELF"
 }

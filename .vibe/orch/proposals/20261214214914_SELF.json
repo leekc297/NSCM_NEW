@@ -3,7 +3,7 @@
   "at": "2026-12-14T21:49:14+09:00",
   "ms": 1797252554382,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "실패 중인 sn sn sn 점검 사건의 proposal 로 연결된 안 gatefixinc urgent rn",
   "title": "지금 실패 중인 구문, 시험, 정의 점검의 사건에 연결된 고침 안은 대상이 시험 파일이 아니어도 BATCH JOB 순서 앞에서 반영함",
   "evidence": "2026-12-14 21:48 확인. orch-batch.js:43 urgent 는 S1, S2, S4 selfKey, styleFix, approvedWait, gateBlockFix, stallFix, recurFix, ladderFix 만 봄. gateBlockFix(:106)는 대상이 tools/VibeManager/test/*.js 뿐인 안만 참. 현재 사례: selfcheck/result.json S2 에 S2|t_packs.js 가 level fail 이고, 사건 20261213_172713_R12_ALL(status acting)의 proposal 은 20261213164846_SELF(대상 tools/packs/domain/scm/glossary.csv)임. 이 안은 status pending, incident 빈칸, selfKey 'FU|20261209005116_SELF', batchWait B20261212_102540 이며 batch.json deferred 에 있음(600줄). 원래 안 20261212214759_INC 의 근거였던 20261212192641_INC, 20261212210900_SELF 는 applied 이고, 시험 파일만 고치는 안은 20261212221406_SELF(2026-12-14 20:35 반영)가 처리함. 단계 L2: 순서 판정 조건 누락 1곳 (반영 실패한 20261212214759_INC 를 고친 안 · 원인 2026-12-14 21:42:39 준비 확인이 '대상 파일 없음: tools/VibeManager/test/t_orch_batch_gatefix.js' 로 막음(orch-selfcheck.js:1310, Claude 호출 없음, result 와 gate 는 null). 안에 newFiles 칸과 '신규' 표시가 없음. 표시 없는 새 시험 파일은 orch-proptarget.js:94~96 이 받아 주지만, 있는 시험 파일과 이름 편집 거리가 2 이하면 오타로 봄. t_orch_batch_gatefix.js 와 있는 파일 t_orch_batch_gateid.js 는 fix → id 로 거리 2 임. 같은 안을 다시 시도하면 같은 자리에서 막힘. 조건에도 결함이 있음: 안의 p.incident 칸을 보므로, 사건이 다른 경로로 만든 안에 연결된 20261213164846_SELF(incident 빈칸)를 앞당기지 못함.)",
@@ -48,7 +48,153 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:56:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:56:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0856"
+    },
+    {
+      "at": "2026-12-16T08:56:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:02:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 33개 파일 통과, 시험 30개 통과(97.8초), 문장 규칙 위반 2 · 129.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:02:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:0x 실행. node --check orch-batch.js, t_orch_batch_park.js 통과. t_orch_batch_park.js 반영 전 가), 나), 아) FAIL(SOME FAIL) → 반영 뒤 ALL PASS(③ 포함). t_orch_batch.js 반영 전 FAIL 0 ALL PASS → 반영 뒤 FAIL 0 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-batch.js --quiet: 반영 전 2 → 반영 뒤 '문장 · 변경 20개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-batch.js.style.csv, Doc/_doc_style/settings_draft.md.style.csv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T08-56-57_20261214214914SELF_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.215351,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/_doc_style/settings_draft.md.style.csv",
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "Doc/vm_multi_project/p3/QUESTIONS.md",
+        "Doc/vm_multi_project/p3/confirmed_base.csv",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+        "Doc/vm_multi_project/p3/spec_draft_index.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:02+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 31개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 31개) · 설치 폴더 다시 복사 1개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:10:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:13:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0910"
+    },
+    {
+      "at": "2026-12-16T09:13:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:13:30+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:02.957Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 31개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:15:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 33개 파일 통과, 시험 30개 통과(87.2초), 문장 규칙 위반 2 · 119.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:15:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:0x 실행. node --check orch-batch.js, t_orch_batch_park.js 통과. t_orch_batch_park.js 반영 전 가), 나), 아) FAIL(SOME FAIL) → 반영 뒤 ALL PASS(③ 포함). t_orch_batch.js 반영 전 FAIL 0 ALL PASS → 반영 뒤 FAIL 0 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-batch.js --quiet: 반영 전 2 → 반영 뒤 '문장 · 변경 8개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-56-57_20261214214914SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 29개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:32:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:36:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9822, FAIL 2)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0933"
+    },
+    {
+      "at": "2026-12-16T09:36:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:41:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:41:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:36~09:37:58. node --check orch-batch.js, t_orch_batch_park.js = SYNTAX_OK. t_orch_batch_park.js: 반영 전 가) 나) 아) FAIL → 반영 뒤 ALL PASS. t_orch_batch.js: PASS 175 ALL PASS → PASS 175 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-batch.js --quiet: 'orch-batch.js | 문장 213 | · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-batch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T09-36-12_20261214214914SELF_claude_orch.log",
+      "sec": 123,
+      "costUsd": 1.1303366000000001,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "self": true,
   "check": "",
   "selfKey": "",
@@ -88,7 +234,63 @@
   "repairOf": "20261212214759_INC",
   "repairRoot": "20261212214759_INC",
   "repairDepth": 1,
-  "autoWaitMs": 1797253800853,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381161222,
+  "autoFp": "0911931b02",
+  "applyStartMs": 1797381372471,
+  "aiEndMs": 1797381496004,
+  "verifyJudge": {
+    "at": "2026-12-16T09:38:19+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261216_self0933",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch_park.js tools/VibeManager: 반영 전(새 표본만 넣음) 가) 나) 아) FAIL, 다) 라)마)바) 사) ③ PASS, SOME FAIL → 반영 뒤 가)~아)와 ③ PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "2) 코드를 고치기 전에 새 표본만 넣고 1)을 돌려 가) 나) 아) FAIL 을 확인함. 3) node tools/VibeManager/test/t_orch_batch.js tools/VibeManager: 반영 전 PASS 175, ALL PASS → 반영 뒤 PASS 175, ALL PASS, 새 FAIL 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch_park.js"
+    ],
+    "verify_result": "2026-12-16 09:36~09:37:58. node --check orch-batch.js, t_orch_batch_park.js = SYNTAX_OK. t_orch_batch_park.js: 반영 전 가) 나) 아) FAIL → 반영 뒤 ALL PASS. t_orch_batch.js: PASS 175 ALL PASS → PASS 175 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-batch.js --quiet: 'orch-batch.js | 문장 213 | 위반 2 | 수식어 1 번역투 1' (반영 전 2 → 반영 뒤 2). run_all.js 는 VMO 게이트가 돌리므로 미실행",
+    "obsolete": null,
+    "note": "gateFixInc 는 urgent(52줄)에서 쓰여 정의 안 된 이름 검사가 짚었으므로 const 대신 function 선언으로 둠. noteGateInc 는 tickOnce 의 noteIncidents 다음(715줄)에서 부르고, 해제 조건(718줄)은 !p.park 묶음에 gateFixInc 를 더함. hardUrgent 에는 더하지 않음(before_after 범위 밖). 반영 마감 09:36:05 를 지나 09:37:58 에 검증을 마침",
+    "followups": []
+  },
+  "snap": "prop_20261214214914_SELF",
+  "earlyClosed": "2026-12-16T09:15:55+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797381666050,
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

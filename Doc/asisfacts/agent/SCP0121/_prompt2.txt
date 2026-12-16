@@ -1,0 +1,846 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 7개 전부 원문 등장: `DM.DMF0000_GET_COMMON_SPREAD_TITLE`, `SCP.SCP0121_GET_OWNER_DATA_POPUP`, `SCP.SCP0121_GET_PLAN_GROUP_POPUP`, `SCP.SCP0121_SAVE_PLAN_GROUP_POPUP`, `SCP.SCP0121_GET_SEARCH_INFO`, `SCP.SCP0121_GET_PLAN_GROUP_LINE`, `SCP.SCP0121_SAVE_PLAN_GROUP_LINE`
+2. business_analysis.md 에 SP 7개 전부 등장: `DMF0000_GET_COMMON_SPREAD_TITLE`, `SCP0121_GET_OWNER_DATA_POPUP`, `SCP0121_GET_PLAN_GROUP_POPUP`, `SCP0121_SAVE_PLAN_GROUP_POPUP`, `SCP0121_GET_SEARCH_INFO`, `SCP0121_GET_PLAN_GROUP_LINE`, `SCP0121_SAVE_PLAN_GROUP_LINE`
+3. screen_design.md 에 컨트롤 23개 전부 등장: `usrButtonList2`, `usrButtonList1`, `btnButtonList`, `txtSearch`, `usrLabel1`, `spdBase`, `spdBase_Sheet1`, `spdUser`, `spdUser_Sheet1`, `btnRight`, `btnLeft`, `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `spdMain`, `spdMain_Sheet1`, `btnPlanGroupReg`, `clbPlanGroup`, `clbLine`, `clbOperation`, `clbBuilding`, `clbPlant`, `cboDivision`
+4. screen_design.md 에 시트 2개 전부 등장: `Plan Group Master`, `PlanGroupInfoPopup`
+5. screen_design.md 에 이벤트 핸들러 20개와 엔드포인트 전부 등장: `usrButtonList1_UsrButtonList_Click_Detected`, `btnButtonList_UsrButtonList_Click_Detected`, `spdBase_CellDoubleClick`, `spdUser_RowDragMove`, `spdUser_CellDoubleClick`, `spdUser_ButtonClicked`, `btnRight_Click`, `btnLeft_Click`, `Form_Load`, `TitleSetForm_SizeChanged`, `SCP0121_PlanGroupInfoPopup_FormClosing`, `SpdMain_CellDoubleClick`, `ClbDivision_SelectedIndexChanged`, `ClbOperation_SelectedIndexChanged`, `ClbPlantSite_SelectedIndexChanged`, `ClbBuilding_SelectedIndexChanged`, `ClbPlanGroup_SelectedIndexChanged`, `BtnPlanGroupReg_Click`, `spdMain_CellClick`, `SpdMain_ClipboardPasted`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0121-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0121 Plan Group Master AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0121 |
+| 도메인 | SCP |
+| 메인 폼 | SCP0121_PlanGroupMaster |
+| 팝업 폼 | SCP0121_PlanGroupInfoPopup (Text "Plan Group Info"), SCP0121_OwnerPopup (Text "Multi Owner Set") |
+| 메인 폼 Text | 확인 필요 (props.csv 뒷부분 잘림) |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj |
+| .sln 등록 | 미등록 (sln_registered=N), current 로 취급함 |
+| 호출 엔드포인트 | 7개, 상태 MATCH 7개 |
+| 주석 처리된 호출 | 0건 |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | Properties\AssemblyInfo.cs | 37 |
+| current | Properties\Resources.Designer.cs | 72 |
+| current | Properties\Settings.Designer.cs | 31 |
+| current | SCP0121_OwnerPopup.cs | 552 |
+| current | SCP0121_OwnerPopup.Designer.cs | 431 |
+| current | SCP0121_PlanGroupInfoPopup.cs | 436 |
+| current | SCP0121_PlanGroupInfoPopup.Designer.cs | 342 |
+| current | SCP0121_PlanGroupMaster.cs | 971 |
+| current | SCP0121_PlanGroupMaster.Designer.cs | 665 |
+| shared | Fact Pack 표에 없음 | - |
+| legacy | Fact Pack 표에 없음 | - |
+
+경로 앞부분은 `06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\` 임.
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+| 클래스 | 진입점 | 경로 | 호출 줄 | 엔드포인트 | SP |
+|---|---|---|---:|---|---|
+| SCP0121_PlanGroupMaster | button:FindButton | FindButton > FindData_PlanGroup | 421 | SCP.SCP0121_GET_PLAN_GROUP_LINE | SCP0121_GET_PLAN_GROUP_LINE |
+| SCP0121_PlanGroupMaster | button:SaveButton | SaveButton > Save_Data | 791 | SCP.SCP0121_SAVE_PLAN_GROUP_LINE | SCP0121_SAVE_PLAN_GROUP_LINE |
+| SCP0121_PlanGroupMaster | button:SaveButton | SaveButton > Save_Data > FindData_PlanGroup | 421 | SCP.SCP0121_GET_PLAN_GROUP_LINE | SCP0121_GET_PLAN_GROUP_LINE |
+| SCP0121_PlanGroupMaster | event:this.btnPlanGroupReg.Click | BtnPlanGroupReg_Click > GetSearchInfo | 169 | SCP.SCP0121_GET_SEARCH_INFO | SCP0121_GET_SEARCH_INFO |
+| SCP0121_PlanGroupInfoPopup | event:this.Load | Form_Load > FindData | 225 | SCP.SCP0121_GET_PLAN_GROUP_POPUP | SCP0121_GET_PLAN_GROUP_POPUP |
+| SCP0121_PlanGroupInfoPopup | button:SaveButton | SaveButton > SaveData | 314 | SCP.SCP0121_SAVE_PLAN_GROUP_POPUP | SCP0121_SAVE_PLAN_GROUP_POPUP |
+| SCP0121_PlanGroupInfoPopup | button:SaveButton | SaveButton > SaveData > FindData | 225 | SCP.SCP0121_GET_PLAN_GROUP_POPUP | SCP0121_GET_PLAN_GROUP_POPUP |
+| SCP0121_PlanGroupInfoPopup | event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData | 314 | SCP.SCP0121_SAVE_PLAN_GROUP_POPUP | SCP0121_SAVE_PLAN_GROUP_POPUP |
+| SCP0121_PlanGroupInfoPopup | event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData > FindData | 225 | SCP.SCP0121_GET_PLAN_GROUP_POPUP | SCP0121_GET_PLAN_GROUP_POPUP |
+| SCP0121_OwnerPopup | event:this.Load | Form_Load > GetOwnerData | 283 | SCP.SCP0121_GET_OWNER_DATA_POPUP | SCP0121_GET_OWNER_DATA_POPUP |
+| SCP0121_OwnerPopup | event:this.Load | Form_Load > CreateSpread > InitSpread > GetSpdTitle | 226 | DM.DMF0000_GET_COMMON_SPREAD_TITLE | DMF0000_GET_COMMON_SPREAD_TITLE |
+| SCP0121_OwnerPopup | button:FindButton | FindButton > GetOwnerData | 283 | SCP.SCP0121_GET_OWNER_DATA_POPUP | SCP0121_GET_OWNER_DATA_POPUP |
+| SCP0121_OwnerPopup | event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > GetOwnerData | 283 | SCP.SCP0121_GET_OWNER_DATA_POPUP | SCP0121_GET_OWNER_DATA_POPUP |
+
+- 저장 후 재조회함. 메인 폼은 Save_Data 뒤 FindData_PlanGroup, Plan Group Info 팝업은 SaveData 뒤 FindData 호출함
+- 메인 폼 Form_Load 에서 엔드포인트로 이어지는 경로 없음. 조회조건 목록(cboDivision, clbPlant 등) 데이터 적재 경로 확인 필요
+
+## 3. 엔드포인트 전체
+
+| 엔드포인트 | 상태 | 호출 위치 | SP | 실테이블 (CRUD) | 임시 테이블, 함수, 하위 SP |
+|---|---|---|---|---|---|
+| DM.DMF0000_GET_COMMON_SPREAD_TITLE | MATCH | SCP0121_OwnerPopup.GetSpdTitle:226 | DMF0000_GET_COMMON_SPREAD_TITLE | SCM_MST_TITLESET_USER (R), SCM_MST_SHEET_COLUMNS (R) | FN_GET_DIVISION_YN, STRING_SPLIT |
+| SCP.SCP0121_GET_OWNER_DATA_POPUP | MATCH | SCP0121_OwnerPopup.GetOwnerData:283 | SCP0121_GET_OWNER_DATA_POPUP | TB_FX_USER (R), SCM_MST_SSO_DEPT_INFO (R), SCM_MST_SSO_USER_INFO (R), TB_FX_USERGROUPAUTHEXTENTION (R) | STRING_SPLIT, UF_FX_STRING_SPLITFORIN, SPLIT (SELECT 대상으로 추출됨, 확인 필요) |
+| SCP.SCP0121_GET_PLAN_GROUP_POPUP | MATCH | SCP0121_PlanGroupInfoPopup.FindData:225 | SCP0121_GET_PLAN_GROUP_POPUP | SCP_OPMZ_PLAN_GR_M (R) | 없음 |
+| SCP.SCP0121_SAVE_PLAN_GROUP_POPUP | MATCH | SCP0121_PlanGroupInfoPopup.SaveData:314 | SCP0121_SAVE_PLAN_GROUP_POPUP | SCP_OPMZ_PLAN_GR_M (R, C, U), SCP_OPMZ_PLAN_GR_H (C), SCM_SYS_LOG_BATCH (C) | PR_SCM_SYS_LOG_BATCH, SCP0121_SCP_OPMZ_PLAN_GR_M_HIST, SCM_ARR_SPL_CNT, SCM_ARR_SPL_VAL |
+| SCP.SCP0121_GET_SEARCH_INFO | MATCH | SCP0121_PlanGroupMaster.GetSearchInfo:169 | SCP0121_GET_SEARCH_INFO | SCM_MST_DIVISION, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_LINE_OSP, SCM_MST_SITE, SCM_MST_VENDOR, SCP_MST_CAPA_LINE, SCP_OPMZ_PLAN_GR_M, SCM_ADM_LOOKUP_MASTER, SCM_OPERATION_M_SN (R) | #DIVISION_INFO, #LINE_MASTER, #OSP_PLANT_INFO |
+| SCP.SCP0121_GET_PLAN_GROUP_LINE | MATCH | SCP0121_PlanGroupMaster.FindData_PlanGroup:421 | SCP0121_GET_PLAN_GROUP_LINE | SCP_OPMZ_PLAN_GR_LINE_M, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_DIVISION, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCM_MST_LINE_OSP, SCM_MST_SITE (R) | #TEMP_PLAN_GROUP_LINE, STRING_SPLIT, LINE_MASTER, DIVISION_INFO (# 없이 추출됨, 확인 필요) |
+| SCP.SCP0121_SAVE_PLAN_GROUP_LINE | MATCH | SCP0121_PlanGroupMaster.Save_Data:791 | SCP0121_SAVE_PLAN_GROUP_LINE | SCP_OPMZ_PLAN_GR_LINE_M (C, U, D), SCM_SYS_LOG_BATCH (C) | PR_SCM_SYS_LOG_BATCH, SCM_ARR_SPL_CNT, SCM_ARR_SPL_VAL |
+
+## 4. 이벤트 배선
+
+| 클래스 | 대상 | 이벤트 | 핸들러 | 위치 | 엔드포인트 경로 |
+|---|---|---|---|---|---|
+| SCP0121_OwnerPopup | this.usrButtonList1 | UsrButtonList_Click_Detected | usrButtonList1_UsrButtonList_Click_Detected | Designer InitializeComponent:158 | 추출 없음 |
+| SCP0121_OwnerPopup | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | Designer InitializeComponent:210 | GetOwnerData |
+| SCP0121_OwnerPopup | this.spdBase | CellDoubleClick | spdBase_CellDoubleClick | Designer InitializeComponent:310 | 추출 없음 |
+| SCP0121_OwnerPopup | this.spdUser | RowDragMove | spdUser_RowDragMove | Designer InitializeComponent:329 | 추출 없음 (USER_SELECTABLE_FLAG 읽음, 542줄) |
+| SCP0121_OwnerPopup | this.spdUser | CellDoubleClick | spdUser_CellDoubleClick | Designer InitializeComponent:331 | 추출 없음 |
+| SCP0121_OwnerPopup | this.spdUser | ButtonClicked | spdUser_ButtonClicked | Designer InitializeComponent:332 | 추출 없음 (SUB_TOTAL_FLAG 읽음, 521줄) |
+| SCP0121_OwnerPopup | this.btnRight | Click | btnRight_Click | Designer InitializeComponent:365 | 추출 없음 |
+| SCP0121_OwnerPopup | this.btnLeft | Click | btnLeft_Click | Designer InitializeComponent:375 | 추출 없음 |
+| SCP0121_OwnerPopup | this | Load | Form_Load | Designer InitializeComponent:389 | GetOwnerData, GetSpdTitle |
+| SCP0121_OwnerPopup | this | SizeChanged | TitleSetForm_SizeChanged | Designer InitializeComponent:390 | 추출 없음 |
+| SCP0121_PlanGroupInfoPopup | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | Designer InitializeComponent:179 | SaveData, FindData |
+| SCP0121_PlanGroupInfoPopup | this | FormClosing | SCP0121_PlanGroupInfoPopup_FormClosing | Designer InitializeComponent:301 | 추출 없음 |
+| SCP0121_PlanGroupInfoPopup | this | Load | Form_Load | .ctor:90 | FindData |
+| SCP0121_PlanGroupInfoPopup | this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:164 | 추출 없음 |
+| SCP0121_PlanGroupMaster | this | Load | Form_Load | .ctor:104 | 추출 없음 |
+| SCP0121_PlanGroupMaster | cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:313 | 추출 없음 |
+| SCP0121_PlanGroupMaster | clbOperation | SelectedIndexChanged | ClbOperation_SelectedIndexChanged | InitEvent:314 | 추출 없음 |
+| SCP0121_PlanGroupMaster | clbPlant | SelectedIndexChanged | ClbPlantSite_SelectedIndexChanged | InitEvent:315 | 추출 없음 |
+| SCP0121_PlanGroupMaster | clbBuilding | SelectedIndexChanged | ClbBuilding_SelectedIndexChanged | InitEvent:316 | 추출 없음 |
+| SCP0121_PlanGroupMaster | clbPlanGroup | SelectedIndexChanged | ClbPlanGroup_SelectedIndexChanged | InitEvent:317 | 추출 없음 |
+| SCP0121_PlanGroupMaster | this.btnPlanGroupReg | Click | BtnPlanGroupReg_Click | InitEvent:318 | GetSearchInfo |
+| SCP0121_PlanGroupMaster | this.spdMain | CellClick | spdMain_CellClick | InitEvent:320 | 추출 없음 |
+| SCP0121_PlanGroupMaster | this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:321 | 추출 없음 |
+| SCP0121_PlanGroupMaster | this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:324 | 추출 없음 (dtPlanGroup NAME → CODE 변환, 958줄) |
+
+- 배선 24건, 고유 핸들러명 20개임. btnButtonList_UsrButtonList_Click_Detected 는 OwnerPopup, PlanGroupInfoPopup 2개 클래스에 있음. Form_Load 는 3개 클래스에 있음
+- 조회조건 SelectedIndexChanged 5건이 부르는 갱신 메서드는 RefreshOperationByDivision, RefreshPlantIdByDivision, RefreshBuildingByPlantId, RefreshLine, RefreshPlanGroupByDivision 임 (GetCheckedListValue 호출 줄 184~247). 핸들러별 호출 대응은 확인 필요
+
+## 5. Grid 구성 방식
+
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+| 폼 | 시트 | 메타 생성 호출 | 컬럼 수 | 코드 변경 |
+|---|---|---|---:|---|
+| SCP0121_PlanGroupMaster | Plan Group Master | SetSheetHeaderColumnSCP@SetSpreadInit:306 | 11 | Designer 566~569 헤더 정렬, NoteIndicatorColor, Parent=ColumnHeaderDefaultEnhanced |
+| SCP0121_PlanGroupInfoPopup | PlanGroupInfoPopup | SetSheetHeaderColumn@InitSpread:155 | 8 | Designer 269~272 헤더 정렬, NoteIndicatorColor, Parent=ColumnHeaderDefaultEnhanced |
+| SCP0121_OwnerPopup | Owner Base | CreateSheetHeaderColumn@InitSpread:169 (GetSpdTitle 결과 사용) | 확인 필요 | 없음 |
+| SCP0121_OwnerPopup | Owner User | CreateSheetHeaderColumn@InitSpread:169 (GetSpdTitle 결과 사용) | 확인 필요 | SetTitleSet 420~425 셀 Text 대입 |
+
+- 시트는 AddSheet 로 코드에서 만들고 컬럼은 SCM_MST_SHEET_COLUMNS 메타로 생성함
+- Owner Base, Owner User 컬럼은 DMF0000_GET_COMMON_SPREAD_TITLE 결과로 만듦. SCM_MST_SHEET_COLUMNS 의 SCP0121 행 19건은 Plan Group Master 11건, PlanGroupInfoPopup 8건이라 두 시트 행 없음. 조회 PROGRAM_ID 확인 필요
+- SetTitleSet 420~425 는 컬럼 정의 변경 없이 셀 값만 넣음 (UserID, UserName, DEPT_NAME_KO, SORT_ORDER_NO, USER_SELECTABLE_FLAG, USER_NAME_EN)
+
+### 5-1. division별 차이
+
+| 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plan Group Master | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| PlanGroupInfoPopup | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+
+- 14개 division 컬럼 수 같음. 선택 컬럼 0개
+- 코드의 division 분기 0건. 판단불가 분기 0건
+
+## 6. 확인 필요
+
+| No | 항목 | 근거 |
+|---:|---|---|
+| 1 | 메인 폼 Form_Load 의 조회조건 데이터 적재 SP | flow.csv 에 메인 Form_Load 경로 없음 |
+| 2 | BtnPlanGroupReg_Click 이 GetSearchInfo 뒤 PlanGroupInfoPopup 을 여는지 | flow.csv 는 GetSearchInfo 까지만 있음 |
+| 3 | OwnerPopup 을 여는 위치 | PlanGroupInfoPopup.SpdMain_CellDoubleClick (InitEvent:164) 후보, 호출 줄 미추출 |
+| 4 | 메인 SpdMain_CellDoubleClick, spdMain_CellClick 동작 | 엔드포인트 경로 없음 |
+| 5 | 4-2 의 SaveData@SaveButton:195 가 PersonalSettingPopup.SaveData 로 매칭된 건 | PlanGroupInfoPopup 자체 SaveData (314줄) 와 이름 같음. 파서 오매칭 여부 확인 필요 |
+| 6 | spdUser_ButtonClicked 의 SUB_TOTAL_FLAG, spdUser_RowDragMove 의 USER_SELECTABLE_FLAG 컬럼이 Owner User 시트에 있는지 | 핸들러명 TitleSetForm_SizeChanged 등 다른 폼 코드 복사 흔적 |
+| 7 | Owner Base, Owner User 시트 컬럼 정의 | SCP0121 메타 행 없음 |
+| 8 | usrButtonList1 (하단 오른쪽) 버튼 구성과 usrButtonList1_UsrButtonList_Click_Detected 동작 | 엔드포인트 경로 없음 |
+| 9 | InitControls 146줄 NowGroupID 사용 목적 | meta_reads.csv |
+| 10 | GET_PLAN_GROUP_LINE 참조 LINE_MASTER, DIVISION_INFO 가 임시 테이블인지 | # 없이 추출됨 |
+| 11 | GET_OWNER_DATA_POPUP 참조 SPLIT | 함수 별칭 추출 여부 |
+| 12 | 메인 폼 레이블 Division, Operation 원문, btnPlanGroupReg 외 props 뒷부분 | props.csv 1,397자 잘림 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0121 Web 컴포넌트 매핑
+
+## 1. 컨트롤 → React/Wijmo 매핑
+
+### 1-1. SCP0121_PlanGroupMaster (메인)
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|
+| cboDivision | UsrCombo | 확인 필요 (LayoutControlItem Division, Text 미추출) | Wijmo ComboBox | 단일 선택, SelectedIndexChanged 있음 |
+| clbPlant | UsrCheckedList2 | "Plant" | Wijmo MultiSelect | 다중 선택 |
+| clbBuilding | UsrCheckedList2 | "Building" | Wijmo MultiSelect | 다중 선택 |
+| clbOperation | UsrCheckedList2 | 확인 필요 (props 잘림) | Wijmo MultiSelect | 다중 선택 |
+| clbLine | UsrCheckedList2 | "Line" | Wijmo MultiSelect | 다중 선택, SelectedIndexChanged 없음 |
+| clbPlanGroup | UsrCheckedList2 | "Plan Group" | Wijmo MultiSelect | 다중 선택 |
+| btnPlanGroupReg | UsrButton | " Plan Group Reg." | Button | Plan Group Info 팝업 진입 후보 |
+| spdMain | FpSpread | 시트 Plan Group Master | Wijmo FlexGrid | 붙여넣기 시 Plan Group NAME → CODE 변환 |
+| usrConditionPanel1 | UsrConditionPanel | HidePanel | 조회조건 영역 | Dock Top |
+| imageList1 | ImageList | - | 미사용 여부 확인 필요 | |
+
+### 1-2. SCP0121_PlanGroupInfoPopup ("Plan Group Info")
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|
+| lblDivision | Label | 생성자 인자 pDiVTxt | 읽기 전용 텍스트 | 메인에서 넘긴 Division 표시 |
+| btnButtonList | UsrButtonList | 버튼 목록 확인 필요 | 버튼 영역 | 저장 경로 SaveButton > SaveData |
+| spdMain | FpSpread | 시트 PlanGroupInfoPopup | Wijmo FlexGrid | 편집 Grid, CellDoubleClick 있음 |
+| usrConditionPanel1 | UsrConditionPanel | HidePanel | 상단 영역 | Dock Top |
+
+### 1-3. SCP0121_OwnerPopup ("Multi Owner Set")
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|
+| usrLabel1 | UsrLabel | "User ID(Name) :" | 라벨 | |
+| txtSearch | UsrTextBox | - | Wijmo InputText 또는 input | 검색어 |
+| btnButtonList | UsrButtonList | 버튼 목록 확인 필요 | 버튼 영역 | GetOwnerData 조회 |
+| spdBase | FpSpread | 시트 Owner Base | Wijmo FlexGrid | 후보 사용자 목록 |
+| spdUser | FpSpread | 시트 Owner User | Wijmo FlexGrid | 선택 사용자 목록, 행 드래그 이동 있음 |
+| btnRight | Button | 확인 필요 | Button | Base → User 이동 후보 |
+| btnLeft | Button | 확인 필요 | Button | User → Base 이동 후보 |
+| usrButtonList1 | UsrButtonList | 버튼 목록 확인 필요 | 하단 버튼 영역 | Dock Right |
+| usrButtonList2 | UsrButtonList | - | 구현 제외 후보 | Visible false |
+
+## 2. 화면 배치
+
+| 폼 | 영역 | AS-IS 값 | 분할 |
+|---|---|---|---|
+| PlanGroupMaster | usrConditionPanel1 | Dock Top, Size 1093x65 | 상단 조회조건 65px |
+| PlanGroupMaster | spdMain | 확인 필요 (props 잘림) | 하단 Grid |
+| PlanGroupInfoPopup | usrConditionPanel1 | Dock Top, Size 1350x102 | 상 102 : 하 509 (16.7% : 83.3%) |
+| PlanGroupInfoPopup | spdMain | Dock Fill, Size 1350x509 | |
+| OwnerPopup | 폼 | InitControl:184 Size 850x400 | |
+| OwnerPopup | pnlSearch | Dock Top, 687x35 | 상단 검색 |
+| OwnerPopup | pnlBottom | Dock Bottom, 509x28 | 하단 버튼 |
+| OwnerPopup | splMain | Dock Fill, Orientation 설정 없음, Designer SplitterDistance 217 / 폭 509 | 좌/우 분할, Designer 기준 좌 42.6% |
+| OwnerPopup | splMain 실행 시 | InitControl:188~189 `this.Width / iSplitter - ...`, ResetWidth:256 `this.Width / 2 - iWidth2` | iSplitter 값 확인 필요, ResetWidth 기준 좌우 반분 |
+| OwnerPopup | pnlCenter | splMain.Panel2 안 Dock Left, 42px | 좌 Grid 와 우 Grid 사이 이동 버튼 열 |
+
+## 3. 시트별 Grid 컬럼
+
+### 3-1. Plan Group Master
+
+메타 SCM_MST_SHEET_COLUMNS, SetSheetHeaderColumnSCP@SetSpreadInit:306. 14개 division 11개 컬럼 기본 표시, 선택 컬럼 0개.
+
+| No | COLUMN_NAME | 라벨 | 출처 |
+|---:|---|---|---|
+| 1 | DIVISION_ID | Div. | META |
+| 2 | FACTORY_ID | BLD ID | META |
+| 3 | FACTORY_NAME | BLD Name | META |
+| 4 | LINE_ID | Line ID | META |
+| 5 | LINE_NAME | Line Name | META |
+| 6 | OPERATION_ID | Operation ID | META |
+| 7 | OPMZ_PLAN_GR_ID | Plan Group | META |
+| 8 | OPMZ_PLAN_GR_ITEM_ID | Model | META |
+| 9 | PLANT_ID | Plant | META |
+| 10 | PRE_PLAN_GR_ID | Pre_Plan Group | META |
+| 11 | PRE_PLAN_GR_ITEM_ID | Pre_Model | META |
+
+- 순서는 grid_effective.csv 알파벳 순임. 표시 순서는 메타 SORT_ORDER_NO 확인 필요
+- 코드 변경: Designer 566~569 헤더 스타일만 있음. 컬럼 추가, 숨김 없음
+
+### 3-2. PlanGroupInfoPopup
+
+메타 SCM_MST_SHEET_COLUMNS, SetSheetHeaderColumn@InitSpread:155. 14개 division 8개 컬럼 기본 표시, 선택 컬럼 0개.
+
+| No | COLUMN_NAME | 라벨 | 출처 |
+|---:|---|---|---|
+| 1 | CREATED_BY | Create User | META |
+| 2 | OPMZ_PLAN_GR_DESC | Desc. | META |
+| 3 | OPMZ_PLAN_GR_ID | Plan Group ID | META |
+| 4 | OPMZ_PLAN_GR_NAME | Plan Group Name* | META |
+| 5 | OPMZ_TGT_DIVS_CD | Type* | META |
+| 6 | OWNER | Owner* | META |
+| 7 | OWNER_NAME | Owner Name | META |
+| 8 | VALID_YN | Valid* | META |
+
+- 라벨 끝 * 4건 (Plan Group Name, Type, Owner, Valid) 원문 그대로임. 필수 입력 검증 위치 확인 필요
+- 코드 변경: Designer 269~272 헤더 스타일만 있음
+
+### 3-3. Owner Base, Owner User
+
+- CreateSheetHeaderColumn@InitSpread:169 이 DMF0000_GET_COMMON_SPREAD_TITLE 결과로 컬럼 생성함
+- SCP0121 메타 행 없음. 컬럼 목록 확인 필요
+- 코드에서 참조하는 컬럼 키: UserID, UserName, DEPT_NAME_KO, SORT_ORDER_NO, USER_SELECTABLE_FLAG, USER_NAME_EN (SetTitleSet 420~425), SUB_TOTAL_FLAG (521줄)
+
+## 4. 시트 연결 규칙
+
+| 시트 | 연결 규칙 | 근거 |
+|---|---|---|
+| Plan Group Master | META+코드연결 | AddSheet:279, ChangeSheet:282, 403, ChangeActiveSheet:292, 335 |
+| PlanGroupInfoPopup | META+코드연결 | AddSheet:141, InitSheet:150 |
+| Owner Base | 코드 생성, 컬럼은 DMF0000 결과 | AddSheet:152 |
+| Owner User | 코드 생성, 컬럼은 DMF0000 결과 | AddSheet:155, ChangeSheet:158 |
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0121 TO-BE 설계 기초
+
+## 1. 조회조건
+
+| 순서 | AS-IS 컨트롤 | 라벨 원문 | 입력 유형 | 연동 |
+|---:|---|---|---|---|
+| 1 | cboDivision | 확인 필요 | 단일 콤보 | 변경 시 ClbDivision_SelectedIndexChanged. Operation, Plant, Plan Group 목록 갱신 후보 (RefreshOperationByDivision, RefreshPlantIdByDivision, RefreshPlanGroupByDivision) |
+| 2 | clbPlant | Plant | 다중 선택 | ClbPlantSite_SelectedIndexChanged. Building 갱신 후보 (RefreshBuildingByPlantId) |
+| 3 | clbBuilding | Building | 다중 선택 | ClbBuilding_SelectedIndexChanged |
+| 4 | clbOperation | 확인 필요 | 다중 선택 | ClbOperation_SelectedIndexChanged |
+| 5 | clbLine | Line | 다중 선택 | RefreshLine 이 다른 목록 4개 값 사용 (225~228줄) |
+| 6 | clbPlanGroup | Plan Group | 다중 선택 | ClbPlanGroup_SelectedIndexChanged |
+
+- 표시 순서는 LayoutControl 좌표 미추출로 확인 필요
+- 목록 원천 SP 후보: SCP0121_GET_SEARCH_INFO (Division, Line, Factory, Operation, Plan Group 테이블 참조). 메인 Form_Load 호출 여부 확인 필요
+
+## 2. 액션별 호출 API 후보
+
+| 폼 | 액션 | AS-IS 경로 | API 후보 (FoxQuery 키) |
+|---|---|---|---|
+| 메인 | 조회 | FindButton > FindData_PlanGroup | SCP.SCP0121_GET_PLAN_GROUP_LINE |
+| 메인 | 저장 | SaveButton > Save_Data, 이어서 FindData_PlanGroup | SCP.SCP0121_SAVE_PLAN_GROUP_LINE → SCP.SCP0121_GET_PLAN_GROUP_LINE |
+| 메인 | Plan Group Reg. 버튼 | BtnPlanGroupReg_Click > GetSearchInfo | SCP.SCP0121_GET_SEARCH_INFO |
+| 메인 | Grid 붙여넣기 | SpdMain_ClipboardPasted | API 없음. Plan Group NAME 을 dtPlanGroup CODE 로 바꿈 |
+| 메인 | Grid 셀 클릭, 더블클릭 | spdMain_CellClick, SpdMain_CellDoubleClick | 추출 없음, 확인 필요 |
+| Plan Group Info | 열기 | Form_Load > FindData | SCP.SCP0121_GET_PLAN_GROUP_POPUP |
+| Plan Group Info | 저장 | btnButtonList > SaveButton > SaveData, 이어서 FindData | SCP.SCP0121_SAVE_PLAN_GROUP_POPUP → SCP.SCP0121_GET_PLAN_GROUP_POPUP |
+| Plan Group Info | 닫기 | SCP0121_PlanGroupInfoPopup_FormClosing | 추출 없음, 메인 재조회 여부 확인 필요 |
+| Plan Group Info | Grid 더블클릭 | SpdMain_CellDoubleClick | Owner 팝업 열기 후보, 확인 필요 |
+| Multi Owner Set | 열기 | Form_Load > GetSpdTitle, GetOwnerData | DM.DMF0000_GET_COMMON_SPREAD_TITLE, SCP.SCP0121_GET_OWNER_DATA_POPUP |
+| Multi Owner Set | 검색 | btnButtonList > GetOwnerData | SCP.SCP0121_GET_OWNER_DATA_POPUP |
+| Multi Owner Set | 좌우 이동 | btnRight_Click, btnLeft_Click, spdBase_CellDoubleClick, spdUser_CellDoubleClick | API 없음 |
+| Multi Owner Set | 순서 변경 | spdUser_RowDragMove | API 없음 |
+| Multi Owner Set | 확인 | usrButtonList1_UsrButtonList_Click_Detected | 추출 없음. 선택 결과를 Plan Group Info OWNER 로 넘기는지 확인 필요 |
+
+## 3. division별 Grid 변형
+
+- Plan Group Master 11개, PlanGroupInfoPopup 8개 컬럼이 14개 division (40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 에서 같음
+- 코드의 division 분기 0건. division별 Grid 변형 없음
+- Owner Base, Owner User 는 SCP0121 메타 행 없음. division 차이 확인 필요
+
+## 4. 권한 (C/R/U/D)
+
+| 항목 | 사실 |
+|---|---|
+| 메뉴 권한 메타 | TB_FX_GroupMenuAuth 3행, TB_FX_MenuItemInfo 1행, TB_FX_ProgramInfo 1행. 그룹별 버튼 권한 값 확인 필요 |
+| 코드 권한 참조 | InitControls 146줄 FoxUserInfoContext.Current NowGroupID 읽음. 사용 목적 확인 필요 |
+| Owner 후보 범위 | SCP0121_GET_OWNER_DATA_POPUP 이 TB_FX_USERGROUPAUTHEXTENTION 참조함 |
+| C | SCP_OPMZ_PLAN_GR_M (SAVE_PLAN_GROUP_POPUP), SCP_OPMZ_PLAN_GR_LINE_M (SAVE_PLAN_GROUP_LINE) |
+| R | GET SP 5개 |
+| U | SCP_OPMZ_PLAN_GR_M, SCP_OPMZ_PLAN_GR_LINE_M |
+| D | SCP_OPMZ_PLAN_GR_LINE_M 만 있음. SCP_OPMZ_PLAN_GR_M 삭제 없음, VALID_YN 컬럼으로 관리하는지 확인 필요 |
+
+## 5. 미확정 사항
+
+| No | 항목 |
+|---:|---|
+| 1 | 메인 Form_Load 조회조건 데이터 원천 SP |
+| 2 | Plan Group Reg. 버튼이 GetSearchInfo 뒤 Plan Group Info 팝업을 여는지, 넘기는 인자 (pDiVTxt 외) |
+| 3 | Multi Owner Set 팝업 호출 위치와 반환 형식 (OWNER, OWNER_NAME 다건 연결 방식) |
+| 4 | Owner Base, Owner User 컬럼 정의와 DMF0000 조회 PROGRAM_ID |
+| 5 | spdUser_ButtonClicked (SUB_TOTAL_FLAG), TitleSetForm_SizeChanged 가 이 팝업에서 동작하는지 |
+| 6 | Type* (OPMZ_TGT_DIVS_CD) 콤보 코드 원천 |
+| 7 | PlanGroupInfoPopup 필수 컬럼 4개 검증 위치 (FE 또는 SAVE_PLAN_GROUP_POPUP) |
+| 8 | 메인 Grid 편집 가능 컬럼과 저장 대상 행 판정 방식 |
+| 9 | Division, Operation 레이블 원문과 메인 폼 Text (props.csv 잘림) |
+| 10 | 4-2 SaveData@SaveButton:195 의 PersonalSettingPopup.SaveData 매칭 오류 여부 |
+
+
+# Fact Pack — SCP0121
+# SCP0121 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\Properties\Resources.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 72 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\Properties\Settings.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 31 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 552 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 431 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 436 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 342 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 971 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.csproj | 665 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > GetOwnerData | 283 | SCP.SCP0121_GET_OWNER_DATA_POPUP | MATCH | SP SCP0121_GET_OWNER_DATA_POPUP |
+| button:FindButton | FindButton > FindData_PlanGroup | 421 | SCP.SCP0121_GET_PLAN_GROUP_LINE | MATCH | SP SCP0121_GET_PLAN_GROUP_LINE |
+| button:SaveButton | SaveButton > SaveData > FindData | 225 | SCP.SCP0121_GET_PLAN_GROUP_POPUP | MATCH | SP SCP0121_GET_PLAN_GROUP_POPUP |
+| button:SaveButton | SaveButton > SaveData | 314 | SCP.SCP0121_SAVE_PLAN_GROUP_POPUP | MATCH | SP SCP0121_SAVE_PLAN_GROUP_POPUP |
+| button:SaveButton | SaveButton > Save_Data > FindData_PlanGroup | 421 | SCP.SCP0121_GET_PLAN_GROUP_LINE | MATCH | SP SCP0121_GET_PLAN_GROUP_LINE |
+| button:SaveButton | SaveButton > Save_Data | 791 | SCP.SCP0121_SAVE_PLAN_GROUP_LINE | MATCH | SP SCP0121_SAVE_PLAN_GROUP_LINE |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData > FindData | 225 | SCP.SCP0121_GET_PLAN_GROUP_POPUP | MATCH | SP SCP0121_GET_PLAN_GROUP_POPUP |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > GetOwnerData | 283 | SCP.SCP0121_GET_OWNER_DATA_POPUP | MATCH | SP SCP0121_GET_OWNER_DATA_POPUP |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData | 314 | SCP.SCP0121_SAVE_PLAN_GROUP_POPUP | MATCH | SP SCP0121_SAVE_PLAN_GROUP_POPUP |
+| event:this.btnPlanGroupReg.Click | BtnPlanGroupReg_Click > GetSearchInfo | 169 | SCP.SCP0121_GET_SEARCH_INFO | MATCH | SP SCP0121_GET_SEARCH_INFO |
+| event:this.Load | Form_Load > FindData | 225 | SCP.SCP0121_GET_PLAN_GROUP_POPUP | MATCH | SP SCP0121_GET_PLAN_GROUP_POPUP |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > GetSpdTitle | 226 | DM.DMF0000_GET_COMMON_SPREAD_TITLE | MATCH | SP DMF0000_GET_COMMON_SPREAD_TITLE |
+| event:this.Load | Form_Load > GetOwnerData | 283 | SCP.SCP0121_GET_OWNER_DATA_POPUP | MATCH | SP SCP0121_GET_OWNER_DATA_POPUP |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| DM.DMF0000_GET_COMMON_SPREAD_TITLE | MATCH | 1 | SP DMF0000_GET_COMMON_SPREAD_TITLE | EXEC:DMF0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_DIVISION_YN, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT |  |
+| SCP.SCP0121_GET_OWNER_DATA_POPUP | MATCH | 1 | SP SCP0121_GET_OWNER_DATA_POPUP | EXEC:SCP0121_GET_OWNER_DATA_POPUP, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USERGROUPAUTHEXTENTION, REF:STRING_SPLIT, REF:UF_FX_STRING_SPLITFORIN, SELECT:SPLIT |  |
+| SCP.SCP0121_GET_PLAN_GROUP_LINE | MATCH | 1 | SP SCP0121_GET_PLAN_GROUP_LINE | EXEC:SCP0121_GET_PLAN_GROUP_LINE, INSERT:#TEMP_PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:#TEMP_PLAN_GROUP_LINE, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE |  |
+| SCP.SCP0121_GET_PLAN_GROUP_POPUP | MATCH | 1 | SP SCP0121_GET_PLAN_GROUP_POPUP | EXEC:SCP0121_GET_PLAN_GROUP_POPUP, SELECT:SCP_OPMZ_PLAN_GR_M |  |
+| SCP.SCP0121_GET_SEARCH_INFO | MATCH | 1 | SP SCP0121_GET_SEARCH_INFO | EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN |  |
+| SCP.SCP0121_SAVE_PLAN_GROUP_LINE | MATCH | 1 | SP SCP0121_SAVE_PLAN_GROUP_LINE | EXEC:SCP0121_SAVE_PLAN_GROUP_LINE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_PLAN_GR_LINE_M, UPDATE:SCP_OPMZ_PLAN_GR_LINE_M, DELETE:SCP_OPMZ_PLAN_GR_LINE_M, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0121_SAVE_PLAN_GROUP_POPUP | MATCH | 1 | SP SCP0121_SAVE_PLAN_GROUP_POPUP | EXEC:SCP0121_SAVE_PLAN_GROUP_POPUP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PLAN_GR_M, EXEC:SCP0121_SCP_OPMZ_PLAN_GR_M_HIST, INSERT:SCP_OPMZ_PLAN_GR_M, UPDATE:SCP_OPMZ_PLAN_GR_M, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCP_OPMZ_PLAN_GR_H |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| InitControls | TheOne.Security.FoxUserInfoContext.Current | NowGroupID |
+| SpdMain_ClipboardPasted | dtPlanGroup.Select().Where(c => c["NAME"].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault() | CODE |
+| SpdMain_ClipboardPasted | c | NAME |
+| spdUser_ButtonClicked | sv.Columns | SUB_TOTAL_FLAG |
+| spdUser_RowDragMove | sv.Columns | USER_SELECTABLE_FLAG |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetSpdTitle | InitSpread:168 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| CreateSheetHeaderColumn | InitSpread:169 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
+| SetSheetHeaderColumn | InitSpread:155 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SaveData | SaveButton:195 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+| GetCheckedListValue | RefreshOperationByDivision:184, RefreshPlantIdByDivision:208, RefreshBuildingByPlantId:217, RefreshLine:225, RefreshLine:226, RefreshLine:227, RefreshLine:228, RefreshPlanGroupByDivision:247 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumnSCP | SetSpreadInit:306 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this.usrButtonList1 | UsrButtonList_Click_Detected | usrButtonList1_UsrButtonList_Click_Detected | InitializeComponent:158 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:210 |
+| this.spdBase | CellDoubleClick | spdBase_CellDoubleClick | InitializeComponent:310 |
+| this.spdUser | RowDragMove | spdUser_RowDragMove | InitializeComponent:329 |
+| this.spdUser | CellDoubleClick | spdUser_CellDoubleClick | InitializeComponent:331 |
+| this.spdUser | ButtonClicked | spdUser_ButtonClicked | InitializeComponent:332 |
+| this.btnRight | Click | btnRight_Click | InitializeComponent:365 |
+| this.btnLeft | Click | btnLeft_Click | InitializeComponent:375 |
+| this | Load | Form_Load | InitializeComponent:389 |
+| this | SizeChanged | TitleSetForm_SizeChanged | InitializeComponent:390 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:179 |
+| this | FormClosing | SCP0121_PlanGroupInfoPopup_FormClosing | InitializeComponent:301 |
+| this | Load | Form_Load | .ctor:90 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:164 |
+| this | Load | Form_Load | .ctor:104 |
+| cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:313 |
+| clbOperation | SelectedIndexChanged | ClbOperation_SelectedIndexChanged | InitEvent:314 |
+| clbPlant | SelectedIndexChanged | ClbPlantSite_SelectedIndexChanged | InitEvent:315 |
+| clbBuilding | SelectedIndexChanged | ClbBuilding_SelectedIndexChanged | InitEvent:316 |
+| clbPlanGroup | SelectedIndexChanged | ClbPlanGroup_SelectedIndexChanged | InitEvent:317 |
+| this.btnPlanGroupReg | Click | BtnPlanGroupReg_Click | InitEvent:318 |
+| this.spdMain | CellClick | spdMain_CellClick | InitEvent:320 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:321 |
+| this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:324 |
+
+## 6. 컨트롤 (53개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 9 | layoutControlItem3, layoutControlItem2, layoutControlItem2, layoutControlItem6, layoutControlItem9, layoutControlItem4, Division, lciBtnPlanGroupReg, layoutControlItem5 |
+| LayoutControlGroup | 5 | layoutControlGroup1, layoutControlGroup2, Root, layoutControlGroup1, layoutControlGroup2 |
+| UsrCheckedList2 | 5 | clbPlanGroup, clbLine, clbOperation, clbBuilding, clbPlant |
+| Panel | 4 | pnlBottom, pnlSearch, pnlCenter, pnlCenterButton |
+| UsrButtonList | 4 | usrButtonList2, usrButtonList1, btnButtonList, btnButtonList |
+| FpSpread | 4 | spdBase, spdUser, spdMain, spdMain |
+| SheetView | 4 | spdBase_Sheet1, spdUser_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
+| UsrLayoutControl | 4 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
+| EmptySpaceItem | 3 | emptySpaceItem1, emptySpaceItem1, emptySpaceItem5 |
+| Button | 2 | btnRight, btnLeft |
+| UsrConditionPanel | 2 | usrConditionPanel1, usrConditionPanel1 |
+| UsrTextBox | 1 | txtSearch |
+| UsrLabel | 1 | usrLabel1 |
+| SplitContainer | 1 | splMain |
+| Label | 1 | lblDivision |
+| UsrButton | 1 | btnPlanGroupReg |
+| UsrCombo | 1 | cboDivision |
+| ImageList | 1 | imageList1 |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 62 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_ADM_LOOKUP_MASTER_DETAIL | 1 | dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv |
+| dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H | 10 | dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL_H.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 19 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_GroupMenuAuth | 3 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0121 | Plan Group Master | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0121 | PlanGroupInfoPopup | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Owner Base, Owner User, PlanGroupInfoPopup, Plan Group Master
+- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumn@InitSpread:169, SetSheetHeaderColumn@InitSpread:155, SetSheetHeaderColumnSCP@SetSpreadInit:306
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| SetTitleSet |  | 420 | 표시/라벨 변경 | set:Text | Text = {?sUserID} |  | foreach(i in selectIndex.Keys) |
+| SetTitleSet |  | 421 | 표시/라벨 변경 | set:Text | Text = {?sUserName} |  | foreach(i in selectIndex.Keys) |
+| SetTitleSet |  | 422 | 표시/라벨 변경 | set:Text | Text = {?sDEPT_NAME_KO} |  | foreach(i in selectIndex.Keys) |
+| SetTitleSet |  | 423 | 표시/라벨 변경 | set:Text | Text = {?sSortOrderNo} |  | foreach(i in selectIndex.Keys) |
+| SetTitleSet |  | 424 | 표시/라벨 변경 | set:Text | Text = {?sUserSelectedFlag} |  | foreach(i in selectIndex.Keys) |
+| SetTitleSet |  | 425 | 표시/라벨 변경 | set:Text | Text = {?sUSER_NAME_EN} |  | foreach(i in selectIndex.Keys) |
+| InitializeComponent |  | 269 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 270 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 271 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 272 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 566 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 567 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 568 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 569 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plan Group Master | META+코드연결 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| PlanGroupInfoPopup | META+코드연결 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (7 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","GetSpdTitle","226","ctor","fox","DM.DMF0000_GET_COMMON_SPREAD_TITLE","DM.DMF0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DMF0000_GET_COMMON_SPREAD_TITLE","EXEC:DMF0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_DIVISION_YN, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","GetOwnerData","283","ctor","fox","SCP.SCP0121_GET_OWNER_DATA_POPUP","SCP.SCP0121_GET_OWNER_DATA_POPUP","MATCH","SP SCP0121_GET_OWNER_DATA_POPUP","EXEC:SCP0121_GET_OWNER_DATA_POPUP, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USERGROUPAUTHEXTENTION, REF:STRING_SPLIT, REF:UF_FX_STRING_SPLITFORIN, SELECT:SPLIT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","FindData","225","ctor","fox","SCP.SCP0121_GET_PLAN_GROUP_POPUP","SCP.SCP0121_GET_PLAN_GROUP_POPUP","MATCH","SP SCP0121_GET_PLAN_GROUP_POPUP","EXEC:SCP0121_GET_PLAN_GROUP_POPUP, SELECT:SCP_OPMZ_PLAN_GR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","SaveData","314","ctor","fox","SCP.SCP0121_SAVE_PLAN_GROUP_POPUP","SCP.SCP0121_SAVE_PLAN_GROUP_POPUP","MATCH","SP SCP0121_SAVE_PLAN_GROUP_POPUP","EXEC:SCP0121_SAVE_PLAN_GROUP_POPUP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PLAN_GR_M, EXEC:SCP0121_SCP_OPMZ_PLAN_GR_M_HIST, INSERT:SCP_OPMZ_PLAN_GR_M, UPDATE:SCP_OPMZ_PLAN_GR_M, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCP_OPMZ_PLAN_GR_H","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","GetSearchInfo","169","ctor","fox","SCP.SCP0121_GET_SEARCH_INFO","SCP.SCP0121_GET_SEARCH_INFO","MATCH","SP SCP0121_GET_SEARCH_INFO","EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","FindData_PlanGroup","421","ctor","fox","SCP.SCP0121_GET_PLAN_GROUP_LINE","SCP.SCP0121_GET_PLAN_GROUP_LINE","MATCH","SP SCP0121_GET_PLAN_GROUP_LINE","EXEC:SCP0121_GET_PLAN_GROUP_LINE, INSERT:#TEMP_PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:#TEMP_PLAN_GROUP_LINE, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","Save_Data","791","ctor","fox","SCP.SCP0121_SAVE_PLAN_GROUP_LINE","SCP.SCP0121_SAVE_PLAN_GROUP_LINE","MATCH","SP SCP0121_SAVE_PLAN_GROUP_LINE","EXEC:SCP0121_SAVE_PLAN_GROUP_LINE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_PLAN_GR_LINE_M, UPDATE:SCP_OPMZ_PLAN_GR_LINE_M, DELETE:SCP_OPMZ_PLAN_GR_LINE_M, INSERT:SCM_SYS_LOG_BATCH","",""
+```
+
+### FILE flow.csv (13 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > GetOwnerData","GetOwnerData","283","SCP.SCP0121_GET_OWNER_DATA_POPUP","MATCH","SP SCP0121_GET_OWNER_DATA_POPUP","EXEC:SCP0121_GET_OWNER_DATA_POPUP, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USERGROUPAUTHEXTENTION, REF:STRING_SPLIT, REF:UF_FX_STRING_SPLITFORIN, SELECT:SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","event","this.Load","Form_Load > GetOwnerData","GetOwnerData","283","SCP.SCP0121_GET_OWNER_DATA_POPUP","MATCH","SP SCP0121_GET_OWNER_DATA_POPUP","EXEC:SCP0121_GET_OWNER_DATA_POPUP, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USERGROUPAUTHEXTENTION, REF:STRING_SPLIT, REF:UF_FX_STRING_SPLITFORIN, SELECT:SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","event","this.Load","Form_Load > CreateSpread > InitSpread > GetSpdTitle","GetSpdTitle","226","DM.DMF0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DMF0000_GET_COMMON_SPREAD_TITLE","EXEC:DMF0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_DIVISION_YN, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","button","FindButton","FindButton > GetOwnerData","GetOwnerData","283","SCP.SCP0121_GET_OWNER_DATA_POPUP","MATCH","SP SCP0121_GET_OWNER_DATA_POPUP","EXEC:SCP0121_GET_OWNER_DATA_POPUP, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USERGROUPAUTHEXTENTION, REF:STRING_SPLIT, REF:UF_FX_STRING_SPLITFORIN, SELECT:SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData","SaveData","314","SCP.SCP0121_SAVE_PLAN_GROUP_POPUP","MATCH","SP SCP0121_SAVE_PLAN_GROUP_POPUP","EXEC:SCP0121_SAVE_PLAN_GROUP_POPUP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PLAN_GR_M, EXEC:SCP0121_SCP_OPMZ_PLAN_GR_M_HIST, INSERT:SCP_OPMZ_PLAN_GR_M, UPDATE:SCP_OPMZ_PLAN_GR_M, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCP_OPMZ_PLAN_GR_H"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > SaveButton > SaveData > FindData","FindData","225","SCP.SCP0121_GET_PLAN_GROUP_POPUP","MATCH","SP SCP0121_GET_PLAN_GROUP_POPUP","EXEC:SCP0121_GET_PLAN_GROUP_POPUP, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","event","this.Load","Form_Load > FindData","FindData","225","SCP.SCP0121_GET_PLAN_GROUP_POPUP","MATCH","SP SCP0121_GET_PLAN_GROUP_POPUP","EXEC:SCP0121_GET_PLAN_GROUP_POPUP, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","button","SaveButton","SaveButton > SaveData","SaveData","314","SCP.SCP0121_SAVE_PLAN_GROUP_POPUP","MATCH","SP SCP0121_SAVE_PLAN_GROUP_POPUP","EXEC:SCP0121_SAVE_PLAN_GROUP_POPUP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_PLAN_GR_M, EXEC:SCP0121_SCP_OPMZ_PLAN_GR_M_HIST, INSERT:SCP_OPMZ_PLAN_GR_M, UPDATE:SCP_OPMZ_PLAN_GR_M, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCP_OPMZ_PLAN_GR_H"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","button","SaveButton","SaveButton > SaveData > FindData","FindData","225","SCP.SCP0121_GET_PLAN_GROUP_POPUP","MATCH","SP SCP0121_GET_PLAN_GROUP_POPUP","EXEC:SCP0121_GET_PLAN_GROUP_POPUP, SELECT:SCP_OPMZ_PLAN_GR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","event","this.btnPlanGroupReg.Click","BtnPlanGroupReg_Click > GetSearchInfo","GetSearchInfo","169","SCP.SCP0121_GET_SEARCH_INFO","MATCH","SP SCP0121_GET_SEARCH_INFO","EXEC:SCP0121_GET_SEARCH_INFO, INSERT:#DIVISION_INFO, SELECT:SCM_MST_DIVISION, INSERT:#LINE_MASTER, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#OSP_PLANT_INFO, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, SELECT:SCM_MST_VENDOR, SELECT:#LINE_MASTER, SELECT:#DIVISION_INFO, SELECT:SCP_MST_CAPA_LINE, SELECT:#OSP_PLANT_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_OPERATION_M_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","button","FindButton","FindButton > FindData_PlanGroup","FindData_PlanGroup","421","SCP.SCP0121_GET_PLAN_GROUP_LINE","MATCH","SP SCP0121_GET_PLAN_GROUP_LINE","EXEC:SCP0121_GET_PLAN_GROUP_LINE, INSERT:#TEMP_PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:#TEMP_PLAN_GROUP_LINE, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","button","SaveButton","SaveButton > Save_Data","Save_Data","791","SCP.SCP0121_SAVE_PLAN_GROUP_LINE","MATCH","SP SCP0121_SAVE_PLAN_GROUP_LINE","EXEC:SCP0121_SAVE_PLAN_GROUP_LINE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCP_OPMZ_PLAN_GR_LINE_M, UPDATE:SCP_OPMZ_PLAN_GR_LINE_M, DELETE:SCP_OPMZ_PLAN_GR_LINE_M, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","button","SaveButton","SaveButton > Save_Data > FindData_PlanGroup","FindData_PlanGroup","421","SCP.SCP0121_GET_PLAN_GROUP_LINE","MATCH","SP SCP0121_GET_PLAN_GROUP_LINE","EXEC:SCP0121_GET_PLAN_GROUP_LINE, INSERT:#TEMP_PLAN_GROUP_LINE, SELECT:LINE_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:DIVISION_INFO, SELECT:SCP_OPMZ_PLAN_GR_LINE_M, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_FACTORY_SN, SELECT:#TEMP_PLAN_GROUP_LINE, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE"
+```
+
+### FILE events.csv (24 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","158","this.usrButtonList1","UsrButtonList_Click_Detected","usrButtonList1_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","210","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","310","this.spdBase","CellDoubleClick","spdBase_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","329","this.spdUser","RowDragMove","spdUser_RowDragMove","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","331","this.spdUser","CellDoubleClick","spdUser_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","332","this.spdUser","ButtonClicked","spdUser_ButtonClicked","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","365","this.btnRight","Click","btnRight_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","375","this.btnLeft","Click","btnLeft_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","389","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","390","this","SizeChanged","TitleSetForm_SizeChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","179","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","301","this","FormClosing","SCP0121_PlanGroupInfoPopup_FormClosing","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup",".ctor","90","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","InitEvent","164","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster",".ctor","104","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","313","cboDivision","SelectedIndexChanged","ClbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","314","clbOperation","SelectedIndexChanged","ClbOperation_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","315","clbPlant","SelectedIndexChanged","ClbPlantSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","316","clbBuilding","SelectedIndexChanged","ClbBuilding_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","317","clbPlanGroup","SelectedIndexChanged","ClbPlanGroup_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","318","this.btnPlanGroupReg","Click","BtnPlanGroupReg_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","320","this.spdMain","CellClick","spdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","321","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitEvent","324","this.spdMain","ClipboardPasted","SpdMain_ClipboardPasted","+="
+```
+
+### FILE controls.csv (53 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","pnlBottom","System.Windows.Forms.Panel","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","usrButtonList2","GSCM.Windows.Forms.Controls.UsrButtonList","pnlBottom","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","usrButtonList1","GSCM.Windows.Forms.Controls.UsrButtonList","pnlBottom","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","pnlSearch","System.Windows.Forms.Panel","this","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","btnButtonList","GSCM.Windows.Forms.Controls.UsrButtonList","pnlSearch","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","txtSearch","GSCM.Windows.Forms.Controls.UsrTextBox","pnlSearch","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","usrLabel1","GSCM.Windows.Forms.Controls.UsrLabel","pnlSearch","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","splMain","System.Windows.Forms.SplitContainer","this","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","spdBase","FarPoint.Win.Spread.FpSpread","splMain.Panel1","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","spdBase_Sheet1","FarPoint.Win.Spread.SheetView","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","spdUser","FarPoint.Win.Spread.FpSpread","splMain.Panel2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","spdUser_Sheet1","FarPoint.Win.Spread.SheetView","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","pnlCenter","System.Windows.Forms.Panel","splMain.Panel2","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","pnlCenterButton","System.Windows.Forms.Panel","pnlCenter","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","btnRight","System.Windows.Forms.Button","pnlCenterButton","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","btnLeft","System.Windows.Forms.Button","pnlCenterButton","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","lblDivision","System.Windows.Forms.Label","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","btnButtonList","GSCM.Windows.Forms.Controls.UsrButtonList","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","Root","DevExpress.XtraLayout.LayoutControlGroup","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","spdMain","FarPoint.Win.Spread.FpSpread","this","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","btnPlanGroupReg","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","clbPlanGroup","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","clbOperation","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","clbBuilding","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlItem6","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","emptySpaceItem5","DevExpress.XtraLayout.EmptySpaceItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","Division","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","lciBtnPlanGroupReg","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","layoutControlItem5","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","spdMain","FarPoint.Win.Spread.FpSpread","this","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","imageList1","System.Windows.Forms.ImageList","","56"
+```
+
+### FILE props.csv (101 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","71","pnlBottom","Size","new System.Drawing.Size(509, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","87","usrButtonList2","Dock","System.Windows.Forms.DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","102","usrButtonList2","Size","new System.Drawing.Size(188, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","109","usrButtonList2","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","124","usrButtonList1","Dock","System.Windows.Forms.DockStyle.Right"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","139","usrButtonList1","Size","new System.Drawing.Size(118, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","167","pnlSearch","Size","new System.Drawing.Size(687, 35)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","197","btnButtonList","Size","new System.Drawing.Size(59, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","241","txtSearch","Size","new System.Drawing.Size(194, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","275","usrLabel1","Size","new System.Drawing.Size(98, 12)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","278","usrLabel1","Text","""User ID(Name) :"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","294","splMain","Size","new System.Drawing.Size(509, 158)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","295","splMain","SplitterDistance","217"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","308","spdBase","Size","new System.Drawing.Size(214, 122)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","327","spdUser","Size","new System.Drawing.Size(224, 122)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","344","pnlCenter","Size","new System.Drawing.Size(42, 101)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","353","pnlCenterButton","Size","new System.Drawing.Size(42, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","362","btnRight","Size","new System.Drawing.Size(40, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","372","btnLeft","Size","new System.Drawing.Size(40, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.Designer.cs","SCP0121_OwnerPopup","InitializeComponent","388","this","Text","""Multi Owner Set"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","174","pnlBottom","Dock","DockStyle.Bottom"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","176","pnlCenter","Dock","DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","178","pnlSearch","Dock","DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","180","spdBase","Dock","DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","181","spdUser","Dock","DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","182","splMain","Dock","DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","184","this","Size","new Size(850, 400)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","188","splMain","SplitterDistance","this.Width / iSplitter - ((pnlCenter.Width + splMain.SplitterWidth))"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitControl","189","splMain","SplitterDistance","this.Width / iSplitter - ((pnlCenter.Width + splMain.SplitterWidth) / 2)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","ResetWidth","256","splMain","SplitterDistance","this.Width / 2 - iWidth2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","420","svTarget.Cells[iRow, svTarget.Columns[DefColumns.UserID].Index]","Text","sUserID"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","421","svTarget.Cells[iRow, svTarget.Columns[DefColumns.UserName].Index]","Text","sUserName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","422","svTarget.Cells[iRow, svTarget.Columns[DefColumns.DEPT_NAME_KO].Index]","Text","sDEPT_NAME_KO"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","423","svTarget.Cells[iRow, svTarget.Columns[DefColumns.SORT_ORDER_NO].Index]","Text","sSortOrderNo"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","424","svTarget.Cells[iRow, svTarget.Columns[DefColumns.USER_SELECTABLE_FLAG].Index]","Text","sUserSelectedFlag"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","425","svTarget.Cells[iRow, svTarget.Columns[DefColumns.USER_NAME_EN].Index]","Text","sUSER_NAME_EN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","71","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","75","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","84","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","89","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","93","usrConditionPanel1","Size","new System.Drawing.Size(1350, 102)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","95","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","102","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","107","usrLayoutControl2","Size","new System.Drawing.Size(1350, 102)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","109","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","116","lblDivision","Size","new System.Drawing.Size(311, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","148","btnButtonList","Size","new System.Drawing.Size(951, 36)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","189","layoutControlGroup2","Size","new System.Drawing.Size(1350, 102)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","203","Root","Size","new System.Drawing.Size(1320, 72)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","209","layoutControlItem3","Control","this.btnButtonList"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","214","layoutControlItem3","Size","new System.Drawing.Size(957, 42)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","227","emptySpaceItem1","Size","new System.Drawing.Size(16, 42)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","233","layoutControlItem2","Control","this.lblDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","238","layoutControlItem2","Size","new System.Drawing.Size(317, 42)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","246","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","252","spdMain","Size","new System.Drawing.Size(1350, 509)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","300","this","Text","""Plan Group Info"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup",".ctor","86","lblDivision","Text","pDiVTxt"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","83","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","87","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","96","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","101","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","104","usrConditionPanel1","Size","new System.Drawing.Size(1093, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","106","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","118","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","122","usrLayoutControl2","Size","new System.Drawing.Size(1093, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","124","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","155","btnPlanGroupReg","Size","new System.Drawing.Size(120, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","158","btnPlanGroupReg","Text",""" Plan Group Reg."""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","196","clbPlanGroup","Size","new System.Drawing.Size(132, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","238","clbLine","Size","new System.Drawing.Size(136, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","280","clbOperation","Size","new System.Drawing.Size(100, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","322","clbBuilding","Size","new System.Drawing.Size(116, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","365","clbPlant","Size","new System.Drawing.Size(130, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","405","cboDivision","Size","new System.Drawing.Size(152, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","425","layoutControlGroup2","Size","new System.Drawing.Size(1093, 73)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","433","emptySpaceItem1","Size","new System.Drawing.Size(174, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","438","layoutControlItem2","Control","this.clbPlant"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","443","layoutControlItem2","Size","new System.Drawing.Size(166, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","445","layoutControlItem2","Text","""Plant"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","452","layoutControlItem6","Control","this.clbLine"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","457","layoutControlItem6","Size","new System.Drawing.Size(167, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","459","layoutControlItem6","Text","""Line"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","469","emptySpaceItem5","Size","new System.Drawing.Size(699, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","474","layoutControlItem9","Control","this.clbPlanGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","479","layoutControlItem9","Size","new System.Drawing.Size(200, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","481","layoutControlItem9","Text","""Plan Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","488","layoutControlItem4","Control","this.clbBuilding"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","493","layoutControlItem4","Size","new System.Drawing.Size(166, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","495","layoutControlItem4","Text","""Building"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","502","Division","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","508","Division","Size","new System.Drawing.Size(200, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","516","lciBtnPlanGroupReg","Control","this.btnPlanGroupReg"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","521","lciBtnPlanGroupReg","Size","new System.Drawing.Size(174, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\
+… (truncated, 1397 chars more — 전체는 Fact Pack CSV 참조)
+```
+
+### FILE grid_effective.csv (19 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Plan Group Master","META+코드연결","DIVISION_ID","Div.","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","FACTORY_ID","BLD ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","FACTORY_NAME","BLD Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","LINE_ID","Line ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","LINE_NAME","Line Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","OPERATION_ID","Operation ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","OPMZ_PLAN_GR_ID","Plan Group","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","OPMZ_PLAN_GR_ITEM_ID","Model","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","PLANT_ID","Plant","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","PRE_PLAN_GR_ID","Pre_Plan Group","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plan Group Master","META+코드연결","PRE_PLAN_GR_ITEM_ID","Pre_Model","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","CREATED_BY","Create User","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","OPMZ_PLAN_GR_DESC","Desc.","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","OPMZ_PLAN_GR_ID","Plan Group ID","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","OPMZ_PLAN_GR_NAME","Plan Group Name*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","OPMZ_TGT_DIVS_CD","Type*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","OWNER","Owner*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","OWNER_NAME","Owner Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"PlanGroupInfoPopup","META+코드연결","VALID_YN","Valid*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+```
+
+### FILE grid_code.csv (38 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","CreateSpread","152","Owner Base","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Owner Base ¦ Owner Base ¦ 1 ¦ 1 ¦ 30","","","spdBase ¦ SpdSheet.shtBase ¦ SpdSheet.shtBase ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","CreateSpread","153","Owner Base","SHEET","GetSheetInfo","EXPR","","","","{?spdBase.Name} ¦ {?spdBase.ActiveSheetIndex}","","","spdBase.Name ¦ spdBase.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","CreateSpread","155","Owner User","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Owner User ¦ Owner User ¦ 1 ¦ 1 ¦ 30","","","spdUser ¦ SpdSheet.shtUser ¦ SpdSheet.shtUser ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","CreateSpread","156","Owner User","SHEET","GetSheetInfo","EXPR","","","","{?spdUser.Name} ¦ {?spdUser.ActiveSheetIndex}","","","spdUser.Name ¦ spdUser.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","CreateSpread","158","Owner User","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","InitSpread","169","","META_BUILD","CreateSheetHeaderColumn","EXPR","","","","{p:spreadInfo} ¦ 1 ¦ {?GetSpdTitle(spreadInfo.ActiveSheet.SheetName)}","siObj,iColumnHeaderRowCount,dtSheetColumnConfig","","spreadInfo ¦ 1 ¦ dtTitle"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","420","","OVERRIDE","set:Text","EXPR","","","","{?sUserID}","Text","foreach(i in selectIndex.Keys)","sUserID"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","421","","OVERRIDE","set:Text","EXPR","","","","{?sUserName}","Text","foreach(i in selectIndex.Keys)","sUserName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","422","","OVERRIDE","set:Text","EXPR","","","","{?sDEPT_NAME_KO}","Text","foreach(i in selectIndex.Keys)","sDEPT_NAME_KO"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","423","","OVERRIDE","set:Text","EXPR","","","","{?sSortOrderNo}","Text","foreach(i in selectIndex.Keys)","sSortOrderNo"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","424","","OVERRIDE","set:Text","EXPR","","","","{?sUserSelectedFlag}","Text","foreach(i in selectIndex.Keys)","sUserSelectedFlag"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","SetTitleSet","425","","OVERRIDE","set:Text","EXPR","","","","{?sUSER_NAME_EN}","Text","foreach(i in selectIndex.Keys)","sUSER_NAME_EN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","CreateSpread","141","PlanGroupInfoPopup","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ PlanGroupInfoPopup ¦ PlanGroupInfoPopup ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","CreateSpread","142","PlanGroupInfoPopup","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","CreateSpread","143","PlanGroupInfoPopup","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","InitSpread","150","PlanGroupInfoPopup","SHEET","InitSheet","HARDCODED","","","","PlanGroupInfoPopup","","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","InitSpread","155","PlanGroupInfoPopup","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spdInfo} ¦ 1","siObj,iColumnHeaderRowCount","","spdInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.cs","SCP0121_PlanGroupInfoPopup","EditButton","178","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?fps.ActiveSheetIndex}","","","spdMain.Name ¦ fps.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","269","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","270","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","271","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupInfoPopup.Designer.cs","SCP0121_PlanGroupInfoPopup","InitializeComponent","272","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","CreateSpread","279","Plan Group Master","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Plan Group Master ¦ Plan Group Master ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","CreateSpread","280","Plan Group Master","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","CreateSpread","282","Plan Group Master","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitSpread","291","0","SHEET","ChangeSheet","EXPR","","","","0","","","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitSpread","292","Plan Group Master","SHEET","ChangeActiveSheet","HARDCODED","","","","Plan Group Master","sSheetName","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SetSpreadInit","299","0","SHEET","ChangeSheet","EXPR","","","","0","","if(sheetName.Equals(""Plan Group Master""))","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SetSpreadInit","300","0","SHEET","InitSheet","EXPR","","","","0","","if(sheetName.Equals(""Plan Group Master""))","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SetSpreadInit","306","0","META_BUILD","SetSheetHeaderColumnSCP","EXPR","","","","{p:siObj} ¦ 1 ¦ {?false} ¦ ","siObj,iColumnHeaderRowCount,chkAll,datePreColumnName","","siObj ¦ 1 ¦ false ¦ """""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SpdMain_ActiveSheetChanged","334","Plan Group Master","SHEET","ChangeSheet","HARDCODED","","","","Plan Group Master","","if(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Plan Group Master"")","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SpdMain_ActiveSheetChanged","335","Plan Group Master","SHEET","ChangeActiveSheet","HARDCODED","","","","Plan Group Master","sSheetName","if(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Plan Group Master"")","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","EditButton","373","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","if(spdMain != null)","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","FindData_PlanGroup","403","Plan Group Master","SHEET","ChangeSheet","HARDCODED","","","","Plan Group Master","","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","566","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","567","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","568","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.Designer.cs","SCP0121_PlanGroupMaster","InitializeComponent","569","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (5 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","spdUser_ButtonClicked","521","sv.Columns","SUB_TOTAL_FLAG","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_OwnerPopup.cs","SCP0121_OwnerPopup","spdUser_RowDragMove","542","sv.Columns","USER_SELECTABLE_FLAG","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","InitControls","146","TheOne.Security.FoxUserInfoContext.Current","NowGroupID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SpdMain_ClipboardPasted","958","dtPlanGroup.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0121_PlanGroupMaster\SCP0121_PlanGroupMaster.cs","SCP0121_PlanGroupMaster","SpdMain_ClipboardPasted","958","c","NAME","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

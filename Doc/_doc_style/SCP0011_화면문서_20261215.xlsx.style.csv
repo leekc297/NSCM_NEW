@@ -1,0 +1,11 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+화면분석서,C144,번역투,~1167)를 가지고 있어 화면에서,'~을 가지고 있다' → '~이 있다',파서가 진입점 미연결로 분류함. GetLastPlanVersion 은 콤보 이벤트 해제 코드(1124~1167)를 가지고 있어 화면에서 쓰는 메서드인지 확인 필요,문장
+DoD,D6,용어,딩 금지: call-proc 3-키의,call-proc → 서버 호출(규칙 19),시트명 문자열 하드코딩 금지: call-proc 3-키의 sheet,문장
+DoD,D8,용어,메타 기반 call-proc 훅으로:,call-proc → 서버 호출(규칙 19),화면 조회는 메타 기반 call-proc 훅으로: apiClient 직접 호출 금지,문장
+DoD,C15,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),As-is InsertButton override 있음 → hotkeyConfig.insert 가 false 가 아니어야 함,문장
+DoD,C16,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),As-is DeleteButton override 있음 → hotkeyConfig.delete 가 false 가 아니어야 함,문장
+DoD,C17,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),As-is SaveButton override 있음 → hotkeyConfig.save 가 false 가 아니어야 함,문장
+DoD,D38,기호,조회하지 않음 → 기간 컬럼,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"As-is GetSpdTitle → SCP0009_GET_SHEET_CALENDAR_3SPAN [sp명+메서드 + grid_code DB루프 InitSpreadDateColumn:462,InitSpreadDateColumn:466], 사내 배선 시트 'calendar'(PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN)를 FE 가 조회하지 않음 → 기간 컬럼이 그려지지 않음. SHEETS 에 시트 추가 + useTabProcQuery 로 조회기간을 넘겨 o_rc1(COLUMN_NAME·COLUMN_LABEL_NAME·SMALL/LARGE_CLASS_LABEL_NAME·DAY_CODE)로 헤더 생성(As-is InitSpreadDateColumn 1:1)",문장
+게이트,A72,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"- WARN B08 As-is InsertButton override 있음 → hotkeyConfig.insert 가 false 가 아니어야 함, As-is 기능 누락(members.csv InsertButton)",문장
+게이트,A73,기호,ride 있음 → hotke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"- WARN B08 As-is DeleteButton override 있음 → hotkeyConfig.delete 가 false 가 아니어야 함, As-is 기능 누락(members.csv DeleteButton)",문장
+게이트,A85,기호,조회하지 않음 → 기간 컬럼,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"- WARN B27 동적 헤더 원천 SCP0009_GET_SHEET_CALENDAR_3SPAN → FE 조회: As-is GetSpdTitle → SCP0009_GET_SHEET_CALENDAR_3SPAN [sp명+메서드 + grid_code DB루프 InitSpreadDateColumn:462,InitSpreadDateColumn:466], 사내 배선 시트 'calendar'(PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN)를 FE 가 조회하지 않음 → 기간 컬럼이 그려지지 않음. SHEETS 에 시트 추가 + useTabProcQuery 로 조회기간을 넘겨 o_rc1(COLUMN_NAME·COLUMN_LABEL_NAME·SMALL/LARGE_CLASS_LABEL_NAME·DAY_CODE)로 헤더 생성(As-is InitSpreadDateColumn 1:1)",문장

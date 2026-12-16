@@ -1,0 +1,31 @@
+{
+  "id": "20261215235349_REVIEW",
+  "at": "2026-12-15T23:53:49+09:00",
+  "ms": 1797346429477,
+  "source": "review",
+  "status": "pending",
+  "sig": "digest purpose cost",
+  "title": "측정 추가: 실행 집계의 AI 용도별 행에 비용(USD)을 기록",
+  "evidence": "집계 claude.costUsd 2197.19, costCounted 1748. byPurpose 10행에는 n, sec, fail, timedOut 만 있음(orch-improve.js:372 addClaudePurpose 가 ms 만 더함). 비용 합산은 claude.end costUsd(474줄)와 claude.result 세션 누적 차이(404줄 addResultCost, 475줄)에서만 하고 용도로 나누지 않음. 가장 큰 용도 'orch 개선안 반영' 964회 209,798초, 'prompt 프롬프트' 186회 98,263초, 'orch 진단' 404회 67,816.9초의 비용 비중은 미측정",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js"
+  ],
+  "before_after": "전: byPurpose 행 = key, source, purpose, n, sec, fail, timedOut. 후: 행마다 costUsd, costN 을 더함. claude.end costUsd 는 그 이벤트 용도로, claude.result 비용(addResultCost 값)은 같은 session 의 claude.start 또는 claude.end 용도로 더하고, 용도를 찾지 못한 비용은 '미확인' 행에 모음. 용도별 costUsd 합계 = claude.costUsd",
+  "verify": "node tools/VibeManager/test/t_orch_improve.js 에 시험 1개 추가: 용도 2개(orch 개선안 반영 0.5 USD, prompt 0.25 USD)와 session 만 있는 claude.result 1건 → 행별 costUsd 일치, 합계 = claude.costUsd. 반영 전 미측정(이번 세션에서 시험 실행 승인 없음). 반영 뒤 기대 = 새 chk 1개 PASS, byPurpose 행에 costUsd 칸 있음",
+  "rollback": "tools/VibeManager/orch-improve.js 와 test/t_orch_improve.js 를 반영 전 .bak 로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 칸 누락 1건. 측정 추가 안이라 반복 조건 해당 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "앞 차례 대기: 20261215235348_REVIEW"
+}

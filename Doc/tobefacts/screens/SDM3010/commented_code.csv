@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/sample-ship-approval","SDM3010","features/spms-demand/src/pages/sample-ship-approval/SampleShipApproval.tsx","675","code","const handleDeleteFile = (key: AttachSlotKey, index: number) => { if (files[key]) { const fileRows: File[] = files[key].filter((_, indexRow) => indexRow !== index); setFiles(prev => ({ ...prev, [key]: fileRows })); setFiles(prev => { const "

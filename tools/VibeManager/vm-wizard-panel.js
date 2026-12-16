@@ -33,6 +33,7 @@ const path = require('path');
 const wm = require('./vm-wizard-model');
 const pc = require('./vm-project-create');
 const tp = require('./vm-tobe-propose');
+const ta = require('./vm-tobe-analyze');
 const vsk = require('./vm-skills');
 
 const CHILD_TIMEOUT = { scan: 40000, check: 300000, analyze: 60000 };
@@ -198,6 +199,8 @@ function createSkillCtl(o) {
 function createController(opts) {
   const o = opts || {};
   const post = typeof o.post === 'function' ? o.post : () => { };
+  // 개선안 20261213182247_SELF: TO-BE 확정한 사람 = OS 로그인 이름(시험은 o.committer 로 바꿈)
+  const committer = typeof o.committer === 'function' ? o.committer : () => { try { return os.userInfo().username || ''; } catch { return ''; } };
   const pp = pathsOf(o);
   const packsDir = pp.packsDir;
   const scaleProfiles = o.scaleProfiles !== undefined ? o.scaleProfiles : readJson(pp.scaleFile);
@@ -353,13 +356,20 @@ function createController(opts) {
     if (!t.prop) {
       try {
         const ps = projectStacks({ home: o.home, id: st.input.id, root: st.input.root });
-        t.prop = tp.propose({ needs: needsOn(), scale: str(st.input.scale) || undefined, tenancy: str(st.input.tenancy) || undefined }, Object.assign({ projects: ps.projects, catalog }, o.proposeOpt));
+        // 2026-12-16 개선안 20261216123739_SELF: 소스 분석 값(toFixed 결과)을 fixed 로 넘겨 분석 값과 다른 팩 후보를 뺌
+        const fixed = t.analysis && t.analysis.ok && t.analysis.fixed && Object.keys(t.analysis.fixed).length ? t.analysis.fixed : undefined;
+        t.prop = tp.propose({ needs: needsOn(), scale: str(st.input.scale) || undefined, tenancy: str(st.input.tenancy) || undefined, fixed }, Object.assign({ projects: ps.projects, catalog }, o.proposeOpt));
         if (ps.warnings.length) t.prop.errors = ps.warnings;
       }
       catch (e) { t.prop = { plans: [], excluded: [], devOnly: [], errors: [e.message] }; }
       if (!t.prop.plans.some(p => p.id === t.plan)) { const rec = t.prop.plans.find(p => p.recommended); applyPlan(rec ? rec.id : ''); }
     }
     return t.prop;
+  }
+  // 분석 값이나 TO-BE 소스가 바뀌면 안을 다시 만듦. 고른 안이 새 결과에 있으면 그대로, 없으면 권장안
+  function reproposeAfterAnalysis() {
+    const t = st.tobe; const keep = t.plan; t.prop = null; tobePropose();
+    if (t.prop.plans.some(p => p.id === keep)) applyPlan(keep);
   }
   function applyAnalysis() {
     const t = st.tobe; const a = t.analysis;
@@ -408,6 +418,7 @@ function createController(opts) {
     if (sub >= 1) {
       const pr = tobePropose();
       v.errors = pr.errors || []; v.short = pr.short || ''; v.excluded = (pr.excluded || []).length;
+      v.planCount = (pr.plans || []).length; v.noPack = (pr.noPack || []).map(n => `${TOBE_KEY_LABEL[n.item] || n.item} ${n.key} ${n.value}`);
       v.devOnly = (pr.devOnly || []).map(x => x.label);
       if (sub === 1) v.plans = pr.plans.map(p => ({ id: p.id, rank: p.rank, recommended: p.recommended, name: p.name, reasons: p.reasons, pack: p.pack, paid: p.paid,
         coverage: p.coverage.text, unmet: p.coverage.unmet.map(u => u.label + (u.fix.type === 'dev' ? '(직접 개발)' : '(추가 컴포넌트 후보)')),
@@ -437,14 +448,15 @@ function createController(opts) {
     if (!str(st.input.layers)) st.input.layers = [lay.fe && `FE ${lay.fe.text}`, lay.be && `BE ${lay.be.text}`].filter(Boolean).join(', ');
     st.errors = []; st.note = `TO-BE 확정. 맞지 않는 조합 경고 ${warn}건`;
   }
-  // 8번 생성 뒤: commit 으로 구성 원장, TO-BE RULE 초안, 폴더 틀을 씀(있는 파일은 덮지 않음). project.json tobe 는 생성 계획(planInput tobe)이 이미 넣음
+  // 8번 생성 뒤: commit 으로 구성 원장, TO-BE RULE 초안, 폴더 틀을 씀(있는 파일은 덮지 않음). project.json tobe 는 생성 계획(planInput tobe)이 넣음
+  //   projectJson 문구 = commit 뒤 c.added 에 vibe/project.json 이 있으면 '있는 파일에 tobe 더함', 생성 때 썼으면 'tobe 넣음', 나머지 '있는 파일이라 고치지 않음'
   function writeTobe(root, res) {
     const t = st.tobe; const r = t.result;
     try {
-      const pj = (res.written || []).includes('vibe/project.json') ? 'tobe 넣음' : '있는 파일이라 고치지 않음';
       const plans = (t.prop && t.prop.plans) || [];
       const src = {}; for (const k of Object.keys(r.axes)) src[k] = r.axes[k].src;
-      const c = tp.commit(root, { plan: plans.find(p => p.id === r.plan) || r.plan, items: t.items, src, plans, needs: needsOn(), at: r.at }, { catalog: (o.proposeOpt && o.proposeOpt.catalog) || catalog });
+      const c = tp.commit(root, { plan: plans.find(p => p.id === r.plan) || r.plan, items: t.items, src, plans, needs: needsOn(), at: r.at, by: committer() }, { catalog: (o.proposeOpt && o.proposeOpt.catalog) || catalog });
+      const pj = (c.added || []).includes('vibe/project.json') ? '있는 파일에 tobe 더함' : (res.written || []).includes('vibe/project.json') ? 'tobe 넣음' : '있는 파일이라 고치지 않음';
       return { ok: true, projectJson: pj, written: c.written, same: c.same, diffs: c.diffs.map(d => `${d.path} ${d.what}`), rules: c.rules };
     } catch (e) { return { ok: false, errors: [e.message] }; }
   }
@@ -502,7 +514,7 @@ function createController(opts) {
     if (['domain', 'specDir', 'scale', 'tenancy', 'modules'].includes(key)) { st.tobe.needs = null; st.tobe.spec = null; st.tobe.prop = null; }
     // ID, 루트가 바뀌면 후보에서 빼는 프로젝트(만들 프로젝트)가 바뀜
     if (key === 'id' || key === 'root') st.tobe.prop = null;
-    if (key === 'tobeSrc') { st.tobe.analysis = null; st.tobe.result = null; if (st.tobe.prop) applyPlan(st.tobe.plan); }
+    if (key === 'tobeSrc') { st.tobe.analysis = null; st.tobe.result = null; if (st.tobe.prop) reproposeAfterAnalysis(); }
     if (st.cur === 6 && (key === 'exclude' || key === 'include')) computePreview();
     st.errors = st.errors.filter(e => e.field !== key);
   }
@@ -598,10 +610,10 @@ function createController(opts) {
         else {
           const values = {};
           for (const [k, [layer, item]] of Object.entries(ANALYSIS_KEY)) { const it = r.layers && r.layers[layer] && r.layers[layer][item]; if (it && it.display) values[k] = it.display; }
-          st.tobe.analysis = { ok: true, present: r.present || null, values, unread: (r.unread || []).length };
+          st.tobe.analysis = { ok: true, present: r.present || null, values, fixed: ta.toFixed(r), unread: (r.unread || []).length };
           st.note = `TO-BE 소스 분석: 읽은 항목 ${Object.keys(values).length}개(${Object.keys(values).map(k => TOBE_KEY_LABEL[k]).join(', ') || '없음'}). 출처 '분석'으로 먼저 채움`;
         }
-        if (st.tobe.prop) applyPlan(st.tobe.plan); else applyAnalysis();
+        if (st.tobe.prop) reproposeAfterAnalysis(); else applyAnalysis();
         st.tobe.result = null;
         return send();
       }
@@ -697,6 +709,8 @@ ${SKILL_JS}
 function tobe(b,t){const sn=el('div','nav');t.subs.forEach((x,i)=>{const k=el('button',i===t.sub?'cur':'',i+' '+x);k.onclick=()=>send({type:'wiz:tobeSub',sub:i});sn.appendChild(k);});b.insertBefore(sn,b.firstChild);
  if(t.analysis){errs(b,t.analysis.errors);const v=t.analysis.values||{};if(t.analysis.ok)b.appendChild(el('div','note','소스 분석 값: '+(Object.keys(v).map(k=>k+' '+v[k]).join(', ')||'없음')+', 못 읽은 항목 '+t.analysis.unread+'개'));}
  errs(b,t.errors);if(t.short)b.appendChild(el('div','note',t.short));
+ if(t.noPack&&t.noPack.length)b.appendChild(el('div','note','소스 분석 값에 맞는 팩 없음: '+t.noPack.join(', ')+'. 이 항목은 거르지 않음'));
+ if(t.sub===1&&t.planCount===0){const z=el('div','note','만든 안 0개. 항목별 조정에서 값을 직접 고름');const zb=el('button','sec','항목별 조정으로 이동');zb.onclick=()=>send({type:'wiz:tobeSub',sub:2});z.appendChild(zb);b.appendChild(z);}
  if(t.sub===0){b.appendChild(el('div','note','업무 분야 '+(t.domain||'입력 없음')+'. 켜면 넣음, 필수를 끄면 선택 기능'));
   const sp=t.spec;if(sp){if(!sp.found)b.appendChild(el('div','note','요구 원장 화면 목록 없음 '+sp.file+'. 업무 분야 기본값만 씀'));else if(sp.error)errs(b,['요구 원장 읽기 오류 '+sp.error]);else{b.appendChild(el('div','note','요구 원장 '+sp.file+' 화면 '+sp.total+'개. 패턴별 화면 수 '+(sp.patterns.map(p=>p.pattern+' '+p.screens+'개').join(', ')||'없음')+'. 패턴 빈 화면 '+sp.noPattern+'개'+(sp.unknown.length?', 기능표에 없는 패턴 '+sp.unknown.map(p=>p.pattern+' '+p.screens+'개').join(', '):'')+'. 쓰는 화면 '+sp.requiredMin+'개 이상 기능은 필수'));}}
   const tb=el('table');const h=el('tr');['기능','넣음','필수'].forEach(x=>h.appendChild(el('th','',x)));tb.appendChild(h);

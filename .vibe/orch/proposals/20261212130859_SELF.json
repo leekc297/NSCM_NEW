@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:08:59+09:00",
   "ms": 1797048539864,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/test/t_proc_registry.js|프로세스종료를n초만기다리고바로단언함n줄시작기록n초n줄끝기록n",
   "title": "사용자 지시 R560 같은 문제: tools/VibeManager/test/t_proc_registry.js:26 프로세스 종료를 0.5초만 기다리고 바로 단언함. 18 줄(시작 기록 0.3초), 31~32 줄(끝 기록 0.2초)도 같음",
   "evidence": "규칙 R560 \"시간, 다른 시험 상태에 기대는 시험은 대기와 재시도를 두어 단독 실행과 전체 실행에서 같은 결과를 냄\" (원래 지시 2026-12-08 23:36 \"t_orch_batch_yield 전체 실행 실패 원인 확인해주세요\") · tools/VibeManager/test/t_proc_registry.js:26 await wait(500); chk('killAll 뒤 프로세스 끝남', !alive(ch.pid));",
@@ -18,7 +18,93 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:16:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:17:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0917"
+    },
+    {
+      "at": "2026-12-16T09:17:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:19:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(3초) · 3.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:19:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 09:17:49: node --check = CHECK_OK, node tools/VibeManager/test/t_proc_registry.js tools/VibeManager = PASS 27줄, ALL PASS. 반영 뒤 09:18:14: node --check = CHECK_OK, 같은 시험 = PASS 27줄, ALL PASS(반영 전 27 PASS → 반영 뒤 27 PASS). node tools/VibeManager/test/run_all.js = 묶음 지시에 따라 미실행(VMO 게이트가 묶음 끝 1회 판정). · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-17-27_20261212130859SELF_claude_orch.log",
+      "sec": 76,
+      "costUsd": 0.6026123999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-longsess.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_openfail.js",
+        "tools/VibeManager/test/t_orch_state_tail.js",
+        "tools/VibeManager/test/t_proc_registry.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:04+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:04+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:50:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:50:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0950"
+    },
+    {
+      "at": "2026-12-16T09:50:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:50:23+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:04.190Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:50:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(2.1초) · 2.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:50:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 09:17:49: node --check = CHECK_OK, node tools/VibeManager/test/t_proc_registry.js tools/VibeManager = PASS 27줄, ALL PASS. 반영 뒤 09:18:14: node --check = CHECK_OK, 같은 시험 = PASS 27줄, ALL PASS(반영 전 27 PASS → 반영 뒤 27 PASS). node tools/VibeManager/test/run_all.js = 묶음 지시에 따라 미실행(VMO 게이트가 묶음 끝 1회 판정). · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-17-27_20261212130859SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_orch_state_tail.js",
+        "tools/VibeManager/test/t_proc_registry.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "시간, 다른 시험 상태에 기대는 시험은 대기와 재시도를 두어 단독 실행과 전체 실행에서 같은 결과를 냄 규칙을 tools/VibeManager/test/t_proc_registry.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +114,51 @@
   "check": "S13",
   "selfKey": "S13|R560|tools/VibeManager/test/t_proc_registry.js",
   "kind": "detector",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382200118,
+  "autoFp": "2003e7667d",
+  "applyStartMs": 1797382223475,
+  "aiEndMs": 1797382223550,
+  "verifyJudge": {
+    "at": "2026-12-16T09:50:31+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(2.1초) · 2.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0950",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/test/t_proc_registry.js"
+    ],
+    "verify_result": "반영 전 09:17:49: node --check = CHECK_OK, node tools/VibeManager/test/t_proc_registry.js tools/VibeManager = PASS 27줄, ALL PASS. 반영 뒤 09:18:14: node --check = CHECK_OK, 같은 시험 = PASS 27줄, ALL PASS(반영 전 27 PASS → 반영 뒤 27 PASS). node tools/VibeManager/test/run_all.js = 묶음 지시에 따라 미실행(VMO 게이트가 묶음 끝 1회 판정). t_webview_syntax.js = 웹뷰 파일 아님, 해당 없음",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트 판정 항목. node --check 와 t_proc_registry.js 단독 실행은 pass(ALL PASS 27건). run_all.js 는 같은 묶음 20건 편집이 섞여 묶음 지시로 미실행"
+      }
+    ],
+    "obsolete": null,
+    "note": "waitFor(fn, ms=10000, 50ms 간격) 추가. 18줄 시작 기록 0.3초 → 시작 기록 조건 대기. 26줄 0.5초 → 프로세스 끝남과 end 기록 조건 대기(27줄 단언이 end 기록을 바로 확인하므로 함께 기다림). 31줄 0.2초 → history 끝 기록 조건 대기. 기대값, 단언 문구 변경 없음. 25줄 keep 프로세스 spawn 뒤 wait(300)은 개선안 3곳 밖이라 그대로 둠. 이 대기가 시간에 기대는지는 미확인",
+    "followups": []
+  },
+  "snap": "prop_20261212130859_SELF",
+  "earlyClosed": "2026-12-16T09:50:34+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382233949
 }

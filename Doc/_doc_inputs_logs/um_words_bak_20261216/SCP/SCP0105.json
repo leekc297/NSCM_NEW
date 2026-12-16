@@ -1,0 +1,96 @@
+{
+ "id": "SCP0105",
+ "uiName": "Speed Plan",
+ "menuPath": "SCP> Capa Plan> Speed Plan",
+ "captures": [
+  "captures/SCP0105.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0105/",
+  "Doc/asisfacts/screens/SCP0105/"
+ ],
+ "buttons": [
+  "ASSEMBLY:DELETE",
+  "ASSEMBLY:EDIT",
+  "ASSEMBLY:EXCEL",
+  "ASSEMBLY:INSERT",
+  "ASSEMBLY:SAVE",
+  "ASSEMBLY:SEARCH",
+  "ELTR:DELETE",
+  "ELTR:EDIT",
+  "ELTR:EXCEL",
+  "ELTR:INSERT",
+  "ELTR:SAVE",
+  "ELTR:SEARCH",
+  "spreadTitle:SEARCH"
+ ],
+ "definition": "Plan Month, Version 별 라인 설비의 월별 생산 속도(Speed Plan)를 조회하고 수정하는 화면",
+ "pages": [
+  {
+   "title": "Speed Plan",
+   "keyPoint": "진행 상태가 Current 인 Version 만 수정할 수 있음. Pre, 1차 Cut-off, 2차 Cut-off 상태 Version 의 칸을 고치려 하면 \"읽기전용 상태입니다.\" 메시지가 뜸.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.63,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Operation group: Electrode, Cell, Module-Pack 중 선택. 첫 항목 Electrode 가 기본값이며 값에 따라 그리드가 바뀜",
+      "Model/Nickname: 돋보기를 누르면 자재 찾기 팝업이 열리고, 고른 Model 이 조회 조건으로 들어감",
+      "Div: 권한이 있는 Division 중 전극(EE) 을 뺀 목록이 나옴. 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회 영역이 잠김",
+      "Plan Month, Ver.: 선택한 Div 의 계획 월과 Version 을 고름. Ver. 오른쪽 칸은 Plan Type(BP 또는 RP) 표시 전용",
+      "Status: 선택한 Version 의 진행 상태까지만 콤보에 나옴",
+      "Site, Plant: 복수 선택 가능, 고르지 않으면 ALL",
+      "Search(F5) 오른쪽 화살표를 누르면 Building, Line 조건이 더 나옴. Cell, Module-Pack 에서는 Operation, Line Type 조건도 나옴. 이 조건들은 복수 선택 가능",
+      "수정 중인 행이 있는 상태에서 조건을 바꾸면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save 왼쪽 아이콘: 컬럼 설정 팝업을 엶. ELTR, ASSEMBLY 그리드 설정은 따로 저장됨",
+      "Save(F7): EDIT 권한이 있는 사용자만 저장함. 바뀐 칸이 없으면 \"수정한 내용이 없습니다.\", 저장되면 \"저장되었습니다.\" 메시지가 뜸",
+      "같은 라인에 서로 다른 Equipment Type 이 있으면 저장되지 않고 서버 오류 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "ELTR, ASSEMBLY 그리드",
+     "lines": [
+      "ELTR 컬럼: Div, Plant Name, Building Name, Line Name, Equipment Name, Equipment Type, Model, Nickname, Operation Name, Result, Base, 월 칸",
+      "ASSEMBLY 컬럼: Div, Plant Name, Building Name, Line Name, Basic Nickname, Operation Name, Line Type, Measure, Result, Base, 월 칸. MMS, PPM_AVG, TTT, CPM 행은 회색 배경임",
+      "입력 가능한 칸은 월 칸임. 그 월의 배정 우선순위 값이 없는 칸은 입력 불가. ASSEMBLY 는 행의 EDITABLE_YN 이 Y 인 행만 입력됨",
+      "월 칸 입력 자릿수(정수부): ASSEMBLY 10자리, ELTR 14자리",
+      "ASSEMBLY 는 EQP_NBU, 속도 행(MMS, PPM_AVG, TTT, CPM 중 1개), PPM 3행이 한 묶음임. 수량이나 속도를 고치면 PPM 이 다시 계산됨",
+      "PPM 계산식: MMS = 속도 x 60 / MMS_CF x 수량, CPM = 속도 / ELTR_QTY x 수량, PPM_AVG = 속도 x 수량, TTT = 60 / 속도 x 수량",
+      "Equipment Type: ELTR 그리드에서 Equipment 가 있고 UI_UPD_YN 이 Y 가 아닌 행만 콤보로 고름(제목 앞 빨간 점). 고른 값은 Div, Company, Site, Plant, Building, Line 이 같은 다른 행에도 들어감"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Operation group(Electrode, Cell, Module-Pack) 별로 라인, 설비, Model 의 월별 속도와 PPM 을 관리하는 Capa Plan 화면임",
+  "위쪽 조회 조건, 그리드 1개로 구성됨. Electrode 를 고르면 ELTR 그리드, Cell 이나 Module-Pack 을 고르면 ASSEMBLY 그리드가 나옴. 월 칸은 Plan Month 기준으로 연, 월 2단 제목으로 만들어짐",
+  "Operation group, Div, Plan Month, Ver., Status 선택 → Search → 월 칸 수정 → Save 순서로 작업함",
+  "저장한 속도 값은 SCP0104, SCP0108 화면이 읽음"
+ ]
+}

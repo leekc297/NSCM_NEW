@@ -1,0 +1,46 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,기호,nge ──▶ SCP.G,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"└─ Form_Load
+└─ InitControls
+├─ FP_Log2 (사용 로그, 258·262줄)
+└─ GetDayRange ──▶ SCP.GET_DATE_RANGE_1MONTH ──▶ SCM_SYS_CALENDAR_M (SELECT)
+└─▶ drpPeriod 기간 설정
+(SetChangeControl: GetSSPInnerTable ×3 → 조회조건 목록, 호출 시점·대상 컨트롤 확인 필요)
+(CreateSpread/InitSpread: 시트 'Shipment Change History' 생성, SetSheetHeaderColumn 메타 46컬럼 표시, REQUEST_NO 이미지 셀)",문장
+2.전체흐름,C6,기호,NTH ──▶ SCM_S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"└─ Form_Load
+└─ InitControls
+├─ FP_Log2 (사용 로그, 258·262줄)
+└─ GetDayRange ──▶ SCP.GET_DATE_RANGE_1MONTH ──▶ SCM_SYS_CALENDAR_M (SELECT)
+└─▶ drpPeriod 기간 설정
+(SetChangeControl: GetSSPInnerTable ×3 → 조회조건 목록, 호출 시점·대상 컨트롤 확인 필요)
+(CreateSpread/InitSpread: 시트 'Shipment Change History' 생성, SetSheetHeaderColumn 메타 46컬럼 표시, REQUEST_NO 이미지 셀)",문장
+2.전체흐름,C6,기호,CT) └─▶ drpPe,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"└─ Form_Load
+└─ InitControls
+├─ FP_Log2 (사용 로그, 258·262줄)
+└─ GetDayRange ──▶ SCP.GET_DATE_RANGE_1MONTH ──▶ SCM_SYS_CALENDAR_M (SELECT)
+└─▶ drpPeriod 기간 설정
+(SetChangeControl: GetSSPInnerTable ×3 → 조회조건 목록, 호출 시점·대상 컨트롤 확인 필요)
+(CreateSpread/InitSpread: 시트 'Shipment Change History' 생성, SetSheetHeaderColumn 메타 46컬럼 표시, REQUEST_NO 이미지 셀)",문장
+2.전체흐름,C7,기호,n 변경 ─▶ clbDi,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"├─ clbDivision 변경 ─▶ clbDivision_SelectedIndexChanged (동작 확인 필요)
+├─ chkCurrent 변경 ─▶ ChkCurrent_CheckedChanged (동작 확인 필요)
+└─ btnItemId 클릭 ─▶ btnItemId_Click ─▶ txtItemId.Text = sItemId",문장
+2.전체흐름,C7,기호,t 변경 ─▶ ChkCu,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"├─ clbDivision 변경 ─▶ clbDivision_SelectedIndexChanged (동작 확인 필요)
+├─ chkCurrent 변경 ─▶ ChkCurrent_CheckedChanged (동작 확인 필요)
+└─ btnItemId 클릭 ─▶ btnItemId_Click ─▶ txtItemId.Text = sItemId",문장
+2.전체흐름,C7,기호,d 클릭 ─▶ btnIt,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"├─ clbDivision 변경 ─▶ clbDivision_SelectedIndexChanged (동작 확인 필요)
+├─ chkCurrent 변경 ─▶ ChkCurrent_CheckedChanged (동작 확인 필요)
+└─ btnItemId 클릭 ─▶ btnItemId_Click ─▶ txtItemId.Text = sItemId",문장
+2.전체흐름,C7,기호,lick ─▶ txtIt,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"├─ clbDivision 변경 ─▶ clbDivision_SelectedIndexChanged (동작 확인 필요)
+├─ chkCurrent 변경 ─▶ ChkCurrent_CheckedChanged (동작 확인 필요)
+└─ btnItemId 클릭 ─▶ btnItemId_Click ─▶ txtItemId.Text = sItemId",문장
+2.전체흐름,C8,기호,ORY ──▶ SP SS,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"└─ FindData_Main
+├─ GetCheckedListValue ×5 (387·388·389·390·396줄, CODE)
+└─ SSP.SSP0019_GET_SHIPMENT_CHANGE_HISTORY ──▶ SP SSP0019_GET_SHIPMENT_CHANGE_HISTORY
+(REF: FN_GET_IN_STR, FN_SCM_SPLIT, 동적 SQL 포함)
+└─▶ spdMain / 'Shipment Change History' 결과 표시",문장
+2.전체흐름,C8,기호,포함) └─▶ spdMa,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"└─ FindData_Main
+├─ GetCheckedListValue ×5 (387·388·389·390·396줄, CODE)
+└─ SSP.SSP0019_GET_SHIPMENT_CHANGE_HISTORY ──▶ SP SSP0019_GET_SHIPMENT_CHANGE_HISTORY
+(REF: FN_GET_IN_STR, FN_SCM_SPLIT, 동적 SQL 포함)
+└─▶ spdMain / 'Shipment Change History' 결과 표시",문장
+3.VALIDATION취합,E9,번역투,분리하는 것으로 보입니다. 구분자와,'~것으로 보인다' → 확인한 사실만 단정하거나 '미확인',"다건 문자열 처리, SP가 FN_GET_IN_STR, FN_SCM_SPLIT를 참조하므로 구분자로 이은 다건 값을 분리하는 것으로 보입니다. 구분자와 대상 파라미터는 확인 필요, 근거: endpoints.csv objects",문장
+4.MATRIX_Division,A6,수식어,E_UC) 모두 46컬럼,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 모두 46컬럼 표시로 변형 없음.",문장

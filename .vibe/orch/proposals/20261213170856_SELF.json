@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:08:56+09:00",
   "ms": 1797149336564,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/jobs.js|vmw화면카드는상태가이름옆에있으나경과대기시간은카드맨아래meta줄n줄에",
   "title": "사용자 지시 R586 같은 문제: tools/VibeManager/jobs.js:558 VMW 화면 카드는 상태가 이름 옆에 있으나 경과, 대기 시간은 카드 맨 아래 meta 줄(563줄)에 있음",
   "evidence": "규칙 R586 \"실행 카드는 이름 바로 뒤에 상태(실행 중, 대기, 게이트)와 경과 시간을 붙여 보이고 실행 중과 대기를 눈에 띄게 구분함\" (원래 지시 2026-12-10 18:43 \"지금 실행중의 Batch Job 이 실행중인지, 대기중인지 눈에 잘 들어오지 않습니다. AI Agnet 뒤에 진행상태을 추가하고 뒤쪽에 진행시간을 이동해서 붙여 주세요.\") · tools/VibeManager/jobs.js:558 <span class=\"id\">'+esc(s.id)+'</span><span class=\"st\">'+esc(vdSt(s))+'</span><div class=\"ring",
@@ -49,7 +49,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:10:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:11:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9749, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 05:09:10), 정의 정합 통과, 문장 규칙 위반 2, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0510"
+    },
+    {
+      "at": "2026-12-16T05:11:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:14:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 31개 통과(69.6초), 문장 규칙 위반 0 · 74.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T05:14:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 05:12:28 기준. node --check tools/VibeManager/jobs.js: 반영 전 OK → 반영 뒤 OK. node test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 PASS 141줄, ALL PASS. node test/t_jobs_prog_scroll.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS('카드와 상세에 표시' PASS, waitTxt 카드 표시 2곳 유지). node test/t_jobs_focus · 변경 7개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T05-11-19_20261213170856SELF_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.9263576000000001,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/Harness/rules/vmo_generators.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_jobs_focus.js",
+        "tools/VibeManager/test/t_perf_note.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T05:17:47+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-16T07:16:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T07:15:53+09:00"
+    }
+  ],
   "plain": {
     "what": "실행 카드는 이름 바로 뒤에 상태(실행 중, 대기, 게이트)와 경과 시간을 붙여 보이고 실행 중과 대기를 눈에 띄게 구분함 규칙을 tools/VibeManager/jobs.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -93,7 +141,56 @@
     "tools/VibeManager/test/t_webview_kit.js",
     "tools/VibeManager/test/t_webview_syntax.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797365406202,
+  "autoFp": "ccf3fdcf5c",
+  "applyStartMs": 1797365479140,
+  "aiEndMs": 1797365561755,
+  "verifyJudge": {
+    "at": "2026-12-16T05:12:45+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 34개 파일 통과, 시험 31개 통과(69.6초), 문장 규칙 위반 0 · 74.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0510",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1797365643717,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_jobs_focus.js"
+    ],
+    "verify_result": "2026-12-16 05:12:28 기준. node --check tools/VibeManager/jobs.js: 반영 전 OK → 반영 뒤 OK. node test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 PASS 141줄, ALL PASS. node test/t_jobs_prog_scroll.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS('카드와 상세에 표시' PASS, waitTxt 카드 표시 2곳 유지). node test/t_jobs_focus.js: 추가한 R586 4건 PASS('R586 카드 머리 줄 상태 뒤 경과', '머리 줄 상태 뒤 대기 시간', 'meta 줄에 경과, 대기 없음', '.tm nowrap'), ALL PASS. python tools/Docs/doc_style.py jobs.js --quiet: 반영 전 위반 0 → 반영 뒤 '문장 89 | 위반 0'. run_all.js 전체 시험은 같은 묶음의 다른 안과 편집이 섞여 실행하지 않음(VMO 게이트가 1회 실행).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check jobs.js OK, t_webview_syntax ALL PASS, t_jobs_focus 와 t_jobs_prog_scroll ALL PASS. run_all.js 전체는 지시대로 실행하지 않음, VMO 게이트가 판정"
+      }
+    ],
+    "obsolete": null,
+    "note": "jobs.js:558 머리 줄 상태 글자(.st) 바로 뒤에 시간 칸 .tm 을 붙임. 실행 중 = '경과' + el data-t0 + 시작 시각 title, 입장 대기 = waitTxt + 대기 시작 title, 끝 = 소요 sec. 563줄 meta 줄에서는 시간 식을 뺌. CSS .card .tm{white-space:nowrap;flex:none} 추가. 시험은 targets 안의 t_jobs_focus.js 에 R586 4건을 더함. 다시 로드 뒤 실제 VMW 창 모습은 미확인."
+  },
+  "snap": "prop_20261213170856_SELF",
+  "earlyClosed": "2026-12-16T05:14:04+09:00",
+  "effectiveMs": 1797372953856,
+  "effectiveAt": "2026-12-16T07:15:53+09:00"
 }

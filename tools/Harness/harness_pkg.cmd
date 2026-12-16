@@ -2,7 +2,11 @@
 chcp 65001 >nul
 REM PKG 이식 일괄: 골격 생성 -> Claude Code 이식(최대 3회, check-pkg 게이트) -> Oracle 컴파일(run_sql.py, USER_ERRORS) -> 등록 SQL 실행(ROLLBACK 미리보기)
 REM 사용: harness_pkg.cmd DMF0052
-cd /d C:\Projects\NSCM
+REM 2026-12-16 VMO 20261214175458_SELF: 프로젝트 루트 = vibe_ctx.project_root()(실패하면 이 파일 두 단계 위)
+set "NSCM_ROOT="
+for /f "usebackq delims=" %%R in (`python -c "import sys;sys.path.insert(0,r'%~dp0.');import vibe_ctx;print(vibe_ctx.project_root())" 2^>nul`) do set "NSCM_ROOT=%%R"
+if not defined NSCM_ROOT for %%I in ("%~dp0..\..") do set "NSCM_ROOT=%%~fI"
+cd /d "%NSCM_ROOT%"
 set ID=%1
 if "%ID%"=="" ( echo 화면ID 필요 & exit /b 2 )
 echo [%date% %time%] pkg %ID% >> Doc\gen\harness-log.txt

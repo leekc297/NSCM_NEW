@@ -29,7 +29,7 @@ const DEF = { sessionWorkEnabled: true, sessionWorkDays: 7, sessionWorkDiagGapHo
 
 function init(o) { getPaths = o.paths; }
 function ready() { return !!getPaths; }
-function cfg(extra) { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}, extra || {}); }
+function cfg(extra) { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}, extra || {}); }
 
 /** 따옴표를 아는 작은 CSV 읽기 → [{열: 값}] */
 function parseCsv(text) {

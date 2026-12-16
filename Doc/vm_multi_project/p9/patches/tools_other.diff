@@ -82,27 +82,6 @@ diff --git a/tools/AsisLive/asis_live_datafind.py b/tools/AsisLive/asis_live_dat
  
  DIV_KEY = re.compile(r'(^|_)division(_id)?$', re.I)
  DIV_DEP = re.compile(r'^p_(site|plant|factory|line|item|sub_line|team|model)', re.I)
-diff --git a/tools/AsisLive/asis_live_fill.py b/tools/AsisLive/asis_live_fill.py
---- a/tools/AsisLive/asis_live_fill.py
-+++ b/tools/AsisLive/asis_live_fill.py
-@@ -49,7 +49,7 @@
-     """그 Plan Group 에 계획이 있는 날짜 — 최근 순 n개 (AS-IS DB 읽기 전용)"""
-     k = ("dates", instance)
-     if k in _FP_DATE: return _FP_DATE[k]
--    sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
-+    sys.path.insert(0, os.path.join(R.vibe_ctx.tools_root(), "DbConn"))
-     from dbconn import connect
-     with connect("asis") as cx:
-         cur = cx.cursor()
-@@ -90,7 +90,7 @@
- 
- def fp_latest_date(instance):
-     if instance in _FP_DATE: return _FP_DATE[instance]
--    sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
-+    sys.path.insert(0, os.path.join(R.vibe_ctx.tools_root(), "DbConn"))
-     from dbconn import connect
-     with connect("asis") as cx:
-         cur = cx.cursor()
 diff --git a/tools/AsisLive/asis_live_rule_map.py b/tools/AsisLive/asis_live_rule_map.py
 --- a/tools/AsisLive/asis_live_rule_map.py
 +++ b/tools/AsisLive/asis_live_rule_map.py
@@ -244,18 +223,6 @@ diff --git a/tools/AsisLocal/make_local_wsl.py b/tools/AsisLocal/make_local_wsl.
  SRC = os.path.join(ROOT, "GSCM", "04.WSL")
  DST = os.path.join(ROOT, "GSCM", "_asis_local", "04.WSL")
  
-diff --git a/tools/CloudPkg/cloud_pkg.py b/tools/CloudPkg/cloud_pkg.py
---- a/tools/CloudPkg/cloud_pkg.py
-+++ b/tools/CloudPkg/cloud_pkg.py
-@@ -69,7 +69,7 @@
-     TOOLS = _vc.tools_root()
-     HARNESS_FILE = _vc.harness_file()
- except Exception:
--    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-+    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
-     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
-     HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
- sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
 diff --git a/tools/CommonSync/common_sync.py b/tools/CommonSync/common_sync.py
 --- a/tools/CommonSync/common_sync.py
 +++ b/tools/CommonSync/common_sync.py
@@ -292,30 +259,6 @@ diff --git a/tools/DbConn/dbconn.py b/tools/DbConn/dbconn.py
      TOOLS = os.path.dirname(HERE)
  CFG_PATH = os.environ.get('DBCONN_JSON', os.path.join(TOOLS, 'DbConn', 'dbconn.json'))
  
-diff --git a/tools/DbConn/gen_golden_cases.py b/tools/DbConn/gen_golden_cases.py
---- a/tools/DbConn/gen_golden_cases.py
-+++ b/tools/DbConn/gen_golden_cases.py
-@@ -26,7 +26,7 @@
- except Exception:
-     HARNESS_JSON = os.path.join(os.path.dirname(HERE), 'Harness', 'harness.json')
- HARNESS_DIR = os.path.dirname(HARNESS_JSON)
--sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))  # asis_variant
-+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'Harness', 'verify'))  # asis_variant
- from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
- H = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))
- ASIS, TOBE = H['asisOutDir'], H['tobeOutDir']
-diff --git a/tools/DbConn/golden.py b/tools/DbConn/golden.py
---- a/tools/DbConn/golden.py
-+++ b/tools/DbConn/golden.py
-@@ -777,7 +777,7 @@
-         # 2026-11-18 미검증 해소(SCP0096 A7 3행 '파라미터 값 미정'): 빈 값은 ① AS-IS SP 선언 기본값으로 채우고 ② 본문이 '@인자 = ''' 로 빈 값을 전체로 다루면 의도된 빈 값으로 본다
-         _blank_ok = set()
-         try:
--            sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))
-+            sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'Harness', 'verify'))
-             import asis_sp_src as _src
-             _dd = _src.sp_declared_defaults(sp)
-             for _k, _v in list(params.items()):
 diff --git a/tools/Env/fe_gen_i18n.py b/tools/Env/fe_gen_i18n.py
 --- a/tools/Env/fe_gen_i18n.py
 +++ b/tools/Env/fe_gen_i18n.py
@@ -376,59 +319,6 @@ diff --git a/tools/Role/4gl/test_skill_asis_local.py b/tools/Role/4gl/test_skill
  for s in (sys.stdout, sys.stderr):
      try: s.reconfigure(encoding="utf-8", errors="replace")
      except Exception: pass
-diff --git a/tools/Role/consultant/consult_followup.js b/tools/Role/consultant/consult_followup.js
---- a/tools/Role/consultant/consult_followup.js
-+++ b/tools/Role/consultant/consult_followup.js
-@@ -211,7 +211,7 @@
-   const a = process.argv.slice(2);
-   if (a.includes('--selftest')) return selftest();
-   const arg = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
--  const root = path.resolve(arg('--root') || path.join(__dirname, '../../..'));
-+  const root = path.resolve(arg('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
-   const date = arg('--date') || ymd(new Date());
-   const out = path.resolve(arg('--out') || path.join(root, 'Doc/VMO_ROLES/consultant'));
-   const res = run({ root });
-diff --git a/tools/Role/consultant/doc_drift.js b/tools/Role/consultant/doc_drift.js
---- a/tools/Role/consultant/doc_drift.js
-+++ b/tools/Role/consultant/doc_drift.js
-@@ -134,9 +134,9 @@
- }
- 
- function run(o) {
--  const root = path.resolve(o.root || path.join(__dirname, '..', '..', '..'));
--  const rolesF = o.roles || path.join(root, 'tools', 'VibeManager', 'orch-roles.js');
--  const brandF = o.brand || path.join(root, 'tools', 'VibeManager', 'BRAND.md');
-+  const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const root = path.resolve(o.root || ctx.projectRoot()); const toolsDir = root === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
-+  const rolesF = o.roles || path.join(toolsDir, 'VibeManager', 'orch-roles.js');
-+  const brandF = o.brand || path.join(toolsDir, 'VibeManager', 'BRAND.md');
-   const docFiles = o.docs ? String(o.docs).split(',').map(s => path.resolve(root, s.trim())) : defaultDocs(root);
-   const roles = loadRoles(rolesF);
-   const oldNames = oldNamesOf(readText(brandF));
-diff --git a/tools/Role/consultant/noop_apply.js b/tools/Role/consultant/noop_apply.js
---- a/tools/Role/consultant/noop_apply.js
-+++ b/tools/Role/consultant/noop_apply.js
-@@ -90,10 +90,10 @@
- }
- 
- function run(opt) {
--  const root = opt.root;
-+  const root = opt.root; const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const toolsDir = path.resolve(root) === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
-   const recs = readJsonl(path.join(root, '.vibe/orch/history/cl_records.jsonl'));
-   const times = applyTimes(path.join(root, '.vibe/orch/events.jsonl'));
--  const rb = rollbackLines(path.join(root, 'tools/VibeManager/CHANGELOG.md'));
-+  const rb = rollbackLines(path.join(toolsDir, 'VibeManager/CHANGELOG.md'));
-   const propDir = path.join(root, '.vibe/orch/proposals');
- 
-   // id 별 반영 기록과 되돌림 여부
-@@ -196,7 +196,7 @@
-   const a = process.argv.slice(2);
-   if (a.includes('--selftest')) process.exit(selftest());
-   const get = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
--  const root = path.resolve(get('--root') || path.join(__dirname, '..', '..', '..'));
-+  const root = path.resolve(get('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
-   const rows = run({ root, date: get('--date'), all: a.includes('--all') });
-   const txt = rows.map(r => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : '');
-   const out = get('--out');
 diff --git a/tools/Role/consultant/test_noop_apply.js b/tools/Role/consultant/test_noop_apply.js
 --- a/tools/Role/consultant/test_noop_apply.js
 +++ b/tools/Role/consultant/test_noop_apply.js
@@ -462,42 +352,6 @@ diff --git a/tools/Role/dba/combo_sql_lint.py b/tools/Role/dba/combo_sql_lint.py
      from dbconn import connect
      t0 = time.time()
      try:
-diff --git a/tools/Role/dba/pivot_col_limit.py b/tools/Role/dba/pivot_col_limit.py
---- a/tools/Role/dba/pivot_col_limit.py
-+++ b/tools/Role/dba/pivot_col_limit.py
-@@ -18,7 +18,7 @@
- """
- import argparse, csv, datetime, pathlib, re, sys, time
- 
--ROOT = pathlib.Path(__file__).resolve().parents[3]
-+ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
- LIMIT = 1000
- 
- # ---------------------------------------------------------------- 원문 가리기
-diff --git a/tools/Role/dba/test_combo_sql_lint.py b/tools/Role/dba/test_combo_sql_lint.py
---- a/tools/Role/dba/test_combo_sql_lint.py
-+++ b/tools/Role/dba/test_combo_sql_lint.py
-@@ -45,7 +45,7 @@
- 
- 
- def test_db():
--    sys.path.insert(0, os.path.join(L.ROOT, 'tools', 'DbConn'))
-+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'DbConn'))
-     from dbconn import connect
-     with connect('tobe') as cx:
-         cx.call_timeout = 30000
-diff --git a/tools/Role/dba/test_pivot_col_limit.py b/tools/Role/dba/test_pivot_col_limit.py
---- a/tools/Role/dba/test_pivot_col_limit.py
-+++ b/tools/Role/dba/test_pivot_col_limit.py
-@@ -3,7 +3,7 @@
- import pathlib, sys, tempfile, unittest
- 
- HERE = pathlib.Path(__file__).resolve().parent
--ROOT = HERE.parents[2]
-+ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
- sys.path.insert(0, str(HERE))
- import pivot_col_limit as pcl  # noqa: E402
- 
 diff --git a/tools/Role/dbeng/batch_chain.py b/tools/Role/dbeng/batch_chain.py
 --- a/tools/Role/dbeng/batch_chain.py
 +++ b/tools/Role/dbeng/batch_chain.py
@@ -510,18 +364,6 @@ diff --git a/tools/Role/dbeng/batch_chain.py b/tools/Role/dbeng/batch_chain.py
  OUT_DIR = os.path.join(ROOT, 'Doc', 'VMO_ROLES', 'dbeng')
  
  LOG_SP = 'PR_SCM_SYS_LOG_BATCH'
-diff --git a/tools/Role/dbeng/batch_duration_rank.py b/tools/Role/dbeng/batch_duration_rank.py
---- a/tools/Role/dbeng/batch_duration_rank.py
-+++ b/tools/Role/dbeng/batch_duration_rank.py
-@@ -35,7 +35,7 @@
- from decimal import Decimal, ROUND_HALF_UP
- from pathlib import Path
- 
--ROOT = Path(__file__).resolve().parents[3]
-+ROOT = Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
- BRACKET_MMSS = re.compile(r"\[(\d{1,4}):(\d{2})\]")
- # 호출 1번에 START 를 2번 남기는 SP(진행순서_20261204.md 25, 36행). --double-start 를 주면 이 목록 대신 씀
- KNOWN_DOUBLE_START = ("PR_SCP_XLS_PSI_GLOBAL_S", "PR_SCP_RPT_GLOBAL_PSI_STD_DIO")
 diff --git a/tools/Role/dbeng/batch_orphan_check.py b/tools/Role/dbeng/batch_orphan_check.py
 --- a/tools/Role/dbeng/batch_orphan_check.py
 +++ b/tools/Role/dbeng/batch_orphan_check.py
@@ -662,3 +504,149 @@ diff --git a/tools/Role/solution/forbidden_scan.py b/tools/Role/solution/forbidd
  DEFAULT_TARGETS = [
      "nscm-fe/packages/foundation",
      "nscm-fe/packages/shared",
+diff --git a/tools/AsisLive/asis_live_fill.py b/tools/AsisLive/asis_live_fill.py
+--- a/tools/AsisLive/asis_live_fill.py
++++ b/tools/AsisLive/asis_live_fill.py
+@@ -49,7 +49,7 @@
+     """그 Plan Group 에 계획이 있는 날짜 — 최근 순 n개 (AS-IS DB 읽기 전용)"""
+     k = ("dates", instance)
+     if k in _FP_DATE: return _FP_DATE[k]
+-    sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
++    sys.path.insert(0, os.path.join(R.vibe_ctx.tools_root(), "DbConn"))
+     from dbconn import connect
+     with connect("asis") as cx:
+         cur = cx.cursor()
+@@ -90,7 +90,7 @@
+ 
+ def fp_latest_date(instance):
+     if instance in _FP_DATE: return _FP_DATE[instance]
+-    sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
++    sys.path.insert(0, os.path.join(R.vibe_ctx.tools_root(), "DbConn"))
+     from dbconn import connect
+     with connect("asis") as cx:
+         cur = cx.cursor()
+diff --git a/tools/CloudPkg/cloud_pkg.py b/tools/CloudPkg/cloud_pkg.py
+--- a/tools/CloudPkg/cloud_pkg.py
++++ b/tools/CloudPkg/cloud_pkg.py
+@@ -69,7 +69,7 @@
+     TOOLS = _vc.tools_root()
+     HARNESS_FILE = _vc.harness_file()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+     HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
+ sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
+diff --git a/tools/DbConn/golden.py b/tools/DbConn/golden.py
+--- a/tools/DbConn/golden.py
++++ b/tools/DbConn/golden.py
+@@ -777,7 +777,7 @@
+         # 2026-11-18 미검증 해소(SCP0096 A7 3행 '파라미터 값 미정'): 빈 값은 ① AS-IS SP 선언 기본값으로 채우고 ② 본문이 '@인자 = ''' 로 빈 값을 전체로 다루면 의도된 빈 값으로 본다
+         _blank_ok = set()
+         try:
+-            sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))
++            sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'Harness', 'verify'))
+             import asis_sp_src as _src
+             _dd = _src.sp_declared_defaults(sp)
+             for _k, _v in list(params.items()):
+diff --git a/tools/Role/consultant/consult_followup.js b/tools/Role/consultant/consult_followup.js
+--- a/tools/Role/consultant/consult_followup.js
++++ b/tools/Role/consultant/consult_followup.js
+@@ -211,7 +211,7 @@
+   const a = process.argv.slice(2);
+   if (a.includes('--selftest')) return selftest();
+   const arg = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+-  const root = path.resolve(arg('--root') || path.join(__dirname, '../../..'));
++  const root = path.resolve(arg('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
+   const date = arg('--date') || ymd(new Date());
+   const out = path.resolve(arg('--out') || path.join(root, 'Doc/VMO_ROLES/consultant'));
+   const res = run({ root });
+diff --git a/tools/Role/consultant/doc_drift.js b/tools/Role/consultant/doc_drift.js
+--- a/tools/Role/consultant/doc_drift.js
++++ b/tools/Role/consultant/doc_drift.js
+@@ -134,9 +134,9 @@
+ }
+ 
+ function run(o) {
+-  const root = path.resolve(o.root || path.join(__dirname, '..', '..', '..'));
+-  const rolesF = o.roles || path.join(root, 'tools', 'VibeManager', 'orch-roles.js');
+-  const brandF = o.brand || path.join(root, 'tools', 'VibeManager', 'BRAND.md');
++  const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const root = path.resolve(o.root || ctx.projectRoot()); const toolsDir = root === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
++  const rolesF = o.roles || path.join(toolsDir, 'VibeManager', 'orch-roles.js');
++  const brandF = o.brand || path.join(toolsDir, 'VibeManager', 'BRAND.md');
+   const docFiles = o.docs ? String(o.docs).split(',').map(s => path.resolve(root, s.trim())) : defaultDocs(root);
+   const roles = loadRoles(rolesF);
+   const oldNames = oldNamesOf(readText(brandF));
+diff --git a/tools/Role/consultant/noop_apply.js b/tools/Role/consultant/noop_apply.js
+--- a/tools/Role/consultant/noop_apply.js
++++ b/tools/Role/consultant/noop_apply.js
+@@ -90,10 +90,10 @@
+ }
+ 
+ function run(opt) {
+-  const root = opt.root;
++  const root = opt.root; const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const toolsDir = path.resolve(root) === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
+   const recs = readJsonl(path.join(root, '.vibe/orch/history/cl_records.jsonl'));
+   const times = applyTimes(path.join(root, '.vibe/orch/events.jsonl'));
+-  const rb = rollbackLines(path.join(root, 'tools/VibeManager/CHANGELOG.md'));
++  const rb = rollbackLines(path.join(toolsDir, 'VibeManager/CHANGELOG.md'));
+   const propDir = path.join(root, '.vibe/orch/proposals');
+ 
+   // id 별 반영 기록과 되돌림 여부
+@@ -196,7 +196,7 @@
+   const a = process.argv.slice(2);
+   if (a.includes('--selftest')) process.exit(selftest());
+   const get = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+-  const root = path.resolve(get('--root') || path.join(__dirname, '..', '..', '..'));
++  const root = path.resolve(get('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
+   const rows = run({ root, date: get('--date'), all: a.includes('--all') });
+   const txt = rows.map(r => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : '');
+   const out = get('--out');
+diff --git a/tools/Role/dba/pivot_col_limit.py b/tools/Role/dba/pivot_col_limit.py
+--- a/tools/Role/dba/pivot_col_limit.py
++++ b/tools/Role/dba/pivot_col_limit.py
+@@ -18,7 +18,7 @@
+ """
+ import argparse, csv, datetime, pathlib, re, sys, time
+ 
+-ROOT = pathlib.Path(__file__).resolve().parents[3]
++ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ LIMIT = 1000
+ 
+ # ---------------------------------------------------------------- 원문 가리기
+diff --git a/tools/Role/dba/test_combo_sql_lint.py b/tools/Role/dba/test_combo_sql_lint.py
+--- a/tools/Role/dba/test_combo_sql_lint.py
++++ b/tools/Role/dba/test_combo_sql_lint.py
+@@ -45,7 +45,7 @@
+ 
+ 
+ def test_db():
+-    sys.path.insert(0, os.path.join(L.ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'DbConn'))
+     from dbconn import connect
+     with connect('tobe') as cx:
+         cx.call_timeout = 30000
+diff --git a/tools/Role/dba/test_pivot_col_limit.py b/tools/Role/dba/test_pivot_col_limit.py
+--- a/tools/Role/dba/test_pivot_col_limit.py
++++ b/tools/Role/dba/test_pivot_col_limit.py
+@@ -3,7 +3,7 @@
+ import pathlib, sys, tempfile, unittest
+ 
+ HERE = pathlib.Path(__file__).resolve().parent
+-ROOT = HERE.parents[2]
++ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ sys.path.insert(0, str(HERE))
+ import pivot_col_limit as pcl  # noqa: E402
+ 
+diff --git a/tools/Role/dbeng/batch_duration_rank.py b/tools/Role/dbeng/batch_duration_rank.py
+--- a/tools/Role/dbeng/batch_duration_rank.py
++++ b/tools/Role/dbeng/batch_duration_rank.py
+@@ -35,7 +35,7 @@
+ from decimal import Decimal, ROUND_HALF_UP
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ BRACKET_MMSS = re.compile(r"\[(\d{1,4}):(\d{2})\]")
+ # 호출 1번에 START 를 2번 남기는 SP(진행순서_20261204.md 25, 36행). --double-start 를 주면 이 목록 대신 씀
+ KNOWN_DOUBLE_START = ("PR_SCP_XLS_PSI_GLOBAL_S", "PR_SCP_RPT_GLOBAL_PSI_STD_DIO")

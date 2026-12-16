@@ -1,0 +1,12 @@
+diff --git a/tools/packs/spec/doc-spec/gen/spec_xlsx.py b/tools/packs/spec/doc-spec/gen/spec_xlsx.py
+--- a/tools/packs/spec/doc-spec/gen/spec_xlsx.py
++++ b/tools/packs/spec/doc-spec/gen/spec_xlsx.py
+@@ -36,7 +36,7 @@
+ import tempfile
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'Harness'))
+ SPECPACK = os.path.join(ROOT, 'tools', 'packs', 'specpack_v1.json')
+ 
+ DOC_KIND = {

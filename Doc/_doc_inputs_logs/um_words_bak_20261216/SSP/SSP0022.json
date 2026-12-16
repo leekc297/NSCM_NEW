@@ -1,0 +1,145 @@
+{
+ "id": "SSP0022",
+ "uiName": "SSP Request(Electrode)",
+ "menuPath": "SSP> Shipping Schedule> SSP Request(Electrode)",
+ "captures": [
+  "captures/SSP0022.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0022/",
+  "Doc/asisfacts/screens/SSP0022/"
+ ],
+ "buttons": [
+  "bodItemPopup:SEARCH",
+  "main:BOD_CHECK",
+  "main:EXCEL",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH",
+  "main:USER_CHECK",
+  "requestDetail:SEARCH",
+  "requestDetailExcel:SEARCH",
+  "spreadTitle:SEARCH",
+  "stockDetail:SEARCH"
+ ],
+ "definition": "전극(Electrode) 출하 PSI 를 Plan Date 기준으로 조회하고 Shipment Request (ETA) 수량과 출하요청 상세를 입력하는 화면",
+ "pages": [
+  {
+   "title": "SSP Request(Electrode)",
+   "keyPoint": "메인 그리드는 Shipment Request (ETA) 행의 UOM 일(Daily) 칸 중 확정일(CONFIRM_DAY) 다음 날부터 조회 기간 끝까지만 입력됨. 과거 Plan Date 를 고르거나 SSP Planner 로 등록되지 않은 사용자는 입력할 수 없음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.15,
+     "y": 0.14
+    },
+    {
+     "no": 2,
+     "x": 0.463,
+     "y": 0.27
+    },
+    {
+     "no": 3,
+     "x": 0.15,
+     "y": 0.315
+    },
+    {
+     "no": 4,
+     "x": 0.7,
+     "y": 0.32
+    },
+    {
+     "no": 5,
+     "x": 0.145,
+     "y": 0.637
+    },
+    {
+     "no": 6,
+     "x": 0.145,
+     "y": 0.69
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Division: 필수. 권한이 있는 전극 Division 이 콤보에 나오며 첫 항목이 기본 선택됨. 바꾸면 조회 조건과 그리드가 초기화됨",
+      "Company: 필수. 바꾸면 From Site, Plan Date 목록을 다시 조회함",
+      "From Site, Cell Type: 복수 선택 가능. ALL 이 기본값임",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 재조회 없이 메인 그리드 날짜 칸 단위가 바뀜",
+      "Plan Date: 필수. 최신 Plan Date 가 기본 선택됨. Plan Date 를 고르면 Period 와 아래 Shipment ETA 기간이 자동으로 채워짐",
+      "Period: 필수 표시. Plan Date 로 채워지며 직접 입력 불가",
+      "Material, Model/Nickname: 돋보기를 누르면 품목 찾기 팝업이 열림",
+      "UOM Type: UOM, Cell, Pancake m 중 선택. 메인 그리드 BOH 칸과 날짜 칸 수량 단위가 바뀜",
+      "Search(F5) 옆 펼침 버튼: Including Past Period, My Model, Part Leader, Team Leader, Delegatee Model 체크박스가 있음. My Model, Part Leader, Team Leader, Delegatee Model 은 조회 대상 모델을 담당 기준으로 거름"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Measure(첫 아이콘): Measure 선택 팝업이 열리고 고른 Measure 행만 메인 그리드에 보임",
+      "Excel Form: 현재 조회 조건으로 Shipment Request Detail Excel 양식(Div, Company, FromSite, ToSite, Material, yyyyMMdd, Qty, Trans Mode, Incoterms)을 내려받음",
+      "Excel Upload: Excel Upload 팝업에서 Excel File 선택 → Upload(검증) → Save(적재) 순서로 처리함. Upload Result 에 Success, Error, Total 건수가 나오고 Success 가 1건 이상일 때 Save 가 켜짐. 완료되면 \"Excel 업로드가 완료되었습니다. 재조회합니다.\" 메시지가 뜸",
+      "Insert(F8): 아래 Shipment Request Detail 탭에 새 행을 추가함",
+      "Save(F7): 커서가 있는 그리드에 적용됨. 메인 그리드는 확인 창 없이 저장하고, Shipment Request Detail 탭은 \"저장 하시겠습니까?\" 확인 뒤 저장함",
+      "바뀐 값이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸. 저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 다시 조회함",
+      "Route, BOD 기준정보가 없으면 \"기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?\" 메시지가 뜨고, 예를 누르면 Standard Information SSP Manual 이 열림",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "메인 그리드",
+     "lines": [
+      "Plant, Cell Type, Model, Nick Name, Elec Type, Material, Oper. L/T, From Site, To Site, BOD L/T, Trans Mode, Incoterms, BOH, PSI, Measure, Requestor 칸 뒤로 날짜 칸이 붙음",
+      "Measure 행: SCP Target (Coater), SCP Target (Shipping Target ETA), Shipment Request (ETA), Assy Plan(Notching), Coater Plan, Coater Plan+ Post Yield, Shipment Plan(Out), Receipt(Intransit)+Shipment Plan(In), Inventory(Ship req), Inventory(Ship Plan)",
+      "Sum: 그리드 건수 오른쪽 체크박스. 재조회 없이 합계 칸 표시를 바꿈",
+      "입력 칸: Shipment Request (ETA) 행의 UOM 일 칸 중 확정일 다음 날부터 조회 기간 끝까지 노란 칸으로 표시됨. 확정일까지 칸은 색이 칠해지고 입력 불가. From Site 또는 To Site 가 '-' 인 행은 입력 불가",
+      "Cell, Pancake m 단위 칸과 Weekly, Monthly 칸은 입력 불가"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Shipment Request Insert 팝업",
+     "lines": [
+      "메인 그리드 Shipment Request (ETA) 행의 Measure 칸(돋보기 표시)을 더블클릭하면 열림",
+      "필수 입력: Div, From Site, To Site, Model, Material, Shipment Date, Qty, Incoterms, Trans Mode. Div, Model, Material 은 입력 불가",
+      "Shipment Date 는 오늘 기준 D+n(Lookup CHANGE_REQ_DAY, 값이 없으면 1) 이후만 저장됨. 어기면 \"변경요청은 현재일 기준 D+{0} 출하일부터 가능합니다.\" 메시지가 뜸",
+      "Shipment Date 가 확정일보다 앞이면 \"{0} 이전 출하일은 입력할 수 없습니다.\" 메시지가 뜸",
+      "과거 Plan Date 로 조회한 상태에서 더블클릭하면 \"실시간 Data가 아닙니다.\" 메시지가 뜨고 열리지 않음"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "아래 상세 조회 조건",
+     "lines": [
+      "Material, Model/Nickname: 돋보기를 누르면 품목 찾기 팝업이 열림. 두 탭에 공통으로 적용됨",
+      "Lot ID: Stock Detail 탭에서만 보임",
+      "Shipment ETA, Requestor: Shipment Request Detail 탭에서만 보임. Requestor 는 돋보기로 사용자 찾기 팝업을 엶",
+      "Search: 활성 탭 그리드만 조회함. 위 메인 그리드는 다시 조회하지 않음",
+      "Shipment ETA 기간이 비어 있으면 \"조회 기간을 입력하세요.\", 시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\", 1년 7일을 넘으면 \"최대 조회일은 From Date + {0} 입니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 6,
+     "title": "Stock Detail, Shipment Request Detail 탭",
+     "lines": [
+      "Stock Detail: Lot 별 재고를 보여 줌. iWMS Qty, GMES Qty, oWMS Qty, Total Qty 를 UOM, Pancake M 으로 나눠 보여 주며 하단에 합계가 나옴. 입력 불가",
+      "Shipment Request Detail: 필수 입력 From Site, To Site, Model, Material, Shipment ETA, Qty, Incoterms, Trans Mode(제목 뒤 *). 하단에 Qty 합계가 나옴",
+      "새 행: Insert 뒤 From Site, To Site, Incoterms, Trans Mode 를 고르고 Material 칸을 더블클릭하면 BOD 품목 팝업이 열려 Material, Model, Incoterms, Trans Mode 가 채워짐. 앞 칸이 비어 있으면 \"먼저 {0}을(를) 선택하십시오.\" 메시지가 뜸",
+      "기존 행: Qty, Incoterms, Trans Mode 만 수정 가능. EDIT_FLAG 가 N 인 행은 수정 불가",
+      "저장 전 검사: 필수 칸이 비면 \"{0} 값은 필수 입력 항목입니다.\", 날짜 형식이 틀리면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\", 같은 키가 있으면 \"저장시 중복 오류가 발생하였습니다.\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "전극 품목의 SCP Target, Coater Plan, 출하요청, 재고를 일, 주, 월 단위로 보고 From Site → To Site 출하요청(ETA)을 등록하는 화면임",
+  "위쪽 조회 조건, 메인 PSI 그리드, 아래 상세 조회 조건, Stock Detail, Shipment Request Detail 탭으로 구성됨",
+  "Plan Date 선택 → Search(F5) → 메인 그리드 Shipment Request (ETA) 행 입력 또는 아래 Shipment Request Detail 탭에서 Insert → Save 순서로 작업함",
+  "저장한 출하요청(SSP_ANL_SHIP_REQ_EE)은 SSP Plan(Electrode), SSP Change Request Confirm 화면에서 읽음"
+ ]
+}

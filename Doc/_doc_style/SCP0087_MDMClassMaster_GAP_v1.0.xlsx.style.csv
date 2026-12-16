@@ -1,0 +1,9 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,D56,용어,저장 payload = dir,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,저장 payload = dirty 행(CLASS_ID 포함): validateSaveRows 키 존재 방어,문장
+4.AS-IS↔TO-BE 매핑,D66,주어,동일 판정). 이 화면은 pivot,문맥으로 아는 주어 삭제,"컬럼 설정 저장 시 rows Reset/재조회 유도 부재는 전 화면 공유 packages/shared 공통 동작, Hard Boundary(convert-core §2.2)상 이 화면 gap-resolve 범위 밖(공통 컴포넌트 이슈로 별도 보고, 자매 동일 판정). 이 화면은 pivot 아님·Column/Measure 설정 모달 미노출(customButtons=Edit 단일, MdmClassMaster.tsx:123-125)",문장
+4.AS-IS↔TO-BE 매핑,D67,수식어,·변경없음 모두 Toast,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),저장 성공·변경없음 모두 Toast. 저장 전 CLASS_ID 키 방어검증 실패(useMdmClassMasterValidation.ts:26 setAlert)는 CRUD 완료가 아니라 사전 차단이라 Alert 사용이 맞다(AS-IS MessageBox 동일 의미),문장
+4.AS-IS↔TO-BE 매핑,D67,틀,RUD 완료가 아니라 사전 차단,'A가 아니라 B' 틀 → B 만 쓰기,저장 성공·변경없음 모두 Toast. 저장 전 CLASS_ID 키 방어검증 실패(useMdmClassMasterValidation.ts:26 setAlert)는 CRUD 완료가 아니라 사전 차단이라 Alert 사용이 맞다(AS-IS MessageBox 동일 의미),문장
+4.AS-IS↔TO-BE 매핑,A88,용어,): FE payload 미포함.,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,USER_ID = @LoginUser 세션 주입(convert-core §3.5): FE payload 미포함.,문장
+4.AS-IS↔TO-BE 매핑,A92,기호,반환에 없음 → 미이식.,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"BASIC_NICKNAME_PACK: C# DefColumns 정의뿐, DB 메타/GET 반환에 없음 → 미이식.",문장
+4.AS-IS↔TO-BE 매핑,A93,기호,헤더에 없음 → 미이식.,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"VERSION: 사람설계서 데이터항목 시트에만(유령 컬럼), DB 메타 23행·GET 23컬럼·Layout 헤더에 없음 → 미이식.",문장

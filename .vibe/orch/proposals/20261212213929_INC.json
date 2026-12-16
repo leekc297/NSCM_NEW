@@ -142,6 +142,11 @@
         "tools/VibeManager/orch-selfcheck.js",
         "tools/VibeManager/test/t_orch_selfcheck.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "recurSig": {
@@ -157,9 +162,7 @@
     "events": []
   },
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -305,5 +308,7 @@
     "note": "비교 구간 끝을 Math.min(win, Date.now()) 로 바꿈. 감시 창 끝까지 잡으면 기준 228건, 지금까지로 자르면 개선안 근거와 같은 22건임. baseCut 이고 이벤트 건수가 있으면 경고로 올림(20261211154921_INC 에 적힌 내용). 20261202092745_INC 표본은 효력 뒤 1건, 기준 2건이라 기대값을 1건에서 0건으로 바꾸고 기준을 넘는 표본(2건, 기준 1건)을 추가함. orch-recursig.js 는 recur, base, baseCut 을 이미 돌려주어 고치지 않음. 조건 없는 claude.end 를 넓은 조건으로 거르는 부분과 20261205142606_INC recurSig 정리는 대기 중인 20261211154921_INC 에 남음. 설치 폴더 복사와 VS Code 창 다시 로드 전이라 실행 중인 VMO 의 S8 결과는 미확인",
     "followups": []
   },
-  "snap": "prop_20261212213929_INC"
+  "snap": "prop_20261212213929_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

@@ -143,7 +143,7 @@ class _LegacyPromptViewProvider {
     } catch (e) { vscode.window.showErrorMessage(`프롬프트 패널: ${e.message}`); }
   }
   html() {
-    const p = this.api.paths(); const q = loadQuick(p.extDir, p.root); const st = this.ctx.workspaceState.get(skey(this.api, 'vibe.prompt.state')) ||{ id: 'DMF0052', ctx: true, harness: false };
+    const p = this.api.paths(); const q0 = loadQuick(p.extDir, p.root); const SE = require('./vm-settings-env'); const q = Object.assign({}, q0, { groups: SE.quickByKind(q0.groups, SE.projectKind(p.root)) }); /* 개선안 20261214140323_SELF: 항목 kinds = 그 종류에서만 보임(workbench.quickByKind 와 같은 기준). 단추 data-i 와 qjson 이 같은 거른 목록을 씀 */ const st = this.ctx.workspaceState.get(skey(this.api, 'vibe.prompt.state')) ||{ id: 'DMF0052', ctx: true, harness: false };
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const groups = (q.groups || []).map(g => `<div class="grp glass"><div class="gt">${esc(g.title)}</div><div class="btns">${(g.items || []).map((it, i) => `<button class="qb${it.needsId ? ' nid' : ''}" data-g="${esc(g.title)}" data-i="${i}" title="${esc(it.hint || it.prompt || it.cmd || it.task || it.path || '')}">${esc(it.label)}</button>`).join('')}</div></div>`).join('');
     const qjson = JSON.stringify(q).replace(/</g, '\\u003c');

@@ -9,7 +9,7 @@
   원본 %TEMP%\\vm_p11_project(kind greenfield)를 %TEMP%\\vmo_flow_run 에 새로 복사하고 앞 판 산출 폴더(Doc/spec, 요구 원장 폴더, Doc/verify,
   Doc/UI_CHECKLIST, Doc/gen)를 비운 뒤 시작. VIBE_PROJECT 와 현재 폴더 = 사본. 끝나면 사본을 지움(--keep 이면 남김)
   원천 문서 = Doc/vm_multi_project/p11/sample_src 의 Markdown 3개 → 사본 Doc/spec_doc(Excel 표본은 같은 화면이라 뺌, tobe_confirm.json excludedSource)
-  요구 원장 폴더 = 사본 project.json paths.spec(맥락 해석기 expectDir 와 같은 값)
+  요구 원장 폴더 = 사본 project.json paths.specLedger, 없으면 <paths.doc>/spec(맥락 해석기 expectDir 와 같은 값)
 
 단계와 도구(run_verify.py 순서에서 AI 호출, DB 실행, E2E 실행을 뺌)
   1 원천 문서   sample_src 복사, 화면별 파일, sha256, 줄 수
@@ -178,11 +178,24 @@ def nscm_tst_paths():
     return found
 
 
+def ledger_rel(pj):
+    """요구 원장 폴더 = paths.specLedger, 없으면 <paths.doc>/spec(vibe-ctx.js specLedgerDirOf, expectDir 와 같은 값)"""
+    ps = (pj or {}).get('paths') or {}
+    if ps.get('specLedger'):
+        return ps['specLedger'].replace('\\', '/')
+    return ((ps.get('doc') or 'Doc').replace('\\', '/').rstrip('/')) + '/spec'
+
+
+def last_line(out):
+    ls = [l.strip() for l in (out or '').splitlines() if l.strip()]
+    return ls[-1][:300] if ls else ''
+
+
 def prepare():
     shutil.rmtree(WORK, ignore_errors=True)
     shutil.copytree(SRC_PROJ, WORK)
     pj = json.load(open(os.path.join(WORK, 'vibe', 'project.json'), encoding='utf-8-sig'))
-    spec_rel = (pj.get('paths') or {}).get('spec') or 'Doc/spec'
+    spec_rel = ledger_rel(pj)
     for d in CLEAR_DIRS + [spec_rel]:
         shutil.rmtree(os.path.join(WORK, d), ignore_errors=True)
     os.makedirs(os.path.join(WORK, 'Doc', 'spec_doc'))
@@ -251,7 +264,8 @@ def run_gen(sid, gaps):
             orig, it['value'], swapped = it.get('value'), 'wijmo-flexgrid', True
             with open(f, 'w', encoding='utf-8') as h:
                 json.dump(js, h, ensure_ascii=False, indent=2)
-    cfg, miss = gen_config()
+    # 경로 키 보강 = 첫 실행 출력에 path.join(undefined) 오류(ERR_INVALID_ARG_TYPE)가 있을 때만
+    cfg, miss = gen_config() if 'ERR_INVALID_ARG_TYPE' in first['_out'] else (None, [])
     cmd = base + (['--config', cfg] if cfg else [])
     try:
         r2 = run(cmd) if (swapped or cfg) else first
@@ -261,6 +275,9 @@ def run_gen(sid, gaps):
                 h.write(raw)
     if r2 is first:
         first['status'] = '실패'
+        gaps.append({'step': '개발', 'screen': sid, 'tool': 'tools/Harness/gen.js',
+                     'cause': last_line(first['_out']) or '출력 없음(종료 코드 %s)' % first['rc'],
+                     'workaround': '없음', 'first_rc': first['rc'], 'second_rc': None})
         return first
     r2['status'] = '보강 실행' if ok(r2) else '실패'
     r2['first'] = strip(first)
@@ -382,6 +399,10 @@ def selftest():
         ('단계 6개', len(STEPS), 6), ('화면 3개', len(SCREENS), 3),
         ('ok: Traceback 은 실패', ok({'rc': 0, 'timeout': False, '_out': 'Traceback (most recent call last):'}), False),
         ('ok: rc 0', ok({'rc': 0, 'timeout': False, '_out': 'x'}), True),
+        ('요구 원장 폴더 = specLedger', ledger_rel({'paths': {'spec': 'Doc/spec_src', 'specLedger': 'Doc/req'}}), 'Doc/req'),
+        ('요구 원장 폴더 = <doc>/spec', ledger_rel({'paths': {'spec': 'Doc/spec_src', 'doc': 'Doc'}}), 'Doc/spec'),
+        ('요구 원장 폴더 = doc 없음', ledger_rel({}), 'Doc/spec'),
+        ('마지막 출력 줄', last_line('a\n요구 원장 없음: X\n\n'), '요구 원장 없음: X'),
     ]
     bad = [c for c in cases if c[1] != c[2]]
     for c in cases:

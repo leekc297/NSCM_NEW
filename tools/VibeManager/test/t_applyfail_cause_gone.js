@@ -34,7 +34,7 @@ const at = (ms, fn) => { const real = Date.now; Date.now = () => ms; try { retur
 function lad(props, s2, file, old) {
   const e = mk(s2); const L = fresh('orch-ladder'); const D = { paths: () => e, improve: { list: () => props, get: id => props.find(p => p.id === id) || null }, ledger: { ready: () => true, init() { }, stats: () => null }, history: { stats: () => ({ byFile: {} }) } };
   const uc = require(path.join(dir, 'orch-usercheck')); const keep = uc.gateCauseGone; if (old) uc.gateCauseGone = undefined;
-  L.init(D); let r; try { r = at(NOW, () => L.scan()); } finally { uc.gateCauseGone = keep; } const b = r.find(x => x.key === `L3|applyfail|${file || 'orch-usercheck.js'}`); return { n: b ? b.evidence.length : 0, why: b ? b.why : '' };
+  L.init(D); let r; try { r = at(NOW, () => L.scan()); } finally { uc.gateCauseGone = keep; } const b = r.find(x => x.key === `L3|applyfail|${file || 'orch-usercheck.js'}`) || r.find(x => /^L3\|applyfail\|gate:/.test(x.key)); return { n: b ? b.evidence.length : 0, why: b ? b.why : '' };
 }
 /** U21 결과 항목 */
 function u21(props, s2, now) {
@@ -73,7 +73,7 @@ const one = (id, t) => P(id, 'orch-usercheck.js', t, '반영 실패. 게이트�
 { const a = lad(scProps(), S2(), 'orch-selfcheck.js'); chk('⑧ 시간 초과 1건, 게이트 시험 3건 = 1건만 남아 후보 없음', a.n === 0, js(a));
   const b = lad(scProps().concat(P('T_TO2', 'orch-selfcheck.js', '2026-12-14T21:00:00+09:00', '반영 실패. Claude exit 1 (시간 초과) · 대상 파일 1개 복원')), S2(), 'orch-selfcheck.js');
   chk('⑧ 시간 초과를 1건 더하면 근거 2건, why 에 제외 3건', b.n === 2 && /≥ 2 · 원인이 없어진 공통 시험 실패 3건 제외/.test(b.why), js(b));
-  const c = lad(scProps(), S2(), 'orch-selfcheck.js', true); chk('⑧ 대조: 종전 판정 = 근거 4건', c.n === 4, js(c)); }
+  const c = lad(scProps(), S2(), 'orch-selfcheck.js', true); chk('⑧ 대조: 종전 판정 = 게이트 묶음 근거 3건(시간 초과 1건은 파일 묶음)', c.n === 3, js(c)); }
 // ⑨ S2 결과를 못 읽음
 { const r = [null, S2({ at: '' }), S2({ status: 'skip', items: [] }), S2({ items: undefined }), S2({ count: 70 })].map(s => lad(ucProps(), s).n); chk('⑨ S2 없음, 시각 없음, 도중 멈춤, 항목 없음, 항목 일부만 저장 = 11건 그대로', r.every(n => n === 11), js(r)); }
 // ⑩ 시험 밖 항목이 섞이거나 건수가 안 맞는 글은 종전대로 셈. 시험 2개 글은 둘 다 맞을 때만 뺌

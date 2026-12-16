@@ -23,6 +23,13 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
 _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
 def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
+def _harness_cfg():  # 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = ROOT 기준 절대 경로(vibe_ctx abs_harness_paths)
+    h = json.load(open(_harness_path(), encoding='utf-8-sig'))
+    try:
+        from vibe_ctx import abs_harness_paths
+        return abs_harness_paths(h, ROOT)
+    except ImportError:
+        return h
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, HERE)
 from popup_args_check import concept as _concept  # 개념 이음(접두 제거·단복수·SYN)
@@ -49,7 +56,7 @@ def _fw_texts():
     if _FW is None:
         _FW = []
         try:
-            src = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+            src = _harness_cfg().get('asisSrcRoot') or P('GSCM')
         except (OSError, ValueError):
             src = P('GSCM')
         for f in _glob.glob(os.path.join(src, '01.Framework', '**', '*.cs'), recursive=True):
@@ -64,7 +71,7 @@ def asis_result_unused(mid, sp):
     """2026-11-18 미검증 해소(SCP0096 DM0003_GET_BUCKET_TYPE_CODE): AS-IS 화면이 SP 를 부르는 메서드 결과를 필드에 대입만 하고 읽지 않으면
     그 SP 는 화면 동작에 쓰이지 않는다 → TO-BE 대응이 없어도 비교 대상 아님. 근거 문자열('파일:행 …') 또는 ''"""
     try:
-        src = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+        src = _harness_cfg().get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         src = P('GSCM')
     ev = []
@@ -102,7 +109,7 @@ def _uil_class_files():
     if _UIL_IDX is None:
         _UIL_IDX = {}
         try:
-            src = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+            src = _harness_cfg().get('asisSrcRoot') or P('GSCM')
         except (OSError, ValueError):
             src = P('GSCM')
         for d, _, fs in os.walk(os.path.join(src, '06.UIL')):
@@ -123,7 +130,7 @@ def popup_class_sps(mid, names):
     if not names:
         return []
     try:
-        src = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+        src = _harness_cfg().get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         src = P('GSCM')
     sdir = P('Doc', 'asisfacts', 'screens', mid)

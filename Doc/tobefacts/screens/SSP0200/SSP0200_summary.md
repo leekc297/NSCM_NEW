@@ -1,7 +1,7 @@
 # SSP0200 — To-Be Fact Pack 요약
 
 - page_key: `shipping/shipment-change-request-plan` · feature: shipping · As-is Fact Pack 있음
-- 파일 32 · 엔드포인트 호출 41 (미해결 7, 주석 속 0) · 이벤트 43 · 컴포넌트 사용 91 · 하드코딩 컬럼 7 · 메시지 53
+- 파일 33 · 엔드포인트 호출 41 (미해결 7, 주석 속 0) · 이벤트 43 · 컴포넌트 사용 91 · 하드코딩 컬럼 7 · 메시지 53
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 7건
 
 ## 1. 파일
@@ -16,7 +16,7 @@
 | features/shipping/src/pages/shipment-change-request-plan/components/RequestInfoPanel.module.scss | component | 62 |
 | features/shipping/src/pages/shipment-change-request-plan/components/RequestInfoPanel.tsx | component | 304 |
 | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanForm.tsx | component | 342 |
-| features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | component | 641 |
+| features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | component | 655 |
 | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanModals.tsx | component | 160 |
 | features/shipping/src/pages/shipment-change-request-plan/hooks/useRequestInfoFold.ts | hook | 87 |
 | features/shipping/src/pages/shipment-change-request-plan/hooks/useShipmentChangeRequestPlanCellCombos.ts | hook | 216 |
@@ -32,7 +32,8 @@
 | features/shipping/src/pages/shipment-change-request-plan/ShipmentChangeRequestPlan.tsx | page | 670 |
 | features/shipping/src/pages/shipment-change-request-plan/useShipmentChangeRequestPlanStore.ts | store | 414 |
 | features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanColumns.ts | util | 137 |
-| features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanDerive.ts | util | 235 |
+| features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanDerive.test.ts | test | 26 |
+| features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanDerive.ts | util | 253 |
 | features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanEditLock.ts | util | 37 |
 | features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanInsert.ts | util | 71 |
 | features/shipping/src/pages/shipment-change-request-plan/utils/shipmentChangeRequestPlanRequest.ts | util | 267 |
@@ -109,12 +110,12 @@
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanForm.tsx | 280 |
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanForm.tsx | 303 |
 | Checkbox | onChange | setSingleProcess | jsx | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanForm.tsx | 332 |
-| grid | updatedLayout | attach | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 191 |
-| grid | beginningEdit | editGate | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 300 |
-| grid | pastingCell | editGate | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 301 |
-| grid | cellEditEnded | onCellEditEnded | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 474 |
-| grid | pastedCell | onPastedCell | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 484 |
-| grid | formatItem | onFormatItem | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 531 |
+| grid | updatedLayout | attach | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 192 |
+| grid | beginningEdit | editGate | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 301 |
+| grid | pastingCell | editGate | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 302 |
+| grid | cellEditEnded | onCellEditEnded | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 488 |
+| grid | pastedCell | onPastedCell | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 498 |
+| grid | formatItem | onFormatItem | addHandler | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 545 |
 | InsertMultipleModal | onConfirm | onInsertMultiple | jsx | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanModals.tsx | 155 |
 | ShipmentChangeRequestPlanForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-change-request-plan/ShipmentChangeRequestPlan.tsx | 525 |
 | ShipmentChangeRequestPlanForm | onItemSearch | <arrow> clearPopupTarget,setOpenItem | jsx | features/shipping/src/pages/shipment-change-request-plan/ShipmentChangeRequestPlan.tsx | 526 |
@@ -235,7 +236,8 @@
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | 파생이 불가한 입력(LT 공백 등)이면 AS-IS 도 그 자리에서 return 해 전파가 없다. | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 464 |
+| code | return 하므로 EDIT_MAIN 마킹도 하지 않는다(cs:6328). 파생이 없어도 위에서 SHIPMENT_DATE 는 | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 423 |
+| code | 파생이 불가한 입력(LT 공백 등)이면 AS-IS 도 그 자리에서 return 해 전파가 없다. | features/shipping/src/pages/shipment-change-request-plan/components/ShipmentChangeRequestPlanMainGrid.tsx | 478 |
 | code | 수정행 묶음 저장 — AS-IS `GetERPInterface` **2번째 루프**(cs:3593~3640)의 이식이다. 묶음마다 DRAFTING SP 1콜(`SoNo`/`NonSoNo`) -> 2행 이상이면 IFSEQ 병합(cs:4514) -> ERP I/F(cs:4516). 실패해도 다음 묶음을 계속 돌린다 — AS-IS 도 `bReturn = false` 만 세우고 `//return false;` 는 주석이다(cs:361 | features/shipping/src/pages/shipment-change-request-plan/hooks/useShipmentChangeRequestPlanSaveActions.ts | 211 |
 | code | SubTitle 툴바 구성 — `01_layout.md §2-E` 확정값을 그대로 옮긴다(재판단 금지). - `search` : master + detail **동시** 조회(`FindButton` cs:757). - `insert` : `InsertButton` 내부 가드(`RowCount>0`) 재현은 핸들러 쪽. - `save` : `useSaveWithValidation` 과 세트. - `delete` : **저장 전  | features/shipping/src/pages/shipment-change-request-plan/hooks/useShipmentChangeRequestPlanToolbar.ts | 11 |
 | code | const searchedDivisionId = String(filters[SHEETS.MAIN]?.divisionId ?? ''); | features/shipping/src/pages/shipment-change-request-plan/ShipmentChangeRequestPlan.tsx | 178 |

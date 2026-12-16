@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","in_function","kind","callee","menu","sheet","action","url","resolved","args","commented"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","97","SampleBuildHeader","hook","useTabComboQueries","","","","(useTabComboQueries)","Y","[ { comboId: COMBO_ID.BUILD_TYPE }, { comboId: COMBO_ID.SEQ }, { comboId: COMBO_ID.SEQ2 }, ]","0"

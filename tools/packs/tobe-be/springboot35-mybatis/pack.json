@@ -9,7 +9,7 @@
   "selftest": "selftest.js",
   "provides": ["tobeBe.endpoints", "tobeBe.logDir", "tobeBe.port"],
   "contracts": {
-    "genGate": { "scaffold": null, "check": null, "when_missing": "미검증", "reason": "BE 생성기, BE 금지 패턴 검사기가 tools 에 없음(2026-12-04 tools/**/*.js, *.py 에서 System.out, @Autowired, ResponseEntity 검색 0건)" }
+    "genGate": { "scaffold": null, "check": "contract.js genGate.check(files, opts)", "when_missing": "미검증", "reason": "BE 생성기가 tools 에 없음. check 는 tools/Role/solution/forbidden_scan.py 를 부름(20261204095423_SELF)" }
   },
   "skills": ["java-springboot"],
   "requires": ["node", "python"],

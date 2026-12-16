@@ -1,0 +1,90 @@
+﻿# SCP0106 Oracle 전환 분석
+
+## 1. 호출 SP 인벤토리
+
+| SP | 호출 위치 | 구분 | 쓰기 대상 | 읽기 대상 (임시 테이블 제외) |
+|---|---|---|---|---|
+| SCP0104_GET_SPREAD_TITLE | GetSpdTitle:1601 | 헤더 타이틀 조회 | 없음 | SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_SYS_CALENDAR_M, FN_SCP0104_GET_SPREAD_TITLE |
+| SCP0106_GET_CAPA_LOSS_PLAN_CURRENT_ASSEMBLY | SetQueryInfoGet:3037 | 조회 | 없음 | SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_SHEET_MEASURE, SCP_MST_CAPA_LINE, SCM_MST_OPERATION_SN, SCM_ADM_LOOKUP_MASTER, SCP_MST_CAPA_LOSS_PLAN_MDL_V, SCM_SYS_CALENDAR_M, FN_SCP0104_GET_SPREAD_TITLE |
+| SCP0106_GET_CAPA_LOSS_PLAN_CURRENT_ELTR | SetQueryInfoGet:3037 | 조회 | 없음 | SCP_MST_CAPA_ELTR_LINE, SCM_MST_EQUIPMENT_SN, SCM_MMD_EQPT_PRDT_SPEED_SN, SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL_V, SCP_MST_FINAL_ITEM, SCM_MST_ITEM_SN, FN_SCM0002_GET_CAPA_ITEM_POPUP |
+| SCP0106_GET_CAPA_LOSS_PLAN_CUTOFF_MODEL_ASSEMBLY | SetQueryInfoGet:3037 | 조회 | 없음 | SCP_MST_CAPA_LOSS_PLAN_MDL_CUTF |
+| SCP0106_GET_CAPA_LOSS_PLAN_CUTOFF_MODEL_ELTR | SetQueryInfoGet:3037 | 조회 | 미추출 | 미추출, 확인 필요 |
+| SCP0106_GET_CAPA_LOSS_PLAN_1ST_CUTOFF_LINE_ASSEMBLY | SetQueryInfoGet:3037 | 조회 | 미추출 | 미추출, 확인 필요 |
+| SCP0106_GET_CAPA_LOSS_PLAN_1ST_CUTOFF_LINE_ELTR | SetQueryInfoGet:3037 | 조회 | 미추출 | 미추출, 확인 필요 |
+| SCP0106_GET_CAPA_LOSS_PLAN_2ND_CUTOFF_LINE_ASSEMBLY | SetQueryInfoGet:3037 | 조회 | 미추출 | 미추출, 확인 필요 |
+| SCP0106_GET_CAPA_LOSS_PLAN_2ND_CUTOFF_LINE_ELTR | SetQueryInfoGet:3037 | 조회 | 미추출 | 미추출, 확인 필요 |
+| SCP0106_SAVE_CAPA_LOSS_PLAN_MODEL_ASSEMBLY | SetQueryInfoSaveModel:3078 | 저장 | MERGE SCP_MST_CAPA_LOSS_PLAN_MDL, INSERT SCM_SYS_LOG_BATCH | SCM_ARR_SPL_CNT |
+| SCP0106_SAVE_CAPA_LOSS_PLAN_MODEL_ELTR | SetQueryInfoSaveModel:3078 | 저장 | MERGE SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL | 확인 필요 |
+| SCP0106_SAVE_CAPA_LOSS_PLAN_LINE_ASSEMBLY | SetQueryInfoSaveLine:3277 | 저장 | MERGE SCP_MST_CAPA_LOSS_PLAN_LN, MERGE SCP_MST_CAPA_LOSS_PLAN_MDL_CUTF, INSERT SCM_SYS_LOG_BATCH | SCP_MST_CAPA_LOSS_PLAN_LN, SCP_MST_CAPA_LOSS_PLAN_MDL_CUTF, SCM_ARR_SPL_CNT |
+| SCP0106_SAVE_CAPA_LOSS_PLAN_LINE_ELTR | SetQueryInfoSaveLine:3277 | 저장 | MERGE SCP_MST_CAPA_ELTR_LOSS_PLAN_LN, MERGE SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL_CUTF | SCP_MST_CAPA_ELTR_LOSS_PLAN_LN, SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL_CUTF |
+
+- 객체 귀속은 추출 목록의 EXEC 다음 첫 등장 기준임. 두 SP 가 같은 객체를 쓰면 앞 SP 에만 적혀 있음. SP별 원문 대조 필요.
+
+## 2. EXEC 체인
+
+| 시작 SP | 내부 EXEC |
+|---|---|
+| SCP0106_SAVE_CAPA_LOSS_PLAN_MODEL_ASSEMBLY, _ELTR | PR_SCM_SYS_LOG_BATCH → SCM_SYS_LOG_BATCH INSERT |
+| SCP0106_SAVE_CAPA_LOSS_PLAN_LINE_ASSEMBLY, _ELTR | PR_SCM_SYS_LOG_BATCH → SCM_SYS_LOG_BATCH INSERT |
+| SCP0104_GET_SPREAD_TITLE | FN_SCP0104_GET_SPREAD_TITLE 참조 |
+| 조회 SP 3종 (추출분) | FN_SCP0104_GET_SPREAD_TITLE, FN_SCM0002_GET_CAPA_ITEM_POPUP 참조 |
+
+## 3. 저장 SP 처리 순서 (임시 테이블 기준)
+
+모델 저장 (ASSEMBLY 기준, ELTR 은 테이블명에 ELTR 추가):
+
+1. #T_SCP0106_DATE_COLUMNS, #T_SCP0106_DATE_VALUES_TEMP, #T_SCP0106_DATE_VALUES 에 날짜 컬럼과 값 분해 (STRING_SPLIT, SCM_ARR_SPL_CNT)
+2. #T_SCP0106_SCP_MST_CAPA_LOSS_PLAN_MDL_TEMP → _RAW → _MDL 적재, DELETE 정리
+3. _MDL_BASE 적재 뒤 SCP_MST_CAPA_LOSS_PLAN_MDL MERGE
+4. PR_SCM_SYS_LOG_BATCH 로그
+
+라인 저장:
+
+1. 1~2 단계 같음
+2. #T_SCP0106_SCP_MST_CAPA_LOSS_PLAN_LN 에 SCP_MST_CAPA_LOSS_PLAN_LN 현재 값 결합
+3. _MDL_RAW_1, _SCP_PROD_PLAN, _SCP_PROD_PLAN_DDN 적재. SCP_MST_CAPA_LOSS_PLAN_MDL_CUTF 읽음
+4. SCP_MST_CAPA_LOSS_PLAN_LN MERGE, SCP_MST_CAPA_LOSS_PLAN_MDL_CUTF MERGE
+5. PR_SCM_SYS_LOG_BATCH 로그
+
+## 4. 공통코드 분기
+
+| 엔드포인트 | code | 프로시저 | 테이블 |
+|---|---|---|---|
+| biz:CommonData.CommonDataList | LookupCommon | UP_FX_GetCommonDataList | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL |
+| biz:CommonData.YesOrNo | YesOrNo | 확인 필요 | 확인 필요 |
+
+- RefreshOperation:1420 이 LookupCommon 으로 Operation 목록을 읽음. LOOKUP_TYPE 값 확인 필요.
+- SCM_ADM_LOOKUP_MASTER_DETAIL 에 SCP0106 값 행 8건 있음 (dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv).
+
+## 5. FoxQuery 미등록, 직접 호출
+
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 3172 | `SCP.SCP0106_SAVE_CAPA_LOSS_PLAN_LINE` | 주석 처리됨. FoxQuery 미등록. 전환 대상 아님 |
+
+- 화면 코드의 SQL 직접 호출 0건.
+- SP 내부 직접 호출은 PR_SCM_SYS_LOG_BATCH 1종.
+
+## 6. Oracle 전환 확인 포인트
+
+| 번호 | 항목 | 대상 SP | 근거 |
+|---:|---|---|---|
+| 1 | STRING_SPLIT 제거. 금지 키워드 ⑩ 해당 | GET 추출분, SAVE 4종 | REF:STRING_SPLIT |
+| 2 | 동적 SQL 피벗. 날짜 컬럼 수만큼 칸이 늘어남. Oracle 칸 1000 한도 점검 필요 | GET CURRENT_ASSEMBLY, CURRENT_ELTR, CUTOFF_MODEL_ASSEMBLY | DYNAMIC@ 3건 |
+| 3 | 임시 테이블 → GTT 또는 WITH 절. 조회 3종 추출분 #TBL 24종, 저장 4종 #T_ 22종 | GET, SAVE | INSERT:# 목록 |
+| 4 | MERGE 문 Oracle 문법 변환. 대상 테이블 6개 | SAVE 4종 | MERGE: 목록 |
+| 5 | 배열 문자열 분해 SCM_ARR_SPL_CNT 의 Oracle 대응 함수 확인 필요 | SAVE 4종 | REF:SCM_ARR_SPL_CNT |
+| 6 | FN_SCP0104_GET_SPREAD_TITLE, FN_SCM0002_GET_CAPA_ITEM_POPUP 이관 여부 확인 필요 | GET, SCP0104_GET_SPREAD_TITLE | REF: 목록 |
+| 7 | 뷰 SCP_MST_CAPA_LOSS_PLAN_MDL_V, SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL_V 이관 여부 확인 필요 | GET | SELECT: 목록 |
+| 8 | 미추출 조회 SP 5종 원문 확보 필요 | CUTOFF_MODEL_ELTR, 1ST/2ND_CUTOFF_LINE 4종 | endpoints.csv |
+| 9 | 저장 결과 result_code, result_cnt 반환 형식 유지 | SAVE 4종 | AfterSaveData |
+| 10 | SCP0104_GET_SPREAD_TITLE 은 SCP0104 화면과 공용. 이미 전환된 PKG 재사용 여부 확인 필요 | SCP0104_GET_SPREAD_TITLE | SP 이름 |
+
+## 7. 난이도 근거
+
+| 대상 | 사실 | 판정 |
+|---|---|---|
+| 조회 SP 8종 | 동적 SQL 3건 확인, 임시 테이블 24종, 뷰 2종, 함수 2종 | 상 |
+| 저장 SP 4종 | STRING_SPLIT, 임시 테이블 22종, MERGE 6건, 로그 SP 호출 | 상 |
+| SCP0104_GET_SPREAD_TITLE | 테이블 2개, 함수 1개 | 하 |
+| 공통코드 | UP_FX_GetCommonDataList 공용 | 하 |

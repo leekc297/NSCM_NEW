@@ -144,6 +144,18 @@ const rowOf = id => L.readAll().find(r => r.id === id);
     const t3 = L.tick(Date.now() + 3000); const t4 = L.tick(Date.now() + 4000);
     const n2 = { ev: vEv.filter(x => x === idW).length, onFalse: added.length - p0, act: acts(), v: rowOf(idW).check.verdict, checked: t3.checked + t4.checked, falses: t3.falses + t4.falses };
     chk('저장 회복 뒤: vmo.verdict 1, onFalse 1, 사건 조치 1, 판정 오판', n2.ev === 1 && n2.onFalse === 1 && n2.act === 1 && n2.checked === 1 && n2.falses === 1 && n2.v === 'false', JSON.stringify(n2)); }
+  // ⑩-6 개선안 20261214234823_SELF: 묶음 끝 게이트가 되돌려 다시 반영 대기인 안 = 효과 없음으로 세지 않고 undone 으로 따로 셈
+  { props.GA = { id: 'GA', status: 'pending' }; props.GB = { id: 'GB', status: 'pending', reverted: true }; props.GC = { id: 'GC', status: 'apply-failed' };
+    const idA = L.note({ kind: 'apply', rule: 'APA', premise: { proposal: 'GA' } }); const idB = L.note({ kind: 'apply', rule: 'APB', premise: { proposal: 'GB' } }); const idC = L.note({ kind: 'apply', rule: 'APC', premise: { proposal: 'GC' } });
+    const ledger = path.join(vibeDir, 'orch', 'interventions.jsonl'); const mO = Date.now() - 3600000;
+    fs.appendFileSync(ledger, JSON.stringify({ id: 'AP_old', at: '', ms: mO, kind: 'apply', rule: 'APD', premise: { proposal: 'GX' }, check: { dueMs: mO, verdict: 'noeffect', why: '개선안 상태 pending' } }) + '\n');
+    L.tick(Date.now() + 1000); const s6 = L.stats(7); const b = k => s6.byRule[k] || {};
+    chk('게이트 되돌림(pending, reverted 없음) = 검증 대상 아님 · undone 1 · 효과 없음 0', rowOf(idA).check.verdict === 'n/a' && /게이트가 되돌려 다시 반영 대기\(pending\)/.test(rowOf(idA).check.why) && b('APA').undone === 1 && b('APA').noeffect === 0, JSON.stringify([rowOf(idA).check, b('APA')]));
+    chk('되돌리기 실행(reverted true) = 효과 없음 1', rowOf(idB).check.verdict === 'noeffect' && b('APB').noeffect === 1 && b('APB').undone === 0, JSON.stringify([rowOf(idB).check, b('APB')]));
+    chk('반영 실패(apply-failed) = 효과 없음 1', rowOf(idC).check.verdict === 'noeffect' && b('APC').noeffect === 1 && b('APC').undone === 0, JSON.stringify([rowOf(idC).check, b('APC')]));
+    chk('옛 줄(효과 없음, 사유 개선안 상태 pending) = 집계 noeffect 0 · undone 1 · 장부 줄은 그대로', b('APD').noeffect === 0 && b('APD').undone === 1 && rowOf('AP_old').check.verdict === 'noeffect' && s6.undone >= 2 && !s6.noeffects.some(x => x.id === 'AP_old'), JSON.stringify([b('APD'), s6.undone]));
+    const k6 = (await sc.run(['S14'], '시험')).checks.S14;
+    chk('S14: info.undone 에 되돌림 합계', k6.info.undone === s6.undone && !k6.items.some(i => i.key === 'S14|APD|noeffect'), JSON.stringify(k6.info)); }
   // ⑪ 사용자 해제
   chk('사용자 해제', L.release('lock', '사용자') === true && !L.observing('lock') && L.release('lock', '사용자') === false);
   try { sc.dispose(); } catch { } try { heal.dispose(); } catch { } try { watch.dispose(); } catch { } try { st.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

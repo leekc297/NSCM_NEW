@@ -86,7 +86,8 @@ function findRoot() {
 // 2026-11-20 성능: CheckList 4화면 실행 중 확장 호스트가 8초씩 응답 없음을 반복(renderer.log 09시 100회). CPU 표본 20초 중 VM 14.8초, 그중 paths() → findRoot 의 existsSync 7.9초.
 //   실행 로그 줄마다 여러 모듈이 paths() 를 불러 설정 읽기와 파일 존재 확인을 되풀이했다 → 결과를 3초 기억(설정이 바뀌면 바로 지움). 돌려주는 값은 사본
 let pathsMemo = null, pathsMemoAt = 0;
-function paths() { const now = Date.now(); if (pathsMemo && now - pathsMemoAt < 3000) return Object.assign({}, pathsMemo); pathsMemo = pathsCompute(); pathsMemoAt = now; return Object.assign({}, pathsMemo); }
+// 2026-12-16 개선안 20261212192218_VISION: claudeModel 은 getter(모델 목록 정렬)라 사본을 만들 때마다 정렬이 돌았음(cpuprofile paths 644표본 중 rankOf 323). 기억할 때 값으로 1번 풀어 저장
+function paths() { const now = Date.now(); if (pathsMemo && now - pathsMemoAt < 3000) return Object.assign({}, pathsMemo); pathsMemo = Object.assign({}, pathsCompute()); pathsMemoAt = now; return Object.assign({}, pathsMemo); }
 // 2026-12-02 VM 멀티 프로젝트 P1(개선안 20261202133646_SELF): 경로 계산은 vibe-ctx.js resolve 가 함. 해석기 오류면 종전 계산(pathsLegacy)으로 계산하고 로그 1줄
 function pathsCompute() {
   try {
@@ -1144,7 +1145,7 @@ function activate(context) {
       // P4 에이전트: 새 사건을 받아 조치(코드 조치 → Claude 조치). 파일을 고쳤거나 사용자 확인이 필요하면 알림
       // 개선안 20261126164445_VISION_3: VMO 알림 한곳(orch-notify.js). 반영 완료는 10분 묶음, 실패와 사건은 바로, 같은 문구는 10분에 1번, 기록 events.jsonl notify.shown·notify.merged
       const vmoNt = require('./orch-notify');
-      vmoNt.init({ merge: () => { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(paths()), 'utf8').replace(/^﻿/, '')); return !(h && h.orch && h.orch.notifyMerge === false); } catch { return true; } },
+      vmoNt.init({ merge: () => { try { const h = require('./vibe-ctx').readHarnessOf(paths()); return !(h && h.orch && h.orch.notifyMerge === false); } catch { return true; } },
         show: (text, o) => { Promise.resolve(vscode.window.showInformationMessage(text, ...(o.button ? [o.button] : []))).then(a => { if (a && o.open) vscode.commands.executeCommand('vibeManager.openOrchestra', o.open); }, () => { }); } });
       // 2026-12-04 사용자 지시 '사용자 판단이 필요해 멈춰 있으면 ORBIT 모드든 일반 모드든 팝업이나 선택 창 · 사용자 판단 최소화': orch-decide.js(BATCH JOB 을 막는 사람 승인 안, 범위 확정 사람 결정 질문만)
       try { require('./orch-decide').init({ paths, ask: (text, buttons, o) => workbench.decideAsk(text, buttons, o) || vscode.window.showWarningMessage(text, { modal: true, detail: [...((o && o.detail) || []).filter(r => r && r[1]).map(r => `${r[0]}: ${r[1]}`), '', '고를 수 있는 것', ...buttons.map((x, i) => typeof x === 'string' ? `${i + 1}. ${x}` : `${i + 1}. ${x.label}${x.rec ? ' (권장)' : ''}: ${x.desc || ''}`)].join('\n') }, ...buttons.map(x => typeof x === 'string' ? x : x.label)), /* 2026-12-04 투명 팝업 먼저, 열린 VM 창이 없으면 VS Code 알림 · 2026-12-07 사용자 지시 '권장안이 무엇인지, 다른 선택지도 목록으로': 알림도 설명 표와 선택지 설명을 함께(창 안 대화 상자) */ deps: () => { const sc = require('./orch-selfcheck'); return { imp: require('./orch-improve'), eligible: p => sc.autoEligible(p) }; } }); } catch (e) { log(`VMO 선택 창 시작 실패: ${e.message}`); }
@@ -1183,13 +1184,18 @@ function activate(context) {
         try { require('./orch-roles').init({ paths }); } catch (e) { log(`VMO 역할 담당자 시작 실패: ${e.message}`); } // 2026-12-08 VMO 역할 담당자(Doc/VMO_ROLES_PLAN_20261208.md)
         // 개선안 20261122130655_REVIEW_2: busy = 실행 중 체인(workbench liveChains) 있음 · subscribeChainEnd = events chain.end 구독 · notifyReload = 실행 중 체인 0개일 때 창 다시 로드 알림 1회
         // 2026-12-11 사용자 지시: BATCH JOB 반영 시도 시간 합 30분 넘으면 보류, 2시간 넘으면 SKIP, 목록 .vibe/orch/batch_slow.md(orch-slow.js)
-        try { require('./orch-slow').init({ paths, cfg: () => { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(paths()), 'utf8')); return (h && h.orch) || {}; } catch { return {}; } }, imp: () => require('./orch-improve'), state: () => { try { return require('./orch-batch').state(); } catch { return null; } }, say: text => { try { require('./orch-events').emit('batch.slow', { text: String(text).slice(0, 300) }); } catch { } } }); } catch (e) { log(`BATCH JOB 시간 초과 보류 시작 실패: ${e.message}`); }
+        try { require('./orch-slow').init({ paths, cfg: () => { try { const h = require('./vibe-ctx').readHarnessOf(paths()); return (h && h.orch) || {}; } catch { return {}; } }, imp: () => require('./orch-improve'), state: () => { try { return require('./orch-batch').state(); } catch { return null; } }, say: text => { try { require('./orch-events').emit('batch.slow', { text: String(text).slice(0, 300) }); } catch { } } }); } catch (e) { log(`BATCH JOB 시간 초과 보류 시작 실패: ${e.message}`); }
         require('./orch-selfcheck').init({ paths, notify: (text, kind, key) => { const k = kind || vmoNt.kindOf(text); vmoNt.send(k === 'other' ? 'selfcheck' : k, `VIMAESTRO VMO 자가진단. ${String(text).slice(0, 200)}`, { key, button: k === 'applied' || k === 'apply-failed' ? '개선안 보기' : '자가진단 보기', open: k === 'applied' || k === 'apply-failed' ? 'prop' : 'self' }); },
           busy: () => { const m = workbench._liveChains; return !!(m && m.size > 0); },
           subscribeChainEnd: fn => { const off = require('./orch-events').on(ev => { if (ev && ev.type === 'chain.end') setTimeout(fn, 1000); }); const iv = setInterval(fn, 60000); if (iv.unref) iv.unref(); return () => { try { off(); } catch { } clearInterval(iv); }; }, // 단일 질문 실행(workbench.js:846)은 chain.end 가 없어 60초 확인을 같이 둠
           notifyReload: askReload, askReloadBlocked: askReload }); // 둘 다 가운데 팝업(모달) 하나로 바로 회신(위 askReload)
       } catch (e) { log(`자가진단 시작 실패: ${e.message}`); }
-      if (cfg().get('orch.autoOpen') !== false) setTimeout(() => { try { workbench.openOrchestra(wbApi(), { background: true }); } catch (e) { log(`VMO 창 열기 실패: ${e.message}`); } }, 1500);
+      // 2026-12-16 사용자 지적 '리로드 시 VMO 가 여러개 발생했다가 사라지는 현상': 되살릴 VMO 탭이 이미 있으면 새로 만들지 않고, 2개 넘으면 1개만 남김(vmo-tabs.js). 저장 탭이 로드마다 늘던 것
+      if (cfg().get('orch.autoOpen') !== false) setTimeout(async () => { try {
+        const live = workbench.hasOrch(); const r = await require('./vmo-tabs').tidy(vscode, live);
+        try { require('./orch-events').emit('vmo.tabs', { found: r.found, closed: r.closed, live, create: r.create }); } catch { }
+        if (live || r.create) workbench.openOrchestra(wbApi(), { background: true });
+      } catch (e) { log(`VMO 창 열기 실패: ${e.message}`); } }, 1500);
     }
   } catch (e) { log(`VMO 시작 실패: ${e.message}`); }
 }

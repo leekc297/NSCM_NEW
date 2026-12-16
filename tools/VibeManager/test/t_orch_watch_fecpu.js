@@ -65,6 +65,8 @@ const r16 = () => got.filter(x => x.rule === 'R16');
   const n5 = runs, n6 = r16().length; await go(null, 24 * 60 + 60); chk('팩 포트 5199, 5173 만 up = 재지 않음', runs === n5, runs - n5);
   feP = 5199; await go(null, 60); await go(null, 5); const z = r16().slice(n6);
   chk('팩 포트 5199 up = 알림 제목, 증거 5199', z.length === 1 && / 5199 코어 /.test(z[0].title) && z[0].evidence.port === 5199, z.map(x => [x.title, x.evidence.port]));
+  // 개선안 20261212163907_SELF: CPU 측정도 팩 포트로(server_guard.py --storm-port)
+  const ga = w._feStormArgs('g.py'); chk('측정 인자 = --storm --storm-port 5199', JSON.stringify(ga) === JSON.stringify(['g.py', '--storm', '--storm-port', '5199']), ga);
   st.dispose(); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });

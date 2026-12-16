@@ -46,6 +46,8 @@ const screenItem = items.find(x => x.needsId);
     const names = k => wbm.quickByKind(src, k).map(g => g.title + ':' + g.items.map(x => x.label).join('+')).join('|');
     chk('kinds: conversion', names('conversion') === 'A:공통+전환|C:', names('conversion'));
     chk('kinds: greenfield', names('greenfield') === 'A:공통|B:신규|C:', names('greenfield'));
+    { const SE = require(path.join(dir, 'vm-settings-env')); const nm = k => SE.quickByKind(src, k).map(g => g.title + ':' + g.items.map(x => x.label).join('+')).join('|');
+      chk('vm-settings-env quickByKind = workbench quickByKind 와 같은 결과(개선안 20261214140323_SELF)', ['conversion', 'greenfield', ''].every(k => nm(k) === names(k)), ['conversion', 'greenfield'].map(nm).join(' / ')); }
     chk('kinds: 종류 값 없음 = conversion, 원본 그대로', names('') === names('conversion') && src[0].items.length === 2 && src[1].items.length === 1);
     const cnt = gs => gs.reduce((s, g) => s + (g.items || []).length, 0); const all = promptPanel.loadQuick(dir, root).groups;
     const hidden = all.flatMap(g => g.items || []).filter(x => x.kinds && !x.kinds.includes('conversion')).length;

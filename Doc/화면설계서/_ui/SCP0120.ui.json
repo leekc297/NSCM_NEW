@@ -1,0 +1,160 @@
+{
+ "title": "Constraint Mgmt",
+ "conditions": [
+  {
+   "label": "Lookup Type",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Group",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Active",
+   "required": false,
+   "kind": "콤보",
+   "value": "Y",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Bulk Insert",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "Lookup Type",
+   "y": 204
+  }
+ ],
+ "grids": [
+  {
+   "title": "Lookup Type",
+   "total": "총87건",
+   "headers": [
+    "Lookup Type",
+    "Description",
+    "System",
+    "Active",
+    "Segment1",
+    "Segment2",
+    "Segment3",
+    "Segment4",
+    "Segment5",
+    "Segment6",
+    "Segment7",
+    "Segment8",
+    "Segment9"
+   ],
+   "visibleRows": 23,
+   "x": 270,
+   "y": 236,
+   "w": 1620,
+   "h": 491
+  },
+  {
+   "title": "Lookup Values",
+   "total": "",
+   "headers": [
+    "Lookup Type",
+    "Segment1",
+    "Segment2",
+    "Segment3",
+    "Segment4",
+    "Segment5",
+    "Segment6",
+    "Segment7",
+    "Segment8",
+    "Segment9",
+    "Active",
+    "Attribute1",
+    "Attribute2",
+    "Attribute3"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 770,
+   "w": 1620,
+   "h": 274
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0120",
+ "menu": "Constraint Mgmt",
+ "url": "/view/SCP0120",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:50:44.914Z"
+}

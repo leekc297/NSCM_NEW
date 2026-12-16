@@ -1,0 +1,28 @@
+SSP0015 design 
+  전 chkERPIFBlockYn은 BLOCK_YN과 PERIOD를 읽는다. 데이터 원천 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458 
+  뒤 chkERPIFBlockYn은 BLOCK_YN과 PERIOD를 읽는다. 데이터 원천 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표
+SSP0015 analysis 
+  전 chkERPIFBlockYn은 BLOCK_YN과 PERIOD를 읽는다. 데이터 원천 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표 7449/7458 
+  뒤 chkERPIFBlockYn은 BLOCK_YN과 PERIOD를 읽는다. 데이터 원천 호출 SP는 추출되지 않았다 → 확인 필요, 근거: DB 컬럼 사용 표
+SSP0015 analysis 
+  전 EditButton:1826 LockRange2 잠금 <DYNAMIC:LOOP> 조건 RAW(fps.ActiveSheet.Columns.Get(xCol1).Visible == true) && COL(MEASURE)=="WH_IN" 
+  뒤 EditButton:1826 LockRange2 잠금 <DYNAMIC:LOOP> 조건 COL(MEASURE)=="WH_IN"
+SSP0026 design 
+  전 Bucket이 WEEKLY이면 D_는 숨기고, W_는 표시하고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 
+  뒤 Bucket이 WEEKLY이면 D_는 숨기고, W_는 표시하고, M_은 chkSum.Checked를 따릅니다
+SSP0026 design 
+  전 Bucket이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941 
+  뒤 Bucket이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다
+SSP0026 design 
+  전 Pack Biz로 바뀌었는데 spdDetail에 Shipment Result Detail 시트가 없으면 AddSheet합니다. Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629 
+  뒤 Pack Biz로 바뀌었는데 spdDetail에 Shipment Result Detail 시트가 없으면 AddSheet합니다. Cell Biz이면 ChangeSheet만 합니다
+SSP0026 analysis 
+  전 Bucket이 WEEKLY이면 D_는 숨기고, W_는 표시하고, M_은 chkSum.Checked를 따릅니다, 근거: 2921 / 2925 / 2930 
+  뒤 Bucket이 WEEKLY이면 D_는 숨기고, W_는 표시하고, M_은 chkSum.Checked를 따릅니다
+SSP0026 analysis 
+  전 Bucket이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다, 근거: 2937 / 2941 
+  뒤 Bucket이 MONTHLY이면 D_·W_는 숨기고 M_은 표시합니다
+SSP0026 analysis 
+  전 Pack Biz로 바뀌었는데 spdDetail에 Shipment Result Detail 시트가 없으면 AddSheet합니다. Cell Biz이면 ChangeSheet만 합니다, 근거: 3604 / 3629 
+  뒤 Pack Biz로 바뀌었는데 spdDetail에 Shipment Result Detail 시트가 없으면 AddSheet합니다. Cell Biz이면 ChangeSheet만 합니다
+changed_cells 9 removed_line_no_tokens 0 business_number_lost 19 new_numbers 0 cell_count_diff 0

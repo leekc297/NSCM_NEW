@@ -1,0 +1,12 @@
+{
+ "jobId": "J20261215_2200_SSP",
+ "module": "SSP",
+ "at": "2026-12-15T22:00:00+09:00",
+ "author": "조재훈",
+ "date": "2026-12-15",
+ "version": "Ver 1.0",
+ "sample": "c:\\Users\\LG\\Downloads\\SCM_IM_사용자매뉴얼_DM_v1.0.pptx",
+ "captures": [
+  "C:\\Projects\\NSCM\\Doc\\UserManual\\SSP\\_capture_src"
+ ]
+}

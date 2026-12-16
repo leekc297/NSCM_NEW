@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T01:05:11+09:00",
+  "end": "2026-12-16T01:28:08+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) 매뉴얼 본문 작성과 파일 생성이 남았습니다. 대상은 SCP와 SSP의 운영자 매뉴얼, 사용자 매뉴얼입니다. 2) SCP와 SSP 화면설계서 xlsx 생성이 남았습니다. ㅎ호화홤화며면ㅅ서설섥설계곗계서섣서도 ㅈ자작ㅇ어업ㄷ대댓대사상ㅇ이입ㄴ니닏니다",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T01-05-11_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

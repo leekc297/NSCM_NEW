@@ -369,7 +369,7 @@ export async function conditionCycle(nscm: Nscm, info: TestInfo, plan: SmokePlan
         const ins = c.root.locator('input:not([type="hidden"])'); const nIn = await ins.count().catch(() => 0); let v1 = nIn ? await ins.nth(0).inputValue().catch(() => '') : ''; let v2 = nIn > 1 ? await ins.nth(1).inputValue().catch(() => '') : '';
         // T110 달력 전용: 표시 글자에서 날짜 · 2026-11-18 SCP0111 월 단위 달력(monthOnly '2026-10 ~ 2027-03')은 일자 없는 월 표기도 값으로 읽는다(종전 일자만 읽어 '초기 기간 빈값' 허위 FAIL)
         if (!nIn) { const ds = ((await c.root.innerText().catch(() => '')) as string).match(/\d{4}[.\-\/]?\d{2}(?:[.\-\/]?\d{2})?/g) || []; v1 = ds[0] || ''; v2 = ds[1] || ''; }
-        action = `기간 '${v1}' ~ '${v2}'`; changed = false;
+        action = `기간 ${v1 ? `'${v1}'` : '빈값'} ~ ${v2 ? `'${v2}'` : '빈값'}`; changed = false;
         if (!v1 || (nIn > 1 || !nIn) && !v2) { items.push({ name, kind: c.kind, verdict: 'FAIL', note: `${action} — 초기 기간 빈값(DoD B24: As-is Form_Load 초기값)` }); continue; }
       } else {
         const inp = c.root.locator('input:not([type="hidden"]), textarea').first();

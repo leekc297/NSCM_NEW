@@ -1,0 +1,111 @@
+{
+  "id": "20261216_020058_R12_ALL",
+  "at": "2026-12-16T02:00:58+09:00",
+  "ms": 1797354058006,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 424초(기준 300초) 20261215024507_INC",
+  "screen": "",
+  "sig": "R12|S13|U49|20261215024507_INC|1797353019061",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-16 01:43~2026-12-16 01:50 회차 4개: 2026-12-16 01:43 S1,S4 6초 · 2026-12-16 01:46 S1,S2 163초(VM 밖 파일 변경: tools/Docs/_once/ssp0020_style_fix_20261216.py) · 2026-12-16 01:47 S1,S2 23초 다시 잼 1(VM 밖 파일 변경: tools/Harness/verify/judge.py, tools/Docs/_once/ssp0020_style_fix_20) · 2026-12-16 01:50 S1,S2,S4 175초 다시 잼 2(VM 밖 파일 변경: tools/Harness/plan_state.json, tools/Harness/verify/plain_detail.py,) · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261215024507_INC|1797353019061",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T02:03:23+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T02:06:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 게이트 도중 다른 세션(e8d5ed74)이 VM 밖 파일 5개(tools/Docs/_once/ssp0020_style_fix_20261216.py, tools/Harness/verify/judge.py, plain_detail.py, plan_state.json, tools/Docs/doc_style.py)를 고쳐 orch-selfcheck.js:1136 이 시험 결과를 무효로 표시했고, 시험 파일 전체를 2번 다시 실행했음(163초, 23초, 175초, 대기 56.3초). 지문은 orch-selfcheck.js:927 EXT_DI · 감지기 판정 맞음(detectorVerdict real) · 개선안 등록 20261216020630_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T02-03-28_inc20261216020058R12ALL_claude_orch.log",
+      "sec": 176,
+      "turns": 19,
+      "costUsd": 1.0958584000000002,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "게이트 도중 다른 세션(e8d5ed74)이 VM 밖 파일 5개(tools/Docs/_once/ssp0020_style_fix_20261216.py, tools/Harness/verify/judge.py, plain_detail.py, plan_state.json, tools/Docs/doc_style.py)를 고쳐 orch-selfcheck.js:1136 이 시험 결과를 무효로 표시했고, 시험 파일 전체를 2번 다시 실행했음(163초, 23초, 175초, 대기 56.3초). 지문은 orch-selfcheck.js:927 EXT_DIRS 폴더 전체로 만들고, 다시 잴 때 바뀐 파일을 읽는 시험만 고르지 않음. judge.py 는 checker_defect_scan.py:556 import 를 거쳐 t_checkerscan.js 가 읽으므로 다시 재는 것 자체는 맞음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 7517, 7521, 7522, 7526, 7535 줄 selfcheck 회차 대조",
+        "result": "첫 시작 1797353019061 ~ 마지막 끝 1797353442805 = 423.7초. 01:57:13 회차는 간격 214.7초라 별도 게이트"
+      },
+      {
+        "grade": "A",
+        "what": "orch-selfcheck.js 925~966줄(extFp), 205~264줄(s2Recheck, rerunTests) 읽음. VM 밖 파일을 읽는 시험 Grep",
+        "result": "judge.py 는 checker_defect_scan.py:556, row_run.py:409 가 import 함. t_checkerscan.js 가 checker_defect_scan 을 실행함. 시험별 VM 밖 읽기 표는 저장소에 없음"
+      },
+      {
+        "grade": "A",
+        "what": "U49 사건 2026-12-13 이후 11건 대조, open_proposals.md 확인",
+        "result": "VM 밖 파일 변경으로 다시 잰 사건 3건(20261214_171732, 20261216_020057, 이번). 20261216020317_INC(plan_state.json), 20261216020319_INC(_once) 대기 중이라 제외"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단 단계라 파일을 고치지 않았음. 근거는 events.jsonl 줄과 소스 줄 읽기(2026-12-16 02:0x)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "게이트 시험이 VM 밖 파일 변경으로 무효가 되면 그 파일을 읽는 시험만 다시 실행(시험별 VM 밖 읽기 표)",
+      "level": "L3",
+      "levelWhy": "U49 같은 감지기가 VM 밖 파일 변경 때문에 다시 잰 게이트로 3번 걸림(20261214_171732 402초, 20261216_020057 514초, 20261216_020058 424초). 앞 조치는 파일이나 영역 하나를 지문에서 빼는 방식이었음(948줄 패키지 README, 20261216020317_INC plan_state.json, 20261216020319_INC _once). 공통 원인은 다시 잴 때 시험 전체를 돌리는 구조(orch-selfcheck.js:1136)임",
+      "evidence": "events.jsonl 7521 163초, 7522 23초(대기 35.8초), 7526 175초(대기 20.5초). orch-selfcheck.js:927 EXT_DIRS, :934~958 extFp, :1136 VM 밖 지문이 다르면 S2 무효, :255 rerunTests(run_all.js --only) 있음. checker_defect_scan.py:556 import judge, t_checkerscan.js 가 이 스크립트를 실행함",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "변경 전: VM 밖 파일이 하나라도 바뀌면 시험 전체를 다시 실행(1회 150~240초). 변경 후: run_all.js --trace 가 시험마다 읽은 VM 밖 파일(node fs 읽기, 실행한 python 의 open, import)을 .vibe/orch/selfcheck/s2_ext_deps.json 에 남김. 시험 파일 지문이 바뀌면 다음 전체 실행 때 표를 다시 만듦. S2 가 VM 밖 변경으로만 무효가 되면 extDiff 로 바뀐 파일을 구하고, 표에서 그 파일을 읽는 시험만 rerunTests 로 다시 실행함. 읽는 시험이 없으면 앞 결과를 그대로 씀. 표가 없거나 낡았거나, 표에 없는 파일이 바뀌었거나, 폴더 목록을 읽는 시험의 폴더 안에서 파일이 생기거나 지워지면 종전처럼 전체를 다시 실행함. VM 파일(fp) 변경은 지금처럼 전체를 다시 실행함",
+      "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_orch_selfcheck. 시험 표본 1: 바뀐 파일 tools/Harness/verify/judge.py → 다시 실행 목록에 t_checkerscan.js 포함, 전체 실행 아님. 표본 2: tools/Docs/_once/x.py(읽는 시험 없음) → 다시 실행 0. 표본 3: 표 없음 → 전체 실행. 지금 값은 events.jsonl 7522, 7526 기준 다시 잼 2회 합계 198초. 이 안만으로 달라지는 값은 반영 전 미측정(표 생성 소요와 다시 실행 대상 시험 수는 반영 뒤 측정)",
+      "rollback": "orch-selfcheck.js, run_all.js 를 반영 전 백업으로 되돌리고 .vibe/orch/selfcheck/s2_ext_deps.json 을 지움. 표가 없으면 종전처럼 전체를 다시 실행함",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:extFp",
+          "tools/VibeManager/orch-selfcheck.js:rerunTests"
+        ],
+        "events": [
+          {
+            "type": "selfcheck",
+            "where": {
+              "staleWhy": "VM 밖 파일 변경",
+              "restaleNo": 2
+            }
+          }
+        ]
+      }
+    },
+    "followups": [],
+    "summary": "plan_state.json 제외(20261216020317_INC)와 tools/Docs/_once 점검(20261216020319_INC)은 이미 대기 중이라 이번 안에서 뺐음. 이번 안은 두 안과 원인이 일부만 같아 dupOf 를 쓰지 않음"
+  },
+  "proposal": "20261216020630_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216020630_INC",
+    "at": "2026-12-16T02:06:30+09:00"
+  },
+  "progressAt": "2026-12-16T02:06:30+09:00"
+}

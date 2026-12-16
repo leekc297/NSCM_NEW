@@ -112,8 +112,9 @@ function splitMixed(part) {
 }
 
 /** 반영 지시문에 넣는 줄. 항목이 없으면 빈 배열 */
-function promptLines(list) {
+function promptLines(list, opt) {
   if (!list || !list.length) return [];
+  const fixOn = !!(opt && opt.expectFix) && list.some(x => x.when === 'apply');
   const ko = { apply: '반영할 때 실행', later: '반영 뒤 확인(지금 실행하지 않음)', gate: 'VMO 게이트가 판정(지금 실행하지 않음)', result: '반영할 때 실행' };
   return [
     '[검증 항목] verify 를 항목으로 나눈 것이다. 합격 판정은 "반영할 때 실행" 항목만 쓴다. 나머지는 실행하지 않고 판정에서 뺀다.',
@@ -121,6 +122,10 @@ function promptLines(list) {
     '결과 JSON 의 verify_items 에 "반영할 때 실행" 항목마다 { "n": 번호, "result": "pass|fail|blocked", "note": "실행한 명령과 출력 요약" } 를 적는다.',
     'pass = 실행했고 기대와 맞음. fail = 실행했고 기대와 다름. blocked = 지금 실행할 수 없음(CheckList 실행, 창 다시 로드, 시간 경과, 사용자 실행, 권한 차단이 필요). blocked 는 note 에 사유를 적는다. 실행할 수 있는 항목을 blocked 로 내지 않는다.',
     'verified 는 "반영할 때 실행" 항목에 fail 이 없으면 true 로 낸다. 반영 뒤 확인 항목과 blocked 항목 때문에 false 로 내지 않는다.',
+    ...(fixOn ? [
+      '[기대값 확인] 대상 파일을 고치기 전에 "반영할 때 실행" 항목마다 기대값이 before_after 의 변경만으로 나오는지 확인한다. 나올 수 없으면 대상 파일을 고치기 전에 응답 글 한 줄로 [기대값 확인] {"n":번호,"was":"적힌 기대값","now":"바로잡은 기대값","pre":"반영 전 측정값","quote":"before_after 원문","why":"파일:줄 또는 명령 출력"} 을 적는다.',
+      '편집 뒤에 잰 값에 맞춰 기대값을 바꾸지 않는다. 대상 파일은 Edit, Write 로 고친다. 바로잡은 항목은 verify_items 에 "expect": "now 원문" 을 함께 적고, 바로잡은 기대값과 기존 기대의 차이는 followups 에 1건으로 적는다.',
+    ] : []),
     ...(list.some(x => x.when === 'result') ? ['"작업이 찾은 결과" 항목도 실행하고 verify_items 에 적는다. 기대와 다르면 fail 로 내고 note 에 찾은 결함과 파일:줄을 적는다. 이 fail 은 반영 실패가 아니므로 산출물을 지우거나 되돌리지 않는다. 산출물을 만들었으면 applied 를 true 로 낸다. 찾은 결함은 고치지 않고 followups 에 "finding": 항목 번호를 넣어 적는다(targets = 고칠 파일).'] : []),
   ];
 }
@@ -140,9 +145,15 @@ function judge(list, out, opt) {
     return Object.assign(base, { legacy: true, verified: o.verified === true, why: '항목 결과 없음, verified 값으로 판정' });
   }
   const by = new Map(); for (const r of res) { const n = Number(r && r.n); if (n) by.set(n, r); }
-  const missing = [];
+  const missing = []; const fixes = gated && opt && opt.fixes instanceof Map ? opt.fixes : new Map(); base.expectFixed = [];
   for (const x of apply) {
-    const r = by.get(x.n); const v = r ? String(r.result || '').toLowerCase() : '';
+    const r = by.get(x.n); let v = r ? String(r.result || '').toLowerCase() : '';
+    // 개선안 20261213000000_SELF: 바로잡은 기대값(expect)은 인정된 항목이고 expect 가 now 와 같을 때만 통과. 인정 안 된 바로잡음으로 낸 pass 는 fail
+    if (v === 'pass' && r && r.expect != null && String(r.expect).trim()) {
+      const f = fixes.get(x.n);
+      if (f && one(r.expect) === one(f.now)) base.expectFixed.push({ n: x.n, was: f.was, now: f.now, pre: f.pre, why: f.why });
+      else { v = 'fail'; r.note = `${f ? '바로잡은 기대값과 결과 expect 가 다름' : '기대값 바로잡음 인정 안 됨'}. ${one(r.note)}`; }
+    }
     if (v === 'pass') base.pass++;
     else if (v === 'fail') base.fails.push({ n: x.n, text: x.text, note: one(r.note).slice(0, 300) });
     else if (v === 'blocked') { base.blocked.push({ n: x.n, text: x.text, note: one(r.note).slice(0, 300) }); base.post.push({ n: x.n, text: x.text, why: one(r.note).slice(0, 200) || '반영할 때 실행하지 못함' }); }
@@ -161,10 +172,60 @@ function judge(list, out, opt) {
   return Object.assign(base, { verified: true, why: '' });
 }
 
+// 개선안 20261213000000_SELF: 반영 세션이 편집 전에 적은 [기대값 확인] 글을 조건을 확인해 인정한다
+const FIX_TAG = '[기대값 확인]';
+const WRITE_CMD = /(?:^|[^>])>>?\s*\S|\bsed\s+-i|Set-Content|Out-File|Add-Content|\bcp\s|\bmv\s|Copy-Item|Move-Item|writeFile|write_text|\.write\(|\btee\b|\brm\s|Remove-Item|unlink/;
+/** 글에서 [기대값 확인] JSON 을 뽑는다. 반환 [{ at, o }] */
+function fixClaims(texts) {
+  const out = [];
+  for (const t of texts || []) {
+    const s = String(t && t.text || ''); let i = s.indexOf(FIX_TAG);
+    while (i >= 0) {
+      const b = s.indexOf('{', i); let o = null;
+      if (b >= 0) { let d = 0, q = false, e = -1; for (let k = b; k < s.length; k++) { const c = s[k]; if (q) { if (c === '\\') k++; else if (c === '"') q = false; continue; } if (c === '"') q = true; else if (c === '{') d++; else if (c === '}') { d--; if (!d) { e = k; break; } } } if (e > b) { try { o = JSON.parse(s.slice(b, e + 1)); } catch { o = null; } } }
+      if (o && typeof o === 'object') out.push({ at: Number(t.at) || 0, o });
+      i = s.indexOf(FIX_TAG, i + FIX_TAG.length);
+    }
+  }
+  return out;
+}
+/** 인정된 바로잡음. pr = 개선안, info = orch-undo readOps 결과, list = items() 결과, opt.changed = 반영 중 바뀐 대상 파일(저장소 기준 경로), opt.enabled false = 끔.
+ *  반환 { fixes: Map(n → { n, was, now, pre, quote, why, at }), rejected: [{ n, why }] } */
+function expectFixes(pr, info, list, opt) {
+  const res = { fixes: new Map(), rejected: [] };
+  if (opt && opt.enabled === false) return res;
+  if (!info || !info.ok || !Array.isArray(info.texts)) return res;
+  const claims = fixClaims(info.texts); if (!claims.length) return res;
+  const low = s => tpath(s).toLowerCase();
+  const tg = ((pr && pr.targets) || []).map(low).filter(Boolean); const tgSet = new Set(tg);
+  const baseOf = f => f.split('/').pop();
+  const writes = [];
+  for (const op of info.ops || []) if (tgSet.has(low(op.file)) && Number(op.at)) writes.push({ file: low(op.file), at: Number(op.at) });
+  for (const sh of info.shellAt || []) { const c = String(sh.cmd || ''); if (!WRITE_CMD.test(c)) continue; for (const f of tg) { const b = baseOf(f); if (b.length >= 3 && c.includes(b)) writes.push({ file: f, at: Number(sh.at) || 0 }); } }
+  const firstWrite = writes.length ? Math.min(...writes.map(w => w.at)) : Infinity;
+  const changed = ((opt && opt.changed) || []).map(low).filter(f => tgSet.has(f));
+  const unseen = changed.filter(f => !writes.some(w => w.file === f));
+  const ba = one(pr && pr.before_after);
+  const apply = new Map((list || []).filter(x => x.when === 'apply').map(x => [x.n, x]));
+  for (const { at, o } of claims) {
+    const n = Number(o.n); const was = one(o.was), now = one(o.now), pre = one(o.pre), quote = one(o.quote), why = one(o.why);
+    const no = w => res.rejected.push({ n, why: w });
+    if (!apply.has(n)) { no('반영할 때 실행 항목 아님'); continue; }
+    if (unseen.length) { no(`대상이 바뀌었는데 실행 기록에서 쓴 줄을 찾지 못함: ${unseen.slice(0, 3).join(', ')}`); continue; }
+    if (!(at < firstWrite)) { no('대상 파일 편집 뒤에 적음'); continue; }
+    if (quote.length < 10 || !ba.includes(quote)) { no('quote 가 before_after 에 없음'); continue; }
+    if (!was || !one(apply.get(n).text).includes(was)) { no('was 가 항목 글에 없음'); continue; }
+    if (!now || now === was || !pre || !why) { no('now, pre, why 가 비었거나 now 가 was 와 같음'); continue; }
+    if (!res.fixes.has(n)) res.fixes.set(n, { n, was, now, pre, quote, why, at });
+  }
+  return res;
+}
+
 /** 이력 한 줄에 넣는 요약 */
 function summary(j) {
   if (!j) return '';
   const a = []; if (j.pass) a.push(`실행 통과 ${j.pass}건`); if (j.fails && j.fails.length) a.push(`실패 ${j.fails.length}건`); if (j.blocked && j.blocked.length) a.push(`실행 못 함 ${j.blocked.length}건`); if (j.later && j.later.length) a.push(`반영 뒤 확인 ${j.later.length}건`); if (j.gate && j.gate.length) a.push(`게이트 판정 ${j.gate.length}건`);
+  if (j.expectFixed && j.expectFixed.length) a.push(`기대값 바로잡음 ${j.expectFixed.length}건`);
   if (j.results) a.push(`작업 결과 통과 ${j.results}건`); if (j.findings && j.findings.length) a.push(`찾은 결함 ${j.findings.length}건`);
   return a.join(', ');
 }
@@ -179,4 +240,4 @@ function findingFollowups(findings, out, pr) {
   });
 }
 
-module.exports = { splitText, classify, items, promptLines, judge, summary, isWork, findingFollowups, LATER };
+module.exports = { splitText, classify, items, promptLines, judge, summary, isWork, findingFollowups, expectFixes, fixClaims, LATER };

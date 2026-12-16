@@ -1,0 +1,1694 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+Div40,AQ2,기호,"뉴 권한 있음 → 접근, 실",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 7, PASS 65, ERROR 6, FAIL 1
+[FAIL J4] 기대 메뉴 권한 있음 → 접근, 실제 authorized=false notFound=false, AS-IS SCM_ADM_USER_GR_MNU_MPG_M
+[PASS A10] 화면 진입 직후(조회 전) 그리드 0행, 진입 시 호출 division/SEARCH(7행), ssoUser/SEARCH(8613행), calendar/SEARCH(20행), 기대 빈 그리드·조회 없음 (AS-IS 로드 중 조회 호출 없음)
+[PASS H4] 페이지 가로 스크롤 없음, 컬럼 폭은 TO-BE 디자인 룰(H9 에서 메타 대조): TO-BE 기준 준수(사용자 2026-10-26)
+[PASS H4] 조회 13행, 페이지·그리드 바깥 스크롤 없음",문장
+Div40,W54,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+Div40,AQ54,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div40,AQ54,용어,드 미등록 폴백 [PASS,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div40,AQ54,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div40,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+Div40,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+Div40,AQ89,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div40,AQ100,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div40,AQ100,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div40,AQ101,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div40,AQ101,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div40,AQ106,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div40,AQ109,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 2, NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] AS-IS ORDER BY [] ↔ TO-BE  []: TO-BE 프로시저 배선(PROC_M) 없음, 대응 프로시저 확인 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR A6] [ORDER] [차등 검증 #26] main/SHIP_CONFIRM_CHG_BATCH_NEW_C AS-IS PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C, 판정 SKIP, kind=SAVE",문장
+Div40,AQ110,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div40,AQ112,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] [ORDER] [차등 검증 #2] main/USER_CHECK AS-IS SSP0002_GET_USER_INFO_LIST ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST, 판정 SKIP, 인자 미해결(UNRESOLVED): Search, param map 목록 에 값/대응 지정, 키(), AS-IS 행 ↔ TO-BE 행, 공통, 단독 
+[ERROR A6] PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+Div40,AQ113,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #23] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #24] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-",문장
+Div40,AQ128,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div40,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div40,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div40,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div40,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ159,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ173,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div40,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div40,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div40,AQ179,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+Div40,AQ185,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 4, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ217,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+Div40,AQ219,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ225,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div40,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ289,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+Div40,AQ289,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+Div40,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+Div40,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+Div40,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+Div40,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+Div40,AQ302,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 21
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1377 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C2] 원천/대상 해석 불가: 조건 'if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false) ▸ if (e.Column == siDetail.Get' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.",문장
+Div40,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div40,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div40,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div40,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div40,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+Div40,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+Div40,AQ326,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ333,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] 기존행 r0 INCOTERMS 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div40,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div40,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div40,AQ336,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+Div40,AQ339,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 5, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ355,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+Div40,AQ356,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ359,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [조건 평가 불가] 기존행 UPDATED_DATE: AS-IS 조건부 잠금 규칙을 행 값으로 평가하지 못함, r0: 규칙 EditButton:2863 조건 평가 불가: COL(ERP_STATUS) 없음 (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true)",문장
+Div81,AQ2,기호,"뉴 권한 있음 → 접근, 실",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 7, PASS 65, ERROR 6, FAIL 1
+[FAIL J4] 기대 메뉴 권한 있음 → 접근, 실제 authorized=false notFound=false, AS-IS SCM_ADM_USER_GR_MNU_MPG_M
+[PASS A10] 화면 진입 직후(조회 전) 그리드 0행, 진입 시 호출 division/SEARCH(7행), ssoUser/SEARCH(8613행), calendar/SEARCH(20행), 기대 빈 그리드·조회 없음 (AS-IS 로드 중 조회 호출 없음)
+[PASS H4] 페이지 가로 스크롤 없음, 컬럼 폭은 TO-BE 디자인 룰(H9 에서 메타 대조): TO-BE 기준 준수(사용자 2026-10-26)
+[PASS H4] 조회 13행, 페이지·그리드 바깥 스크롤 없음",문장
+Div81,W54,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+Div81,AQ54,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div81,AQ54,용어,드 미등록 폴백 [PASS,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div81,AQ54,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div81,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+Div81,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+Div81,AQ89,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div81,AQ100,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div81,AQ100,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div81,AQ101,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div81,AQ101,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div81,AQ106,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div81,AQ109,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 2, NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] AS-IS ORDER BY [] ↔ TO-BE  []: TO-BE 프로시저 배선(PROC_M) 없음, 대응 프로시저 확인 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR A6] [ORDER] [차등 검증 #26] main/SHIP_CONFIRM_CHG_BATCH_NEW_C AS-IS PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C, 판정 SKIP, kind=SAVE",문장
+Div81,AQ110,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div81,AQ112,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] [ORDER] [차등 검증 #2] main/USER_CHECK AS-IS SSP0002_GET_USER_INFO_LIST ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST, 판정 SKIP, 인자 미해결(UNRESOLVED): Search, param map 목록 에 값/대응 지정, 키(), AS-IS 행 ↔ TO-BE 행, 공통, 단독 
+[ERROR A6] PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+Div81,AQ113,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #23] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #24] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-",문장
+Div81,AQ128,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div81,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div81,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div81,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div81,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ159,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ173,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div81,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div81,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div81,AQ179,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+Div81,AQ185,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 4, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ217,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+Div81,AQ219,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ225,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div81,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ289,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+Div81,AQ289,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+Div81,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+Div81,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+Div81,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+Div81,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+Div81,AQ302,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 21
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1377 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C2] 원천/대상 해석 불가: 조건 'if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false) ▸ if (e.Column == siDetail.Get' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.",문장
+Div81,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div81,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div81,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div81,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div81,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+Div81,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+Div81,AQ326,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ333,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] 기존행 r0 INCOTERMS 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div81,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div81,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div81,AQ336,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+Div81,AQ339,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 5, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ355,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+Div81,AQ356,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ359,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [조건 평가 불가] 기존행 UPDATED_DATE: AS-IS 조건부 잠금 규칙을 행 값으로 평가하지 못함, r0: 규칙 EditButton:2863 조건 평가 불가: COL(ERP_STATUS) 없음 (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true)",문장
+Div82,AQ2,기호,"뉴 권한 있음 → 접근, 실",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 7, PASS 65, ERROR 6, FAIL 1
+[FAIL J4] 기대 메뉴 권한 있음 → 접근, 실제 authorized=false notFound=false, AS-IS SCM_ADM_USER_GR_MNU_MPG_M
+[PASS A10] 화면 진입 직후(조회 전) 그리드 0행, 진입 시 호출 division/SEARCH(7행), ssoUser/SEARCH(8613행), calendar/SEARCH(20행), 기대 빈 그리드·조회 없음 (AS-IS 로드 중 조회 호출 없음)
+[PASS H4] 페이지 가로 스크롤 없음, 컬럼 폭은 TO-BE 디자인 룰(H9 에서 메타 대조): TO-BE 기준 준수(사용자 2026-10-26)
+[PASS H4] 조회 13행, 페이지·그리드 바깥 스크롤 없음",문장
+Div82,W54,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+Div82,AQ54,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div82,AQ54,용어,드 미등록 폴백 [PASS,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div82,AQ54,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+Div82,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+Div82,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+Div82,AQ89,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div82,AQ100,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div82,AQ100,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div82,AQ101,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div82,AQ101,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+Div82,AQ106,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div82,AQ109,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 2, NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] AS-IS ORDER BY [] ↔ TO-BE  []: TO-BE 프로시저 배선(PROC_M) 없음, 대응 프로시저 확인 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR A6] [ORDER] [차등 검증 #26] main/SHIP_CONFIRM_CHG_BATCH_NEW_C AS-IS PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C, 판정 SKIP, kind=SAVE",문장
+Div82,AQ110,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div82,AQ112,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] [ORDER] [차등 검증 #2] main/USER_CHECK AS-IS SSP0002_GET_USER_INFO_LIST ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST, 판정 SKIP, 인자 미해결(UNRESOLVED): Search, param map 목록 에 값/대응 지정, 키(), AS-IS 행 ↔ TO-BE 행, 공통, 단독 
+[ERROR A6] PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+Div82,AQ113,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #23] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #24] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-",문장
+Div82,AQ128,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div82,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div82,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div82,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div82,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ159,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ173,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div82,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div82,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div82,AQ179,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+Div82,AQ185,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 4, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ217,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+Div82,AQ219,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ225,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+Div82,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ289,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+Div82,AQ289,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+Div82,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+Div82,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+Div82,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+Div82,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+Div82,AQ302,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 21
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1377 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C2] 원천/대상 해석 불가: 조건 'if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false) ▸ if (e.Column == siDetail.Get' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.",문장
+Div82,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+Div82,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div82,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div82,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div82,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+Div82,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+Div82,AQ326,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ333,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] 기존행 r0 INCOTERMS 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+Div82,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div82,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+Div82,AQ336,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+Div82,AQ339,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 5, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ355,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+Div82,AQ356,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ359,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [조건 평가 불가] 기존행 UPDATED_DATE: AS-IS 조건부 잠금 규칙을 행 값으로 평가하지 못함, r0: 규칙 EditButton:2863 조건 평가 불가: COL(ERP_STATUS) 없음 (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true)",문장
+DivEE,AQ2,기호,"뉴 권한 있음 → 접근, 실",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 7, PASS 65, ERROR 6, FAIL 1
+[FAIL J4] 기대 메뉴 권한 있음 → 접근, 실제 authorized=false notFound=false, AS-IS SCM_ADM_USER_GR_MNU_MPG_M
+[PASS A10] 화면 진입 직후(조회 전) 그리드 0행, 진입 시 호출 division/SEARCH(7행), ssoUser/SEARCH(8613행), calendar/SEARCH(20행), 기대 빈 그리드·조회 없음 (AS-IS 로드 중 조회 호출 없음)
+[PASS H4] 페이지 가로 스크롤 없음, 컬럼 폭은 TO-BE 디자인 룰(H9 에서 메타 대조): TO-BE 기준 준수(사용자 2026-10-26)
+[PASS H4] 조회 13행, 페이지·그리드 바깥 스크롤 없음",문장
+DivEE,W54,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+DivEE,AQ54,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+DivEE,AQ54,용어,드 미등록 폴백 [PASS,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+DivEE,AQ54,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, ERROR 3, NA 26, PASS 6
+[FAIL I1] t() 코드 31개 중 미등록 1: MSG00251(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-plan/shipment-plan.constants.ts:212)
+[FAIL I2] ['KO', 'EN', 'CN'] 조회 버튼이 기본값 'Search': 라벨 코드 미등록 폴백
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 26건 일치, 사전에 없는 문구 4건",문장
+DivEE,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+DivEE,AQ88,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStock' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수",문장
+DivEE,AQ89,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'mesStockDetail' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] PKG_SSP0060.P_SSP0060_GET_MES_STOCK_DETAIL: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝업·셀 이벤트 SP), 해당 시나리오에서 실측 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+DivEE,AQ100,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+DivEE,AQ100,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+DivEE,AQ101,기호,E_ID] — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+DivEE,AQ101,기호,E_ID] — [ERRO,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, 판정필요 1, ERROR 1
+[판정필요 A6] [SORT 기준 차이 → 판정필요] 문자 키 7/7건 AS-IS 콜레이션과 다를 수 있음: COMPANY_ID(대소문자 무시·NULL 먼저 없음), DIVISION_ID(대소문자 무시·NULL 먼저 없음), FROM_SITE(대소문자 무시·NULL 먼저 없음), PLANT_ID(대소문자 무시·NULL 먼저 없음), ITEM_ID(대소문자 무시·NULL 먼저 없음), STOCK_TYPE(대소문
+[PASS A6] AS-IS ORDER BY [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_STOCK_LOCATION_DETAIL [COMPANY_ID,DIVISION_ID,FROM_SITE,PLANT_ID,ITEM_ID,STOCK_TYPE,STORAGE_ID] —
+[PASS A6] AS-I",문장
+DivEE,AQ106,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+DivEE,AQ109,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 2, NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] AS-IS ORDER BY [] ↔ TO-BE  []: TO-BE 프로시저 배선(PROC_M) 없음, 대응 프로시저 확인 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR A6] [ORDER] [차등 검증 #26] main/SHIP_CONFIRM_CHG_BATCH_NEW_C AS-IS PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C, 판정 SKIP, kind=SAVE",문장
+DivEE,AQ110,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+DivEE,AQ112,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 2
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[ERROR A6] [ORDER] [차등 검증 #2] main/USER_CHECK AS-IS SSP0002_GET_USER_INFO_LIST ↔ TO-BE PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST, 판정 SKIP, 인자 미해결(UNRESOLVED): Search, param map 목록 에 값/대응 지정, 키(), AS-IS 행 ↔ TO-BE 행, 공통, 단독 
+[ERROR A6] PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+DivEE,AQ113,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #23] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0060.P_SSP0060_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #24] main/GET_SHIPMENT_STATUS AS-IS SSP0060_GET_SHIPMENT_STATUS ↔ TO-",문장
+DivEE,AQ128,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0060.P_PR_SSP_ANL_SHIP_CONFIRM_CHG_BATCH_NEW_C [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+DivEE,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+DivEE,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+DivEE,AQ133,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 24, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+DivEE,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ151,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 2, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] LAST_UPDATE_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ159,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ173,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+DivEE,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+DivEE,AQ175,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 14, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+DivEE,AQ179,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+DivEE,AQ185,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 4, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ217,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+DivEE,AQ219,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ225,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함(시트·선택 행 조",문장
+DivEE,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ287,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ287,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+DivEE,AQ288,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+DivEE,AQ289,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+DivEE,AQ289,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 13
+[ERROR C3] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetN",문장
+DivEE,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ290,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ290,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 53
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ293,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ293,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ294,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ294,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 56
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ297,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ297,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 48
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+DivEE,AQ298,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 9
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 컬럼 분기 해석 불가: 조건 'if (siDetail.IsLock(siDetail.SheetName) == false) ▸ if (siDetail.ActiveSheet.SheetName == SpdSheet.s' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(",문장
+DivEE,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ299,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ299,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 58
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+DivEE,AQ301,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 18
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false && siDetail.ActiveSheet.SheetName == SpdSheet.shtHoldSt…)) 를 검사기가 맞추지 못함, 신규행 검사 
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기",문장
+DivEE,AQ302,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 21
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1377 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR C2] 원천/대상 해석 불가: 조건 'if (siDetail != null && siDetail.IsLock(siDetail.SheetName) == false) ▸ if (e.Column == siDetail.Get' → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 FROM_SITE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] [측정 경로 없음] 조회 후 Insert 했으나 신규행 없음, AS-IS Insert 전제(InsertRow:2541, if (siDetail != null && siDetail.IsLock(siDetail.",문장
+DivEE,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ303,수식어,앞 40행 모두): 연쇄,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ303,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 43
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.spec(@trace) W5(값 대입 문장 원천))가 이 대상을 실행하지 못함, 검증 엔진
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C3] 원천 TRANSPORT_MODE 기존행 편집 불가(신규행·기존행·앞 40행 모두): 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [미검증] 검사기(_verify.spec(@verify), _trace.",문장
+DivEE,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+DivEE,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+DivEE,AQ310,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 25, PASS 3
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] DIVISION_ID 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[ERROR D1] 기존행 r0 DIVISION_ID 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+DivEE,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+DivEE,AQ321,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 2
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 LAST_UPDATE_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+DivEE,AQ326,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 5, PASS 1
+[PASS E5] SHIPMENT_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: SHIPMENT_STATUS(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_STATUS 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ333,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 8, PASS 2
+[PASS E5] INCOTERMS 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] INCOTERMS: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=0 dataMap=N
+[ERROR C2] [측정 경로 없음] 신규행 없음, 기존행 원천 TO_SITE 편집 불가 (AS-IS SSP0060_ShipmentPlan.cs:1376 SSP0060_ShipmentPlan.SpdDetail_)
+[ERROR D1] 기존행 r0 INCOTERMS 편집=false: 기대: AS-IS 편집 기대 없음(AS-IS 컬럼 아님 또는 facts_lockrules 미실행), TO-BE 신설 컬럼이면 확정 규칙으로 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+DivEE,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+DivEE,AQ334,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 15, PASS 2
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS E5] FCST_TYPE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: FCST_TYPE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+DivEE,AQ336,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 3, PASS 1
+[PASS E2] SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5
+[NA B4] 실측: SHIPMENT_DATE 은 콤보 검사 대상 아님, AS-IS 셀 유형 DATE(셀 입력 규칙), 콤보 원천표 에 콤보 원천 없음",문장
+DivEE,AQ339,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10, NA 5, PASS 1
+[PASS E5] CHANGE_REASON_CODE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA E5] Division 기본 순회: CHANGE_REASON_CODE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] CHANGE_REASON_CODE 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ355,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5, ERROR 2, PASS 1
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETD 현재 그리드에 없음, 표시 여부는 A5
+[NA E1] NEW_ETD: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 입력 검증 대상 아님",문장
+DivEE,AQ356,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, ERROR 2, PASS 1
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5
+[NA D5] ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+DivEE,AQ359,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 1
+[PASS E2] UPDATED_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: UPDATED_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D5] UPDATED_DATE 현재 그리드에 없음, 표시 여부는 A5
+[ERROR D1] [조건 평가 불가] 기존행 UPDATED_DATE: AS-IS 조건부 잠금 규칙을 행 값으로 평가하지 못함, r0: 규칙 EditButton:2863 조건 평가 불가: COL(ERP_STATUS) 없음 (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true)",문장
+공통,AQ20,기호,"=Y, 표 —  [ERR",줄표 삭제 — 문장을 나누거나 쉼표로,"판정필요 1, ERROR 2
+[판정필요 A5] 행 집계: GAP I14 '정정: BaseForm.FpSpread_CellClick(BaseForm.cs L2303~' 의 A5 54요소: PASS:50, ERROR:3, FAIL:1, FAIL 요소: TO_SITE / To Site, E2E smoke columns / 실측[T-3b6b3ca6]: TO_SITE: AS-IS(Div 82) '숨김' ↔ TO-BE 표시=Y, 표 — 
+[ERROR H5] 행 집계: GAP I14 '정정: BaseForm.FpSpread_CellClick(BaseForm.cs L2303~' 의 H5 55요소: NA:22, ERROR:19, PASS:14
+[ERROR H2] 행 집계: GAP I14 '정정: BaseForm.FpSpread_CellClick(BaseForm.cs L2303~' 의 H2 76요소: ERROR:48, NA:28",문장
+공통,T22,용어,nfirm payload 키 ↔ P,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,AS-IS 대조: I21 Confirm payload 키 ↔ PROC_M COL_NM 정합 변경 없음 convert-sp PROC_M 등재 시 ,문장
+공통,AQ36,용어,"8, 병렬 call-proc 첫 응답",call-proc → 서버 호출(규칙 19),"판정필요 1
+[판정필요 H11] [시험 검사 CM-003: FAIL 승격 전(화면 2개 이상 사용자 확인 뒤 검사 확정 목록 status=confirmed)] T98, 병렬 call-proc 첫 응답 기준 허위 FAIL, 실측: D_20261009 r8 → 71343, 저장 응답 뒤에도 로딩 표시가 남음, 표본 69개·저장 구간 1510ms",문장
+공통,AQ177,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 규칙 H5 판정 3행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-c9616d3a] SSP0060 팝업 SCM0002_TitleSetForm_Popup BTN:btnMeasure TITLE: 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Measure', 근거 문서 SCPSSP-16·GAP-33 | [T-d549a7d8] MEASURE / Measure: ",문장
+공통,W179,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+공통,AQ181,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 규칙 H5 판정 4행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-c9616d3a] SSP0060 팝업 SCM0002_TitleSetForm_Popup BTN:btnMeasure TITLE: 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Measure', 근거 문서 SCPSSP-16·GAP-33 | [T-f18096ff] FCST_TYPE / FCST Ty",문장
+공통,AQ182,수식어,13행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA H8] 규칙 H8 대상 일치 13행이 모두 NA: [V-5a156188] Hold stock.LAST_UPDATE_DATE (Last Updated Date): LAST_UPDATE_DATE 현재 그리드에 없음 | [V-4ff8271b] Hold stock Detail.LAST_UPDATE_DATE (Last Updated Date): LAST_UPDATE_DATE 현재 그리드에 없음 | [V-7",문장
+공통,AQ186,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA H2] 규칙 H2 대상 일치 2행이 모두 NA: [V-825ddd25] Stock Location Detail.PLANT_ID (Plant): PLANT_ID 현재 그리드에 없음 | [V-e1460c3d] oWMS Detail.PLANT_ID (Plant ID): PLANT_ID 현재 그리드에 없음",문장
+공통,AQ189,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA H5] 규칙 H5 대상 일치 1행이 모두 NA: [T-8b1346a8] NEW_ROUTE_ID / Route: NEW_ROUTE_ID: 그리드 미표시, AS-IS Division 전부 숨김, TO-BE META VISIBLE='N' → 양쪽 숨김(표시 여부는 A5 PASS), 라벨 대상 아님",문장
+공통,AQ198,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 규칙 H5 판정 5행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-b349420e] SSP0060 팝업 SCM0002_ItembyDivisionPopup COND:Model TITLE: 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Material by Division', 근거 문서 SCPSSP-16·GAP-33 | [T-47c9be49] INCOTERMS",문장
+공통,W200,틀,것은 오류가 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,- SCP·SSP 화면의 컬럼(그리드·팝업 그리드) 명칭과 조회조건 명칭 'Valid' 는 'Active' 로 변경한다(일괄 적용). ① AS-IS 라벨 'Valid'(또는 'Valid*') 이 TO-BE 에서 'Active' 로 바뀐 것은 오류가 아니라 PASS 다. ② 실제 개발·보완 시 TO-BE 에 'Valid' 로 남아 있는 라벨(메타 SHEET_CO,문장
+공통,W202,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- 제목 등록 문구, '_' 폴백/코드 노출 0",문장
+공통,AQ202,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Measure', 근거 문서 SCPSSP-16·GAP-33",문장
+공통,W203,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- 제목 등록 문구, '_' 폴백/코드 노출 0",문장
+공통,AQ203,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'User Popup', 근거 문서 SCPSSP-16·GAP-33",문장
+공통,W204,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- 제목 등록 문구, '_' 폴백/코드 노출 0",문장
+공통,AQ204,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Material by Division', 근거 문서 SCPSSP-16·GAP-33",문장
+공통,W282,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+공통,W301,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+공통,W302,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+공통,AQ330,수식어,치 5행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 5행이 모두 NA: [V-d23df3d7] 조회조건 Period: 기준 순서 23번째 'Period', 화면 6번째, 순서 차이는 [V-d23df3d7] 1건으로 집계(같은 원인) | [V-6a282bdc] 조회조건 Period: 기준 순서 23번째 'Period', 화면 6번째, 순서 차이는 [V-d23df3d7] 1건으로 집계(같은 원인) | [V-d05f8",문장
+공통,AQ345,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1, NA 1
+[PASS G1] 규칙 G1 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0: [V-5a000ecd] 조회조건 From Site: [멀티선택 From Site] 'virtual plant(GM01)-Cell' 1개 선택 조회 → 13행, FROM_SITE_DESCRIPTION 값 전부 일치 (기본 ALL 13행), 조회 후 30초간 그리드 변화 없음, 조회 요청 1건(본문에
+[NA G4] 규칙 G4 대상 일치 1행이 모두 NA: [V-83a0d12b] 조회조건 From Site: 기준 순서 15번째 'From Site', 화면 3번째, 순서 차이는 [V-d23df3d7] 1건으로 집계(같은 원인)",문장
+공통,AQ357,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 3행이 모두 NA: [V-c2620ca9] 조회조건 Plan Date: 기준 순서 21번째 'Plan Date', 화면 5번째, 순서 차이는 [V-d23df3d7] 1건으로 집계(같은 원인) | [V-947e1f93] 조회조건 Request Type: 기준표 조건 'Request Type' 은 탭 'Shipment Result' 전용, 기본 탭 Form 라벨(Di",문장
+공통,W359,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+공통,W396,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+공통,W396,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+공통,W407,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+공통,W415,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,- 팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+공통,W425,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+공통,AQ425,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+공통,W434,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'EU0410N00B11,EU0407N00B13' → 두 값 모두 조회",문장
+공통,AQ434,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'EU0410N00B11,EU0407N00B13' → 두 값 모두 조회, 실제 2행, 'EU0410N00B11' true, 'EU0407N00B13' true, AS-IS 콤마 분해=true, 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",문장
+공통,AQ503,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-0ce8522c]: 진입점 동작 재현 시나리오 필요, 문장 종류 DATA_OP/ENTRY/EXPR/LOCAL/RETURN, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,W554,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+공통,W572,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+공통,W583,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W584,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W585,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W585,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W585,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W585,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W586,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W586,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W586,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W586,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W587,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W587,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W587,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W587,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W588,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W588,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W590,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W590,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W591,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,AQ670,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1
+[ERROR C6] 원천 SHIPMENT_DATE 기존행 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,W677,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+공통,AQ686,기호,재조회 없음 → 콤보,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C1] 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 1: [T-44343677] cboBucketType / Bucket / Bucket Type: 'Bucket' → 'Weekly' 변경, 콤보 재요청 0건, 하위 (없음), AS-IS 핸들러 cboBucketType_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보",문장
+공통,AQ696,기호,재조회 없음 → 콤보,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C1] 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 1: [T-44343677] cboBucketType / Bucket / Bucket Type: 'Bucket' → 'Weekly' 변경, 콤보 재요청 0건, 하위 (없음), AS-IS 핸들러 cboBucketType_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보",문장
+공통,W706,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+공통,AQ712,기호,초기화 없음 → 유지 [N,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 1, PASS 1
+[PASS C4] 조회 13행 → 'Sum' 변경('체크 전환') 후 13행(그리드별 13/0), 자동 재조회 0건: 기대 AS-IS 핸들러에 그리드 초기화 없음 → 유지
+[NA C1] 조회조건 'sum(week), sum' 은 TO-BE 조회조건 기준표(조회조건 기준표) 대상이 아님(COMMON_REVIEW, 공통 기능화 검토, 확정 전), TO-BE 룰 CR-071(기준표 정의 조건만) → 검사 대상 아님, 원 실측: 상위 조건 'Sum' 이 콤보가 아님(checkbox), 이 유형 변경 프로브 미구현 → 기계 판정 불가, 수동 검수 대상(작업 원",문장
+공통,AQ719,기호,재조회 없음 → 콤보 재요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C1] 'Bucket' → 'Weekly' 변경, 콤보 재요청 0건, 하위 (없음), AS-IS 핸들러 cboBucketType_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보 재요청 0건 정상), AS-IS 하위 대상 미식별: 재요청 여부만 판정 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ748,기호,나리오) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C3] 팝업 내부 그리드 컬럼 DIFF_QTY: 메인 그리드 대상 아님. 팝업을 연 상태에서 검사(M3 시나리오) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ749,기호,나리오) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C3] 팝업 내부 그리드 컬럼 NEW_SHIPMENT_CONFIRM_QTY: 메인 그리드 대상 아님. 팝업을 연 상태에서 검사(M3 시나리오) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ796,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-94995d21]: 진입점 동작 재현 시나리오 필요, 문장 종류 CALL_LOCAL/ENTRY, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ811,수식어,"48칸은 모두 잠김, 조",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1
+[ERROR D1] [미검증] AS-IS 편집 가능 컬럼이 전부 행 조건부(96개)이고 확인한 48칸은 모두 잠김, 조건에 맞는 행을 찾지 못함(시트 Shipment Plan Detail, 계정 minyonglee1)",문장
+공통,W901,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+공통,W905,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+공통,W920,수식어,오류' 로 명확히 보인다. 시,삭제,"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+공통,W920,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+공통,AQ943,기호,ect) 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1, NA 1
+[NA D3] QTY: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정
+[ERROR D1] QTY AS-IS 편집 기대(edit_expect) 없음 → 기계 판정 불가: 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ944,기호,ect) 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1, NA 1
+[NA D3] CONFIRM_DAY: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정
+[ERROR D1] CONFIRM_DAY AS-IS 편집 기대(edit_expect) 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ962,기호,ect) 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1, NA 1
+[NA D3] BACK_COLOR: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정
+[ERROR D1] BACK_COLOR AS-IS 편집 기대(edit_expect) 없음 → 기계 판정 불가: 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ963,기호,ect) 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1, NA 1, PASS 1
+[PASS D5] MEASURE_NAME: AS-IS TEXT(cell_rules) ↔ TO-BE dataType=1 dataMap=N
+[NA D3] MEASURE_NAME: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정
+[ERROR D1] MEASURE_NAME AS-IS 편집 기대(edit_expect) 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ964,기호,ect) 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1, NA 1
+[NA D3] MEASURE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정
+[ERROR D1] MEASURE AS-IS 편집 기대(edit_expect) 없음 → 기계 판정 불가: 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ981,기호,나리오) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 3
+[ERROR D5] CHANGE_REQ_NO 셀 위치 확인 불가 → 기계 판정 불가: 수동 검수 대상(작업 원장 W7)
+[ERROR D1] 팝업 내부 그리드 컬럼 NEW_SHIPMENT_CONFIRM_QTY: 메인 그리드 대상 아님. 팝업을 연 상태에서 검사(M3 시나리오) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR D3] 팝업 내부 컬럼 NEW_SHIPMENT_CONFIRM_QTY: M3 시나리오 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,F1003,용어,04 저장 payload 오염,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,I04 저장 payload 오염,문장
+공통,T1003,용어,04 저장 payload 오염 미검,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,AS-IS 대조: I04 저장 payload 오염 미검증 파생키를 non-enumerable 로 심어 JSON.stringify 에서 빠지도록 ,문장
+공통,AQ1003,용어,04 저장 payload 오염 '미,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"PASS 1
+[PASS E3] 행 집계: GAP I04 저장 payload 오염 '미검증' 의 E3 6요소: NA:4, PASS:2",문장
+공통,AQ1047,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] PROD_VALID_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1048,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] EXP_INSP_VALID_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1049,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] MES_UNHOLD_SCHD_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1050,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] QMS_UNHOLD_SCHD_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1053,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] CUTOFF_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1059,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] HOLDING_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1060,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] AVAILABLE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,AQ1061,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E5] STOCK_STATUS 신규행·기존행 모두 편집 불가: 입력 경로 없음",문장
+공통,AQ1071,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] LOT_ISSUE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+공통,W1092,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+공통,AQ1111,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA E3] 규칙 E3 대상 일치 3행이 모두 NA: [V-c670a4ae] DataUtil.checkRequiredOfSpread: Insert 비활성(수정 저장형), 대상 칸 해석 불가: DataUtil.checkRequiredOfSpread | [V-78252515] DataUtil.checkRequiredOfSpread: Insert 비활성(수정 저장형), 대상 칸 해석 불가: DataUti",문장
+공통,AQ1125,기호,나리오) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR E1] 팝업 내부 그리드 컬럼 NEW_SHIPMENT_CONFIRM_QTY: 메인 그리드 대상 아님. 팝업을 연 상태에서 검사(M3 시나리오) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,T1177,추상어,utton 가시성)  구현,추상어 → 대상과 값으로,AS-IS 대조: D00-1-052 lcbtnNew DetailBar NEW(fieldSet.newButton 가시성)  구현,문장
+공통,T1201,기호,동 재적용 —,줄표 삭제 — 문장을 나누거나 쉼표로,AS-IS 대조: D00-3-021 SmartColMerge 재적용 공용 병합 매니저 자동 공용 DataGrid 병합 매니저가 자동 재적용 — ,문장
+공통,T1251,용어,sp) 후 call-proc 실행값 확,call-proc → 서버 호출(규칙 19),"AS-IS 대조: I19 토/일 DAY_CODE 실값 변경 없음 PROC_M 등재(convert-sp) 후 call-proc 실행값 확인, S",문장
+공통,AQ1256,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-7c7101a3]: 진입점 동작 재현 시나리오 필요, 문장 종류 BRANCH/CALL_EXT/DATA_OP/ENTRY/EXPR/FLOW/GRID_SET/LOCAL/RETURN, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ1257,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-32ee4683]: 진입점 동작 재현 시나리오 필요, 문장 종류 BRANCH/CALL_EXT/DATA_OP/ENTRY/EXPR/FLOW/LOCAL, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ1259,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-dfbbe7d1]: 진입점 동작 재현 시나리오 필요, 문장 종류 BRANCH/ENTRY/EXPR/LOCAL/RETURN, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ1265,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-bdc3bda4]: 진입점 동작 재현 시나리오 필요, 문장 종류 ENTRY/LOCAL/RETURN, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ1268,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-09890551]: 진입점 동작 재현 시나리오 필요, 문장 종류 BRANCH/CALL_EXT/ENTRY/GRID_INIT, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,W1281,용어,시 요청(call-proc)·팝업·다,call-proc → 서버 호출(규칙 19),- 클릭 시 요청(call-proc)·팝업·다운로드·메시지 중 하나가 5초 안에 발생: 무반응 0,문장
+공통,W1317,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',- 동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+공통,W1333,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+공통,W1336,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+공통,V1351,수식어,정 17개 모두 권한 보유,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"Division 권한이 없는 계정(시험 데이터 준비: 테스트 계정 17개 모두 권한 보유), Sales Plan 진입 → Division 빈 값 상태로 Search",문장
+공통,W1362,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+자동검증 전용,D28,추상어,유: R1 가시성은 deta,추상어 → 대상과 값으로,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: layoutControlItem1~17 (라벨 컨테이너 15), 사유: R1 가시성은 detailFieldSet",문장
+자동검증 전용,D76,수식어,/BODY 모두 VALID,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: MSG00251 SSP 사용자 체크, 사유: R7a 이식(2026-10-08). PKG_SSP0002 는 PACKAGE/BODY 모두 VALID(ora.py 실측",문장
+자동검증 전용,F171,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F172,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F173,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F175,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F176,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F177,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F178,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F179,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F180,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F181,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F186,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F187,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F188,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F189,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F190,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F191,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F192,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,D193,수식어,구 불가. 특히 I04 파생,삭제,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: ERROR(미실행), 사유: 도구 불가. 특히 I04 파생키는 wijmo CollectionView 가 행 객체를 복제하지 않는다는 전제에 의존하므로 EE 행 드롭다운 ",문장
+자동검증 전용,F193,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,C194,용어,"04 저장 payload 오염, 미",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"I04 저장 payload 오염, 미검증",문장
+자동검증 전용,F194,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F195,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F196,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F197,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F198,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F199,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F200,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F201,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F202,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F203,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F204,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F206,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F207,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F208,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F209,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F210,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장

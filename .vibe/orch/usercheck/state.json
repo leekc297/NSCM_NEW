@@ -1,42 +1,42 @@
 {
  "progress": {},
- "logTab": {},
+ "logTab": {
+  "fe": {
+   "file": "C:\\Projects\\NSCM\\Doc\\e2e\\logs\\_server_5173.log",
+   "size": 1586,
+   "ms": 1797371139620
+  }
+ },
  "resumeRun": {},
  "wbResume": {},
  "itemMs": {
-  "S13|U3|propQueue": 1797274178838,
-  "S13|U3|slotUse": 1797274178838,
-  "S13|U3|approvedQueue": 1797274178838,
-  "S13|U17|emptyList": 1797274178838,
-  "S13|U21|게이트 시험|20261210180620_SELF|1797210448000": 1797210448000,
-  "S13|U21|실행 끊김|20261212213649_SELF|1797256287000": 1797256287000,
-  "S13|U21|반영 안 됨|20261203183818_SELF|1797242305000": 1797242305000,
-  "S13|U21|검증|20261205202222_INC|1797252422000": 1797252422000,
+  "S13|U3|propQueue": 1797371139620,
+  "S13|U3|slotUse": 1797371139620,
+  "S13|U3|approvedQueue": 1797371139620,
+  "S13|U17|emptyList": 1797371139620,
+  "S13|U32|1797350059881": 1797350059881,
   "S13|U35|20261203190022_SELF": 1796336744364,
   "S13|U35|20261202092746_INC": 1796175920910,
   "S13|U35|20261201155212_SELF": 1796133758930,
-  "S13|U37|done|B20261212_102540": 1797256492478,
-  "S13|U37|stall|B20261212_102540": 1797253576562,
   "S13|U41|hold|Doc/vm_multi_project/p7/GATE_PASS": 1796454111000,
-  "S13|U43|rate|B20261212_102540": 1797274178838,
-  "S13|U43|B20261212_102540": 1797253576562,
-  "S13|U45|B20261212_102540": 1797256492478,
-  "S13|U49|20261211092841_SELF|1797205807025": 1797206190710,
-  "S13|U49|20261210180620_SELF|1797209999356": 1797210354801,
-  "S13|U49|20261212192641_INC|1797212522957": 1797213017126,
-  "S13|U49|20261205202756_SELF|1797220308069": 1797221489009,
-  "S13|U49|20261204092417_SELF|1797221728832": 1797222414868,
-  "S13|U49|20261204200754_SELF|1797232069420": 1797232471805,
-  "S13|U51|1797188724358": 1797188724358,
-  "S13|U101|t_project_roundtrip.js": 1797223747403,
-  "S13|U101|t_orch_usercheck.js": 1797228180213,
-  "S13|U101|t_orch_batch_yield.js": 1797261945725,
-  "S13|WB|unread": 1797221422000
+  "S13|U43|rate|B20261216_051801": 1797371139620,
+  "S13|U49|20261212192224_VISION|1797351224566": 1797351738538,
+  "S13|U49|20261215024507_INC|1797353019061": 1797353442805,
+  "S13|U51|1797355476325": 1797355476325,
+  "S13|U59|B20261212_102540": 1797343219000,
+  "S13|U67|3|1797333153788": 1797333153788,
+  "S13|U68|3|1797333153788": 1797333153788,
+  "S13|U93|_공통|20261216_005848_claude": 1797350534109,
+  "S13|U93|_공통|20261216_010511_claude": 1797351962608,
+  "S13|U93|_공통|20261216_013408_claude": 1797353180257,
+  "S13|U101|t_project_roundtrip.js": 1797347329925,
+  "S13|U101|t_orch_batch_yield.js": 1797368793861,
+  "S13|WB|unread": 1797300884000
  },
- "u27Seen": 1797274178838,
+ "u27Seen": 1797371139620,
  "engineGate": [
-  1797230265000,
-  1797239452000
+  1797365864000,
+  1797370300000
  ],
  "jobCard": {
   "seen": {},
@@ -44,24 +44,10 @@
  },
  "u41": {},
  "batchRun": {
-  "id": "B20261212_102540",
-  "since": 1797038868671,
-  "diff": {
-   "sign": 1,
-   "since": 1797256492478
-  }
+  "id": "B20261216_051801",
+  "since": 1797366228720
  },
  "u3SlotFirst": 1797040786157,
- "u3Head": {
-  "id": "20261212072622_VISION",
-  "since": 1797256492478
- },
- "u21LastBy": {
-  "게이트 시험": 1797210448000,
-  "반영 안 됨": 1797242305000,
-  "검증": 1797252422000,
-  "실행 끊김": 1797256287000
- },
  "aiCap": {
   "lim": 90,
   "since": 1797193945245,
@@ -165,11 +151,509 @@
     "at": 1797273775044,
     "pct": 89,
     "reset": 1797343200325
+   },
+   {
+    "at": 1797345438006,
+    "pct": 2,
+    "reset": 1797948000879
+   },
+   {
+    "at": 1797346046344,
+    "pct": 3,
+    "reset": 1797948000243
+   },
+   {
+    "at": 1797346656839,
+    "pct": 4,
+    "reset": 1797948000746
+   },
+   {
+    "at": 1797347271247,
+    "pct": 4,
+    "reset": 1797948000154
+   },
+   {
+    "at": 1797347874630,
+    "pct": 5,
+    "reset": 1797948000539
+   },
+   {
+    "at": 1797349701667,
+    "pct": 5,
+    "reset": 1797948000906
+   },
+   {
+    "at": 1797353956339,
+    "pct": 9,
+    "reset": 1797948000273
+   },
+   {
+    "at": 1797358186018,
+    "pct": 10,
+    "reset": 1797947999964
+   },
+   {
+    "at": 1797363026289,
+    "pct": 10,
+    "reset": 1797948000127
+   },
+   {
+    "at": 1797366048570,
+    "pct": 11,
+    "reset": 1797947999626
+   },
+   {
+    "at": 1797370905797,
+    "pct": 13,
+    "reset": 1797947999903
    }
   ]
  },
+ "pauseMiss": [
+  "S13|U101|t_orch_batch_yield.js"
+ ],
+ "trial": {
+  "progressShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "chainTarget": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "vmoCadence": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "openFail": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "falseIncident": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "uiShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "stopLeak": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "claudeUsed": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "repairRetry": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "uiTextColor": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "reloadResumeMissing": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "screenNameMissing": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "logTabShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "resumedJobShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "jobListShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "resumeRestartFromStart": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "chainAfterFail": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "vmoFalseStop": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "applyFailRepeat": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "promptSerialize": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "workbenchResumeProgress": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "unverifiedResolveIncomplete": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "partialRemeasureSlow": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "uiSelectScope": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "aiUsageStale": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "aiUsageShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "asisLiveLogin": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "remeasureWithoutResolve": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "testBeforePlanDone": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "consultCadence": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "consultNoResponse": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "runningJobShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "approvedNotApplied": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "jobCardTimeShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchRunShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "engineGateBlocked": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "duplicateJobRun": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "uiEmptyBox": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchGateBlocked": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "prereqMissingRun": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchJobStall": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchParallelUnderrun": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchStepStall": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "gatePassRepeatFail": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "jobOriginMissing": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "gateDurationLong": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "humanWaitOverReject": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "cpuMetricMismatch": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "preGateSlow": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchPrematureDone": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "batchOffPurposeItem": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "greenTextColor": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "extHostBlock": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "loadAdmitStall": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "postReportTail": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "postReportNoInput": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "windowKindShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "webviewActionNoAck": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "runningPromptShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "midTurnOrderShown": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "stopChildLeak": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "commonTaskOpensVmu": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "aiCapBypassRun": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "handoverOldSessionLeft": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "handoverProjectMismatch": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "vmaRunStall": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "incidentFlapRepeat": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "answerLangKo": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "selfcheckCardStale": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "pulseRotationStall": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "roleTaskFailCause": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  },
+  "selfTestFail": {
+   "born": 1797346018329,
+   "since": 1797346018329,
+   "stage": "done",
+   "hits": []
+  }
+ },
+ "trialSeed": "2026-12-15T23:46:58+09:00",
+ "trialMiss": [],
+ "u3Head": {
+  "id": "20261214184152_INC",
+  "since": 1797371139620
+ },
  "u45": {
-  "id": "B20261212_102540",
-  "since": 1797256492478
+  "id": "B20261216_051801",
+  "since": 1797371139620
  }
 }

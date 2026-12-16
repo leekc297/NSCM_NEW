@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13
+"""문서 문장 규칙 검사: 사용자 상시 지시 2026-11-13
   ① 수식어 쓰지 않기  ② 문맥으로 아는 주어 빼기  ③ 번역투 빼기
   규칙 정본   tools/VibeManager/rules/50_DOC_STYLE.md
-  검출 표현   tools/Docs/doc_style_rules.csv (kind · pattern · hint) — 표현을 더하거나 빼려면 이 CSV 만 고친다
+  검출 표현   tools/Docs/doc_style_rules.csv (kind, pattern, hint). 표현을 더하거나 빼려면 이 CSV 만 고친다
 
 사용
   python doc_style.py <파일…> [--out <폴더>] [--quiet]
@@ -14,7 +14,7 @@
 검사하지 않는 것(오탐 방지)
   따옴표·백틱·「」 안 글자(AS-IS 원문 라벨·메시지 인용) · 한글 4자 미만 셀 · 경로·식별자만 있는 셀
   .js 는 걸린 표현을 문장, 표지, 이름 인용으로 나눠 문장만 위반으로 센다(classify_js). 보고 csv '분류' 칸, 요약 줄 '표지 n | 이름 인용 n'
-종료 코드  0 = 위반 0 · 1 = 위반 있음(문서 생성 실패가 아님 — 생성기는 이 값을 종료 코드로 쓰지 않는다)
+종료 코드  0 = 위반 0 · 1 = 위반 있음. 생성기는 이 값을 문서 생성 종료 코드로 쓰지 않는다
 """
 import csv, io, os, re, sys
 
@@ -186,7 +186,7 @@ def _js_code(src, i, out, nested):
 
 
 def _js_template(src, i, out):
-    """src[i] == '`'. 글자 부분은 ${…} 를 공백으로 바꿔 1건으로 넣고, ${…} 안은 코드로 읽는다. → 닫는 ` 다음 위치"""
+    """src[i] == '`'. 글자 부분은 ${…} 를 공백으로 바꿔 1건으로 넣고, ${…} 안은 코드로 읽는다. 돌려주는 값은 닫는 ` 다음 위치"""
     n = len(src); j = i + 1; buf = []
     while j < n:
         c = src[j]
@@ -208,9 +208,14 @@ def _js_literals(src):
     return sorted(out, key=lambda x: x[1])
 
 
+def _real_path(path):
+    """고치기 전 사본(make_docs.py.bak_날짜)은 꼬리를 떼고 원래 확장자로 판정함"""
+    return re.sub(r'\.(bak|orig)[^./\\]*$', '', path, flags=re.I)
+
+
 def _source_literals(path, src):
     """→ [(시작 위치, 내용, 안쪽 '…' 인용을 가릴지)]"""
-    if path.lower().endswith('.js'):
+    if _real_path(path).lower().endswith('.js'):
         return [(st, s, q != "'") for q, st, s in _js_literals(src)]
     res = []
     for m in _STR.finditer(src):
@@ -234,6 +239,22 @@ KNOWN_OK = (
     ('orch-usercheck.js', '없음 → 추가', '변경 전후 표기 화살표(orch-usercheck.js:605)'),
     ('orch-vision.js', '근거로 판단한다', '단정 어미, 추측 아님(orch-vision.js:66)'),
     ('orch-undo.js', '곳에 있어 위치를', "'~에 있어서' 번역투 아님(orch-undo.js:48)"),
+    # 2026-12-16 VMA: 이 파일과 make_docs.py 의 인용, 정규식, 양식 시트 이름(문장 아님)
+    ('doc_style.py', '🔎 Check', 'KNOWN_OK 표 자기 인용(doc_style.py KNOWN_OK)'),
+    ('doc_style.py', '함 → 변경 후', 'KNOWN_OK 표 자기 인용(doc_style.py KNOWN_OK)'),
+    ('doc_style.py', '없음 → 추가', 'KNOWN_OK 표 자기 인용(doc_style.py KNOWN_OK)'),
+    ('doc_style.py', '근거로 판단한다', 'KNOWN_OK 표 자기 인용(doc_style.py KNOWN_OK)'),
+    ('doc_style.py', '곳에 있어 위치를', 'KNOWN_OK 표 자기 인용(doc_style.py KNOWN_OK)'),
+    ('doc_style.py', '원활하게·효과적으로', 'AI 지시문 PROMPT_RULE 1번 금지어 목록 인용(doc_style.py PROMPT_RULE)'),
+    ('doc_style.py', '반드시·정확히', 'AI 지시문 PROMPT_RULE 1번 금지어 목록 인용(doc_style.py PROMPT_RULE)'),
+    ('doc_style.py', '실제로·모두', 'AI 지시문 PROMPT_RULE 1번 금지어 목록 인용(doc_style.py PROMPT_RULE)'),
+    ('doc_style.py', '줄표(—)', 'AI 지시문 PROMPT_RULE 4번 금지 기호 인용(doc_style.py PROMPT_RULE)'),
+    ('doc_style.py', '⇒ ⭐ ✅ ⚠', 'AI 지시문 PROMPT_RULE 4번 금지 기호 인용(doc_style.py PROMPT_RULE)'),
+    ('doc_style.py', '고도화', 'AI 지시문 PROMPT_RULE 15번 추상어 목록 인용(doc_style.py PROMPT_RULE)'),
+    ('doc_style.py', '제고, 측면', 'AI 지시문 PROMPT_RULE 15번 추상어 목록 인용(doc_style.py PROMPT_RULE)'),
+    ('make_docs.py', '(?:[–—]|추출', '정규식(make_docs.py sp 칸 빈 값 판정)'),
+    ('make_docs.py', '[~,·\\-–]', '정규식(make_docs.py _LN_JUL 줄 번호 판정)'),
+    ('make_docs.py', '8.가시성_LAYER', 'UI분석서 팀 양식 시트 이름(make_docs.py build_analysis, hook #105)'),
 )
 _FAIL_HEAD = ('✖', '✘')
 _FAIL_HEAD_WHY = '제외(FAIL_RE 실패 표시, workbench.js:661)'
@@ -336,10 +357,10 @@ def classify_js(s, kind, pos, code):
 
 
 def scan_source(path):
-    """생성기 소스의 문자열 리터럴 — 주석은 제외. 리터럴 안에서는 인용 구간을 가리지 않는다(리터럴 자체가 따옴표라서).
-    KNOWN_OK 와 .js 리터럴 머리 ✖ ✘ 는 규칙 칸 '제외' 행으로 내보낸다(위반 수에서 뺌)."""
+    """생성기 소스의 문자열 리터럴만 본다. 주석은 제외. 리터럴 안에서는 인용 구간을 가리지 않는다(리터럴 자체가 따옴표라서).
+    KNOWN_OK 와 _FAIL_HEAD 로 시작하는 .js 리터럴은 규칙 칸 '제외' 행으로 내보낸다(위반 수에서 뺌)."""
     src = open(path, encoding='utf-8-sig', errors='replace').read()
-    is_js = path.lower().endswith('.js')
+    is_js = _real_path(path).lower().endswith('.js')
     n = 0
     for start, s, mask in _source_literals(path, src):
         if not is_sentence(s):
@@ -371,7 +392,7 @@ def scan_source(path):
 
 
 def scan(path):
-    ext = os.path.splitext(path)[1].lower()
+    ext = os.path.splitext(_real_path(path))[1].lower()   # 사본만 일반 글로 읽으면 전후 위반 수가 다르게 나옴
     fn = scan_xlsx if ext in ('.xlsx', '.xlsm') else scan_source if ext in ('.py', '.js', '.cs', '.ps1') else scan_lines
     allr = list(fn(path))
     rows = [r for r in allr if not _excluded(r)]
@@ -412,7 +433,7 @@ def summary(rows):
 
 
 def after_save(path, quiet=False):
-    """생성기 저장 직후 호출 — 실패해도 문서 생성에는 영향이 없다. → 위반 수(검사 실패 = -1)"""
+    """생성기 저장 직후 호출. 실패해도 문서 생성에는 영향이 없다. 돌려주는 값은 위반 수(검사 실패 = -1)"""
     try:
         rows, cells = scan(path)
         if not rows:
@@ -427,7 +448,7 @@ def after_save(path, quiet=False):
             print(f"[문장 규칙] 위반 {len(rows)}건({', '.join(f'{k} {v}' for k, v in c.items() if v)}), 문장 {cells}개, {os.path.basename(path)}, 보고 {os.path.relpath(out, ROOT)}")
         return len(rows)
     except Exception as e:  # 검사 실패는 숨기지 않는다
-        print(f'[문장 규칙] ERROR 검사 못함 — {os.path.basename(str(path))}: {e}')
+        print(f'[문장 규칙] ERROR 검사 못함: {os.path.basename(str(path))}, {e}')
         return -1
 
 
@@ -458,12 +479,15 @@ def _dash_line(ln):
     out = []; pos = 0; n = 0
     for m in _DASH.finditer(ln):
         head = ln[:m.start()]; tail = ln[m.end():]
-        if not head.strip() or not tail.strip():
+        if not head.strip():
+            continue
+        if not tail.strip():                            # 2026-12-16 칸 글자 수 제한으로 줄표 바로 뒤에서 잘린 글 — 끝 줄표만 지운다
+            out.append(ln[pos:m.start()]); pos = m.end(); n += 1
             continue
         if re.search(r'\d$', head) and re.match(r'\d', tail) and m.group(0).strip() == m.group(0):
             rep = '-'                                   # 1–5 같은 범위
         elif n == 0 and ':' not in head and '：' not in head and len(head) <= 60 and not re.search(r'(다|음|함|임|됨|요)\.?$', head.rstrip()):
-            rep = ': '                                  # '대상 — 내용' → '대상: 내용'
+            rep = ': '                                  # 머리 60자 이하 줄표는 쌍점으로 바꿈
         else:
             rep = ', '
         out.append(ln[pos:m.start()] + rep); pos = m.end(); n += 1
@@ -471,7 +495,7 @@ def _dash_line(ln):
 
 
 def clean_text(s):
-    """기호 정리 — 줄표 · 장식 기호 · 굵은 글씨 표시 · 가운뎃점 나열. 화살표(순서 · 변경 전후 표기)는 둔다."""
+    """기호 정리: 줄표, 장식 기호, 굵은 글씨 표시, 가운뎃점 나열. 순서와 변경 전후를 적은 화살표는 둔다."""
     if not is_sentence(s) or s.startswith('='):
         return s
     t, keep = _hold(s)
@@ -498,7 +522,7 @@ def _jong(ch, to):
 
 def gaejo_core(t):
     """개조식 변환 본체(인용 가리기 없음). 합니다체 → 한다체 순서로 문장 끝만 바꾼다.
-    없습니다→없음 · 합니다→함 · 입니다→임 · 않는다→않음 · 한다→함 · 된다→됨 · 있다→있음 · 했다→했음 · 이다→임 · 아니다→아님 · 다르다→다름"""
+    바꾸는 끝말 11개: 없습니다, 합니다, 입니다, 않는다, 한다, 된다, 있다, 했다, 이다, 아니다, 다르다"""
     t = re.sub(r'([가-힣])습니다' + _SEND, r'\1음', t)
 
     def bn(m):
@@ -540,8 +564,8 @@ def plain_terms(s):
 
 
 def clean_workbook(wb, skip=SKIP_HEADERS, gaejo=GAEJO_HEADERS, free=False):
-    """openpyxl Workbook 의 문장 셀을 정리한다 — 저장 직전에 부른다. → 바꾼 셀 수
-    gaejo = 개조식으로 바꿀 칸 이름 · free=True 면 표 밖 안내문(머리글 위 · 머리글 없는 시트)도 개조식"""
+    """openpyxl Workbook 의 문장 셀을 정리한다. 저장 직전에 부른다. 돌려주는 값은 바꾼 셀 수
+    gaejo = 개조식으로 바꿀 칸 이름. free=True 면 머리글 위 안내문과 머리글 없는 시트도 개조식"""
     n = 0
     for ws in wb.worksheets:   # 용어 바꾸기는 한 단어 칸(영역 '대조표')까지 — 사람이 쓰는 칸은 제외
         hdr = {}; hrow = 0
@@ -588,7 +612,7 @@ def clean_workbook(wb, skip=SKIP_HEADERS, gaejo=GAEJO_HEADERS, free=False):
 
 
 def before_save(wb, gaejo=GAEJO_HEADERS, free=False):
-    """생성기 저장 직전 호출 — 실패해도 문서 생성은 계속한다."""
+    """생성기 저장 직전 호출. 실패해도 문서 생성은 계속한다."""
     try:
         n = clean_workbook(wb, gaejo=gaejo, free=free)
         print(f'[문장 규칙] 저장 전 정리 {n}셀')
@@ -599,9 +623,9 @@ def before_save(wb, gaejo=GAEJO_HEADERS, free=False):
 
 
 PROMPT_RULE = """## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
-1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
-2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자가', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
-3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+1. 수식어를 쓰지 않는다. 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다. '이 화면은', '본 기능은', '사용자가', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다. '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
 4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
 5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
 6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
@@ -710,7 +734,7 @@ def main(argv):
         try:
             rows, cells = scan(p)
         except Exception as e:
-            print(f'ERROR 검사 못함: {p} — {e}')
+            print(f'ERROR 검사 못함: {p}, {e}')
             total += 1
             continue
         c = summary(rows)

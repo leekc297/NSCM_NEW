@@ -1,0 +1,31 @@
+{
+  "id": "20261216145459_SELF",
+  "at": "2026-12-16T14:54:59+09:00",
+  "ms": 1797400499719,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 리허설 사본을 저장소 지금 판으로 다시 만들고 패치 n개 재적용",
+  "title": "P9 리허설 사본을 저장소 지금 판으로 다시 만들고 패치 7개 재적용",
+  "evidence": "diff --strip-trailing-cr 결과 저장소 test/t_claim_proposal.js 29~40줄, t_orch_selfcheck.js 60~98줄 이상, t_vibe_ctx.js 199~228줄이 사본에 없음. 사본 시험 결과가 지금 패치 효과를 반영하지 못함",
+  "targets": [
+    "C:/Users/LG/AppData/Local/Temp/p9_rehearsal/NSCM",
+    "C:/Users/LG/AppData/Local/Temp/p9_rehearsal/VibeCore"
+  ],
+  "before_after": "사본 = 12-09 복사본에 예전 판 패치 → 저장소 지금 판 복사, rehearsal_env.md 순서(ctx_core_root, vibemanager, harness, e2e, docs, packs, tools_other)로 재적용, 정션 연결",
+  "verify": "python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/VibeCore tools/VibeManager 결과 0. 반영 전 미측정",
+  "rollback": "사본 폴더 지우고 종전 사본 복사 절차로 다시 만듦",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213205456_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797401728711,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

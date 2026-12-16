@@ -1,0 +1,85 @@
+{
+ "id": "SCP0031",
+ "uiName": "Global PSI",
+ "menuPath": "SCP> Supply Plan> Global PSI",
+ "captures": [
+  "captures/SCP0031.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0031/",
+  "Doc/asisfacts/screens/SCP0031/"
+ ],
+ "buttons": [
+  "calendar:SEARCH",
+  "main:EXCEL",
+  "main:MEASURE_SELECT",
+  "main:SEARCH"
+ ],
+ "definition": "Division 별 계획 버전(Plan Date, Plan Type, Seq) 기준으로 품목, From Site, To Site 단위 PSI Measure 를 날짜별로 조회하는 화면",
+ "pages": [
+  {
+   "title": "Global PSI",
+   "keyPoint": "Period 종료일이 계획 버전의 SCP 구간을 넘으면 종료일이 구간 끝 날짜로 바뀌고 조회가 멈춤. 바뀐 기간으로 Search(F5)를 다시 누름.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.678,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 콤보에 나옴. Div 를 바꾸면 From Site, To Site, Plan Date/Type/Seq 목록이 다시 구성됨",
+      "Material: 품목 코드를 입력하거나 돋보기 버튼으로 품목 찾기 팝업에서 고름",
+      "Nick Name: 돋보기 버튼으로 품목 찾기 팝업을 열어 고른 품목의 Nick Name 이 채워짐",
+      "From Site, To Site: 복수 선택 가능. ALL 은 전체 Site 조회",
+      "Plan Date/Type/Seq: 필수. 계획 버전을 고름. Plan Date 를 바꾸면 Period 가 Plan Date ~ Plan Date + 363일로 다시 채워짐",
+      "Period: 필수. 시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\" 메시지가 뜸",
+      "Period 종료일이 SCP 구간을 넘으면 \"SCP구간 내 Plan 조회가 가능합니다(~계획수립주차 + {0}주 = {1})\" 메시지가 뜸",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 고른 단위로 날짜 컬럼이 보임",
+      "필수 조건이 비어 있으면 \"필수 입력란을 입력해 주세요.\" 메시지가 뜸",
+      "Plan Date/Type/Seq, Period 는 Condition(F6) 으로 저장되지 않음. 화면을 다시 열면 최신 계획 버전으로 시작함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Measure(Sort 왼쪽 아이콘): Measure 선택 팝업이 열림. 그리드에 보일 Measure 를 골라 사용자별로 저장함",
+      "Insert, Delete, Save 버튼 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Global PSI 그리드",
+     "lines": [
+      "고정 컬럼: Div, Operation Group, Cell Item ID, Material, Nick Name, Cell qty/Pack, To Site, Team, BOH (From Site), BOH (To Site), Incoterms, From Site, Trans Mode or Line, L/T(Day), Measure",
+      "Measure 행: MKT FCST, RTF, Balance, Balance(WH In), Safety Stock level, Gap, WH In, Ship Req, Ship Plan, Production, Line Total Load Engine (%), Char. Completed, Char. Available, Formation Progress, Model Inventory, DIO",
+      "날짜 컬럼: 년월, 주차, 일자 3단 헤더임. 토요일은 파란색, 일요일은 빨간색으로 표시됨",
+      "Sum: 체크하면 Bucket 이 Daily 일 때 주, 월 합계 컬럼이, Weekly 일 때 월 합계 컬럼이 보임. Monthly 에서는 변화 없음",
+      "같은 값이 이어지는 고정 컬럼은 셀이 병합되어 보임. 모든 칸 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "SCP 계획 결과(SCP_ANL_PSI_GLOBAL)를 품목, From Site, To Site, Measure 행과 날짜 컬럼으로 펼쳐 보는 조회 전용 화면임. 저장, 수정, 삭제 기능 없음",
+  "위쪽 조회 조건, 버튼 줄, Global PSI 그리드로 구성됨. Material, Nick Name 찾기 팝업과 Measure 선택 팝업이 있음",
+  "Div 선택 → Plan Date/Type/Seq 확인 → Period, Bucket 지정 → Search(F5) 순서로 조회함"
+ ]
+}

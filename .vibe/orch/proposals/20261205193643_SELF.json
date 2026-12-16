@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:36:43+09:00",
   "ms": 1796467003898,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmo_work_areas.csv 에 spec 영역 행 추가 탐지기 spec_scan.py 진단 지시 vmo_work_spec.md",
   "title": "vmo_work_areas.csv 에 SPEC 영역 행 추가(탐지기 spec_scan.py, 진단 지시 vmo_work_spec.md)",
   "evidence": "tools/Harness/rules/vmo_work_areas.csv 영역마다 detector, scan_cmd, hint 열이 있음. LOCKFACTS 행 = lockfacts_scan.py, vmo_work_lockfacts.md. 이번 안의 대상에 vmo_work_areas.csv 가 없어 SPEC 행을 넣지 않음. open_proposals.md 에 같은 안 없음",
@@ -18,10 +18,121 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:46:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:47:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9808, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:44:19), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0746"
+    },
+    {
+      "at": "2026-12-16T07:47:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 07:49:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T07:49:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/vmo_work_areas.csv, tools/harness/rules/vmo_work_areas.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T07:57:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 07:57:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216075715_SELF"
+    },
+    {
+      "at": "2026-12-16T07:57:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 07:47:39 반영 전 SPEC rows 0, 전체 35행. 07:48 13줄(SELFTEST 뒤, VERIFY 앞)에 SPEC 행 추가. 첫 일치 영역은 VERIFY, RULES 가 앞서 잡지 않도록 이 자리를 고름. 반영 뒤 'SPEC rows 1 total 36', 'bad widths []', 대상 경로 4개 첫 일치 = SPEC, file = 'UTF-8 text, with CRLF line terminators'. python tools/Harness/verify/spec_scan.py --selft · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T07-47-32_20261205193643SELF_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.8199018,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/test/run_all.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162005_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209030416_SELF(다시 세운 20261212191547_SELF)"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797374788400,
+  "autoFp": "801c94809e",
+  "applyStartMs": 1797374852395,
+  "aiEndMs": 1797374937709,
+  "verifyJudge": {
+    "at": "2026-12-16T07:49:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0746",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375434675,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c csv.reader 로 area=SPEC 행 수 확인. 반영 전 'SPEC rows 0'(07:47:39) → 반영 뒤 'SPEC rows 1 total 36'(07:48:36)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 0 → 1 과 일치. 반영 전 0(07:47 측정), 반영 뒤 1. kinds=greenfield 로 들어감. 부르는 쪽이 kinds 로 거르는지는 미확인으로 남음(orch-sessionwork.js:47-49 kindOk 함수 있음까지만 확인)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-12-16 07:47:39 반영 전 SPEC rows 0, 전체 35행. 07:48 13줄(SELFTEST 뒤, VERIFY 앞)에 SPEC 행 추가. 첫 일치 영역은 VERIFY, RULES 가 앞서 잡지 않도록 이 자리를 고름. 반영 뒤 'SPEC rows 1 total 36', 'bad widths []', 대상 경로 4개 첫 일치 = SPEC, file = 'UTF-8 text, with CRLF line terminators'. python tools/Harness/verify/spec_scan.py --selftest → 'ALL PASS'. python tools/Harness/verify/session_work_scan.py --selftest → 'PASS 영역 목록 ANALYSIS = human(VMO 20261127204147_SELF)', 'ALL PASS'. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, 묶음 끝 VMO 게이트가 돌림",
+    "obsolete": null,
+    "note": "before_after 의 note 열은 '...' 로 생략돼 있어 'VMO 개선안 20261205193643_SELF. 탐지기 spec_scan.py(20261205162005_SELF)를 영역 원장에 연결' 로 채움. since 열은 2026-12-16 07:48. 넣은 자리는 첫 일치 규칙에 맞춰 SELFTEST 다음으로 정함",
+    "followups": [
+      {
+        "title": "uncovered 로 남은 SPECGAP, SPECOPEN, SPECNOSRC 행을 SPEC 영역으로 정리",
+        "evidence": "tools/Harness/rules/vmo_work_areas.csv 29~31줄(SPEC 추가 뒤 30~32줄)의 SPECGAP, SPECOPEN, SPECNOSRC 행. path ^Doc/spec/, status uncovered, note '탐지기 미작성. VMO 개선안 20261205162004_SELF'. 같은 탐지 범주는 spec_scan.py Q3, Q1, Q2(spec_scan.py:10-13)가 맡고 이번에 SPEC 행으로 연결됨",
+        "targets": [
+          "tools/Harness/rules/vmo_work_areas.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "SPECGAP, SPECOPEN, SPECNOSRC 가 uncovered 이고 탐지기 빈칸 → 3행을 지우거나, 탐지기 칸에 spec_scan.py Q3/Q1/Q2 를 적고 covered 로 바꿈. SPEC 행 path_regex 에 ^Doc/spec/ 를 더할지도 함께 정함",
+        "verify": "python -c 로 status=uncovered 이고 area 가 SPEC 로 시작하는 행 수 확인. 지금 3(2026-12-16 07:47 grep 결과) → 기대 0",
+        "rollback": "지우거나 바꾼 3행을 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205193643_SELF"
 }

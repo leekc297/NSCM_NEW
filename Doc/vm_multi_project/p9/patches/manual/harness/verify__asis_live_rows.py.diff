@@ -1,0 +1,21 @@
+diff --git a/tools/Harness/verify/asis_live_rows.py b/tools/Harness/verify/asis_live_rows.py
+--- a/tools/Harness/verify/asis_live_rows.py
++++ b/tools/Harness/verify/asis_live_rows.py
+@@ -39,7 +39,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ P = lambda *a: os.path.join(ROOT, *a)
+ for _s in (sys.stdout, sys.stderr):
+     try: _s.reconfigure(encoding='utf-8', errors='replace')
+@@ -175,7 +175,7 @@
+         print(f"[asis_live_rows] {mid}: {rec['verdict'] or '판정 안 함'} — {rec['detail'] or rec['note']}")
+         return rc
+     if not os.path.exists(P('Doc', 'asislive', mid, 'latest.json')): rec['note'] = 'AS-IS 실구동 기록 없음(미측정)'; return save(3)
+-    sys.path.insert(0, P('tools', 'AsisLive'))
++    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'AsisLive'))
+     try:
+         import asis_live_cond as C
+         s = C.one(mid, False)

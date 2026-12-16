@@ -150,7 +150,7 @@ const lsDir = d => { try { return fs.readdirSync(d, { withFileTypes: true }); } 
 const sha = f => { try { return crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex'); } catch { return ''; } };
 const hash = s => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 10);
 const say = (kind, o) => { const m = Object.assign({ type: 'selfcheck', kind }, o || {}); for (const fn of listeners) { try { fn(m); } catch (e) { errlog.note('orch-selfcheck', 'listener', e); } } };
-function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 const mod = n => { try { return require(`./${n}`); } catch (e) { errlog.note('orch-selfcheck', `require ${n}`, e); return null; } };
 function sh(cmd, args, o) {
   return new Promise(resolve => {
@@ -191,7 +191,10 @@ async function s1(o) {
 async function s2(w) {
   const runner = path.join(vmDir(), 'test', 'run_all.js'); if (!fs.existsSync(runner)) return R('S2', [], {}, 'test/run_all.js 없음');
   const js0 = jsMap();
-  const r = await sh(process.env.VIBE_NODE || 'node', [runner, vmDir(), '--json'], Object.assign({ timeoutSec: cfg().selfTestTimeoutSec }, w ? { stopEverySec: w.sec, stopIf: () => fpMoved(w) } : {}));
+  // 개선안 20261216020630_INC: 읽기 표(s2_ext_deps.json)가 없거나 지금 VM 지문과 다르면 이번 전체 실행에 --trace 를 붙여 표를 다시 만듦
+  const fpS = fingerprint(); const dp = readJson(depsFile(), null); const tOut = cfg().s2ExtDeps !== false && !(dp && dp.fp === fpS) ? path.join(selfDir(), 's2_ext_deps.tmp.json') : null;
+  const r = await sh(process.env.VIBE_NODE || 'node', [runner, vmDir(), '--json', ...(tOut ? ['--trace', tOut] : [])], Object.assign({ timeoutSec: cfg().selfTestTimeoutSec }, w ? { stopEverySec: w.sec, stopIf: () => s2StopWhy(w) } : {}));
+  if (tOut) { try { const tb = !r.stopped ? readJson(tOut, null) : null; if (tb && tb.tests && Object.keys(tb.tests).length && fingerprint() === fpS) writeJson(depsFile(), Object.assign(tb, { fp: fpS })); fs.rmSync(tOut, { force: true }); } catch (e) { errlog.note('orch-selfcheck', 's2ExtDeps', e); } }
   if (r.stopped) return R('S2', [], { stopped: r.stopped }, `시험 도중 멈춤(${r.stopped})`);
   const ln = r.out.split(/\r?\n/).reverse().find(l => l.startsWith('RESULT ')); let j = null; try { j = ln ? JSON.parse(ln.slice(7)) : null; } catch { }
   if (!j) return R('S2', [F('시험 실행기 결과 없음', `exit ${r.code} · ${r.out.slice(-400)}`, 'S2|runner')], {});
@@ -261,6 +264,59 @@ async function rerunTests(files) {
   const fails = j.files.filter(x => !x.ok && !x.removed);
   const keyText = fails.map(x => `S2 ${x.file} 실패: exit ${x.code} · PASS ${x.pass} · FAIL ${x.fail} · ${x.failLines.join(' / ') || x.last}`.slice(0, 300));
   return { ok: !fails.length, files: list, failed: fails.map(x => x.file), detailKeys: fails.map(x => `S2|${x.file}`), keyText, sec: Math.round((Date.now() - t0) / 100) / 10 };
+}
+// 개선안 20261216020630_INC: 게이트 시험이 VM 밖 파일 변경으로만 무효가 되면 그 파일을 읽는 시험만 다시 실행.
+//   종전 = VM 밖 파일 1개만 바뀌어도 시험 전체를 다시 실행(events.jsonl 7522 23초 + 대기 35.8초, 7526 175초 + 대기 20.5초). 표 = run_all.js --trace 가 남긴 시험별 읽은 파일
+function depsFile() { return path.join(selfDir(), 's2_ext_deps.json'); }
+/** extFp 표 항목 이름 → 저장소 기준 경로. dir = 폴더 항목(아래 파일을 읽은 시험이 대상). 모르는 항목 = null(전체 다시 실행) */
+function extKeyPath(k) {
+  if (k === 'cl') return { p: 'tools/VibeManager/CHANGELOG.md' };
+  if (k === 'fx') return { p: 'tools/VibeManager/test/fixtures', dir: true };
+  if (k.startsWith('fx/')) return { p: `tools/VibeManager/test/fixtures/${k.slice(3)}` };
+  if (k.startsWith('vm/')) return { p: `tools/VibeManager/${k.slice(3)}` };
+  if (k.startsWith('pkg/')) return { p: `_artifacts/_deploy_packages/${k.slice(4)}`, dir: true };
+  if (EXT_FILES.includes(k) || EXT_DIRS.some(d => k.startsWith(`${d}/`))) return { p: k };
+  return null;
+}
+/** a, b = extFp 표(앞, 지금). deps = 읽기 표, fp = 시험을 잰 VM 지문. 반환 { full: 사유 } 또는 { tests: [다시 실행할 시험], keys: [바뀐 항목] } */
+function extRerunPlan(a, b, deps, fp) {
+  if (!a || !b) return { full: '비교 자료 없음' };
+  if (!deps || !deps.tests || !Object.keys(deps.tests).length) return { full: '시험별 VM 밖 읽기 표 없음' };
+  if (fp != null && deps.fp !== fp) return { full: '읽기 표 낡음(VM 파일 지문 다름)' };
+  const L = s => String(s).toLowerCase(); const keys = extDiff(a, b, Infinity); const tests = new Set();
+  const T = Object.entries(deps.tests).map(([t, d]) => [t, (d.files || []).map(L), (d.dirs || []).map(L)]);
+  for (const k of keys) {
+    const kp = extKeyPath(k); if (!kp) return { full: `표에 없는 항목 ${k}`, keys };
+    const p = L(kp.p); const parent = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : ''; const addDel = !(k in a) || !(k in b);
+    for (const [t, fs1, ds] of T) {
+      if (addDel && ds.includes(parent)) return { full: `폴더 목록을 읽는 시험 ${t} 의 폴더 안 파일 추가 또는 삭제(${k})`, keys };
+      const hit = kp.dir ? fs1.some(f => f === p || f.startsWith(`${p}/`)) || ds.some(d => d === p || d.startsWith(`${p}/`)) : fs1.includes(p);
+      if (hit) tests.add(t);
+    }
+  }
+  return { tests: [...tests].sort(), keys };
+}
+/** 시험 도중 멈춤 판정. VM 파일 변경은 종전대로 멈춤. VM 밖 변경은 읽기 표로 고를 수 없을 때만 멈춤(고를 수 있으면 끝난 뒤 s2ExtPatch 가 그 시험만 다시 실행) */
+function s2StopWhy(w) {
+  const m = fpMap(); if (w.fp !== fpOf(m)) return w.map ? vmWhy(w.map, m) : 'VM 파일 변경';
+  if (!w.ext) return ''; const e = extFp({ map: true }); if (!e.fp || e.fp === w.ext) return '';
+  if (!w.extMap || cfg().s2ExtDeps === false) return 'VM 밖 파일 변경';
+  return extRerunPlan(w.extMap, e.map, readJson(depsFile(), null), w.fp).full ? 'VM 밖 파일 변경' : '';
+}
+/** s = 저장된 S2 결과, a = 그 S2 시작 때 extFp 표, now = extFp({ map: true }), fp = S2 를 잰 VM 지문.
+ *  바뀐 VM 밖 파일을 읽는 시험만 다시 실행해 그 시험 항목만 바꾼 S2 를 돌려줌(extFp = now.fp). 전체 다시 실행이 필요하면 null */
+async function s2ExtPatch(s, a, now, fp) {
+  if (cfg().s2ExtDeps === false || !s || !now || !now.map || !now.fp || s.status === 'skip' || (s.info && s.info.stopped)) return null;
+  const plan = extRerunPlan(a, now.map, readJson(depsFile(), null), fp); if (plan.full) return null;
+  const t0 = Date.now(); let rr = null;
+  if (plan.tests.length) { rr = await rerunTests(plan.tests); if (!rr) return null; }
+  if (fingerprint() !== fp || extFp() !== now.fp) return null; // 다시 실행 도중 또 바뀜
+  const set = new Set(plan.tests.map(t => `S2|${t}`)); const items = (s.items || []).filter(x => !set.has(x.key));
+  if (rr) rr.failed.forEach((f, i) => items.push(F(`${f} 실패`, rr.keyText[i].replace(`S2 ${f} 실패: `, ''), `S2|${f}`, { file: f })));
+  const bad = new Set(items.filter(x => x.level !== 'warn' && x.file).map(x => x.file));
+  const info = Object.assign({}, s.info, { extRerun: { at: nowLocal(), keys: plan.keys.slice(0, 20), tests: plan.tests, failed: rr ? rr.failed : [], sec: Math.round((Date.now() - t0) / 100) / 10 } });
+  if (Number.isFinite(info.files)) info.ok = info.files - bad.size;
+  return Object.assign(R('S2', items, info), { at: s.at, ms: s.ms, fp: s.fp, extFp: now.fp });
 }
 // ── S3 저장소 ↔ 설치 폴더 ──
 function bundleList() { const out = [...vmJsFiles(), ...BUNDLE_FILES.filter(f => fs.existsSync(path.join(vmDir(), f)))]; for (const e of lsDir(path.join(vmDir(), 'media'))) if (e.isFile() && !/\.bak_/.test(e.name)) out.push(`media/${e.name}`); return out; }
@@ -345,7 +401,7 @@ function hotReload(files, o) {
     }
     hotAt[f] = Date.now(); hot.push(f);
   }
-  if (orchEv && hot.length) { try { orchEv.emit('selfcheck.hotreload', { hot, reload, fail: fail.length }); } catch { } }
+  if (orchEv && hot.length) { try { orchEv.emit('selfcheck.hotreload', Object.assign({ hot, reload, fail: fail.length }, o && o.proc ? { proc: o.proc } : {})); } catch { } }
   return Object.assign({ hot, reload, fail }, unknown.length ? { unknown } : {}); // unknown = exports 를 못 읽어 확인하지 못한 모듈(다시 읽기는 함)
 }
 /** 다시 읽은 모듈별 마지막 시각(ms). orch-improve.js codeInfo 가 '창 로드 전 코드' 판정에서 뺀다 */
@@ -372,7 +428,21 @@ function applySynced(files) {
   const js = [...new Set((files || []).map(x => String(x).replace(/\\/g, '/')).filter(f => /\.js$/i.test(f)))];
   if (cfg().hotReload === false) return { off: true, hot: [], reload: js, fail: [] };
   const r = hotReload(files); if (r.reload.length && reloadGate) reloadGate.request(r.reload);
+  engineHotReload(r.hot);
   return Object.assign({ off: false }, r);
+}
+// 개선안 20261215034739_SELF: 확장에서 다시 읽은 파일을 VMO 엔진 프로세스도 다시 읽게 함. 엔진은 require 로 한 번 읽은 모듈을 계속 써서(vmo-engine.js:73)
+//   12-15 03:38 S13 이 옛 gateDurationLong(이어짐 조건 cont 없음)으로 U49 3건을 fail 로 냄. 엔진이 떠 있을 때만 부름(떠 있지 않으면 다음에 뜨는 엔진이 새 파일을 읽음).
+//   엔진은 요청을 1건씩 처리해 돌고 있는 점검이 끝난 뒤 다시 읽고, 엔진을 끝내지 않아 S16, S17 스캔 상태가 남음. 반환 = 호출 promise(부르지 않으면 null)
+let engineHotLast = null;
+function engineHotReload(hot) {
+  const list = [...new Set((hot || []).map(x => String(x).replace(/\\/g, '/')))]; if (!list.length) return null;
+  const eng = engineM(); let st = null; try { st = eng && eng.enabled() ? eng.status() : null; } catch (e) { errlog.note('orch-selfcheck', 'engineHotReload status', e); st = null; }
+  if (!st || !st.alive) return null;
+  engineHotLast = eng.call({ module: 'orch-selfcheck.js', fn: 'hotReload', args: [list, { proc: 'engine' }], init: engineInit() }, { timeoutMs: 60000 })
+    .then(v => { if (v && v.fail && v.fail.length) errlog.note('orch-selfcheck', 'engineHotReload', new Error(v.fail.join(' / ').slice(0, 500))); return v; })
+    .catch(e => { errlog.note('orch-selfcheck', 'engineHotReload', e); return { hot: [], reload: list, fail: [String(e.message || e)] }; });
+  return engineHotLast;
 }
 // 2026-12-05 사용자 지시 '다시 로드하지 않으면 작업이 진행되지 않고 대기가 발생할 때는 팝업으로 사용자에게 알려주세요'
 //   반영 대기 안(대기, 반영 실패) 중 지금도 반영 코드가 창 로드 뒤 바뀌어 막힌 안(staleApplyCode)이 있으면 o.askReloadBlocked(text, files, info) 로 팝업.
@@ -509,12 +579,46 @@ function s6Items(open, max) {
     return W(`${nameOf(g.k)} ${g.rows.length}건: ${g.text.slice(0, 60)}`, `${g.rows.slice(0, 5).map(r => r.title.slice(0, 60)).join(' / ')}${g.rows.length > 5 ? ` 외 ${g.rows.length - 5}건` : ''} · 가장 오래된 날짜 ${dfmt.fmtDate(oldest)}${act}`, `S6|G|${g.k}|${hash(g.text)}`);
   });
 }
+// 개선안 20261212192226_VISION: 마지막 CheckList 성공(업무 작업 중 1화면 이상 done) 뒤 쌓인 tools/Harness, tools/E2E 대상 반영 건수를 S6 첫머리 주의 1줄로 냄.
+//   12-12 실측 = 마지막 성공 2026-12-02 04:20(J20261201_200901), 12-02 17:26 이후 반영 213건. 반영 20건 이상이고 3일 넘게 성공이 없을 때만. 사건, CheckList 실행 없음
+const REALRUN_MIN = 20; const REALRUN_DAYS = 3;
+const RUN_TOOL_RE = /^tools[\\/](Harness|E2E)[\\/]/i;
+const jobMs = j => { const t = Date.parse(j && (j.endedAt || j.startedAt || j.createdAt) || ''); return Number.isFinite(t) ? t : 0; };
+const jobOk = j => Array.isArray(j && j.screens) && j.screens.some(s => s && !s.out && s.status === 'done');
+/** 순수 판정. jobs = job.json 목록, props = 개선안 목록. 반환 { lastOk, lastJob, applied, after: {상태: 건수}, show } */
+function realRunState(jobs, props, nowMs) {
+  const now = nowMs || Date.now(); let lastOk = 0; let lastJob = '';
+  for (const j of jobs || []) if (jobOk(j)) { const t = jobMs(j); if (t > lastOk) { lastOk = t; lastJob = j.id || ''; } }
+  const after = {}; for (const j of jobs || []) { if (jobOk(j)) continue; const t = jobMs(j); if (t > lastOk) { const k = j.status || 'unknown'; after[k] = (after[k] || 0) + 1; } }
+  let applied = 0; for (const p of props || []) { if (!p || p.status !== 'applied' || !(Number(p.appliedMs) > lastOk)) continue; if ((p.targets || []).some(t => RUN_TOOL_RE.test(String(t || '')))) applied++; }
+  const show = applied >= REALRUN_MIN && (!lastOk || now - lastOk > REALRUN_DAYS * 86400000);
+  return { lastOk, lastJob, applied, after, show };
+}
+const AFTER_KO = { fail: '실패', paused: '일시 중지', interrupted: '중단', cancel: '취소', cancelled: '취소', done: '끝(성공 화면 없음)' };
+function realRunItem(st) {
+  if (!st || !st.show) return null;
+  const afterTxt = Object.entries(st.after).map(([k, n]) => `${AFTER_KO[k] || k} ${n}건`).join(', ') || '없음';
+  const last = st.lastOk ? `마지막 성공 ${dfmt.fmtDT(nowLocal(st.lastOk))}(${st.lastJob})` : '성공 기록 없음';
+  return W(`CheckList 실행 없이 하네스, E2E 반영 ${st.applied}건 쌓임`, `${last}. 그 뒤 tools/Harness, tools/E2E 대상 반영 ${st.applied}건. 그 뒤 실패와 중단 ${afterTxt}. 다음 행동 = VMW 에서 화면 1개 CheckList 실행`, 'S6|realrun');
+}
+function realRunScan() {
+  const vd = P().vibeDir; const jd = path.join(vd, 'jobs'); const jobs = [];
+  for (const e of lsDir(jd)) if (e.isDirectory() && /^J\d{8}_\d{6}/.test(e.name)) { const j = readJson(path.join(jd, e.name, 'job.json'), null); if (j) jobs.push(Object.assign({ id: e.name }, j)); }
+  const st0 = realRunState(jobs, [], Date.now()); const pd = path.join(vd, 'orch', 'proposals'); const props = [];
+  for (const e of lsDir(pd)) { if (!e.isFile() || !e.name.endsWith('.json')) continue; const f = path.join(pd, e.name); let mt = 0; try { mt = fs.statSync(f).mtimeMs; } catch { } if (mt <= st0.lastOk) continue; const p = readJson(f, null); if (p) props.push(p); }
+  return realRunState(jobs, props, Date.now());
+}
+// 개선안 20261215033538_SELF(R571): 창 다시 로드 뒤 화면 확인만 남은 행은 남은 일로 세지 않음. '반영 뒤 확인 N건:' 줄은 계속 셈. 원장 상태는 바꾸지 않음
+const screenOnly = r => !!(r && r.reload) && /실화면|VS Code 화면/.test(String(r.text || '')) && !/^반영 뒤 확인 \d+건\s*:/.test(String(r.text || ''));
 function s6() {
-  const rows = ledger(); if (!rows) return R('S6', [], {}, '이력 수집 전(이력 탭의 지금 수집 실행 필요)');
-  const open = rows.filter(r => r.status === 'open'); const grp = s6Group(open);
-  const items = (open.length ? [W(`묶음 요약 ${open.length}건`, grp.line, 'S6|groups')] : []).concat(s6Items(open, 59));
-  const r = R('S6', items, { groups: Object.assign({}, grp.kinds, { over7: grp.over7 }), total: rows.length, open: open.length, confirmed: rows.filter(x => x.status === 'confirmed').length, dropped: rows.filter(x => x.status === 'dropped').length, reloadOpen: open.filter(x => x.reload).length, reloadLoaded: open.filter(x => x.reload && x.loaded).length });
-  r.count = open.length; return r;
+  let rr = null; try { rr = realRunScan(); } catch (e) { errlog.note('orch-selfcheck', 's6.realrun', e); }
+  const rrItem = realRunItem(rr);
+  const rows = ledger(); if (!rows) return R('S6', rrItem ? [rrItem] : [], rr ? { realRun: rr } : {}, rrItem ? '' : '이력 수집 전(이력 탭의 지금 수집 실행 필요)');
+  const open = rows.filter(r => r.status === 'open'); const cnt = open.filter(r => !screenOnly(r)); const nScreen = open.length - cnt.length; const grp = s6Group(cnt);
+  const sumLine = `${grp.line}${nScreen ? `. 창 다시 로드 뒤 화면 확인 ${nScreen}건은 세지 않음(R571)` : ''}`;
+  const items = (rrItem ? [rrItem] : []).concat(cnt.length ? [W(`묶음 요약 ${cnt.length}건`, sumLine, 'S6|groups')] : []).concat(s6Items(cnt, 59));
+  const r = R('S6', items, { realRun: rr, groups: Object.assign({}, grp.kinds, { over7: grp.over7 }), total: rows.length, open: open.length, screenOnly: nScreen, confirmed: rows.filter(x => x.status === 'confirmed').length, dropped: rows.filter(x => x.status === 'dropped').length, reloadOpen: open.filter(x => x.reload).length, reloadLoaded: open.filter(x => x.reload && x.loaded).length });
+  r.count = cnt.length; return r;
 }
 // 사건 · 개선안은 파일에서 직접 읽는다 — 감시기 · 에이전트를 시작하지 않은 곳(명령줄 점검)에서도 같은 값이 나온다(2026-11-19 21:46 실측: 시작 전에는 watch.list() 가 0건이었다)
 function dirJson(sub, limit) { const d = path.join(P().vibeDir, 'orch', sub); return lsDir(d).filter(e => e.isFile() && e.name.endsWith('.json')).map(e => e.name).sort().reverse().slice(0, limit || 1000).map(n => readJson(path.join(d, n), null)).filter(Boolean); }
@@ -527,15 +631,27 @@ const OPEN_ST = new Set(['pending', 'approved', 'applying', 'apply-failed']); co
 function propTail(d, names) {
   const out = [];
   for (const n of names) { const f = path.join(d, n); let s = null; try { s = fs.statSync(f); } catch { continue; } const c = propSt.get(n); let e = c && c.mt === s.mtimeMs && c.sz === s.size ? c : null;
-    if (!e) { const j = readJson(f, null); if (!j) continue; e = { mt: s.mtimeMs, sz: s.size, status: String(j.status || ''), id: j.id || n.replace(/\.json$/, ''), title: String(j.title || '').slice(0, 160), reason: String(j.reason || '').slice(0, 300), j: OPEN_ST.has(String(j.status || '')) ? j : null }; propSt.set(n, e); }
+    if (!e) { const j = readJson(f, null); if (!j) continue; if (propNow) propNow.set(f, { mt: s.mtimeMs, sz: s.size, j }); e = { mt: s.mtimeMs, sz: s.size, status: String(j.status || ''), id: j.id || n.replace(/\.json$/, ''), title: String(j.title || '').slice(0, 160), reason: String(j.reason || '').slice(0, 300), j: OPEN_ST.has(String(j.status || '')) ? j : null }; propSt.set(n, e); }
     out.push(e); }
   return out;
 }
 function propNames() { const d = path.join(P().vibeDir, 'orch', 'proposals'); return { d, names: lsDir(d).filter(e => e.isFile() && e.name.endsWith('.json')).map(e => e.name).sort().reverse() }; }
+// 개선안 20261216031558_SELF: 최신 500개와 BATCH JOB 목록 파일도 propTail 처럼 경로, 크기, 수정 시각이 같으면 읽은 값을 씀(propFull).
+//   부르는 쪽이 고쳐도 다음 목록에 섞이지 않게 사본(structuredClone)을 돌려줌. 이번에 쓰지 않은 경로는 표에서 지움. 반영, 저장 경로(imp.get, imp.save)는 종전처럼 파일을 바로 읽음
+//   propNow = propList 1번 안에서 propTail 이 읽은 파일. BATCH JOB 목록이 같은 파일을 다시 읽지 않게 함
+const propFull = new Map(); let propSeen = null; let propNow = null;
+function propRead(f) {
+  let s = null; try { s = fs.statSync(f); } catch { return null; } if (propSeen) propSeen.add(f);
+  const c = propFull.get(f); if (c && c.mt === s.mtimeMs && c.sz === s.size) return structuredClone(c.j); // PROP_FULL_CACHE
+  const n = propNow && propNow.get(f); const j = n && n.mt === s.mtimeMs && n.sz === s.size ? n.j : readJson(f, null); if (!j) { propFull.delete(f); return null; } propFull.set(f, { mt: s.mtimeMs, sz: s.size, j }); return structuredClone(j);
+}
 function propList() {
-  const { d, names } = propNames(); const L = names.slice(0, 500).map(n => readJson(path.join(d, n), null)).filter(Boolean);
+  propSeen = new Set(); propNow = new Map(); try { return propList0(); } finally { for (const k of propFull.keys()) if (!propSeen.has(k)) propFull.delete(k); propSeen = null; propNow = null; }
+}
+function propList0() {
+  const { d, names } = propNames(); const L = names.slice(0, 500).map(n => propRead(path.join(d, n))).filter(Boolean);
   try { const have = new Set(L.map(p => p.id)); for (const e of propTail(d, names.slice(500))) if (OPEN_ST.has(e.status) && !have.has(e.id)) { const j = e.j ? structuredClone(e.j) : null; if (j && OPEN_ST.has(String(j.status || ''))) { L.push(j); have.add(j.id); } } } catch (e) { errlog.note('orch-selfcheck', 'propListTail', e); }
-  try { const bt = batchM(); const st = bt ? bt.state() : null; if (st) { const have = new Set(L.map(p => p.id)); const d = path.join(P().vibeDir, 'orch', 'proposals'); for (const id of new Set([...(st.ids || []), ...(st.order || []), ...(st.deferred || [])].map(String))) { if (have.has(id)) continue; const p = readJson(path.join(d, `${id}.json`), null); if (p) { L.push(p); have.add(id); } } } } catch (e) { errlog.note('orch-selfcheck', 'propList', e); }
+  try { const bt = batchM(); const st = bt ? bt.state() : null; if (st) { const have = new Set(L.map(p => p.id)); const d = path.join(P().vibeDir, 'orch', 'proposals'); for (const id of new Set([...(st.ids || []), ...(st.order || []), ...(st.deferred || [])].map(String))) { if (have.has(id)) continue; const p = propRead(path.join(d, `${id}.json`)); if (p) { L.push(p); have.add(id); } } } } catch (e) { errlog.note('orch-selfcheck', 'propList', e); }
   return L;
 }
 /** 자가진단 입력 known: 끝나지 않은 안 전부 + 최근 반려, 대체 안 40건(앞 500개 밖 오래된 안 포함). 제목 160자, 사유 300자로 잘라 크기 고정(개선안 20261201120857_SELF) */
@@ -547,6 +663,14 @@ function knownList(list) {
   try { for (const e of propTail(d, names.slice(500))) if (/^(rejected|superseded)$/.test(e.status) && !seen.has(e.id)) { seen.add(e.id); done.push(cut(e)); } } catch (e) { errlog.note('orch-selfcheck', 'knownList', e); }
   done.sort((a, b) => String(b.id).localeCompare(String(a.id)));
   return open.concat(done.slice(0, 40));
+}
+/** 개선안 20261215030344_SELF: 진단 입력 known. BATCH JOB 이 켜져 앞글이 open_proposals.md 를 쓰고 그 파일이 있으면 미완료 안은 빼고 파일 경로와 건수만 적음. 아니면 knownList 그대로 */
+function knownInput(list) {
+  const all = knownList(list); let f = '';
+  try { f = batchM() ? path.join(P().vibeDir, 'orch', 'open_proposals.md') : ''; } catch (e) { errlog.note('orch-selfcheck', 'knownInput', e); f = ''; }
+  if (!f || !fs.existsSync(f)) return { known: all };
+  const rest = all.filter(x => !OPEN_ST.has(String(x.status || '')));
+  return { known: rest, knownOpenFile: { file: '.vibe/orch/open_proposals.md', count: all.length - rest.length } };
 }
 // ── S7 VMO 자기 상태 ──
 function s7() {
@@ -560,13 +684,61 @@ function s7() {
     // 개선안 20261126103110_SELF(L4 단계 원장 20261124000718_VISION 단계 4): need-user 사건 담당(계약) 건수. 사용자 = 사용자 행동 기록 있음, VMO = 원인 VM 코드 또는 행동 기록 없음(열린 일 장부가 이어 감)
     { const wl = mod('orch-worklist'); if (wl && typeof wl.needUserContract === 'function' && c.needUserContract !== false) { const nu = all.filter(x => x.status === 'need-user'); info.needUserOwner = { user: 0, vmo: 0 }; for (const x of nu) { try { info.needUserOwner[wl.needUserContract(x).owner]++; } catch { /* 건수만 */ } } } }
     const stale = all.filter(x => /^(open|acting|need-user)$/.test(x.status) && Date.now() - (x.ms || 0) > c.selfStaleIncidentHours * 3600000);
-    info.stale = stale.length; for (const x of stale.slice(0, 10)) items.push(W(`미해결 사건 ${Math.round((Date.now() - x.ms) / 3600000)}시간째: ${x.id}`, `${x.rule} ${String(x.title).slice(0, 120)} · 상태 ${x.status}`, `S7|stale|${x.id}`));
+    // 개선안 20261215021137_SELF: 사건의 proposal, handler.ref 안이 대기(pending, approved, applying, apply-failed)면 '개선안 대기' 1줄로 묶음. 그 밖의 사건은 오래된 순 10건, 끝에 안 상태
+    info.stale = stale.length; const WAIT_ST = /^(pending|approved|applying|apply-failed)$/; const pst = new Map();
+    const stOf = id => { if (!pst.has(id)) { const p = readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null); pst.set(id, p && p.status ? String(p.status) : ''); } return pst.get(id); };
+    const refsOf = x => [...new Set([x.proposal, x.handler && x.handler.ref].filter(v => typeof v === 'string' && v && /^[\w-]+$/.test(v)))];
+    const waiting = [], noWait = []; for (const x of stale) { const rs = refsOf(x).map(id => [id, stOf(id)]); const w = rs.find(([, s]) => WAIT_ST.test(s)); (w ? waiting : noWait).push({ x, w, rs }); }
+    const byOld = (a, b) => (a.x.ms || 0) - (b.x.ms || 0); waiting.sort(byOld); noWait.sort(byOld); info.staleWaiting = waiting.length; info.staleNoWait = noWait.length;
+    const hrs = x => Math.round((Date.now() - x.ms) / 3600000);
+    for (const { x, rs } of noWait.slice(0, 10)) { const ps = rs.filter(([, s]) => s).map(([id, s]) => `${id} ${s}`).join(', ') || '없음'; items.push(W(`미해결 사건 ${hrs(x)}시간째: ${x.id}`, `${x.rule} ${String(x.title).slice(0, 120)} · 상태 ${x.status} · 안 상태 ${ps}`, `S7|stale|${x.id}`)); }
+    if (waiting.length) { const o = waiting[0]; items.push(W(`미해결 사건 ${waiting.length}건 개선안 대기`, `가장 오래된 사건 ${o.x.id} ${hrs(o.x)}시간째 · 개선안 ${o.w[0]} ${o.w[1]}`, 'S7|stale|waiting')); }
   }
   if (agent && agent.status) { try { const s = agent.status(); info.agent = { on: s.on, enabled: s.enabled, busy: s.busy, queued: s.queued, askQueued: s.askQueued, perHour: s.perHour, maxPerHour: s.maxPerHour }; } catch { info.agent = null; /* 에이전트를 시작하지 않은 곳에서 돌린 점검 */ } }
   { const im = mod('orch-improve'); const pl = im && im.planLeft ? im.planLeft() : null; if (pl) items.push(W(`반영한 안의 계획 항목 ${pl.items.length}개 남음: ${pl.id}`, `tools/Harness/plan_state.json 남은 항목 ${pl.items.join(', ')}. 남은 동안 CheckList 가 시작되지 않음`, `S7|planLeft|${pl.id}`)); } // 개선안 20261129140130_VISION
   const evF = orchEv && orchEv.file(); if (evF) { try { info.eventsBytes = fs.statSync(evF).size; } catch { } }
   info.engine = engineState(((result().checks || {}).S7 || {}).info); if (info.engine.state === 'block') items.push(engineItem(info.engine));
+  try { const hb = hostBlockScan(path.join(P().vibeDir, 'orch', 'host_block.jsonl'), { startMs: initMs || 0, sleeps: hbSleeps() }); if (hb) { info.hostBlock = hb.info; if (hb.item) items.push(hb.item); } } catch (e) { errlog.note('orch-selfcheck', 'hostBlock', e); }
   return R('S7', items, info);
+}
+// 개선안 20261215030341_SELF: 최근 60분 확장(proc ext) 멈춤 합계. 파일 끝 2MB, 겹친 구간 1번, 절전 구간 뺌. 분모 = 60분, 그 안에 확장이 시작됐으면 시작 뒤 시간.
+//   합계 10% 이상이고 20건 이상 = 실패(키 S7|hostBlock), 5% 이상 = 경고. 파일 없음 = null. 멈춤을 줄이는 동작은 없음
+const HB_KEY = 'S7|hostBlock';
+let initMs = 0;
+/** 이벤트 기록(events.jsonl 끝 2MB)의 PC 절전 구간 watch.suspend → [{ from, to }] */
+function hbSleeps() { const out = []; try { for (const e of (orchEv && orchEv.tail ? orchEv.tail(2 * 1024 * 1024) : [])) if (e && e.type === 'watch.suspend' && Number(e.to_ms) > Number(e.from_ms)) out.push({ from: Number(e.from_ms), to: Number(e.to_ms) }); } catch (e) { errlog.note('orch-selfcheck', 'hbSleeps', e); } return out; }
+function hostBlockScan(file, o) {
+  o = o || {}; if (!file || !fs.existsSync(file)) return null;
+  const now = o.now || Date.now(); const winMs = 3600000; const from = Math.max(now - winMs, o.startMs || 0); const span = now - from; if (span <= 0) return null;
+  const size = fs.statSync(file).size; const len = Math.min(size, 2 * 1024 * 1024); const buf = Buffer.alloc(len);
+  const fd = fs.openSync(file, 'r'); try { fs.readSync(fd, buf, 0, len, size - len); } finally { fs.closeSync(fd); }
+  let lines = buf.toString('utf8').split(/\r?\n/); if (len < size) lines = lines.slice(1);
+  const segs = []; let profile = '';
+  for (const s of lines) {
+    if (!s.trim()) continue; let j; try { j = JSON.parse(s); } catch { continue; }
+    if (!j || j.proc !== 'ext') continue;
+    let a = Date.parse(j.from || j.at || ''); let b = Date.parse(j.to || ''); if (!(b > a) && a && j.ms > 0) b = a + j.ms; if (!(b > a)) continue;
+    a = Math.max(a, from); b = Math.min(b, now); if (!(b > a)) continue;
+    segs.push({ a, b, names: [].concat(j.tasks || []).map(t => String((t && t.name) || '')).filter(Boolean) });
+    const pf = [].concat(j.profiles || []).filter(Boolean); if (pf.length) profile = path.basename(String(pf[pf.length - 1]));
+  }
+  segs.sort((x, y) => x.a - y.a); const merged = [];
+  for (const s of segs) { const m = merged[merged.length - 1]; if (m && s.a <= m.b) { m.b = Math.max(m.b, s.b); for (const n of s.names) m.names.add(n); } else merged.push({ a: s.a, b: s.b, names: new Set(s.names) }); }
+  const sleeps = [].concat(o.sleeps || []);
+  let total = 0, n = 0, max = 0, noName = 0; const byName = {};
+  for (const m of merged) {
+    const slept = sleeps.reduce((x, z) => { const a = Math.max(m.a, z.from), b = Math.min(m.b, z.to); return b > a ? x + (b - a) : x; }, 0);
+    const d = m.b - m.a - slept; if (d <= 0) continue;
+    total += d; n++; if (d > max) max = d; if (!m.names.size) noName++; for (const k of m.names) byName[k] = (byName[k] || 0) + 1;
+  }
+  const pct = Math.round(total / span * 1000) / 10; const sec = Math.round(total / 1000);
+  const top = Object.entries(byName).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([k, v]) => `${k} ${v}건`).join(', ') || '없음';
+  const info = { sec, n, maxMs: max, pct, spanMin: Math.round(span / 60000), byName, noName, profile };
+  const detail = `최근 ${info.spanMin}분 중 멈춤 합계 ${sec}초(${pct}%), ${n}건, 최대 ${max}ms. 작업 이름별 ${top}. 이름 없음 ${noName}건. 최근 프로파일 ${profile || '없음'}`;
+  let item = null;
+  if (pct >= 10 && n >= 20) item = F(`확장 멈춤 합계 ${pct}%`, detail, HB_KEY);
+  else if (pct >= 5) item = W(`확장 멈춤 합계 ${pct}%`, detail, HB_KEY);
+  return { info, item };
 }
 // 개선안 20261130215842_VISION_2: 엔진 점검 결과 파일을 읽기만 함(새로 돌리지 않음). full 결과가 FAIL 이면 S7 항목 1건(키 S7|engine 고정, 사건 1건), full PASS 면 닫힘.
 //   quick 결과와 쓰는 중이라 읽지 못한 파일은 앞 판정을 유지. 단 quick PASS 이고 같은 지문의 full 통과 기록이 있으면 통과
@@ -597,6 +769,26 @@ function diffClass(a, b) { const ca = ((a && a.agent) || {}).cause_class; const 
 function reasonOf(x) { return String((x && x.detail) || '').split(' · ')[0].replace(/\d+/g, '#').trim(); }
 function diffReason(a, b) { if (!a || !b || a.rule !== 'R12' || b.rule !== 'R12') return false; const ra = reasonOf(a); const rb = reasonOf(b); return !!(ra && rb && ra !== rb); }
 function diffCause(a, b) { return diffClass(a, b) || diffReason(a, b); }
+// 개선안 20261216021337_SELF: 재발 판정을 '효력 뒤 근거 + 같은 실패 항목'으로 사건 갈래와 selfKey 갈래가 같이 씀. 사건 20261213_071453_R12_ALL(FAIL U62)을 원 사건 20261212_093708_R12_ALL(FAIL 원장 학습 U99) 재발로 셈,
+//   S2|flaky 항목이 7일 창의 반영 전 줄만으로 S8|20261215030342_SELF 를 올림(flaky 줄 마지막 12-16 00:08, 반영 00:32)
+/** 글의 'FAIL ' 줄 → [{ key, raw }]. key = 숫자를 # 로 바꾼 앞 30자. 'FAIL 1' 같은 건수 줄은 뺌 */
+function failKeys(text) { const out = []; for (const part of String(text || '').split(/ \/ | · /)) { const m = /^\s*FAIL\s+(.+)$/.exec(part); if (!m || /^\d+\s*$/.test(m[1])) continue; const raw = m[1].trim(); out.push({ key: raw.replace(/\d+/g, '#').slice(0, 30), raw }); } return out; }
+/** ev = { inc, src } 사건 갈래 | { item } selfKey 갈래(S2|flaky 면 flakyRead() 중 같은 파일, ms > t 줄. ev.flaky 로 줄 목록을 넘길 수 있음).
+ *  반환 'same'(재발) | 'none'(효력 뒤 근거 0건, 재발 아님) | 'diff'(고친 키와 근거 키 겹침 0) | null(한쪽 키 없음, 종전 판정) */
+function sameCauseAfter(p, ev, t) {
+  let evid;
+  if (ev && ev.inc) evid = failKeys(ev.inc.detail);
+  else if (ev && ev.item && /^S2\|flaky\|/.test(String(ev.item.key || ''))) { const file = String(ev.item.key).split('|')[2]; const rows = (ev.flaky || flakyRead()).filter(x => x && x.file === file && Number(x.ms) > t); if (!rows.length) return 'none'; evid = [].concat(...rows.map(x => failKeys(x.first))); }
+  else if (ev && ev.item && /^S2\|/.test(String(ev.item.key || ''))) evid = failKeys(ev.item.detail);
+  else return null;
+  if (!evid.length) return null;
+  const src = ev.src || (p && p.incident ? (ev.incs || incList()).find(x => x.id === p.incident) : null);
+  const keys = new Set(failKeys(src && src.detail).map(x => x.key));
+  const toks = keys.size ? [] : [...new Set(`${(p && p.title) || ''} ${(p && p.sig) || ''}`.match(/\bU\d+\b|\bt_[\w.-]+\.js\b/g) || [])];
+  if (!keys.size && !toks.length) return null;
+  const hit = e => keys.has(e.key) || toks.some(k => new RegExp(`(^|[^\\w])${k.replace(/[.]/g, '\\.')}($|[^\\w])`).test(e.raw));
+  return evid.some(hit) ? 'same' : 'diff';
+}
 // 개선안 20261204090329_SELF: 재발 서명(recurSig)이 셀 조건(넓은 조건 R12, R12|S숫자, events incident 밖)을 가지면 서명 건수로만 셈(orch-recursig.js hits, 효력 시각부터 감시 창 끝까지).
 //   서명이 없으면 같은 원 사건(incident)의 다른 안이 pending, apply-failed 인 동안 재발로 세지 않고 info.siblingPending 에 그 안 id 를 남김(사건 20261202_000107_R12_ALL: 744, 745 반영 뒤 746 pending 인데 재발 2건)
 const SIB_OPEN = /^(pending|apply-failed)$/;
@@ -621,9 +813,9 @@ function s8() {
       if (hs.recur) { const cut = !!hs.baseCut && hs.events > 0; const ids = hs.items.filter(x => x.kind === 'incident' && x.id).map(x => x.id); const evN = hs.items.filter(x => x.kind === 'event').length;
         items.push((cut ? W : F)(`개선안 반영 뒤 같은 사건 ${hs.n}건: ${p.title.slice(0, 60)}`, `개선안 ${p.id} 반영 ${dfmt.fmtDT(h.at)} · 효력 뒤 ${hs.n}건, 기준 ${hs.base}건${cut ? '(이벤트 기록 앞부분 없음, 기준 건수 미확인)' : ''} · 재발 ${ids.length ? ids.slice(0, 4).join(', ') : `이벤트 ${evN}건`} · 서명 ${sg.rules.concat(sg.events.map(e => e.type)).join(', ')}`, `S8|${p.id}`, { proposal: p.id })); } }
     else if (p.incident && (sibOf.get(p.incident) || []).some(id => id !== p.id)) { for (const id of sibOf.get(p.incident)) if (id !== p.id) sibSeen.add(id); }
-    else if (p.incident) { const src = watch.get(p.incident); if (src) { const cand = incs.filter(x => x.id !== src.id && x.rule === src.rule && x.sig === src.sig && (x.ms || 0) > t && (x.ms || 0) < win); nDiffReason += cand.filter(x => !diffClass(src, x) && diffReason(src, x)).length; const again = cand.filter(x => !diffCause(src, x)); if (again.length) items.push(F(`개선안 반영 뒤 같은 사건 ${again.length}건: ${p.title.slice(0, 60)}`, `개선안 ${p.id} 반영 ${dfmt.fmtDT(h.at)} · 재발 ${again.map(x => x.id).slice(0, 4).join(', ')}`, `S8|${p.id}`, { proposal: p.id })); } }
+    else if (p.incident) { const src = watch.get(p.incident); if (src) { const cand = incs.filter(x => x.id !== src.id && x.rule === src.rule && x.sig === src.sig && (x.ms || 0) > t && (x.ms || 0) < win); nDiffReason += cand.filter(x => !diffClass(src, x) && diffReason(src, x)).length; const again = cand.filter(x => { if (diffCause(src, x)) return false; const r = sameCauseAfter(p, { inc: x, src }, t); if (r === 'diff') nDiffReason++; return r !== 'diff' && r !== 'none'; }); if (again.length) items.push(F(`개선안 반영 뒤 같은 사건 ${again.length}건: ${p.title.slice(0, 60)}`, `개선안 ${p.id} 반영 ${dfmt.fmtDT(h.at)} · 재발 ${again.map(x => x.id).slice(0, 4).join(', ')}`, `S8|${p.id}`, { proposal: p.id })); } }
     // 있음 · 없음으로 판정되는 항목만 본다. 건수형(S6 · S9 · S10 · S11)은 일부만 고치는 안도 정상이고, S3 는 나중에 그 파일을 다시 고치면 다시 나온다(2026-11-20 00:33 잘못된 R12 4건)
-    if (p.selfKey && /^(S1|S2|S4|S5|S12)\|/.test(String(p.selfKey))) { const [sid] = String(p.selfKey).split('|'); const chk = cur.checks && cur.checks[sid]; const names = [...new Set([...(p.targets || []).map(x => String(x).split(/[\\/]/).pop()), ...(String(p.title || '').match(/[\w.-]+\.(?:py|js|ts|json|ps1|md|csv)\b/g) || [])].filter(n => n && n.length > 3))]; const still = chk && Date.parse(chk.at) > t && (chk.items || []).some(x => x.key === p.selfKey && (!names.length || names.some(n => `${x.what || ''} ${x.detail || ''}`.includes(n)))); /* 2026-11-26 16:1x: 목록형 점검(S4|inv|REGISTRY 등)은 다른 파일 누락도 같은 key 로 나옴. 개선안이 다룬 파일 이름이 지금 항목에 있을 때만 재발(20261126_155834_R12_ALL = form_scen_gen.py, checker_defect_scan.py 미등록을 11-21 set_vmo_rerun.py 안 재발로 셈) */ if (still) items.push(F(`자가 보완 뒤에도 남음: ${p.title.slice(0, 60)}`, `개선안 ${p.id} 반영 ${dfmt.fmtDT(h.at)} · 점검 항목 ${p.selfKey} 가 ${dfmt.fmtDT(chk.at)} 점검에 다시 나옴`, `S8|${p.id}`, { proposal: p.id })); }
+    if (p.selfKey && /^(S1|S2|S4|S5|S12)\|/.test(String(p.selfKey))) { const [sid] = String(p.selfKey).split('|'); const chk = cur.checks && cur.checks[sid]; const names = [...new Set([...(p.targets || []).map(x => String(x).split(/[\\/]/).pop()), ...(String(p.title || '').match(/[\w.-]+\.(?:py|js|ts|json|ps1|md|csv)\b/g) || [])].filter(n => n && n.length > 3))]; const still = chk && Date.parse(chk.at) > t && (chk.items || []).some(x => { if (!(x.key === p.selfKey && (!names.length || names.some(n => `${x.what || ''} ${x.detail || ''}`.includes(n))))) return false; const r = sameCauseAfter(p, { item: x, incs }, t); if (r === 'diff') nDiffReason++; return r !== 'diff' && r !== 'none'; }); /* 2026-11-26 16:1x: 목록형 점검(S4|inv|REGISTRY 등)은 다른 파일 누락도 같은 key 로 나옴. 개선안이 다룬 파일 이름이 지금 항목에 있을 때만 재발(20261126_155834_R12_ALL = form_scen_gen.py, checker_defect_scan.py 미등록을 11-21 set_vmo_rerun.py 안 재발로 셈) */ if (still) items.push(F(`자가 보완 뒤에도 남음: ${p.title.slice(0, 60)}`, `개선안 ${p.id} 반영 ${dfmt.fmtDT(h.at)} · 점검 항목 ${p.selfKey} 가 ${dfmt.fmtDT(chk.at)} 점검에 다시 나옴`, `S8|${p.id}`, { proposal: p.id })); }
   }
   const info = { applied: applied.length, waitingReload: waiting }; if (nDiffReason) info.diffReason = nDiffReason; if (sibSeen.size) info.siblingPending = [...sibSeen]; if (nSig) info.bySig = nSig;
   if (waitList.length) { const rw = reloadWaitItem(waitList, c); info.waitingOldestAt = rw.oldestAt; if (rw.item) items.push(rw.item); if (rw.remind) info.reloadRemind = rw.remind; }
@@ -664,7 +856,9 @@ const s10Grow = (key, bytes, items, label) => {
 //   마지막 수정과 이름의 날짜가 둘 다 selfDeleteMinDays(7)일 지난 것만 .vibe/orch/bak/<yyyymm>/<폴더>/ 로 옮김(삭제 안 함). 원본 파일마다 최근 bakKeepRecent(3)개는 남김.
 //   반영 중(applying) 개선안의 백업 태그와 그 id 가 든 이름은 건너뜀. 옮긴 목록 = .vibe/orch/bak/moved.jsonl. 끄기 = harness.json orch.bakKeepEnabled false
 //   폴더 기준 = 저장소 루트(P().root)의 tools/VibeManager, tools/Harness(시험은 임시 루트라 실제 폴더를 건드리지 않음)
-const BAK_DIRS = ['VibeManager', 'Harness'];
+// 개선안 20261215012538_SELF: 하위 폴더 tools/VibeManager/test, tools/Harness/verify 도 같은 규칙으로 옮김(12-15 실측 test/*.bak_* 31,412개, verify/*.bak_* 953개).
+//   1회 이동 수 상한 = o.max(기본 orch.bakKeepMax, 없으면 1000). 상한으로 남긴 수 = 결과 left. 다음 S10 점검이 이어서 옮김
+const BAK_DIRS = ['VibeManager', 'Harness', 'VibeManager/test', 'Harness/verify'];
 function bakDay(name) { const m = /\.bak_(?:[a-z]+_)?(\d{4})(\d{2})(\d{2})/i.exec(name); if (!m) return 0; const t = new Date(+m[1], +m[2] - 1, +m[3]).getTime(); return Number.isFinite(t) ? t : 0; }
 function applyingTags() {
   const imp = mod('orch-improve'); const tags = new Set(), ids = new Set(); if (!imp) return { tags, ids };
@@ -678,8 +872,9 @@ function gateApplyingIds(list, now) {
   return ids;
 }
 function bakKeep(o) {
-  o = o || {}; const c = cfg(); const out = { moved: 0, bytes: 0, kept: 0, skipped: 0, fail: 0 }; if (c.bakKeepEnabled === false || opts.bakKeep === false) return Object.assign(out, { off: true });
+  o = o || {}; const c = cfg(); const out = { moved: 0, bytes: 0, kept: 0, skipped: 0, fail: 0, left: 0 }; if (c.bakKeepEnabled === false || opts.bakKeep === false) return Object.assign(out, { off: true });
   const now = o.now || Date.now(); const minMs = (Number(c.selfDeleteMinDays) || 7) * 86400000; const keepN = Math.max(0, Number.isFinite(Number(c.bakKeepRecent)) ? Number(c.bakKeepRecent) : 3);
+  const maxN = [o.max, c.bakKeepMax, 1000].filter(v => v != null && v !== '').map(Number).find(v => Number.isFinite(v) && v >= 0);
   const ap = o.applying || applyingTags(); const dest = path.join(P().vibeDir, 'orch', 'bak'); const lines = [];
   for (const dn of BAK_DIRS) {
     const d = path.join(P().root, 'tools', dn); const groups = {};
@@ -691,6 +886,7 @@ function bakKeep(o) {
         const tag = f.name.slice(f.name.indexOf('.bak_') + 5);
         if ([...ap.tags].some(t => tag.startsWith(t)) || [...ap.ids].some(id => tag.includes(id))) { out.skipped++; return; }
         if (now - f.mtime < minMs || (f.day && now - f.day < minMs)) { out.kept++; return; }
+        if (out.moved + out.fail >= maxN) { out.left++; return; }
         const ref = new Date(f.day || f.mtime); const to = path.join(dest, `${ref.getFullYear()}${two(ref.getMonth() + 1)}`, dn); let tf = path.join(to, f.name);
         try { fs.mkdirSync(to, { recursive: true }); if (fs.existsSync(tf)) tf = `${tf}.${now}`; fs.renameSync(path.join(d, f.name), tf); out.moved++; out.bytes += f.size; lines.push(JSON.stringify({ at: nowLocal(now), from: `tools/${dn}/${f.name}`, to: path.relative(P().root, tf).replace(/\\/g, '/'), bytes: f.size, mtime: nowLocal(f.mtime) })); }
         catch (e) { out.fail++; errlog.note('orch-selfcheck', 'bakKeep', e); } // 쓰는 프로세스가 쥔 파일 = 다음 점검에서 다시
@@ -773,7 +969,7 @@ function styleL1(chk) {
 }
 // ── S12 설정 정합 ──
 function s12() {
-  const items = []; const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); const orch = (h && h.orch) || {}; const src = vmJsFiles().map(f => readText(path.join(vmDir(), f))).join('\n');
+  const items = []; const h = require('./vibe-ctx').readHarnessOf(P()); const orch = (h && h.orch) || {}; const src = vmJsFiles().map(f => readText(path.join(vmDir(), f))).join('\n');
   // 개선안 20261126190702_SELF: hook 스크립트(.claude/hooks, tools/Harness/hooks 의 .js, .ps1, .py, .sh, .bak_ 제외)가 읽는 orch 키도 '읽는 코드 있음'(실례 auto-improve-on-stop.js:17,20 orch.autoImproveOnStop, autoImproveMaxPerSession)
   const hookSrc = [path.join(P().root, '.claude', 'hooks'), path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'hooks')].flatMap(d => lsDir(d).filter(e => e.isFile() && /\.(js|cjs|mjs|ps1|py|sh)$/i.test(e.name) && !/\.bak_/.test(e.name)).map(e => readText(path.join(d, e.name)))).join('\n');
   const allSrc = `${src}\n${hookSrc}`;
@@ -810,12 +1006,12 @@ function s14() {
     ok += b.ok; fp += b.false; unk += b.unknown; noeff += b.noeffect; pend += b.pending; react += b.react; const judged = b.ok + b.false + b.noeffect + b.unknown;
     if (b.false) items.push(F(`${rule} 개입 오판 ${b.false}건`, `최근 ${st.days}일 개입 ${b.n}건 중 오판 ${b.false} · 맞음 ${b.ok} · 효과 없음 ${b.noeffect} · 미확인 ${b.unknown}. ${st.falses.filter(x => x.rule === rule).slice(-2).map(x => `${dfmt.fmtDT(x.at)} ${x.screen || ''} ${x.why}`).join(' / ').slice(0, 400)}`, `S14|${rule}|false`));
     if (judged >= 4 && b.unknown / judged > 0.5) items.push(W(`${rule} 사후 검증 미확인 ${b.unknown}/${judged}`, '개입 전제를 다시 확인할 원천이 부족함(장부 premise 보강 필요)', `S14|${rule}|unknown`));
-    if (b.noeffect >= 2) items.push(W(`${rule} 개입 효과 없음 ${b.noeffect}건`, '개입 뒤에도 같은 문제가 남음', `S14|${rule}|noeffect`));
+    if (b.noeffect >= 2) { const rc = (st.noeffects || []).filter(x => x.rule === rule).slice(-2).map(x => `${dfmt.fmtDT(x.at)} ${x.screen || ''} ${x.why}`).join(' / ').slice(0, 400); items.push(W(`${rule} 개입 효과 없음 ${b.noeffect}건`, `개입 뒤에도 같은 문제가 남음${rc ? `. 최근 사유 ${rc}` : ''}`, `S14|${rule}|noeffect`)); }
     if (b.react && !b.false) items.push(W(`${rule} 개입 뒤 사용자 재실행 ${b.react}건`, `VMO 가 멈춘 화면을 사용자가 ${c.userReactMin || 15}분 안에 다시 실행함. 오판 의심(판정은 맞음 또는 미확인)`, `S14|${rule}|react`));
   }
   for (const [rule, m] of Object.entries(st.observe || {})) if (m && m.mode === 'observe') items.push(W(`${rule} 관찰 모드`, `${dfmt.fmtDT(m.since || '')} 부터 사건만 올리고 개입하지 않음. 사유 ${String(m.why || '').slice(0, 200)}${m.proposal ? ` · 개선안 ${m.proposal} 반영 완료 때 해제` : ''}`, `S14|${rule}|observe`));
   if (st.overdue) items.push(W(`사후 검증 기한 지남 ${st.overdue}건`, '개입 뒤 판정이 나지 않은 채 기한이 지남(orch-ledger tick 확인)', 'S14|overdue'));
-  return R('S14', items, { days: st.days, total: st.total, ok, false: fp, noeffect: noeff, unknown: unk, pending: pend, react, observe: Object.keys(st.observe || {}).filter(k => st.observe[k] && st.observe[k].mode === 'observe') });
+  return R('S14', items, { days: st.days, total: st.total, ok, false: fp, noeffect: noeff, unknown: unk, pending: pend, react, undone: st.undone || 0, observe: Object.keys(st.observe || {}).filter(k => st.observe[k] && st.observe[k].mode === 'observe') });
 }
 // S15 진단 사다리(2026-11-20 플랜 K4): 올림 조건이 참인데 아직 진단이 안 돈 묶음 = 주의 · 개념 재정립(L4) 승인 대기 = 주의
 function ladderM() { const l = mod('orch-ladder'); if (l && !l.ready()) l.init({ paths: getPaths }); return l; }
@@ -895,7 +1091,10 @@ async function runCheck(id, o) {
   const eng = engineM(); const tmo = (id === 'S2' ? Number(cfg().selfTestTimeoutSec || 900) + 60 : (ENGINE_TMO_SEC[id] || 360)) * 1000;
   const fn = id === 'S13' ? '_s13Scan' : '_runLocal'; let r;
   try { r = await eng.call({ module: 'orch-selfcheck.js', fn, args: id === 'S13' ? [] : [id, { low: !!(o && o.low), undef: !!(o && o.undef), ...(o && o.watch ? { watch: o.watch } : {}) }], init: engineInit() }, { timeoutMs: tmo }); } catch (e) {
-    errlog.note('orch-selfcheck', `engine ${id}`, e); const x = await runLocal(id, o); x.info = Object.assign({}, x.info, { engineFail: String(e.message || e).slice(0, 200) }); return x;
+    // 개선안 20261214234822_SELF: 호출 중 엔진이 꺼짐(창 종료 deactivate → enable(false)) = 기록, 확장 안 실행 없이 closing 오류를 던짐(vm_errors engine S 12건 모두 0~47초 뒤 새 창 로드)
+    if (!eng.enabled()) { const c = new Error(`창 종료로 엔진 점검 ${id} 끊김`); c.closing = true; throw c; }
+    // 개선안 20261215235709_INC: stop() 거절(code ENGINE_STOPPED) = VM 오류로 남기지 않음. 같은 프로세스 재실행은 종전대로(12-15 23:47 engine S16 등 누계 13건)
+    if (!(e && e.code === 'ENGINE_STOPPED')) errlog.note('orch-selfcheck', `engine ${id}`, e); const x = await runLocal(id, o); x.info = Object.assign({}, x.info, { engineFail: String(e.message || e).slice(0, 200) }); return x;
   }
   if (id === 'S13') r = r ? await s13(r) : R('S13', [], {}, 'orch-usercheck.js 없음');
   r.info = Object.assign({}, r.info, { proc: 'engine' }); return r;
@@ -911,6 +1110,12 @@ function fingerprint() { return fpOf(fpMap()); }
 const vmWhy = (a, b) => `VM 파일 변경: ${extDiff(a, b, 6).join(', ')}`;
 // 개선안 20261129213255_SELF: 시험(S2)이 읽는 VM 밖 파일의 지문. nscm-fe/node_modules 는 넣지 않음. 목록을 읽다 오류가 나면 ''(재사용 안 함)
 const EXT_DIRS = ['tools/Harness', 'tools/Docs', 'tools/CloudPkg', 'tools/Analysis', '.claude/hooks'];
+// 개선안 20261216020317_INC: 다른 세션의 plan_state.py set/done 기록마다 S2 를 다시 잼(12-16 01:17~01:22 3건, 묶음 514초). 지문에서 뺌
+//   이 파일을 읽는 시험 4개(t_orch_ladder.js, t_plan_release.js, t_plan_release_cli.js, t_orch_usercheck.js)는 임시 루트의 자기 표본만 읽음
+const EXT_SKIP = new Set(['tools/Harness/plan_state.json']);
+// 개선안 20261216020319_INC: tools/Docs/_once = 다른 세션의 일회성 스크립트. 12-16 08:25 추적 표(s2_ext_deps.json)에서 이 폴더를 읽은 시험은 t_s1_undef.js 1개이고 지문 순회(extFp)가 읽은 것. 앞머리로 뺌
+const EXT_SKIP_PRE = ['tools/Docs/_once/'];
+const extSkip = k => EXT_SKIP.has(k) || EXT_SKIP_PRE.some(p => `${k}/`.startsWith(p));
 // 2026-12-02 사용자 지시 '남은 대기 시험 재사용 조건 점검, 보완': B20261202_110738 반영 전 게이트 6회가 S2(시험)를 다시 돌림(118~138초). 3회는 앞 반영 뒤 게이트와 VM 지문(fp)이 같았음.
 //   종전 = VM 밖 파일 지문을 크기:수정 시각으로 잼(같은 내용을 다시 써도 다름). 변경 = 파일은 내용 해시(크기:수정 시각이 같으면 앞서 잰 해시 재사용). 폴더는 종전대로 크기:수정 시각
 //   o.map = { fp, map: { 항목: 값 } } 를 돌려줌(재사용 못 한 이유에 바뀐 파일 이름을 적는 데 씀)
@@ -923,16 +1128,17 @@ function extFp(o) {
     const walk = rel => {
       const ents = fs.readdirSync(path.join(root, rel), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
       for (const e of ents) {
-        if (e.isDirectory()) { if (e.name !== '__pycache__') walk(`${rel}/${e.name}`); continue; }
+        if (e.isDirectory()) { if (e.name !== '__pycache__' && !extSkip(`${rel}/${e.name}`)) walk(`${rel}/${e.name}`); continue; }
         if (!/\.(?:py|js|json|csv|ps1)$/i.test(e.name) || e.name.includes('.bak_')) continue;
+        if (extSkip(`${rel}/${e.name}`)) continue;
         put(`${rel}/${e.name}`, fileHash(path.join(root, rel, e.name)));
       }
     };
     for (const d of EXT_DIRS) walk(d);
     const pk = path.join(root, '_artifacts', '_deploy_packages');
-    for (const e of fs.readdirSync(pk, { withFileTypes: true }).filter(x => x.isDirectory()).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
-      put(`pkg/${e.name}`, `${fhOf(path.join(pk, e.name, '00_README.md'))}:${stOf(path.join(pk, e.name, 'A_DB'))}`); // t_cloud_reveal.js 가 README 있는 마지막 패키지의 A_DB 목록을 읽음
-    }
+    // 개선안 20261214171937_INC: t_cloud_reveal.js:24~26 과 같은 방법(readdirSync 순서, 00_README.md 있는 폴더)으로 마지막 패키지 1개만 지문에 넣음
+    const pkLast = fs.readdirSync(pk).filter(d => fs.existsSync(path.join(pk, d, '00_README.md'))).pop();
+    if (pkLast) put(`pkg/${pkLast}`, `${fhOf(path.join(pk, pkLast, '00_README.md'))}:${stOf(path.join(pk, pkLast, 'A_DB'))}`);
     const fx = path.join(vmDir(), 'test', 'fixtures'); put('fx', stOf(fx));
     for (const e of lsDir(fx).filter(x => x.isFile() && !x.name.includes('.bak_'))) put(`fx/${e.name}`, fhOf(path.join(fx, e.name)));
     for (const f of EXT_VM) put(`vm/${f}`, fhOf(path.join(vmDir(), f)));
@@ -974,11 +1180,60 @@ function s2ReuseWhy(o) {
 function result() { return readJson(path.join(selfDir(), 'result.json'), { checks: {} }); }
 // 개선안 20261210022410_INC: 원인 수정 개선안(inc.proposal, handler.ref)이 pending(park 포함), applying 이면 항목이 잠시 사라져도 닫지 않음(개선안 대기).
 //   종전 = 20261210_001942_R12_ALL 이 개선안 20261210002528_INC pending 중 닫히고 01:00:43 같은 서명 새 사건, Claude 다시 호출
-/** 사건이 기다리는 개선안 id. 없으면 '' */
-function waitProp(inc) {
-  const ids = [...new Set([inc && inc.proposal, inc && inc.handler && inc.handler.ref].filter(x => typeof x === 'string' && x))];
-  for (const id of ids) { const p = readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null); if (p && /^(pending|applying)$/.test(p.status)) return id; }
+// 개선안 20261213134526_INC: 원인 수정이 효력을 낸 사건은 중복안이나 나중에 붙은 담당 안(handler.ref)이 대기여도 닫음.
+//   종전 = 20261210_113606_R12_ALL 서명을 recurSig.rules 에 든 20261210125021_VISION 이 12-12 10:58:32 효력을 냈는데 20261210203938_INC(park), 20261212212940_VISION(pending) 때문에 열려 있고 12-13 13:41 Claude 다시 호출
+const WAIT_FIX_MS = 24 * 3600000;
+/** 개선안 폴더 Map(id → 안). cache 가 있으면 syncIncidents 한 번에 1번만 읽음 */
+function propMap(cache) {
+  if (cache && cache.props) return cache.props;
+  const m = new Map(); const d = path.join(P().vibeDir, 'orch', 'proposals'); let fl = [];
+  try { fl = fs.readdirSync(d).filter(f => /\.json$/i.test(f)); } catch { fl = []; }
+  for (const f of fl) { const p = readJson(path.join(d, f), null); if (p) m.set(f.slice(0, -5), p); }
+  if (cache) cache.props = m; return m;
+}
+/** 사건이 기다리는 개선안 id. 없으면 ''. cache = 한 번 점검 안 개선안 폴더 재사용 */
+function waitProp(inc, cache) {
+  if (!inc) return ''; const props = propMap(cache || {}); const now = Date.now();
+  const last = Math.max(Number(inc.lastMs) || 0, Number(inc.ms) || Date.parse(inc.at) || 0);
+  const live = p => p && /^(pending|applying)$/.test(p.status); const effOf = p => Number(p && p.effectiveMs) || 0;
+  // (1) 같은 서명을 고친 안이 효력을 냈고 마지막 발생(또는 효력) 뒤 24시간이 지남 = 대기 아님
+  const sig = typeof inc.sig === 'string' ? inc.sig : '';
+  if (sig) for (const p of props.values()) {
+    const rules = (p && p.recurSig && Array.isArray(p.recurSig.rules)) ? p.recurSig.rules : [];
+    if (p.status === 'applied' && effOf(p) > (Number(inc.ms) || 0) && rules.includes(sig) && now - Math.max(last, effOf(p)) >= WAIT_FIX_MS) return '';
+  }
+  // (2) 자기 안은 superseded 면 supersededBy 를 끝까지 따라감(순환 막음)
+  let own = typeof inc.proposal === 'string' && inc.proposal ? inc.proposal : ''; const seen = new Set();
+  while (own && !seen.has(own)) { seen.add(own); const p = props.get(own); if (p && p.status === 'superseded' && typeof p.supersededBy === 'string' && p.supersededBy) own = p.supersededBy; else break; }
+  const op = own ? props.get(own) : null;
+  if (live(op)) return own;
+  // (3) 자기 안이 마지막 발생 뒤 효력을 냄 = 담당 안과 상관없이 대기 아님
+  if (op && op.status === 'applied' && effOf(op) > last) return '';
+  // (4) 종전대로 담당 안
+  const ref = inc.handler && typeof inc.handler.ref === 'string' ? inc.handler.ref : '';
+  if (ref && ref !== own && live(props.get(ref))) return ref;
   return '';
+}
+// 개선안 20261215021135_SELF: 담당이 autoapply 인 사건도 담당 안(handler.ref)을 대체 안 끝까지 따라가 applied 면 종전 조건으로 닫음.
+//   종전 = 20261204_072239_R12_ALL 등 5건이 안 applied 뒤에도 acting 으로 남음(diag_in.json S7 info.stale 52)
+/** 담당 autoapply 사건의 담당 안이 대체 안 끝까지 applied 인가. 안을 읽지 못하면 false(종전대로 건너뜀) */
+function autoRefDone(inc, cache) {
+  const ref = inc && inc.handler && typeof inc.handler.ref === 'string' ? inc.handler.ref : ''; if (!ref) return false;
+  const props = propMap(cache || {}); const p = props.get(ref); if (!p) return false;
+  const l = propState.lastOf(p, id => props.get(id) || null, true) || p; return l.status === 'applied';
+}
+// 개선안 20261215021135_SELF: 최신 400건 밖 사건 중 open, acting 인 R12 사건도 판정 대상에 더함. 이름, 크기, 수정 시각이 같으면 상태 캐시(incSt)를 씀(propTail 과 같은 방식)
+//   종전 = watch.list(400) 만 읽어 12-05 뒤 사건 815건에 밀린 12-04 사건이 범위 밖이었음
+const incSt = new Map();
+/** 최신 skip 건 밖의 open, acting R12 사건(파일에서 다시 읽은 값) */
+function incTail(skip) {
+  const d = path.join(P().vibeDir, 'orch', 'incidents'); const names = lsDir(d).filter(e => e.isFile() && e.name.endsWith('.json')).map(e => e.name).sort().reverse().slice(skip);
+  const out = []; const seen = new Set();
+  for (const n of names) { seen.add(n); const f = path.join(d, n); let s = null; try { s = fs.statSync(f); } catch { continue; } const c = incSt.get(n); let e = c && c.mt === s.mtimeMs && c.sz === s.size ? c : null;
+    if (!e) { const j = readJson(f, null); if (!j) continue; e = { mt: s.mtimeMs, sz: s.size, hit: j.rule === 'R12' && /^(open|acting)$/.test(String(j.status || '')) }; incSt.set(n, e); }
+    if (e.hit) { const j = readJson(f, null); if (j) out.push(j); } }
+  for (const n of [...incSt.keys()]) if (!seen.has(n)) incSt.delete(n);
+  return out;
 }
 /** 개선안 대기 사건을 닫지 않고 표시만 함(gone). 같은 표시는 1번만 기록 */
 function holdForProp(watch, inc, sid, pid) {
@@ -1040,25 +1295,26 @@ function syncIncidents(res, ran, hold) {
     if (it.level === 'warn') continue; now.add(it.key);
     if (raised[it.key] && watch.get(raised[it.key]) && !/^(resolved|closed)$/.test(watch.get(raised[it.key]).status)) {
       const w = watch.get(raised[it.key]); // 개선안 대기로 남긴 사건에 같은 항목이 다시 나오면 횟수만 올림
-      if (w.gone) watch.update(w.id, { gone: false, count: (w.count || 1) + 1, lastAt: new Date().toISOString(), lastMs: Date.now() }, { by: 'VMO', what: `${id} 항목 다시 나옴. 개선안 ${waitProp(w) || '대기'} 처리 전이라 새 사건 없이 횟수만 올림`, grade: 'A' });
+      if (w.gone) watch.update(w.id, { gone: false, count: (w.count || 1) + 1, lastAt: new Date().toISOString(), lastMs: Date.now() }, { by: 'VMO', what: `${id} 항목 다시 나옴. 개선안 ${waitProp(w, rc) || '대기'} 처리 전이라 새 사건 없이 횟수만 올림`, grade: 'A' });
       continue;
     }
     { // 장부에 없는 개선안 대기 사건(gone)도 같은 항목이면 다시 연결하고 횟수만 올림
-      const w = watch.list(400).find(x => x.rule === 'R12' && x.gone && !/^(resolved|closed)$/.test(x.status) && (x.evidence || {}).key === it.key && waitProp(x));
-      if (w) { watch.update(w.id, { gone: false, count: (w.count || 1) + 1, lastAt: new Date().toISOString(), lastMs: Date.now() }, { by: 'VMO', what: `${id} 항목 다시 나옴. 개선안 ${waitProp(w)} 처리 전이라 새 사건 없이 횟수만 올림`, grade: 'A' }); raised[it.key] = w.id; continue; }
+      const w = watch.list(400).find(x => x.rule === 'R12' && x.gone && !/^(resolved|closed)$/.test(x.status) && (x.evidence || {}).key === it.key && waitProp(x, rc));
+      if (w) { watch.update(w.id, { gone: false, count: (w.count || 1) + 1, lastAt: new Date().toISOString(), lastMs: Date.now() }, { by: 'VMO', what: `${id} 항목 다시 나옴. 개선안 ${waitProp(w, rc)} 처리 전이라 새 사건 없이 횟수만 올림`, grade: 'A' }); raised[it.key] = w.id; continue; }
     }
     if (hold && hold[it.key]) continue;
     const inc = watch.raise('R12', { screen: '', sig: `R12|${it.key}`, key: id, title: `VM 자가진단 ${id} ${NAMES[id]}: ${it.what}`.slice(0, 200), detail: it.detail, evidence: { check: id, key: it.key, file: it.file || '', result: '.vibe/orch/selfcheck/result.json' } });
     if (inc) { raised[it.key] = inc.id; fresh.push(inc.id); }
   }
-  for (const [key, incId] of Object.entries(raised)) { const sid = key.split('|')[0]; if (!ran.includes(sid) || now.has(key)) continue; const inc = watch.get(incId); const wp = inc && !/^(resolved|closed)$/.test(inc.status) ? waitProp(inc) : ''; if (wp) { holdForProp(watch, inc, sid, wp); continue; } const rg = inc && !/^(resolved|closed)$/.test(inc.status) ? s5Recur(inc, rc) : null; if (rg) { holdForRecur(watch, inc, sid, rg); continue; } if (inc && !/^(resolved|closed)$/.test(inc.status)) watch.update(incId,{ status: 'resolved' }, { by: 'VMO', what: `다시 점검한 결과 ${sid} 항목에서 사라짐`, grade: 'A' }); delete raised[key]; }
+  for (const [key, incId] of Object.entries(raised)) { const sid = key.split('|')[0]; if (!ran.includes(sid) || now.has(key)) continue; const inc = watch.get(incId); const wp = inc && !/^(resolved|closed)$/.test(inc.status) ? waitProp(inc, rc) : ''; if (wp) { holdForProp(watch, inc, sid, wp); continue; } const rg = inc && !/^(resolved|closed)$/.test(inc.status) ? s5Recur(inc, rc) : null; if (rg) { holdForRecur(watch, inc, sid, rg); continue; } if (inc && !/^(resolved|closed)$/.test(inc.status)) watch.update(incId,{ status: 'resolved' }, { by: 'VMO', what: `다시 점검한 결과 ${sid} 항목에서 사라짐`, grade: 'A' }); delete raised[key]; }
   // 개선안 20261201011251_SELF: 닫힌 뒤 다시 열려 장부(raised.json)에 없는 R12 사건도 이번 점검 결과로 닫음. 반영 중, 조치 중, need-user, 점검 오류가 난 항목의 사건은 빼고 봄
   { const held = new Set(Object.values(raised)); let cur = ''; try { const ag = mod('orch-agent'); cur = (ag && ag.status().current) || ''; } catch { cur = ''; } // 에이전트 시작 전 = 조치 중 없음
-    for (const inc of watch.list(400)) {
+    let tail = []; try { tail = incTail(400); } catch (e) { errlog.note('orch-selfcheck', 'incTail', e); tail = []; }
+    for (const inc of watch.list(400).concat(tail)) {
       const ev = inc.evidence || {};
       if (inc.rule !== 'R12' || !/^(open|acting)$/.test(inc.status) || !ev.key || !ran.includes(ev.check) || now.has(ev.key) || held.has(inc.id)) continue;
-      if (inc.id === cur || (inc.handler && inc.handler.by === 'autoapply') || now.has(`${ev.check}|error`)) continue;
-      { const wp = waitProp(inc); if (wp) { holdForProp(watch, inc, ev.check, wp); continue; } }
+      if (inc.id === cur || (inc.handler && inc.handler.by === 'autoapply' && !autoRefDone(inc, rc)) || now.has(`${ev.check}|error`)) continue;
+      { const wp = waitProp(inc, rc); if (wp) { holdForProp(watch, inc, ev.check, wp); continue; } }
       { const rg = s5Recur(inc, rc); if (rg) { holdForRecur(watch, inc, ev.check, rg); continue; } }
       watch.update(inc.id, { status: 'resolved' }, { by: 'VMO', what: `다시 점검한 결과 ${ev.check} 항목에서 사라짐`, grade: 'A' });
     } }
@@ -1080,18 +1336,24 @@ async function run(which, why, o) {
   running = (async () => {
     const t0 = Date.now(); const res = result(); res.checks = res.checks || {}; const fp0m = fpMap(); const fp = fpOf(fp0m); delete res.reused; delete res.staleWhy;
     const ext0m = ids.includes('S2') ? extFp({ map: true }) : null; const ext0 = ext0m ? ext0m.fp : ''; if (ext0m && ext0m.map) writeJson(path.join(selfDir(), 's2_ext.json'), { at: nowLocal(), fp: ext0, map: ext0m.map }); // 2026-12-02 재사용 못 한 이유(바뀐 파일) 비교용
-    { const c0 = cfg(); if (c0.hotReload !== false && c0.hotReloadStale !== false && opts.hotStale !== false) { try { const wait = []; const st = staleHot({ wait }); if (st.length || wait.length) { const hr = hotReload(st); res.hotStale = { files: st, hot: hr.hot, fail: [...hr.fail, ...wait.map(x => x.why)] }; } else delete res.hotStale; const ask = wait.filter(x => !waitAsked.has(x.why)); if (ask.length && reloadGate) { ask.forEach(x => waitAsked.add(x.why)); reloadGate.request(ask.map(x => x.file)); } } catch (e) { errlog.note('orch-selfcheck', 'staleHot', e); } } }
+    { const c0 = cfg(); if (c0.hotReload !== false && c0.hotReloadStale !== false && opts.hotStale !== false) { try { const wait = []; const st = staleHot({ wait }); if (st.length || wait.length) { const hr = hotReload(st); engineHotReload(hr.hot); res.hotStale ={ files: st, hot: hr.hot, fail: [...hr.fail, ...wait.map(x => x.why)] }; } else delete res.hotStale; const ask = wait.filter(x => !waitAsked.has(x.why)); if (ask.length && reloadGate) { ask.forEach(x => waitAsked.add(x.why)); reloadGate.request(ask.map(x => x.file)); } } catch (e) { errlog.note('orch-selfcheck', 'staleHot', e); } } }
     // 개선안 20261210164625_INC: 게이트 회차만 시험 도중 지문을 봄. 마지막 다시 잼(restaleNo 2)은 뒤에 잴 회차가 없어 끝까지 실행(멈추면 판정할 시험 결과가 없음)
-    const c1 = cfg(); const fpWatch = isGateWhy(why) && c1.gateFpPoll !== false && (Number(o && o.restaleNo) || 0) < 2 ? { fp, map: fp0m, ext: ext0, sec: Number(c1.gateFpPollSec) || DEF.gateFpPollSec } : null; let stopWhy = '';
+    const c1 = cfg(); const fpWatch = isGateWhy(why) && c1.gateFpPoll !== false && (Number(o && o.restaleNo) || 0) < 2 ? { fp, map: fp0m, ext: ext0, extMap: ext0m && ext0m.map, sec: Number(c1.gateFpPollSec) || DEF.gateFpPollSec } : null; let stopWhy = '';
     for (const id of ids) {
       say('progress', { id, name: NAMES[id], gate: bg }); const t1 = Date.now(); let r;
-      try { r = await lag(engineOn(id) ? `엔진 대기 자가진단 ${id}` : `자가진단 ${id}`, () => runCheck(id, { low: bg, undef: id === 'S1' && isGateWhy(why), ...(id === 'S2' && fpWatch ? { watch: fpWatch } : {}) })); } catch (e) { errlog.note('orch-selfcheck', id, e); r = R(id, [F(`${id} 점검 중 오류`, e.message, `${id}|error`)], {}); }
+      try { r = await lag(engineOn(id) ? `엔진 대기 자가진단 ${id}` : `자가진단 ${id}`, () => runCheck(id, { low: bg, undef: id === 'S1' && isGateWhy(why), ...(id === 'S2' && fpWatch ? { watch: fpWatch } : {}) })); } catch (e) {
+        // 개선안 20261214234822_SELF: 창 종료로 끊긴 회차 = 남은 점검, result.json 쓰기, 사건 연결, 설치 폴더 동기화 없이 끝냄(앞 회차 결과 파일은 그대로)
+        if (e && e.closing) return { closing: true, why: e.message, at: nowLocal() };
+        errlog.note('orch-selfcheck', id, e); r = R(id, [F(`${id} 점검 중 오류`, e.message, `${id}|error`)], {}); }
       r.at = nowLocal(); r.ms = Date.now() - t1; r.fp = fp; if (id === 'S2') r.extFp = ext0; res.checks[id] = r;
       if (id === 'S2' && r.info && r.info.stopped) { stopWhy = r.info.stopped; ids = ids.slice(0, ids.indexOf('S2') + 1); break; } // 다시 잴 회차라 남은 점검(S4)은 하지 않음
     }
     // 개선안 20261126214604_REVIEW_2: 시작 때 잰 지문과 끝난 뒤 지문이 다르면 그 회차 S1~S4 결과는 지난 파일 기준(11-26 17:14:51 S2 LOAD_FAIL workbench.js 등 R12 사건이 5~46분 안에 '다시 점검한 결과 사라짐'으로 닫힘)
     const fpEndM = fpMap(); const fpEnd = fpOf(fpEndM); res.stale = fpEnd !== fp && ids.some(i => FP_CHECKS.includes(i)); if (stopWhy) res.stale = true; if (res.stale) { res.staleFp = fpEnd; res.staleWhy = fpEnd !== fp ? vmWhy(fp0m, fpEndM) : stopWhy; fpChecked = ''; }
-    if (ids.includes('S2')) { const e1 = extFp({ map: true }); if (fpEnd !== fp || e1.fp !== ext0) { res.checks.S2.stale = true; res.checks.S2.staleWhy = fpEnd !== fp ? vmWhy(fp0m, fpEndM) : `VM 밖 파일 변경: ${extDiff(ext0m && ext0m.map, e1.map, 6).join(', ')}`; } else if (stopWhy) { res.checks.S2.stale = true; res.checks.S2.staleWhy = stopWhy; } } // 개선안 20261129213255_SELF: 뒤 회차가 res.stale 을 덮어써도 S2 에 남음
+    if (ids.includes('S2')) { const e1 = extFp({ map: true }); let extSame = e1.fp === ext0;
+      // 개선안 20261216020630_INC: VM 밖 파일만 바뀌었으면 그 파일을 읽는 시험만 다시 실행해 S2 를 고침(고를 수 없으면 종전대로 stale)
+      if (!extSame && fpEnd === fp && !stopWhy && res.checks.S2) { let px = null; try { px = await s2ExtPatch(res.checks.S2, ext0m && ext0m.map, e1, fp); } catch (e) { errlog.note('orch-selfcheck', 's2ExtPatch', e); } if (px) { res.checks.S2 = px; extSame = true; writeJson(path.join(selfDir(), 's2_ext.json'), { at: nowLocal(), fp: e1.fp, map: e1.map }); } }
+      if (fpEnd !== fp || !extSame) { res.checks.S2.stale = true; res.checks.S2.staleWhy = fpEnd !== fp ? vmWhy(fp0m, fpEndM) : `VM 밖 파일 변경: ${extDiff(ext0m && ext0m.map, e1.map, 6).join(', ')}`; } else if (stopWhy) { res.checks.S2.stale = true; res.checks.S2.staleWhy = stopWhy; } } // 개선안 20261129213255_SELF: 뒤 회차가 res.stale 을 덮어써도 S2 에 남음
     if (o && o.reuseS2 && s2Reusable({ allowFail: !!o.reuseS2Fail })) res.reused = ['S2'];
     // 설치 폴더 자동 동기화: 구문 · 시험 · 정합이 지금 파일 상태로 통과했을 때만. 2026-11-20 개선안 VISION_3: 사건 연결(syncIncidents) 전에 동기화하고 S3 를 다시 잰다. 조건이 안 맞거나 동기화 뒤에도 차이가 남으면 종전대로 R12 사건을 올린다(digest7d R12 51건 중 50건이 같은 회차 동기화로 닫힘)
     const c = cfg(); const okNow = id => res.checks[id] && (id === 'S2' ? s2Pass(res.checks[id]) : res.checks[id].status === 'ok') && res.checks[id].fp === fp;
@@ -1177,19 +1439,36 @@ function sameStateRun(w) {
   return s.extFp === extFp();
 }
 /** 정기 무거운 점검 1회(tick). s2Reusable() 가 맞고 selfHeavyHours 가 지나지 않았으면 S2 를 빼고 실행하고 history.jsonl 에 reused ['S2'] 를 남김. ids = 시험용 점검 목록(기본 HEAVY + LIGHT) */
-function heavyRun(now, fp, ids) {
+async function heavyRun(now, fp, ids) {
   const c = cfg(); const all = ids || [...HEAVY, ...LIGHT]; const due = now - lastHeavy >= c.selfHeavyHours * 3600000;
-  const skipS2 = !due && all.includes('S2') && s2Reusable();
+  let skipS2 = !due && all.includes('S2') && s2Reusable(); let extRerun = null;
+  // 개선안 20261216034537_SELF: 앞 S2 가 VM 밖 변경으로만 못 쓰게 됐으면 그 파일을 읽는 시험만 다시 실행해 앞 S2 를 고쳐 씀(고를 수 없거나 실패가 남으면 종전대로 전체)
+  if (!skipS2 && !due && all.includes('S2') && !running && /^VM 밖 파일 변경/.test(s2ReuseWhy())) {
+    try {
+      const rs = result(); const s = (rs.checks || {}).S2; const saved = readJson(path.join(selfDir(), 's2_ext.json'), null); const ex = extFp({ map: true });
+      const px = s && saved && saved.fp === s.extFp ? await s2ExtPatch(s, saved.map, ex, s.fp) : null;
+      if (px && !running) { rs.checks.S2 = px; writeJson(path.join(selfDir(), 'result.json'), rs); writeJson(path.join(selfDir(), 's2_ext.json'), { at: nowLocal(), fp: ex.fp, map: ex.map }); extRerun = px.info.extRerun; skipS2 = s2Reusable(); }
+    } catch (e) { errlog.note('orch-selfcheck', 'heavyRun s2ExtPatch', e); }
+  }
   fpChecked = fp; lastLight = now; if (!skipS2) lastHeavy = now;
   const why = fp !== (result().fp || '') ? 'VM 파일 변경' : '정기';
-  return skipS2 ? run(all.filter(x => x !== 'S2'), why, { reuseS2: true }) : run(ids ? all : 'heavy', why);
+  return skipS2 ? run(all.filter(x => x !== 'S2'), why, extRerun ? { reuseS2: true, extRerun } : { reuseS2: true }) : run(ids ? all : 'heavy', why);
 }
 /** 개선안 반영 게이트: 구문 → 시험 → 정합(+ o.targets 가 VM .js 면 문장 규칙 증감). o.styleBase = 반영 전 게이트의 style. o.baseline = 반영 전 게이트(같은 파일 상태에서 통과한 S2 를 다시 씀). 반환 { ok, checks: {S1,S2,S4}, text, style } */
 async function gate(o) {
   o = o || {}; const propId = String(o.propId || gateApplyingIds().join(',')).slice(0, 200); const ro = { logFp: true, post: !o.baseline, restaleNo: 0, propId }; // 개선안 20261209075235_REVIEW: 부른 안 id(o.propId, 없으면 반영 중 안 id)
   // 개선안 20261201065647_REVIEW: 실행 중인 점검이 있으면 끝을 기다린 뒤 판단(종전 = run() 이 그 점검 결과를 돌려줘 S2 를 다시 돌거나, 가벼운 점검이면 S2 를 재지 않은 결과를 받음. 12-01 04:44, 06:01 게이트 726.5초)
   const waited = await waitIdle();
-  const reuseWhy = o.baseline ? s2ReuseWhy({ allowFail: true }) : ''; if (reuseWhy) ro.reuseWhy = reuseWhy; // 2026-12-02 재사용 못 한 이유를 기록(history.jsonl reuseWhy, 게이트 문구)
+  let reuseWhy = o.baseline ? s2ReuseWhy({ allowFail: true }) : '';
+  // 개선안 20261216020630_INC: 반영 전 게이트에서 앞 S2 가 VM 밖 변경으로만 못 쓰게 됐으면 그 파일을 읽는 시험만 다시 실행해 앞 S2 를 고쳐 씀(고를 수 없으면 종전대로 전체)
+  if (o.baseline && /^VM 밖 파일 변경/.test(reuseWhy) && !sameStateRun(waited)) {
+    try {
+      const rs = result(); const s = (rs.checks || {}).S2; const saved = readJson(path.join(selfDir(), 's2_ext.json'), null); const now = extFp({ map: true });
+      const px = s && saved && saved.fp === s.extFp ? await s2ExtPatch(s, saved.map, now, s.fp) : null;
+      if (px && !running) { rs.checks.S2 = px; writeJson(path.join(selfDir(), 'result.json'), rs); writeJson(path.join(selfDir(), 's2_ext.json'), { at: nowLocal(), fp: now.fp, map: now.map }); const w2 = s2ReuseWhy({ allowFail: true }); ro.extRerun = px.info.extRerun; reuseWhy = w2; }
+    } catch (e) { errlog.note('orch-selfcheck', 'gate s2ExtPatch', e); }
+  }
+  if (reuseWhy) ro.reuseWhy = reuseWhy; // 2026-12-02 재사용 못 한 이유를 기록(history.jsonl reuseWhy, 게이트 문구)
   let res = null; let usedWaited = false;
   if (o.baseline && sameStateRun(waited)) { res = waited; usedWaited = true; } // 기다린 점검이 지금 파일 상태로 S1, S2, S4 를 쟀으면 그 결과(실패 포함)를 씀
   if (!res && o.baseline && !reuseWhy) { const r = await runIdle(['S1', 'S4'], '개선안 반영 게이트', { logFp: true, reuseS2: true, reuseS2Fail: true, restaleNo: 0, propId }); if (r.reused) res = r; } // 개선안 20261129213255_SELF: S1, S4 실행 뒤 조건이 어긋나면 아래에서 3개를 실행
@@ -1270,6 +1549,13 @@ async function feGate(targets) {
 }
 
 // ── Claude 진단(읽기 전용) → 개선안 ──
+/** 개선안 20261213043228_SELF: 진단 결과 안의 key 를 selfKey 로 쓸지 정함. 입력 checks 항목 key 이고, 사용자 지적 항목(S13|U<n>, S13|R<n>)이면 안의 제목, sig, 근거가 그 지적을 가리켜야 씀. 아니면 selfKey 빈 값, 원래 값은 aiKey */
+function diagKeyOf(o, checks) {
+  const key = String((o && o.key) || ''); if (!key) return { selfKey: '', aiKey: '' };
+  const it = (checks || []).flatMap(x => x.items || []).find(x => x && x.key === key); const m = /^S13\|([UR]\d+)(\||$)/.exec(key); const l = m ? ladderM() : null;
+  const hit = !!it && (!m || !!(l && l.mentionsUid(o, m[1], key, l.userQuotes()[m[1]])));
+  return hit ? { selfKey: key, aiKey: '' } : { selfKey: '', aiKey: key };
+}
 /** o.incidents = 열린 일 장부가 넘긴 사건 id(worklistCycle). 입력 openIncidents 로 들어가고, 어긋난 점검과 오류 기록이 0건이어도 진단한다 */
 async function diagnose(manual, o) {
   const agent = mod('orch-agent'); const imp = mod('orch-improve'); if (!agent || !imp) return { ok: false, why: '에이전트 모듈 없음' };
@@ -1279,7 +1565,7 @@ async function diagnose(manual, o) {
   const openIncidents = watch ? o.incidents.map(id => { let i = null; try { i = watch.get(id); } catch { i = null; } return i ? { id: i.id, rule: i.rule, key: i.key || '', sig: i.sig || '', title: String(i.title || '').slice(0, 200), at: i.at || '', status: i.status } : null; }).filter(Boolean) : [];
   // 개선안 20261202040956_SELF: 지금 파일 지문과 다른 S1~S4 결과(되돌린 반영의 게이트 실패)는 진단 입력에서 뺌. fp 없는 옛 결과는 넣음
   const bad = Object.values(res.checks || {}).filter(x => (x.status === 'fail' || x.status === 'warn') && x.id !== 'S16'); const fpNow = fingerprint(); const old = x => FP_CHECKS.includes(x.id) && x.fp && x.fp !== fpNow;
-  const input = { at: nowLocal(), openIncidents, droppedStale: bad.filter(old).map(x => `${x.id} ${x.name || NAMES[x.id] || ''}`.trim()), checks: bad.filter(x => !old(x)).map(x => ({ id: x.id, name: x.name, status: x.status, count: x.count, at: x.at, info: x.info, items: x.items.slice(0, 20) })), errors: errlog.stats(Date.now() - 7 * 86400000).slice(0, 15), repeatFiles: hs ? (hs.repeatFiles || []).slice(0, 15) : [], repeatAsks: hs ? (hs.repeatAsks || []).slice(0, 15) : [], unverifiedOpen: rows.filter(r => r.status === 'open').slice(0, 40).map(r => ({ id: r.id, date: r.date, title: r.title, text: r.text, loaded: r.loaded })), failed: propList().filter(x => x.status === 'apply-failed').slice(0, 10).map(x => ({ id: x.id, title: x.title, targets: x.targets, tries: x.autoTries || 1, why: String(((x.history || []).filter(h => /반영 실패/.test(h.what || '')).pop() || {}).what || '').slice(0, 500) })), known: knownList() };
+  const input = { at: nowLocal(), openIncidents, droppedStale: bad.filter(old).map(x => `${x.id} ${x.name || NAMES[x.id] || ''}`.trim()), checks: bad.filter(x => !old(x)).map(x => ({ id: x.id, name: x.name, status: x.status, count: x.count, at: x.at, info: x.info, items: x.items.slice(0, 20) })), errors: errlog.stats(Date.now() - 7 * 86400000).slice(0, 15), repeatFiles: hs ? (hs.repeatFiles || []).slice(0, 15) : [], repeatAsks: hs ? (hs.repeatAsks || []).slice(0, 15) : [], unverifiedOpen: rows.filter(r => r.status === 'open' && !screenOnly(r)).slice(0, 40).map(r => ({ id: r.id, date: r.date, title: r.title, text: r.text, loaded: r.loaded })), failed: propList().filter(x => x.status === 'apply-failed').slice(0, 10).map(x => ({ id: x.id, title: x.title, targets: x.targets, tries: x.autoTries || 1, why: String(((x.history || []).filter(h => /반영 실패/.test(h.what || '')).pop() || {}).what || '').slice(0, 500) })) }; Object.assign(input, knownInput());
   if (!input.checks.length && !input.errors.length && !openIncidents.length) { say('diag', { text: '진단 생략: 어긋난 점검 항목과 오류 기록 0건' }); return { skipped: true, why: '어긋난 항목 0건' }; }
   const inF = path.join(selfDir(), 'diag_in.json'); writeJson(inF, input); const rel = path.relative(P().root, inF).replace(/\\/g, '/');
   const prompt = diagPrompt(c, rel);
@@ -1290,7 +1576,7 @@ async function diagnose(manual, o) {
   if (!r.ok && !out) { meta.lastResult = `진단 실패 exit ${r.code}${r.timedOut ? ' (시간 초과)' : ''}`; writeJson(path.join(selfDir(), 'diag_meta.json'), meta); agent.say('end', { id: 'selfdiag', ok: false, text: meta.lastResult }); say('diag', { text: meta.lastResult }); return { ok: false }; }
   if (!out || !Array.isArray(out.proposals)) { meta.lastResult = '결과 JSON 없음'; writeJson(path.join(selfDir(), 'diag_meta.json'), meta); agent.say('end', { id: 'selfdiag', ok: false, text: meta.lastResult }); say('diag', { text: meta.lastResult }); return { ok: false }; }
   let added = 0, dups = 0;
-  for (const o of out.proposals.slice(0, c.proposalMaxPerDiag)) { if (!o || !o.title || !o.evidence) continue; const a = imp.add(Object.assign({}, o, { selfKey: o.key || '', check: o.check || '' }), 'self'); if (a.id) added++; else dups++; }
+  for (const o of out.proposals.slice(0, c.proposalMaxPerDiag)) { if (!o || !o.title || !o.evidence) continue; const dk = diagKeyOf(o, input.checks); const a = imp.add(Object.assign({}, o, { selfKey: dk.selfKey, check: o.check || '' }), 'self'); if (a.id) added++; else dups++; if (a.id && dk.aiKey) { const x = imp.get(a.id); if (x) { x.aiKey = dk.aiKey; imp.save(x); } } }
   meta.lastResult = `개선안 ${added}건 등록${dups ? `, 중복 ${dups}건 제외` : ''}`; meta.summary = String(out.summary || '').slice(0, 600); writeJson(path.join(selfDir(), 'diag_meta.json'), meta);
   agent.say('end', { id: 'selfdiag', ok: true, text: `VM 자가진단 완료: ${meta.lastResult}. ${meta.summary}` }); say('diag', { text: meta.lastResult });
   if (added && notifier) notifier(`VM 자가진단 개선안 ${added}건 승인 대기`);
@@ -1301,7 +1587,8 @@ function diagPrompt(c, rel) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것과 "VM 자가진단" 절을 따른다. 이번 일은 VIMAESTRO(tools/VibeManager) 자가진단이다. 파일을 고치지 않는다(읽기만).',
     mod('orch-agent').skillNote(getPaths ? P() : null), // 개선안 20261204202519_SELF: project.json 진단 단계 스킬 선언 반영. init 전 호출(시험)은 기본 문구
-    `입력 파일 ${rel} 을 읽는다. checks = 코드 점검에서 어긋난 항목(S1~S12), errors = 최근 7일 VM 실행 오류(서명별), repeatFiles · repeatAsks = 작업 이력에서 여러 번 고친 파일과 되풀이된 지시, unverifiedOpen = 변경 기록에 남은 미확인 항목, known = 이미 올라온 개선안, openIncidents = 열린 일 장부가 시한(60분)을 넘겨 넘긴 열린 사건(있을 때만).`,
+    `입력 파일 ${rel} 을 읽는다. checks = 코드 점검에서 어긋난 항목(S1~S12), errors = 최근 7일 VM 실행 오류(서명별), repeatFiles · repeatAsks = 작업 이력에서 여러 번 고친 파일과 되풀이된 지시, unverifiedOpen = 변경 기록에 남은 미확인 항목, known = 이미 올라온 개선안(knownOpenFile 이 있으면 반려, 대체 안만 있고 끝나지 않은 안은 knownOpenFile.file 에서 Grep 으로 제목, 대상 낱말을 찾아 대조한다), openIncidents = 열린 일 장부가 시한(60분)을 넘겨 넘긴 열린 사건(있을 때만).`,
+    '- 이 세션은 node, python 을 쓸 수 없다. 입력 파일과 큰 원장은 Grep 으로 칸 이름(예 "known", "failed")의 줄을 찾고 그 줄 범위만 Read(offset, limit)로 읽는다. 같은 범위를 다시 읽지 않는다.',
     `할 일: 항목마다 해당 소스(tools/VibeManager/*.js, quick.json, steps.json, .vibe/orch/vm_errors.jsonl, tools/VibeManager/CHANGELOG.md)를 읽어 원인을 확인하고, 고칠 가치가 있는 것만 개선안으로 최대 ${c.proposalMaxPerDiag}건 올린다.`,
     '규칙',
     '- 개선안마다 근거(입력 파일의 어느 항목 key, 소스 파일:줄, 오류 기록 서명)를 적는다. 근거를 소스에서 확인하지 못한 것은 올리지 않는다.',
@@ -1339,7 +1626,7 @@ const AUTO_FILES = [/^\.gitignore$/, /^tools\/Harness\/harness\.json$/, /^\.vibe
 const DENY_CFG = [/harness\.json$|settings\.json$/, '설정 파일'];
 const AUTO_DENY = [[/^(?:\.claude|tools\/Harness)\/hooks\//, '실행 hook 스크립트'], [/e2e\.config\.json$|users\.json$/, '시험 계정 설정'], [/\.(?:sql|pks|pkb)$/i, 'DB 객체'], [/\.bak_/, '백업 파일']];
 // 2026-11-24: 종전에는 글에 repairScope 낱말만 있어도 승인 대상(20261124040951_SELF, 043431_SELF 오판). 작업 모드 값이 있는 harness.json 을 고치는 안만
-const workScope = () => { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return String((h && h.repairScope) || 'DB_ONLY'); };
+const workScope = () => { const h = require('./vibe-ctx').readHarnessOf(P()); return String((h && h.repairScope) || 'DB_ONLY'); };
 const touchesWorkMode = pr => /repairScope/.test(`${pr.title || ''} ${pr.before_after || ''}`) && (pr.targets || []).some(t => /harness\.json$/.test(String(t)));
 // 2026-11-24 사용자 지시: 승인 대상 = VM 로직의 큰 변화. VMO 자신의 자동 반영, 승인 기준을 바꾸는 안
 const BIG_LOGIC_RE = /(자동 ?반영|자동 ?승인|승인 ?(대상|기준|규칙|절차))[^。.]{0,40}(바꿈|바꾼|변경|넓힘|좁힘|추가|뺌|없앰)|autoEligible|AUTO_ROOTS|AUTO_DENY|coreAutoApply/;
@@ -1514,7 +1801,7 @@ let repairing = false;
 //   반영 실패 진단에 stop(사람 판단 대기)을 두지 않음. revise, retry, reject(권장안이 반려) 중 하나. 사람 승인 대상(NO_HUMAN_EXCEPT)만 반려하고 결정 기록에 남김. 끄기 = harness.json orch.noHumanStop false(종전 stop)
 const noHuman = () => { try { return cfg().noHumanStop !== false; } catch { return true; } }; // 경로 설정 전(시험) = 기본 켬
 const NO_HUMAN_EXCEPT = '반영 세션이 쓸 수 없는 대상(실행 hook 이나 권한이 막음) = .claude/hooks 실행 스크립트, .claude/settings*.json, DB MODE(repairScope DB_ONLY)의 nscm-fe·nscm-be';
-const NO_HUMAN_RULE = `사용자 상시 지시(2026-12-03): VMO 작업은 사람 판단, 사람 승인을 기다리지 않고 권장안으로 처리한다. 처리할 수 있는 것은 최대한 처리하고 반려는 할 일이 없는 안만 고른다. 도구 문서나 원장이 '사람이 지움', '사람이 정함'이라고 적은 단계, 저장소 밖 파일(%TEMP% 등)도 권장안으로 진행한다(근거에 그 문구와 이 지시를 적음). ${NO_HUMAN_EXCEPT} 은 그 부분만 빼고 나머지를 처리한다.`;
+const NO_HUMAN_RULE = `사용자 상시 지시(2026-12-03): VMO 작업은 사람 판단, 사람 승인을 기다리지 않고 권장안으로 처리한다. 처리할 수 있는 부분은 전부 처리하고 반려는 할 일이 없는 안만 고른다. 도구 문서나 원장이 '사람이 지움', '사람이 정함'이라고 적은 단계, 저장소 밖 파일(%TEMP% 등)도 권장안으로 진행한다(근거에 그 문구와 이 지시를 적음). ${NO_HUMAN_EXCEPT} 은 그 부분만 빼고 나머지를 처리한다.`;
 function repairPrompt(rel) {
   const nh = noHuman();
   return [
@@ -1535,18 +1822,40 @@ function repairPrompt(rel) {
     'heldFollowups = 실패한 반영이 범위 밖에서 찾은 추가 항목(아직 등록 안 함). revise 의 새 안이 그중 같은 원인과 대상을 이미 담으면 그 제목을 covered 에 원문 그대로 적는다. covered 밖 항목은 진단이 끝나면 따로 등록하므로 새 안에 억지로 넣지 않는다.',
     'followups = 이 안 또는 고친 안 사슬이 낸 추가 항목 중 대기 중인 것(이미 등록됨). revise 의 새 안이 그중 어떤 항목의 내용을 다 담으면 그 id 를 proposal.absorbs 에 적는다. 일부만 담으면 넣지 않는다. absorbs 의 항목은 새 안 targets 에 그 항목 targets 가 다 들어 있을 때만 새 안으로 대체해 닫는다.',
     'openFixes = 제목, 근거, 변경 내용에 실패한 시험 파일 이름이 있는 열린 안(repairOf true = 다른 안을 고친 안이라 원래 내용이 섞여 있음).',
+    'blockers = 실패한 시험 파일 이름을 대상이나 근거에 적은 끝나지 않은 안(id, title, status). 실패 원인이 이 안의 변경 밖이고 blockers 에 그 원인을 고치는 안이 있으면 같은 고침을 담지 않고 decision retry, waitFor 에 그 id 를 적는다. 그 안이 반영되거나 반려될 때까지 다시 시도하지 않고, 24시간이 지나면 다시 시도한다.',
     `revise 의 proposal.verify 는 다음을 따른다. ${mod('orch-improve').VERIFY_RULE}`,
     pt.FIELDS_RULE,
     '마지막 출력은 아래 JSON 1개다.',
     '```json',
-    `{ "decision": "${nh ? 'revise|retry|blocked|reject' : 'revise|retry|blocked|stop'}", "cause": "확인한 원인(파일:줄, 기록 시각)", "reason": "", "covered": [], "proposal": { "title": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "absorbs": [] }, "blocker": { "file": "", "fixId": "", "proposal": null } }`,
+    `{ "decision": "${nh ? 'revise|retry|blocked|reject' : 'revise|retry|blocked|stop'}", "cause": "확인한 원인(파일:줄, 기록 시각)", "reason": "", "waitFor": "", "covered": [], "proposal": { "title": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "absorbs": [] }, "blocker": { "file": "", "fixId": "", "proposal": null } }`,
     '```',
   ].join('\n');
 }
 // 개선안 20261214002819_SELF: 안의 편집과 무관한 공통 원인(시험 실패)에 막힌 안은 blocked. 내용 그대로 pending 으로 돌려 원인 안 뒤에 기다리게 함(orch-batch.js blockedBy)
 /** 막힌 안 판정 함수가 있는 orch-batch. 옛 모듈이 실려 있으면 null */
 function blockM() { batchM(); const b = mod('orch-batch'); return b && typeof b.settleBlocked === 'function' ? b : null; }
-const isBlocked = (p, get) => { if (!p || !p.blockedBy) return false; const b = blockM(); return !!b && b.blocked(p, get); };
+const isBlocked = (p, get) => { if (waitingFor(p, get)) return true; if (!p || !p.blockedBy) return false; const b = blockM(); return !!b && b.blocked(p, get); };
+// 개선안 20261214230645_VISION: 게이트를 막은 시험을 다른 열린 안이 고치면 진단은 같은 고침을 새 안에 담지 않고 retry + waitFor 로 그 안을 기다림.
+//   종전에는 t_orch_agent.js 실패 1개의 같은 고침이 대기 안 33건에 들어감. 기다림은 waitFor 안이 반영, 반려되거나 24시간(WAIT_FOR_MS)이 지나면 풀림
+const WAIT_FOR_MS = 86400000; const WAIT_FOR_NOTE = '다른 안 반영 대기'; const WAIT_OPEN = /^(pending|approved|applying|apply-failed)$/;
+/** 진단 입력 blockers = 실패한 시험 파일 이름을 대상이나 근거에 적은 끝나지 않은 안 { id, title, status } (등록 순, 20건까지) */
+function blockersOf(pick, list) {
+  const ff = failFiles(pick).map(f => f.toLowerCase()); if (!ff.length) return [];
+  return (list || []).filter(q => q && q.id !== pick.id && WAIT_OPEN.test(String(q.status || '')) && ff.some(f => `${(q.targets || []).join(' ')} ${q.evidence || ''}`.toLowerCase().includes(f)))
+    .sort((a, b) => (a.ms || 0) - (b.ms || 0)).slice(0, 20).map(q => ({ id: q.id, title: q.title, status: q.status }));
+}
+/** p.waitFor 판정. null = 기다림 없음, { s: 'wait', id } 또는 { s: 'free', why }. 자기 자신, 없는 안, 끝난 안, 24시간 지남, 서로 기다림(먼저 올린 안)은 free */
+function waitForOf(p, get, now) {
+  const w = p && p.waitFor; if (!w || !w.id) return null; now = now || Date.now(); const id = String(w.id);
+  if (id === String(p.id)) return { s: 'free', why: '자기 자신' };
+  const q = get(id); if (!q) return { s: 'free', why: '없는 안' };
+  if (!WAIT_OPEN.test(String(q.status || ''))) return { s: 'free', why: `상태 ${q.status}` };
+  if (now - (Number(w.ms) || 0) >= WAIT_FOR_MS) return { s: 'free', why: '24시간 지남' };
+  const back = q.waitFor && String(q.waitFor.id) === String(p.id); const first = (Number(p.ms) || 0) < (Number(q.ms) || 0) || ((Number(p.ms) || 0) === (Number(q.ms) || 0) && String(p.id) < String(q.id));
+  if (back && first) return { s: 'free', why: '서로 기다림' };
+  return { s: 'wait', id: q.id };
+}
+const waitingFor = (p, get, now) => { if (!p || !p.waitFor || p.status !== 'pending') return false; try { const w = waitForOf(p, get, now); return !!w && w.s === 'wait'; } catch (e) { errlog.note('orch-selfcheck', 'waitFor', e); return false; } };
 /** 원인 안이 끝난 막힌 안 정리. 반환 = 바꾼 id */
 function settleBlocks(imp, list) { if (!list.some(p => p && p.blockedBy)) return []; try { const b = blockM(); return b ? b.settleBlocked(list, { get: imp.get, save: imp.save, now: Date.now() }) : []; } catch (e) { errlog.note('orch-selfcheck', 'settleBlocked', e); return []; } }
 const badOf = p => (p && p.gate && p.gate.ok === false && Array.isArray(p.gate.newBad) ? p.gate.newBad.map(String) : []);
@@ -1643,13 +1952,13 @@ async function repairFailedNext(manual) {
     const ff = failFiles(pick).map(f => f.toLowerCase()); const direct = q => { const added = new Set((q.testsAdded || []).map(String)); return (q.targets || []).filter(t => !added.has(String(t))); };
     const openFixes = !ff.length ? [] : pl.filter(q => q.id !== pick.id && /^(pending|approved|applying|apply-failed)$/.test(String(q.status || '')) && ff.some(f => `${q.title || ''} ${q.evidence || ''} ${q.before_after || ''}`.toLowerCase().includes(f)))
       .sort((a, b) => (a.repairOf ? 1 : 0) - (b.repairOf ? 1 : 0) || (a.ms || 0) - (b.ms || 0)).slice(0, 20).map(q => ({ id: q.id, title: q.title, targets: direct(q), repairOf: !!q.repairOf }));
-    const input = { proposal: { id: pick.id, title: pick.title, evidence: pick.evidence, targets: pick.targets, before_after: pick.before_after, verify: pick.verify, sig: pick.sig, check: pick.check, selfKey: pick.selfKey }, result: pick.result || null, gate: pick.gate || null, history: hist, tries: pick.autoTries || 1, depth, root, heldFollowups: (Array.isArray(pick.heldFollowups) ? pick.heldFollowups : []).map(f => ({ title: f && f.title, evidence: String((f && f.evidence) || '').slice(0, 600), targets: (f && f.targets) || [] })), followups: fus.map(q => ({ id: q.id, title: q.title, before_after: q.before_after, verify: q.verify, targets: q.targets || [] })), openFixes };
+    const input = { proposal: { id: pick.id, title: pick.title, evidence: pick.evidence, targets: pick.targets, before_after: pick.before_after, verify: pick.verify, sig: pick.sig, check: pick.check, selfKey: pick.selfKey }, result: pick.result || null, gate: pick.gate || null, history: hist, tries: pick.autoTries || 1, depth, root, heldFollowups: (Array.isArray(pick.heldFollowups) ? pick.heldFollowups : []).map(f => ({ title: f && f.title, evidence: String((f && f.evidence) || '').slice(0, 600), targets: (f && f.targets) || [] })), followups: fus.map(q => ({ id: q.id, title: q.title, before_after: q.before_after, verify: q.verify, targets: q.targets || [] })), openFixes, blockers: blockersOf(pick, pl) };
     const inF = path.join(selfDir(), `repair_${pick.id}.json`); writeJson(inF, input); const rel = path.relative(P().root, inF).replace(/\\/g, '/');
     const prompt = repairPrompt(rel);
     say('auto', { text: `반영 실패 원인 진단 시작: ${pick.title}` });
     const r = await agent.withLock(`repair_${pick.id}`, () => agent.runClaude(prompt, { label: `반영 실패 진단 ${pick.title}`, permissionMode: 'default', allowedTools: READ_TOOLS }));
     if (r && r.busy) return { busy: true };
-    const out = agent.lastJsonBlock((r && r.text) || ''); const cur = imp.get(pick.id); if (!cur) return { none: true };
+    const out = agent.lastJsonBlock((r && r.text) || ''); const cur = imp.get(pick.id); if (!cur) return { none: true }; delete cur.waitFor; // 지난 진단의 기다림은 새 진단 결과로 바꿈
     const rec = { at: nowLocal(), decision: out && out.decision, cause: String((out && out.cause) || '').slice(0, 600), reason: String((out && out.reason) || '').slice(0, 400), log: r && r.log, costUsd: r && r.costUsd, sec: Math.round(((r && r.ms) || 0) / 1000) };
     const bl = out && out.decision === 'blocked' ? blockerFor(imp, pick, out.blocker) : null;
     if (bl && bl.id) {
@@ -1660,7 +1969,11 @@ async function repairFailedNext(manual) {
     if (!out || !/^(revise|retry|stop|reject)$/.test(out.decision || '')) { cur.repair = Object.assign(rec, { decision: 'error' }); (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what: bl ? `반영 실패 진단: 원인 안을 받지 않음(${bl.why}). 다음 진단 주기에 다시 봄` : `반영 실패 진단 결과 없음(exit ${r && r.code}). 다음 진단 주기에 다시 봄` }); cur.repair = null; cur.repairErr = (cur.repairErr || 0) + 1; if (cur.repairErr >= 2) { if (noHuman()) { imp.save(cur); autoReject(imp, pick.id, '실패 원인 진단이 2번 결과를 내지 못함'); return { id: pick.id, decision: 'reject' }; } cur.repair = Object.assign(rec, { decision: 'stop', reason: '실패 원인 진단이 2번 결과를 내지 못함' }); cur.needsUser = true; relHeld(cur); } imp.save(cur); return { id: pick.id, decision: 'error' }; }
     cur.repair = rec; const H = what => (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what });
     if (out.decision === 'reject') { imp.save(cur); autoReject(imp, pick.id, `${rec.reason} 원인 ${rec.cause}`); }
-    else if (out.decision === 'retry') { imp.holdBack(cur, '', { extra: { retryN: (cur.retryN || 0) + 1, autoTries: 0, autoFp: '' }, logWhat: `반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 ${rec.cause}` }); }
+    else if (out.decision === 'retry') {
+      const wid = String(out.waitFor || '').trim(); const wf = wid ? { id: wid, at: nowLocal(), ms: Date.now() } : null; const wv = wf ? waitForOf(Object.assign({}, cur, { status: 'pending', waitFor: wf }), imp.get) : null; const wOk = !!wv && wv.s === 'wait';
+      if (wOk) rec.waitFor = wv.id;
+      imp.holdBack(cur, '', { waitNote: wOk ? `${WAIT_FOR_NOTE}: ${wv.id}` : undefined, extra: { retryN: (cur.retryN || 0) + 1, autoTries: 0, autoFp: '', waitFor: wOk ? Object.assign(wf, { id: wv.id }) : undefined }, logWhat: wOk ? `반영 실패 진단: 실패 원인을 고치는 안 ${wv.id} 이 반영되거나 반려될 때까지 기다린 뒤 다시 시도(24시간 지나면 다시 시도). 원인 ${rec.cause}` : `반영 실패 진단: 환경 문제로 판단해 다시 시도${wid ? `(waitFor ${wid} 무시: ${wv ? wv.why : '판정 없음'})` : ''}. 원인 ${rec.cause}` });
+    }
     else if (out.decision === 'stop') { cur.needsUser = true; cur.plain = cur.plain || { what: String(cur.title || ''), risk: rec.reason || '자동 보완으로 풀 수 없음', undo: '개선안 탭에서 반려하거나 직접 지시' }; H(`반영 실패 진단: 자동으로 풀 수 없음. ${rec.reason} 원인 ${rec.cause}`); relHeld(cur); imp.save(cur); if (notifier) notifier(`자동 보완이 풀 수 없는 안: ${pick.title}. ${rec.reason}`); }
     else {
       const np = out.proposal || {}; if ((!np.title || !Array.isArray(np.targets) || !np.targets.length) && noHuman()) { imp.save(cur); autoReject(imp, pick.id, `고친 안 내용이 비어 있음. ${rec.reason} 원인 ${rec.cause}`); return { id: pick.id, decision: 'reject' }; }
@@ -1705,6 +2018,8 @@ function applyOrder(arr) {
   return (arr || []).slice().sort((a, b) => rank(a) - rank(b) || key(a) - key(b));
 }
 let applying = false;
+// 개선안 20261216000303_INC: 자동 반영(단건, 병렬)이 끝난 시각. lastEndOf 가 BATCH JOB 목록 밖 긴급 안 반영도 진행으로 셈
+let lastAutoApplyEndMs = 0;
 // 개선안 20261202035714_SELF: 점검 시작 시각(run 시작 때 기록)과 반영 중인 안 id 목록(반영 시작 때 기록). status().runSince, status().applyIds 로 보냄
 let runSince = ''; let applyIds = [];
 /** VMO 화면 일괄 작업 카드: 묶음 보기, 조작용 입력(propList, get, save, 자동 대상 판정) */
@@ -1723,6 +2038,10 @@ const END_ST = /^(applied|rejected|superseded|apply-failed|planned)$/;
 const tsOf = s => { const v = Date.parse(String(s || '').replace(' ', 'T')); return Number.isFinite(v) ? v : 0; };
 function lastEndOf(st, imp, now) {
   now = now || Date.now(); let m = Number(st.lastEndMs) || 0;
+  // 개선안 20261216000303_INC: 긴급 안(목록 밖) 반영 중이거나 run 시작 뒤 반영한 기록도 진행으로 셈. 목록 항목 기록만 세면 긴급 안이 이어지는 동안 30분 시한이 지나 양보가 풀림
+  if (applying) m = Math.max(m, now);
+  { const since = Number(st.runMs) || 0; const up = v => { v = Number(v) || 0; if (v > since && v > m && v <= now) m = v; }; up(lastAutoApplyEndMs);
+    for (const id of st.urgentIds || []) { const p = imp.get(id); if (p) { up(p.appliedMs); up(p.applyStartMs); } } }
   // 2026-12-04 사용자 지시 'BATCH JOB 이 며칠째 다음 단계로 진행 안 됨': 08:18 반영이 30분 시간 초과로 08:48 실패 → 08:49:54 다시 시도(pending)로 돌아감.
   //   끝난 상태(END_ST)만 세서 마지막 끝 = 08:17:43 → 08:50 에 '끝난 항목 없이 30분' 판정 → 양보가 꺼져 사건 조치 7건, 진단 사다리 2건, 학습이 자리를 먼저 잡음(다음 반영 09:16).
   //   목록 안 항목의 마지막 기록(실패, 다시 시도, 승인, 반영 시작 포함) 시각도 셈. 기록이 30분 넘게 없을 때만 막힌 것으로 봄
@@ -1851,7 +2170,10 @@ async function autoApplyNext(manual, opt) {
       const cur = imp.get(p.id);
       if (st.length) { preBlocked.add(p.id); if (cur && cur.waitNote !== RELOAD_NOTE) { cur.waitNote = RELOAD_NOTE; imp.save(cur); } continue; }
       if (cur && cur.waitNote === RELOAD_NOTE) { cur.waitNote = ''; imp.save(cur); } }
-    let pf = null; try { pf = preflight(p, { busyFiles: bfOf(p) }); } catch (ex) { errlog.note('orch-selfcheck', 'preflight', ex); } if (!pf || pf.ok) continue;
+    let pf = null; try { pf = preflight(p, { busyFiles: bfOf(p) }); } catch (ex) { errlog.note('orch-selfcheck', 'preflight', ex); }
+    // 개선안 20261215000635_SELF: 준비 확인을 통과한 안의 지난 '준비 확인' 대기 사유를 지움. 다른 대기 사유는 그대로. 바뀐 안만 저장
+    if (pf && pf.ok && String(p.waitNote || '').startsWith('준비 확인: ')) { const cur = imp.get(p.id); if (cur && String(cur.waitNote || '').startsWith('준비 확인: ')) { cur.waitNote = ''; imp.save(cur); } }
+    if (!pf || pf.ok) continue;
     preBlocked.add(p.id); const cur = imp.get(p.id); if (!cur) continue;
     if (pf.kind === 'next') { if (cur.waitNote !== `준비 확인: ${pf.why}`) { cur.waitNote = `준비 확인: ${pf.why}`; imp.save(cur); } continue; }
     // 개선안 20261210025907_SELF: 반영할 수 없는 안 중 실행 작업 = 반영 차례에서 빼고 BATCH JOB 실행 단계 대기로 표시(runStage). 반영 실패로 세지 않음. 권한 막힘, 사람 작업, 변경 없음 = 아래 재진단(반영 실패 진단)
@@ -1892,7 +2214,7 @@ async function autoApplyNext(manual, opt) {
       for (const p of wv) { const after = imp.get(p.id) || {}; const rr = res[p.id] || {}; if (/^(applied|planned|superseded)$/.test(after.status || '')) dropOrder(p.id); if (after.status === 'pending' && after.autoTried) { after.autoTried = false; imp.save(after); } if (orchEv) { try { orchEv.emit('selfcheck.autoapply', { id: p.id, ok: !!rr.ok, status: after.status, wave: wv.length, title: String(p.title).slice(0, 140) }); } catch { } } }
       const okN = wv.filter(p => (imp.get(p.id) || {}).status === 'applied').length; fin.push(() => say('auto', { text: `자가 보완 병렬 반영 끝: ${okN}/${wv.length}건 반영${okN < wv.length ? ', 나머지는 다시' : ''}` }));
       return { id: pick.id, ok: okN === wv.length, wave: wv.map(p => p.id), applied: okN };
-    } catch (e) { errlog.note('orch-selfcheck', 'autoApplyWave', e); return { id: pick.id, ok: false, error: e.message }; } finally { applying = false; applyIds = []; flushEnd(); }
+    } catch (e) { errlog.note('orch-selfcheck', 'autoApplyWave', e); return { id: pick.id, ok: false, error: e.message }; } finally { applying = false; applyIds = []; lastAutoApplyEndMs = Date.now(); flushEnd(); }
   }
   applying = true; applyIds = [String(pick.id)];
   try {
@@ -1901,20 +2223,22 @@ async function autoApplyNext(manual, opt) {
     say('auto', { text: `자가 보완 자동 반영 시작: ${pick.title}`, id: pick.id });
     const r = await imp.approve(pick.id, 'VMO 자동(게이트 통과 조건)', { open: !!(bt && bt.openable && bt.openable(pick)) });
     // 2026-11-23 반영 차례 장부: 자리를 못 잡으면 게이트 없이 돌아온다. 시도로 세지 않고 줄 뒤로 보낸다(다음 주기에 다음 안)
-    if (r && r.why === 'busy') { const b = imp.get(pick.id); if (b) { Object.assign(b, prev, { autoTried: false }); for (const k of Object.keys(prev)) if (prev[k] === undefined) delete b[k]; imp.save(b); } pushBack(pick.id, '에이전트 자리 없음'); return { id: pick.id, ok: false, busy: true }; }
+    if (r && r.why === 'busy') { const b = imp.get(pick.id); if (b) { Object.assign(b, prev, { autoTried: false }); for (const k of Object.keys(prev)) if (prev[k] === undefined) delete b[k]; imp.save(b); } { let owner = ''; try { const ag = mod('orch-agent'); owner = (ag && ag.status().current) || ''; } catch { owner = ''; } bjWait(`AI 자리 다른 일 사용 중(${owner || '미확인'}), 반영 자리 못 잡음`); } pushBack(pick.id, '에이전트 자리 없음'); return { id: pick.id, ok: false, busy: true }; }
     // 개선안 20261201043355_SELF: approve 가 보류(held: 창 다시 로드 대기, 준비 확인)로 돌아옴 = 시도로 세지 않음. autoTried 가 남으면 대기(pend0)에서 영영 빠졌음
     if (r && r.held) { const b = imp.get(pick.id); if (b) imp.holdBack(b, '', { keepFailed: true, extra: prev }); }
     const after = imp.get(pick.id) || {};
     // 개선안 20261124000718_VISION: planned(L4 단계 원장) · superseded(원장 흡수) 도 반영 차례에서 뺌
-    if (/^(applied|planned|superseded)$/.test(after.status || '')) dropOrder(pick.id); else pushBack(pick.id, after.status === 'apply-failed' ? '반영 실패' : (after.waitNote || '반영 보류'));
+    // 개선안 20261214233208_SELF: 전제가 없어져 반려(rejected)로 끝난 안도 차례에서 뺌(종전 pushBack 으로 뒤에 남음)
+    const rejectedN = after.status === 'rejected';
+    if (rejectedN || /^(applied|planned|superseded)$/.test(after.status || '')) dropOrder(pick.id); else pushBack(pick.id, after.status === 'apply-failed' ? '반영 실패' : (after.waitNote || '반영 보류'));
     if (after.id && after.status === 'apply-failed') { after.autoFp = fingerprint(); imp.save(after); } // 되돌린 뒤의 파일 상태를 기준으로 둔다. 이 상태가 바뀌어야 다시 시도한다
     if (orchEv) { try { orchEv.emit('selfcheck.autoapply', { id: pick.id, ok: !!(r && r.ok), status: after.status, title: String(pick.title).slice(0, 140) }); } catch { } }
     const heldN = !(r && r.ok) && after.status === 'pending'; // 개선안 20261201043355_SELF: 대기로 돌아온 안은 반영 실패(되돌림)로 알리지 않음
-    fin.push(() => { if (notifier) notifier(r && r.ok ? `자가 보완 반영: ${pick.title}. ${after.needsReload ? '창 다시 로드가 필요한 파일은 실행 중 체인 0개일 때 알림. ' : ''}개선안 탭에서 되돌릴 수 있음` : heldN ? `자가 보완 반영 보류(다시 대기): ${pick.title}` : `자가 보완 반영 실패(되돌림): ${pick.title}`, r && r.ok ? 'applied' : heldN ? 'selfcheck' : 'apply-failed', pick.id); // 개선안 20261126164445_VISION_3: 종류와 개선안 id(orch-notify 묶음에서 orch-improve 알림과 1건으로 셈)
+    fin.push(() => { if (notifier) notifier(rejectedN ? `전제가 없어져 반려: ${pick.title}` : r && r.ok ? `자가 보완 반영: ${pick.title}. ${after.needsReload ? '창 다시 로드가 필요한 파일은 실행 중 체인 0개일 때 알림. ' : ''}개선안 탭에서 되돌릴 수 있음` : heldN ? `자가 보완 반영 보류(다시 대기): ${pick.title}` : `자가 보완 반영 실패(되돌림): ${pick.title}`, r && r.ok ? 'applied' : heldN ? 'selfcheck' : 'apply-failed', pick.id); // 개선안 20261126164445_VISION_3: 종류와 개선안 id(orch-notify 묶음에서 orch-improve 알림과 1건으로 셈)
     say('auto', { text: `자가 보완 자동 반영 ${r && r.ok ? '완료' : '실패'}: ${pick.title}`, id: pick.id, ok: !!(r && r.ok) }); });
     return { id: pick.id, ok: !!(r && r.ok), status: after.status };
   } catch (e) { errlog.note('orch-selfcheck', 'autoApplyNext', e); return { id: pick.id, ok: false, error: e.message }; }
-  finally { applying = false; applyIds = []; flushEnd(); }
+  finally { applying = false; applyIds = []; lastAutoApplyEndMs = Date.now(); flushEnd(); }
 }
 /** 창 로드 기록이 있는 '다시 로드 필요' 미확인 항목을 한 번에 확인함으로 바꾼다(사용자가 누른 때만) */
 /** 자동 반영을 건너뛴 사유를 남긴다(자가진단 탭과 개선안 탭 표시용). 같은 사유는 시각만 갱신 */
@@ -2043,7 +2367,7 @@ async function tick() {
     try { reloadBlockAsk(); } catch (e) { errlog.note('orch-selfcheck', 'reloadBlockAsk', e); } // 2026-12-05 사용자 지시: 창 다시 로드 없이는 반영이 멈춘 안이 있으면 팝업. Claude 호출 없음
     await longrunCycle(); // 개선안 20261129140131_VISION: 재추출 대기열과 실패 진단 stop 안 재확인. Claude 호출 없음, 재추출의 끝을 기다리지 않음
     // 2026-11-24 사용자 지시: AI 주간 한도 멈춤 기준 이상이면 자가진단(정기 점검, 진단 사다리, 사후 검증), 자동 보완, 반영 실패 진단을 멈춤. 작업 모니터링(orch-watch 감시, 사건)은 계속. 점검 단추로 직접 돌리는 점검은 진행
-    { const ag = mod('orch-agent'); const L = ag && ag.aiLimit ? ag.aiLimit() : null; if (L && L.stop) { bjWait('AI 주간 한도 멈춤'); try { const bt = batchM(); const imp = mod('orch-improve'); if (bt && bt.closeIfDone && imp) { const r = await bt.closeIfDone({ list: propList, get: imp.get, save: imp.save, eligible: p => autoEligible(p).ok, say: text => say('auto', { text }) }); if (r && r.phase === 'closed') say('auto', { text: `AI 한도 멈춤 중 BATCH JOB ${r.id} 마무리(항목 ${r.ended}/${r.total} 끝, AI 호출 없음)` }); } } catch (e) { errlog.note('orch-selfcheck', 'closeIfDone', e); } /* 2026-12-08 다 끝난 BATCH JOB 은 한도와 상관없이 마무리 */ if (aiStopKey !== L.pct) { aiStopKey = L.pct; say('auto', { text: `${L.why}. 자가진단, 자동 보완 멈춤(작업 모니터링, 토큰 감시 S17 은 계속)` }); }
+    { const ag = mod('orch-agent'); const L = ag && ag.aiLimit ? ag.aiLimit() : null; if (L && L.stop) { bjWait('AI 주간 한도 멈춤'); try { const bt = batchM(); const imp = mod('orch-improve'); if (bt && bt.closeIfDone && imp) { const r = await bt.closeIfDone({ list: propList, get: imp.get, save: imp.save, eligible: p => autoEligible(p).ok, say: text => say('auto', { text }) }); if (r && r.phase === 'closed') say('auto', { text: `AI 한도 멈춤 중 BATCH JOB ${r.id} 마무리(항목 ${r.ended}/${r.total} 끝, AI 호출 없음)` }); } } catch (e) { errlog.note('orch-selfcheck', 'closeIfDone', e); } try { const bt = batchM(); if (bt && bt.markHold) bt.markHold(L.why); } catch (e) { errlog.note('orch-selfcheck', 'markHold', e); } /* 개선안 20261216000730_INC: 멈춤 구간을 BATCH JOB 정체 시간에서 뺌 */ /* 2026-12-08 다 끝난 BATCH JOB 은 한도와 상관없이 마무리 */ if (aiStopKey !== L.pct) { aiStopKey = L.pct; say('auto', { text: `${L.why}. 자가진단, 자동 보완 멈춤(작업 모니터링, 토큰 감시 S17 은 계속)` }); }
       // 2026-12-08 사용자 승인 '토큰 보완 진행': S17 토큰 감시는 AI 를 부르지 않으므로 한도 멈춤 중에도 간격(tokWatchMin)마다 돎. 12-07 10:08 뒤로 한도 멈춤에 묶여 하루 넘게 안 돌았음(selfcheck/result.json). 실패면 사건 R12 는 올라가고 AI 진단, 보완은 한도가 내려간 뒤
       if (c0LimitS17() && s17Due() && !running && !applying) { try { await run(['S17'], 'AI 한도 멈춤 중 토큰 감시(AI 호출 없음)'); } catch (e) { errlog.note('orch-selfcheck', 's17OnStop', e); } }
       return; } if (aiStopKey != null) { aiStopKey = null; say('auto', { text: 'AI 주간 한도가 멈춤 기준 아래로 내려가 자가진단, 자동 보완 다시 시작' }); } }
@@ -2108,14 +2432,33 @@ function init(o) {
   getPaths = o.paths; opts = o || {}; notifier = o.notify || null;
   if (reloadGate) { reloadGate.dispose(); reloadGate = null; } // o.busy · o.subscribeChainEnd · o.notifyReload = 창 다시 로드 알림 게이트(개선안 20261122130655_REVIEW_2)
   if (typeof o.busy === 'function' && typeof o.notifyReload === 'function') reloadGate = makeReloadGate({ busy: o.busy, subscribe: typeof o.subscribeChainEnd === 'function' ? o.subscribeChainEnd : (fn => { const iv = setInterval(fn, 60000); if (iv.unref) iv.unref(); return () => clearInterval(iv); }), notify: o.notifyReload });
-  if (started) return; started = true;
+  if (started) return; started = true; initMs = Date.now();
   try { fs.mkdirSync(selfDir(), { recursive: true }); } catch { }
   if (o.timer !== false) { try { const n = recoverStale(); if (n) say('auto', { text: `끊긴 반영 ${n}건 정리` }); } catch (e) { errlog.note('orch-selfcheck', 'recoverStale', e); } }
   const r = result(); fpChecked = r.fp || ''; lastFp = fingerprint(); fpChangedAt = Date.now() - 3600000; lastHeavy = r.ms && r.ran && r.ran.includes('S2') ? r.ms : 0; lastDaily = (readJson(path.join(selfDir(), 'daily.json'), {}).ms) || 0;
   // 2026-12-11 사용자 지시: BATCH JOB 진행 중에만 Windows 깨어 있기 요청(orch-awake.js), 끝남, 멈춤, 창 닫힘이면 해제
   if (o.timer !== false) { try { require('./orch-awake').init({ cfg, state: () => { const b = batchM(); return b ? b.state() : null; }, aiStop: () => { const ag = mod('orch-agent'); const L = ag && ag.aiLimit ? ag.aiLimit() : null; return !!(L && L.stop); }, onChange: w => say('auto', { text: w.on ? `Windows 깨어 있기 요청 걸음: ${w.why}` : `Windows 깨어 있기 요청 해제: ${w.why}` }) }); } catch (e) { errlog.note('orch-selfcheck', 'awakeInit', e); } }
-  if (o.timer !== false) { timer = setInterval(() => { tick().then(() => { if (lastDaily) writeJson(path.join(selfDir(), 'daily.json'), { ms: lastDaily }); }); }, 60000); setTimeout(() => tick(), 45000); }
+  savedDaily = lastDaily;
+  try { loadPeriod(); } catch (e) { errlog.note('orch-selfcheck', 'loadPeriod', e); } // 개선안 20261213170848_SELF(R583)
+  if (o.timer !== false) { timer = setInterval(() => { tick().then(saveTimes); }, 60000); setTimeout(() => tick().then(saveTimes), 45000); }
 }
+// 2026-12-16 R595: daily.json 은 lastDaily 가 마지막 저장값과 다를 때만 저장함(1분마다 같은 값 다시 쓰지 않음)
+let savedDaily = 0;
+function saveDaily(file) { if (!lastDaily || lastDaily === savedDaily) return false; writeJson(file || path.join(selfDir(), 'daily.json'), { ms: lastDaily }); savedDaily = lastDaily; return true; }
+function _setDaily(v, saved) { lastDaily = v; if (saved !== undefined) savedDaily = saved; }
+// 개선안 20261213170848_SELF(R583): 정기, 무거운 점검 시각과 lightLast 를 selfcheck/period.json 에 남기고 init 에서 되살림. 창 다시 로드 뒤에도 정기 점검 간격(10분, 60분)을 지킴. 시각이 없거나 미래면 0. 값이 바뀐 때만 저장(R595)
+let savedPeriod = '';
+function periodFile() { return path.join(selfDir(), 'period.json'); }
+function periodVal() { return { light: lastLight || 0, heavy: lastHeavy || 0, lightLast }; }
+function savePeriod(file) { const v = periodVal(); const s = JSON.stringify(v); if (s === savedPeriod || (!v.light && !v.heavy && !v.lightLast)) return false; writeJson(file || periodFile(), v); savedPeriod = s; return true; }
+function loadPeriod(file, now) {
+  const d = readJson(file || periodFile(), {}) || {}; const t = Number(now) || Date.now();
+  const okMs = v => { const n = Number(v) || 0; return n > 0 && n <= t ? n : 0; };
+  lastLight = okMs(d.light); lastHeavy = Math.max(Number(lastHeavy) || 0, okMs(d.heavy));
+  const L = d.lightLast; lightLast = L && typeof L === 'object' ? { fail: Number(L.fail) || 0, prevFail: L.prevFail == null ? null : Number(L.prevFail) || 0, newInc: Number(L.newInc) || 0 } : null;
+  savedPeriod = JSON.stringify(periodVal()); return periodVal();
+}
+function saveTimes() { try { saveDaily(); } catch (e) { errlog.note('orch-selfcheck', 'saveDaily', e); } try { savePeriod(); } catch (e) { errlog.note('orch-selfcheck', 'savePeriod', e); } }
 function dispose() { try { require('./orch-awake').dispose(); } catch (e) { errlog.note('orch-selfcheck', 'awakeDispose', e); } if (timer) { clearInterval(timer); timer = null; } if (reloadGate) { reloadGate.dispose(); reloadGate = null; } started = false; }
 
-module.exports = { _failSig: failSig, missingCalls, _exportNames: exportNames, _depCalls: depCalls, _s2HoldDue: s2HoldDue, _s2HoldFile: s2HoldFile, flakyNote, flakyItems, _flakyFile: flakyFile, _s2Pass: s2Pass, _s2: s2, _isGateWhy: isGateWhy, _gateBg: gateBg, _shLow: (c, a, o) => { lowPri = true; try { return sh(c, a, o); } finally { lowPri = false; } }, _sh: sh, _lightGapMin: lightGapMin, _noteLight: noteLight, _lightErrWhy: lightErrWhy, _waveCap: waveCap, _holdMark: holdMark, _propList: propList,_knownList: knownList, _gateApplyingIds: gateApplyingIds, admitCpu, CPU_FILE, loadOk, _runCheck: runCheck, _runLocal: runLocal, _s13Scan: s13Scan, ENGINE_CHECKS, ENGINE_LOCAL,_selfcheckEv: selfcheckEv, _waitQuiet: waitQuiet, _bakKeep: bakKeep, _s17Due: s17Due,_heavyRun: heavyRun,reloadBlockAsk, allowSession, denyKeys, DENY_DEF, _busyFilesOnce: busyFilesOnce, _sweepHumanStops: sweepHumanStops, repairPrompt, noHuman, _lastEndOf: lastEndOf, _depWait: depWait, batchYield, parNow, gateBase, batchX, batchM,newFileTarget: pt.newFileTarget, s6Items, reloadWaitItem, engineState, engGate, engTargets, invBad, regOnly, autoRegistry, preflight, sessionOnly, SESSION_NOTE, MODE_NOTE, modeBlocked, deleteNoCopy, _claimedNow: claimedNow, _s6Group: s6Group, approvalNote, fePages, feGate, init, dispose, on, run, gate, rerunTests, gateSpec, longrunCycle, worklistCycle, styleCount, styleTargets, result, status, tick, diagnose, diagPrompt, repairPrompt, diagMeta, ledger, markUnverified, markLoadedAll, autoEligible, touchesRunTools, HOLD_NOTE, applyOrder, applyQueue, pushBack, dropOrder, autoApplyNext, autoDelete, repairFailedNext, recoverStale, syncInstalled, diffInstalled, fingerprint, extFp, s2Reusable, hotReload, hotLoaded, staleHot, makeReloadGate, applySynced, HOT_MODULES, HOT_REINIT, NAMES, DEF, LIGHT, HEAVY, _s10Prev: s10Prev };
+module.exports = { _hostBlockScan: hostBlockScan, HB_KEY, _knownInput: knownInput, _saveDaily: saveDaily, _setDaily, _savePeriod: savePeriod, _loadPeriod: loadPeriod, _period: periodVal,extRerunPlan,extKeyPath, s2ExtPatch, _extFp: extFp,_s2StopWhy: s2StopWhy, _depsFile: depsFile, _failSig: failSig, sameCauseAfter, _failKeys: failKeys,missingCalls, _exportNames: exportNames, _depCalls: depCalls, _s2HoldDue: s2HoldDue, _s2HoldFile: s2HoldFile, flakyNote, flakyItems, _flakyFile: flakyFile, _s2Pass: s2Pass, _s2: s2, _isGateWhy: isGateWhy, _gateBg: gateBg, _shLow: (c, a, o) => { lowPri = true; try { return sh(c, a, o); } finally { lowPri = false; } }, _sh: sh, _lightGapMin: lightGapMin, _noteLight: noteLight, _lightErrWhy: lightErrWhy, _waveCap: waveCap, _holdMark: holdMark, _propList: propList,_knownList: knownList, _gateApplyingIds: gateApplyingIds, admitCpu, CPU_FILE, loadOk, _runCheck: runCheck, _runLocal: runLocal, _s13Scan: s13Scan, ENGINE_CHECKS, ENGINE_LOCAL,_selfcheckEv: selfcheckEv, _waitQuiet: waitQuiet, _bakKeep: bakKeep, _s17Due: s17Due,_heavyRun: heavyRun,reloadBlockAsk, allowSession, denyKeys, DENY_DEF, _busyFilesOnce: busyFilesOnce, _sweepHumanStops: sweepHumanStops, repairPrompt, noHuman, _waitForOf: waitForOf, _blockersOf: blockersOf, _isBlocked: isBlocked, WAIT_FOR_MS, _lastEndOf: lastEndOf, _depWait: depWait, batchYield, parNow, gateBase, batchX, batchM,newFileTarget: pt.newFileTarget, s6Items, realRunState, realRunItem, _realRunScan: realRunScan, reloadWaitItem, engineState, engGate, engTargets, invBad, regOnly, autoRegistry, preflight, sessionOnly, SESSION_NOTE, MODE_NOTE, modeBlocked, deleteNoCopy, _claimedNow: claimedNow, _s6Group: s6Group, _screenOnly: screenOnly, approvalNote, fePages, feGate, init, dispose, on, run, gate, rerunTests, gateSpec, longrunCycle, worklistCycle, styleCount, styleTargets, result, status, tick, diagnose, diagPrompt, repairPrompt, diagMeta, ledger, markUnverified, markLoadedAll, autoEligible, touchesRunTools, HOLD_NOTE, applyOrder, applyQueue, pushBack, dropOrder, autoApplyNext, autoDelete, repairFailedNext, recoverStale, syncInstalled, diffInstalled, fingerprint, extFp, s2Reusable, hotReload, hotLoaded, staleHot, makeReloadGate, applySynced, engineHotReload, _engineHotLast: () => engineHotLast, HOT_MODULES, HOT_REINIT, NAMES, DEF, LIGHT, HEAVY, _s10Prev: s10Prev };

@@ -257,12 +257,39 @@ const lay3 = n => (n % 3 === 1 ? 'BASE' : n % 3 === 2 ? 'PROJECT' : 'PACK');
   const conv = mergeAll({ files: [{ ...e, sha256: vm.sha256(orig) }] }, VALS, { spec });
   ok(conv[0].match === true && conv[0].spec === undefined, 'M11 mergeAll 전환 = sha256 같음');
 
+  // 파일 전체 판이 대상 아님(text 없음, 상태 '초안(신규 대상 아님)') → DROP 보고, mergeAll 결과에서 뺌(개선안 20261213115852_SELF)
+  const naSpec = [{ file: 'na.csv', key: '*', status: '초안(신규 대상 아님)' }, { file: 'pend.md', key: '*', status: '초안' }];
+  const naRep = [];
+  const naAll = mergeAll({ kind: 'greenfield', files: [{ file: 'na.csv', mode: 'whole', content: 'asis' }, { file: 'pend.md', mode: 'whole', content: 'keep' }, { file: 'nat.md', mode: 'text', eol: 'LF', bom: false, final_newline: true, content: 'x\n' }] }, VALS, { spec: naSpec.concat([{ file: 'nat.md', key: '*', drop: true }]), specReport: naRep });
+  ok(naAll.length === 1 && naAll[0].file === 'pend.md' && naAll[0].bytes.toString() === 'keep', 'M11 대상 아님 파일 전체 판 = mergeAll 결과에서 뺌, 판 문장 없는 초안은 원문 유지');
+  ok(naRep.filter(r => r.action === 'DROP').length === 2 && naRep.filter(r => r.action === 'TEXT_PENDING').length === 1, 'M11 대상 아님 파일 DROP 2(whole, text), TEXT_PENDING 1');
+  ok(merge({ file: 'na.csv', mode: 'whole', content: 'asis' }, VALS, { kind: 'greenfield', spec: naSpec }) === null, 'M11 대상 아님 파일 merge = null');
+  ok(merge({ file: 'na.csv', mode: 'whole', content: 'asis' }, VALS, { kind: 'conversion', spec: naSpec }).toString() === 'asis', 'M11 전환은 대상 아님 판도 무시, 원문 유지');
+
   // 색인 CSV 읽기(spec_draft_index.csv 열 모양)
   const csv = '﻿순번,항목,파일,분류,종류,제목,판 파일,상태\r\n1,CR-029,tools/r.csv,BASE-TPL,"룰, 문서","a ""b""",p/r.csv.spec.md,초안\r\n2,CR-101,tools/r.csv,BASE,룰,t,p/r.csv.spec.md,초안(신규 대상 아님)\r\n';
   const idx = loadSpecIndex(csv);
   ok(idx.length === 2 && idx[0].key === 'CR-029' && idx[0].layer === 'BASE-TPL' && idx[1].status === '초안(신규 대상 아님)', 'M11 색인 CSV 읽기(따옴표 쉼표, BOM, CRLF)');
   ok(parseCsv('a,"x\ny",b')[0][1] === 'x\ny', 'M11 CSV 따옴표 안 줄바꿈');
   ok(errCode(() => loadSpecIndex('a,b\n1,2\n')) === 'SPEC', 'M11 색인 열 없음 = SPEC');
+
+  // 판 문장 파일(spec_text.json) 짝짓기: file, item 으로 합치기 행 키와 교체 문장 채움(개선안 20261216105716_SELF)
+  const tcsv = '순번,항목,파일,분류,판 파일,상태\n1,UR-R2,rules.csv,BASE-TPL,p,초안\n2,UR-R3,rules.csv,BASE,p,초안(신규 대상 아님)\n3,Q057,q.json,BASE,p,초안\n';
+  const trows = { rows: [
+    { file: 'rules.csv', item: 'UR-R2', key: 'R2', text: 'R2,spec {{feRoot}}' },
+    { file: 'rules.csv', item: 'UR-R3', key: 'R3' },
+    { file: 'q.json', item: 'Q057', key: '' },
+  ] };
+  ok(loadSpecIndex(tcsv).every(s => s.text === undefined) && loadSpecIndex(tcsv)[0].key === 'UR-R2', 'M11 textFile 없음 = 종전 결과(key 항목, text 없음)');
+  const ti = loadSpecIndex(tcsv, { textFile: trows });
+  ok(ti[0].key === 'R2' && ti[0].text === 'R2,spec {{feRoot}}' && ti[0].item === 'UR-R2', 'M11 textFile 짝짓기 = 행 키, 교체 문장 채움');
+  ok(ti[1].key === 'R3' && ti[1].text === undefined && ti[1].status === '초안(신규 대상 아님)', 'M11 textFile 문장 없는 행 = 키만 바꾸고 상태 유지');
+  ok(ti[2].key === 'Q057', 'M11 textFile 행 키 빈 값 = 색인 항목 유지');
+  const trep = [];
+  const tg = merge(e, VALS, { kind: 'greenfield', spec: ti, specReport: trep });
+  ok(tg.toString('utf8') === 'id,v\nR1,a\nR2,spec nscm-fe\n' && trep.map(r => r.action).sort().join(',') === 'DROP,SWAP', 'M11 textFile 결과로 greenfield 합침 = SWAP 1, DROP 1');
+  ok(errCode(() => loadSpecIndex(tcsv, { textFile: { rows: [trows.rows[0], trows.rows[0]] } })) === 'SPEC'
+    && loadSpecIndex(tcsv, { textFile: 't.json', read: () => JSON.stringify(trows) })[0].key === 'R2', 'M11 textFile 같은 항목 2개 = SPEC, 경로는 read 로 읽음');
 }
 
 console.log(fails ? `SOME FAIL ${fails}/${passes + fails}` : `ALL PASS ${passes}/${passes}`);

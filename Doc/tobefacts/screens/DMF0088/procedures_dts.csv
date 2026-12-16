@@ -1,0 +1,5 @@
+﻿"menu_id","sheet","request_keys","response_cursors","response_keys","sp_hints","line"
+"DMF0088","base","divisionId fromYyyymmdd toYyyymmdd exrtType versionNo","o_rc1","o_rc1.CURRENCY o_rc1.YYYY o_rc1.PERIOD_TYPE o_rc1.PERIOD_KEY o_rc1.PERIOD_NAME o_rc1.EXCHANGE_PRICE o_rc1.ACT_YN","PKG_DMF0088 P_DMF0088_GET_EXRT P_DMF0088_GET_BIZ_PLN P_DMF0088_SAVE_BIZ_PLN P_DMF0088_GET_VERSION","4338"
+"DMF0088","comp","divisionId fromYyyymmdd toYyyymmdd exrtType versionNo","o_rc1","o_rc1.CURRENCY o_rc1.YYYY o_rc1.PERIOD_TYPE o_rc1.PERIOD_KEY o_rc1.PERIOD_NAME o_rc1.EXCHANGE_PRICE o_rc1.ACT_YN","PKG_DMF0088 P_DMF0088_GET_EXRT P_DMF0088_GET_BIZ_PLN P_DMF0088_SAVE_BIZ_PLN P_DMF0088_GET_VERSION","4358"
+"DMF0088","bizPlan","divisionId fromYyyymm toYyyymm yyyymm currency exchangePrice","o_rc1","o_rc1.CURRENCY o_rc1.YYYYMM o_rc1.EXCHANGE_PRICE","PKG_DMF0088 P_DMF0088_GET_EXRT P_DMF0088_GET_BIZ_PLN P_DMF0088_SAVE_BIZ_PLN P_DMF0088_GET_VERSION","4378"
+"DMF0088","version","divisionId","o_rc1","o_rc1.VERSION_NO o_rc1.VERSION_DESCRIPTION o_rc1.CUTOFF_YYYYMMDD","PKG_DMF0088 P_DMF0088_GET_EXRT P_DMF0088_GET_BIZ_PLN P_DMF0088_SAVE_BIZ_PLN P_DMF0088_GET_VERSION","4395"

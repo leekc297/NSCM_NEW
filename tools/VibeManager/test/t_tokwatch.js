@@ -48,6 +48,20 @@ try {
     chk('propOf: 앞에 - <id> <제목> 줄이 있어도 [개선안] 본문 id', T.propOf(titled) === '20261210192343_SELF', T.propOf(titled));
     const old = `${HEAD}이번 일은 반영 실패 진단이다.\n대상 안 20261204230921_SELF, 앞선 안 ${prior}`;
     chk('propOf: [개선안] 이 없거나 그 뒤에 id 가 없으면 이번 일 뒤 첫 id', T.propOf(old) === '20261204230921_SELF' && T.propOf(`${old}\n[개선안]\n{ "title": "x" }`) === '20261204230921_SELF' && T.propOf(`[개선안]\n{ "id": "${prior}" }`) === ''); }
+  // 2026-12-16 안 20261213114920_INC: T1 처음 = start 최솟값, 마지막 = end 최댓값, 한국 시각(파일 이름 순서와 시간 순서가 다른 5개 세션, 사건 20261213_114233_R12_ALL 값)
+  { const h = fs.mkdtempSync(path.join(os.tmpdir(), 'twt-')); const pid = '20261212999999_SELF';
+    const tm = [['2026-12-12T10:00:00Z', '2026-12-12T12:00:00Z'], ['2026-12-12T08:28:10Z', '2026-12-12T09:00:00Z'], ['2026-12-12T13:00:00Z', '2026-12-13T01:57:28Z'], ['2026-12-12T11:00:00Z', '2026-12-12T23:17:00Z'], ['2026-12-12T09:30:00Z', '2026-12-12T10:00:00Z']];
+    try { tm.forEach(([s, e], k) => W(path.join(h, '.claude', 'projects', key, `q${k}.jsonl`), [u(applyPrompt(pid), { sessionId: `q${k}`, timestamp: s }), a([], 100, { sessionId: `q${k}`, timestamp: e })].join('\n') + '\n'));
+      const x = T.scan({ root, home: h, now }).items.find(y => y.key === `S17|T1|${pid}`);
+      chk('T1: 처음 = start 최솟값, 마지막 = end 최댓값(한국 시각)', !!x && /처음 2026-12-12 17:28, 마지막 2026-12-13 10:57\./.test(x.detail), x && x.detail.slice(0, 120));
+    } finally { fs.rmSync(h, { recursive: true, force: true }); } }
+  // 2026-12-16 안 20261212163356_SELF: T1 '편집 없음' = 편집 도구도 changed_files 도 없는 세션(T3 와 같은 기준). changed_files 만 있는 같은 안 세션 5개
+  { const h = fs.mkdtempSync(path.join(os.tmpdir(), 'twc-')); const pid = '20261212888888_SELF'; const F3 = '```';
+    const res = `반영함\n${F3}json\n${JSON.stringify({ applied: true, already_applied: false, changed_files: ['tools/VibeManager/a.js'] })}\n${F3}`;
+    try { [0, 1, 2, 3, 4].forEach(k => W(path.join(h, '.claude', 'projects', key, `c${k}.jsonl`), [u(applyPrompt(pid), { sessionId: `c${k}` }), a([{ type: 'text', text: res }], 100, { sessionId: `c${k}` })].join('\n') + '\n'));
+      const x = T.scan({ root, home: h, now }).items.find(y => y.key === `S17|T1|${pid}`);
+      chk('T1: changed_files 만 있는 같은 안 세션 5개 = 편집 없음 0개', !!x && /편집 없음 0개/.test(x.detail), x && x.detail.slice(0, 120));
+    } finally { fs.rmSync(h, { recursive: true, force: true }); } }
   // 2026-12-10 안 20261209044302_INC: T4 = 입력 전체 일치, 편집 뒤 명령 키 지움(세션 폴더 밖 파일로 summarize 만 부름)
   { const one = (n, lines) => { const f = path.join(root, 'same_' + n + '.jsonl'); W(f, lines.join('\n') + '\n'); return T.summarize(f, T.DEF); };
     const c1 = 'node tools/x.js ' + 'a'.repeat(80) + ' --one'; const c2 = 'node tools/x.js ' + 'a'.repeat(80) + ' --two';
@@ -91,6 +105,24 @@ try {
     const x3 = T.scan({ root, home: h3, now }).items.find(x => x.key === 'S17|T3');
     chk('T3: 6개 중 측정 세션을 뺀 5개, 이유별 건수와 토큰', x3 && /세션 5개/.test(x3.what) && /이미 반영 1개 [\d.]+M, 백그라운드 대기 종료 2개 [\d.]+M, 결과 없이 끝남 1개 [\d.]+M, 결과 있고 바뀐 파일 0 1개 [\d.]+M/.test(x3.detail), x3 && x3.detail.slice(0, 160));
     fs.rmSync(h3, { recursive: true, force: true }); }
+  // 2026-12-16 안 20261212182225_INC: T2 경고 횟수에서 줄 범위 Read 를 뺌, 실패 기준은 범위 포함(사건 20261212_181420_R12_ALL_2 표본: 세션 4개, 범위 지정 7번)
+  { const h = fs.mkdtempSync(path.join(os.tmpdir(), 'twr2-')); const big = 'C:/p/huge.md';
+    try { const rg = [[0, 1, 2], [3, 4], [5], [6]]; rg.forEach((ks, s) => W(path.join(h, '.claude', 'projects', key, `r${s}.jsonl`), [u(applyPrompt(`2026121600000${s}_SELF`), { sessionId: `r${s}` })].concat(...ks.map(q => [a([tu(`rg${s}_${q}`, 'Read', { file_path: big, offset: q * 400 + 1, limit: 400 })], 100, { sessionId: `r${s}` }), tr(`rg${s}_${q}`, 25000)]), [a([], 100, { sessionId: `r${s}` })]).join('\n') + '\n'));
+      const t2 = x => x.items.filter(y => y.key.startsWith('S17|T2'));
+      const g = T.scan({ root, home: h, now }); chk('T2: 세션 4개가 같은 파일을 서로 다른 범위로 7번 읽음 = 0건', t2(g).length === 0, JSON.stringify(t2(g)));
+      const gf = t2(T.scan({ root, home: h, now, tokBigTokens: 1000 })); chk('T2: 같은 표본 tokBigTokens 낮춤 = 실패 1건, 범위 지정 7번, 통째 0번', gf.length === 1 && gf[0].level === 'fail' && /7번\(범위 지정 7번, 통째 0번\)/.test(gf[0].detail), JSON.stringify(gf.map(x => [x.level, x.detail.slice(0, 60)])));
+    } finally { fs.rmSync(h, { recursive: true, force: true }); }
+    const h2 = fs.mkdtempSync(path.join(os.tmpdir(), 'twr3-'));
+    try { [0, 1, 2, 3, 4].forEach(s => W(path.join(h2, '.claude', 'projects', key, `f${s}.jsonl`), [u(applyPrompt(`2026121611111${s}_SELF`), { sessionId: `f${s}` }), a([tu(`fl${s}`, 'Read', { file_path: big })], 100, { sessionId: `f${s}` }), tr(`fl${s}`, 25000), a([], 100, { sessionId: `f${s}` })].join('\n') + '\n'));
+      const w = T.scan({ root, home: h2, now }).items.filter(y => y.key.startsWith('S17|T2'));
+      chk('T2: 통째 읽기 5번 = 경고 1건, lastAt 있음', w.length === 1 && w[0].level === 'warn' && /통째 5번/.test(w[0].detail) && !!w[0].lastAt, JSON.stringify(w.map(x => [x.level, x.lastAt])));
+    } finally { fs.rmSync(h2, { recursive: true, force: true }); } }
+  // 같은 안: escalate 는 lastAt 이 늦어질 때만 +1
+  { const v4 = path.join(root, '.vibe4'); const v5 = path.join(root, '.vibe5'); const it1 = at => ({ items: [{ level: 'warn', what: '큰 결과', key: 'S17|T2|abc', lastAt: at }], info: {} });
+    const same = [1, 2, 3].map(() => T.escalate(v4, it1('2026-12-12T05:48:00.000Z'))).pop(); const st4 = JSON.parse(fs.readFileSync(path.join(v4, 'orch', 'tokwatch', 'warn_streak.json'), 'utf8'))['S17|T2|abc'];
+    chk('escalate: lastAt 같은 경고 3번 = 경고 유지, n 1, lastAt 저장', same.items[0].level === 'warn' && st4.n === 1 && st4.lastAt === '2026-12-12T05:48:00.000Z', JSON.stringify(st4));
+    const later = ['2026-12-12T05:00:00.000Z', '2026-12-12T06:00:00.000Z', '2026-12-12T07:00:00.000Z'].map(t => T.escalate(v5, it1(t)));
+    chk('escalate: lastAt 이 매번 늦어짐 = 1, 2번 경고, 3번째 실패', later[0].items[0].level === 'warn' && later[1].items[0].level === 'warn' && later[2].items[0].level === 'fail' && /경고 3번 연속/.test(later[2].items[0].what)); }
   // 하루 기록
   const vibe = path.join(root, '.vibe'); T.ledger(vibe, r, now); T.ledger(vibe, r, now);
   const daily = fs.readFileSync(path.join(vibe, 'orch', 'tokwatch', 'daily.jsonl'), 'utf8').trim().split('\n');

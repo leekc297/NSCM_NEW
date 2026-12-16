@@ -1,4 +1,4 @@
-# utils (283)
+# utils (288)
 
 사용 수 내림차순. **신규 화면은 여기 있는 것만 쓴다** — 없으면 사전(map_control.csv) 보완 제안이 먼저(룰 23).
 
@@ -37,30 +37,30 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **CRUD_TYPE** | `@foundation/constants` | 81 |  |  |
-| **CRUD_MSG** | `@foundation/constants` | 20 |  | CRUD 흐름에서 공통으로 사용하는 메시지 정의입니다. |
+| **CRUD_TYPE** | `@foundation/constants` | 85 |  |  |
+| **CRUD_MSG** | `@foundation/constants` | 26 |  | CRUD 흐름에서 공통으로 사용하는 메시지 정의입니다. |
 | **API_CONFIG** | `@foundation/constants` | 1 |  |  |
 | **CACHE_MAX_AGE** | `@foundation/lib` | 0 |  | 캐시 유지시간(8시간). gcTime 과 PersistQueryClientProvider 의 persist maxAge 를 동일하게 유지해야 영속화가 정상 동작한다(react-query: persist 하려면 gcTime >= maxAge 필요). P |
 | **NEGATIVE_TEXT_COLOR** | `@foundation/utils` | 0 |  | 음수 셀 = 빨간 글자 — 그리드 공통 규약 (REQ:CHAT-20260820-6). mkt-fcst / demand-manager / contribute-view / sales-reports / etc-sales-reports 가 각자 같은 코드를  |
 | **ROUTE_PATHS** | `@foundation/constants` | 0 |  | 라우트 경로 상수 화면(mnuId)별 경로 매핑은 DB 로 이관됨 — SCM_ADM_MNU_M.ROUTE_PATH (세션 메뉴 응답의 menu.routePath 를 viewRegistry.resolveView 가 해석). 여기에는 메뉴 데이터가 아닌  |
 | **ROW_NO_BINDING** | `@foundation/utils` | 0 |  | No 컬럼/헤더 — SYS0011 그리드 공통 (사용자 요구 2026-06-28), 팝업(*Modal.tsx) 그리드 공통 적용 // (2026-09-03)으로 foundation 으로 승격. // · 체크박스 없는 그리드: rowHeader 인덱스  |
 | **VOLATILE_QUERY_OPTIONS** | `@foundation/lib` | 0 |  | 콤보/룩업 전용 캐시 정책 — useCustomQueryClient 의 콤보/룩업 훅에서 스프레드한다. staleTime: 0 = 화면을 새로 열 때(fresh mount)마다 다시 받는다. MDI 는 keep-alive 라 이미 열린 탭은 리마운트되 |
-| **CELL_INPUT_EDIT_TYPE** | `@foundation/constants` | 85 |  |  |
-| **CELL_CONTROL_TYPE** | `@foundation/constants` | 54 |  |  |
-| **BUTTON_TYPE** | `@foundation/constants` | 19 |  |  |
+| **CELL_INPUT_EDIT_TYPE** | `@foundation/constants` | 90 |  |  |
+| **CELL_CONTROL_TYPE** | `@foundation/constants` | 56 |  |  |
+| **BUTTON_TYPE** | `@foundation/constants` | 28 |  |  |
 | **Hotkeys** | `@foundation/models` | 0 |  |  |
 | **HTTP_STATUS** | `@foundation/constants` | 0 |  |  |
-| **safeString** | `@foundation/utils` | 59 |  | unknown 값을 표시·비교용 문자열로 안전 변환. 왜 필요한가 — SP 커서 행의 값 타입은 `unknown`(또는 WijmoPrimitive) 이라 `String(v ?? '')` 를 쓰면 린트 규칙 `no-base-to-string` 이 막는다 |
+| **safeString** | `@foundation/utils` | 64 |  | unknown 값을 표시·비교용 문자열로 안전 변환. 왜 필요한가 — SP 커서 행의 값 타입은 `unknown`(또는 WijmoPrimitive) 이라 `String(v ?? '')` 를 쓰면 린트 규칙 `no-base-to-string` 이 막는다 |
 | **attachRowNoHeader** | `@foundation/utils` | 29 |  | (체크박스 없는 그리드) 기존 rowHeader 순번(1,2,3…) 컬럼의 좌상단 코너 헤더(TopLeft 패널)에 // 'No' 라벨 추가. CellType.TopLeft 로 코너 셀 직접 타겟 (formatItem 1회 부착 가드 + invalid |
 | **toGridNumber** | `@foundation/utils` | 24 |  | 셀 표시값 → 숫자. 콤마 제거, 숫자가 아니면 0 (문자/코드 컬럼은 자연히 음수 판정에서 빠진다). |
 | **paintNegativeText** | `@foundation/utils` | 23 |  | 음수면 빨간 글자, 아니면 원복. 필수: 음수가 아닐 때 반드시 지운다 — Wijmo 는 셀 DOM 을 재사용하므로 칠하기만 하면 스크롤 뒤 엉뚱한 셀에 색이 남는다. 필수: important 로 넣는다 — 편집/잠금 셀 클래스(.wj-cell-edi |
-| **buildNoColumn** | `@foundation/utils` | 19 |  | (체크박스 그리드) No 데이터 컬럼 — itemsSource 의 ROW_NO 값 표시. |
+| **buildNoColumn** | `@foundation/utils` | 22 |  | (체크박스 그리드) No 데이터 컬럼 — itemsSource 의 ROW_NO 값 표시. |
+| **withRowNo** | `@foundation/utils` | 22 |  | itemsSource 각 행에 ROW_NO(=index+1) 주입 (읽기전용 그리드라 무해). |
 | **isInsertRow** | `@foundation/utils` | 19 |  | 신규 입력행(CRUD_TYPE='I') 판정 — 값이 같아도 인접 행과 병합하지 않기 위한 공통 가드. // 병합되면 owner(상단 행)가 편집을 대표해 기존 행이 함께 바뀌는 문제로 이어진다. // mkt-fcst/sales-plan 등 Hiera |
-| **withRowNo** | `@foundation/utils` | 19 |  | itemsSource 각 행에 ROW_NO(=index+1) 주입 (읽기전용 그리드라 무해). |
 | **sessionTimeZone** | `@foundation/utils` | 16 |  | SP 의 `p_time_zone`(또는 콤보 `@timeZone`) 인자로 보낼 사용자 타임존 코드. AS-IS 는 로그인 때 `TB_FX_User.TimeZone` 을 `UserInfoContext` 에 담아 모든 저장 SP 에 `p_time_zon |
 | **keepRowVisibleUnderFilter** | `@foundation/utils` | 8 |  | 필터가 걸린 상태에서 추가한 신규행이 화면에서 사라지는 문제 보정. FlexGridFilter._filter 는 `grid._newAddedRowsSet`(WeakSet) 에 든 행을 조건 검사 없이 통과시킨다 — 편집한 행이 필터 때문에 눈앞에서 사 |
+| **ensureTopLeftMergeManager** | `@foundation/utils` | 6 |  |  |
 | **parseComboFilterBindings** | `@foundation/utils` | 6 |  | 셀 콤보 행 단위 필터 조건 (컬럼 메타 ATTRIBUTE2) 을 파싱한다. 문법: `'행컬럼:콤보컬럼'`, 조건이 여럿이면 콤마로 잇는다. 예) `'DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER'` 형식에  |
-| **ensureTopLeftMergeManager** | `@foundation/utils` | 5 |  |  |
 | **buildLeafColumnDataMap** | `@foundation/utils` | 2 |  | 콤보 컬럼의 DataMap 을 만든다 — 행 파라미터(PARAM10='D')면 getRowParamDataMap, 아니면 getDataMap. toLeafColumn 이 컬럼 config 에 dataMap 을 굽는 것과 같은 판정이다. 공용 DataG |
 | **rebindFilterColumns** | `@foundation/utils` | 2 |  | columnGroups 재대입으로 버려진 Column 을 붙들고 있는 필터를 현재 컬럼에 다시 묶는다. wijmo 의 `set columnGroups(e){ this.columns.clear(); this._grpHdl.createColumnGroup |
 | **rowParamValues** | `@foundation/utils` | 2 |  | 행 파라미터 콤보의 SQL 바인드 값 — PARAM2 의 `행컬럼:바인드명` 을 바인드명 기준으로 접는다. 한 바인드명에 행 컬럼을 여러 개 걸 수 있다. 같은 뜻의 값이 division 에 따라 다른 컬럼으로 내려오는 경우가 있어서다 — End Cu |
@@ -72,6 +72,7 @@ props/params:
 | **filterComboRowsByRowItem** | `@foundation/utils` | 1 |  | 행 컨텍스트로 콤보 후보를 좁힌다 — 드롭다운 후보와 값 유효성 판정의 **단일 기준**. 표시(getDataMap)와 상위 변경 시 하위 값 정리(comboCascade)가 같은 함수를 써야 "드롭다운에 뜨는 값 = 셀에 남을 수 있는 값" 불변식이 |
 | **getInsertAnchor** | `@foundation/utils` | 1 |  | `pinInsertedRow` 로 등록해 둔 앵커를 조회한다 — 이 행이 아직 저장 전 신규행이고 pin 이 걸려 있으면 그 앵커 객체를, 아니면 `undefined` 를 돌려준다. 용도: 화면이 자체적으로 행 배열을 재정렬해야 하는 경우(예: for |
 | **isRowParamCombo** | `@foundation/utils` | 1 |  | 행 파라미터 콤보 판정 — 컬럼 메타 PARAM10(ATTRIBUTE10) 이 'D' 인 콤보 컬럼. D 면 PARAM2 오른쪽이 "콤보 결과 컬럼명" 이 아니라 "콤보 SQL 바인드명" 으로 해석된다. 같은 슬롯에 두 문법이 겹치므로 판정이 곧 해석 |
+| **mapRawColumnsToWijmoColumns** | `@foundation/utils` | 1 |  |  |
 | **restoreGridFilter** | `@foundation/utils` | 1 |  | captureGridFilter 로 떠 둔 필터를 새로 실린 데이터 위에 다시 적용한다. 지금 그리드에 없는 컬럼의 필터는 버린다. wijmo 는 binding 으로 컬럼을 못 찾으면 화면에 없는 Column 을 즉석에서 만들어 필터를 붙이는데(set |
 | **restoreGridSort** | `@foundation/utils` | 1 |  | `captureGridSort` 로 떠 둔 정렬을 새로 실린 데이터 위에 다시 적용한다. 지금 그리드에 없는 컬럼을 가리키는 정렬은 버린다 — division 전환처럼 컬럼 구성이 바뀌는 조회에서 존재하지 않는 컬럼을 정렬 대상으로 복원하면 보이지도  |
 | **camelCase** | `@foundation/utils` | 0 |  |  |
@@ -92,6 +93,7 @@ props/params:
 | **formatDate** | `@foundation/utils` | 0 |  | 날짜 포맷팅 유틸리티 |
 | **formatDateTime** | `@foundation/utils` | 0 |  |  |
 | **formatNumber** | `@foundation/utils` | 0 |  | 숫자 유틸리티 |
+| **getGridExportName** | `@foundation/utils` | 0 |  |  |
 | **getUuid** | `@foundation/utils` | 0 |  |  |
 | **hasRequiredMark** | `@foundation/utils` | 0 |  | 라벨 끝이 필수표시(`*`)인가. |
 | **insertComboId** | `@foundation/utils` | 0 |  | 신규행 전용 콤보 ID — 컬럼 메타 PARAM9(ATTRIBUTE9). 값이 있으면 신규행(CRUD_TYPE='I')에서만 cellCboDataTp 대신 이 콤보를 본다. 조회로 내려온 행은 종전대로 cellCboDataTp 다. 방식(필터/재조회) |
@@ -100,7 +102,6 @@ props/params:
 | **isTypingAllowed** | `@foundation/utils` | 0 |  | 타이핑 중인 문자열이 규칙 위반으로 굳어지는지 판정한다. `-`, `1.` 처럼 아직 완성되지 않은 입력은 통과시키고, 이미 규칙을 어긴 문자('-', '.', 초과 소수 자릿수)만 거부한다. |
 | **isValueAllowed** | `@foundation/utils` | 0 |  | 편집 종료 또는 붙여넣기로 확정될 값이 규칙을 만족하는지 판정한다. 빈 문자열은 값 없음이므로 통과한다. 숫자로 변환되지 않는 문자열의 거부는 Wijmo `dataType: Number` 가 맡는다. |
 | **kebabCase** | `@foundation/utils` | 0 |  |  |
-| **mapRawColumnsToWijmoColumns** | `@foundation/utils` | 0 |  |  |
 | **normalizeDynamicColumns** | `@foundation/utils` | 0 |  | Delete 키로 숫자 셀이 안 지워지던 문제 — Wijmo Column.isRequired 기본값 null 은 // "String 이 아닌 컬럼(숫자/날짜/불리언)은 필수" 로 해석된다(Column.getIsRequired). // 그리고 Delet |
 | **orderComboDisplayNames** | `@foundation/utils` | 0 |  | 콤보 표시 순서 — 콤보 SQL 의 ORDER BY(= 서버 응답) 순서를 그대로 둔다. 클라 재정렬은 하지 않는다. AS-IS 는 SP/콤보 SQL 이 내려준 순서를 그대로 셀 콤보에 꽂으므로(SCP0128 PlanGroup 등 순서가 깨진다는 신고 |
 | **parseDate** | `@foundation/utils` | 0 |  |  |
@@ -117,12 +118,13 @@ props/params:
 | **revertRowChanges** | `@foundation/utils` | 0 |  | 그리드 없이 **데이터만으로** 미저장 변경을 되돌린다 — 신규행 제거 · 삭제/수정 마킹 해제 · 수정 셀 원본값 복원. 언마운트 시점처럼 wijmo 컨트롤이 이미 파괴됐을 수 있는 경로에서 쓰라고 분리했다. rows 는 화면이 넘긴 배열 그 자체를 |
 | **rowParamKey** | `@foundation/utils` | 0 |  | 행 파라미터 조합 키 — PARAM2 선언 순서대로 행 값을 이어 붙인다. 조회 대상을 모을 때와 결과를 찾을 때가 반드시 이 함수를 함께 써야 한다. 규칙이 갈리면 조회는 나갔는데 후보를 못 찾아 드롭다운이 영영 비는 상태가 된다. |
 | **rowParamValue** | `@foundation/utils` | 0 |  | 행 파라미터 값 정규화 — 조회 파라미터와 조합 키가 같은 규칙을 쓰도록 한 곳에 둔다. |
+| **setGridExportName** | `@foundation/utils` | 0 |  |  |
 | **setQueryErrorHandler** | `@foundation/lib` | 0 |  |  |
 | **shouldPersistQuery** | `@foundation/lib` | 0 |  | IndexedDB 영속 대상 필터(PersistQueryClientProvider 의 dehydrateOptions). 기본 규칙(성공한 쿼리만 영속)은 유지하고, 콤보/룩업만 제외한다. 제외하지 않으면 새로고침해도 옛날 콤보가 복원돼 위 staleT |
 | **todayInTimeZone** | `@foundation/utils` | 0 |  | 사용자 타임존(`tmzCd`)의 **오늘** 을 플레인 로컬 `Dayjs`(그 달력일의 자정)로 돌려준다. 달력(PeriodRangePicker)의 Today·W 버튼·"오늘" 강조가 PC 시계가 아니라 사용자 타임존 기준으로 날짜를 잡도록, 화면 최 |
-| **apiClient** | `@foundation/apis` | 334 |  |  |
+| **apiClient** | `@foundation/apis` | 363 |  |  |
+| **queryClient** | `@foundation/lib` | 21 |  |  |
 | **i18n** | `@foundation/lib` | 20 |  |  |
-| **queryClient** | `@foundation/lib` | 17 |  |  |
 | **mockApiClient** | `@foundation/apis` | 0 |  |  |
 | **primary** | `@foundation/styles` | 0 |  |  |
 | **secondary** | `@foundation/styles` | 0 |  |  |
@@ -285,12 +287,6 @@ props/params:
 - `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
 - `__@iterator@896: () => StringIterator<string> — Iterator`
 
-### isInsertRow  <sub>packages/foundation/src/utils/mergeManager.ts:15</sub>
-
-```ts
-(item: Record<string, unknown>): boolean
-```
-
 ### withRowNo  <sub>packages/foundation/src/utils/gridRowNo.ts:31</sub>
 
 ```ts
@@ -337,10 +333,22 @@ props/params:
 - `__@iterator@896: () => ArrayIterator<T> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
 
+### isInsertRow  <sub>packages/foundation/src/utils/mergeManager.ts:15</sub>
+
+```ts
+(item: Record<string, unknown>): boolean
+```
+
 ### keepRowVisibleUnderFilter  <sub>packages/foundation/src/utils/gridAction.ts:49</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>(grid: FlexGrid<T>, row: T): void
+```
+
+### ensureTopLeftMergeManager  <sub>packages/foundation/src/utils/mergeManager.ts:38</sub>
+
+```ts
+(grid: FlexGrid): void
 ```
 
 ### parseComboFilterBindings  <sub>packages/foundation/src/utils/columnMapping.ts:157</sub>
@@ -412,12 +420,6 @@ props/params:
 - `RegExp, replaceValue: string): string; (searchValue: st — Replace all instances of a substring in a string, using a regular expression or search string.`
 - `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
 - `__@iterator@896: () => StringIterator<string> — Iterator`
-
-### ensureTopLeftMergeManager  <sub>packages/foundation/src/utils/mergeManager.ts:38</sub>
-
-```ts
-(grid: FlexGrid): void
-```
 
 ### buildLeafColumnDataMap  <sub>packages/foundation/src/utils/columnMapping.ts:686</sub>
 
@@ -559,7 +561,7 @@ props/params:
 (gridFilter?: any): string
 ```
 
-### captureGridSort  <sub>packages/foundation/src/utils/gridAction.ts:196</sub>
+### captureGridSort  <sub>packages/foundation/src/utils/gridAction.ts:225</sub>
 
 ```ts
 (grid: FlexGrid): GridSortSnapshot[]
@@ -616,7 +618,7 @@ props/params:
 - `__@iterator@896: () => ArrayIterator<ComboResponse> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
 
-### getInsertAnchor  <sub>packages/foundation/src/utils/gridAction.ts:604</sub>
+### getInsertAnchor  <sub>packages/foundation/src/utils/gridAction.ts:633</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>(grid: FlexGrid<T>, row: T): T
@@ -628,13 +630,58 @@ props/params:
 (column: RawFlexGridColumnConfig): boolean
 ```
 
+### mapRawColumnsToWijmoColumns  <sub>packages/foundation/src/utils/columnMapping.ts:904</sub>
+
+```ts
+(sourceColumns: RawFlexGridColumnConfig[]): FlexGridColumnConfig[]
+```
+
+props/params:
+
+- `length: number — Gets or sets the length of the array. This is a number one higher than the highest index in the array.`
+- `toString: () => string — Returns a string representation of an array.`
+- `toLocaleString: { (): string; (locales: string`
+- `string[], options?: NumberFormatOptions & DateT — Returns a string representation of an array. The elements are converted to string using their toLocaleString methods.`
+- `pop: () => RawFlexGridColumnConfig — Removes the last element from an array and returns it. If the array is empty, undefined is returned and the array is not modified.`
+- `push: (...items: RawFlexGridColumnConfig[]) => number — Appends new elements to the end of an array, and returns the new length of the array.`
+- `concat: { (...items: ConcatArray<RawFlexGridColumnConfig>[]): RawFlexGridColumnConfig[]; — Combines two or more arrays. This method returns a new array without modifying any existing arrays.`
+- `join: (separator?: string) => string — Adds all the elements of an array into a string, separated by the specified separator string.`
+- `reverse: () => RawFlexGridColumnConfig[] — Reverses the elements in an array in place. This method mutates the array and returns a reference to the same array.`
+- `shift: () => RawFlexGridColumnConfig — Removes the first element from an array and returns it. If the array is empty, undefined is returned and the array is not modified.`
+- `slice: (start?: number, end?: number) => RawFlexGridColumnConfig[] — Returns a copy of a section of an array. For both start and end, a negative index can be used to indicate an offset from the end of the array. For example, -2 r`
+- `sort: (compareFn?: (a: RawFlexGridColumnConfig, b: RawFlexGridColumnConfig) => number) — Sorts an array in place. This method mutates the array and returns a reference to the same array.`
+- `splice: { (start: number, deleteCount?: number): RawFlexGridColumnConfig[]; (start: numb — Removes elements from an array and, if necessary, inserts new elements in their place, returning the deleted elements.`
+- `unshift: (...items: RawFlexGridColumnConfig[]) => number — Inserts new elements at the start of an array, and returns the new length of the array.`
+- `indexOf: (searchElement: RawFlexGridColumnConfig, fromIndex?: number) => number — Returns the index of the first occurrence of a value in an array, or -1 if it is not present.`
+- `lastIndexOf: (searchElement: RawFlexGridColumnConfig, fromIndex?: number) => number — Returns the index of the last occurrence of a specified value in an array, or -1 if it is not present.`
+- `every: { <S extends RawFlexGridColumnConfig>(predicate: (value: RawFlexGridColumnConfig — Determines whether all the members of an array satisfy the specified test.`
+- `some: (predicate: (value: RawFlexGridColumnConfig, index: number, array: RawFlexGridCo — Determines whether the specified callback function returns true for any element of an array.`
+- `forEach: (callbackfn: (value: RawFlexGridColumnConfig, index: number, array: RawFlexGridC — Performs the specified action for each element in an array.`
+- `map: <U>(callbackfn: (value: RawFlexGridColumnConfig, index: number, array: RawFlexGr — Calls a defined callback function on each element of an array, and returns an array that contains the results.`
+- `filter: { <S extends RawFlexGridColumnConfig>(predicate: (value: RawFlexGridColumnConfig — Returns the elements of an array that meet the condition specified in a callback function.`
+- `reduce: { (callbackfn: (previousValue: RawFlexGridColumnConfig, currentValue: RawFlexGri — Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as `
+- `reduceRight: { (callbackfn: (previousValue: RawFlexGridColumnConfig, currentValue: RawFlexGri — Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result`
+- `find: { <S extends RawFlexGridColumnConfig>(predicate: (value: RawFlexGridColumnConfig — Returns the value of the first element in the array where predicate is true, and undefined otherwise.`
+- `findIndex: (predicate: (value: RawFlexGridColumnConfig, index: number, obj: RawFlexGridColu — Returns the index of the first element in the array where predicate is true, and -1 otherwise.`
+- `fill: (value: RawFlexGridColumnConfig, start?: number, end?: number) => RawFlexGridCol — Changes all array elements from `start` to `end` index to a static `value` and returns the modified array`
+- `copyWithin: (target: number, start: number, end?: number) => RawFlexGridColumnConfig[] — Returns the this object after copying a section of the array identified by start and end to the same array starting at position target`
+- `entries: () => ArrayIterator<[number, RawFlexGridColumnConfig]> — Returns an iterable of key, value pairs for every entry in the array`
+- `keys: () => ArrayIterator<number> — Returns an iterable of keys in the array`
+- `values: () => ArrayIterator<RawFlexGridColumnConfig> — Returns an iterable of values in the array`
+- `includes: (searchElement: RawFlexGridColumnConfig, fromIndex?: number) => boolean — Determines whether an array includes a certain element, returning true or false as appropriate.`
+- `flatMap: <U, This = undefined>(callback: (this: This, value: RawFlexGridColumnConfig, ind — Calls a defined callback function on each element of an array. Then, flattens the result into a new array. This is identical to a map followed by flat with dept`
+- `flat: <A, D extends number = 1>(this: A, depth?: D) => FlatArray<A, D>[] — Returns a new array with all sub-array elements concatenated into it recursively up to the specified depth.`
+- `at: (index: number) => RawFlexGridColumnConfig — Returns the item located at the specified index.`
+- `__@iterator@896: () => ArrayIterator<RawFlexGridColumnConfig> — Iterator`
+- `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
+
 ### restoreGridFilter  <sub>packages/foundation/src/utils/gridAction.ts:158</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>(grid: FlexGrid<T>, gridFilter: any, definition: string): boolean
 ```
 
-### restoreGridSort  <sub>packages/foundation/src/utils/gridAction.ts:215</sub>
+### restoreGridSort  <sub>packages/foundation/src/utils/gridAction.ts:244</sub>
 
 ```ts
 (grid: FlexGrid, snapshot: GridSortSnapshot[]): boolean
@@ -814,7 +861,7 @@ props/params:
 (): any
 ```
 
-### collectLiveColumnExportMeta  <sub>packages/foundation/src/utils/gridAction.ts:270</sub>
+### collectLiveColumnExportMeta  <sub>packages/foundation/src/utils/gridAction.ts:299</sub>
 
 ```ts
 (columns: readonly LiveColumnLike[]): LiveColumnExportMeta
@@ -1220,6 +1267,12 @@ props/params:
 - `toLocaleString: { (locales?: string`
 - `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
 
+### getGridExportName  <sub>packages/foundation/src/utils/gridAction.ts:701</sub>
+
+```ts
+(grid: any): string
+```
+
 ### getUuid  <sub>packages/foundation/src/utils/ulid.ts:3</sub>
 
 ```ts
@@ -1302,7 +1355,7 @@ props/params:
 (column: RawFlexGridColumnConfig): string
 ```
 
-### installInsertPinConverter  <sub>packages/foundation/src/utils/gridAction.ts:633</sub>
+### installInsertPinConverter  <sub>packages/foundation/src/utils/gridAction.ts:662</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>(grid: FlexGrid<T>): void
@@ -1588,51 +1641,6 @@ props/params:
 - `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
 - `__@iterator@896: () => StringIterator<string> — Iterator`
 
-### mapRawColumnsToWijmoColumns  <sub>packages/foundation/src/utils/columnMapping.ts:904</sub>
-
-```ts
-(sourceColumns: RawFlexGridColumnConfig[]): FlexGridColumnConfig[]
-```
-
-props/params:
-
-- `length: number — Gets or sets the length of the array. This is a number one higher than the highest index in the array.`
-- `toString: () => string — Returns a string representation of an array.`
-- `toLocaleString: { (): string; (locales: string`
-- `string[], options?: NumberFormatOptions & DateT — Returns a string representation of an array. The elements are converted to string using their toLocaleString methods.`
-- `pop: () => RawFlexGridColumnConfig — Removes the last element from an array and returns it. If the array is empty, undefined is returned and the array is not modified.`
-- `push: (...items: RawFlexGridColumnConfig[]) => number — Appends new elements to the end of an array, and returns the new length of the array.`
-- `concat: { (...items: ConcatArray<RawFlexGridColumnConfig>[]): RawFlexGridColumnConfig[]; — Combines two or more arrays. This method returns a new array without modifying any existing arrays.`
-- `join: (separator?: string) => string — Adds all the elements of an array into a string, separated by the specified separator string.`
-- `reverse: () => RawFlexGridColumnConfig[] — Reverses the elements in an array in place. This method mutates the array and returns a reference to the same array.`
-- `shift: () => RawFlexGridColumnConfig — Removes the first element from an array and returns it. If the array is empty, undefined is returned and the array is not modified.`
-- `slice: (start?: number, end?: number) => RawFlexGridColumnConfig[] — Returns a copy of a section of an array. For both start and end, a negative index can be used to indicate an offset from the end of the array. For example, -2 r`
-- `sort: (compareFn?: (a: RawFlexGridColumnConfig, b: RawFlexGridColumnConfig) => number) — Sorts an array in place. This method mutates the array and returns a reference to the same array.`
-- `splice: { (start: number, deleteCount?: number): RawFlexGridColumnConfig[]; (start: numb — Removes elements from an array and, if necessary, inserts new elements in their place, returning the deleted elements.`
-- `unshift: (...items: RawFlexGridColumnConfig[]) => number — Inserts new elements at the start of an array, and returns the new length of the array.`
-- `indexOf: (searchElement: RawFlexGridColumnConfig, fromIndex?: number) => number — Returns the index of the first occurrence of a value in an array, or -1 if it is not present.`
-- `lastIndexOf: (searchElement: RawFlexGridColumnConfig, fromIndex?: number) => number — Returns the index of the last occurrence of a specified value in an array, or -1 if it is not present.`
-- `every: { <S extends RawFlexGridColumnConfig>(predicate: (value: RawFlexGridColumnConfig — Determines whether all the members of an array satisfy the specified test.`
-- `some: (predicate: (value: RawFlexGridColumnConfig, index: number, array: RawFlexGridCo — Determines whether the specified callback function returns true for any element of an array.`
-- `forEach: (callbackfn: (value: RawFlexGridColumnConfig, index: number, array: RawFlexGridC — Performs the specified action for each element in an array.`
-- `map: <U>(callbackfn: (value: RawFlexGridColumnConfig, index: number, array: RawFlexGr — Calls a defined callback function on each element of an array, and returns an array that contains the results.`
-- `filter: { <S extends RawFlexGridColumnConfig>(predicate: (value: RawFlexGridColumnConfig — Returns the elements of an array that meet the condition specified in a callback function.`
-- `reduce: { (callbackfn: (previousValue: RawFlexGridColumnConfig, currentValue: RawFlexGri — Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as `
-- `reduceRight: { (callbackfn: (previousValue: RawFlexGridColumnConfig, currentValue: RawFlexGri — Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result`
-- `find: { <S extends RawFlexGridColumnConfig>(predicate: (value: RawFlexGridColumnConfig — Returns the value of the first element in the array where predicate is true, and undefined otherwise.`
-- `findIndex: (predicate: (value: RawFlexGridColumnConfig, index: number, obj: RawFlexGridColu — Returns the index of the first element in the array where predicate is true, and -1 otherwise.`
-- `fill: (value: RawFlexGridColumnConfig, start?: number, end?: number) => RawFlexGridCol — Changes all array elements from `start` to `end` index to a static `value` and returns the modified array`
-- `copyWithin: (target: number, start: number, end?: number) => RawFlexGridColumnConfig[] — Returns the this object after copying a section of the array identified by start and end to the same array starting at position target`
-- `entries: () => ArrayIterator<[number, RawFlexGridColumnConfig]> — Returns an iterable of key, value pairs for every entry in the array`
-- `keys: () => ArrayIterator<number> — Returns an iterable of keys in the array`
-- `values: () => ArrayIterator<RawFlexGridColumnConfig> — Returns an iterable of values in the array`
-- `includes: (searchElement: RawFlexGridColumnConfig, fromIndex?: number) => boolean — Determines whether an array includes a certain element, returning true or false as appropriate.`
-- `flatMap: <U, This = undefined>(callback: (this: This, value: RawFlexGridColumnConfig, ind — Calls a defined callback function on each element of an array. Then, flattens the result into a new array. This is identical to a map followed by flat with dept`
-- `flat: <A, D extends number = 1>(this: A, depth?: D) => FlatArray<A, D>[] — Returns a new array with all sub-array elements concatenated into it recursively up to the specified depth.`
-- `at: (index: number) => RawFlexGridColumnConfig — Returns the item located at the specified index.`
-- `__@iterator@896: () => ArrayIterator<RawFlexGridColumnConfig> — Iterator`
-- `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
-
 ### normalizeDynamicColumns  <sub>packages/foundation/src/utils/columnMapping.ts:890</sub>
 
 ```ts
@@ -1800,7 +1808,7 @@ props/params:
 (column: RawFlexGridColumnConfig, row: WijmoRowItem): ComboResponse[]
 ```
 
-### pinInsertedRow  <sub>packages/foundation/src/utils/gridAction.ts:582</sub>
+### pinInsertedRow  <sub>packages/foundation/src/utils/gridAction.ts:611</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>(grid: FlexGrid<T>, newRow: T, anchorItem?: T): void
@@ -1922,7 +1930,7 @@ props/params:
 (response: AxiosResponse<ApiResponse<DefaultResponse>>): AxiosResponse
 ```
 
-### revertRowChanges  <sub>packages/foundation/src/utils/gridAction.ts:302</sub>
+### revertRowChanges  <sub>packages/foundation/src/utils/gridAction.ts:331</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>(rows: T[], editTracker?: EditTracker<T>): boolean
@@ -1978,6 +1986,12 @@ props/params:
 
 ```ts
 (rowItem: any, binding: string): string
+```
+
+### setGridExportName  <sub>packages/foundation/src/utils/gridAction.ts:695</sub>
+
+```ts
+(grid: any, name: string): void
 ```
 
 ### setQueryErrorHandler  <sub>packages/foundation/src/lib/query-client.ts:139</sub>
@@ -2066,11 +2080,12 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **MSG** | `features/master/src/components` | 278 |  | AS-IS SaveData 검증 메시지(cs L1114/1128/1206/1213/1219 그대로). |
-| **MSG** | `features/master/src/components` | 278 |  |  |
-| **COMBO** | `features/master/src/components` | 128 |  | 조회조건 cascade 콤보(6단, DB 실측 확정 — 전부 이미 등록돼 있음, 2026-09-22 ora.py). // AS-IS Data_SCP.Common(...)="_SCP" / Data.Common(...)=무접미(scp-combo-sqlid |
+| **MSG** | `features/master/src/components` | 308 |  | AS-IS SaveData 검증 메시지(cs L1114/1128/1206/1213/1219 그대로). |
+| **MSG** | `features/master/src/components` | 308 |  |  |
+| **COMBO** | `features/master/src/components` | 136 |  | 조회조건 cascade 콤보(6단, DB 실측 확정 — 전부 이미 등록돼 있음, 2026-09-22 ora.py). // AS-IS Data_SCP.Common(...)="_SCP" / Data.Common(...)=무접미(scp-combo-sqlid |
 | **REPORT_TYPE** | `features/master/src/components` | 6 |  |  |
 | **MODAL_OWNER** | `features/master/src/components` | 4 |  |  |
+| **MODAL_VERSION** | `features/master/src/components` | 3 |  | admin DB SCM_ADM_MNU_M 에 별도 popup MENU_ID 등재 없음 — DMF0043 의 sheet 재사용. // AS-IS 의 RATE_POPUP SP (DMF0043_GET_CONTRIBUTE_RATE_POPUP(yyyy)) 가  |
 | **ITEM_MODAL_CONDITION** | `features/master/src/components` | 2 |  | 팝업 검색조건 식별자 — visibleConditions prop 으로 호출 화면별 노출을 고른다. (문자열 리터럴 대신 이 상수를 쓸 것 — 오타는 "조건이 조용히 사라짐" 으로만 드러난다.) |
 | **DYN_MONTH_PREFIX** | `features/master/src/components` | 1 |  | 동적 PIVOT 월 컬럼 prefix(AS-IS 'M_' 접두, SP1 SELECT 'M_'+A.YYYYMM 그대로). |
 | **FP_INSTANCE_ENDPOINT** | `features/master/src/components` | 1 |  |  |
@@ -2126,7 +2141,6 @@ props/params:
 | **MODAL_SHEET_YEAR** | `features/master/src/components` | 0 |  |  |
 | **MODAL_SLOC** | `features/master/src/components` | 0 |  |  |
 | **MODAL_TEAM** | `features/master/src/components` | 0 |  |  |
-| **MODAL_VERSION** | `features/master/src/components` | 0 |  | admin DB SCM_ADM_MNU_M 에 별도 popup MENU_ID 등재 없음 — DMF0043 의 sheet 재사용. // AS-IS 의 RATE_POPUP SP (DMF0043_GET_CONTRIBUTE_RATE_POPUP(yyyy)) 가  |
 | **MY_AUTH_LIST_ENDPOINT** | `features/master/src/components` | 0 |  | 권한판정 원본 2종의 실제 호출 경로(ora.py 실측 + DB 등록 2026-09-29, LoadAuthority cs L309-403). // SP #6(내 승인권한 목록)은 DB 팀 회신대로 기등록 SP PKG_SYS0011.P_SYS0011_G |
 | **SEARCH_POPUP_WIDTH** | `features/master/src/components` | 0 |  | ⭐ 조회조건 팝업 3종(Owner / Model·Nickname / Project) 공통 가로 폭 (2026-08-06 사용자 요청 — "owner, model, project 세 개 사이즈 같도록"). 이전에는 1200 / 1000 / 1000 으로 |
 | **SHEET_MAIL_SEND** | `features/master/src/components` | 0 |  |  |
@@ -2134,7 +2148,7 @@ props/params:
 | **SMALL_DIVISION_WILDCARD** | `features/master/src/components` | 0 |  | 좁은 조회에서 "조건 없음"을 뜻하는 값. 넓은 조회는 빈 문자열을 조건 없음으로 받지만 좁은 쪽은 규약이 다르다. project/item 조건이 AND (EXISTS (... WHERE D.PROJECT_CODE LIKE P.TOKEN \|\| '% |
 | **VERSION_ACTION** | `features/master/src/components` | 0 |  |  |
 | **SHEET_INDEX** | `features/master/src/components` | 54 |  |  |
-| **buildComboOptions** | `features/master/src/components` | 22 |  | 콤보 행을 좁혀 드롭다운 옵션으로. 규칙은 이 파일 헤더 참조. division 은 축 이름이 고정이라 편의로 따로 받는다. 아예 안 넘기면 그 축이 없는 것으로 본다 - DIVISION_ID 컬럼을 내려주지 않는 FilterMyDivision 이 그 |
+| **buildComboOptions** | `features/master/src/components` | 28 |  | 콤보 행을 좁혀 드롭다운 옵션으로. 규칙은 이 파일 헤더 참조. division 은 축 이름이 고정이라 편의로 따로 받는다. 아예 안 넘기면 그 축이 없는 것으로 본다 - DIVISION_ID 컬럼을 내려주지 않는 FilterMyDivision 이 그 |
 | **toSelectedCodes** | `features/master/src/components` | 12 |  | 실제로 고른 코드만 남긴다. 전체선택('ALL')과 전체해제는 필터상 같다 - 둘 다 빈 배열이 되어 그 축이 미적용된다 (GetDMInnerTable 진입부의 'ALL' -> '' 치환과 같은 결과). |
 | **cell** | `features/master/src/components` | 6 |  | 콤보 셀 값 읽기. 콤보 응답은 컬럼에 따라 NUMBER 로 내려오기도 해서 문자열로 맞춰야 Set 비교가 성립한다 (SearchFields.cellValue 와 같은 사정). |
 | **buildSalesSiteOptions** | `features/master/src/components` | 1 |  | 'SalesSite' 콤보 -> Sales Site 드롭다운 옵션. |
@@ -2964,26 +2978,26 @@ props/params:
 | **STANDARD_COLORS** | `@shared/components` | 0 |  | 표준 색 (엑셀 "표준 색" 행). |
 | **THEME_COLORS** | `@shared/components` | 0 |  | 개인화 색 선택 팔레트/hex 유틸 (ColorPickerButton 전용). // 테마 색 기준 행 (Office 유사 10색) — 각 열마다 명도(tint/shade) 변형을 생성한다. |
 | **VARIANT_LEVELS** | `@shared/components` | 0 |  | 테마색 그리드 명도 레벨. 0 = 기준행, +값 = tint(밝게), -값 = shade(어둡게). |
-| **SHEETS** | `@shared/components` | 676 |  |  |
-| **SHEETS** | `@shared/components` | 676 |  |  |
-| **SHEETS** | `@shared/components` | 676 |  |  |
-| **RESPONSE_SET** | `@shared/components` | 98 |  |  |
-| **RESPONSE_SET** | `@shared/components` | 98 |  |  |
-| **RESPONSE_SET** | `@shared/components` | 98 |  |  |
+| **SHEETS** | `@shared/components` | 726 |  |  |
+| **SHEETS** | `@shared/components` | 726 |  |  |
+| **SHEETS** | `@shared/components` | 726 |  |  |
+| **RESPONSE_SET** | `@shared/components` | 101 |  |  |
+| **RESPONSE_SET** | `@shared/components` | 101 |  |  |
+| **RESPONSE_SET** | `@shared/components` | 101 |  |  |
 | **MoveType** | `@shared/components` | 0 |  |  |
-| **createPersistedStoreWithTab** | `@shared/stores` | 147 |  | 탭 내부 페이지 스토어 선언시 사용. 현재 오픈된 tabId에 따른 멀티톤 인스턴스 생성. use...Store.getState() 사용 불가. 영속화하지 않는다(sessionStorage 미저장). - 탭 전환 시 상태 유지는 MDI keep-ali |
+| **createPersistedStoreWithTab** | `@shared/stores` | 157 |  | 탭 내부 페이지 스토어 선언시 사용. 현재 오픈된 tabId에 따른 멀티톤 인스턴스 생성. use...Store.getState() 사용 불가. 영속화하지 않는다(sessionStorage 미저장). - 탭 전환 시 상태 유지는 MDI keep-ali |
 | **confirmIfDirtyKey** | `@shared/stores` | 76 |  | dirty 면 상황에 맞는 confirm 을 띄우고 사용자의 선택을 반환한다. dirty 아니면 즉시 true. 사용처: 조회 실행 전(SubTitle/SearchArea), MDI 탭 닫기 전, 다이얼로그 닫기 전. 확인을 누르면 등록된 변경을 실제 |
 | **tabDirtyKey** | `@shared/stores` | 76 |  | MDI 탭 단위 키 (TabIdContext 의 tabId) |
-| **saveTitleSet** | `@shared/components` | 44 |  | 컬럼/Measure 개인화 영구 저장(SCM_MST_TITLESET_USER) — 공용 엔드포인트(POST /admin/menu/{mnuId}/titleset). ⚠️ 모든 값은 같은 길이의 '^' delim 문자열 — 순서가 곧 컬럼 대응 (SP 는 |
+| **saveTitleSet** | `@shared/components` | 49 |  | 컬럼/Measure 개인화 영구 저장(SCM_MST_TITLESET_USER) — 공용 엔드포인트(POST /admin/menu/{mnuId}/titleset). ⚠️ 모든 값은 같은 길이의 '^' delim 문자열 — 순서가 곧 컬럼 대응 (SP 는 |
 | **toColumnLayoutSettings** | `@shared/components` | 27 |  | 화면 grid 메타(SHEET_COLUMNS) → 팝업 initialSettings/defaultSettings 변환. titleSet SP 계약(COLUMN_NAME/COLUMN_LABEL)에는 width/color 가 없으므로, 팝업의 Width  |
 | **createPersistedStore** | `@shared/stores` | 26 |  | 전역 스토어 선언시 사용. 싱글톤 스토어 빌더 use...Store.getState() 사용 가능 |
 | **buildSavePayload** | `@shared/components` | 21 |  | 저장 payload 구성 — 표시 컬럼 1..n → 숨김 컬럼 후행 → 비표시 0. hiddenNames = 팝업 dual list 에서 감춘 컬럼(MEASURE 등). 사용자가 좌/우로 옮길 수 없으므로 USER_FLAG 를 항상 'Y' 로 고정한다 |
 | **createMultilinePasteHandler** | `@shared/lib` | 21 |  | input 의 `onPaste` 핸들러 팩토리. 멀티라인일 때만 기본 붙여넣기를 막고 CSV 치환값을 commit 한다. 화면은 `inputProps={{ onPaste: createMultilinePasteHandler(() => value, nex |
+| **applyGridLayout** | `@shared/components` | 12 |  | admin 컬럼 메타 위에 사용자 레이아웃(표시/순서/폭)을 덮어쓴다. sales-future-price `applyLayoutToColumns` 와 동일 계약을 공통화한 것: - 레이아웃에 있는 컬럼: visible = USER_FLAG, 폭 ove |
+| **fetchGridLayout** | `@shared/components` | 12 |  | 저장된 레이아웃 조회 + 파싱. `null` = 없음/실패 → 적용하지 않음(admin 메타 그대로). |
+| **isoWeeksOfMonth** | `@shared/lib` | 12 |  | yyyymm 의 ISO 주 분해 — 달력 순서, 월경계 주는 "월내 기여 일수"만 계상. 주 태그의 yyyymm 은 항상 입력 월 (GET_SPREAD_TITLE 월경계 분할 규약과 동일). |
 | **formatTotalCases** | `@shared/hooks` | 6 |  | TitleArea `totalCases` 에 넘길 건수 — 천 단위 쉼표(12345 → '12,345'). 디자인 시스템은 totalCases 를 서식 없이 그대로 그린다(타입은 number 지만 렌더는 children 출력뿐). 그래서 쉼표를 붙인  |
 | **fetchTitleSet** | `@shared/components` | 5 |  | 컬럼/Measure 개인화 조회 — 공용 엔드포인트(POST /admin/menu/{mnuId}/titleset/search). ⭐ 화면별 `{menuId}/titleSet/SEARCH/call-proc` 을 쓰면 SCM_ADM_MNU_BTN_MPG_ |
-| **applyGridLayout** | `@shared/components` | 4 |  | admin 컬럼 메타 위에 사용자 레이아웃(표시/순서/폭)을 덮어쓴다. sales-future-price `applyLayoutToColumns` 와 동일 계약을 공통화한 것: - 레이아웃에 있는 컬럼: visible = USER_FLAG, 폭 ove |
-| **fetchGridLayout** | `@shared/components` | 4 |  | 저장된 레이아웃 조회 + 파싱. `null` = 없음/실패 → 적용하지 않음(admin 메타 그대로). |
-| **isoWeeksOfMonth** | `@shared/lib` | 4 |  | yyyymm 의 ISO 주 분해 — 달력 순서, 월경계 주는 "월내 기여 일수"만 계상. 주 태그의 yyyymm 은 항상 입력 월 (GET_SPREAD_TITLE 월경계 분할 규약과 동일). |
 | **over52WeekPreset** | `@shared/components` | 4 |  | 동적 WLast 주 수 — DATE_WEEKLY / DATE_WEEKLY1_SCP_ALL 콤보가 함께 반환하는 PLAN_WEEKS·OVER_52W_YN 으로 // 결정한다(SCM_ADM_CMBO_SQL_M 실측). W26/W52 는 고정이고 이 값만  |
 | **distributeMonthToWeeks** | `@shared/lib` | 2 |  | 룰1 — 월 수량 → 주별 배분. perDay = trunc(monthQty / 월 총일수) → 주별 = perDay × 주 월내일수. 끝자리(monthQty − Σ주별)는 마지막 주에 +/- 가산 (음수 포함 — 총합 = monthQty 보존). u |
 | **distributeWeekToDays** | `@shared/lib` | 2 |  | 룰2 — 주 수량 → 주내 일 배분. applicableMask(7bit SUN-first) 의 적용요일에 trunc 균등 배분 + 잔여 = 마지막 적용일. 적용요일이 하나도 없으면(마스크 없음·전부 0·주 범위 밖) 월요일(dow===1)에 전량 — |
@@ -2997,6 +3011,7 @@ props/params:
 | **changeCellColor** | `@shared/components` | 0 |  |  |
 | **changeTextColor** | `@shared/components` | 0 |  |  |
 | **changeWidth** | `@shared/components` | 0 |  |  |
+| **clearCachedColumnWidths** | `@shared/components` | 0 |  |  |
 | **computeReorder** | `@shared/components` | 0 |  | 단일 리스트 D&D 재정렬 순수 유틸 (ColumnLayoutList 전용). |
 | **confirmIfScopeDirty** | `@shared/stores` | 0 |  |  |
 | **confirmIfTabDirty** | `@shared/stores` | 0 |  |  |
@@ -3006,6 +3021,7 @@ props/params:
 | **discardDirtyKey** | `@shared/stores` | 0 |  | 키에 등록된 미저장 변경을 전부 되돌린다. 되돌리기가 던져도 나머지 대상과 이탈을 막지 않는다. 호출 시점은 confirm "확인" 직후 — 그리드가 아직 살아 있을 때여야 한다. |
 | **fetchColumnMeta** | `@shared/components` | 0 |  | admin 컬럼 메타 조회 (PR_GET_SHEET_COLUMN_LIST) — 팝업 목록에서 뺄 컬럼 판정용. ⚠️ 실패 시 `[]` — 필터가 no-op 이 되어 종전 동작(전 컬럼 표시)으로 떨어진다. 메타 조회 실패로 팝업이 통째로 비는 쪽이 훨 |
 | **filterBySearch** | `@shared/components` | 0 |  | 목록 검색 필터. 검색어에 콤마가 있으면 여러 검색어로 갈라 OR 로 거른다(다중 조회 — 사용자 요구 2026-09-30). 콤마가 없으면 종전과 100% 동일한 단일 부분일치라 회귀가 없다. - 각 검색어는 위 listFilter 를 그대로 태운다 |
+| **getCachedColumnWidths** | `@shared/components` | 0 |  |  |
 | **getRecentColors** | `@shared/components` | 0 |  |  |
 | **getViewActions** | `@shared/stores` | 0 |  |  |
 | **hexToRgb** | `@shared/components` | 0 |  |  |
@@ -3031,6 +3047,7 @@ props/params:
 | **reorderRows** | `@shared/components` | 0 |  |  |
 | **resetAllStores** | `@shared/stores` | 0 |  | 모든 스토어를 한 번에 리셋하는 함수 |
 | **rgbToHex** | `@shared/components` | 0 |  |  |
+| **saveColumnWidths** | `@shared/components` | 0 |  | 폭만 개인화에 반영한다 — 표시/순서/색은 저장된 값 그대로 둔다. 저장 SP 는 DELETE 후 INSERT 라 폭만 보낼 수 없으므로 현재 저장본을 읽어 폭만 바꿔 다시 저장한다. 저장본이 없으면(개인화 이력 없음) 그리드에 지금 보이는 컬럼(fa |
 | **scopeDirtyKey** | `@shared/stores` | 0 |  | 다이얼로그 스코프 단위 키 (DialogScopeContext 의 scopeId) |
 | **serializeSavePayload** | `@shared/components` | 0 |  | 저장 payload 를 값 기준 문자열로 직렬화 — 저장에 실제로 반영되는 축(표시 여부·순서·폭·색)만 본다. 라벨/isKey 는 사용자가 못 바꾸는 표시 메타라 제외한다. buildSavePayload 가 순서를 1..n 으로 정규화하므로, 초기  |
 | **shade** | `@shared/components` | 0 |  | 검정과 factor(0..1) 비율로 섞어 어둡게. |
@@ -3309,36 +3326,7 @@ props/params:
 (getCurrent: () => string, commit: (next: string) => void): (e: ClipboardEvent<HTMLInputElement>) => void
 ```
 
-### formatTotalCases  <sub>packages/shared/src/hooks/useTitleAreaLanguage.ts:23</sub>
-
-```ts
-(value: number): number
-```
-
-props/params:
-
-- `toString: (radix?: number) => string — Returns a string representation of an object.`
-- `toFixed: (fractionDigits?: number) => string — Returns a string representing a number in fixed-point notation.`
-- `toExponential: (fractionDigits?: number) => string — Returns a string containing a number represented in exponential notation.`
-- `toPrecision: (precision?: number) => string — Returns a string containing a number represented either in exponential or fixed-point notation with a specified number of digits.`
-- `valueOf: () => number — Returns the primitive value of the specified object.`
-- `toLocaleString: { (locales?: string`
-- `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
-
-### fetchTitleSet  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:31</sub>
-
-```ts
-(params: { menuId: string; sheetName: string; columnType: string; divisionId: string; }): Promise<Record<string, string>[]>
-```
-
-props/params:
-
-- `menuId: string`
-- `sheetName: string`
-- `columnType: string — 'C' = 컬럼 / 'M' = measure (화면에 따라 'main' 등 자체 값).`
-- `divisionId: string`
-
-### applyGridLayout  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:215</sub>
+### applyGridLayout  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:294</sub>
 
 ```ts
 (columns: RawFlexGridColumnConfig[], layout: GridLayoutRow[]): RawFlexGridColumnConfig[]
@@ -3383,7 +3371,7 @@ props/params:
 - `__@iterator@896: () => ArrayIterator<RawFlexGridColumnConfig> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
 
-### fetchGridLayout  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:197</sub>
+### fetchGridLayout  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:276</sub>
 
 ```ts
 (key: GridLayoutKey): Promise<GridLayoutRow[]>
@@ -3465,6 +3453,35 @@ props/params:
 - `RegExp, replaceValue: string): string; (searchValue: st — Replace all instances of a substring in a string, using a regular expression or search string.`
 - `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
 - `__@iterator@896: () => StringIterator<string> — Iterator`
+
+### formatTotalCases  <sub>packages/shared/src/hooks/useTitleAreaLanguage.ts:23</sub>
+
+```ts
+(value: number): number
+```
+
+props/params:
+
+- `toString: (radix?: number) => string — Returns a string representation of an object.`
+- `toFixed: (fractionDigits?: number) => string — Returns a string representing a number in fixed-point notation.`
+- `toExponential: (fractionDigits?: number) => string — Returns a string containing a number represented in exponential notation.`
+- `toPrecision: (precision?: number) => string — Returns a string containing a number represented either in exponential or fixed-point notation with a specified number of digits.`
+- `valueOf: () => number — Returns the primitive value of the specified object.`
+- `toLocaleString: { (locales?: string`
+- `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
+
+### fetchTitleSet  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:31</sub>
+
+```ts
+(params: { menuId: string; sheetName: string; columnType: string; divisionId: string; }): Promise<Record<string, string>[]>
+```
+
+props/params:
+
+- `menuId: string`
+- `sheetName: string`
+- `columnType: string — 'C' = 컬럼 / 'M' = measure (화면에 따라 'main' 등 자체 값).`
+- `divisionId: string`
 
 ### over52WeekPreset  <sub>packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx:73</sub>
 
@@ -3696,7 +3713,7 @@ props/params:
 - `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
 - `__@iterator@896: () => StringIterator<string> — Iterator`
 
-### attachGridContextMenu  <sub>packages/shared/src/components/organisms/data-grid/gridContextMenu.ts:399</sub>
+### attachGridContextMenu  <sub>packages/shared/src/components/organisms/data-grid/gridContextMenu.ts:406</sub>
 
 ```ts
 (grid: FlexGrid, options: GridContextMenuOptions): () => void
@@ -3932,6 +3949,76 @@ props/params:
 - `at: (index: number) => ColumnLayoutRow — Returns the item located at the specified index.`
 - `__@iterator@896: () => ArrayIterator<ColumnLayoutRow> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
+
+### clearCachedColumnWidths  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:219</sub>
+
+```ts
+(menuId: string, sheetName: string): void
+```
+
+props/params:
+
+- `toString: () => string — Returns a string representation of a string.`
+- `charAt: (pos: number) => string — Returns the character at the specified index.`
+- `charCodeAt: (index: number) => number — Returns the Unicode value of the character at the specified location.`
+- `concat: (...strings: string[]) => string — Returns a string that contains the concatenation of two or more strings.`
+- `indexOf: (searchString: string, position?: number) => number — Returns the position of the first occurrence of a substring.`
+- `lastIndexOf: (searchString: string, position?: number) => number — Returns the last occurrence of a substring in the string.`
+- `localeCompare: { (that: string): number; (that: string, locales?: string`
+- `string[], options?:  — Determines whether two strings are equivalent in the current locale. Determines whether two strings are equivalent in the current or specified locale.`
+- `match: { (regexp: string`
+- `RegExp): RegExpMatchArray; (matcher: { [Symbol.match](string — Matches a string with a regular expression, and returns an array containing the results of that search. Matches a string or an object that supports being matche`
+- `replace: { (searchValue: string`
+- `RegExp, replaceValue: string): string; (searchValue: st — Replaces text in a string, using a regular expression or search string. Passes a string and {@linkcode replaceValue} to the `[Symbol.replace]` method on {@linkc`
+- `search: { (regexp: string`
+- `RegExp): number; (searcher: { [Symbol.search](string: string — Finds the first substring match in a regular expression search.`
+- `slice: (start?: number, end?: number) => string — Returns a section of a string.`
+- `split: { (separator: string`
+- `RegExp, limit?: number): string[]; (splitter: { [Symbol.s — Split a string into substrings using the specified separator and return them as an array.`
+- `substring: (start: number, end?: number) => string — Returns the substring at the specified location within a String object.`
+- `toLowerCase: () => string — Converts all the alphabetic characters in a string to lowercase.`
+- `toLocaleLowerCase: { (locales?: string`
+- `string[]): string; (locales?: LocalesArgument): string; } — Converts all alphabetic characters to lowercase, taking into account the host environment's current locale.`
+- `toUpperCase: () => string — Converts all the alphabetic characters in a string to uppercase.`
+- `toLocaleUpperCase: { (locales?: string`
+- `string[]): string; (locales?: LocalesArgument): string; } — Returns a string where all alphabetic characters have been converted to uppercase, taking into account the host environment's current locale.`
+- `trim: () => string — Removes the leading and trailing white space and line terminator characters from a string.`
+- `length: number — Returns the length of a String object.`
+- `substr: (from: number, length?: number) => string — Gets a substring beginning at the specified location and having the specified length.`
+- `valueOf: () => string — Returns the primitive value of the specified object.`
+- `codePointAt: (pos: number) => number — Returns a nonnegative integer Number less than 1114112 (0x110000) that is the code point value of the UTF-16 encoded code point starting at the string element a`
+- `includes: (searchString: string, position?: number) => boolean — Returns true if searchString appears as a substring of the result of converting this object to a String, at one or more positions that are greater than or equal`
+- `endsWith: (searchString: string, endPosition?: number) => boolean — Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) `
+- `normalize: { (form: "NFC"`
+- `"NFD"`
+- `"NFKC"`
+- `"NFKD"): string; (form?: string): string; } — Returns the String value result of normalizing the string into the normalization form named by form as specified in Unicode Standard Annex #15, Unicode Normaliz`
+- `repeat: (count: number) => string — Returns a String value that is made from count copies appended together. If count is 0, the empty string is returned.`
+- `startsWith: (searchString: string, position?: number) => boolean — Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) `
+- `anchor: (name: string) => string — Returns an `<a>` HTML anchor element and sets the name attribute to the text value`
+- `big: () => string — Returns a `<big>` HTML element`
+- `blink: () => string — Returns a `<blink>` HTML element`
+- `bold: () => string — Returns a `<b>` HTML element`
+- `fixed: () => string — Returns a `<tt>` HTML element`
+- `fontcolor: (color: string) => string — Returns a `<font>` HTML element and sets the color attribute value`
+- `fontsize: { (size: number): string; (size: string): string; } — Returns a `<font>` HTML element and sets the size attribute value`
+- `italics: () => string — Returns an `<i>` HTML element`
+- `link: (url: string) => string — Returns an `<a>` HTML element and sets the href attribute value`
+- `small: () => string — Returns a `<small>` HTML element`
+- `strike: () => string — Returns a `<strike>` HTML element`
+- `sub: () => string — Returns a `<sub>` HTML element`
+- `sup: () => string — Returns a `<sup>` HTML element`
+- `padStart: (maxLength: number, fillString?: string) => string — Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the start (left`
+- `padEnd: (maxLength: number, fillString?: string) => string — Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the end (right)`
+- `trimEnd: () => string — Removes the trailing white space and line terminator characters from a string.`
+- `trimStart: () => string — Removes the leading white space and line terminator characters from a string.`
+- `trimLeft: () => string — Removes the leading white space and line terminator characters from a string.`
+- `trimRight: () => string — Removes the trailing white space and line terminator characters from a string.`
+- `matchAll: (regexp: RegExp) => RegExpStringIterator<RegExpExecArray> — Matches a string with a regular expression, and returns an iterable of matches containing the results of that search.`
+- `replaceAll: { (searchValue: string`
+- `RegExp, replaceValue: string): string; (searchValue: st — Replace all instances of a substring in a string, using a regular expression or search string.`
+- `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
+- `__@iterator@896: () => StringIterator<string> — Iterator`
 
 ### computeReorder  <sub>packages/shared/src/components/molecules/columnLayoutList/columnLayoutList.utils.ts:2</sub>
 
@@ -4303,6 +4390,76 @@ props/params:
 - `at: (index: number) => DropdownOption — Returns the item located at the specified index.`
 - `__@iterator@896: () => ArrayIterator<DropdownOption> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
+
+### getCachedColumnWidths  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:214</sub>
+
+```ts
+(menuId: string, sheetName: string): Record<string, number>
+```
+
+props/params:
+
+- `toString: () => string — Returns a string representation of a string.`
+- `charAt: (pos: number) => string — Returns the character at the specified index.`
+- `charCodeAt: (index: number) => number — Returns the Unicode value of the character at the specified location.`
+- `concat: (...strings: string[]) => string — Returns a string that contains the concatenation of two or more strings.`
+- `indexOf: (searchString: string, position?: number) => number — Returns the position of the first occurrence of a substring.`
+- `lastIndexOf: (searchString: string, position?: number) => number — Returns the last occurrence of a substring in the string.`
+- `localeCompare: { (that: string): number; (that: string, locales?: string`
+- `string[], options?:  — Determines whether two strings are equivalent in the current locale. Determines whether two strings are equivalent in the current or specified locale.`
+- `match: { (regexp: string`
+- `RegExp): RegExpMatchArray; (matcher: { [Symbol.match](string — Matches a string with a regular expression, and returns an array containing the results of that search. Matches a string or an object that supports being matche`
+- `replace: { (searchValue: string`
+- `RegExp, replaceValue: string): string; (searchValue: st — Replaces text in a string, using a regular expression or search string. Passes a string and {@linkcode replaceValue} to the `[Symbol.replace]` method on {@linkc`
+- `search: { (regexp: string`
+- `RegExp): number; (searcher: { [Symbol.search](string: string — Finds the first substring match in a regular expression search.`
+- `slice: (start?: number, end?: number) => string — Returns a section of a string.`
+- `split: { (separator: string`
+- `RegExp, limit?: number): string[]; (splitter: { [Symbol.s — Split a string into substrings using the specified separator and return them as an array.`
+- `substring: (start: number, end?: number) => string — Returns the substring at the specified location within a String object.`
+- `toLowerCase: () => string — Converts all the alphabetic characters in a string to lowercase.`
+- `toLocaleLowerCase: { (locales?: string`
+- `string[]): string; (locales?: LocalesArgument): string; } — Converts all alphabetic characters to lowercase, taking into account the host environment's current locale.`
+- `toUpperCase: () => string — Converts all the alphabetic characters in a string to uppercase.`
+- `toLocaleUpperCase: { (locales?: string`
+- `string[]): string; (locales?: LocalesArgument): string; } — Returns a string where all alphabetic characters have been converted to uppercase, taking into account the host environment's current locale.`
+- `trim: () => string — Removes the leading and trailing white space and line terminator characters from a string.`
+- `length: number — Returns the length of a String object.`
+- `substr: (from: number, length?: number) => string — Gets a substring beginning at the specified location and having the specified length.`
+- `valueOf: () => string — Returns the primitive value of the specified object.`
+- `codePointAt: (pos: number) => number — Returns a nonnegative integer Number less than 1114112 (0x110000) that is the code point value of the UTF-16 encoded code point starting at the string element a`
+- `includes: (searchString: string, position?: number) => boolean — Returns true if searchString appears as a substring of the result of converting this object to a String, at one or more positions that are greater than or equal`
+- `endsWith: (searchString: string, endPosition?: number) => boolean — Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) `
+- `normalize: { (form: "NFC"`
+- `"NFD"`
+- `"NFKC"`
+- `"NFKD"): string; (form?: string): string; } — Returns the String value result of normalizing the string into the normalization form named by form as specified in Unicode Standard Annex #15, Unicode Normaliz`
+- `repeat: (count: number) => string — Returns a String value that is made from count copies appended together. If count is 0, the empty string is returned.`
+- `startsWith: (searchString: string, position?: number) => boolean — Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) `
+- `anchor: (name: string) => string — Returns an `<a>` HTML anchor element and sets the name attribute to the text value`
+- `big: () => string — Returns a `<big>` HTML element`
+- `blink: () => string — Returns a `<blink>` HTML element`
+- `bold: () => string — Returns a `<b>` HTML element`
+- `fixed: () => string — Returns a `<tt>` HTML element`
+- `fontcolor: (color: string) => string — Returns a `<font>` HTML element and sets the color attribute value`
+- `fontsize: { (size: number): string; (size: string): string; } — Returns a `<font>` HTML element and sets the size attribute value`
+- `italics: () => string — Returns an `<i>` HTML element`
+- `link: (url: string) => string — Returns an `<a>` HTML element and sets the href attribute value`
+- `small: () => string — Returns a `<small>` HTML element`
+- `strike: () => string — Returns a `<strike>` HTML element`
+- `sub: () => string — Returns a `<sub>` HTML element`
+- `sup: () => string — Returns a `<sup>` HTML element`
+- `padStart: (maxLength: number, fillString?: string) => string — Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the start (left`
+- `padEnd: (maxLength: number, fillString?: string) => string — Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the end (right)`
+- `trimEnd: () => string — Removes the trailing white space and line terminator characters from a string.`
+- `trimStart: () => string — Removes the leading white space and line terminator characters from a string.`
+- `trimLeft: () => string — Removes the leading white space and line terminator characters from a string.`
+- `trimRight: () => string — Removes the trailing white space and line terminator characters from a string.`
+- `matchAll: (regexp: RegExp) => RegExpStringIterator<RegExpExecArray> — Matches a string with a regular expression, and returns an iterable of matches containing the results of that search.`
+- `replaceAll: { (searchValue: string`
+- `RegExp, replaceValue: string): string; (searchValue: st — Replace all instances of a substring in a string, using a regular expression or search string.`
+- `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
+- `__@iterator@896: () => StringIterator<string> — Iterator`
 
 ### getRecentColors  <sub>packages/shared/src/components/molecules/colorPickerButton/recentColors.ts:8</sub>
 
@@ -5379,6 +5536,18 @@ props/params:
 - `valueOf: () => number — Returns the primitive value of the specified object.`
 - `toLocaleString: { (locales?: string`
 - `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
+
+### saveColumnWidths  <sub>packages/shared/src/components/organisms/data-grid/titleSetApi.ts:233</sub>
+
+```ts
+(params: { key: GridLayoutKey; widths: Record<string, number>; fallbackRows: TitleSetSaveRow[]; }): Promise<boolean>
+```
+
+props/params:
+
+- `key: GridLayoutKey`
+- `widths: Record<string, number>`
+- `fallbackRows: TitleSetSaveRow[]`
 
 ### scopeDirtyKey  <sub>packages/shared/src/stores/useDirtyRegistry.ts:28</sub>
 

@@ -3,7 +3,7 @@
   "at": "2026-12-13T15:04:45+09:00",
   "ms": 1797141885421,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "as is 실측 도구와 ene 생성기가 stageapplies 에 화면id 와 root 를 넘겨 전환 프로젝트 안 신규 화면을 대상 아님으로 처리",
   "title": "AS-IS 실측 도구와 E2E 생성기가 stageApplies 에 화면ID 와 root 를 넘겨 전환 프로젝트 안 신규 화면을 대상 아님으로 처리",
   "evidence": "tools/Harness/verify/save_diff.py:34 등 호출부가 stage_applies({'project': _lite_pick()['project']}, 2) 로 화면ID, root 없이 부름. tools/E2E/gen-e2e.js:21 은 stageApplies(CTX, 2). 개선안 20261205164437_SELF 로 세 번째 인자가 생겼으나 넘기는 곳 0",
@@ -35,13 +35,167 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:09:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:11:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0610"
+    },
+    {
+      "at": "2026-12-16T06:11:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 06:16:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T06:16:09+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 17개(tools/Harness/verify/asislive_scan.py, tools/Harness/verify/asis_delete.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T06:31:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 06:31:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216063143_SELF"
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:14~06:15 실행. 반영 전 → 반영 뒤: 임시 전환 프로젝트 NEW001 '대상 아님' 0/11(종전 호출식 계산값) → 11/11, gen-e2e 단계 2 applies true → false. NSCM 종전 동작 유지(applies True → True). node --check gen-e2e.js rc 0. py_compile 11개 rc 0. --selftest 통과: asis_fp 'ALL PASS', asis_live_auto 'ALL PASS', asis_live_rows 'selftest · 변경 36개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-11-40_20261213150445SELF_claude_orch.log",
+      "sec": 265,
+      "costUsd": 1.2086621999999998,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/E2E/gen-e2e.js",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/asis_fp.py",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/g2_asis.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/port_review.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/Harness/verify/scenario_env.py",
+        "tools/Harness/verify/sp_dml_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/fs-retry.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-undo.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json",
+        "tools/packs/domain/scm/pack.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205164437_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/Harness/verify/judge.py, tools/Harness/verify/save_audit.py, tools/Harness/verify/save_diff_targets.py",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368993725,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797369100593,
+  "aiEndMs": 1797369365850,
+  "verifyJudge": {
+    "at": "2026-12-16T06:16:09+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0610",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797370301487,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/vmo_gf_verify.py(06:14:36~06:14:49): 임시 conversion 프로젝트 screens.greenfield=[NEW001], VIBE_PROJECT 지정, 화면ID 받는 도구 11개를 NEW001 로 실행 → '대상 아님(전환 프로젝트의 신규 화면, 플랜 3.8.4)' 11/11. 반영 전 값은 도구를 다시 실행해 잰 값 없음. 종전 호출식 stage_applies({'project':pj},2) 를 같은 맥락에서 계산하면 applies True 라서 대상 아님 0건으로 적음. gen-e2e.js 21줄 식 = 임시 프로젝트 applies false(종전 식 true)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "NSCM(VIBE_PROJECT 없음) kind conversion, screens None: 종전 식 {'applies': True}, 새 식 NEW001 {'applies': True}, gen-e2e 새 식 applies true. 같은 임시 프로젝트의 SCP0028 = applies True"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asis_fp.py",
+      "tools/Harness/verify/asis_live_auto.py",
+      "tools/Harness/verify/asis_live_rows.py",
+      "tools/Harness/verify/g2_asis.py",
+      "tools/Harness/verify/port_review.py",
+      "tools/Harness/verify/save_audit.py",
+      "tools/Harness/verify/save_diff.py",
+      "tools/Harness/verify/sp_dml_check.py",
+      "tools/Harness/verify/gen_param_map_manual.py",
+      "tools/Harness/verify/save_diff_targets.py",
+      "tools/Harness/verify/scenario_env.py",
+      "tools/E2E/gen-e2e.js"
+    ],
+    "verify_result": "2026-12-16 06:14~06:15 실행. 반영 전 → 반영 뒤: 임시 전환 프로젝트 NEW001 '대상 아님' 0/11(종전 호출식 계산값) → 11/11, gen-e2e 단계 2 applies true → false. NSCM 종전 동작 유지(applies True → True). node --check gen-e2e.js rc 0. py_compile 11개 rc 0. --selftest 통과: asis_fp 'ALL PASS', asis_live_auto 'ALL PASS', asis_live_rows 'selftest 20/20', port_review 'SELFTEST OK', save_audit '9/9', save_diff '19/19', save_diff_targets '17/17'. 자체 시험 없음: g2_asis, sp_dml_check, gen_param_map_manual, scenario_env. 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 끝 게이트가 돌리므로 미실행",
+    "obsolete": null,
+    "note": "targets 18개 중 화면ID를 받는 12개만 고침(before_after '화면ID 인자가 없는 도구는 그대로 둠'). 그대로 둔 파일: asislive_scan.py(인자 없이 전체), asis_sp_src.py(SP명), pkg_asis_map.py(PKG명), asis_delete.py·asis_live_doc.py(불러 쓰는 모듈, 화면ID 인자 없음), judge.py:55-60(NEW_KINDS 일 때만 stage_applies 호출, 화면 단위 처리는 기대값 경로까지 바꿔야 해서 후속 항목). 화면ID 여러 개 받는 3개 도구는 받은 화면이 전부 신규 화면일 때만 대상 아님. 섞이면 종전처럼 전부 처리. 앞선 반영 20261216044348_SELF(save_audit·save_diff_targets 사용법 검사)와 20261213154425_SELF(judge 등 맥락 해석기 경유)는 고친 줄과 겹치지 않음. 검증용 파일 %TEMP%/vmo_gf_verify.py, %TEMP%/vmo_gf_st.py, %TEMP%/vmo_gf_27t718km 남아 있음",
+    "followups": [
+      {
+        "title": "judge.py 가 전환 프로젝트 안 신규 화면의 AS-IS 실측, 차등 검증 행을 대상 아님으로 처리",
+        "evidence": "tools/Harness/verify/judge.py:55-60 은 kind 가 NEW_KINDS 일 때만 stage_applies 를 부르고 화면ID 없이 판정함. 전환 프로젝트 안 신규 화면(screens.greenfield)은 new False 라서 new_project_na(judge.py:78-84) 가 0건",
+        "targets": [
+          "tools/Harness/verify/judge.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "_judge_ctx() 가 프로젝트 단위로만 판정 → 판정 대상 화면ID 로 stage_applies(_lite_pick(), 2, mid) 를 불러 신규 화면이면 AS-IS 실측, 차등 검증 행을 NA 로, 기대값 원천은 요구 원장 경로로",
+        "verify": "임시 전환 프로젝트 screens.greenfield=[NEW001] 에서 new_project_na 가 AS-IS 실측 행을 NA 로 바꾸는 행 수. 반영 전 미측정. 기대값 = AS-IS 실측, 차등 검증 행 수와 같음, NSCM 은 0",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213150445_SELF"
 }

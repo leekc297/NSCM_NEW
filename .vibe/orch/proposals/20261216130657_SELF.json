@@ -1,0 +1,30 @@
+{
+  "id": "20261216130657_SELF",
+  "at": "2026-12-16T13:06:57+09:00",
+  "ms": 1797394017260,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 수동 절 원본 출처 기록 디스크 묶음 diff 에서 n개 절이 사라져 .bak_failed 사본에서 복원함",
+  "title": "P9 수동 절 원본 출처 기록: 디스크 묶음 diff 에서 21개 절이 사라져 .bak_failed 사본에서 복원함",
+  "evidence": "2026-12-16 13:0x Grep 결과 harness.diff 에 tools/Harness/verify/asis_fp.py 등 7절이 없고 tools/Harness/_verify_next/<같은 이름> 절만 있음(harness.diff:84,120,165,1021,1665,1677,1692). tools_other, docs, packs 묶음에도 대상 14절이 없음. 묶음이 수동 절 없이 다시 생성된 것으로 확인됨",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual"
+  ],
+  "before_after": "반영 전: 안은 '반영 직전 디스크 묶음 diff 에서 절을 뽑음'으로 적었으나 묶음에 절이 없음. 반영 후: 다음 안의 출처를 manual/*.bak_failed_20261213191859_SELF 로 적고, 수동 절 반영 뒤 묶음 diff 재생성 순서를 정함",
+  "verify": "Grep '^diff --git a/tools/Harness/verify/asis_fp.py' patches/harness.diff 지금 0건. 반영 전 미측정",
+  "rollback": "문서 기록만이라 되돌릴 것 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216081135_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797395223375,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

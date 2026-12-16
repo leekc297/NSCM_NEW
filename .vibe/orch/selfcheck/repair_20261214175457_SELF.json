@@ -1,0 +1,93 @@
+{
+ "proposal": {
+  "id": "20261214175457_SELF",
+  "title": "gen_patches.py 가 고정 경로 없는 cmd, ps1 행을 그대로로 적고 index.csv 다시 만들기",
+  "evidence": "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:535-538 이 cmd, ps1 행을 소스와 상관없이 수동으로 적음. 20261209125649_SELF 반영 뒤에도 index.csv 18행 그대로",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "cmd, ps1 행 전부 수동 → 파일에 실행되는 Projects\\NSCM 고정 경로가 없으면 그대로(소스에서 이미 바꿈, 주석만 남은 파일 포함), 있으면 수동",
+  "verify": "index.csv 처리=수동이고 파일 끝 .cmd/.ps1 인 행: 지금 18 → 이 안만 반영하면 8(run-e2e.cmd 1, harness_pipeline.cmd 1, harness_pkg.cmd 1, harness_repair.cmd 1, harness-stop-gate.ps1 4)",
+  "sig": "gen_patches.py 가 고정 경로 없는 cmd psn 행을 그대로로 적고 index.csv 다시 만들기",
+  "check": "FU",
+  "selfKey": "FU|20261209125649_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "expect": "0",
+    "note": "기대값 바로잡음 인정 안 됨. python csv 집계(처리=수동, 파일 끝 .cmd/.ps1). 반영 전 18 → 반영 뒤 0. 기대값 8은 소스가 이미 바뀌어 0으로 바로잡음(편집 전 [기대값 확인] 기록). Grep (?i)projects.{1,2}nscm tools/**/*.{cmd,ps1} = tools/AsisFacts/db.ps1:3 주석 1건뿐"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+   "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "verify_result": "2026-12-16 10:5x. 1) python -m py_compile gen_patches.py → compile-ok. 2) gen_patches.py 전체 실행 → by_act 그대로 716, 변경 559, 수동 288, 보류 50. diff 7개와 virtual_miss.txt 반영 전과 같음(filecmp). 3) index.csv 는 반영 전본에서 cmd/ps1 18행만 새 판정으로 교체 → 반영 전과 다른 행 18(153~157, 260, 261, 415, 764~773 수동→그대로), 총 1569행 유지. 4) v1 반영 전 18 → 반영 뒤 0. 5) shell_hard_lines 표본 a.cmd [4], b.cmd [], c.ps1 [], d.ps1 [1], 없는 파일 None",
+  "obsolete": null,
+  "note": "index.csv 를 생성기로 통째로 다시 쓰면 같은 묶음의 move_list.csv 반영 중 편집과 refs.csv 증가분(1569→1613행)이 섞여 387행이 바뀜. 이번 안 범위 18행만 반영함. 반영 전 출력 사본 %TEMP%/p9bak_20261216.",
+  "followups": [
+   {
+    "title": "검증 기대값 8 → 0 바로잡음",
+    "evidence": "run-e2e.cmd:19, harness_pipeline.cmd:5, harness_pkg.cmd:5, harness_repair.cmd:5, harness-stop-gate.ps1:15 가 2026-12-16 VMO 20261214175458_SELF 로 vibe_ctx.project_root() 방식으로 이미 바뀜. 안을 만든 시점 기대값 8은 그 반영 전 소스 기준",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 8 → 0. 파일 변경 없음",
+    "verify": "index.csv 처리=수동, 파일 끝 .cmd/.ps1 행 수: 지금 0",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   },
+   {
+    "title": "묶음이 끝난 뒤 gen_patches.py 로 index.csv 를 통째로 다시 만들기",
+    "evidence": "전체 재생성 때 refs 1613행, index 1613행이 나옴. 지금 index.csv 는 1569행이고, move_list.csv 분류 변경(같은 묶음 다른 안)을 반영하면 387행이 바뀜",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "index.csv 1569행(옛 refs 기준) → 1613행(지금 refs, move_list 기준)",
+    "verify": "python gen_patches.py 출력 refs == index. 지금 index.csv 1569행, 반영 뒤 1613행 기대",
+    "rollback": "index.csv 를 백업본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "10:40:01 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:39:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1039",
+  "10:40:18 VMO: 반영 시작",
+  "10:42:06 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 2개(gen_patches.py AI 편집 2건만 되돌림(반영 전과 같음) / index.csv 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/p9/patches/index.csv.bak_prerestore_20261216_104206) · 다시 대기(실패로 세지 않음)",
+  "10:43:32 VMO 자동(게이트 통과 조건): 승인",
+  "10:47:46 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9883, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1044",
+  "10:48:07 VMO: 반영 시작",
+  "10:50:39 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "10:50:39 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 10:5x. 1) python -m py_compile gen_patches.py → compile-ok. 2) gen_patches.py 전체 실행 → by_act 그대로 716, 변경 559, 수동 288, 보류 50. diff 7개와 virtual_miss.txt 반영 전과 같음(filecmp). 3) index.csv 는 반영 전본에서 cmd/ps1 18행만 새 판정으로 교체 → 반영 전과 다른 행 18(153~157, 260, 261, 415, 764~773 수 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261214175457_SELF",
+ "heldFollowups": [
+  {
+   "title": "검증 기대값 8 → 0 바로잡음",
+   "evidence": "run-e2e.cmd:19, harness_pipeline.cmd:5, harness_pkg.cmd:5, harness_repair.cmd:5, harness-stop-gate.ps1:15 가 2026-12-16 VMO 20261214175458_SELF 로 vibe_ctx.project_root() 방식으로 이미 바뀜. 안을 만든 시점 기대값 8은 그 반영 전 소스 기준",
+   "targets": []
+  },
+  {
+   "title": "묶음이 끝난 뒤 gen_patches.py 로 index.csv 를 통째로 다시 만들기",
+   "evidence": "전체 재생성 때 refs 1613행, index 1613행이 나옴. 지금 index.csv 는 1569행이고, move_list.csv 분류 변경(같은 묶음 다른 안)을 반영하면 387행이 바뀜",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/index.csv"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

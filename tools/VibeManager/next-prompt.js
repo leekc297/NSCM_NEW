@@ -32,7 +32,7 @@ function excluded(p) {
   const fs = require('fs'); const path = require('path'); const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
   const root = typeof p === 'string' ? p : ((p && p.root) || '');
   const led = root ? read(path.join(root, '.vibe', 'orch', 'user_excluded.json')) : null;
-  let h = null; try { h = read(require('./vibe-ctx').harnessFileOf(p)); } catch { h = null; }
+  let h = null; try { h = require('./vibe-ctx').readHarnessOf(p); } catch { h = null; }
   return [...new Set([...words(led && (Array.isArray(led) ? led : led.topics)), ...words(h && h.orch && h.orch.excludeTopics)])];
 }
 function hitExcluded(t, ex) { const lo = String(t || '').toLowerCase(); return (Array.isArray(ex) ? ex : []).some(w => lo.includes(String(w).toLowerCase())); }
@@ -103,7 +103,7 @@ function inArtifacts(t, arts) {
   const n = /넣|추가/.test(t) && /(\d+)\s*번\s*문장/.exec(t);
   return arts.some(a => a.sql && ((n && +n[1] >= 1 && +n[1] <= a.heads.length) || a.heads.some(h => similar(t, h) >= ECHO_MIN)));
 }
-function enabled(p) { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h && h.orch && h.orch.nextPromptAi === false); } catch { return true; } }
+function enabled(p) { try { const h = require('./vibe-ctx').readHarnessOf(p); return !(h && h.orch && h.orch.nextPromptAi === false); } catch { return true; } }
 /** p = paths, ask = 사용자 요청 글, result = 결론 줄들. 반환 Promise<string|null> */
 function make(p, ask, result, o) {
   if (require('./ai-gate').check(p).stop) return Promise.resolve(null); // 2026-12-12 R509: 자동 호출이라 AI 한도 상한을 넘으면 시작하지 않음(force 도 같음). 화면의 기본 추천 글은 그대로 남음

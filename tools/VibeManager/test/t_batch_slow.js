@@ -93,6 +93,13 @@ try {
     chk('11a 보류 건수(시간 초과 1, SKIP 1, 앞 차례 2, 보완 프로젝트 1)', h && h.slow === 1 && h.skip === 1 && h.dep === 2 && h.proj === 1 && h.n === 5, JSON.stringify(h));
     const src = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8');
     chk('11b 카드 숫자 줄에 보류 표시', src.includes(`(p.held?' · <span class="bj-held"`) && src.includes(`(KO?'보류 ':'held ')+p.held.n`) && src.includes('.bj-held{')); }
+  // ⑫ 개선안 20261214210455_SELF: 문장 규칙 정리 안(S11|L1)은 앞 차례 보류에 묶지 않고, 이미 slow-dep 로 묶인 것은 풂. slow, slow-skip 은 그대로
+  { mk('P1', { park: { group: 'slow' } }); mk('K', { selfKey: 'S11|L1' }); mk('J', { selfKey: 'S11|L1' }); mk('N'); mk('Q', { selfKey: 'S11|L1' });
+    const st2 = { id: 'B12', phase: 'run', order: ['P1', 'K'], deps: { K: ['P1'] } };
+    chk('12a S11|L1 안 = 앞 차례 보류로 묶지 않음', S.cascade(imp, st2) === 0 && !imp.get('K').park, JSON.stringify(imp.get('K').park));
+    S._park(imp, 'J', 'dep', 0, '앞 차례 보류', st2, 'P1'); S._park(imp, 'N', 'dep', 0, '앞 차례 보류', st2, 'P1'); S._park(imp, 'Q', 'slow', 40 * 60, '대기 중 확인', st2);
+    const r12 = S.check(T0 + 300 * M); const J = imp.get('J');
+    chk('12b 이미 slow-dep 인 S11|L1 = 보류 풂, 다른 안 slow-dep 와 S11|L1 slow 는 그대로', (r12.freed || []).join() === 'J' && !J.park && J.autoWaitMs === 0 && imp.get('N').park.group === 'slow-dep' && imp.get('Q').park.group === 'slow' && !S.list().some(x => x.id === 'J') && S.list().some(x => x.id === 'N'), JSON.stringify(r12) + JSON.stringify(J.park)); }
 } catch (e) { chk('예외', false, e.stack); }
 finally { S.dispose(); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { } }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

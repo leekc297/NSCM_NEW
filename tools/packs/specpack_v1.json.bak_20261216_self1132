@@ -1,0 +1,159 @@
+{
+  "specpack_version": "v1",
+  "written_at": "2026-12-05",
+  "source": {
+    "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.8.1절(요구 원장 파일 8종 182~197줄), 3.8.4절(화면 단위 kind 216~217줄)",
+    "factpack": "Doc/vm_multi_project/p0/factpack_v1.json",
+    "map": "Doc/vm_multi_project/p11/specpack_factpack_map.csv",
+    "contract": "tools/packs/contract_v1.json excluded specLedger. 요구 원장 팩을 만들 때 계약 v2 에 추가함"
+  },
+  "encoding": "UTF-8 BOM, 쉼표 구분, 첫 줄 = 열 이름",
+  "key_rule": "요소 키 screen_id 는 Fact Pack 의 screen_id 와 같은 값(화면ID). 열 이름이 Fact Pack 에 있으면 같은 이름을 씀. 요구 원장에만 있는 열은 map 의 일치 칸이 '요구 원장 전용'임",
+  "row_status": {
+    "column": "row_status",
+    "values": ["초안", "확정", "미해결"],
+    "meaning": {
+      "초안": "AI 또는 생성기가 만든 행. 사람 확정 전이라 판정 기준으로 쓰지 않음",
+      "확정": "사람이 확정한 행. 판정 기준으로 씀",
+      "미해결": "원천 문서 문장을 열로 표현하지 못한 행. raw 열에 원문을 남김. 판정 기준으로 쓰지 않음"
+    },
+    "judge_use": ["확정"]
+  },
+  "common_columns": [
+    { "name": "row_status", "required": true, "desc": "행 상태. row_status.values 중 하나" },
+    { "name": "source_id", "required": true, "desc": "sources.csv source_id. 원천 없는 행은 빈 값이고 VMO 요구 원장 영역의 '원천 없는 행' 대상임" },
+    { "name": "raw", "required": false, "desc": "원천 문서 원문. 미해결 행은 필수" }
+  ],
+  "files": {
+    "screens.csv": {
+      "label": "화면",
+      "origin": "요구사항, 메뉴 설계",
+      "key": ["screen_id"],
+      "columns": [
+        { "name": "screen_id", "required": true, "desc": "화면ID" },
+        { "name": "name", "required": true, "desc": "화면 이름" },
+        { "name": "kind", "required": true, "values": ["greenfield", "conversion"], "desc": "화면 단위 종류(3.8.4절). greenfield = 요구 원장 기준 판정. conversion = 전환 프로젝트 안의 AS-IS 화면이라 Fact Pack 기준 판정" },
+        { "name": "menu_path", "required": true, "desc": "메뉴 위치(상위 메뉴 > 메뉴)" },
+        { "name": "parent_menu", "required": false, "desc": "상위 메뉴 ID" },
+        { "name": "sort_order", "required": false, "desc": "메뉴 순서" },
+        { "name": "auth_groups", "required": true, "desc": "권한 그룹 목록(세미콜론 구분)" },
+        { "name": "pattern", "required": false, "desc": "화면 패턴(조회, 조회저장, 마스터디테일, 팝업)" }
+      ]
+    },
+    "controls.csv": {
+      "label": "조회조건, 버튼, 입력 칸",
+      "origin": "화면 설계서",
+      "key": ["screen_id", "name"],
+      "columns": [
+        { "name": "screen_id", "required": true, "desc": "화면ID" },
+        { "name": "name", "required": true, "desc": "컨트롤 이름" },
+        { "name": "type", "required": true, "desc": "종류(텍스트, 콤보, 날짜, 체크, 버튼, 팝업 선택)" },
+        { "name": "label", "required": true, "desc": "화면 문구" },
+        { "name": "parent", "required": false, "desc": "소속 영역(조회조건, 버튼 줄, 입력 폼)" },
+        { "name": "required_flag", "required": true, "values": ["Y", "N"], "desc": "필수 여부" },
+        { "name": "default_value", "required": false, "desc": "기본값" },
+        { "name": "seq", "required": true, "desc": "화면 순서" },
+        { "name": "combo_source", "required": false, "desc": "콤보 목록 원천(코드 그룹, API)" }
+      ]
+    },
+    "grid_columns.csv": {
+      "label": "그리드 컬럼",
+      "origin": "화면 설계서",
+      "key": ["screen_id", "sheet", "column"],
+      "columns": [
+        { "name": "screen_id", "required": true, "desc": "화면ID" },
+        { "name": "sheet", "required": true, "desc": "그리드 이름" },
+        { "name": "column", "required": true, "desc": "컬럼 바인딩 이름" },
+        { "name": "label", "required": true, "desc": "헤더 문구" },
+        { "name": "sort", "required": true, "desc": "표시 순서" },
+        { "name": "cell_type", "required": true, "desc": "형식(문자, 숫자, 날짜, 콤보, 체크)" },
+        { "name": "decimals", "required": false, "desc": "소수 자리" },
+        { "name": "max_length", "required": false, "desc": "최대 길이" },
+        { "name": "width", "required": false, "desc": "폭" },
+        { "name": "halign", "required": false, "desc": "가로 정렬" },
+        { "name": "visible", "required": true, "values": ["Y", "N"], "desc": "표시 여부" },
+        { "name": "editable", "required": true, "values": ["Y", "N", "조건"], "desc": "편집 여부. 조건이면 rules.csv 잠금 행과 연결" },
+        { "name": "sum", "required": false, "values": ["Y", "N"], "desc": "합계 행 표시" },
+        { "name": "fixed", "required": false, "values": ["Y", "N"], "desc": "고정 컬럼" },
+        { "name": "data_sort", "required": false, "desc": "데이터 정렬 방향" }
+      ]
+    },
+    "actions.csv": {
+      "label": "버튼, 이벤트별 동작",
+      "origin": "화면 설계서, API 설계",
+      "key": ["screen_id", "target", "event", "seq"],
+      "columns": [
+        { "name": "screen_id", "required": true, "desc": "화면ID" },
+        { "name": "target", "required": true, "desc": "버튼 또는 컨트롤 이름(controls.csv name)" },
+        { "name": "event", "required": true, "desc": "이벤트(클릭, 값 변경, 행 선택, 화면 열기)" },
+        { "name": "seq", "required": true, "desc": "같은 이벤트 안 순서" },
+        { "name": "kind", "required": true, "values": ["조회", "저장", "삭제", "팝업", "업로드", "출력", "기타"], "desc": "동작 종류" },
+        { "name": "endpoint", "required": false, "desc": "호출 API 경로 또는 SP 이름" },
+        { "name": "guard", "required": false, "desc": "실행 조건" },
+        { "name": "meaning", "required": false, "desc": "동작 설명" }
+      ]
+    },
+    "validations.csv": {
+      "label": "입력, 저장 검증 규칙",
+      "origin": "업무 규칙",
+      "key": ["screen_id", "target", "seq"],
+      "columns": [
+        { "name": "screen_id", "required": true, "desc": "화면ID" },
+        { "name": "target", "required": true, "desc": "검증 대상 컨트롤 또는 컬럼" },
+        { "name": "seq", "required": true, "desc": "대상 안 순서" },
+        { "name": "scope", "required": true, "values": ["입력", "조회", "저장", "삭제"], "desc": "검증 시점" },
+        { "name": "cond_kind", "required": true, "desc": "검증 종류(필수, 범위, 길이, 형식, 중복, 선행 조건)" },
+        { "name": "cond", "required": true, "desc": "검증 식" },
+        { "name": "min", "required": false, "desc": "최소값" },
+        { "name": "max", "required": false, "desc": "최대값" },
+        { "name": "msg", "required": true, "desc": "메시지 문구" }
+      ]
+    },
+    "data.csv": {
+      "label": "테이블, 컬럼, 키, 제약",
+      "origin": "DB 설계",
+      "key": ["table", "column"],
+      "columns": [
+        { "name": "table", "required": true, "desc": "테이블 이름" },
+        { "name": "column", "required": true, "desc": "컬럼 이름" },
+        { "name": "data_type", "required": true, "desc": "자료형" },
+        { "name": "length", "required": false, "desc": "길이" },
+        { "name": "scale", "required": false, "desc": "소수 자리" },
+        { "name": "nullable", "required": true, "values": ["Y", "N"], "desc": "NULL 허용" },
+        { "name": "pk", "required": false, "desc": "기본키 순서" },
+        { "name": "fk", "required": false, "desc": "참조 테이블.컬럼" },
+        { "name": "constraint", "required": false, "desc": "CHECK, UNIQUE, 기본값" },
+        { "name": "screen_id", "required": false, "desc": "쓰는 화면ID 목록(세미콜론 구분)" }
+      ]
+    },
+    "rules.csv": {
+      "label": "화면별 업무 규칙",
+      "origin": "업무 규칙",
+      "key": ["screen_id", "rule_kind", "target", "seq"],
+      "columns": [
+        { "name": "screen_id", "required": true, "desc": "화면ID" },
+        { "name": "rule_kind", "required": true, "values": ["계산", "잠금", "색", "권한", "정렬", "기타"], "desc": "규칙 종류" },
+        { "name": "target", "required": true, "desc": "대상 그리드 또는 컨트롤" },
+        { "name": "seq", "required": true, "desc": "대상 안 순서" },
+        { "name": "columns", "required": false, "desc": "대상 컬럼 목록(세미콜론 구분)" },
+        { "name": "cond", "required": false, "desc": "적용 조건" },
+        { "name": "effect", "required": true, "desc": "결과(계산식, 잠금/풀림, 색 값, 허용 동작)" },
+        { "name": "auth_group", "required": false, "desc": "권한 규칙의 권한 그룹" }
+      ]
+    },
+    "sources.csv": {
+      "label": "원천 문서와 위치",
+      "origin": "위 7종 원천 전부",
+      "key": ["source_id"],
+      "columns": [
+        { "name": "source_id", "required": true, "desc": "원천 행 ID. 다른 7종 source_id 가 참조함" },
+        { "name": "file", "required": true, "desc": "원천 문서 파일 경로" },
+        { "name": "page", "required": false, "desc": "쪽 또는 시트" },
+        { "name": "section", "required": false, "desc": "절 또는 셀 위치" },
+        { "name": "doc_kind", "required": true, "values": ["요구사항", "메뉴 설계", "화면 설계서", "API 설계", "DB 설계", "업무 규칙", "AI 초안"], "desc": "원천 문서 종류" },
+        { "name": "sha256", "required": false, "desc": "읽은 시점 파일 해시. 원천과 원장 불일치 감지에 씀" }
+      ],
+      "no_common": ["source_id"]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C192,기호,건 키에 포함 → clear,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),같은 effect 의 조건 키에 포함 → clearFilters 만,문장
+4.AS-IS↔TO-BE 매핑,C210,기호,부터 제외된다 → AS-IS,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"activeSheet 초기값이 No Work 라 처음부터 제외된다 → AS-IS 와 다르다. 순서 결함을 controlled state 로 재현하려면 ""초기 1회만 필터를 끄는"" 인위적 분기가 필요해 채택하지 않았다",문장
+4.AS-IS↔TO-BE 매핑,C219,용어,이트리스트·FALLBACK 대체는 h,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,미구현: hook #113 정본은 SHEET_COLUMNS.DIVISION_ID 서버 필터이고 현재 131행 전건 NULL 이다. fetchStaticColumns 가 divisionId 를 실어 보내는 배선은 완료했으나 메타가 비어 서버가 거르지 않는다. 컬럼명 화이트리스트·FALLBACK 대체는 hook #113 금지 → 04 ⑦ B-4,문장
+4.AS-IS↔TO-BE 매핑,C234,기호,태 분기 없음 → IM/IO,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),행 상태 분기 없음 → IM/IO 미사용,문장
+4.AS-IS↔TO-BE 매핑,A275,틀,을 조회영역이 아니라 SubTi,'A가 아니라 B' 틀 → B 만 쓰기,> 전용 3버튼을 조회영역이 아니라 SubTitle 로 옮긴 근거: hook #63(SubTitle 11버튼 1객체) ·,문장
+4.AS-IS↔TO-BE 매핑,A277,틀,UI 개선이 아니라 표준 준수,'A가 아니라 B' 틀 → B 만 쓰기,> 권한 게이트를 우회한다. 배치 변경은 UI 개선이 아니라 표준 준수다.,문장
+4.AS-IS↔TO-BE 매핑,C296,틀,) 은 버튼이 아니라 canEd,'A가 아니라 B' 틀 → B 만 쓰기,미이식: Edit 버튼·editMode 토글 제거. hasButton('EDIT') 은 버튼이 아니라 canEdit 권한축(convert-core §2.4),문장
+4.AS-IS↔TO-BE 매핑,D318,주어,이 화면은 DataGr,문맥으로 아는 주어 삭제,"이 화면은 DataGrid에 layoutKey 를 넘기지 않아 컬럼설정(ColumnLayoutModal) 기능 자체가 없다, SCP 도메인 개인화 복원이 DB 게이트 2건(SCM_MST_SHEET_COLUMNS.DIVISION_ID 전건 NULL·UNIT_TP_CD='S' 권한행 0건)으로 막혀 있어(memory scp-sheet-columns-division-id-null-breaks-titleset) 도메인 공통 과제다. 화면 범위 밖",문장
+4.AS-IS↔TO-BE 매핑,D321,수식어,_NAME 모두 LIKE,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"AS-IS SP 실측(asis.py proc SCP0126_GET_DAILY_CAPA 133-134행) ITEM_ID/NICK_NAME 모두 LIKE '%'+@p+'%' 단일 부분일치다, AS-IS 자체가 콤마다중 코드매칭 필드가 아니다(TO-BE PKG_SCP0126 동일 LIKE 패턴, ora.py 재실측 확인). 대상 아님",문장
+4.AS-IS↔TO-BE 매핑,B340,기호,서만 나타난다 → 04 ⑦,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),제외목록 실측상 등록 7 division 전건 제외. 미등록 7 division 에서만 나타난다 → 04 ⑦ V-1,문장
+4.AS-IS↔TO-BE 매핑,B341,번역투,ter-2 까지의 상태다,조사 겹침('~에서의') → 풀어 쓰기(예: 화면에서의 조회 → 화면 조회),"메타 전건 NULL 이 아니게 됐다, 05_register.sql [블록 4] 적용으로 Daily Capa 4컬럼에 콤마토큰이 실렸고, 서버 PR_GET_SHEET_COLUMN_LIST BODY:165·215 의 INSTR 술어가 거른다. 위 줄의 ""대조 대상 없음"" 은 iter-2 까지의 상태다",문장
+4.AS-IS↔TO-BE 매핑,A386,용어,"이트리스트·FALLBACK 0건, 서",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"(SCM_MST_DIVISION VALID_YN='Y' 실측)을 전개했다. FE 컬럼명 화이트리스트·FALLBACK 0건, 서버가 거른다.",문장
+4.AS-IS↔TO-BE 매핑,C388,수식어,N 토큰에 모두 포함,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),CAPA·M_MIN·LANE·WIDE_YN 토큰에 모두 포함,문장
+4.AS-IS↔TO-BE 매핑,A401,번역투,"ter-2 까지의 ""미구현",조사 겹침('~에서의') → 풀어 쓰기(예: 화면에서의 조회 → 화면 조회),"iter-2 까지의 ""미구현 1건 = R-01"" 은 iter-3 에서 해소됐다(§6.4: 05_register.sql [블록 4] 적용 +",문장

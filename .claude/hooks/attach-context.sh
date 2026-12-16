@@ -5,7 +5,13 @@
 
 set -u
 PAYLOAD=$(cat)
-PROMPT=$(printf '%s' "$PAYLOAD" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('prompt',''))" 2>/dev/null || echo "")
+# python3 가 WindowsApps 안내 파일이면 종료 코드 49 로 끝난다. 실행되는 python3 또는 python 을 고른다.
+PY=""
+for c in python3 python; do
+  if command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys" >/dev/null 2>&1; then PY="$c"; break; fi
+done
+[ -z "$PY" ] && exit 0
+PROMPT=$(printf '%s' "$PAYLOAD" | "$PY" -c "import sys,json;d=json.loads(sys.stdin.buffer.read().decode('utf-8','surrogateescape'));sys.stdout.buffer.write(str(d.get('prompt','')).encode('utf-8','surrogateescape'))" 2>/dev/null || echo "")
 [ -z "$PROMPT" ] && exit 0
 
 # 판별용 글 ASK (R328, attach-context.ps1 0-1 절과 같은 기준)
@@ -29,13 +35,13 @@ for line in re.split(r"\r?\n", t):
 sys.stdout.buffer.write("\n".join(keep).strip().encode("utf-8", "surrogateescape"))
 PY
 )
-ASK=$(printf '%s' "$PROMPT" | python3 -c "$ASK_PY" 2>/dev/null || echo "")
+ASK=$(printf '%s' "$PROMPT" | "$PY" -c "$ASK_PY" 2>/dev/null || echo "")
 [ -z "$ASK" ] && ASK="$PROMPT"
 
 ROOT="/c/Projects/NSCM"
 V2="$ROOT/Doc/_rules_v2"
 CONS="$ROOT/Doc/_rules_consolidation"
-MEM_ROOT="/c/Users/ejene/.claude/projects/C--Projects-NSCM/memory"
+MEM_ROOT="$HOME/.claude/projects/C--Projects-NSCM/memory"
 
 ATTACH=()
 

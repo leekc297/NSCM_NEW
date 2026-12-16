@@ -644,7 +644,8 @@ async function collectEngine(eng) {
 async function collect() {
   if (!opts.inEngine && !opts.inWorker && !opts.sessionDirs) {
     let eng = null; try { eng = require('./vmo-engine'); } catch { eng = null; }
-    if (eng && eng.enabled()) { try { return await collectEngine(eng); } catch (e) { errlog.note('orch-history', 'collect engine', e); const st = await collectLocal(); if (st && typeof st === 'object') st.engineFail = String(e.message || e).slice(0, 200); return st; } }
+    // 개선안 20261214234822_SELF: 호출 중 엔진이 꺼짐(창 종료) = 기록, collectLocal 없이 끝냄
+    if (eng && eng.enabled()) { try { return await collectEngine(eng); } catch (e) { if (!eng.enabled()) return { closing: true, why: String(e.message || e).slice(0, 200) }; if (!(e && e.code === 'ENGINE_STOPPED')) errlog.note('orch-history', 'collect engine', e); /* 개선안 20261215235709_INC: stop() 거절은 기록 안 함 */ const st = await collectLocal(); if (st && typeof st === 'object') st.engineFail = String(e.message || e).slice(0, 200); return st; } }
   }
   return collectLocal();
 }

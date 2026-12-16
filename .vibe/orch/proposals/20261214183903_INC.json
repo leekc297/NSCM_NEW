@@ -74,6 +74,11 @@
         "tools/VibeManager/test/t_batch_slow.js",
         "tools/VibeManager/test/t_fs_retry.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "recurSig": {
@@ -105,9 +110,7 @@
   },
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797242359322,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "auto": true,
   "gated": true,
   "autoTried": true,
@@ -201,5 +204,7 @@
     "note": "orch-tokwatch.js escalate 의 빈 catch 에 orch-errlog note('orch-tokwatch', 'warnStreak', e) 를 넣음. orch-afterwork.js 의 appendFileSync 는 그대로 둠. 앞선 반영 20261212120851_INC 는 안 id 읽기 수정이라 이 안과 겹치지 않음. targets 중 시험 파일 7개(t_afterwork_joblabel, t_fail_step_no, t_improve_by_role, t_orch_afterwork, t_orch_consult_roles, t_orch_hotreload, t_tokwatch)는 before_after 에 변경 내용이 없어 고치지 않음. v6 은 설치 복사와 창 다시 로드 뒤 확인 항목",
     "followups": []
   },
-  "snap": "prop_20261214183903_INC"
+  "snap": "prop_20261214183903_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

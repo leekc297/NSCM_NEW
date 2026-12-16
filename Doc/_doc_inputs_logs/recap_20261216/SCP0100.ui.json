@@ -1,0 +1,218 @@
+{
+ "title": "Global PSI New",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Cell Group",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "PJT",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Model / Nick Name",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1349,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "To Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Search Mode",
+   "required": false,
+   "kind": "입력칸",
+   "value": "SEARCH, DETAIL",
+   "disabled": false,
+   "x": 995,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Search Level",
+   "required": false,
+   "kind": "콤보",
+   "value": "표준 레포트(Only Cell Group)",
+   "disabled": false,
+   "x": 1349,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.11.01 ~ 2028.04.02",
+   "disabled": false,
+   "x": 287,
+   "y": 235,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Monthly",
+   "disabled": false,
+   "x": 641,
+   "y": 235,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Plan Date",
+   "required": true,
+   "kind": "콤보",
+   "value": "2026-11-16 (W47)",
+   "disabled": false,
+   "x": 995,
+   "y": 235,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Plan Type",
+   "required": false,
+   "kind": "콤보",
+   "value": "FN",
+   "disabled": false,
+   "x": 1349,
+   "y": 235,
+   "w": 330,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 239
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1,760건",
+   "headers": [
+    "Div",
+    "Cell Group",
+    "Measure Group",
+    "Measure Name",
+    "2026-11",
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12",
+    "2028-01",
+    "2028-02",
+    "Qty"
+   ],
+   "visibleRows": 34,
+   "x": 270,
+   "y": 324,
+   "w": 1620,
+   "h": 720
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0100",
+ "menu": "Global PSI New",
+ "url": "/view/SCP0100",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:48:48.662Z"
+}

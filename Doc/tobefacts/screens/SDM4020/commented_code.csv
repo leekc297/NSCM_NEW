@@ -1,0 +1,5 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/sample-demand","SDM4020","features/spms-demand/src/pages/sample-demand/components/ConFirmQtyPopup.tsx","184","code","e.cell.classList.toggle(styles.gubunCell, inGubunBlock);"
+"spms-demand/sample-demand","SDM4020","features/spms-demand/src/pages/sample-demand/components/SampleDemandForm.tsx","62","code","useEffect(() => { if (sc.cutoffWeeks !== '' || cutoffWeekOptions.length === 0) return; set({ cutoffWeeks: cutoffWeekOptions[0].value }); }, [cutoffWeekOptions, sc.cutoffWeeks, set]);"
+"spms-demand/sample-demand","SDM4020","features/spms-demand/src/pages/sample-demand/sample-demand.constants.ts","147","code","생산요청 : SDM2010 계획수율 : SDM2020 제품사양 : SDM2030 수량확정 : SDM2040 요청품의 : SDM2050 제작품의 : SDM2060 Cathode Coating(J/R (m)) -CA_COAT_QTY : Anode Coating(J/R (m)) -AN_COAT_QTY : EOL(ea (Cell))-PKG_QTY : Module(ea (Module)) -MODULE_QTY : Pack(ea Modul"
+"spms-demand/sample-demand","SDM4020","features/spms-demand/src/pages/sample-demand/useSampleDemandStore.ts","141","endpoint","⭐ 컬럼 메타 fetch (SHEET_COLUMNS — 조회조건 Division 기준 + 저장 레이아웃 적용. SDM4010 store 동형)"

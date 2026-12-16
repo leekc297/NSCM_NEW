@@ -1,0 +1,16 @@
+﻿screen,page,items,implemented,other
+SCP0007,supply/bod,124,82,42
+SCP0016,supply/waterfall-shipment-plan-fg,87,67,20
+SCP0017,supply/production-plan-waterfall,108,69,39
+SCP0019,supply/working-time,84,48,36
+SCP0031,supply/global-psi,74,54,20
+SCP0041,supply/stock-osp,53,44,9
+SCP0053,supply/scp-bom,13,8,5
+SCP0095,supply/global-psi-elec,69,54,15
+SCP0096,supply/shipment-working-day-osp,68,46,22
+SCP0097,supply/scp-bom-elec,14,9,5
+SCP0098,supply/capa-mobility-it,112,84,28
+SCP0105,supply/capa-speed-plan,79,67,12
+SCP0106,supply/capa-loss-plan,83,70,13
+SCP0107,supply/capa-teep-report,59,48,11
+SCP0126,supply/opt-capa,107,95,12

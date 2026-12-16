@@ -1,0 +1,30 @@
+{
+  "id": "20261216160910_SELF",
+  "at": "2026-12-16T16:09:10+09:00",
+  "ms": 1797404950411,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn index.csv 수동 절 기대값 n n vm project create.js 수동 절 파일이 지워져 refs n n 이 수동 으로 남음",
+  "title": "P9 index.csv 수동 절 기대값 14 → 12: vm-project-create.js 수동 절 파일이 지워져 refs 1529, 1530 이 '수동'으로 남음",
+  "evidence": "git status: ' D Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff', ' D .../vm-wizard-panel.js.diff'. Grep 'vm-project-create' in patches/manual = 0건. 저장소 index.csv refs 1529, 1530 처리 '수동', 사유 '변수 code 해석 안 됨'",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/manual/vibemanager/vm-project-create.js.diff"
+  ],
+  "before_after": "수동 절 파일을 지운 것이 의도인지 확인. 의도면 기대값을 '수동 절' 12, '수동' 85 로 둠. 의도가 아니면 git checkout 으로 파일을 되살리고 저장소 index.csv refs 1529, 1530 을 같은 규칙으로 '수동 절'로 바꿈",
+  "verify": "python C:/Users/LG/AppData/Local/Temp/vmo_p9_check.py after 의 repo rows '수동 절' 값. 지금 12. 파일을 되살리면 14 기대",
+  "rollback": "index.csv 2행을 '수동'으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216134905_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797406157369,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

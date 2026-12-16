@@ -1,0 +1,779 @@
+1: PROCEDURE         PR_SCP_ENG_CONTROL_OPTRUN
+2:     ( p_division_id1    IN VARCHAR2
+3:     , p_revision_no1    IN VARCHAR2
+4: )
+5: /*
+6:  * Program ID   : PR_SCP_ENG_CONTROL_OPTRUN
+7:  * Description  : Plan Control - Engine Run 재수립
+8:  *                엔진 중단으로 후속 데이터가 생성되지 못한 버전을 Engine Run Step('W' Status 세팅)부터
+9:  *                재실행. P_DIVISION_ID + P_REVISION_NO(SCP_PLAN_VERSION_V.PLAN_VERSION_ID)로
+10:  *                실행 변수 전체를 복원하며, Engine Run 이후 로직은 PR_SCP_ENG_CONTROL 과 동일.
+11:  *                호출 : PKG_SCP0134.P_SCP0134_SAVE_PLAN_MANAGEMENT_ACTV_RUN (P_ACTV_CD = 'A01')
+12:  * OutTable     :
+13:  * Program History
+14:  *===================================================================================================
+15:  *   Date       In Charge      Description
+16:  *===================================================================================================
+17:  * 2026.11.28   ZIONEX         [PJ202650304] Initial Release (PR_SCP_ENG_CONTROL Engine Run 이후 구간 분리)
+18:  */
+19: IS
+20:     p_division_id   VARCHAR2(30 CHAR)   := UPPER(p_division_id1);
+21:     p_revision_no   VARCHAR2(100 CHAR)  := UPPER(p_revision_no1);
+22: 
+23:     p_modeling_id   VARCHAR2(4000 CHAR);  /* SCP_PLAN_VERSION_V 에서 복원 */
+24:     p_plan_type     VARCHAR2(4000 CHAR);  /* SCP_PLAN_VERSION_V 에서 복원 */
+25: 
+26:     v_stat_cd       VARCHAR2(50 CHAR); /* Engine Status Input 용 변수 */
+27: 
+28:     /* LOG 용 변수 설정 */
+29:     v_program_name  VARCHAR2(150 CHAR) := 'PR_SCP_ENG_CONTROL_OPTRUN';
+30:     v_log_type      VARCHAR2(30 CHAR); /* START/END/ERROR/... */
+31:     n_log_count     PLS_INTEGER := 0;
+32:     v_log_message   VARCHAR2(1000 CHAR);
+33:     v_description   VARCHAR2(500 CHAR);
+34:     v_table_id      VARCHAR2(150 CHAR) := '';
+35:     d_event_date    DATE;
+36: 
+37:     v_master_id         VARCHAR2(4000 CHAR);
+38:     v_division_id       VARCHAR2(30 CHAR);
+39:     v_plan_cycle        VARCHAR2(4000 CHAR);
+40:     v_plan_name         VARCHAR2(30 CHAR);
+41:     v_plan_id           VARCHAR2(4000 CHAR);
+42:     v_engine_plan_id    VARCHAR2(4000 CHAR);
+43:     n_plan_seq          PLS_INTEGER;
+44: 
+45:     v_eng_flag          VARCHAR2(10 CHAR);
+46:     n_eng_time          PLS_INTEGER := 0;
+47: 
+48:     v_rows              PLS_INTEGER;
+49:     v_plan_status       PLS_INTEGER := 0;
+50:     v_sms_desc          VARCHAR2(4000 CHAR);
+51:     v_plan_summary1     VARCHAR2(4000 CHAR);
+52:     v_plan_summary2     VARCHAR2(4000 CHAR);
+53: 
+54:     v_division_group    VARCHAR2(30 CHAR);
+55: 
+56:     v_anl_plan_id       VARCHAR2(100 CHAR);
+57:     O_RETURN            NUMBER;
+58:   BEGIN
+59: 
+60:   /* 시작 LOG */
+61:     v_log_type := 'START';
+62:     v_log_message := '########## Start of procedure ##########';
+63:     v_description := p_division_id || ' / ' || p_revision_no ;
+64:     d_event_date := SYSDATE;
+65: 
+66:     PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+67: 
+68:     v_rows := 0;
+69: 
+70:     /* ----------------------------------------------------------
+71:        실행용 변수 설정 : SCP_PLAN_VERSION_V 에서 전체 복원
+72:        (P_REVISION_NO = PLAN_VERSION_ID : 'YYYYMMDD-TYPE-SEQ' 형)
+73:        ---------------------------------------------------------- */
+74:     PR_SCM_SYS_LOG_BATCH('PR_SCP_ENG_CONTROL_OPTRUN', v_log_type, n_log_count, '1', v_description, d_event_date);
+75: 
+76:     v_division_id := p_division_id;
+77: 
+78:     BEGIN
+79:       SELECT /* PR_SCP_ENG_CONTROL_OPTRUN */
+80:              v.modeling_id
+81:            , v.plan_id
+82:            , v.plan_start_yyyymmdd
+83:            , v.plan_type
+84:            , v.plan_seq
+85:            , v.plan_cycle
+86:         INTO p_modeling_id
+87:            , v_plan_id
+88:            , v_plan_name
+89:            , p_plan_type
+90:            , n_plan_seq
+91:            , v_plan_cycle
+92:         FROM scp_plan_version_v v
+93:        WHERE v.division_id     = v_division_id
+94:          AND v.plan_version_id = p_revision_no ;
+95:     EXCEPTION
+96:       WHEN NO_DATA_FOUND THEN
+97:         /* 재수립 대상 버전이 없으면 화면에 오류를 반환하고 종료 */
+98:         v_log_type := 'ERROR';
+99:         v_log_message := 'Plan Version Not Found';
+100:         v_description := p_division_id || ' / ' || p_revision_no ;
+101:         d_event_date := SYSDATE;
+102:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+103:         RAISE_APPLICATION_ERROR(-20001, 'Plan Version Not Found : ' || p_division_id || ' / ' || p_revision_no);
+104:     END;
+105: 
+106:     /* 2. Master ID */
+107:     PR_SCM_SYS_LOG_BATCH('PR_SCP_ENG_CONTROL_OPTRUN', v_log_type, n_log_count, '2', v_description, d_event_date);
+108:     BEGIN
+109:       SELECT m.enterprise
+110:         INTO v_master_id
+111:         FROM scm_mst_modeling m
+112:        WHERE m.modeling_id = p_modeling_id ;
+113:     EXCEPTION
+114:       WHEN NO_DATA_FOUND THEN NULL;
+115:     END;
+116: 
+117:     /* 3. Engine Plan ID : PR_SCP_ENG_CONTROL 과 동일 조립식 — 원 실행과 같은 ID 로 재등록 */
+118:     PR_SCM_SYS_LOG_BATCH('PR_SCP_ENG_CONTROL_OPTRUN', v_log_type, n_log_count, '3', v_description, d_event_date);
+119: 
+120:     v_engine_plan_id := v_division_id || '-' || v_plan_name || '-' || p_plan_type || '-' || LPAD(TO_CHAR(n_plan_seq), 2, '0');
+121: 
+122:     /* 4. DIVISION GROUP */
+123:     PR_SCM_SYS_LOG_BATCH('PR_SCP_ENG_CONTROL_OPTRUN', v_log_type, n_log_count, '4', v_description, d_event_date);
+124:     BEGIN
+125:       SELECT di.attribute3
+126:         INTO v_division_group
+127:         FROM scm_mst_division di
+128:        WHERE di.valid_yn    = 'Y'
+129:          AND di.division_id = v_division_id ;
+130:     EXCEPTION
+131:       WHEN NO_DATA_FOUND THEN NULL;
+132:     END;
+133: 
+134:     BEGIN
+135:         /* ----------------------------------------------------------
+136:            Engine 재실행 로직 Start
+137:            ---------------------------------------------------------- */
+138:         v_log_type := 'TXN';
+139:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+140:         v_log_message := 'Plan Re-Run';
+141:         v_description := 'Start Engine Re-Run... ' || ' / ' || v_engine_plan_id ;
+142:         d_event_date := SYSDATE;
+143:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+144: 
+145:         /* 재수립 대상 Plan Detail 상태 초기화 : 직전 실행의 오류 흔적 제거 */
+146:         UPDATE /* PR_SCP_ENG_CONTROL_OPTRUN */
+147:                scm_mst_plan_detail
+148:            SET plan_status        = '0'
+149:              , normal_complete_yn = NULL
+150:              , abnormal_reason    = NULL
+151:              , plan_start_date    = SYSDATE
+152:              , last_update_date   = SYSDATE
+153:              , last_updated_by    = 'scp_batch'
+154:          WHERE modeling_id = p_modeling_id
+155:            AND division_id = v_division_id
+156:            AND plan_id     = v_plan_id
+157:            AND plan_seq    = n_plan_seq
+158:            AND plan_type   = p_plan_type
+159:         ;
+160: 
+161:         PR_SCM_SYS_LOG_BATCH('PR_SCP_ENG_CONTROL_OPTRUN', v_log_type, n_log_count, '13', v_description, d_event_date);
+162:         /* ---------------------------------------------------------- */
+163:         IF v_division_group <> 'EE' THEN
+164: 
+165:                 v_stat_cd := 'W';
+166:                 DELETE FROM SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M WHERE OPMZ_PLAN_ID = v_engine_plan_id;
+167:                 INSERT INTO SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M
+168:                 (
+169:                       PLAN_START_YYYYMMDD
+170:                     , OPMZ_PRS_CD
+171:                     , OPMZ_PLAN_GR_ID
+172:                     , OPMZ_ACTV_CD
+173:                     , OPMZ_PLAN_ID
+174:                     , OPMZ_ACTV_RUN_STAT_CD
+175:                     , DIVISION_ID
+176:                     , CREATED_BY
+177:                     , CREATION_DATE
+178:                     , LAST_UPDATED_BY
+179:                     , LAST_UPDATE_DATE
+180:                 )
+181:                 VALUES
+182:                 (
+183:                       v_plan_name                           /* 20260601 */
+184:                     , 'P001'                                /* P001     고정 */
+185:                     , v_division_id || '_' || p_plan_type   /* 81_FN */
+186:                     , 'A003'                                /* A003 : Engine Run */
+187:                     , v_engine_plan_id
+188:                     , v_stat_cd
+189:                     , v_division_id
+190:                     , 'scp_batch'
+191:                     , SYSDATE
+192:                     , 'scp_batch'
+193:                     , SYSDATE
+194:                 );
+195: 
+196:         ELSIF v_division_group = 'EE' THEN
+197: 
+198:             /* 전극 Engine 실행 로직 */
+199:             /* SCP용 DEMAND 데이터 ( OUTPUT 파트에서 생성한 프로시저임) */
+200: 
+201:             PR_SCP_PLN_ELEC_DEMAND_CELL_PLAN(v_division_id, v_plan_name, p_plan_type,O_RETURN);
+202:             IF v_rows < 0 THEN GOTO RETURN_ERR_CODE; END IF;
+203: 
+204:             -- 20220323  PJ20216891 : Line 별 전극 수율 생성 Call : EE/PR 에서만 수행함
+205:             IF p_plan_type IN ('PR') THEN
+206:                 PR_SCP_PLN_ASSEMBLY_YIELD_AVG(v_division_id, O_RETURN);
+207:                 IF v_rows < 0 THEN GOTO RETURN_ERR_CODE; END IF;
+208:             END IF;
+209: 
+210:             PR_SCP_PLN_ELEC_YIELD_AVG(v_division_id, v_plan_name, p_plan_type, O_RETURN);
+211:             IF v_rows < 0 THEN GOTO RETURN_ERR_CODE; END IF;
+212: 
+213: 
+214:                 v_stat_cd := 'W';
+215:                 DELETE FROM SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M WHERE OPMZ_PLAN_ID = v_engine_plan_id;
+216:                 INSERT INTO SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M
+217:                 (
+218:                       PLAN_START_YYYYMMDD
+219:                     , OPMZ_PRS_CD
+220:                     , OPMZ_PLAN_GR_ID
+221:                     , OPMZ_ACTV_CD
+222:                     , OPMZ_PLAN_ID
+223:                     , OPMZ_ACTV_RUN_STAT_CD
+224:                     , DIVISION_ID
+225:                     , CREATED_BY
+226:                     , CREATION_DATE
+227:                     , LAST_UPDATED_BY
+228:                     , LAST_UPDATE_DATE
+229:                 )
+230:                 VALUES
+231:                 (                                           /* Example */
+232:                       v_plan_name                           /* 20260601 */
+233:                     , 'P001'                                /* P001     고정 */
+234:                     , v_division_id || '_' || p_plan_type   /* 81_FN */
+235:                     , 'A003'                                /* A003     : Engine Run(고정) */
+236:                     , v_engine_plan_id
+237:                     , v_stat_cd
+238:                     , v_division_id
+239:                     , 'scp_batch'
+240:                     , SYSDATE
+241:                     , 'scp_batch'
+242:                     , SYSDATE
+243:                 );
+244:         END IF;
+245: 
+246:         /* 최종실행한 Activity의 Plan id를 변경 */
+247:         UPDATE SCP_OPMZ_PLAN_CTRL_ACTV_M
+248:            SET LTST_RUN_OPMZ_PLAN_ID = v_engine_plan_id
+249:              , LAST_UPDATE_DATE      = SYSDATE
+250:          WHERE PLAN_START_YYYYMMDD   = v_plan_name
+251:            AND OPMZ_PRS_CD           = 'P001'
+252:            AND OPMZ_PLAN_GR_ID       = v_division_id || '_' || p_plan_type
+253:            AND OPMZ_ACTV_CD          = 'A003'
+254:         ;
+255: 
+256:         COMMIT;
+257: 
+258:         /* -------------------------------------------------------------------------------------------------------------------
+259:            2. 엔진 수행 여부 확인 후 Output 처리
+260:               무한루프 돌면서 엔진 수행 완료여부 확인
+261:            ------------------------------------------------------------------------------------------------------------------- */
+262:         v_log_type := 'TXN';
+263:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+264:         v_log_message := 'RUN Engine Check';
+265:         v_description := 'Engine Start Check... ' || ' / ' || v_engine_plan_id ;
+266:         d_event_date := SYSDATE;
+267:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+268: 
+269:         v_eng_flag := 'W';
+270:         n_eng_time := 0;
+271: 
+272:         /* 엔진 수행 시작 확인 : 확인 후 시작지 않으면 Error 처리 */
+273:         WHILE v_eng_flag = 'W' LOOP
+274: 
+275:           DBMS_SESSION.SLEEP(10); /* 10초 Delay */
+276: 
+277:           /* 엔진제어용 Flag 정보 확인 */
+278:           BEGIN
+279:             SELECT /* PR_SCP_ENG_CONTROL_OPTRUN */
+280:                    OPMZ_ACTV_RUN_STAT_CD  /* Engine 시작 시 R, 완료시 C 로 Update됨 */
+281:               INTO v_eng_flag
+282:               FROM SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M
+283:              WHERE PLAN_START_YYYYMMDD = v_plan_name
+284:                AND OPMZ_PLAN_ID        = v_engine_plan_id
+285:             ;
+286:           EXCEPTION
+287:             WHEN NO_DATA_FOUND THEN NULL;
+288:           END;
+289: 
+290:         /*
+291:           OPMZ_ACTV_RUN_STAT_CD   W   Y   Waiting     1   Waiting
+292:           OPMZ_ACTV_RUN_STAT_CD   R   Y   Running     2   Running
+293:           OPMZ_ACTV_RUN_STAT_CD   C   Y   Completed   3   Completed
+294:           OPMZ_ACTV_RUN_STAT_CD   E   Y   Error       9   Error
+295:         */
+296: 
+297:           n_eng_time := n_eng_time + 10; /* 10초 Delay */
+298: 
+299:           IF n_eng_time = 1200 THEN /* 20분 */
+300:             EXIT;
+301:           END IF;
+302:         END LOOP;
+303: 
+304:         /* Input 생성 후 Engine이 시작되지 않은 경우 */
+305:         IF v_eng_flag IN ('W', 'E') THEN
+306:           /* ERROR LOG */
+307:           v_log_type := 'ERROR';
+308:           v_log_message := SUBSTR(SQLERRM, 1, 1000);
+309:           v_description := 'Engine Not Started... ' || ' / ' || v_engine_plan_id ;
+310:           d_event_date := SYSDATE;
+311:           PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+312: 
+313:           v_rows := -1;
+314:           GOTO RETURN_ERR_CODE;
+315: 
+316:         END IF;
+317: 
+318:         /* -------------------------------------------------------------------------------------------------------------------
+319:            3. 엔진 수행 종료 확인 : 확인 후 종료되지 않으면 Error 처리
+320:            ------------------------------------------------------------------------------------------------------------------- */
+321:         /* Engine이 정상 시작되면 Engine 종료 대기 */
+322:         v_log_type := 'TXN';
+323:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+324:         v_log_message := 'RUN Engine';
+325:         v_description := 'Start Engine... ' || ' / ' || v_engine_plan_id ;
+326:         d_event_date := SYSDATE;
+327:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+328: 
+329:         WHILE v_eng_flag = 'R' LOOP
+330: 
+331:           DBMS_SESSION.SLEEP(10); /* 10초 Delay */
+332: 
+333:           /* 엔진제어용 Flag 정보 확인 */
+334:           BEGIN
+335:             SELECT /* PR_SCP_ENG_CONTROL_OPTRUN */
+336:                    OPMZ_ACTV_RUN_STAT_CD  /* Engine 시작 시 R, 완료시 C 로 Update됨 */
+337:               INTO v_eng_flag
+338:               FROM SCP_OPMZ_PLAN_CTRL_ACTV_RUN_M
+339:              WHERE PLAN_START_YYYYMMDD = v_plan_name
+340:                AND OPMZ_PLAN_ID        = v_engine_plan_id
+341:             ;
+342:           EXCEPTION
+343:             WHEN NO_DATA_FOUND THEN NULL;
+344:           END;
+345: 
+346:           n_eng_time := n_eng_time + 10; /* 10초 Delay */
+347: 
+348:           IF n_eng_time = 10800 THEN /* 180분 */
+349:             EXIT;
+350:           END IF;
+351:         END LOOP;
+352: 
+353:         /* Engine 시작 후 정해진 시간 내에 종료되지 않은 경우 */
+354:         IF v_eng_flag IN ('R', 'E') THEN /* 엔진이 Error(E) 로 끝난 경우도 오류 처리 */
+355:           /* ERROR LOG */
+356:           v_log_type := 'ERROR';
+357:           v_log_message := SUBSTR(SQLERRM, 1, 1000);
+358:           v_description := 'Engine Not Completed... ' || ' / ' || v_engine_plan_id ;
+359:           d_event_date := SYSDATE;
+360:           PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+361: 
+362:           v_rows := -1;
+363:           GOTO RETURN_ERR_CODE;
+364: 
+365:         END IF;
+366: 
+367:         /* --------------------------------------------- */
+368: 
+369:         /* -------------------------------------------------------------------------------------------------------------------
+370:            4. Engine Output Transfer
+371:            ------------------------------------------------------------------------------------------------------------------- */
+372:         /* Engine이 정상 종료된 경우 */
+373:         v_log_type := 'TXN';
+374:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+375:         v_log_message := 'Plan Output';
+376:         v_description := 'Start Plan Output Transfer... ' || ' / ' || v_engine_plan_id ;
+377:         d_event_date := SYSDATE;
+378:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+379: 
+380: --        PR_SCP_ENG_OUT_ALL(v_master_id, v_engine_plan_id);
+381:         IF v_rows < 0 THEN GOTO RETURN_ERR_CODE; END IF;
+382: 
+383: 
+384:         /* ---------------------------------------------
+385:            Plan Status Check : 사용자 중지 시 Plan Stop
+386:            --------------------------------------------- */
+387:         v_plan_status := FN_GET_PLAN_STATUS(v_division_id, v_plan_name, p_plan_type, n_plan_seq);
+388:         IF v_plan_status < 0 THEN
+389:           v_rows := -1;
+390:           GOTO RETURN_ERR_CODE;
+391:         END IF;
+392:         /* --------------------------------------------- */
+393: 
+394:         /* -------------------------------------------------------------------------------------------------------------------
+395:            5. UI용 Output 처리(Next SCM : 통합데이터셋 생성)
+396:            ------------------------------------------------------------------------------------------------------------------- */
+397: 
+398:         /* -------------------------------------------------------------------------------------------------------------------
+399:            5.1 UI용 Output 처리 : 통합데이터셋
+400:            ------------------------------------------------------------------------------------------------------------------- */
+401:         /* Engine이 정상 종료된 경우 */
+402:         v_log_type := 'TXN';
+403:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+404:         v_log_message := 'Opt. Integration Dataset Output';
+405:         d_event_date := SYSDATE;
+406: 
+407:         /* WEEKLY */
+408:         IF v_plan_cycle = 'WEEKLY' THEN
+409:           v_description := 'Start Plan SCP Opt Integration Dataset Create... ' || ' / ' || v_engine_plan_id ;
+410:           PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+411: 
+412:           --통합데이터셋(1차 결과 가공 테이블)
+413:           PR_SCP_EGN_OTPT_PROC_RUN_MAIN(v_engine_plan_id);
+414:           IF v_rows < 0 THEN GOTO RETURN_ERR_CODE; END IF;
+415: 
+416: 
+417:         END IF; /* IF @v_plan_cycle = 'WEEKLY' */
+418: 
+419:         /* Plan Detail 정보 Update */
+420:         UPDATE /* PR_SCP_ENG_CONTROL_OPTRUN */
+421:                scm_mst_plan_detail
+422:            SET output_end_date  = SYSDATE
+423:              , anl_start_date   = SYSDATE
+424:              , last_update_date = SYSDATE
+425:          WHERE modeling_id = p_modeling_id
+426:            AND division_id = v_division_id
+427:            AND plan_id     = v_plan_id
+428:            AND plan_type   = p_plan_type
+429:            AND plan_seq    = n_plan_seq
+430:         ;
+431: 
+432:         /* ---------------------------------------------
+433:            Plan Status Check : 사용자 중지 시 Plan Stop
+434:            --------------------------------------------- */
+435:         v_plan_status := FN_GET_PLAN_STATUS(v_division_id, v_plan_name, p_plan_type, n_plan_seq);
+436:         IF v_plan_status < 0 THEN
+437:           v_rows := -1;
+438:           GOTO RETURN_ERR_CODE;
+439:         END IF;
+440:         /* --------------------------------------------- */
+441: 
+442:         /* -------------------------------------------------------------------------------------------------------------------
+443:            5.2 UI용 Output 처리 : ANL
+444:            ------------------------------------------------------------------------------------------------------------------- */
+445:         v_log_type := 'TXN';
+446:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+447:         v_log_message := 'Plan ANL Output';
+448:         d_event_date := SYSDATE;
+449: 
+450:         /* -----------------------------------------
+451:            WEEKLY
+452:            ----------------------------------------- */
+453:         IF v_plan_cycle = 'WEEKLY' THEN
+454:           v_description := 'Start Plan SCP ANL Create... ' || ' / ' || v_engine_plan_id ;
+455:           PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+456: 
+457:           v_anl_plan_id := v_plan_id || '::' || p_plan_type || '::' || TO_CHAR(n_plan_seq);
+458:           /* WEEKLY 수행용 PR Call */
+459:           PR_SCP_ANL_CREATE_DATA(v_master_id, v_anl_plan_id, O_RETURN);
+460:           IF v_rows < 0 THEN GOTO RETURN_ERR_CODE; END IF;
+461: 
+462: 
+463:         END IF; /* IF @v_plan_cycle = 'WEEKLY' */
+464: 
+465:         /* WEEKLY이면서 MA/FN인 경우 : 자동 Confirm -- 2018.06.19  MA Plan 정상 종료 시 자동 Confirm 처리 */
+466:         IF p_plan_type IN ('PR','MA', 'SE', 'FN') THEN /* 'TE', 'TM', 'BF') */
+467: 
+468:             /* 자동 Confirm 실행 */
+469:             UPDATE /* PR_SCP_ENG_CONTROL_OPTRUN */
+470:                    scm_mst_plan_detail
+471:                SET CONFIRM_FLAG = NULL
+472:                  , CONFIRM_USER = NULL
+473:                  , CONFIRM_DATE = NULL
+474:                  , LAST_UPDATE_DATE = SYSDATE   /* 2026.12.09 ETL 증분 동기화용 LAST_UPDATE_DATE 갱신. KMW */
+475:              WHERE modeling_id = p_modeling_id
+476:                AND division_id = v_division_id
+477:                AND plan_id     = v_plan_id
+478:                AND plan_type   = p_plan_type ;
+479: 
+480:             UPDATE /* PR_SCP_ENG_CONTROL_OPTRUN */
+481:                    scm_mst_plan_detail
+482:                SET plan_status        = '1' /* 정상 종료 */
+483:                  , display_yn         = 'Y'
+484:                  , ui_display_yn      = 'Y'
+485:                  , normal_complete_yn = 'Y'
+486:                  , anl_end_date       = SYSDATE
+487:                  , last_update_date   = SYSDATE
+488:                  --
+489:                  , CONFIRM_FLAG       = 'Y'
+490:                  , CONFIRM_USER       = 'scp_batch'
+491:                  , CONFIRM_DATE       = SYSDATE
+492:              WHERE modeling_id = p_modeling_id
+493:                AND division_id = v_division_id
+494:                AND plan_id     = v_plan_id
+495:                AND plan_type   = p_plan_type
+496:                AND plan_seq    = n_plan_seq
+497:             ;
+498: 
+499:         END IF; /* IF @p_plan_type IN ('MA', 'FN', 'TE', 'TM', 'BF') */
+500: 
+501:         /* ----------------------------------------------------------
+502:            SMS 전송 : Plan END (18)
+503:            ---------------------------------------------------------- */
+504:         v_plan_summary1 := ';' ;
+505:         v_plan_summary2 := ';' ;
+506:         v_sms_desc := v_master_id || '::' || p_plan_type || ' / ' || v_plan_summary1 || ' / ' || v_plan_summary2;
+507:         SCM_ADM_SMS_SEND_BATCH(18, v_sms_desc);
+508:         /* ---------------------------------------------------------- */
+509: 
+510:         /* ----------------------------------------------------------
+511:            엔진결과 외부시스템 인터페이스 처리 실행
+512:            ----------------------------------------------------------
+513:            20230228 PJ20230691R 소형 Pre FP 전송 추가를 위하여 PR에서도 Call함 : PR_SCP_PLN_INTERFACE_PLAN 내부에서 분기 처리
+514:            20241203 PJ20249346 : Semi 도 PR_SCP_PLN_INTERFACE_PLAN 호출 */
+515:         IF p_plan_type IN ('PR', 'MA', 'SE', 'FN') THEN
+516: 
+517:             PR_SCP_PLN_INTERFACE_PLAN(v_division_id, v_plan_name, p_plan_type, n_plan_seq, 'scp_batch');
+518: 
+519:         END IF; -- IF @p_plan_type IN ('PR', 'MA', 'SE', 'FN')
+520: 
+521: 
+522:         /* ----------------------------------------------------------
+523:            재고 DIO Trend 정보 생성 : 20230228 PJ20230691R FN - 81/81_UC
+524:            ---------------------------------------------------------- */
+525:         IF p_plan_type IN ('FN') AND v_division_group IN ('81') THEN
+526:             BEGIN
+527:                 PR_SCP_RPT_DIO_TREND_MM(v_division_id, v_plan_name, 'scp_batch');
+528:             EXCEPTION
+529:               WHEN OTHERS THEN
+530:                 v_log_type := 'TXN'; /* 오류 발생해도 Plan 작업은 정상 수행되어야 함 */
+531:             END;
+532:         END IF;
+533: 
+534:         /* ----------------------------------------------------------
+535:            2024.01.29 자동차 Global PSI New 데이터 생성 추가
+536:            20241018  E20241016-000757 81 JV Division 확장 개발건
+537:            2024.11.19 E20241114-000976
+538:             WA 도입셀 정보 반영을 위하여 81_ST Global PSI New 생성 시점 변경
+539:              - 81_ST Final 후 : Global PSI New 정보 생성 중지
+540:              - 81 Final 후 : 81 Global PSI New 정보 생성 이후 81_ST 정보도 같이 생성
+541:            ---------------------------------------------------------- */
+542:         IF p_plan_type IN ('PR','MA','FN') AND v_division_group IN ('81')  -- JV 포함
+543:            AND v_division_id NOT IN ('81_ST') THEN -- 81_ST 는 81 Finlal 이후 수행
+544:             BEGIN
+545:                 PR_SCP_RPT_GLOBAL_PSI_MD_MM(v_division_id, v_plan_name, p_plan_type);    -- 월별
+546:                 PR_SCP_RPT_GLOBAL_PSI_MD_WW(v_division_id, v_plan_name, p_plan_type);    -- 주별
+547:                 PR_SCP_RPT_GLOBAL_PSI_STD_DIO(P_DIVISION_ID => v_division_id, P_PLAN_START_YYYYMMDD => v_plan_name, P_PLAN_TYPE => p_plan_type);
+548:                 -- E20260708-000926 Global PSI New 수행 Plan type 추가 요청의 건 기존 로직 신규로직 끝
+549: 
+550:                 -- 81_ST 는 81 Finlal 이후 수행
+551:                 IF v_division_id IN ('81') THEN
+552:                     -- E20260708-000926 Global PSI New 수행 Plan type 추가 요청의 건 기존 로직 주석처리 끝
+553:                     -- E20260708-000926 Global PSI New 수행 Plan type 추가 요청의 건 기존 로직 신규로직 시작
+554:                     PR_SCP_RPT_GLOBAL_PSI_MD_MM('81_ST', v_plan_name, p_plan_type);   -- 월별
+555:                     PR_SCP_RPT_GLOBAL_PSI_MD_WW('81_ST', v_plan_name, p_plan_type);   -- 주별
+556:                     PR_SCP_RPT_GLOBAL_PSI_STD_DIO(P_DIVISION_ID => '81_ST', P_PLAN_START_YYYYMMDD => v_plan_name, P_PLAN_TYPE => p_plan_type);
+557:                     -- E20260708-000926 Global PSI New 수행 Plan type 추가 요청의 건 기존 로직 신규로직 끝
+558:                 END IF;
+559:             EXCEPTION
+560:               WHEN OTHERS THEN
+561:                 v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+562:             END;
+563:         END IF;
+564: 
+565: 
+566:         /* ----------------------------------------------------------
+567:            Capa Report 용 Prod Plan 정보 생성 : 20240701 PJ20239015 LGES Capa. 관리 시스템 구축
+568:            Capa Proc 내에서 월 마지막 목요일이 속한 주차만 수행됨
+569:            20240820 : Capa 사업 계획 처리로 임시로 막음
+570:            20250106 : CPS_BATCH_PROC_RUN lookup 참조하여 생산계획 반영 프로시저 수행
+571:            ---------------------------------------------------------- */
+572:         DECLARE
+573:           v_exists PLS_INTEGER := 0;
+574:         BEGIN
+575:           BEGIN
+576:             SELECT 1
+577:               INTO v_exists
+578:               FROM SCM_ADM_LOOKUP_MASTER_DETAIL LK
+579:              WHERE LK.LOOKUP_TYPE = 'CPS_BATCH_PROC_RUN'
+580:                AND LK.SEGMENT1    = 'PR_SCP_ENG_CONTROL'                 -- 상위 프로시저 : SCP 엔진 Control
+581:                AND LK.SEGMENT2    = 'PR_SCP_MST_CAPA_PROD_PLAN_APPLY'    -- 하위 프로시저 : 조립팩 SCP 생산계획 반영
+582:                AND LK.VALID_YN    = 'Y'
+583:                AND LK.ATTRIBUTE1  = 'Y'                                  -- 수행여부
+584:                AND ROWNUM         = 1;
+585:           EXCEPTION
+586:             WHEN NO_DATA_FOUND THEN v_exists := 0;
+587:           END;
+588: 
+589:           IF p_plan_type IN ('FN') AND v_division_group NOT IN ('EE') AND v_exists = 1 THEN -- 전극 외
+590:             BEGIN
+591:                 PR_SCP_MST_CAPA_PROD_PLAN_APPLY(P_IS_MANUAL => 'N', P_DIVISION_ID => v_division_id);
+592:             EXCEPTION
+593:               WHEN OTHERS THEN
+594:                 v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+595:             END;
+596:           END IF;
+597:         END;
+598: 
+599: 
+600:         DECLARE
+601:           v_exists PLS_INTEGER := 0;
+602:         BEGIN
+603:           BEGIN
+604:             SELECT 1
+605:               INTO v_exists
+606:               FROM SCM_ADM_LOOKUP_MASTER_DETAIL LK
+607:              WHERE LK.LOOKUP_TYPE = 'CPS_BATCH_PROC_RUN'
+608:                AND LK.SEGMENT1    = 'PR_SCP_ENG_CONTROL'                      -- 상위 프로시저 : SCP 엔진 Control
+609:                AND LK.SEGMENT2    = 'PR_SCP_MST_CAPA_PROD_PLAN_APPLY_ELTR'    -- 하위 프로시저 : 조립팩 SCP 생산계획 반영
+610:                AND LK.VALID_YN    = 'Y'
+611:                AND LK.ATTRIBUTE1  = 'Y'                                       -- 수행여부
+612:                AND ROWNUM         = 1;
+613:           EXCEPTION
+614:             WHEN NO_DATA_FOUND THEN v_exists := 0;
+615:           END;
+616: 
+617:           IF p_plan_type IN ('FN') AND v_division_group IN ('EE') AND v_exists = 1 THEN -- 전극
+618:             BEGIN
+619:                 PR_SCP_MST_CAPA_PROD_PLAN_APPLY_ELTR(P_IS_MANUAL => 'N', P_EE_DIVISION_ID => v_division_id);
+620:             EXCEPTION
+621:               WHEN OTHERS THEN
+622:                 v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+623:             END;
+624:           END IF;
+625:         END;
+626: 
+627: 
+628:         /* ----------------------------------------------------------
+629:            20241107  PJ20249346 ESS 회수포장재 Simulator 정보 생성
+630:              오류 발생해도 Plan 작업은 정상 수행되어야 함
+631:            ---------------------------------------------------------- */
+632:         IF v_division_id IN ('82') THEN
+633:             BEGIN
+634:                 PR_SCP_ANL_CELL_TRAY_SIMULATION(v_division_id, v_plan_name, p_plan_type);
+635:             EXCEPTION
+636:               WHEN OTHERS THEN
+637:                 v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+638:             END;
+639:         END IF;
+640: 
+641: 
+642:         /* ----------------------------------------------------------
+643:            20220208  PJ20216891  Waterfall 생성 사업부별 수행
+644:              오류 발생해도 Plan 작업은 정상 수행되어야 함
+645:            ---------------------------------------------------------- */
+646: 
+647:         -- PRODUCTION_PLAN Waterfall
+648:         BEGIN
+649:             IF p_plan_type IN ('FN') THEN
+650:               PR_SCP_ANL_PRODUCTION_PLAN_CUTOFF(v_division_id);
+651:             END IF; -- IF @p_plan_type IN ('FN')
+652:         EXCEPTION
+653:           WHEN OTHERS THEN
+654:             v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+655:         END;
+656: 
+657:         -- SHIPMENT_PLAN_FG Waterfall
+658:         BEGIN
+659:             IF p_plan_type IN ('FN') THEN
+660:               PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF(v_division_id);
+661:             END IF; -- IF @p_plan_type IN ('FN')
+662:         EXCEPTION
+663:           WHEN OTHERS THEN
+664:             v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+665:         END;
+666: 
+667:         -- SHIPMENT_PLAN_SEMI Waterfall
+668:         BEGIN
+669:             IF p_plan_type IN ('FN') THEN
+670:               PR_SCP_ANL_SHIPMENT_PLAN_SEMI_CUTOFF(v_division_id);
+671:             END IF; -- IF @p_plan_type IN ('FN')
+672:         EXCEPTION
+673:           WHEN OTHERS THEN
+674:             v_log_type := 'TXN'; -- 오류 발생해도 Plan 작업은 정상 수행되어야 함
+675:         END;
+676: 
+677: 
+678:         /* ----------------------------------------------------------
+679:            실행 Logic END --
+680:            ---------------------------------------------------------- */
+681: 
+682:         v_log_type := 'TXN';
+683:         n_log_count := NVL(SQL%ROWCOUNT, 0);
+684:         v_log_message := 'RUN ' || v_table_id;
+685:         v_description := 'Process Complete... ' || ' / ' || v_engine_plan_id ;
+686:         d_event_date := SYSDATE;
+687:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+688: 
+689:         IF DBMS_TRANSACTION.LOCAL_TRANSACTION_ID IS NOT NULL THEN
+690:           COMMIT;
+691:         END IF;
+692: 
+693:         <<RETURN_ERR_CODE>>
+694:         BEGIN
+695:           IF v_rows < 0 THEN
+696:               /* ROLLBACK */
+697:               /* ERROR LOG */
+698:               v_log_type := 'ERROR';
+699:               v_log_message := SUBSTR(SQLERRM, 1, 1000);
+700:               v_description := SUBSTR('ERROR_LINE : ' || ' / ' || v_engine_plan_id, 1, 500);
+701:               d_event_date := SYSDATE;
+702:               PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+703: 
+704:               /* Plan Detail 정보 Update */
+705:               UPDATE /* PR_SCP_ENG_CONTROL_OPTRUN */
+706:                      scm_mst_plan_detail
+707:                  SET plan_status        = '1' /* Ship & Prod Display를 위해 Status 는 1 처리 */
+708:                    , normal_complete_yn = 'N'
+709:                    , abnormal_reason    = 'Engine Error'
+710:                    , last_update_date   = SYSDATE
+711:                    --, CONFIRM_FLAG       = 'Y'
+712:                WHERE modeling_id = p_modeling_id
+713:                  AND division_id = v_division_id
+714:                  AND plan_id     = v_plan_id
+715:                  AND plan_seq    = n_plan_seq
+716:                  AND plan_type   = p_plan_type
+717:               ;
+718: 
+719:               /* ----------------------------------------------------------
+720:                  SMS 전송 : Plan ERROR (20)
+721:                  ---------------------------------------------------------- */
+722:               v_sms_desc := v_master_id || '::' || p_plan_type;
+723:               SCM_ADM_SMS_SEND_BATCH(20, v_sms_desc);
+724:               /* ---------------------------------------------------------- */
+725: 
+726:               COMMIT; /* 오류 상태 기록을 확정 */
+727: 
+728:               RETURN;
+729:           END IF; /* IF @rows < 0 */
+730: 
+731:         END; /* _RETURN_ERR_CODE: */
+732: 
+733:     EXCEPTION
+734:       WHEN OTHERS THEN
+735:         /* ROLLBACK */
+736:         /* ERROR LOG */
+737:         v_log_type := 'ERROR';
+738:         v_log_message := SUBSTR(SQLERRM, 1, 1000);
+739:         v_description := SUBSTR('ERROR_LINE : ' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / ' || v_engine_plan_id, 1, 500);
+740:         d_event_date := SYSDATE;
+741:         PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+742: 
+743:         /* Plan Detail 정보 Update */
+744:         UPDATE /* PR_SCP_ENG_CONTROL_OPTRUN */
+745:                scm_mst_plan_detail
+746:            SET plan_status        = '1' /* Error 종료 */
+747:              , normal_complete_yn = 'N'
+748:              , abnormal_reason    = 'Engine Error'
+749:              , last_update_date   = SYSDATE
+750:              , CONFIRM_FLAG       = 'Y'
+751:              , CONFIRM_USER       = 'scp_batch'
+752:              , CONFIRM_DATE       = SYSDATE
+753:          WHERE modeling_id = p_modeling_id
+754:            AND division_id = v_division_id
+755:            AND plan_id     = v_plan_id
+756:            AND plan_seq    = n_plan_seq
+757:            AND plan_type   = p_plan_type
+758:         ;
+759: 
+760:         /* ----------------------------------------------------------
+761:            SMS 전송 : Plan ERROR (20)
+762:            ---------------------------------------------------------- */
+763:         v_sms_desc := v_master_id || '::' || p_plan_type;
+764:         SCM_ADM_SMS_SEND_BATCH(20, v_sms_desc);
+765:         /* ---------------------------------------------------------- */
+766: 
+767:         COMMIT; /* 오류 상태 기록을 확정 */
+768: 
+769:         RETURN;
+770:     END;
+771: 
+772:     /* 종료 LOG */
+773:     v_log_type := 'END';
+774:     v_log_message := '########## END of procedure ##########';
+775:     v_description := v_engine_plan_id ;
+776:     d_event_date := SYSDATE;
+777:     PR_SCM_SYS_LOG_BATCH(v_program_name, v_log_type, n_log_count, v_log_message, v_description, d_event_date);
+778: 
+779:   END;

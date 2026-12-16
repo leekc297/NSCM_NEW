@@ -1,0 +1,30 @@
+{
+  "id": "20261216055610_SELF",
+  "at": "2026-12-16T05:56:10+09:00",
+  "ms": 1797368170395,
+  "source": "self",
+  "status": "pending",
+  "sig": "tobefacts crosscheck.py 대조에서도 시험 파일 빼기 rn",
+  "title": "TobeFacts crosscheck.py 대조에서도 시험 파일 빼기(R561)",
+  "evidence": "tools/TobeFacts/verify/crosscheck.py:76 if not re.search(r'\\.tsx?$', f) or f.endswith('.d.ts'): continue 에 시험 파일 조건 없음. fe.js 는 20261212130904_SELF 로 시험 파일을 뺐음",
+  "targets": [
+    "tools/TobeFacts/verify/crosscheck.py"
+  ],
+  "before_after": "76줄 조건에 '.test.', '.spec.', __tests__ 경로 제외를 더해 fe.js isTestFile 과 같게 함",
+  "verify": "python -c 'import ast;ast.parse(open(\"tools/TobeFacts/verify/crosscheck.py\",encoding=\"utf-8\").read())' 와 crosscheck.py 실행 뒤 시험 파일에서 온 불일치 0건. 반영 전 미측정",
+  "rollback": "tools/TobeFacts/verify/crosscheck.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261212130904_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797370119088,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-13T16:48:46+09:00",
   "ms": 1797148126178,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scm 팩 glossary.csv 에 칸 이름 약어 n종 등록",
   "title": "SCM 팩 glossary.csv 에 칸 이름 약어 34종 등록",
   "evidence": "domain_check.js --all 의 domain-scm unregistered 39(entities.csv 31칸, industry 8칸). 계약 tools/packs/domainpack_v1.json:70 attr_id = glossary.csv abbr 조합",
@@ -18,13 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:59:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:59:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0559"
+    },
+    {
+      "at": "2026-12-16T05:59:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:01:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:01:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:01:10 domain_check.js scm: unregistered 39 → 0, ok false → true. t_packs.js: PASS 31 FAIL 2(요청문 기록) → PASS 33 FAIL 0 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-59-10_20261213164846SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 0.6562334000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/domain/scm/glossary.csv"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209005116_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368344217,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797368350392,
+  "aiEndMs": 1797368488494,
+  "verifyJudge": {
+    "at": "2026-12-16T06:01:31+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0559",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368491391,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/domain/_lib/domain_check.js tools/packs/domain/scm: 반영 전 unregistered 39, ok false, RESULT pass 0 fail 1 → 반영 뒤 unregistered 0, ok true, errors [], RESULT pass 1 fail 0. 경고 1건(scm 업무 분야 키 business_needs.json 없음)은 반영 전부터 있음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_packs.js tools/VibeManager: 반영 뒤 '결과 PASS 33 FAIL 0'. 반영 전 값은 편집 전에 따로 재지 못해 요청문의 반영 전 기록(PASS 31 FAIL 2, domain-scm selftest 약어 미등록)을 씀"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/scm/glossary.csv"
+    ],
+    "verify_result": "2026-12-16 06:01:10 domain_check.js scm: unregistered 39 → 0, ok false → true. t_packs.js: PASS 31 FAIL 2(요청문 기록) → PASS 33 FAIL 0",
+    "obsolete": null,
+    "note": "약어 34행 추가(GRP, UNIT, USE, REGION, MIN, LOT, SIZE, VALID, FROM, TO, PARENT, CHILD, PER, LOSS, WORK, START, WEEKS, BASE, CONFIRM, PRIORITY, ID, NET, REQ, HOUR, END, METHOD, MATERIAL, GRADE, WEIGHT, SHELF, EXPIRE, QC, EOL, ALT). MES 팩에 있는 18종(UNIT, USE, LOT, VALID, FROM, TO, PARENT, CHILD, PER, LOSS, START, ID, END, METHOD 등)은 MES 라벨을 씀. row_status 는 전부 초안. 남은 경고 'scm 업무 분야 키가 business_needs.json 에 없음'은 이번 대상 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261213164846_SELF",
+  "earlyClosed": "2026-12-16T06:01:31+09:00"
 }

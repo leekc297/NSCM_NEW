@@ -225,8 +225,11 @@ function selftest() {
   const rL = proposeGen(inL); const rS = proposeGen({ needs: nS, scale: 'S', tenancy: 'single' });
   ok([rL, rS].every(r => r.plans.length === 3 && r.plans.every(p => GEN_GRIDS.includes(p.items.grid)) && r.plans.filter(p => p.recommended).length === 1 && r.plans[0].recommended),
     `S7 제안 안 3개 그리드 = 화면 생성 틀 있는 것만(S ${rS.plans.map(p => p.items.grid).join(', ')} · L ${rL.plans.map(p => p.items.grid).join(', ')})`);
-  const rF = proposeGen(Object.assign({}, inL, { fixed: { grid: 'tanstack-table-v8' } }));
-  ok(rF.plans.length === 0 && /tanstack-table-v8/.test(rF.short || ''), 'S7 틀 없는 그리드를 고정한 입력 = 안 0개, 사유에 그리드 이름');
+  // 2026-12-16 VMO 20261213182415_SELF: tanstack-table-v8 틀 추가로 틀 없는 그리드 표본 = ag-grid-community
+  const rF = proposeGen(Object.assign({}, inL, { fixed: { grid: 'ag-grid-community' } }));
+  ok(rF.plans.length === 0 && /ag-grid-community/.test(rF.short || ''), 'S7 틀 없는 그리드를 고정한 입력 = 안 0개, 사유에 그리드 이름');
+  const rP = proposeGen({ needs: [{ id: 'grid.virtual', label: '대량 행 그리드', required: false }], scale: 'S', tenancy: 'single', org: { paidOk: false } });
+  ok(rP.plans.length >= 1 && rP.plans.every(p => GEN_GRIDS.includes(p.items.grid) && !p.paid), `S9 유료 불가(org.paidOk=false) 입력 = 무료 틀 그리드 안 1개 이상(${rP.plans.map(p => p.items.grid).join(', ')})`);
   const genSrc = fs.readFileSync(path.join(__dirname, '..', 'gen.js'), 'utf8').match(/const GEN_GRIDS = (\[[^\]]*\])|GEN_GRIDS = .*GRIDS/);
   ok(!!genSrc && (!genSrc[1] || JSON.stringify(JSON.parse(genSrc[1].replace(/'/g, '"'))) === JSON.stringify(GEN_GRIDS)), 'S8 templates.js GRIDS = gen.js GEN_GRIDS');
   console.log(fail ? `SOME FAIL  PASS ${pass}  FAIL ${fail}` : `ALL PASS ${pass}`);

@@ -3,7 +3,7 @@
   "at": "2026-12-14T16:34:29+09:00",
   "ms": 1797233669005,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn flow_test.py 가 gen.js 실패 원인을 확인하지 않고 gen.js n 경로 키 없음으로 기록함",
   "title": "P11 flow_test.py 가 gen.js 실패 원인을 확인하지 않고 gen.js:234 경로 키 없음으로 기록함",
   "evidence": "Doc/vm_multi_project/p11/flow_test.py run_gen 의 'if cfg:' 블록. 2026-12-14 16:31:50 실행에서 gen.js 출력은 '요구 원장(기대값 원천) 없음'인데 gaps 3건 cause 는 'path.join(undefined) TypeError ERR_INVALID_ARG_TYPE'",
@@ -18,13 +18,101 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:39:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:40:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:39:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1039"
+    },
+    {
+      "at": "2026-12-16T10:40:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T10:41:40+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: Doc/vm_multi_project/p11/flow_test.py:267-268 에 'cfg, miss = gen_config() if 'ERR_INVALID_ARG_TYPE' in first['_out'] else (None, [])' 가 이미 있고, :276-281 이 그 밖의 실패를 첫 실행 출력 마지막 줄로 남김. 백업 self0859, self0). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-16T10:41:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T10:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 3(2026-12-14 16:31:50, 안 기재값) → 기존 flow_test.json(2026-12-16 09:00:11) gaps 0 → 이번 실행(2026-12-16 10:41:12) gen.js:234 행 0, gaps 0. 출력 끝줄 'naCountedAsUnverified 0 · 대상 아님 3 · E2E 미검증 286 · 산출 없는 단계 0 · 실패 단계 0 · 보강 0 · NSCM 쓰기 0 · 6.4초'. python -m py_compile flow_test.py → compile_ok · 변경 12개 파일 · 대상 목록 밖 변경 7개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/verify/_vq/runs.jsonl, Doc/vm_multi_project/p11/flow_test.json, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T10-40-20_20261214163429SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.6585474,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "Doc/PERF_점검/UI/SCP0009/UI_속도점검_SCP0009_20261216_1039_검증.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208231857_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797234876349,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797385185273,
+  "autoFp": "4f3e674739",
+  "applyStartMs": 1797385220131,
+  "aiEndMs": 1797385294671,
+  "verifyJudge": {
+    "at": "2026-12-16T10:41:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1039",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797385300152,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/flow_test.py 실행(2026-12-16 10:41:05~10:41:12, 6.4초). flow_test.json gaps 0건, tool 'tools/Harness/gen.js:234' 행 0건. TST0001~TST0003 개발 첫 실행 정상(20), 보강 0. 반영 전 3건(2026-12-14 16:31:50, 안에 적힌 값). 이 세션 편집 전 flow_test.json(09:00:11) gaps 0 → 반영 뒤 0"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전 3(2026-12-14 16:31:50, 안 기재값) → 기존 flow_test.json(2026-12-16 09:00:11) gaps 0 → 이번 실행(2026-12-16 10:41:12) gen.js:234 행 0, gaps 0. 출력 끝줄 'naCountedAsUnverified 0 · 대상 아님 3 · E2E 미검증 286 · 산출 없는 단계 0 · 실패 단계 0 · 보강 0 · NSCM 쓰기 0 · 6.4초'. python -m py_compile flow_test.py → compile_ok",
+    "obsolete": null,
+    "note": "Doc/vm_multi_project/p11/flow_test.py:267-268 에 'cfg, miss = gen_config() if 'ERR_INVALID_ARG_TYPE' in first['_out'] else (None, [])' 가 이미 있고, :276-281 이 그 밖의 실패를 첫 실행 출력 마지막 줄로 남김. 백업 self0859, self0914, self0943 은 :254 'cfg, miss = gen_config()'(조건 없음), self1039 는 :268 조건 있음. 09:43~10:39 사이 이 안의 앞선 반영 시도에서 들어간 것으로 보고 파일을 고치지 않음. run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트 몫)."
+  },
+  "snap": "prop_20261214163429_SELF",
+  "earlyClosed": "2026-12-16T10:41:40+09:00"
 }

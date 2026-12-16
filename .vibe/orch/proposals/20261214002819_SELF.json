@@ -150,6 +150,11 @@
         "Doc/_doc_style/t_repair_blocked.js.style.csv",
         "tools/VibeManager/test/t_repair_blocked.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "newFiles": [
@@ -285,9 +290,7 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -379,5 +382,7 @@
     "note": "중간 실행에서 t_no_human_stop.js 1건, t_orch_batch_park.js 1건이 실패해 고침. 앞은 결정 목록 문자열을 고정해 본 시험이라 기대값에 blocked 를 더했고, 뒤는 소스 글자를 보는 시험이라 autoApplyNext 조건 순서를 원래 글자대로 되돌림. 20261212214759_INC 는 20261214214914_SELF 로 대체돼 대기 중이라 원인 안을 앞에 넣는 처리를 이 안에서 구현함(raiseBlockers). 원인 안의 재취합 보류 풀기와 보류된 원인 안의 BATCH JOB 남은 항목 기록은 막힌 안이 계속 기다리는 것을 막으려고 더함. 원인 안 20261212192641_INC 는 이미 applied 라 시험에서 그 모양만 씀. 실제 Claude 진단이 blocked 를 고르는지는 미확인. 이미 올라온 고친 안 18건은 바꾸지 않음",
     "followups": []
   },
-  "snap": "prop_20261214002819_SELF"
+  "snap": "prop_20261214002819_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

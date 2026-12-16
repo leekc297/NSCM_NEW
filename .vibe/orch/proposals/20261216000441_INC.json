@@ -1,0 +1,51 @@
+{
+  "id": "20261216000441_INC",
+  "at": "2026-12-16T00:04:41+09:00",
+  "ms": 1797347081909,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기는 반영 중 항목이 n건 이상일 때만 판정하고 n건 정체는 un 에 맡김",
+  "title": "U45 감지기는 반영 중 항목이 1건 이상일 때만 판정하고, 0건 정체는 U43 에 맡김",
+  "evidence": "orch-usercheck.js:1606 주석 '1건도 시작 안 된 단일 정체는 U43 이 봄', orch-usercheck.js:1630 run.length 0 이어도 판정, orch-usercheck.js:1498 U43 은 반영 중 없음에서 판정. events.jsonl 23:50:07 사건 20261215_235007_R12_ALL(U43), 20261215_235007_R12_ALL_2(U45) 동시 발생, Claude 조치 2번(23:57:15~00:02:57 343초, 00:03:09~). 정체 원인 자체는 20261216000303_INC 의 대상(dupOf 대상)이라 이 안에서 다루지 않음",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "전: batchParallelUnderrun 이 run.length 0, can 2 이상이면 2분 뒤 fail. 후: 1630줄 조건에 run.length === 0 을 더해 delete x.state.u45 후 return. 반영 중 1건 이상이면서 같이 할 수 있는 수보다 적을 때만 판정함",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 2개 추가: (1) run 0, pending 2건 시작 가능 → U45 0건 (2) run 1, 시작 가능 1건 더 → U45 1건. 지금 값 = 23:50 사건에서 U43, U45 2건 발생. 반영 뒤 기대값 = 같은 상태에서 U43 1건만 발생. 반영 전 미측정",
+  "rollback": "orch-usercheck.js 1630줄의 run.length === 0 조건 제거",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "U43, U45 가 같은 정체를 함께 올린 사례 1건(2026-12-15 23:50 B20261212_192227). 재발 2건 이상 조건 없음",
+  "incident": "20261215_235007_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "batchParallelUnderrun"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "sig": "S13|U45|B"
+        }
+      }
+    ],
+    "broad": [
+      "rule:R12",
+      "event:incident"
+    ]
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "waitNote": ""
+}

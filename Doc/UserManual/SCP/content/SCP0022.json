@@ -1,0 +1,105 @@
+{
+ "id": "SCP0022",
+ "uiName": "Formation",
+ "menuPath": "SCP> Supply Master> Formation",
+ "captures": [
+  "captures/SCP0022.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0022/",
+  "Doc/asisfacts/screens/SCP0022/"
+ ],
+ "buttons": [
+  "except:DELETE",
+  "except:INSERT",
+  "except:SAVE",
+  "except:SEARCH",
+  "exceptLt:DELETE",
+  "exceptLt:INSERT",
+  "exceptLt:SAVE",
+  "exceptLt:SEARCH",
+  "formation:DELETE",
+  "formation:INSERT",
+  "formation:SAVE",
+  "formation:SEARCH"
+ ],
+ "definition": "Material, Plant Site 별 Formation L/T 와 수율을 관리하고 기간별 예외 수율, 예외 L/T 를 등록하는 화면",
+ "pages": [
+  {
+   "title": "Formation",
+   "keyPoint": "같은 Material, Plant Site 에서 예외 기간이 겹치면 \"중첩된 기간이 있습니다.\" 메시지가 뜨고 저장되지 않음. 아래 탭에 저장 안 한 행이 있으면 다른 탭으로 바뀌지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.193
+    },
+    {
+     "no": 3,
+     "x": 0.142,
+     "y": 0.222
+    },
+    {
+     "no": 4,
+     "x": 0.142,
+     "y": 0.78
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회되지 않음",
+      "Plant Site: Div 에 맞는 값만 콤보에 나옴. 복수 선택 가능",
+      "Material: 직접 입력하거나 돋보기 버튼으로 Material 찾기 팝업을 열어 선택",
+      "Div 를 바꾸면 그리드가 비워짐. 수정 중인 행이 있으면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인창이 나타남"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9): 아래 Formation Except, Formation Except LT 탭에서만 동작함. Formation 그리드는 행 추가, 삭제 없음",
+      "Insert 할 때 Formation 그리드에서 행을 선택하지 않았으면 \"선택된 행이 없습니다.\" 메시지 표시",
+      "Save(F7): 커서가 있는 그리드만 저장함. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Formation 그리드",
+     "lines": [
+      "필수 입력: Formation L/T (Days), Formation Yield(%), Characteristic Yield(%)(제목 앞 빨간 점)",
+      "입력 가능: Formation Add L/T (Days), User Modify Yield(%). Div, Plant Site, Material, Nick Name, Model PIC 는 입력 불가",
+      "Formation L/T (Days): 0 보다 큰 정수. 벗어나면 \"0보다 큰 정수를 입력하십시오.\" 메시지가 뜨고 1 로 바뀜",
+      "Formation Add L/T (Days): 정수만 입력됨. 음수 입력 가능",
+      "Formation Yield(%), Characteristic Yield(%): 1~100. 벗어나면 \"{0}~{1} 사이의 수를 입력하세요.\" 메시지가 뜨고 1 로 바뀜",
+      "Formation Total Yield(%): Formation Yield 와 Characteristic Yield 를 곱해 채워지며 입력 불가. 한쪽만 있으면 그 값이 들어감"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Formation Except, Formation Except LT 탭",
+     "lines": [
+      "Insert 하면 위에서 고른 Formation 행의 Div, Plant Site, Material, Nick Name 이 채워짐. Formation Except 는 수율, Formation Except LT 는 L/T 값도 복사됨",
+      "Formation Except 필수 입력: Start Date, End Date, Formation Yield(%), Characteristic Yield(%)",
+      "Formation Except LT 필수 입력: Start Date, End Date, Formation L/T (Days). Formation Add L/T (Days) 는 0 이상만 입력됨",
+      "Start Date, End Date: YYYYMMDD. 형식이 틀리면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\", 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지 표시",
+      "저장 안 한 행이 있는 상태로 탭을 바꾸면 \"{0}를 수정 중이어서 시트를 변경 할 수 없습니다.\" 메시지 표시"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Material, Plant Site 단위 Formation L/T(Days), Formation Yield(%), Characteristic Yield(%) 를 고치고 기간 예외값을 등록하는 SCP 기준정보 화면임",
+  "위쪽 조회 조건, 버튼 줄, Formation 그리드, 아래 Formation Except, Formation Except LT 탭으로 구성됨. Material 찾기 팝업이 있음",
+  "Div 선택 → Search → Formation 그리드 값 수정 → Save. 예외는 Formation 행 선택 → 아래 탭 Insert → 기간, 값 입력 → Save 순서로 작업함"
+ ]
+}

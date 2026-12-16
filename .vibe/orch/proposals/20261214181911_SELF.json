@@ -27,13 +27,292 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:33:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:33:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9820, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:31:23), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self0833"
+    },
+    {
+      "at": "2026-12-16T08:33:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:36:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:36:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 08:36:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216083640_SELF"
+    },
+    {
+      "at": "2026-12-16T08:36:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 08:4x python q_apply.py measure. 반영 전 {confirmed_base 29, questions 26, spec_draft_index 6, line_map 14, spec_text 6, spec.md 0, tpl rows 6, placeholders 10, pack_members 18, QUESTIONS.md 26} 합 141건 → 반영 뒤 각 0건, 합 0건(없어짐 표시 23건 제외). spec_text.json, tpl_draft/rows/quick.json 'json ok'. git · 변경 13개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T08-33-20_20261214181911SELF_claude_orch.log",
+      "sec": 194,
+      "costUsd": 1.297837,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p3/QUESTIONS.md",
+        "Doc/vm_multi_project/p3/confirmed_base.csv",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+        "Doc/vm_multi_project/p3/spec_draft_index.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "tools/VibeManager/orch-selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:41:21+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 10개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T08:41:21+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 20.7s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 20.5초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 10개) · 설치 폴더 다시 복사 0개 · 2건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T08:56:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:56:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0856"
+    },
+    {
+      "at": "2026-12-16T08:56:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T08:56:57+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-15T23:41:21.647Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 10개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 08:57:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:57:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T08:57:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 08:4x python q_apply.py measure. 반영 전 {confirmed_base 29, questions 26, spec_draft_index 6, line_map 14, spec_text 6, spec.md 0, tpl rows 6, placeholders 10, pack_members 18, QUESTIONS.md 26} 합 141건 → 반영 뒤 각 0건, 합 0건(없어짐 표시 23건 제외). spec_text.json, tpl_draft/rows/quick.json 'json ok'. git · 변경 10개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-33-20_20261214181911SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p3/QUESTIONS.md",
+        "Doc/vm_multi_project/p3/confirmed_base.csv",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+        "Doc/vm_multi_project/p3/spec_draft_index.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 10개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 10개) · 설치 폴더 다시 복사 0개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:10:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:13:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0910"
+    },
+    {
+      "at": "2026-12-16T09:13:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:13:35+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:00.455Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 10개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 09:13:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:13:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:13:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 08:4x python q_apply.py measure. 반영 전 {confirmed_base 29, questions 26, spec_draft_index 6, line_map 14, spec_text 6, spec.md 0, tpl rows 6, placeholders 10, pack_members 18, QUESTIONS.md 26} 합 141건 → 반영 뒤 각 0건, 합 0건(없어짐 표시 23건 제외). spec_text.json, tpl_draft/rows/quick.json 'json ok'. git · 변경 16개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-33-20_20261214181911SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p3/QUESTIONS.md",
+        "Doc/vm_multi_project/p3/confirmed_base.csv",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "Doc/vm_multi_project/p3/questions.csv",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+        "Doc/vm_multi_project/p3/spec_draft_index.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 10개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 10개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16 09:28:08",
+      "by": "VMO",
+      "what": "반영 시도 시간 합 32분 46초 이 기준 30분을 넘어 시간 초과 보류(시도가 끝난 뒤 확인). BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203224105_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797241158463,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "시간 초과 보류(반영 시도 32분 46초, 따로 보완)",
+  "autoTried": false,
+  "auto": true,
+  "gated": true,
+  "autoTries": 0,
+  "autoMs": 1797379830342,
+  "autoFp": "62b8c2393a",
+  "applyStartMs": 1797380015655,
+  "aiEndMs": 1797380015742,
+  "verifyJudge": {
+    "at": "2026-12-16T09:13:57+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9861, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 76.3초(다시 실패 1)",
+    "newBad": [
+      "S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL"
+    ]
+  },
+  "selfTag": "20261216_self0910",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/q_apply.py measure: 10개 파일의 quick.json 행 번호와 제목을 asset_class.csv 와 대조함. 제목 열이 없는 파일은 이렇게 대조함: line_map, spec_text.json 은 spec_draft_index 순번, spec.md 는 색인 순서, placeholders 는 tpl rows 제목, pack_members 는 근거 문장. 반영 전 141건, 반영 뒤 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 bad total 0, gone total 23(없어짐:Qnnn 표시 행, 판정 제외). 기대값 0건과 맞음. 반영 전 값은 개선안에 미측정으로 적혀 있었고 이번에 141건으로 잼(개선안의 100행은 CSV 6개 기준, 이번 측정은 QUESTIONS.md, tpl rows, spec_text.json, spec.md 포함)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/confirmed_base.csv",
+      "Doc/vm_multi_project/p3/placeholders.csv",
+      "Doc/vm_multi_project/p3/questions.csv",
+      "Doc/vm_multi_project/p3/QUESTIONS.md",
+      "Doc/vm_multi_project/p3/spec_draft_index.csv",
+      "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+      "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+      "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+      "Doc/vm_multi_project/p5/pack_members.csv"
+    ],
+    "verify_result": "2026-12-16 08:4x python q_apply.py measure. 반영 전 {confirmed_base 29, questions 26, spec_draft_index 6, line_map 14, spec_text 6, spec.md 0, tpl rows 6, placeholders 10, pack_members 18, QUESTIONS.md 26} 합 141건 → 반영 뒤 각 0건, 합 0건(없어짐 표시 23건 제외). spec_text.json, tpl_draft/rows/quick.json 'json ok'. git diff: spec_draft_index 96~101행 Q037→Q038, Q051→Q046, Q055→Q048, Q057→없어짐:Q057, Q074→Q091, Q075→Q087",
+    "obsolete": null,
+    "note": "옛→새 번호는 제목으로 짝지음. 제목이 바뀐 5개(Q041→Q044, Q043→Q043, Q044→Q042, Q097→Q069, Q099→Q068)는 asset_class.csv 근거 열의 VM 명령, 근거 문장이 같아 같은 항목으로 봄. 없어진 13개(Q042, Q045~Q050, Q057, Q092~Q095, Q098)는 번호를 '없어짐:Qnnn' 으로 표시해, vm-wizard-model.js:291 의 '파일#항목' 키가 새 번호 항목과 겹치지 않게 함. questions.csv, QUESTIONS.md 의 질문 번호(Q035 등)는 항목 번호가 아니라 바꾸지 않음. 이름을 바꾼 항목은 제목 열도 지금 제목으로 바꿈(예: tpl rows ⬆️ Source Backup → ⬆️ VM Source Backup).",
+    "followups": [
+      {
+        "title": "P3, P5 문서의 quick.json 원문 줄 번호와 items 색인 키를 지금 quick.json 기준으로 갱신",
+        "evidence": "confirmed_base.csv, questions.csv, pack_members.csv 근거 열의 'quick.json N줄'과 line_map.csv 원문 줄, 행 키 groups[0].items[N] 이 옛 quick.json 기준임. 예: pack_members Q038 근거 줄과 asset_class.csv 근거 'quick.json N줄' 숫자가 다름. tpl rows Q038 key groups[0].items[36]",
+        "targets": [
+          "Doc/vm_multi_project/p3/confirmed_base.csv",
+          "Doc/vm_multi_project/p3/questions.csv",
+          "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+          "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+          "Doc/vm_multi_project/p5/pack_members.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "옛 줄 번호, items 색인 → asset_class.csv 근거 열의 지금 줄 번호와 quick.json 지금 색인",
+        "verify": "quick.json 행의 'quick.json N줄' 숫자를 asset_class.csv 같은 항목 근거 숫자와 대조해 어긋난 행 수를 셈. 반영 전 미측정, 기대값 0건",
+        "rollback": "대상 파일 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261214181911_SELF",
+  "earlyClosed": "2026-12-16T09:13:57+09:00",
+  "noWave": true,
+  "park": {
+    "group": "slow",
+    "at": "2026-12-16 09:28:08",
+    "by": "VMO(시간 초과 보류)",
+    "from": "시도가 끝난 뒤 확인",
+    "sec": 1966
+  },
+  "autoWaitMs": 1802564888595
 }

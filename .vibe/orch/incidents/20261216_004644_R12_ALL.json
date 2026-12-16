@@ -1,0 +1,102 @@
+{
+  "id": "20261216_004644_R12_ALL",
+  "at": "2026-12-16T00:46:44+09:00",
+  "ms": 1797349604665,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_orch_bjrun.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_orch_bjrun.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 102 · FAIL 1 · FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {\"n\":3,\"deferred\":true} / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_orch_bjrun.js",
+    "file": "t_orch_bjrun.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:46:54+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T00:48:09+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 개선안 20261216000303_INC(작업 443a2ee0, CHANGELOG.md:4)가 orch-selfcheck.js:1943, 1965 finally 에 lastAutoApplyEndMs = Date.now(); 를 applyIds = []; 와 flushEnd(); 사이에 넣음. t_orch_bjrun.js:96 은 'applying = false; applyIds = []; flushEnd();' 연속 문자열 2회를 요구해 0회로 FAIL. flushEnd 는 여전히 applying 을 비운 뒤 finally 에서 불 · 같이 도는 반영이 바꾼 파일 1개: tools/VibeManager/test/t_backup_push.js · 개선안 등록 20261216004809_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T00-46-59_inc20261216004644R12ALL_claude_orch.log",
+      "sec": 62,
+      "turns": 16,
+      "costUsd": 0.7057282,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T01:02:04+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 20261216000303_INC(작업 443a2ee0, CHANGELOG.md:4)가 orch-selfcheck.js:1943, 1965 finally 에 lastAutoApplyEndMs = Date.now(); 를 applyIds = []; 와 flushEnd(); 사이에 넣음. t_orch_bjrun.js:96 은 'applying = false; applyIds = []; flushEnd();' 연속 문자열 2회를 요구해 0회로 FAIL. flushEnd 는 여전히 applying 을 비운 뒤 finally 에서 불려 동작 결함 없음. 시험 패턴이 좁은 검사기 결함임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_orch_bjrun.js 재실행(출력 .vibe/orch/selfcheck/bjrun_out.txt)",
+        "result": "104줄, FAIL 1건(56줄 20261202053230_SELF 반영 끝 알림 {\"n\":3,\"deferred\":true}), SOME FAIL"
+      },
+      {
+        "grade": "A",
+        "what": "node -e 로 orch-selfcheck.js 의 fin 구간 패턴 횟수 셈",
+        "result": "fin.push 2, 종전 패턴 0, finally 안 applyIds=[] 뒤 flushEnd 패턴 2"
+      },
+      {
+        "grade": "A",
+        "what": "Grep lastAutoApplyEndMs, git diff --stat",
+        "result": "orch-selfcheck.js:1751, 1772, 1943, 1965. 작업 443a2ee0 미커밋 변경(+76 -15)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-16 00:5x node tools/VibeManager/test/t_orch_bjrun.js: PASS 102, FAIL 1(사건과 같음). 개선안은 반영 전이라 수정 뒤 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "t_orch_bjrun.js 20261202053230_SELF 시험이 finally 안에 다른 문장이 끼면 실패하는 결함 보완",
+      "evidence": "사건 20261216004644_R12_ALL, t_orch_bjrun.js:96, orch-selfcheck.js:1943, 1965, CHANGELOG.md:4(20261216000303_INC 가 lastAutoApplyEndMs 기록 추가)",
+      "targets": [
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "96줄 조건 (a.match(/applying = false; applyIds = \\[\\]; flushEnd\\(\\);/g) || []).length === 2 → (a.match(/finally \\{ applying = false; applyIds = \\[\\];[^\\n{}]*flushEnd\\(\\); \\}/g) || []).length === 2. 'applying 을 비운 뒤 finally 끝에서 flushEnd' 의미는 유지하고, 사이의 기록 문장은 허용함",
+      "verify": "node tools/VibeManager/test/t_orch_bjrun.js. 지금 PASS 102, FAIL 1. 기대 PASS 103, FAIL 0. 같은 정규식으로 현재 원문을 세면 2회(00:5x node -e 실측)",
+      "rollback": "t_orch_bjrun.js:96 의 정규식을 종전 문자열로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건, 이 시험 패턴이 깨진 것은 1건이고 다른 안의 정상 변경으로 생긴 시험 오판 1건이라 L3 조건(재발 2건 이상) 해당 없음",
+      "recurSig": {
+        "rules": [
+          "R12|S2|t_orch_bjrun.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/test/t_orch_bjrun.js:20261202053230_SELF"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261216004809_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216004809_INC",
+    "at": "2026-12-16T00:48:09+09:00"
+  },
+  "progressAt": "2026-12-16T00:48:09+09:00"
+}

@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+3.VALIDATION취합,E16,수식어,개 조건을 모두 만족할 때,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"행 추가 시 DIVISION_ID 셀 Combo 설정은 4개 조건을 모두 만족할 때만 적용됨: fps.Name == ""spdMain"", siMain != null, siMain.IsLock(siMain.SheetName) == false, siMain.SheetName == ""Shipment Semi Dept Day"", 사실, 근거: grid_code.csv InsertButton conditions",문장

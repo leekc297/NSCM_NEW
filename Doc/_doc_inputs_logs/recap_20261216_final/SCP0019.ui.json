@@ -1,0 +1,152 @@
+{
+ "title": "Work Calendar(OSP)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 699,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Operation",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Line",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1393,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12.15 ~ 2027.12.12",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Bulk Update",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1건",
+   "headers": [
+    "Div",
+    "Plant Site",
+    "Building",
+    "Operation",
+    "Line Code",
+    "Line",
+    "Working Time Default",
+    "Last Input Date",
+    "Measure",
+    "OSP_YN",
+    "2026-12",
+    "W51",
+    "W52",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "visibleRows": 1,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0019",
+ "menu": "Work Calendar(OSP)",
+ "url": "/view/SCP0019",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:44:12.610Z"
+}

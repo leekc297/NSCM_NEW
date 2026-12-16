@@ -18,7 +18,7 @@
 "admin/notice-setup","features/admin/src/pages/notice-setup/notice-setup.constants.ts","21","object","COMBO_ID.SUB_MODULE","NoticeSubModule"
 "admin/notice-setup","features/admin/src/pages/notice-setup/notice-setup.types.ts","3","type","#NoticeSetupRow","@ResponseData<MENU_ID, SHEETS.MAIN, RESPONSE_SET.OUTPUT>"
 "admin/notice-setup","features/admin/src/pages/notice-setup/notice-setup.types.ts","29","type","#NoticeDialogMode","create|edit"
-"admin/notice-setup","features/admin/src/pages/notice-setup/notice-setup.util.ts","89","const","unitIndex","0"
+"admin/notice-setup","features/admin/src/pages/notice-setup/notice-setup.util.ts","92","const","unitIndex","0"
 "admin/notice-setup","features/admin/src/pages/notice-setup/useNoticeSetupStore.ts","50","object","initialSearchParams.module","ALL"
 "admin/notice-setup","features/admin/src/pages/notice-setup/useNoticeSetupStore.ts","51","object","initialSearchParams.subModule","ALL"
 "admin/notice-setup","features/admin/src/pages/notice-setup/useNoticeSetupStore.ts","52","object","initialSearchParams.activeYn","ALL"

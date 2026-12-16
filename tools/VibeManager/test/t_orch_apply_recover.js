@@ -46,6 +46,29 @@ const mkProp = (id, rel, before) => {
   const rel4 = 'tools/VibeManager/d.js'; const pr4 = mkProp('P4', rel4, 'd = 1;\n'); pr4.applyBy = { by: '사용자(VMA)', ms: 123 }; fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', 'P4.json'), JSON.stringify(pr4)); fs.writeFileSync(path.join(root, rel4), 'd = 2;\n');
   const r4 = im.recoverInterrupted('P4'); const p4 = im.get('P4');
   chk('④ 사람 승인 반영 끊김 = approvedWait 되살림(by, 승인 시각 유지)', p4.status === 'pending' && p4.approvedWait && p4.approvedWait.by === '사용자(VMA)' && p4.approvedWait.ms === 123 && /사람 승인 유지/.test(r4.note), JSON.stringify(p4.approvedWait));
+  // ⑤ 개선안 20261213001630_INC: 주인이 끝난 뒤에도 남아 있던 반영 Claude 를 먼저 끝내고 복원(실례 2026-12-12 childPid 6604 가 복원 뒤 22:27:05 파일을 다시 씀)
+  if (process.platform === 'win32') {
+    const { spawn, spawnSync } = require('child_process'); const st = require(path.join(dir, 'orch-state'));
+    const fake = W('fake_claude.js', "const fs=require('fs');const f=process.argv[2];setTimeout(()=>{setInterval(()=>{try{fs.writeFileSync(f,'AI LATE '+Date.now())}catch{}},200)},1000);setTimeout(()=>process.exit(0),20000);\n");
+    const evf = path.join(vibeDir, 'orch', 'events.jsonl'); const ev = (wave, pid, childPid, ms) => fs.appendFileSync(evf, JSON.stringify({ at: '', ms, type: 'apply.start', src: 'vm', pid, label: '개선안 반영 시험', wave, childPid }) + '\n');
+    const sleep = ms => new Promise(r => setTimeout(r, ms)); const deadOwner = spawnSync(process.execPath, ['-e', '0']).pid;
+    const run = (id, rel) => { mkProp(id, rel, 'v = 0;\n'); const c = spawn(process.execPath, [fake, path.join(root, rel)], { stdio: 'ignore', windowsHide: true }); c.on('error', () => { }); return c; };
+    // ⑤-1 주인이 끝남 + 시작 시각 맞음 = 종료 → 복원. 3초 뒤에도 반영 전 내용
+    const c5 = run('P5', 'tools/VibeManager/e.js'); ev('P5', deadOwner, c5.pid, Date.now()); await sleep(1300);
+    const r5 = im.recoverInterrupted('P5'); await sleep(3000);
+    chk('⑤-1 주인이 끝난 남은 반영 Claude = 종료, 3초 뒤 파일 = 반영 전', r5.kill && r5.kill.state === 'killed' && !st.pidAlive(c5.pid) && R('tools/VibeManager/e.js') === 'v = 0;\n' && /남아 있던 반영 Claude PID \d+ 종료/.test(r5.note), JSON.stringify([r5.kill, R('tools/VibeManager/e.js').slice(0, 30)]));
+    // ⑤-2 주인이 살아 있음(다른 창) = 종료하지 않음
+    const owner = spawn(process.execPath, ['-e', 'setTimeout(()=>{},20000)'], { stdio: 'ignore', windowsHide: true });
+    const c6 = run('P6', 'tools/VibeManager/f.js'); ev('P6', owner.pid, c6.pid, Date.now());
+    const r6 = im.recoverInterrupted('P6');
+    chk('⑤-2 주인이 살아 있으면 종료하지 않음', r6.kill && r6.kill.state === 'ownerLive' && st.pidAlive(c6.pid), JSON.stringify(r6.kill));
+    // ⑤-3 시작 시각이 apply.start 와 5초 넘게 다름(PID 재사용) = 종료하지 않음
+    const c7 = run('P7', 'tools/VibeManager/g.js'); ev('P7', deadOwner, c7.pid, Date.now() - 30000);
+    const r7 = im.recoverInterrupted('P7');
+    chk('⑤-3 시작 시각이 다른 PID 는 종료하지 않음', r7.kill && r7.kill.state === 'otherStart' && st.pidAlive(c7.pid), JSON.stringify(r7.kill));
+    for (const c of [owner, c6, c7]) { try { c.kill(); } catch { } }
+    await sleep(300);
+  }
   const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8');
   chk('④ 반영 시작 = 사람 승인을 applyBy 로 보관', src.includes('if (waited) pr.applyBy = { by: waited.by, ms: waited.ms }; else if (by && !isAutoBy(by)) pr.applyBy = { by, ms: Date.now() }; else delete pr.applyBy;'));
   try { sc.dispose(); } catch { } try { agent.dispose(); } catch { } try { watch.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

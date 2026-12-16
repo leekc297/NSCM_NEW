@@ -1,0 +1,6 @@
+﻿"page_key","menu_id","file","line","screen_ids","sp_names","cs_lines","tables","comment"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/Footnote.tsx","36","SDM2010","","","","⭐ 툴팁이 아니라 영역 아래 그대로 붙이는 가이드 문단 (예: SDM2010 빌드 차수 가이드)"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/footnotes.ts","13","SDM2010","","","","SDM2010 생산요청 — [2. 샘플 수요 등록] 그리드 헤더"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/footnotes.ts","25","SDM2010","","","","SDM2010 생산요청 — [1. 샘플 빌드 등록] 아래 빌드 차수 가이드 (다국어 1개 — 줄바꿈·들여쓰기 공백 그대로 표시)"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/footnotes.ts","38","SDM2020","","","","SDM2020 계획수율 — [2. 수율/Loss 계획 점검] 그리드 헤더 (원천 = sdm2020/261023_수율 양식_업로드양식 변경.xlsx '버전 ⓘ')"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/footnotes.ts","45","SDM2030","","","","SDM2030 생산량 점검 — [4. 샘플별 생산 수량 점검] 그리드 '생산 배치수' 행 (PKG 가 UOM='Batch' 로 내려주는 행)"

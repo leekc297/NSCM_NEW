@@ -1,4 +1,4 @@
--- 45_PKG_SCP0049_LOC3 (2026-12-15 18:40 · 수율 월별 해시 방향, 결과 조회 담당자 연결 범위)
+-- 45_PKG_SCP0049_LOC3 (2026-12-15 18:30 · 수율 월별 해시 방향, 결과 조회 담당자 연결 범위)
 -- SOURCE-FRESH: SCM_MGR 화면 SCP0049 PACKAGE BODY PKG_SCP0049 (DB=ZIOUI1 SERVER_HOST=localhost LAST_DDL=2026-12-15 17:25:04) FETCHED=2026-12-15 18:26:19
 /* 대상 : P_GET_CAPA 2곳(사내 로컬 3초 목표 보완)
  *   1) 수율 월별(LA003) GT_SCP0049_LTY_NX 적재: 수율 원본 39만 행으로 해시 표를 만들던 것을 기준 품목(GT_SCP0049_STD_ITEM_YIELD) 쪽으로 만듦

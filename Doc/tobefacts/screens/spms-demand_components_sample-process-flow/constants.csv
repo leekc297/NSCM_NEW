@@ -3,3 +3,8 @@
 "spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","27","object","STATUS_MAP.INPROGRESS","inProgress"
 "spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","28","object","STATUS_MAP.STANDBY","standBy"
 "spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","29","object","STATUS_MAP.DISABLED","disabled"
+"spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","79","object","PROCESS_LOOKUP.type","SPMS_DPJT_BUILD_PROCESS"
+"spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","80","object","PROCESS_LOOKUP.codeKey","CODE"
+"spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","81","object","PROCESS_LOOKUP.nameKey","NAME"
+"spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","83","object","PROCESS_LOOKUP.groupKey","PROCESS_GROUP"
+"spms-demand/components/sample-process-flow","features/spms-demand/src/components/sample-process-flow/sampleProcessFlow.utils.ts","84","object","PROCESS_LOOKUP.url","URL"

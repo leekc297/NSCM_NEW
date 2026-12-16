@@ -1,0 +1,12 @@
+diff --git a/tools/DbConn/golden.py b/tools/DbConn/golden.py
+--- a/tools/DbConn/golden.py
++++ b/tools/DbConn/golden.py
+@@ -777,7 +777,7 @@
+         # 2026-11-18 미검증 해소(SCP0096 A7 3행 '파라미터 값 미정'): 빈 값은 ① AS-IS SP 선언 기본값으로 채우고 ② 본문이 '@인자 = ''' 로 빈 값을 전체로 다루면 의도된 빈 값으로 본다
+         _blank_ok = set()
+         try:
+-            sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))
++            sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'Harness', 'verify'))
+             import asis_sp_src as _src
+             _dd = _src.sp_declared_defaults(sp)
+             for _k, _v in list(params.items()):

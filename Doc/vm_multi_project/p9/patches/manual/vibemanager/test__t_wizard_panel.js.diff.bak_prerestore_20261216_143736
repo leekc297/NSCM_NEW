@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/test/t_wizard_panel.js b/tools/VibeManager/test/t_wizard_panel.js
+--- a/tools/VibeManager/test/t_wizard_panel.js
++++ b/tools/VibeManager/test/t_wizard_panel.js
+@@ -165,7 +165,7 @@
+     // 2026-12-09 개선안 20261208230530_SELF: 업무 분야 팩 유무, 모듈 선택지 = 도메인 팩 modules.csv, 등급 기본 포함 미리 채움
+     {
+       const wmm = require(path.join(dir, 'vm-wizard-model'));
+-      const realPacks = path.join(dir, '..', 'packs');
++      const realPacks = path.join(dir, '..', '..', 'packs');
+       const dmw = wmm.domainModules('MES', { packsDir: realPacks });
+       const mp = []; const c7 = wp.createController({ post: m => mp.push(m), run }); c7.state.cur = 2;
+       for (const [k, v] of [['kind', 'generative'], ['domain', 'MES'], ['scale', 'S']]) await c7.handle({ type: 'wiz:set', field: k, value: v });

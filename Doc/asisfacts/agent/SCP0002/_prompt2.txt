@@ -1,0 +1,665 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 5개 전부 원문 등장: `biz:CommonData.YesOrNo`, `biz:CommonData.CommonDataList`, `SCP.SCP0002_GET_LINE_MASTER`, `SCP.SCP0002_GET_LINE_MASTER_OSP`, `SCP.SCP0002_SAVE_LINE_MASTER_OSP`
+2. business_analysis.md 에 SP 3개 전부 등장: `SCP0002_GET_LINE_MASTER`, `SCP0002_GET_LINE_MASTER_OSP`, `SCP0002_SAVE_LINE_MASTER_OSP`
+3. screen_design.md 에 컨트롤 11개 전부 등장: `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `cboValid`, `clbLine`, `clbOperation`, `clbBuilding`, `clbPlantSite`, `cboDivision`, `spdMain`, `spdMain_Sheet1`
+4. screen_design.md 에 시트 3개 전부 등장: `Line Master`, `Packer`, `Plant`
+5. screen_design.md 에 이벤트 핸들러 8개와 엔드포인트 전부 등장: `Form_Load`, `ClbDivision_SelectedIndexChanged`, `ClbPlantSite_SelectedIndexChanged`, `ClbBuilding_SelectedIndexChanged`, `ClbOperation_SelectedIndexChanged`, `SpdMain_ActiveSheetChanged`, `SpdMain_ComboSelChange`, `SpdMain_ClipboardPasted`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0002-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0002 Line Master AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0002 |
+| 도메인 | SCP |
+| 클래스 | SCP0002_LineMaster |
+| Form Text | "SCP0002_LineMaster" (Designer.cs:487) |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.csproj |
+| 활성 엔드포인트 | 5종 |
+| 주석 처리된 호출 | 0건 |
+
+### 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\Properties\AssemblyInfo.cs | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs | 1027 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs | 539 |
+| shared | 없음 (Fact Pack 미추출) | |
+| legacy | 없음 (Fact Pack 미추출) | |
+
+## 2. 기능 흐름
+
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| this.Load | Form_Load → InitControls | 146 | `biz:CommonData.YesOrNo` | BIZ_MATCH | 확인 필요 |
+| this.Load | Form_Load → InitControls → SetChangedControl → RefreshOperationByBuilding | 166 | `biz:CommonData.CommonDataList` [code=LocationGroupByCapa] | BIZ_MATCH | UP_FX_GetCommonDataList |
+| cboDivision.SelectedIndexChanged | ClbDivision_SelectedIndexChanged → SetChangedControl → RefreshOperationByBuilding | 166 | `biz:CommonData.CommonDataList` [code=LocationGroupByCapa] | BIZ_MATCH | UP_FX_GetCommonDataList |
+| clbPlantSite.SelectedIndexChanged | ClbPlantSite_SelectedIndexChanged → RefreshOperationByBuilding | 166 | `biz:CommonData.CommonDataList` [code=LocationGroupByCapa] | BIZ_MATCH | UP_FX_GetCommonDataList |
+| clbBuilding.SelectedIndexChanged | ClbBuilding_SelectedIndexChanged → RefreshOperationByBuilding | 166 | `biz:CommonData.CommonDataList` [code=LocationGroupByCapa] | BIZ_MATCH | UP_FX_GetCommonDataList |
+| spdMain.ActiveSheetChanged | SpdMain_ActiveSheetChanged → SetChangedControl → RefreshOperationByBuilding | 166 | `biz:CommonData.CommonDataList` [code=LocationGroupByCapa] | BIZ_MATCH | UP_FX_GetCommonDataList |
+| FindButton | FindButton → Find_Data → FindData_Plant | 468 | `SCP.SCP0002_GET_LINE_MASTER` | MATCH | SCP0002_GET_LINE_MASTER |
+| FindButton | FindButton → Find_Data → Find_Packer | 544 | `SCP.SCP0002_GET_LINE_MASTER_OSP` | MATCH | SCP0002_GET_LINE_MASTER_OSP |
+| SaveButton | SaveButton → Save_Data | 674 | `SCP.SCP0002_SAVE_LINE_MASTER_OSP` | MATCH | SCP0002_SAVE_LINE_MASTER_OSP |
+| SaveButton | SaveButton → Save_Data → Find_Data → FindData_Plant | 468 | `SCP.SCP0002_GET_LINE_MASTER` | MATCH | SCP0002_GET_LINE_MASTER |
+| SaveButton | SaveButton → Save_Data → Find_Data → Find_Packer | 544 | `SCP.SCP0002_GET_LINE_MASTER_OSP` | MATCH | SCP0002_GET_LINE_MASTER_OSP |
+| 진입점 미연결 | 필드 dtYesOrNo | 54 | `biz:CommonData.YesOrNo` | BIZ_MATCH | 확인 필요 |
+
+- Find_Data 가 FindData_Plant 와 Find_Packer 중 무엇을 부르는지 정하는 분기 조건은 Fact Pack 에 없음. 활성 시트 기준 분기 여부 확인 필요.
+- 저장 SP 는 SCP0002_SAVE_LINE_MASTER_OSP 1개임. Plant 시트 저장 SP 없음.
+- 저장 뒤 Find_Data 를 다시 호출함.
+
+## 3. 엔드포인트 전체 표
+
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 객체 |
+|---|---|---:|---|---|
+| `biz:CommonData.YesOrNo` | BIZ_MATCH | 2 | 확인 필요 | 경유 Data.Common → Data.CallBizData. 참조 테이블 확인 필요 |
+| `biz:CommonData.CommonDataList` [code=LocationGroupByCapa] | BIZ_MATCH | 1 | UP_FX_GetCommonDataList | SELECT SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT SCM_MST_OPERATION_SN, REF STRING_SPLIT |
+| `SCP.SCP0002_GET_LINE_MASTER` | MATCH | 1 | SCP0002_GET_LINE_MASTER | REF FN_GET_DIVISION_NAME, REF FN_GET_SCM_SITE_DESCRIPTION, SELECT SCM_MST_LINE_SN, SCM_MST_SITE, SCM_MST_FACTORY_SN, SCM_MST_OPERATION_SN, SCM_MST_DIVISION, REF STRING_SPLIT |
+| `SCP.SCP0002_GET_LINE_MASTER_OSP` | MATCH | 1 | SCP0002_GET_LINE_MASTER_OSP | SELECT SCM_MST_LINE_OSP, SCM_MST_SITE, REF STRING_SPLIT |
+| `SCP.SCP0002_SAVE_LINE_MASTER_OSP` | MATCH | 1 | SCP0002_SAVE_LINE_MASTER_OSP | EXEC PR_SCM_SYS_LOG_BATCH, REF SCM_ARR_SPL_CNT, SCM_ARR_SPL_VAL, INSERT SCM_MST_LINE_OSP_H, UPDATE SCM_MST_LINE_OSP, INSERT SCM_MST_LINE_OSP, INSERT SCM_SYS_LOG_BATCH |
+
+- YesOrNo 호출 2건은 InitControls:146(UsrComboBox.DataBind 경유)과 필드 dtYesOrNo:54(Data.Common 경유)임.
+- UsrComboBox 컨트롤은 cboValid 1개뿐임. InitControls:146 DataBind 대상은 cboValid 로 봄. 코드 원문 대조 확인 필요.
+
+## 4. 이벤트 배선
+
+| 대상 | 이벤트 | 핸들러 | 배선 위치 | 호출 엔드포인트 |
+|---|---|---|---|---|
+| this | Load | `Form_Load` | .ctor:114 | YesOrNo, CommonDataList |
+| cboDivision | SelectedIndexChanged | `ClbDivision_SelectedIndexChanged` | InitEvent:295 | CommonDataList |
+| clbPlantSite | SelectedIndexChanged | `ClbPlantSite_SelectedIndexChanged` | InitEvent:296 | CommonDataList |
+| clbBuilding | SelectedIndexChanged | `ClbBuilding_SelectedIndexChanged` | InitEvent:297 | CommonDataList |
+| clbOperation | SelectedIndexChanged | `ClbOperation_SelectedIndexChanged` | InitEvent:298 | 없음. 처리 내용 확인 필요 |
+| spdMain | ActiveSheetChanged | `SpdMain_ActiveSheetChanged` | InitEvent:300 | CommonDataList |
+| spdMain | ComboSelChange | `SpdMain_ComboSelChange` | InitEvent:301 | 없음. 처리 내용 확인 필요 |
+| spdMain | ClipboardPasted | `SpdMain_ClipboardPasted` | InitEvent:302 | 없음. 처리 내용 확인 필요 |
+
+- 조회 조건 연쇄 갱신 메서드: RefreshPlantSiteByDivision:173, RefreshBuildingByPlantSite:181, RefreshLine:189~192, RefreshtLineByPlantPacker:210~211. 해당 줄은 CString.GetCheckedListValue 로 체크 값(CODE)을 읽음. 각 목록의 데이터 출처 엔드포인트는 Fact Pack 에 없음.
+- SpdMain_ActiveSheetChanged 는 시트 이름이 "Plant" 면 ChangeSheet/ChangeActiveSheet(Plant, 312~313), "Packer" 면 ChangeSheet/ChangeActiveSheet(Packer, 322~323) 실행함.
+
+## 5. Grid 구성 방식
+
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+| 항목 | 내용 |
+|---|---|
+| Spread | spdMain 1개 |
+| 코드 생성 시트 | Plant(SpdSheet.shtMain, CreateSpread:255), Packer(SpdSheet.shtPacker, CreateSpread:258). AddSheet 인자 1, 1, 30 |
+| 초기 활성 시트 | InitSpread:271~272 ChangeSheet(0) → ChangeActiveSheet(Plant) |
+| 시트 초기화 | SetSpreadInit:279~280 Plant 면 ChangeSheet(0)/InitSheet(0), 284~285 그 외 ChangeSheet(1)/InitSheet(1) |
+| 메타 컬럼 생성 | SetSpreadInit:287 SpreadInfo.SetSheetHeaderColumn(siMain, 1). 헤더 1행 |
+| 메타 테이블 | SCM_MST_SHEET_COLUMNS 43행 (Line Master 17, Plant 17, Packer 9) |
+| 코드 표시 변경 | Designer.cs:447~450 ColumnHeaderDefaultEnhanced 스타일 HorizontalAlignment General, NoteIndicatorColor Red, VerticalAlignment General |
+| 코드 셀 타입 | Insert_Row:607 Packer 시트이고 잠금 아닐 때 SCM_SITE_ID 컬럼에 SetCellTypeCombo(dtPlantRowIns) |
+
+| 시트 | 연결 규칙 | 메타 컬럼 | 표시 | 숨김 |
+|---|---|---:|---:|---:|
+| Line Master | 메타 정의만, 코드 미참조 | 17 | 12 | 5 |
+| Plant | META+코드연결 | 17 | 12 | 5 |
+| Packer | META+코드연결 | 9 | 8 | 1 |
+
+### division별 차이
+
+- 대상 division 14개: 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC.
+- 14개 division 표시 컬럼 수 동일함. Line Master 12, Plant 12, Packer 8.
+- 코드 분기 division 비교 0건. 분기 조건 판단불가 0건.
+
+## 6. 확인 필요 항목
+
+| 번호 | 항목 | 근거 |
+|---:|---|---|
+| 1 | `biz:CommonData.YesOrNo` 호출 SP, 참조 테이블 | Fact Pack 에 SP 없음 |
+| 2 | Find_Data 의 Plant/Packer 분기 조건 | flow.csv 에 두 경로만 있음 |
+| 3 | Plant 시트 저장 경로 | 저장 SP 는 OSP 1개뿐임. Plant 시트 읽기 전용 여부 미확인 |
+| 4 | Line Master 시트 메타 17행 사용 여부 | 코드 참조 0건, 폐기 후보 |
+| 5 | SetSheetHeaderColumn:287 이 Plant/Packer 분기 밖인지 | grid_code.csv 시트 힌트 1만 있음 |
+| 6 | SpdMain_ComboSelChange, SpdMain_ClipboardPasted, ClbOperation_SelectedIndexChanged 처리 내용 | 엔드포인트 없음 |
+| 7 | clbPlantSite, clbBuilding, clbLine 데이터 출처 | Refresh* 메서드 엔드포인트 미추출 |
+| 8 | RefreshOperationByBuilding:166 결과를 채우는 컨트롤 | clbOperation 으로 봄. 원문 대조 필요 |
+| 9 | 필드 dtYesOrNo:54 실행 시점 | 진입점 미연결로 분류됨 |
+| 10 | usrLayoutControl1(657x184) 배치 위치 | parent 없음 |
+| 11 | EditButton:376 처리 내용 | GetSheetInfo 호출만 추출됨 |
+| 12 | 삭제 처리 | SAVE SP 에 DELETE 문 없음 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0002 화면 구성 매핑
+
+## 1. 컨트롤 매핑
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 후보 |
+|---|---|---|---|---|
+| cboDivision | UsrCombo | 확인 필요 (LayoutControlItem 이름 Division, Text 미추출) | 191x20 | 단일 선택 ComboBox |
+| clbPlantSite | UsrCheckedList | "Plant Site" | 134x21 | 다중 선택 MultiSelect |
+| clbBuilding | UsrCheckedList | "Building" | 174x21 | 다중 선택 MultiSelect |
+| clbOperation | UsrCheckedList | "Operation" | 185x21 | 다중 선택 MultiSelect |
+| clbLine | UsrCheckedList | "Line" | 208x21 | 다중 선택 MultiSelect |
+| cboValid | UsrComboBox | "Valid" | 161x20 | 단일 선택 ComboBox (YesOrNo) |
+| usrConditionPanel1 | UsrConditionPanel | 없음 | 1093x65 | 조회 조건 영역 |
+| spdMain | FpSpread | 없음 | 1093x509 | Wijmo FlexGrid + 시트 탭 2개 |
+| usrLayoutControl1 | UsrLayoutControl | 없음 | 657x184 | 배치 위치 확인 필요 |
+| imageList1 | ImageList | 없음 | | 사용처 확인 필요 |
+
+## 2. 화면 배치
+
+- SplitContainer 없음. 분할 비율 값 없음.
+- 상단: usrConditionPanel1 Dock Top, 높이 65. UsrPanelType HidePanel.
+- 하단: spdMain Dock Fill, 높이 509.
+- 높이 비율 65 : 509 (조회 조건 약 11%, Grid 약 89%, 1093 폭 기준 Designer 값).
+- 조회 조건 LayoutControlGroup2 크기 1093x70. 항목 폭: Division 239, Plant Site 195, Building 224, Operation 248, Line 239, Valid 195.
+- emptySpaceItem1 167x25, emptySpaceItem5 639x25. 2줄 배치로 봄. 줄 순서는 Designer 원문 Location 확인 필요.
+
+## 3. 시트별 Grid 컬럼
+
+출처: SCM_MST_SHEET_COLUMNS 메타 + grid_effective. 14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 표시 결과 동일함.
+
+### Plant (META+코드연결, SpdSheet.shtMain, 표시 12 / 숨김 5)
+
+| 컬럼 | 라벨 | 표시 |
+|---|---|---|
+| DIVISION_ID | Division* | 기본 |
+| SCM_SITE_ID | Plant Site Code | 기본 |
+| SITE_DESCRIPTION | Plant Site | 기본 |
+| FACTORY_ID | Building Code* | 기본 |
+| FACTORY_NAME | Building | 기본 |
+| OPERATION_ID | Operation Code* | 기본 |
+| OPERATION_NAME | Operation | 기본 |
+| LINE_ID | Line Code* | 기본 |
+| LINE_NAME | Line* | 기본 |
+| LINE_SETUP_GROUP_ID | Line Setup Group | 기본 |
+| ELECTRODE_TYPE | Electrode Type | 기본 |
+| ACTIVE_FLAG | Valid* | 기본 |
+| COMPANY_ID | COMPANY_ID* | 숨김 |
+| PLANT_ID | PLANT_ID* | 숨김 |
+| SITE_ID | SITE_ID* | 숨김 |
+| LOCATION_CODE | Location Code | 숨김 |
+| LOCATION_DESCRIPTION | Location | 숨김 |
+
+- 컬럼 순서는 grid_effective 알파벳 순으로 추출됨. 메타 표시 순서 확인 필요.
+
+### Packer (META+코드연결, SpdSheet.shtPacker, 표시 8 / 숨김 1)
+
+| 컬럼 | 라벨 | 표시 | 코드 처리 |
+|---|---|---|---|
+| DIVISION_ID | Division* | 기본 | |
+| SCM_SITE_ID | Plant Site Code* | 기본 | Insert_Row:607 행 추가 시 콤보 셀(dtPlantRowIns) |
+| SITE_DESCRIPTION | Plant Site | 기본 | |
+| LINE_ID | Line Code* | 기본 | |
+| LINE_NAME | Line* | 기본 | |
+| RACK_YN | Rack* | 기본 | |
+| SCS_PROD_AMEND | SCS Prod Amend | 기본 | |
+| VALID_YN | Valid* | 기본 | |
+| OPERATION_ID | OPERATION_ID | 숨김 | |
+
+### Line Master (메타 정의만, 코드 미참조)
+
+- 메타 17행, 표시 12, 숨김 5. 컬럼, 라벨은 Plant 시트와 같음.
+- 코드에 AddSheet, ChangeSheet 호출 없음. 화면에 시트가 만들어지지 않음. 폐기 후보임.
+
+### 코드 표시 변경
+
+- Designer.cs:447~450 헤더 스타일 ColumnHeaderDefaultEnhanced 상속. HorizontalAlignment General, VerticalAlignment General, NoteIndicatorColor Red.
+- AddSheet 인자 1, 1, 30 의미(헤더 행 수, 고정 열 수 등)는 프레임워크 원문 확인 필요.
+
+## 4. 시트 연결 규칙
+
+| 순서 | 처리 | 위치 |
+|---:|---|---|
+| 1 | Plant, Packer 시트 생성 | CreateSpread:255, 258 |
+| 2 | 시작 활성 시트 Plant | InitSpread:271~272 |
+| 3 | 시트별 InitSheet 후 메타 헤더 생성 | SetSpreadInit:279~287 |
+| 4 | 탭 전환 시 ChangeSheet, 조회 조건 갱신(SetChangedControl) | SpdMain_ActiveSheetChanged:312~323 |
+| 5 | 조회 시 Plant 는 GET_LINE_MASTER, Packer 는 GET_LINE_MASTER_OSP | FindData_Plant:449/468, Find_Packer:523/544 |
+| 6 | 저장 SP 는 Packer(SCM_MST_LINE_OSP)만 있음 | Save_Data:674 |
+
+- 두 시트 사이 마스터-디테일 연결 없음. 탭 전환 방식임.
+- 탭 전환 시 SetChangedControl_Osp:245~246 이 CODE, NAME 으로 조회 조건 목록을 바꿈. 대상 컨트롤 확인 필요.
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0002 TO-BE 설계 입력
+
+## 1. 조회 조건
+
+| 순서 | 라벨 원문 | AS-IS 컨트롤 | 선택 | 값 출처 | 연쇄 |
+|---:|---|---|---|---|---|
+| 1 | 확인 필요 (항목명 Division) | cboDivision | 단일 | 확인 필요 | 변경 시 SetChangedControl → RefreshOperationByBuilding |
+| 2 | Plant Site | clbPlantSite | 다중 | 확인 필요 (RefreshPlantSiteByDivision:173) | 변경 시 RefreshOperationByBuilding |
+| 3 | Building | clbBuilding | 다중 | 확인 필요 (RefreshBuildingByPlantSite:181) | 변경 시 RefreshOperationByBuilding |
+| 4 | Operation | clbOperation | 다중 | CommonDataList code=LocationGroupByCapa 로 봄, 확인 필요 | ClbOperation_SelectedIndexChanged 처리 확인 필요 |
+| 5 | Line | clbLine | 다중 | 확인 필요 (RefreshLine:189~192, RefreshtLineByPlantPacker:210~211) | 없음 |
+| 6 | Valid | cboValid | 단일 | YesOrNo (InitControls:146) | 없음 |
+
+- 조회 조건 연쇄 순서: Division → Plant Site → Building → Operation → Line.
+- 시트 탭 전환 시 SetChangedControl_Osp 가 조건 목록을 바꿈. Packer 탭 Line 목록은 RefreshtLineByPlantPacker 사용으로 봄, 확인 필요.
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 경로 | 호출 API 후보 | 비고 |
+|---|---|---|---|
+| 화면 진입 | Form_Load → InitControls | 공통코드 YesOrNo, LocationGroupByCapa | Plant 탭 활성 |
+| Division 변경 | ClbDivision_SelectedIndexChanged | 공통코드 LocationGroupByCapa | |
+| Plant Site 변경 | ClbPlantSite_SelectedIndexChanged | 공통코드 LocationGroupByCapa | |
+| Building 변경 | ClbBuilding_SelectedIndexChanged | 공통코드 LocationGroupByCapa | |
+| 탭 전환 | SpdMain_ActiveSheetChanged | 공통코드 LocationGroupByCapa | |
+| 조회 (Plant 탭) | FindButton → Find_Data → FindData_Plant | SCP0002_GET_LINE_MASTER | 분기 조건 확인 필요 |
+| 조회 (Packer 탭) | FindButton → Find_Data → Find_Packer | SCP0002_GET_LINE_MASTER_OSP | 분기 조건 확인 필요 |
+| 행 추가 (Packer 탭) | Insert_Row | 없음 | SCM_SITE_ID 콤보 셀, 시트 잠금 시 실행 안 함 |
+| 저장 | SaveButton → Save_Data | SCP0002_SAVE_LINE_MASTER_OSP, 저장 뒤 재조회 | Packer 데이터만 저장 |
+| 편집 | EditButton | 없음 | ActiveSheetIndex != 0 일 때 GetSheetInfo. 처리 확인 필요 |
+| Grid 콤보 선택 | SpdMain_ComboSelChange | 없음 | 처리 확인 필요 |
+| 붙여넣기 | SpdMain_ClipboardPasted | 없음 | 처리 확인 필요 |
+
+## 3. division별 Grid 변형
+
+- 14개 division 표시 컬럼 수 동일함. Plant 12, Packer 8.
+- division 기준 코드 분기 0건.
+- Line Master 시트는 메타 17행만 있고 코드 미참조임. TO-BE 시트 생성 대상에서 제외 여부 결정 필요.
+
+## 4. 권한 관련 사실
+
+| 메타 테이블 | 행 수 | 내용 |
+|---|---:|---|
+| TB_FX_GroupMenuAuth | 13 | 그룹별 메뉴 권한. C/R/U/D 값 미추출, 확인 필요 |
+| TB_FX_MenuItemInfo | 1 | 메뉴 등록 1건 |
+| TB_FX_ProgramInfo | 1 | 프로그램 등록 1건 |
+| TB_FX_SearchCondition | 98 | 사용자 조회 조건 저장값 |
+| TB_FX_Favorite | 7 | 즐겨찾기 |
+| SCM_MST_TITLESET_USER | 12 | 사용자 타이틀셋 |
+| SCM_ADM_DB_SCRIPT_BACKUP | 4 | DB 스크립트 백업 |
+
+- 버튼은 FindButton, SaveButton, EditButton 3개 추출됨. 행 추가, 삭제 버튼 이름은 확인 필요.
+- Insert_Row:607 은 siMain.IsLock 이 false 일 때만 실행함.
+
+## 5. 미확정 사항
+
+| 번호 | 항목 |
+|---:|---|
+| 1 | YesOrNo 공통코드 SP, 테이블 |
+| 2 | Find_Data 탭별 분기 조건, 저장 뒤 재조회 범위 |
+| 3 | Plant 탭 편집, 저장 가능 여부 |
+| 4 | Packer 행 삭제 처리 방식 |
+| 5 | Division 라벨 원문 |
+| 6 | clbPlantSite, clbBuilding, clbLine 값 출처 |
+| 7 | SpdMain_ComboSelChange, SpdMain_ClipboardPasted, ClbOperation_SelectedIndexChanged 처리 내용 |
+| 8 | Line Master 메타 17행 폐기 여부 |
+| 9 | 메타 컬럼 표시 순서, AddSheet 인자 1, 1, 30 의미 |
+| 10 | TB_FX_GroupMenuAuth 13행 C/R/U/D 값 |
+
+
+# Fact Pack — SCP0002
+# SCP0002 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.csproj | 1027 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.csproj | 539 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| event:cboDivision.SelectedIndexChanged | ClbDivision_SelectedIndexChanged > SetChangedControl > RefreshOperationByBuilding | 166 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| event:clbBuilding.SelectedIndexChanged | ClbBuilding_SelectedIndexChanged > RefreshOperationByBuilding | 166 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| event:clbPlantSite.SelectedIndexChanged | ClbPlantSite_SelectedIndexChanged > RefreshOperationByBuilding | 166 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| button:FindButton | FindButton > Find_Data > FindData_Plant | 468 | SCP.SCP0002_GET_LINE_MASTER | MATCH | SP SCP0002_GET_LINE_MASTER |
+| button:FindButton | FindButton > Find_Data > Find_Packer | 544 | SCP.SCP0002_GET_LINE_MASTER_OSP | MATCH | SP SCP0002_GET_LINE_MASTER_OSP |
+| button:SaveButton | SaveButton > Save_Data > Find_Data > FindData_Plant | 468 | SCP.SCP0002_GET_LINE_MASTER | MATCH | SP SCP0002_GET_LINE_MASTER |
+| button:SaveButton | SaveButton > Save_Data > Find_Data > Find_Packer | 544 | SCP.SCP0002_GET_LINE_MASTER_OSP | MATCH | SP SCP0002_GET_LINE_MASTER_OSP |
+| button:SaveButton | SaveButton > Save_Data | 674 | SCP.SCP0002_SAVE_LINE_MASTER_OSP | MATCH | SP SCP0002_SAVE_LINE_MASTER_OSP |
+| event:this.Load | Form_Load > InitControls | 146 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > SetChangedControl > RefreshOperationByBuilding | 166 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| event:this.spdMain.ActiveSheetChanged | SpdMain_ActiveSheetChanged > SetChangedControl > RefreshOperationByBuilding | 166 | biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtYesOrNo> | 54 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.CommonDataList [code=LocationGroupByCapa] | BIZ_MATCH | 1 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, UP_FX_GetCommonDataList:SELECT:SCM_MST_OPERATION_SN, UP_FX_GetCommonDataList:REF:STRING_SPLIT |
+| biz:CommonData.YesOrNo | BIZ_MATCH | 2 |  |  |  |
+| SCP.SCP0002_GET_LINE_MASTER | MATCH | 1 | SP SCP0002_GET_LINE_MASTER | EXEC:SCP0002_GET_LINE_MASTER, REF:FN_GET_DIVISION_NAME, REF:FN_GET_SCM_SITE_DESCRIPTION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_SITE, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_OPERATION_SN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION |  |
+| SCP.SCP0002_GET_LINE_MASTER_OSP | MATCH | 1 | SP SCP0002_GET_LINE_MASTER_OSP | EXEC:SCP0002_GET_LINE_MASTER_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, REF:STRING_SPLIT |  |
+| SCP.SCP0002_SAVE_LINE_MASTER_OSP | MATCH | 1 | SP SCP0002_SAVE_LINE_MASTER_OSP | EXEC:SCP0002_SAVE_LINE_MASTER_OSP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCM_MST_LINE_OSP_H, UPDATE:SCM_MST_LINE_OSP, INSERT:SCM_MST_LINE_OSP, INSERT:SCM_SYS_LOG_BATCH |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| Insert_Row | drRow | CODE, NAME |
+| Insert_Row | dr | CODE |
+| SetChangedControl_Osp | drRow | CODE, NAME |
+| SetChangedControl_Osp | dr | CODE, NAME |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| DataBind | InitControls:146 | UsrComboBox.DataBind | CODE, NAME |
+| GetCheckedListValue | RefreshPlantSiteByDivision:173, RefreshBuildingByPlantSite:181, RefreshLine:189, RefreshLine:190, RefreshLine:191, RefreshLine:192, RefreshtLineByPlantPacker:210, RefreshtLineByPlantPacker:211 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumn | SetSpreadInit:287 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:114 |
+| cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:295 |
+| clbPlantSite | SelectedIndexChanged | ClbPlantSite_SelectedIndexChanged | InitEvent:296 |
+| clbBuilding | SelectedIndexChanged | ClbBuilding_SelectedIndexChanged | InitEvent:297 |
+| clbOperation | SelectedIndexChanged | ClbOperation_SelectedIndexChanged | InitEvent:298 |
+| this.spdMain | ActiveSheetChanged | SpdMain_ActiveSheetChanged | InitEvent:300 |
+| this.spdMain | ComboSelChange | SpdMain_ComboSelChange | InitEvent:301 |
+| this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:302 |
+
+## 6. 컨트롤 (22개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 6 | layoutControlItem2, layoutControlItem6, layoutControlItem9, layoutControlItem4, Division, layoutControlItem5 |
+| UsrCheckedList | 4 | clbLine, clbOperation, clbBuilding, clbPlantSite |
+| UsrLayoutControl | 2 | usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 2 | layoutControlGroup1, layoutControlGroup2 |
+| EmptySpaceItem | 2 | emptySpaceItem1, emptySpaceItem5 |
+| UsrConditionPanel | 1 | usrConditionPanel1 |
+| UsrComboBox | 1 | cboValid |
+| UsrCombo | 1 | cboDivision |
+| FpSpread | 1 | spdMain |
+| SheetView | 1 | spdMain_Sheet1 |
+| ImageList | 1 | imageList1 |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 4 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 43 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.SCM_MST_TITLESET_USER | 12 | dbmeta_dbo_SCM_MST_TITLESET_USER.csv |
+| dbo.TB_FX_Favorite | 7 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 13 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 98 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0002 | Line Master | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0002 | Packer | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 | 8/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0002 | Plant | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Plant, Packer
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@SetSpreadInit:287
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitializeComponent |  | 447 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 448 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 449 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 450 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Line Master | 메타 정의만, 코드 미참조(미사용 가능) | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+| Packer | META+코드연결 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Plant | META+코드연결 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (6 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","<field:dtYesOrNo>","54","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","Data.Common[case Type.YesOrNo:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitControls","146","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","UsrComboBox.DataBind[case Type.YesOrNo:Type.YesOrNo] > Data.Common[case param:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","RefreshOperationByBuilding","166","derived","biz","CommonData.CommonDataList [code=LocationGroupByCapa]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LocationGroupByCapa:Type.LocationGroupByCapa] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","FindData_Plant","468","ctor","fox","SCP.SCP0002_GET_LINE_MASTER","SCP.SCP0002_GET_LINE_MASTER","MATCH","SP SCP0002_GET_LINE_MASTER","EXEC:SCP0002_GET_LINE_MASTER, REF:FN_GET_DIVISION_NAME, REF:FN_GET_SCM_SITE_DESCRIPTION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_SITE, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_OPERATION_SN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Find_Packer","544","ctor","fox","SCP.SCP0002_GET_LINE_MASTER_OSP","SCP.SCP0002_GET_LINE_MASTER_OSP","MATCH","SP SCP0002_GET_LINE_MASTER_OSP","EXEC:SCP0002_GET_LINE_MASTER_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, REF:STRING_SPLIT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Save_Data","674","ctor","fox","SCP.SCP0002_SAVE_LINE_MASTER_OSP","SCP.SCP0002_SAVE_LINE_MASTER_OSP","MATCH","SP SCP0002_SAVE_LINE_MASTER_OSP","EXEC:SCP0002_SAVE_LINE_MASTER_OSP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCM_MST_LINE_OSP_H, UPDATE:SCM_MST_LINE_OSP, INSERT:SCM_MST_LINE_OSP, INSERT:SCM_SYS_LOG_BATCH","",""
+```
+
+### FILE flow.csv (12 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","event","this.Load","Form_Load > InitControls","InitControls","146","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","event","this.Load","Form_Load > InitControls > SetChangedControl > RefreshOperationByBuilding","RefreshOperationByBuilding","166","biz:CommonData.CommonDataList [code=LocationGroupByCapa]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","event","cboDivision.SelectedIndexChanged","ClbDivision_SelectedIndexChanged > SetChangedControl > RefreshOperationByBuilding","RefreshOperationByBuilding","166","biz:CommonData.CommonDataList [code=LocationGroupByCapa]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","event","clbPlantSite.SelectedIndexChanged","ClbPlantSite_SelectedIndexChanged > RefreshOperationByBuilding","RefreshOperationByBuilding","166","biz:CommonData.CommonDataList [code=LocationGroupByCapa]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","event","clbBuilding.SelectedIndexChanged","ClbBuilding_SelectedIndexChanged > RefreshOperationByBuilding","RefreshOperationByBuilding","166","biz:CommonData.CommonDataList [code=LocationGroupByCapa]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","event","this.spdMain.ActiveSheetChanged","SpdMain_ActiveSheetChanged > SetChangedControl > RefreshOperationByBuilding","RefreshOperationByBuilding","166","biz:CommonData.CommonDataList [code=LocationGroupByCapa]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","button","FindButton","FindButton > Find_Data > Find_Packer","Find_Packer","544","SCP.SCP0002_GET_LINE_MASTER_OSP","MATCH","SP SCP0002_GET_LINE_MASTER_OSP","EXEC:SCP0002_GET_LINE_MASTER_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, REF:STRING_SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","button","FindButton","FindButton > Find_Data > FindData_Plant","FindData_Plant","468","SCP.SCP0002_GET_LINE_MASTER","MATCH","SP SCP0002_GET_LINE_MASTER","EXEC:SCP0002_GET_LINE_MASTER, REF:FN_GET_DIVISION_NAME, REF:FN_GET_SCM_SITE_DESCRIPTION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_SITE, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_OPERATION_SN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","button","SaveButton","SaveButton > Save_Data","Save_Data","674","SCP.SCP0002_SAVE_LINE_MASTER_OSP","MATCH","SP SCP0002_SAVE_LINE_MASTER_OSP","EXEC:SCP0002_SAVE_LINE_MASTER_OSP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, INSERT:SCM_MST_LINE_OSP_H, UPDATE:SCM_MST_LINE_OSP, INSERT:SCM_MST_LINE_OSP, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","button","SaveButton","SaveButton > Save_Data > Find_Data > Find_Packer","Find_Packer","544","SCP.SCP0002_GET_LINE_MASTER_OSP","MATCH","SP SCP0002_GET_LINE_MASTER_OSP","EXEC:SCP0002_GET_LINE_MASTER_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE, REF:STRING_SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","button","SaveButton","SaveButton > Save_Data > Find_Data > FindData_Plant","FindData_Plant","468","SCP.SCP0002_GET_LINE_MASTER","MATCH","SP SCP0002_GET_LINE_MASTER","EXEC:SCP0002_GET_LINE_MASTER, REF:FN_GET_DIVISION_NAME, REF:FN_GET_SCM_SITE_DESCRIPTION, SELECT:SCM_MST_LINE_SN, SELECT:SCM_MST_SITE, SELECT:SCM_MST_FACTORY_SN, SELECT:SCM_MST_OPERATION_SN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","unreached","(진입점 미연결)","<field:dtYesOrNo>","<field:dtYesOrNo>","54","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+```
+
+### FILE events.csv (8 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster",".ctor","114","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","295","cboDivision","SelectedIndexChanged","ClbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","296","clbPlantSite","SelectedIndexChanged","ClbPlantSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","297","clbBuilding","SelectedIndexChanged","ClbBuilding_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","298","clbOperation","SelectedIndexChanged","ClbOperation_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","300","this.spdMain","ActiveSheetChanged","SpdMain_ActiveSheetChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","301","this.spdMain","ComboSelChange","SpdMain_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitEvent","302","this.spdMain","ClipboardPasted","SpdMain_ClipboardPasted","+="
+```
+
+### FILE controls.csv (22 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","cboValid","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","clbOperation","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","clbBuilding","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","clbPlantSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlItem6","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","emptySpaceItem5","DevExpress.XtraLayout.EmptySpaceItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","Division","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","layoutControlItem5","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","spdMain","FarPoint.Win.Spread.FpSpread","this","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","imageList1","System.Windows.Forms.ImageList","","54"
+```
+
+### FILE props.csv (38 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","78","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","82","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","91","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","96","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","99","usrConditionPanel1","Size","new System.Drawing.Size(1093, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","101","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","112","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","116","usrLayoutControl2","Size","new System.Drawing.Size(1093, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","118","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","127","cboValid","Size","new System.Drawing.Size(161, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","162","clbLine","Size","new System.Drawing.Size(208, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","201","clbOperation","Size","new System.Drawing.Size(185, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","240","clbBuilding","Size","new System.Drawing.Size(174, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","279","clbPlantSite","Size","new System.Drawing.Size(134, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","318","cboDivision","Size","new System.Drawing.Size(191, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","337","layoutControlGroup2","Size","new System.Drawing.Size(1093, 70)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","345","emptySpaceItem1","Size","new System.Drawing.Size(167, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","350","layoutControlItem2","Control","this.clbPlantSite"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","353","layoutControlItem2","Size","new System.Drawing.Size(195, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","354","layoutControlItem2","Text","""Plant Site"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","361","layoutControlItem6","Control","this.clbLine"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","364","layoutControlItem6","Size","new System.Drawing.Size(239, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","365","layoutControlItem6","Text","""Line"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","375","emptySpaceItem5","Size","new System.Drawing.Size(639, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","380","layoutControlItem9","Control","this.cboValid"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","383","layoutControlItem9","Size","new System.Drawing.Size(195, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","384","layoutControlItem9","Text","""Valid"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","391","layoutControlItem4","Control","this.clbBuilding"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","394","layoutControlItem4","Size","new System.Drawing.Size(224, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","395","layoutControlItem4","Text","""Building"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","402","Division","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","406","Division","Size","new System.Drawing.Size(239, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","413","layoutControlItem5","Control","this.clbOperation"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","416","layoutControlItem5","Size","new System.Drawing.Size(248, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","417","layoutControlItem5","Text","""Operation"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","425","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","430","spdMain","Size","new System.Drawing.Size(1093, 509)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","487","this","Text","""SCP0002_LineMaster"""
+```
+
+### FILE grid_effective.csv (43 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","ACTIVE_FLAG","Valid*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","COMPANY_ID","COMPANY_ID*","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","ELECTRODE_TYPE","Electrode Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","FACTORY_ID","Building Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","FACTORY_NAME","Building","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","LINE_ID","Line Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","LINE_NAME","Line*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","LINE_SETUP_GROUP_ID","Line Setup Group","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","LOCATION_CODE","Location Code","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","LOCATION_DESCRIPTION","Location","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","OPERATION_ID","Operation Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","OPERATION_NAME","Operation","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","PLANT_ID","PLANT_ID*","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","SCM_SITE_ID","Plant Site Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","SITE_DESCRIPTION","Plant Site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Line Master","메타 정의만, 코드 미참조(미사용 가능)","SITE_ID","SITE_ID*","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Packer","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","LINE_ID","Line Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","LINE_NAME","Line*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","OPERATION_ID","OPERATION_ID","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Packer","META+코드연결","RACK_YN","Rack*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","SCM_SITE_ID","Plant Site Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","SCS_PROD_AMEND","SCS Prod Amend","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","SITE_DESCRIPTION","Plant Site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Packer","META+코드연결","VALID_YN","Valid*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","ACTIVE_FLAG","Valid*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","COMPANY_ID","COMPANY_ID*","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Plant","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","ELECTRODE_TYPE","Electrode Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","FACTORY_ID","Building Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","FACTORY_NAME","Building","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","LINE_ID","Line Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","LINE_NAME","Line*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","LINE_SETUP_GROUP_ID","Line Setup Group","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","LOCATION_CODE","Location Code","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Plant","META+코드연결","LOCATION_DESCRIPTION","Location","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Plant","META+코드연결","OPERATION_ID","Operation Code*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","OPERATION_NAME","Operation","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","PLANT_ID","PLANT_ID*","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Plant","META+코드연결","SCM_SITE_ID","Plant Site Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","SITE_DESCRIPTION","Plant Site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Plant","META+코드연결","SITE_ID","SITE_ID*","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+```
+
+### FILE grid_code.csv (24 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","CreateSpread","255","Plant","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Plant ¦ Plant ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","CreateSpread","256","Plant","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","CreateSpread","258","Packer","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Packer ¦ Packer ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtPacker ¦ SpdSheet.shtPacker ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","CreateSpread","259","Packer","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","CreateSpread","261","Packer","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitSpread","271","0","SHEET","ChangeSheet","EXPR","","","","0","","","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","InitSpread","272","Plant","SHEET","ChangeActiveSheet","HARDCODED","","","","Plant","sSheetName","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetSpreadInit","279","0","SHEET","ChangeSheet","EXPR","","","","0","","if(sheetName.Equals(""Plant""))","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetSpreadInit","280","0","SHEET","InitSheet","EXPR","","","","0","","if(sheetName.Equals(""Plant""))","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetSpreadInit","284","1","SHEET","ChangeSheet","EXPR","","","","1","","else!(sheetName.Equals(""Plant""))","1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetSpreadInit","285","1","SHEET","InitSheet","EXPR","","","","1","","else!(sheetName.Equals(""Plant""))","1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetSpreadInit","287","1","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ 1","siObj,iColumnHeaderRowCount","","siMain ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SpdMain_ActiveSheetChanged","312","Plant","SHEET","ChangeSheet","HARDCODED","","","","Plant","","if(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Plant"")","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SpdMain_ActiveSheetChanged","313","Plant","SHEET","ChangeActiveSheet","HARDCODED","","","","Plant","sSheetName","if(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Plant"")","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SpdMain_ActiveSheetChanged","322","Packer","SHEET","ChangeSheet","HARDCODED","","","","Packer","","else!(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Plant"") ⟫ if(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Packer"")","SpdSheet.shtPacker"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SpdMain_ActiveSheetChanged","323","Packer","SHEET","ChangeActiveSheet","HARDCODED","","","","Packer","sSheetName","else!(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Plant"") ⟫ if(((FarPoint.Win.Spread.FpSpread)sender).ActiveSheet.SheetName == ""Packer"")","SpdSheet.shtPacker"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","EditButton","376","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","if(spdMain != null) ⟫ else!(spdMain.ActiveSheetIndex == 0)","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","FindData_Plant","449","Plant","SHEET","ChangeSheet","HARDCODED","","","","Plant","","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Find_Packer","523","Packer","SHEET","ChangeSheet","HARDCODED","","","","Packer","","","SpdSheet.shtPacker"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Insert_Row","607","","OTHER","SetCellTypeCombo","EXPR","","","SCM_SITE_ID","{?siMain.ActiveRowIndex} ¦ {?siMain.GetColumnIndex(DefColumns.SCM_SITE_ID)} ¦ {?new DataTable()}","iRow,iCol,dt","if(siMain != null && siMain.IsLock(siMain.SheetName) == false) ⟫ if(siMain.ActiveSheet.SheetName == ""Packer"")","siMain.ActiveRowIndex ¦ siMain.GetColumnIndex(DefColumns.SCM_SITE_ID) ¦ dtPlantRowIns"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","447","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","448","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","449","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.Designer.cs","SCP0002_LineMaster","InitializeComponent","450","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (8 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetChangedControl_Osp","245","drRow","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetChangedControl_Osp","245","dr","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetChangedControl_Osp","246","drRow","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","SetChangedControl_Osp","246","dr","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Insert_Row","598","drRow","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Insert_Row","598","dr","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Insert_Row","599","drRow","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0002_LineMaster\SCP0002_LineMaster.cs","SCP0002_LineMaster","Insert_Row","599","dr","CODE","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

@@ -1,0 +1,117 @@
+{
+  "id": "20261216_020057_R12_ALL",
+  "at": "2026-12-16T02:00:57+09:00",
+  "ms": 1797354057574,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U49 개선안 반영 게이트 514초(기준 300초) 20261212192224_VISION",
+  "screen": "",
+  "sig": "R12|S13|U49|20261212192224_VISION|1797351224566",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-16 01:13~2026-12-16 01:22 회차 3개: 2026-12-16 01:17 S1,S2 238초(VM 밖 파일 변경: tools/Harness/plan_state.json) · 2026-12-16 01:18 S1,S2 22초 다시 잼 1(VM 밖 파일 변경: tools/Harness/plan_state.json) · 2026-12-16 01:22 S1,S2,S4 191초 다시 잼 2(VM 밖 파일 변경: tools/Harness/plan_state.json) · 검사별 소요 기록 없음(selfcheck/result.json 이 뒤 점검으로 바뀜, 회차 기록에 검사별 소요 칸 없음) · 기록 events.jsonl selfcheck",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U49|20261212192224_VISION|1797351224566",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T02:01:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T02:03:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 반영 뒤 게이트가 VM 밖 파일 지문(tools/VibeManager/orch-selfcheck.js:927 EXT_DIRS 'tools/Harness', :934 extFp, :1136 S2 stale 판정)에 tools/Harness/plan_state.json 을 넣어, 다른 세션의 plan_state.py set/done 기록이 시험 도중 바뀔 때마다 S2 를 다시 잼. events.jsonl 2026-12-16 01:17:42 238초 → 01:18:25 22초(restaleNo 1) → 01:22:18 191초(resta · 감지기 판정 맞음(detectorVerdict real) · 같이 도는 반영이 바꾼 파일 3개: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_git_dirty.js · 개선안 등록 20261216020317_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216020319_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T02-01-23_inc20261216020057R12ALL_claude_orch.log",
+      "sec": 107,
+      "turns": 15,
+      "costUsd": 0.8908812000000002,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "반영 뒤 게이트가 VM 밖 파일 지문(tools/VibeManager/orch-selfcheck.js:927 EXT_DIRS 'tools/Harness', :934 extFp, :1136 S2 stale 판정)에 tools/Harness/plan_state.json 을 넣어, 다른 세션의 plan_state.py set/done 기록이 시험 도중 바뀔 때마다 S2 를 다시 잼. events.jsonl 2026-12-16 01:17:42 238초 → 01:18:25 22초(restaleNo 1) → 01:22:18 191초(restaleNo 2), staleWhy 3건 모두 'VM 밖 파일 변경: tools/Harness/plan_state.json', 묶음 514초. 시험 4개(t_orch_ladder.js:5, t_plan_release.js:7, t_plan_release_cli.js, t_orch_usercheck.js:6)는 임시 폴더의 plan_state.json 만 읽어 저장소 원본은 시험 결과와 무관함. 첫 회차 238초가 12-09 91~101초보다 긴 원인은 미확인(검사별 소요 기록 없음)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 에서 20261212192224_VISION 게이트 줄 6건, 12-14 16:08 이후 VM 밖 변경 재측정 9건의 원인 파일 집계",
+        "result": "plan_state.json 4건, pkg/SSP0060_PERF_CLOUD_20261214_V2 2건, tools/Docs/_once/ssp0020_style_fix_20261216.py 2건, 기타 4건"
+      },
+      {
+        "grade": "A",
+        "what": "orch-selfcheck.js:919~987 지문 코드, orch-usercheck.js:1724~1750 U49 감지기, test/*.js plan_state 사용처 Read/grep",
+        "result": "plan_state.json 을 읽는 시험 4개 모두 mkdtemp 임시 루트 사용 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 이번 조치는 진단과 개선안 작성까지이고 수정 파일 없음(tools/VibeManager 는 C 등급)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "proposal": {
+      "title": "게이트 VM 밖 지문에서 tools/Harness/plan_state.json 제외(다른 세션 계획 기록으로 시험을 다시 재지 않음)",
+      "evidence": "events.jsonl 2026-12-16 01:17:42, 01:18:25, 01:22:18 selfcheck propId 20261212192224_VISION staleWhy 'VM 밖 파일 변경: tools/Harness/plan_state.json' 3건, 묶음 514초(첫 회차 238초만이면 300초 안). 12-14 16:08 이후 재측정 9건 중 4건이 같은 파일. orch-selfcheck.js:927 EXT_DIRS, :941 확장자 필터가 .json 전부 넣음. 시험 4개(t_orch_ladder.js:5,436 · t_plan_release.js:7,16 · t_plan_release_cli.js:11 · t_orch_usercheck.js:6,1368)는 임시 루트의 자기 표본만 읽음",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_extfp.js"
+      ],
+      "newFiles": [
+        "tools/VibeManager/test/t_orch_selfcheck_extfp.js"
+      ],
+      "deletes": [],
+      "before_after": "변경 전: extFp walk 가 tools/Harness/plan_state.json 해시를 지문에 넣어 다른 세션의 plan_state.py set/done 기록마다 S2 stale → 다시 잼. 변경 후: :965 EXT_VM 옆에 EXT_SKIP = new Set(['tools/Harness/plan_state.json']) 을 두고 :942 put 직전에 EXT_SKIP.has(`${rel}/${e.name}`) 면 건너뜀. 주석에 제외 이유(시험은 임시 루트 표본만 읽음, 원장 근거 줄)를 적음. 다른 파일 지문, S2 재사용 기준(s2ReuseWhy)은 그대로",
+      "verify": "node tools/VibeManager/test/t_orch_selfcheck_extfp.js: 임시 루트에 tools/Harness/plan_state.json 과 tools/Harness/x.py 를 두고 extFp() 를 잰 뒤 plan_state.json 내용만 바꾸면 지문 같음, x.py 를 바꾸면 지문 다름. node tools/VibeManager/test/run_all.js 통과. 지금 잰 값: 이 원인의 재측정 12-14 16:08 이후 4건, 이번 게이트 514초. 기대값: 효력 뒤 staleWhy 에 plan_state.json 이 나오는 selfcheck 줄 0건. 같은 조건이었다면 이번 게이트는 첫 회차 238초로 끝남(반영 전 미측정)",
+      "rollback": "orch-selfcheck.js 의 EXT_SKIP 선언과 건너뛰기 1줄 삭제, 새 시험 파일 삭제",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "U49 사건 1건, 원인 = 지문 대상 파일 1개(plan_state.json). 같은 원인의 U49 재발 2건 이상 대조표를 만들지 않아 L3 조건 미충족",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U49"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:extFp"
+        ],
+        "events": [
+          {
+            "type": "selfcheck",
+            "where": {
+              "stale": true,
+              "staleWhy": "plan_state.json"
+            }
+          }
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "게이트 VM 밖 지문에 tools/Docs/_once 일회성 스크립트를 넣는지 점검",
+        "evidence": "12-14 16:08 이후 재측정 9건 중 2건 staleWhy 'tools/Docs/_once/ssp0020_style_fix_20261216.py'. test/*.js 중 '_once' 낱말이 든 파일은 t_batch_cfg_once.js 1개이고 tools/Docs/_once 를 읽는지는 미확인",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "시험이 tools/Docs/_once 를 읽지 않는 것이 확인되면 EXT_SKIP 에 'tools/Docs/_once/' 앞머리 제외를 더함. 읽으면 그대로 둠",
+        "verify": "시험 추적 실행으로 tools/Docs/_once 읽기 여부 확인(반영 전 미측정). 기대값: 제외 뒤 staleWhy 에 tools/Docs/_once 줄 0건",
+        "rollback": "제외 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261216020317_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216020317_INC",
+    "at": "2026-12-16T02:03:19+09:00"
+  },
+  "progressAt": "2026-12-16T02:03:19+09:00"
+}

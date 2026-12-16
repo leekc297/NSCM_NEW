@@ -3,7 +3,7 @@
   "at": "2026-12-13T20:45:21+09:00",
   "ms": 1797162321253,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "asset_class.csv n행 추가 뒤 asset_class_summary.md 건수 재집계",
   "title": "asset_class.csv 2행 추가 뒤 asset_class_summary.md 건수 재집계",
   "evidence": "20261203201715_SELF 가 asset_class.csv 에 새 자산 파일 2개를 등록함. 요약은 2026-12-03 19:59 판 1,480행 기준임",
@@ -18,13 +18,75 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T14:33:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T14:33:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10010, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1433"
+    },
+    {
+      "at": "2026-12-16T14:33:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T14:33:58+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261216084238_SELF 으로 이미 해결됨(AI 확인: asset_class_summary.md:3-4 와 :16 이 1,482행(1,480 + 2) 기준으로 앞선 반영 20261216084238_SELF(합본 12-16 08:14 판 셈으로 다시 씀)에서 이미 갱신됨. 파일을 수정하지 않음). 고치지 않고 대체 처리"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203192545_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797399200966,
+  "autoFp": "e871873150",
+  "applyStartMs": 1797399209279,
+  "aiEndMs": 1797399234114,
+  "verifyJudge": {
+    "at": "2026-12-16T14:33:57+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "supersededBy": "20261216084238_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261216084238_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv 집계(2026-12-16 14:33:40): asset_class.csv 1482행. part별 [행,BASE,BASE-TPL,PACK,PROJECT,AS-IS Y,확인 Y,미기재] = 1:[157,1,12,144,0,100,108,0] 2:[357,33,59,26,239,279,0,357] 3:[520,337,46,42,95,174,112,0] 4:[313,48,115,71,79,205,173,0] 5:[135,66,22,18,29,27,37,0]. class별 Y/N/미기재 = BASE 15/437/33, BASE-TPL 195/0/59, PACK 121/154/26, PROJECT 99/104/239. 요약 표 10행(부분 5, 합계 1, 분류 4)과 일치"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "2행 등록 뒤 값: 합본 1482행 = 부분표 행 수 합 1482(157+357+520+313+135). 요약 4행, 16행, 37행이 1,482 기준임"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "어긋남 0건. 4개 분류 밖 class 0건, (part,file,item_id) 중복 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 14:33:40 python -c csv 집계 1회. 반영 전 → 반영 뒤: 어긋남 0건 → 0건(파일을 고치지 않음). asset_class.csv 수정 시각 2026-12-16 08:14:59, asset_class_summary.md 14:16:30",
+    "obsolete": null,
+    "note": "asset_class_summary.md:3-4 와 :16 이 1,482행(1,480 + 2) 기준으로 앞선 반영 20261216084238_SELF(합본 12-16 08:14 판 셈으로 다시 씀)에서 이미 갱신됨. 파일을 수정하지 않음",
+    "followups": []
+  }
 }

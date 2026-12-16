@@ -1309,6 +1309,13 @@ def cmd_build(sid, part):
         for x in bad[:50]:
             out('[FAIL] 결과 검사: ' + x)
         os.replace(f, os.path.join(D.d, f'_검사실패_{part}.xlsx')); return 5
+    if part == 'design':  # 2026-12-16 사용자 지시 '화면 설계서는 TO-BE 기준'(10_RULES_KEEP.md H25): 본문에 AS-IS 컨트롤 이름, 소스 경로가 나오면 실패
+        import doc_basis_check
+        bb, _n = doc_basis_check.check_design(sid, [f])
+        if bb:
+            for x in bb[:50]:
+                out(f"[FAIL] TO-BE 기준 검사: {x['at']} AS-IS 항목 {x['asis']} | {x['text']}")
+            os.replace(f, os.path.join(D.d, f'_검사실패_{part}.xlsx')); return 5
     doc_archive.archive_previous(f)
     out(f'[OK] {rel(f)} (시트 {len(wb.sheetnames)}개, {os.path.getsize(f) // 1024}KB)')
     return 0

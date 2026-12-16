@@ -1,0 +1,58 @@
+{
+  "id": "20261216000303_INC",
+  "at": "2026-12-16T00:03:03+09:00",
+  "ms": 1797346983342,
+  "source": "incident",
+  "status": "applied",
+  "sig": "batch job 우선권 시한이 목록 밖 긴급 안 반영 시간도 진행으로 세고 반영 자리를 못 잡으면 대기 사유를 남김",
+  "title": "BATCH JOB 우선권 시한이 목록 밖 긴급 안 반영 시간도 진행으로 세고, 반영 자리를 못 잡으면 대기 사유를 남김",
+  "evidence": "events.jsonl 23:08:04~23:43:38 apply.start, selfcheck.autoapply 4쌍이 모두 목록 밖 안. batch.json lastEndMs = runMs 23:03:15, endedN 0. orch-selfcheck.js:1771 lastEndOf 는 st.order 항목 기록만 셈. :1782 batchYieldMin 30분 초과로 batchYield '' 반환. :2103 빠른 반영 경로가 batchYield('selfcheck') 에 걸림. 23:49:54 ai.slot take review, 23:53:49 take 사건. 23:50:33~23:56:33 selfcheck.solo 7회, apply.start 0건. :1946 busy 경로에 bjWait 없음. 같은 lastEndOf 보정 이력 = :1761~1763(12-03), :1768~1770(12-04)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js"
+  ],
+  "before_after": "전: lastEndOf = max(lastEndMs, 목록 항목 applyStartMs, history 끝 시각, repair.at). 목록 밖 긴급 안이 30분 넘게 반영되면 우선권이 꺼져 다른 AI 일이 자리를 가져감. busy 로 돌아오면 사유 없음. 후: (1) 모듈 변수 lastAutoApplyEndMs 를 autoApplyNext 의 단건·병렬 finally 에서 Date.now() 로 기록함. (2) lastEndOf 가 applying 이 참이면 now, lastAutoApplyEndMs, st.urgentIds 안 각각의 appliedMs·applyStartMs 중 st.runMs 뒤 값도 셈. urgentIds 는 batch.json 에 저장되므로 창 다시 로드 뒤에도 남음. (3) r.why === 'busy' 로 돌아오면 pushBack 전에 bjWait(`AI 자리 다른 일 사용 중(${owner}), 반영 자리 못 잡음`) 를 남김. owner 는 orch-agent status() 의 current id.",
+  "verify": "node tools/VibeManager/test/t_orch_batch_yield.js tools/VibeManager 에 재현 시험 추가: runMs = T, lastEndMs = T, 목록 항목 기록 없음, urgentIds 1건 appliedMs = T+40분, 지금 = T+45분. 기대: 전 batchYield('review_x') = '', 후 = 'BATCH JOB 반영 대기 1건 먼저'. 대상 파일 시험(node tools/VibeManager/test/run_all.js)과 node --check tools/VibeManager/orch-selfcheck.js 통과. 지금 잰 값: 미측정(반영 전). 기대 실측: 다음 BATCH JOB run 에서 목록 밖 반영이 이어지는 동안 ai.slot take owner review 나 사건이 끼지 않고, U43 상세에 대기 사유가 적힘",
+  "rollback": "orch-selfcheck.js, t_orch_batch_yield.js 를 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 lastEndOf 시한 오판으로 BATCH JOB 이 AI 자리를 놓친 사례 3건: 12-03 lastEndMs 가 tick 에서만 바뀜(:1761), 12-04 실패 뒤 다시 시도 시각 안 셈(:1768), 12-15 목록 밖 긴급 안 반영 안 셈(이번). 세 사례의 공통 원인은 진행 시각을 목록 항목 기록에서만 읽는 가정이어서, 이번 run 의 반영 활동을 같이 세도록 바꿈",
+  "incident": "20261215_235007_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T00:44:01+09:00",
+      "by": "사용자 지시(VMA 00:41)",
+      "what": "VMA 세션에서 반영: orch-selfcheck.js lastEndOf, lastAutoApplyEndMs, busy 때 bjWait · 시험 t_orch_batch_yield.js 64 PASS · 창 다시 로드 뒤 적용"
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U43"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "lastEndOf"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "autoApplyNext"
+      }
+    ],
+    "events": [
+      {
+        "type": "ai.slot",
+        "noRunId": false,
+        "running": false,
+        "where": {
+          "state": "take",
+          "owner": "review"
+        }
+      }
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "appliedMs": 1797349441375
+}

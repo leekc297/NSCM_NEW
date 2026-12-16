@@ -1,0 +1,30 @@
+{
+  "id": "20261216085928_SELF",
+  "at": "2026-12-16T08:59:28+09:00",
+  "ms": 1797379168499,
+  "source": "self",
+  "status": "pending",
+  "sig": "base tpl n건 role security secret scan secret tracked skill.md 과 secret_scan.py 의 split_list.csv 분리 행 추가",
+  "title": "BASE-TPL 2건(role-security-secret-scan, secret-tracked SKILL.md)과 secret_scan.py 의 split_list.csv 분리 행 추가",
+  "evidence": "split_list.csv 에서 5개 경로 검색 결과 0건(python -I 확인). move_list 는 BASE-TPL 3건을 'NSCM 값 분리 뒤 이동'으로 두었으나 나누는 방법 행이 없음",
+  "targets": [
+    "Doc/vm_multi_project/p9/split_list.csv"
+  ],
+  "before_after": "split_list.csv 에 3개 경로 행 0건 → 3건(대상 줄, NSCM 낱말, 나누는 방법)",
+  "verify": "python -I 로 split_list.csv 파일 열에서 3개 경로 행 수 확인. 지금 0, 기대 3",
+  "rollback": "추가 행 3건 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213190951_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797380892572,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "20261216105617_SELF",
+  "at": "2026-12-16T10:56:17+09:00",
+  "ms": 1797386177789,
+  "source": "self",
+  "status": "applied",
+  "sig": "gen_patches.py 가 고정 경로 없는 cmd psn 행을 그대로로 적고 index.csv n행만 바꾸기 rn",
+  "title": "gen_patches.py 가 고정 경로 없는 cmd, ps1 행을 그대로로 적고 index.csv 의 해당 18행만 바꾸기",
+  "evidence": "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:535-538 이 cmd, ps1 행을 소스와 상관없이 수동으로 적음. 2026-12-16 index.csv 처리=수동, .cmd/.ps1 행 18건(refs 153~157, 260, 261, 415, 764~773). tools/**/*.{cmd,ps1} 의 Projects\\NSCM 문자열은 tools/AsisFacts/db.ps1:3 주석 1건뿐임. 20261214175458_SELF 가 실행 줄을 vibe_ctx.project_root() 방식으로 바꿈. 직전 반영(20261214175457_SELF) 실패 원인은 기대값 8이 그 반영 전 기준이었던 것임 (반영 실패한 20261214175457_SELF 를 고친 안 · 원인 검증 기대값이 틀렸습니다. 기대값 8(run-e2e.cmd, harness_pipeline.cmd, harness_pkg.cmd, harness_repair.cmd, harness-stop-gate.ps1)은 20261214175458_SELF 반영 전 소스 기준입니다. 2026-12-16 10:5x 반영 결과(repair_20261214175457_SELF.json result.verify_items[0].note)는 '반영 전 18 → 반영 뒤 0, 기대값 바로잡음 인정 안 됨'이었습니다. 지금 tools/**/*.{cmd,ps1} 에서 고정 경로 문자열이 남은 곳은 tools/AsisFacts/db.ps1:3 주석 1건입니다(Grep 2026-12-16). 편집이 되돌려진 지금 index.csv 는 처리=수동이고 .cmd/.ps1 인 행이 18건입니다(1569행 중). 생성기 gen_patches.py:535-538 은 cmd, ps1 행을 일괄 수동으로 적습니다. 컴파일, 생성기 전체 실행, diff 7개 동일 비교는 통과했고, 실패는 기대값 1건입니다.)",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+    "Doc/vm_multi_project/p9/patches/index.csv"
+  ],
+  "before_after": "cmd, ps1 행 전부 수동 → 파일에서 주석 줄(REM, ::, #, <# #>)을 뺀 실행 줄에 Projects\\NSCM 고정 경로가 있으면 수동, 없으면 그대로. index.csv 는 생성기로 통째로 다시 쓰지 않고, 처리=수동이며 .cmd/.ps1 인 18행의 처리, 사유 칸만 새 판정으로 바꿈. 총 1569행을 유지함. 통째로 다시 쓰면 같은 묶음 move_list.csv 변경분이 섞여 387행이 바뀜",
+  "verify": "1) python -m py_compile Doc/vm_multi_project/p9/patches/_gen/gen_patches.py → 오류 없음. 2) python -c 로 index.csv 의 처리=수동이고 파일 끝이 .cmd/.ps1 인 행 수를 셈: 반영 전 18(2026-12-16 잼) → 반영 뒤 기대 0. 3) index.csv 총 행 수: 반영 전 1569 → 반영 뒤 1569. 반영 전과 다른 행은 refs 153~157, 260, 261, 415, 764~773 의 18행뿐임. 4) tools/AsisFacts/db.ps1 3번째 줄(주석)은 고정 경로로 세지 않음",
+  "rollback": "gen_patches.py, index.csv 를 반영 전 백업(.bak_<태그>)으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 10:56:17",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261214175457_SELF 에서): 검증 기대값 8 → 0 바로잡음"
+    },
+    {
+      "at": "2026-12-16T14:17:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T14:17:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:13:57), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1417"
+    },
+    {
+      "at": "2026-12-16T14:18:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T14:20:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T14:20:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-16 14:2x 실행. 반영 전 Grep: tools/**/*.{cmd,ps1} 의 Projects\\NSCM 문자열은 tools/AsisFacts/db.ps1:3 주석 1건뿐임. index.csv 처리=수동 cmd/ps1 18행, 총 1569행. 반영 뒤 py_compile COMPILE_OK. fix_index_105617.py 'touched 18 bom True nl \\r\\n'. check_index_105617.py 'rows before 1569 after 1569', 'manual cmd/ps1 after  · 변경 15개 파일 · 대상 목록 밖 변경 9개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/_doc_inputs_logs/recap_20261216_p/SSP0005.png, Doc/_doc_inputs_logs/recap_20261216_p/SSP0005.ui.json, Doc/_doc_inputs_logs/recap_20261216_p/_capture_log.csv",
+      "log": ".vibe\\logs\\2026-12-16T14-18-01_20261216105617SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 0.8497440000000002,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_inputs_logs/recap_20261216_p/SSP0005.png",
+        "Doc/_doc_inputs_logs/recap_20261216_p/SSP0005.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216_p/_capture_log.csv",
+        "Doc/_doc_inputs_logs/recap_20261216_p2/SSP0020.png",
+        "Doc/_doc_inputs_logs/recap_20261216_p2/SSP0020.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216_p2/_capture_log.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209125649_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261214175457_SELF",
+  "repairRoot": "20261214175457_SELF",
+  "repairDepth": 1,
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797398266354,
+  "autoFp": "095b3d3740",
+  "applyStartMs": 1797398281939,
+  "aiEndMs": 1797398392414,
+  "verifyJudge": {
+    "at": "2026-12-16T14:20:00+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1417",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797398400081,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile Doc/vm_multi_project/p9/patches/_gen/gen_patches.py → COMPILE_OK(편집 뒤), 오류 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "check_index_105617.py: 처리=수동이고 파일 끝이 .cmd/.ps1 인 행 수 반영 전 18 → 반영 뒤 'manual cmd/ps1 after 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'rows before 1569 after 1569', 'changed rows 18 [153,154,155,156,157,260,261,415,764,765,766,767,768,769,770,771,772,773]'. git diff --stat index.csv = 18 insertions, 18 deletions. BOM, CRLF 유지(raw 줄 수 1570 → 1570)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "shell_fixed_lines('tools/AsisFacts/db.ps1','ps1') → set(). 3번째 줄은 <# #> 블록 안 주석이라 세지 않음. 표본 시험 t105617.py: ps1 {5}, cmd {3} OK(주석, REM, :: 줄 제외)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+      "Doc/vm_multi_project/p9/patches/index.csv"
+    ],
+    "verify_result": "2026-12-16 14:2x 실행. 반영 전 Grep: tools/**/*.{cmd,ps1} 의 Projects\\NSCM 문자열은 tools/AsisFacts/db.ps1:3 주석 1건뿐임. index.csv 처리=수동 cmd/ps1 18행, 총 1569행. 반영 뒤 py_compile COMPILE_OK. fix_index_105617.py 'touched 18 bom True nl \\r\\n'. check_index_105617.py 'rows before 1569 after 1569', 'manual cmd/ps1 after 0', 'changed rows 18', 'db.ps1 hits set()'. git diff --stat 18 insertions(+), 18 deletions(-). 표본 시험 'ps1 {5} cmd {3} OK'. 전체 시험(run_all.js)과 생성기 전체 실행은 지시에 따라 실행하지 않음",
+    "obsolete": null,
+    "note": "gen_patches.py 에 shell_fixed_lines 를 추가함. cmd, ps1 에서 주석 줄(REM, ::, #, <# #> 블록)을 뺀 실행 줄에 Projects\\NSCM 이 있는 줄 번호만 돌려줌. 판정은 그 줄이면 수동, 아니면 그대로, 파일 없으면 수동임(gen_patches.py:572-581). index.csv 는 생성기로 다시 쓰지 않고 같은 함수로 18행의 처리, 사유 칸만 바꿈. 반영 전 사본 %TEMP%/index_before_105617.csv 가 있음. 임시 스크립트 3개(fix_index_105617.py, check_index_105617.py, t105617.py)는 %TEMP% 에 남김",
+    "followups": []
+  },
+  "snap": "prop_20261216105617_SELF",
+  "earlyClosed": "2026-12-16T14:20:00+09:00"
+}

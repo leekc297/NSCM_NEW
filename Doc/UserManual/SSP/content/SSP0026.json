@@ -1,0 +1,136 @@
+{
+ "id": "SSP0026",
+ "uiName": "SSP Request(Mobility & IT)",
+ "menuPath": "SSP> Shipping Schedule> SSP Request(Mobility & IT)",
+ "captures": [
+  "captures/SSP0026.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0026/",
+  "Doc/asisfacts/screens/SSP0026/"
+ ],
+ "buttons": [
+  "Shipment Request Detail Excel:UPLOAD",
+  "Shipment Request Detail Excel:UPLOAD_SAVE",
+  "bodItem:SEARCH",
+  "cell:SAVE",
+  "cell:SEARCH",
+  "itemByDivisionPopup:SEARCH",
+  "main:DELETE",
+  "main:EDIT",
+  "main:EXCEL",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH",
+  "main:UPLOAD",
+  "pack:SAVE",
+  "pack:SEARCH",
+  "requestDetail:SAVE",
+  "requestDetail:SEARCH",
+  "requestDetailExcel:SEARCH",
+  "resultDetail:SEARCH",
+  "spreadTitle:SEARCH"
+ ],
+ "definition": "Mobility & IT(Div 40) 모델의 출하요청(Ship Req) 수량을 일, 주, 월 단위로 입력하고 출하요청 상세와 출하 실적을 조회하는 화면",
+ "pages": [
+  {
+   "title": "SSP Request(Mobility & IT)",
+   "keyPoint": "Cell Biz 탭은 Lookup PGM_AUTH_ID 에 등록된 사용자 그룹에만 보임. Cell Biz 탭에서는 아래 상세 영역과 Excel Form, Excel Upload 버튼이 사라짐.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.15,
+     "y": 0.14
+    },
+    {
+     "no": 2,
+     "x": 0.413,
+     "y": 0.231
+    },
+    {
+     "no": 3,
+     "x": 0.142,
+     "y": 0.268
+    },
+    {
+     "no": 4,
+     "x": 0.16,
+     "y": 0.545
+    },
+    {
+     "no": 5,
+     "x": 0.142,
+     "y": 0.592
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 40 Mobility & IT Battery 로 고정되며 입력 불가",
+      "Team, End Customer, Sales Site: 복수 선택 가능. Team → End Customer → Sales Site 순서로 앞 조건에 맞는 값만 콤보에 나옴",
+      "Period: 시작일, 종료일 입력. 비어 있으면 \"조회 기간을 입력하세요.\", 시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\", 1년 7일을 넘으면 \"최대 조회일은 From Date + {0} 입니다.\" 메시지 표시",
+      "PJT, Model/Nickname: 돋보기를 누르면 찾기 팝업이 열림",
+      "Search(F5) 옆 펼침 버튼: Plant Site(복수 선택), Bucket(Daily, Weekly, Monthly) 조건이 있음. Bucket 은 메인 그리드 날짜 칸 단위를 바꿈"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Measure(첫 아이콘): Measure 선택 팝업이 열리고 고른 Measure 행만 메인 그리드에 보임",
+      "Excel Form: 현재 조회 조건으로 Shipment Request Detail Excel 양식(Div, FromSite, ToSite, ShipTo, Model, yyyyMMdd, Qty, Trans Mode, Incoterms, FCST Type)을 내려받음. Pack Biz 탭에서만 보임",
+      "Excel Upload: Excel File 선택 → Upload(검증) → Save(적재) 순서로 처리함. Success 가 1건 이상일 때 Save 가 켜지고, 완료되면 \"Excel 업로드가 완료되었습니다. 재조회합니다.\" 메시지 표시. Pack Biz 탭에서만 보임",
+      "Insert(F8): Cell Biz 메인 그리드 또는 Shipment Request Detail 탭에 새 행을 추가함. Pack Biz 메인 그리드에서는 동작하지 않음",
+      "Delete(F9): 저장 전 새 행만 지움. 조회된 행은 지워지지 않음",
+      "Save(F7): 커서가 있는 그리드에 적용됨. 바뀐 값이 없으면 \"수정한 내용이 없습니다.\", 저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 다시 조회함",
+      "Insert, Delete, Save 는 Edit 버튼 권한이 있는 사용자에게만 동작함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Pack Biz, Cell Biz 메인 그리드",
+     "lines": [
+      "필수 칸: Div, Model, From ( Plant ), To ( Sales-Site ), Trans Mode, Incoterms, Measure(제목 앞 빨간 점). Cell Biz 는 FCST Type 도 필수임",
+      "Pack Biz Measure 행: SCP Ship Plan, Ship Req, Ship Result, Pack FP, Total(Plan), Total(Req), W/H BOH(Plan), W/H BOH(Req)",
+      "Cell Biz Measure 행: SCP Ship Plan, Ship Req, Ship Plan, Post Process Plan, Site-Move Plan, W/H in Plan, Total(Plan), Total(Req), W/H BOH(Plan), W/H BOH(Req)",
+      "입력 칸: Ship Req 행의 날짜 칸. 확정일까지 칸은 회색으로 표시됨. 주, 월 칸에 넣은 값은 Division 기본요일(Lookup DEFAULT_BUCKET_DAY) 날짜로 나눠 들어가고, 저장은 일 칸 값으로 처리함",
+      "Cell Biz 새 행: Model, From ( Plant ), To ( Sales-Site ), FCST Type, Trans Mode, Incoterms 와 확정일 다음 날 이후 일 칸을 입력함. Model 칸 더블클릭은 품목 찾기 팝업, Trans Mode 칸 더블클릭은 BOD 팝업을 호출. Model 이 비어 있으면 \"먼저 {0}을(를) 선택하십시오.\" 메시지 표시",
+      "Pack Biz 행을 더블클릭하면 그 행 Model, To Site, 날짜로 아래 Shipment Request Detail 을 다시 조회함",
+      "저장 전 검사: 필수 칸이 비면 \"{0} 값은 필수 입력 항목입니다.\", 같은 키 행이 있으면 \"저장시 중복 오류가 발생하였습니다.\", 음수 수량이면 \"0보다 큰 정수를 입력하십시오.\" 메시지 표시. 메인 그리드는 확인 창 없이 저장함"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "아래 상세 조회 조건",
+     "lines": [
+      "Shipment Date: 상세 조회 기간. Period 와 같은 기간 검사를 함",
+      "Model/Nickname: 돋보기로 품목 찾기 팝업을 호출",
+      "Lot ID, Requestor: Shipment Request Detail 탭에서만 보임. Requestor 는 돋보기로 사용자 찾기 팝업을 호출",
+      "Search: 활성 탭 그리드만 조회함"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "Shipment Request Detail, Shipment Result Detail 탭",
+     "lines": [
+      "Shipment Request Detail 필수 입력: Div, From Site, To Site, Ship to, Model, FCST Type, Shipment Date, Qty, Trans Mode, Incoterms(제목 앞 빨간 점)",
+      "새 행: To Site 를 고르면 Ship to 콤보가 다시 채워짐. Model 칸을 더블클릭하면 품목 찾기 팝업이 열리며, From Site 또는 To Site 가 비어 있으면 \"먼저 {0}을(를) 선택하십시오.\" 메시지 표시",
+      "기존 행: EDIT_FLAG 가 Y 인 행의 Qty, Remark 만 수정 가능",
+      "저장 전 검사: 필수 칸, 중복 행, 날짜 형식(\"유효한 날짜 형식이 아닙니다. {0}\")을 확인하고 \"저장 하시겠습니까?\" 확인 뒤 저장함",
+      "저장 결과: BOD 가 맞지 않으면 \"Div, From Site, To Site 에 해당되는 BOD(Trans mode, Incoterms) 정보가 유효하지 않습니다.\", 확정일 이전 출하일이면 \"{0} 이전 출하일은 입력할 수 없습니다.\" 메시지 표시",
+      "Shipment Result Detail: 출하 실적(From ( Plant ), To ( Sales-Site ), Model, Qty, Shipment Date, Ship to)을 보여 줌. 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Pack Biz, Cell Biz 별로 모델과 From(Plant) → To(Sales-Site) 단위 SCP Ship Plan, Ship Req, Ship Result, 재고 Measure 를 날짜 칸으로 보고 Ship Req 수량을 입력하는 화면임",
+  "위쪽 조회 조건, Pack Biz, Cell Biz 탭 메인 그리드, 아래 상세 조회 조건, Shipment Request Detail, Shipment Result Detail 탭으로 구성됨",
+  "Search(F5) → 메인 그리드 Ship Req 행 입력 또는 메인 행 더블클릭 → 아래 Shipment Request Detail 에서 건별 입력 → Save 순서로 작업함",
+  "저장한 출하요청은 SSP Plan(Mobility & IT), SSP Plan(Auto & ESS), SSP Request(Auto&ESS), SSP Change Request Confirm 화면에서 읽음"
+ ]
+}

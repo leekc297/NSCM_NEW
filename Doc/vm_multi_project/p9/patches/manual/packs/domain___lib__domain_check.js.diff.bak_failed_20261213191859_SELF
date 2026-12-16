@@ -1,0 +1,21 @@
+diff --git a/tools/packs/domain/_lib/domain_check.js b/tools/packs/domain/_lib/domain_check.js
+--- a/tools/packs/domain/_lib/domain_check.js
++++ b/tools/packs/domain/_lib/domain_check.js
+@@ -19,7 +19,7 @@
+ 
+ const LIB = __dirname;
+ const DOMAIN = path.resolve(LIB, '..');
+-const ROOT = path.resolve(LIB, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const CONTRACT = path.join(ROOT, 'tools', 'packs', 'domainpack_v1.json');
+ const COMPONENTS = path.join(ROOT, 'tools', 'catalog', 'components.json');
+ const BUSINESS = path.join(ROOT, 'tools', 'catalog', 'business_needs.json');
+@@ -342,7 +342,7 @@
+       ['화면 ID DMF0082', '참고 DMF0082 화면'],
+       ['화면 ID GSCM_MAIN', 'GSCM_MAIN'],
+       ['사내 서버 주소', 'host 59.19.252.148:2521'],
+-      ['경로 C:\\Projects\\NSCM', 'C:\\Projects\\NSCM\\Doc']
++      ['경로 C:\\Projects\\NSCM', path.join(require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'Doc')]
+     ];
+     fcases.forEach(([label, text], i) => {
+       const d = make(`domain-mesf${i}`, { 'rules/sample.md': `# 표본\n${text}\n` });

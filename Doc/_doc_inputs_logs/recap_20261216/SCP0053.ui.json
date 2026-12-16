@@ -1,0 +1,152 @@
+{
+ "title": "SCP BOM (Cell~Pack)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Parent Item",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Child Item",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Alter BOM",
+   "required": false,
+   "kind": "체크박스",
+   "value": "선택 안 함",
+   "disabled": false,
+   "x": 650,
+   "y": 191,
+   "w": 339,
+   "h": 20
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총25,048건",
+   "headers": [
+    "Div",
+    "Plant Code",
+    "Model",
+    "Model Name",
+    "BOM Level",
+    "Parent Item",
+    "Parent Item Name",
+    "Child Item",
+    "Child Item Name",
+    "Common Cell",
+    "Alt ID",
+    "Alt Priority",
+    "Effective Start Date",
+    "Effective End Date",
+    "Eco Code"
+   ],
+   "visibleRows": 36,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0053",
+ "menu": "SCP BOM (Cell~Pack)",
+ "url": "/view/SCP0053",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:47:35.056Z"
+}

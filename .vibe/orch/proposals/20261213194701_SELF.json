@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:47:01+09:00",
   "ms": 1797158821441,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "ctx_core_root.diff 조각 n개를 지금 소스에 맞게 다시 만들기",
   "title": "ctx_core_root.diff 조각 4개를 지금 소스에 맞게 다시 만들기",
   "evidence": "2026-12-13 19:46 문맥 일치 검사에서 붙음 8, 안 붙음 4: tools/VibeManager/vibe-ctx.js @235, @479, tools/Harness/vibe_ctx.py @477, tools/VibeManager/test/t_vibe_ctx.js @16. @235 조각이 빠지면 resolve 결과에 core 가 없어 project.json core.root 지정이 packsDirOf 에 전달되지 않음",
@@ -18,13 +18,79 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T17:29:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T17:30:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10072, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1730"
+    },
+    {
+      "at": "2026-12-16T17:30:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T17:31:28+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261216135014_SELF 으로 이미 해결됨(AI 확인: 앞선 반영 20261216135014_SELF 가 ctx_core_root.diff 조각을 지금 소스에 맞춰 다시 만들어 이 안의 before_after 가 이미 들어 있음. 옛 @235 조각은 diff 5-13줄 @272 로 바뀌었고 vibe-ctx.js 272줄과 일치함. 옛 @479 → @459(diff 57줄), vibe_ctx.py @477 → @). 고치지 않고 대체 처리 · 반영 중 바뀐 다른 파일 5개(AI 편집 아님)는 그대로 둠: Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/harness.diff, Doc/vm_multi_project/p9/patches/index.csv, Doc/vm_multi_project/p9/patches/packs.diff, Doc/vm_multi_project/p9/refs.csv"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209150719_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797409798665,
+  "autoFp": "47cadc031a",
+  "applyStartMs": 1797409830305,
+  "aiEndMs": 1797409881413,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "git apply --check Doc/vm_multi_project/p9/patches/ctx_core_root.diff.",
+      "why": "git apply --check Doc/vm_multi_project/p9/patches/ctx_core_root.diff 를 Bash, PowerShell 로 각각 실행했으나 둘 다 'This command requires approval' 로 차단됨. 실행 권한 확인 때문에 실행하지 못함. 같은 판정을 v2 문맥 검사로 대신함",
+      "status": "open",
+      "at": "2026-12-16T17:31:27+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T17:31:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "supersededBy": "20261216135014_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261216135014_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "git apply --check Doc/vm_multi_project/p9/patches/ctx_core_root.diff 를 Bash, PowerShell 로 각각 실행했으나 둘 다 'This command requires approval' 로 차단됨. 실행 권한 확인 때문에 실행하지 못함. 같은 판정을 v2 문맥 검사로 대신함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -I %TEMP%/ctx_hunk_check.py 로 조각 12개의 문맥 줄과 삭제 줄을 지금 소스의 적힌 줄 번호와 대조함. 출력 'ok 12 miss 0'(vibe-ctx.js @272,@317,@340,@355,@459,@533 / vibe_ctx.py @559,@579,@594,@686 / t_vibe_ctx.js @18,@360 모두 exact). 조각 머리 줄 수 검사 'hunks 12 count_mismatch 0'. 반영 전 안 붙음 4(2026-12-13 19:46 기록) → 지금 0. 기대값 오류 0, 안 붙음 0 과 맞음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 17:3x. 문맥 일치 검사 출력 'ok 12 miss 0', 조각 머리 줄 수 'hunks 12 count_mismatch 0'. 대상 소스 3개 파일에 coreRootOf, core_root_of 0건이라 아직 적용 전 상태임. 반영 전(12-13) 안 붙음 4 → 지금 0. git apply --check 는 권한 확인 차단으로 미실행",
+    "obsolete": null,
+    "followups": [],
+    "note": "앞선 반영 20261216135014_SELF 가 ctx_core_root.diff 조각을 지금 소스에 맞춰 다시 만들어 이 안의 before_after 가 이미 들어 있음. 옛 @235 조각은 diff 5-13줄 @272 로 바뀌었고 vibe-ctx.js 272줄과 일치함. 옛 @479 → @459(diff 57줄), vibe_ctx.py @477 → @686(diff 136줄), t_vibe_ctx.js @16 → @18(diff 188줄). 더하는 줄은 바꾸지 않았으므로 파일을 고치지 않음. git apply --check 는 이 세션에서 권한 확인에 걸려 차단됨"
+  }
 }

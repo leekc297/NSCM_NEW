@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C30,기호,계약에 없음 → divis,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ItemByDivisionModal(preSearchParams: divisionId), 콤마 다중 → searchParams.itemId. 한계: AS-IS scmSite(txtPlantSite) 컨텍스트는 공용 COM0008 팝업 요청 계약에 없음 → division 만 전달(자매 동일)",문장
+4.AS-IS↔TO-BE 매핑,A64,기호,S-IS 없음 → TO-BE,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),셀 병합/Freeze/셀콤보/PIVOT/Measure/조건부색: AS-IS 없음 → TO-BE 없음.,문장

@@ -1,0 +1,81 @@
+{
+ "id": "SCP0024",
+ "uiName": "Production Plan Fix",
+ "menuPath": "SCP> Supply Plan> Production Plan Fix",
+ "captures": [
+  "captures/SCP0024.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0024/",
+  "Doc/asisfacts/screens/SCP0024/"
+ ],
+ "buttons": [
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "생산계획에서 Fix 된 수량과 Fix Reason 을 Line, Material 별로 조회하고 Fix 를 해제(Unfix)하는 화면",
+ "pages": [
+  {
+   "title": "Production Plan Fix",
+   "keyPoint": "Unfix 는 셀을 직접 골라야 동작함. 수량이 없는 빈 셀만 고르면 해제할 데이터가 없다는 메시지가 뜸.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.15,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.668,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Operation group: 필수. 단일 선택",
+      "Plant Site, Line: 콤보에서 고름. 기본값 ALL",
+      "Electrode: EE Division 에서만 입력 가능",
+      "Period: 필수. 기본값은 오늘부터 52주. 달력의 W26, W52 를 누르면 오늘 기준 26주, 52주로 바뀜",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 바꾸면 다시 조회하지 않고 일, 주, 월 컬럼 표시만 바뀜",
+      "Material: 직접 입력하거나 돋보기 버튼으로 자재 찾기 팝업에서 고름",
+      "필수 값이 비었으면 \"{0} 값은 필수 입력 항목입니다.\", 시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\", 기간이 시작일 + 1년 7개월 7일 이상이면 \"최대 조회일은 From Date + {0} 입니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Unfix: 그리드에서 셀을 고른 뒤 누르면 \"삭제 하시겠습니까?\" 확인 뒤 Fix 가 해제됨. 저장되면 \"{0}개의 데이터가 저장되었습니다.\" 메시지가 뜨고 다시 조회됨",
+      "셀을 고르지 않았으면 \"날짜 선택 후 입력하세요.\", 고른 셀에 수량이 없으면 \"삭제할 데이터가 없습니다.\" 메시지가 뜸",
+      "SAVE 권한이 없으면 \"권한이 없습니다.\" 메시지가 뜸. 조회 전에는 눌러도 동작하지 않음",
+      "Sum: 체크하면 Daily 에서 주, 월 합계, Weekly 에서 월 합계 컬럼이 보임",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Model 그리드",
+     "lines": [
+      "고정 컬럼: Div, Operation Group, Plant Site, Material, Nick Name, Line, Operation ID, Measure. EE Division 은 Origin Div, Electrode Type 이 더 보임",
+      "Measure 행: Prod Plan, Fix Reason",
+      "Measure 오른쪽에 Period 기간의 일, 주, 월 컬럼이 펼쳐짐. 토요일 헤더는 파란색, 일요일 헤더는 빨간색으로 표시됨"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Production Plan Line 화면에서 Fix 한 생산계획 수량을 기간 컬럼으로 펼쳐 보고, 고른 셀의 Fix 를 해제하는 화면임",
+  "위쪽 조회 조건, 아래 Model 그리드 1개로 구성됨. Insert, Delete, Save 버튼 없음. Material 찾기 팝업이 있음",
+  "Div, Operation group, Period 선택 → Search(F5) → Prod Plan 행의 일자 셀 선택 → Unfix 순서로 작업함",
+  "Fix 는 Production Plan Line 화면에서 함"
+ ]
+}

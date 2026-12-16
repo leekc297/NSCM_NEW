@@ -3,7 +3,7 @@
   "at": "2026-12-15T03:47:39+09:00",
   "ms": 1797274059730,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "engine hotreload stale detector",
   "title": "반영 뒤 바로 다시 읽기(hotReload)를 VMO 엔진 프로세스에도 적용해 자가진단이 옛 감지기로 판정하지 않게 함",
   "evidence": "입력 key S13|U49 3건(openIncidents 20261214_121043_R12_ALL, 20261214_121042_R12_ALL_2, 20261214_094030_R12_ALL_2), S13|U21|게이트 시험|20261210180620_SELF|1797210448000. [소스] orch-selfcheck.js:878 ENGINE_CHECKS 에 S13, S14, S15 포함, :893~901 runCheck 가 S13 을 엔진의 _s13Scan 으로 돌림. :313~350 hotReload 와 :371~376 applySynced 는 부른 프로세스(확장)의 require.cache 만 바꿈. vmo-engine.js:73 엔진은 require 로 한 번 읽은 모듈을 계속 씀. vmo-engine.js 를 부르는 곳(extension.js:1168, 1207, orch-history.js:646, orch-selfcheck.js:880)에 다시 읽기 뒤 엔진에 알리거나 엔진을 새로 띄우는 코드 없음. [기록] procs.jsonl: 엔진 pid 43088 시작 2026-12-14 21:42:48, 그 뒤 시작, 종료 줄 없음. events.jsonl selfcheck.hotreload: 2026-12-15 01:21:46 과 03:13:20 orch-usercheck.js, 00:44:54 orch-ladder.js, orch-usercheck.js(pid 69360 = 확장). 설치본 orch-usercheck.js:1676 에 새 조건 cont 가 있음. 이 조건으로 U49 3건의 회차를 나누면 189초와 177초, 173초와 167초, 230초와 233초로 기준 300초 아래인데(3건의 해당 회차는 restaleNo 0, why 에 '다시 잼' 없음, 앞 회차 ran 에 S2 있음) 03:38 결과(info.proc engine)는 384초, 355초, 494초 1회로 합쳐 fail 로 냄",
@@ -107,7 +107,89 @@
   "levelWhy": "같은 규칙(R12 S13)에서 고친 뒤에도 옛 판정이 남은 사례 2종. 1) U49 3건: 12-15 01:21 반영 뒤 정기 점검 5회(01:27, 02:14, 02:33, 03:04, 03:38)가 돌았고 03:38 결과에 3건이 남음. 2) U21 게이트 시험 14건: 00:44 반영한 '원인이 없어진 공통 시험 실패' 제외가 03:38 결과에 없음(새 조건으로 센 건수는 미측정). 공통 원인 = 엔진 프로세스가 모듈을 다시 읽지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-15T23:20:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T23:20:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 112개 파일 통과, 시험 315/317개 파일 통과(PASS 9481, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 23:19:46), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261215_self2320"
+    },
+    {
+      "at": "2026-12-15T23:20:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15T23:28:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 316/318개 파일 통과(PASS 9493, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-15T23:28:12+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v4 전체 10건) → 창 다시 로드 뒤 HOT 파일을 처음 반영하면 1건 이상 (창 다시 로드 뒤 확인) / v3 3) events.jsonl 의 selfcheck.hotreload 중 proc 'engine' 줄: 반영 전 0건(2026-12-15 조회 (events.jsonl selfcheck.hotreload 12건 중 proc engine 0건(2026-1)"
+    },
+    {
+      "at": "2026-12-15T23:28:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-15 23:2x. t_engine_hotreload.js 반영 전 실패(TypeError) → 반영 뒤 ALL PASS(PASS 12). t_vmo_engine.js PASS 28 → 28 ALL PASS. t_orch_hotreload.js ALL PASS 42 → ALL PASS 42. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: '문장 477 | 위반 1 | 수식어 1'(반영 전 1 → 반영 뒤 1). t_engine_ho · 변경 41개 파일 · 대상 목록 밖 변경 39개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, Doc/asisfacts/agent/SCM0014/_bundle.md, Doc/asisfacts/agent/SCM0014/_prompt.txt",
+      "log": ".vibe\\logs\\2026-12-15T23-20-17_claude_orch.log",
+      "sec": 284,
+      "costUsd": 1.4402625999999998,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/asisfacts/agent/SCM0014/_bundle.md",
+        "Doc/asisfacts/agent/SCM0014/_prompt.txt",
+        "Doc/asisfacts/agent/SCP0039/_bundle.md",
+        "Doc/asisfacts/agent/SCP0039/_prompt.txt",
+        "Doc/asisfacts/agent/SCP0121/_gate.csv",
+        "Doc/asisfacts/agent/SCP0121/_response2_1.md",
+        "Doc/asisfacts/agent/SCP0121/business_analysis.md",
+        "Doc/asisfacts/agent/SCP0121/screen_design.md",
+        "Doc/asisfacts/agent/SCP0121/unit_test.md",
+        "Doc/asisfacts/agent/SCP0130/_bundle.md",
+        "Doc/asisfacts/agent/SCP0130/_prompt.txt",
+        "Doc/asisfacts/agent/SCP0131/_gate.csv",
+        "Doc/asisfacts/agent/SCP0131/_prompt2.txt",
+        "Doc/asisfacts/agent/SCP0131/_response2_1.md",
+        "Doc/asisfacts/agent/SCP0131/_response_1.md",
+        "Doc/asisfacts/agent/SCP0131/analysis.md",
+        "Doc/asisfacts/agent/SCP0131/business_analysis.md",
+        "Doc/asisfacts/agent/SCP0131/oracle_migration.md",
+        "Doc/asisfacts/agent/SCP0131/screen_design.md",
+        "Doc/asisfacts/agent/SCP0131/source_links.md",
+        "Doc/asisfacts/agent/SCP0131/tobe_design.md",
+        "Doc/asisfacts/agent/SCP0131/unit_test.md",
+        "Doc/asisfacts/agent/SCP0131/web_components.md",
+        "Doc/asisfacts/agent/SCP0132/_gate.csv",
+        "Doc/asisfacts/agent/SCP0132/_prompt2.txt",
+        "Doc/asisfacts/agent/SCP0132/_response2_1.md",
+        "Doc/asisfacts/agent/SCP0132/_response_1.md",
+        "Doc/asisfacts/agent/SCP0132/analysis.md",
+        "Doc/asisfacts/agent/SCP0132/business_analysis.md",
+        "Doc/asisfacts/agent/SCP0132/oracle_migration.md",
+        "Doc/asisfacts/agent/SCP0132/screen_design.md",
+        "Doc/asisfacts/agent/SCP0132/source_links.md",
+        "Doc/asisfacts/agent/SCP0132/tobe_design.md",
+        "Doc/asisfacts/agent/SCP0132/unit_test.md",
+        "Doc/asisfacts/agent/SCP0132/web_components.md",
+        "tools/VibeManager/test/t_engine_hotreload.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T23:48:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T23:47:46+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_engine_hotreload.js"
   ],
@@ -224,5 +306,81 @@
     "tools/VibeManager/test/t_vmo_engine.js",
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
-  ]
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797344400962,
+  "autoFp": "64e07b5017",
+  "applyStartMs": 1797344417220,
+  "aiEndMs": 1797344701407,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "전체 10건) → 창 다시 로드 뒤 HOT 파일을 처음 반영하면 1건 이상",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-15T23:25:05+09:00"
+    },
+    {
+      "n": 3,
+      "text": "3) events.jsonl 의 selfcheck.hotreload 중 proc 'engine' 줄: 반영 전 0건(2026-12-15 조회",
+      "why": "events.jsonl selfcheck.hotreload 12건 중 proc engine 0건(2026-12-15 23:2x 조회). 1건 이상은 VS Code 창 다시 로드 뒤 처음 HOT 파일을 반영할 때 생김. 시험 엔진에서는 proc engine 줄 3건 확인",
+      "status": "open",
+      "at": "2026-12-15T23:25:05+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-15T23:25:05+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 316/318개 파일 통과(PASS 9493, FAIL 3), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261215_self2320",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797344891473,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_engine_hotreload.js tools/VibeManager: 반영 전 판(orch-selfcheck.js.bak_20261215_self2320 사본) = TypeError sc.engineHotReload is not a function 으로 실패 → 반영 뒤 PASS 12, FAIL 0, ALL PASS. (가) 반영 전 '함수 없음 orch-usercheck.js _hotMark' → applySynced 뒤 hot-1. (나) pid 100448/100448, starts 1. (다) 옛 판 fail 3건(384초 P0, 355초 P1, 494초 P2) → 지금 판 0건. (라) 꺼짐, 떠 있지 않음 둘 다 starts 0/0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vmo_engine.js tools/VibeManager: 반영 전 PASS 28 ALL PASS → 반영 뒤 PASS 28 ALL PASS. node tools/VibeManager/test/t_orch_hotreload.js tools/VibeManager: 반영 전 PASS 42 ALL PASS → 반영 뒤 ALL PASS 42"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "events.jsonl selfcheck.hotreload 12건 중 proc engine 0건(2026-12-15 23:2x 조회). 1건 이상은 VS Code 창 다시 로드 뒤 처음 HOT 파일을 반영할 때 생김. 시험 엔진에서는 proc engine 줄 3건 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_engine_hotreload.js"
+    ],
+    "verify_result": "2026-12-15 23:2x. t_engine_hotreload.js 반영 전 실패(TypeError) → 반영 뒤 ALL PASS(PASS 12). t_vmo_engine.js PASS 28 → 28 ALL PASS. t_orch_hotreload.js ALL PASS 42 → ALL PASS 42. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: '문장 477 | 위반 1 | 수식어 1'(반영 전 1 → 반영 뒤 1). t_engine_hotreload.js 위반 0. node --check orch-selfcheck.js, t_engine_hotreload.js 오류 없음. events.jsonl 엔진 줄 0건, 창 다시 로드 뒤 확인",
+    "obsolete": null,
+    "note": "앞선 반영 20261213134526_INC 는 R12 사건 닫기 판정이라 이 안의 엔진 다시 읽기와 겹치지 않음. targets 의 다른 test/t_*.js 는 고칠 필요가 없어 고치지 않음. 반영 전 값은 VMO 백업 orch-selfcheck.js.bak_20261215_self2320 을 임시 사본 폴더에 넣어 잼. followups 없음"
+  },
+  "snap": "prop_20261215034739_SELF",
+  "effectiveMs": 1797346066674,
+  "effectiveAt": "2026-12-15T23:47:46+09:00"
 }

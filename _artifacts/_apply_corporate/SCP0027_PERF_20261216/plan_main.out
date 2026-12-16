@@ -1,0 +1,17 @@
+  [0.02s] 7행
+child | phv | execs | sec | gets | rows | last | bind_sens | bind_aware | env_hash
+0 | 3831658308 | 1 | 0.65 | 61775 | 20295 | 13:22:36 | Y | N | 3044845118
+1 | 3812445909 | 14 | 9.72 | 478394 | 264640 | 16:13:05 | Y | N | 3044845118
+2 | 3831658308 | 1 | 0.54 | 61760 | 20295 | 16:13:31 | Y | N | 3044845118
+3 | 3812445909 | 1 | 0.54 | 36058 | 20295 | 16:13:34 | Y | N | 3044845118
+4 | 3831658308 | 6 | 1.9 | 359646 | 77366 | 16:13:52 | Y | N | 3044845118
+5 | 3831658308 | 1 | 0.44 | 61636 | 3581 | 16:13:52 | Y | N | 3044845118
+6 | 3812445909 | 3 | 0.72 | 104106 | 5869 | 16:14:00 | Y | N | 3044845118
+  [0.04s] 7행
+WHY 0 ['Auto Reoptimization Mismatch(1)']
+WHY 1 ['NLS Settings(2)']
+WHY 2 ['Auto Reoptimization Mismatch(1)']
+WHY 3 ['Auto Reoptimization Mismatch(1)']
+WHY 4 ['Bind mismatch(22)']
+WHY 5 ['Bind mismatch(22)', 'Auto Reoptimization Mismatch(1)']
+WHY 6 []

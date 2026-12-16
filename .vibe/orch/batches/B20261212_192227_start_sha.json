@@ -1,0 +1,99 @@
+{
+ "id": "B20261212_192227",
+ "at": "2026-12-15 23:04:33",
+ "targets": 15,
+ "n": 15,
+ "cut": false,
+ "rows": [
+  {
+   "path": "tools/VibeManager/offthread.js",
+   "exists": true,
+   "bytes": 4910,
+   "sha256": "30897a767f64b926c33fc11d4d90d133dd38258c980a08054782c6aae18a8039"
+  },
+  {
+   "path": "tools/VibeManager/vibe-ctx.js",
+   "exists": true,
+   "bytes": 35878,
+   "sha256": "e2d1ea10538595527e9c0f172968ef115514d7eba3705da59d94db8588b9718b"
+  },
+  {
+   "path": "tools/VibeManager/model-list.js",
+   "exists": true,
+   "bytes": 8501,
+   "sha256": "f3b48c6867401a086edcaec490cb0155b4dd67eecc1b2a3921b59f1130114e50"
+  },
+  {
+   "path": "tools/VibeManager/host-lag.js",
+   "exists": true,
+   "bytes": 6084,
+   "sha256": "bf61f9643adc00d26e6d32379ee66e2f93a435be9c67605a5afb8ebae7e3b96f"
+  },
+  {
+   "path": "tools/VibeManager/host-lag-prof.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_host_lag_prof.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/orch-batch.js",
+   "exists": true,
+   "bytes": 137033,
+   "sha256": "a21005d688a1d93b5cd9344b5b0a681eb3681c3b438c6e29abe8283b173f7795"
+  },
+  {
+   "path": "tools/VibeManager/test/t_batch_cfg_once.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/orch-agent.js",
+   "exists": true,
+   "bytes": 117347,
+   "sha256": "4405ca877864a306094b9741dc701e6c3e28b095ff49d6abe62d79a216ad15d2"
+  },
+  {
+   "path": "tools/VibeManager/orch-improve.js",
+   "exists": true,
+   "bytes": 234225,
+   "sha256": "f8bf68e803fe5bcaddc80884c6e44c436f75dd573ee28c26de83494f76efdb79"
+  },
+  {
+   "path": "tools/VibeManager/test/t_git_dirty.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/extension.js",
+   "exists": true,
+   "bytes": 162157,
+   "sha256": "027d7ccc1f54be339f6048444b4c0728b670d7dc39ee200ff3c1022e11a55ad0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_paths_memo.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/orch-selfcheck.js",
+   "exists": true,
+   "bytes": 288492,
+   "sha256": "70dc80569dbf00620a1a2adb9d6976f3e158b805b181d1b6b0c7f80896d1c65a"
+  },
+  {
+   "path": "tools/VibeManager/test/t_self_realrun.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

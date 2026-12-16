@@ -219,12 +219,20 @@ try {
     ok(v[0] === 'claude-opus-9-1', `C9 설정 비움 = 목록 최상위 Opus ${v[0]}`);
     ok(v[1] === 'opus', `C9 설정, 목록 비움 = opus 별칭 ${v[1]}`);
     ok(v[2] === 'sonnet', `C9 설정 있으면 그 값 ${v[2]}`);
+    // JS·Python resolve 대조(개선안 20261213143344_SELF). 같은 3사례
+    const cases = [{ agentModel: '', modelList: list }, { agentModel: '', modelList: [] }, { agentModel: 'sonnet', modelList: list }];
+    const py = `import sys, json\nsys.path.insert(0, sys.argv[1])\nimport vibe_ctx as v\nsys.stdout.write(json.dumps([v.resolve(cfg=c, workspace_folders=[sys.argv[3]], env={})['agentModel'] for c in json.loads(sys.argv[2])]))\n`;
+    const sp = require('child_process').spawnSync(mkCfg().get('pythonCommand') || 'python', ['-c', py, path.join(REPO, 'tools', 'Harness'), JSON.stringify(cases), REPO], { encoding: 'utf8', timeout: 30000, windowsHide: true, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+    let pv = null; try { pv = JSON.parse(sp.stdout); } catch { }
+    const d = Array.isArray(pv) ? v.map((x, i) => x === pv[i] ? '' : `${i + 1}: JS=${x} Python=${pv[i]}`).filter(Boolean) : null;
+    ok(d && d.length === 0, `C9 JS·Python agentModel 3사례 차이 ${d ? d.length + (d.length ? ' ' + d.join(' | ') : '') : '(Python 실행 실패 ' + String(sp.stderr || (sp.error && sp.error.message) || '').split('\n').slice(-2).join(' ') + ')'}`);
   }
   // L1 경량 함수 NSCM 값 = 종전 경로(저장소 루트, tools/Harness/harness.json)
   {
     vc.liteReset();
     const hf = path.join(REPO, 'tools', 'Harness', 'harness.json');
-    let hj = null; try { hj = JSON.parse(fs.readFileSync(hf, 'utf8').replace(/^﻿/, '')); } catch { }
+    // 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키가 상대 값이라 원문 대신 루트 기준으로 푼 값과 비교
+    let hj = null; try { hj = vc.absHarnessPaths(JSON.parse(fs.readFileSync(hf, 'utf8').replace(/^﻿/, '')), vc.projectRoot({}, REPO, REG_EMPTY)); } catch { }
     ok(vc.projectRoot({}, REPO, REG_EMPTY) === REPO && vc.projectRoot({}, TMP, REG_EMPTY) === REPO, `L1 projectRoot = 종전 루트 글자 cwd 저장소=${vc.projectRoot({}, REPO, REG_EMPTY)}, cwd 임시 폴더=${vc.projectRoot({}, TMP, REG_EMPTY)}`);
     ok(vc.toolsRoot({}, REPO, REG_EMPTY) === path.join(REPO, 'tools') && vc.harnessFile({}, REPO, REG_EMPTY) === hf, `L1 toolsRoot=${vc.toolsRoot({}, REPO, REG_EMPTY)} harnessFile=${vc.harnessFile({}, REPO, REG_EMPTY)}`);
     const h = vc.loadHarness({}, REPO, REG_EMPTY);
@@ -255,7 +263,8 @@ try {
   {
     // H1 NSCM(legacy-in-repo) = tools/Harness/harness.json 1개 그대로, 기본값 파일 키를 섞지 않음
     vc.liteReset();
-    let hj = null; try { hj = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { }
+    let hjRaw = null; try { hjRaw = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { }
+    const hj = hjRaw && vc.absHarnessPaths(hjRaw, vc.projectRoot({}, REPO, REG_EMPTY));  // 2026-12-16 VMO 20261213154425_SELF: 루트 기준으로 푼 값과 비교
     const h = vc.loadHarness({}, REPO, REG_EMPTY);
     ok(hj && JSON.stringify(h) === JSON.stringify(hj) && vc.harnessFileOf(REPO) === path.join(REPO, 'tools', 'Harness', 'harness.json'), `H1 NSCM loadHarness = harness.json 1개 내용(키 ${Object.keys(h).length}), harnessFileOf 종전 경로`);
     // H2 non-legacy = 기본값 키 + vibe/harness.json 덮은 키. 객체 키(orch)는 안쪽 키 단위, 배열은 바꿈
@@ -277,7 +286,7 @@ try {
     // H4 readHarnessOf(루트 글자 또는 resolve 결과) = loadHarness 와 같은 값, 기억 안 함(개선안 20261204204814_SELF)
     const rd = x => (typeof vc.readHarnessOf === 'function' ? vc.readHarnessOf(x) : null); const js = x => JSON.stringify(x);
     ok(js(rd(LV)) === js(v) && js(rd(rv)) === js(v), `H4 non-legacy readHarnessOf = 기본값 + 프로젝트 값 키 ${Object.keys(rd(rv) || {}).length}`);
-    ok(js(rd(REPO)) === js(hj) && js(rd(rn)) === js(hj), `H4 NSCM readHarnessOf = harness.json 1개 내용(키 ${Object.keys(rd(rn) || {}).length})`);
+    ok(js(rd(REPO)) === js(hj) && js(rd(rn)) === js(hjRaw && vc.absHarnessPaths(hjRaw, rn.root)), `H4 NSCM readHarnessOf = harness.json 1개 내용(키 ${Object.keys(rd(rn) || {}).length})`);
     ok(js(rd(LH)) === js(dj) && js(rd(LB)) === '{}', 'H4 프로젝트 파일 없음: non-legacy = 기본값, legacy = {}');
     const hzf = path.join(LH, 'hz', 'harness.json'); fs.mkdirSync(path.dirname(hzf), { recursive: true });
     const cl = o => { fs.writeFileSync(hzf, js(o)); return path.basename(vc.docPathsLocal(LH).checklist); };

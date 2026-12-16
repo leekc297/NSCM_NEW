@@ -54,7 +54,7 @@
       "Dept ID: 더블클릭하면 부서 찾기 팝업이 열림. Dept Name 은 부서 이름",
       "Assign Group: View 를 누르면 사용자가 속한 Group 목록 팝업이 열림. Close 만 있음",
       "Language, Time Zone, Permanent YN, Active: 노란 칸. 콤보에서 고름",
-      "Last Login, Created By, Creation Date, Last Updated By, Last Update Date: 입력 불가. 바꿀 수 없는 칸을 더블클릭하면 \"변경이 불가한 데이터입니다.\" 메시지가 뜸"
+      "Last Login, Created By, Creation Date, Last Updated By, Last Update Date: 입력 불가. 바꿀 수 없는 칸을 더블클릭하면 \"변경이 불가한 데이터입니다.\" 메시지 표시"
      ]
     }
    ]

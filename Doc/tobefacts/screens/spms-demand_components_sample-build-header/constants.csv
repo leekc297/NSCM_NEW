@@ -1,0 +1,5 @@
+﻿"page_key","file","line","kind","name","value"
+"spms-demand/components/sample-build-header","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","48","object","COMBO_ID.BUILD_TYPE","DpjtBuildType"
+"spms-demand/components/sample-build-header","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","49","object","COMBO_ID.SEQ","SpmsSeqListNo"
+"spms-demand/components/sample-build-header","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","50","object","COMBO_ID.SEQ2","SpmsSeqListNo"
+"spms-demand/components/sample-build-header","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","53","const","ZERO_SEQ","0"

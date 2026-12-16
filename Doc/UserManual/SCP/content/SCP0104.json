@@ -1,0 +1,132 @@
+{
+ "id": "SCP0104",
+ "uiName": "Line Assign",
+ "menuPath": "SCP> Capa Plan> Line Assign",
+ "captures": [
+  "captures/SCP0104.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0104/",
+  "Doc/asisfacts/screens/SCP0104/",
+  "Doc/gen/SCP0104/"
+ ],
+ "buttons": [
+  "ASSEMBLY:CHECK_NAME_ON_DUMMY_CODE",
+  "ASSEMBLY:DELETE",
+  "ASSEMBLY:EDIT",
+  "ASSEMBLY:EXCEL",
+  "ASSEMBLY:INSERT",
+  "ASSEMBLY:SAVE",
+  "ASSEMBLY:SEARCH",
+  "ELTR:CHECK_NAME_ON_DUMMY_CODE",
+  "ELTR:DELETE",
+  "ELTR:EDIT",
+  "ELTR:EXCEL",
+  "ELTR:INSERT",
+  "ELTR:SAVE",
+  "ELTR:SEARCH",
+  "LINE_ASSEMBLY:SEARCH",
+  "LINE_ELTR:SEARCH",
+  "SOP_ASSEMBLY:DELETE",
+  "SOP_ASSEMBLY:EDIT",
+  "SOP_ASSEMBLY:EXCEL",
+  "SOP_ASSEMBLY:INSERT",
+  "SOP_ASSEMBLY:SAVE",
+  "SOP_ASSEMBLY:SEARCH",
+  "SOP_ELTR:DELETE",
+  "SOP_ELTR:EDIT",
+  "SOP_ELTR:EXCEL",
+  "SOP_ELTR:INSERT",
+  "SOP_ELTR:SAVE",
+  "SOP_ELTR:SEARCH",
+  "SOP_MODEL_ASSEMBLY:SEARCH",
+  "SOP_MODEL_ELTR:SEARCH",
+  "spreadTitle:SEARCH"
+ ],
+ "definition": "CAPA 라인에 배정할 모델과 기간, 라인별 SOP 일자를 계획 버전 단위로 등록하는 화면",
+ "pages": [
+  {
+   "title": "Line Assign",
+   "keyPoint": "1차, 2차 Cutoff 된 버전은 편집할 수 없고 Insert, Save 를 누르면 \"Read-only mode.\" 메시지 표시. Save 는 지금 열린 탭 1개만 저장함.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.137
+    },
+    {
+     "no": 2,
+     "x": 0.53,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.27
+    },
+    {
+     "no": 4,
+     "x": 0.195,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Operation group: Electrode, Cell, Module/Pack 중 선택. 바꾸면 두 탭의 그리드가 비워지고 시트가 다시 구성됨",
+      "Material: Electrode 에서 보이는 라벨임. Cell, Module/Pack 에서는 Basic Nickname 으로 바뀜. 돋보기 버튼으로 품목 찾기 팝업을 열고 복수 선택 가능",
+      "Div: 권한이 있는 Division 만 나옴. 권한 Division 이 없으면 \"No authority assigned.\" 메시지가 뜨고 조회되지 않음",
+      "Plan Month, Ver.: CAPA 계획 버전을 고름. Ver. 오른쪽 칸은 계획 구분(RP 또는 BP) 표시 전용임",
+      "Active: ALL, Y, N 중 선택",
+      "Site, Plant: 복수 선택 가능. Search(F5) 오른쪽 펼침 버튼을 누르면 Building, Line, Operation, Line Type 조건이 더 나옴",
+      "Div, Plan Month, Ver. 를 바꾸면 Line Assign 탭만 비워지고 SOP 탭 데이터는 남음"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Search(F5): 지금 열린 탭 1개만 조회함",
+      "Insert(F8): Line Assign 탭에서는 빈 행을 추가함. SOP 탭에서는 SOP Model 팝업이 열림",
+      "Delete(F9): 저장 전 추가 행만 지움. 저장된 행은 Active 를 N 으로 바꿔 저장함",
+      "Save(F7): 바뀐 행이 없으면 \"No changes to save.\" 메시지 표시. 저장되면 \"{0} data saved.\" 메시지 표시",
+      "버튼 줄 맨 왼쪽 아이콘은 Column Setting 팝업을 열어 Line Assign 그리드의 칸 순서, 너비, 표시 여부를 저장함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Line Assign 탭",
+     "lines": [
+      "필수 입력: Div, Site, Company, Plant, Building, Line, Model(ELTR) 또는 Basic Nickname(ASSEMBLY), Operation, Line Type(제목 앞 빨간 점)",
+      "필수 칸이 비어 있으면 저장 전에 필수 입력 메시지가 뜨고 저장되지 않음",
+      "Model, Basic Nickname 칸을 더블클릭하면 품목 찾기 팝업이 열림. 1건을 고르면 그 행이 바뀌고 2건 이상 고르면 고른 건수만큼 행이 추가됨",
+      "그 밖의 칸을 더블클릭하면 Line 찾기 팝업이 열림. 체크한 라인이 행으로 추가되고 같은 라인 키가 이미 있는 행은 추가되지 않음",
+      "ELTR 시트의 Nickname 칸은 더블클릭해도 팝업이 열리지 않음",
+      "마스터에 없는 모델 이름을 입력하면 Dummy 코드가 만들어지고 그 행은 Dummy = Y 로 저장됨",
+      "오른쪽 날짜 칸은 Plan Month 기준으로 만들어짐. 신규 행의 날짜 칸 기본값은 1, Active 기본값은 Y 임",
+      "ELTR 시트에는 Lane Number 칸이 있음. ELTR 신규 행의 Line Type 기본값은 S 임"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "SOP 탭",
+     "lines": [
+      "탭 아래 시트 이름은 SOP_ELTR 또는 SOP_ASSEMBLY 로 Operation group 에 따라 바뀜",
+      "Insert(F8)로 SOP Model 팝업을 열어 라인, 공정을 체크하면 행이 추가됨. 같은 키가 이미 있는 행은 추가되지 않음",
+      "입력 칸은 SOP(일자), Active 임. 나머지 칸은 팝업에서 가져온 값으로 채워지며 입력 불가",
+      "Last Updated By, Last Update Date: 저장 때 채워짐"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plan Month, Ver. 로 고른 CAPA 계획 버전에 라인별 모델 배정(Line Assign)과 라인 SOP 일자(SOP)를 등록하는 화면임",
+  "위쪽 조회 조건, 버튼 줄, Line Assign 탭과 SOP 탭으로 구성됨. Operation group 값에 따라 탭 아래 시트가 ELTR(Electrode) 또는 ASSEMBLY(Cell, Module/Pack)로 바뀜",
+  "조회 → Insert 로 Line 찾기 팝업 또는 SOP Model 팝업에서 행 추가 → 모델, 날짜 칸 입력 → Save 순서로 작업함",
+  "저장한 배정은 SCP0105, SCP0107, SCP0108 화면이 읽음"
+ ]
+}

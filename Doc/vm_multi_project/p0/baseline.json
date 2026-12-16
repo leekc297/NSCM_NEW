@@ -30,10 +30,12 @@
       "powershell": "powershell",
       "node": "node",
       "claude": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
-      "claudeModel": "",
+      "claudeModel": "claude-opus-5-5",
+      "claudeModelSet": "",
+      "planModel": "",
       "modelList": [
+        { "id": "claude-fable-5-2", "label": "Fable 5.2" },
         { "id": "claude-opus-5-5", "label": "Opus 5.5" },
-        { "id": "claude-fable-5-1", "label": "Fable 5.1" },
         { "id": "claude-sonnet-5-5", "label": "Sonnet 5.5" },
         { "id": "claude-haiku-5-5", "label": "Haiku 5.5" },
         { "id": "opus", "label": "opus (최신 Opus 별칭)" },
@@ -68,6 +70,38 @@
         "at": "2026-12-13 22:51",
         "proposal": "20261202120659_SELF",
         "reason": "tools/VibeManager/package.json vibeManager.rulesDir 기본값을 tools/Harness/rules 로 변경함"
+      },
+      {
+        "key": "claudeModel",
+        "before": "",
+        "after": "claude-opus-5-5",
+        "at": "2026-12-16 08:05",
+        "proposal": "20261213224222_SELF",
+        "reason": "tools/VibeManager/vibe-ctx.js 259줄 claudeModel = model-list.js defaultModel(설정값이 비면 modelList 최상위 Opus, 2026-12-08 사용자 지시)"
+      },
+      {
+        "key": "claudeModelSet",
+        "before": null,
+        "after": "",
+        "at": "2026-12-16 08:05",
+        "proposal": "20261213224222_SELF",
+        "reason": "vibe-ctx.js 259줄 새 키(설정 vibeManager.claudeModel 원값)"
+      },
+      {
+        "key": "planModel",
+        "before": null,
+        "after": "",
+        "at": "2026-12-16 08:05",
+        "proposal": "20261213224222_SELF",
+        "reason": "vibe-ctx.js 259줄 새 키(설정 vibeManager.planModel 원값)"
+      },
+      {
+        "key": "modelList",
+        "before": "claude-opus-5-5, claude-fable-5-1, claude-sonnet-5-5, claude-haiku-5-5, opus, sonnet, haiku",
+        "after": "claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, opus, sonnet, haiku",
+        "at": "2026-12-16 08:05",
+        "proposal": "20261213224222_SELF",
+        "reason": "package.json vibeManager.modelList 기본값 변경(2026-12-08 수정, 20261209042908_SELF 확인)"
       }
     ]
   },
@@ -859,6 +893,70 @@
           }
         ],
         "note": "P3 시작(2026-12-02 20:36:57) 뒤 수정된 파일 8개의 sha256 을 2026-12-13 디스크 값으로 바꿈. 8개는 반영 완료, 검증 통과한 개선안(last_applied)이 고친 파일임. before = 2026-12-02 12:34 값. 다른 파일의 sha256 은 그대로임"
+      },
+      {
+        "id": "20261213204746_SELF",
+        "at": "2026-12-16",
+        "added": [
+          "tools/Harness/rules/open_text_rules.json",
+          "tools/Harness/rules/selftest_scan_ignore.csv",
+          "tools/Harness/rules/spec_scan_ignore.csv",
+          "tools/Harness/rules/toolhealth_t6_ok.csv",
+          "tools/Harness/prompts/vmo_work_genflow.md",
+          "tools/Harness/prompts/vmo_work_selftest.md",
+          "tools/Harness/prompts/vmo_work_spec.md",
+          ".claude/hooks/check-msg-create.js"
+        ],
+        "note": "rt_build.py --dry 2026-12-16 08:12 name_only_resolver 8개 파일의 이름, 2026-12-16 08:13 디스크 sha256, 건수만 더함. 다른 파일의 sha256 은 그대로임"
+      },
+      {
+        "id": "20261213214002_SELF",
+        "at": "2026-12-16",
+        "rehashed": [
+          {
+            "file": "tools/Harness/rules/vmo_generators.csv",
+            "before": "313b323fafecf8cc1778bc941575468bd94671e637f315074ca772b4d132c51f",
+            "after": "55f03f42e4cf0d32c89d4d0092efbeef6e2a1fd3f459410350be3267b22dc6af",
+            "last_applied": "20261216043948_SELF"
+          },
+          {
+            "file": "tools/Harness/prompts/vmo_work_asislive.md",
+            "before": "d31a3a34c5e19c6a0eba2389e828ba54fa851ff1917da666b105cb9c7da83266",
+            "after": "fec7f9cc5c9dae6e4b10b5e16e1edf1fe327b48c4271beaedaf9bb30f325e615",
+            "last_applied": "20261201064117_SELF"
+          },
+          {
+            "file": "tools/Harness/prompts/vmo_work_formscen.md",
+            "before": "377ea0de168fa4efe5da59b79bb2777ca4135fa01933d4cb1b1fdb6851407680",
+            "after": "85dd3e4052369d712e30ce37ae40e9dc4d97b72ae44ffead07149b2e66d69891",
+            "last_applied": "20261201064117_SELF"
+          },
+          {
+            "file": "tools/Harness/prompts/vmo_work_gencand.md",
+            "before": "2a7c67108785bdee6312b313d4c21839240ecd1a69cd063f80088814c9a13234",
+            "after": "15b7f8c0818a5cdd854fc65bc6cb393e0cf07cac90451d9466018f458184ebd1",
+            "last_applied": "20261201064117_SELF"
+          },
+          {
+            "file": ".claude/hooks/README.md",
+            "before": "3b09388d4871507e8bb49c4a806c5ea8924279131da292024c12bf9b55322172",
+            "after": "acf2e6e10dd201e59e929bd2ba3656152d4a335a7870587dafd1e6af3b4ac235",
+            "last_applied": "20261210200115_SELF"
+          },
+          {
+            "file": ".claude/hooks/attach-context.ps1",
+            "before": "6b6dda5cc059cb0d6c9272b14ca41279bf694ea423669f641f0fd3c19f37ce4b",
+            "after": "b8ea6ce9ad41a5c080f39ad0823e1de2fea3b3361b6a6803021dc1700184662f",
+            "last_applied": "20261210124646_SELF"
+          },
+          {
+            "file": ".claude/hooks/auto-improve-on-stop.js",
+            "before": "ed29619b726c57ef7da21dd741029931291d91f8f0794edc293d4cea196382fa",
+            "after": "a49c9b17d59c453ce07b4992d17d3c949e61140877b51d8343d41cb6f90366e0",
+            "last_applied": "20261130144533_SELF"
+          }
+        ],
+        "note": "반영 20261216084419_SELF. 12-04 뒤 반영 완료 개선안(last_applied)이 고친 파일 7개의 sha256 을 2026-12-16 13:4x 디스크 값으로 바꿈. 안 밖 9개 파일의 sha256 은 그대로임"
       }
     ],
     "rule": "ls_entries = 폴더 바로 아래 항목 수(하위 폴더 포함), files = 바로 아래 파일, subdirs = 하위 폴더 안 파일(재귀), bak = 이름에 .bak 가 든 파일, sha256 = 파일 바이트 전체, plan_count = Doc/VM_MULTI_PROJECT_PLAN_20261202.md 350행 수치",
@@ -1680,15 +1778,15 @@
       },
       "tools/Harness/rules": {
         "label": "하네스 규칙",
-        "ls_entries": 145,
-        "files_count": 145,
+        "ls_entries": 149,
+        "files_count": 149,
         "bak_count": 93,
-        "files_without_bak": 52,
+        "files_without_bak": 56,
         "subdirs": [],
         "plan_count": 51,
         "plan_gap": {
-          "ls_entries_minus_plan": 94,
-          "files_without_bak_minus_plan": 1
+          "ls_entries_minus_plan": 98,
+          "files_without_bak_minus_plan": 5
         },
         "files": [
           {
@@ -2222,6 +2320,16 @@
             "bak": false
           },
           {
+            "name": "open_text_rules.json",
+            "sha256": "f898acc6281d43fb2ded7bec082517e8fa22553198c10e71bb58db02026923fd",
+            "bak": false
+          },
+          {
+            "name": "selftest_scan_ignore.csv",
+            "sha256": "e5229f3a490bba637f7217f814410f6b4ea41a901ca6e994764b140c6bc50bfb",
+            "bak": false
+          },
+          {
             "name": "sp_pair.csv",
             "sha256": "d6b4cd0f86ca77503d4fb3e48db66baef30c69f847d2921c992363970cc6839d",
             "bak": false
@@ -2292,6 +2400,16 @@
             "bak": false
           },
           {
+            "name": "spec_scan_ignore.csv",
+            "sha256": "450e9514b8ac7d9b918c94a65c91e87efc18c9e39c220a54840f5fd7670b347d",
+            "bak": false
+          },
+          {
+            "name": "toolhealth_t6_ok.csv",
+            "sha256": "83a021de9bd1e8700e6bc4f33e84b5cf59fa529e313eae1b787961c5822a1531",
+            "bak": false
+          },
+          {
             "name": "toolhealth_rc.csv",
             "sha256": "36a0b7e8fd53e1ab6f4e4b9bb4a4a48adfaf067f2d390061a9df62a4bc2fce62",
             "bak": false
@@ -2313,7 +2431,7 @@
           },
           {
             "name": "vmo_generators.csv",
-            "sha256": "313b323fafecf8cc1778bc941575468bd94671e637f315074ca772b4d132c51f",
+            "sha256": "55f03f42e4cf0d32c89d4d0092efbeef6e2a1fd3f459410350be3267b22dc6af",
             "bak": false
           },
           {
@@ -2420,10 +2538,10 @@
       },
       "tools/Harness/prompts": {
         "label": "프롬프트",
-        "ls_entries": 31,
-        "files_count": 30,
+        "ls_entries": 34,
+        "files_count": 33,
         "bak_count": 19,
-        "files_without_bak": 11,
+        "files_without_bak": 14,
         "subdirs": [
           {
             "name": "examples",
@@ -2629,8 +2747,8 @@
         ],
         "plan_count": 10,
         "plan_gap": {
-          "ls_entries_minus_plan": 21,
-          "files_without_bak_minus_plan": 1
+          "ls_entries_minus_plan": 24,
+          "files_without_bak_minus_plan": 4
         },
         "files": [
           {
@@ -2650,7 +2768,7 @@
           },
           {
             "name": "vmo_work_asislive.md",
-            "sha256": "d31a3a34c5e19c6a0eba2389e828ba54fa851ff1917da666b105cb9c7da83266",
+            "sha256": "fec7f9cc5c9dae6e4b10b5e16e1edf1fe327b48c4271beaedaf9bb30f325e615",
             "bak": false
           },
           {
@@ -2730,7 +2848,7 @@
           },
           {
             "name": "vmo_work_formscen.md",
-            "sha256": "377ea0de168fa4efe5da59b79bb2777ca4135fa01933d4cb1b1fdb6851407680",
+            "sha256": "85dd3e4052369d712e30ce37ae40e9dc4d97b72ae44ffead07149b2e66d69891",
             "bak": false
           },
           {
@@ -2739,8 +2857,23 @@
             "bak": true
           },
           {
+            "name": "vmo_work_genflow.md",
+            "sha256": "b99ff04ae812c60482e745b01e7a3a202b7f1262438f4d0382443589e3b44d91",
+            "bak": false
+          },
+          {
+            "name": "vmo_work_selftest.md",
+            "sha256": "1f71ca7781b0b73ac2520dc457fd10957c17636c43c023fdff1ba51ab5512f5a",
+            "bak": false
+          },
+          {
+            "name": "vmo_work_spec.md",
+            "sha256": "1db1533c359220bff12c6a5cf1414931bf364efe4f54ec693974f3810d762990",
+            "bak": false
+          },
+          {
             "name": "vmo_work_gencand.md",
-            "sha256": "2a7c67108785bdee6312b313d4c21839240ecd1a69cd063f80088814c9a13234",
+            "sha256": "15b7f8c0818a5cdd854fc65bc6cb393e0cf07cac90451d9466018f458184ebd1",
             "bak": false
           },
           {
@@ -2787,20 +2920,20 @@
       },
       ".claude/hooks": {
         "label": "실행 hook",
-        "ls_entries": 28,
-        "files_count": 28,
+        "ls_entries": 29,
+        "files_count": 29,
         "bak_count": 9,
-        "files_without_bak": 19,
+        "files_without_bak": 20,
         "subdirs": [],
         "plan_count": 14,
         "plan_gap": {
-          "ls_entries_minus_plan": 14,
-          "files_without_bak_minus_plan": 5
+          "ls_entries_minus_plan": 15,
+          "files_without_bak_minus_plan": 6
         },
         "files": [
           {
             "name": "README.md",
-            "sha256": "3b09388d4871507e8bb49c4a806c5ea8924279131da292024c12bf9b55322172",
+            "sha256": "acf2e6e10dd201e59e929bd2ba3656152d4a335a7870587dafd1e6af3b4ac235",
             "bak": false
           },
           {
@@ -2830,7 +2963,7 @@
           },
           {
             "name": "attach-context.ps1",
-            "sha256": "6b6dda5cc059cb0d6c9272b14ca41279bf694ea423669f641f0fd3c19f37ce4b",
+            "sha256": "b8ea6ce9ad41a5c080f39ad0823e1de2fea3b3361b6a6803021dc1700184662f",
             "bak": false
           },
           {
@@ -2845,7 +2978,7 @@
           },
           {
             "name": "auto-improve-on-stop.js",
-            "sha256": "ed29619b726c57ef7da21dd741029931291d91f8f0794edc293d4cea196382fa",
+            "sha256": "a49c9b17d59c453ce07b4992d17d3c949e61140877b51d8343d41cb6f90366e0",
             "bak": false
           },
           {
@@ -2911,6 +3044,11 @@
           {
             "name": "check-notnull-insert.sh",
             "sha256": "6804982a05305eddd0cf407d4471814468b9d897adce9d19f360e6c101b7c416",
+            "bak": false
+          },
+          {
+            "name": "check-msg-create.js",
+            "sha256": "057ec3116f882c727afbffec67bfe8d6ca5f7835baff96e5e4e7d96e877094d4",
             "bak": false
           },
           {

@@ -1,7 +1,7 @@
 # SCP0009 — To-Be Fact Pack 요약
 
 - page_key: `supply/shipment-plan-fg` · feature: supply · As-is Fact Pack 있음
-- 파일 23 · 엔드포인트 호출 16 (미해결 1, 주석 속 0) · 이벤트 36 · 컴포넌트 사용 44 · 하드코딩 컬럼 12 · 메시지 52
+- 파일 23 · 엔드포인트 호출 17 (미해결 1, 주석 속 0) · 이벤트 36 · 컴포넌트 사용 44 · 하드코딩 컬럼 12 · 메시지 55
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 12건
 
 ## 1. 파일
@@ -12,9 +12,9 @@
 | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | component | 564 |
 | features/supply/src/pages/shipment-plan-fg/index.ts | index | 2 |
 | features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.columns.ts | other | 77 |
-| features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.constants.ts | constants | 178 |
+| features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.constants.ts | constants | 184 |
 | features/supply/src/pages/shipment-plan-fg/shipment-plan-fg.types.ts | types | 63 |
-| features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | page | 710 |
+| features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | page | 782 |
 | features/supply/src/pages/shipment-plan-fg/useShipmentPlanFgStore.ts | store | 262 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.test.ts | test | 36 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.ts | util | 44 |
@@ -39,6 +39,7 @@
 | SCP0009/calendar//call-proc | hook | 1 | Y | ShipmentPlanFg.tsx:104 |
 | {?args.path} | http | 1 | N | ShipmentPlanFg.tsx:206 |
 | /SCP0009/saveYn/SEARCH/call-proc | http | 1 | Y | ShipmentPlanFg.tsx:216 |
+| /SCP0009/main/RTF_EXECUTION/call-proc | http | 1 | Y | ShipmentPlanFg.tsx:387 |
 | /admin/menu/SCP0009/column | http | 1 | Y | useShipmentPlanFgStore.ts:186 |
 | /admin/menu/SCP0009/measure | http | 1 | Y | useShipmentPlanFgStore.ts:208 |
 | /admin/menu/SCP0009/search-conditions | http | 1 | Y | useShipmentPlanFgStore.ts:239 |
@@ -72,19 +73,19 @@
 | g.hostElement | click | clickHandler | addEventListener | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 484 |
 | g | updatedLayout | applyHeaderHeight | addHandler | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 539 |
 | DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/shipment-plan-fg/components/ShipmentPlanFgGrid.tsx | 560 |
-| ShipmentPlanFgForm | onSearch | handleSearch | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 546 |
-| ShipmentPlanFgForm | onChangeBucketType | handleChangeBucketType | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 547 |
-| ShipmentPlanFgForm | onItemSearch | <arrow> setOpenItem | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 548 |
-| ShipmentPlanFgForm | onProjectSearch | <arrow> setOpenProject | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 549 |
-| Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 585 |
-| ShipmentPlanFgGrid | onFocus | <arrow>  | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 614 |
-| ShipmentPlanFgGrid | onBodCellClick | handleBodCellClick | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 615 |
-| BodMasterModal | onSelect | handleBodSelect | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 634 |
-| FixReasonModal | onClose | <arrow> setOpenFixReason | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 655 |
-| FixReasonModal | onConfirm | handleFixReasonConfirm | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 655 |
-| NewPlanModal | onSaved | handleNewPlanSaved | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 661 |
-| ColumnLayoutModal | onSave | handleSaveColumnLayout | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 673 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:MEASURE_SHEET_NAME,columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,setToast | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 688 |
+| ShipmentPlanFgForm | onSearch | handleSearch | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 612 |
+| ShipmentPlanFgForm | onChangeBucketType | handleChangeBucketType | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 613 |
+| ShipmentPlanFgForm | onItemSearch | <arrow> setOpenItem | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 614 |
+| ShipmentPlanFgForm | onProjectSearch | <arrow> setOpenProject | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 615 |
+| Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 657 |
+| ShipmentPlanFgGrid | onFocus | <arrow>  | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 686 |
+| ShipmentPlanFgGrid | onBodCellClick | handleBodCellClick | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 687 |
+| BodMasterModal | onSelect | handleBodSelect | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 706 |
+| FixReasonModal | onClose | <arrow> setOpenFixReason | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 727 |
+| FixReasonModal | onConfirm | handleFixReasonConfirm | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 727 |
+| NewPlanModal | onSaved | handleNewPlanSaved | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 733 |
+| ColumnLayoutModal | onSave | handleSaveColumnLayout | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 745 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:MEASURE_SHEET_NAME,columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,setToast | jsx | features/supply/src/pages/shipment-plan-fg/ShipmentPlanFg.tsx | 760 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -160,6 +161,9 @@
 | MSG00428 | 1 |
 | MSG01271 | 1 |
 | MSG00672 | 1 |
+| MSG00033 | 1 |
+| MSG01508 | 1 |
+| MSG01509 | 1 |
 | LBL00112 | 1 |
 | LBL00001 | 1 |
 | LBL00027 | 1 |
@@ -190,7 +194,7 @@
 
 ## 8. 주석 속 As-is 참조
 - 화면ID: SCP0009(10), SCP0013(3), SCP0031(1), SCP0010(1), SCP0025(1), SCM0002(1), SCP0134(1)
-- SP/PKG: PKG_SCP0009(8), P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY(5), P_SCP0009_GET_SHEET_CALENDAR_3SPAN(4), P_SCP0009_GET_SHIPMENT_PLAN_FG(3), PKG_COM0000(3), P_BUCKET(3), P_CHK_ALL(2), PKG_SCP0013(2), P_SCP0013_GET_PLAN_SAVE_YN(2), P_SCP0009_SAVE_ANL_SHIP_FG_FIX_DATASET(2), P_ACTIVE_FLAG(2), P_FIX_REASON(1), P_SCP0009_GET_SHIP_PLAN_FG_TITLE_PARAL(1), P_SCP0013_SAVE_YN_GET(1), SCM0001_GET_SCP_DAILY_PLAN_PERIOD(1), P_SCP0009(1), P_SCP0009_FIX_SAVE(1), SCM0001_GET_SCP_DAY_PERIOD(1), P_ITEM_ID(1), FN_GET_ITEM_LIKE_CONDITION(1), P_TO_PERIOD(1), P_SHEET_NAME(1), P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON(1), P_SCP0009_SAVE_ANL_SHIP_FG_FIX_DATASET_JSON(1), P_ELECTRODE_TYPE(1), P_YYYYMMDD(1)
+- SP/PKG: PKG_SCP0009(9), P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY(5), P_SCP0009_GET_SHEET_CALENDAR_3SPAN(4), P_SCP0009_GET_SHIPMENT_PLAN_FG(3), PKG_COM0000(3), P_BUCKET(3), P_CHK_ALL(2), PKG_SCP0013(2), P_SCP0013_GET_PLAN_SAVE_YN(2), P_SCP0009_SAVE_ANL_SHIP_FG_FIX_DATASET(2), P_ACTIVE_FLAG(2), P_FIX_REASON(1), P_SCP0009_GET_SHIP_PLAN_FG_TITLE_PARAL(1), P_SCP0013_SAVE_YN_GET(1), SCM0001_GET_SCP_DAILY_PLAN_PERIOD(1), P_SCP0009(1), P_SCP0009_FIX_SAVE(1), SCM0001_GET_SCP_DAY_PERIOD(1), P_SCP0009_EXE_RTF(1), P_SCP0009_EXE_RTF_SIMULATION(1), P_ITEM_ID(1), FN_GET_ITEM_LIKE_CONDITION(1), P_TO_PERIOD(1), P_SHEET_NAME(1), P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON(1), P_SCP0009_SAVE_ANL_SHIP_FG_FIX_DATASET_JSON(1), P_ELECTRODE_TYPE(1), P_YYYYMMDD(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 (없음)
 

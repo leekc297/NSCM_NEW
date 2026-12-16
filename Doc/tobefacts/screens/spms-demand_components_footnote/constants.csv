@@ -1,0 +1,4 @@
+﻿"page_key","file","line","kind","name","value"
+"spms-demand/components/footnote","features/spms-demand/src/components/footnote/footnotes.ts","27","object","SDM2010_BUILD_SEQ_GUIDE.id","LBL01206"
+"spms-demand/components/footnote","features/spms-demand/src/components/footnote/GridFootnotes.tsx","24","const","FOOTNOTE_CELL_CLASS","spms-footnote-cell"
+"spms-demand/components/footnote","features/spms-demand/src/components/footnote/useFootnoteTooltip.ts","11","const","FOOTNOTE_POPPER_CLASS","spms-footnote-popper"

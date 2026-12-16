@@ -6,7 +6,7 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gatereuse-')); const vibeDir = path.join(root, '.vibe'); const vm = path.join(root, 'tools', 'VibeManager');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
-const harness = o => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: Object.assign({ selfTestTimeoutSec: 60 }, o || {}) }));
+const harness = o => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: Object.assign({ selfTestTimeoutSec: 60, s2ExtDeps: false }, o || {}) }));
 harness(); W('tools/Docs/a.py', 'x = 1\n'); W('tools/CloudPkg/a.py', 'x = 1\n'); W('tools/Analysis/a.py', 'x = 1\n'); W('.claude/hooks/a.js', '// a\n'); W('_artifacts/_deploy_packages/P1/00_README.md', 'p1\n');
 W('tools/VibeManager/a.js', 'module.exports = 1;\n'); W('tools/VibeManager/package.json', '{"name":"x"}'); W('tools/VibeManager/quick.json', '{"groups":[]}'); W('tools/VibeManager/steps.json', '{"steps":[]}');
 fs.mkdirSync(path.join(vm, 'test'), { recursive: true }); fs.copyFileSync(path.join(dir, 'test', 'run_all.js'), path.join(vm, 'test', 'run_all.js'));
@@ -31,8 +31,14 @@ const pre = () => go({ baseline: true });
   const V = 'tools/VibeManager/'; const CL = n => `# CL\n\n## 새 절 ${n} (2026-11-29 10:00)\n- 변경: x\n\n`; const OLD = '## 옛 절 (2026-11-26 10:00)\n- 변경: y\n';
   const uc = [await run2(V + 'user_checks.json', '{"items":[]}'), await run2(V + 'user_checks.json', '{"items":[{"id":"U1"}]}')];
   chk('user_checks.json 생김, 변경 = 실행', uc.join() === '10,10', uc.join());
-  const oth = []; for (const f of [V + 'user_rules.json', V + 'test/fixtures/a.json', 'Doc/_rules_consolidation/TOBE_RULES_DIFF.md', 'Doc/_rules_consolidation/TRIGGER_ROUTER.md', 'tools/DbConn/dbconn.json', '.env.asis', '_artifacts/_deploy_packages/P1/A_DB/00.sql']) oth.push(await run2(f, '1'));
-  chk('user_rules.json, fixtures, 룰 문서 2개, dbconn.json, .env.asis, 패키지 A_DB = 실행', oth.every(x => x === '10'), oth.join());
+  const oth = []; for (const f of [V + 'user_rules.json', V + 'test/fixtures/a.json', 'Doc/_rules_consolidation/TOBE_RULES_DIFF.md', 'Doc/_rules_consolidation/TRIGGER_ROUTER.md', 'tools/DbConn/dbconn.json', '.env.asis', '_artifacts/_deploy_packages/P2/A_DB/00.sql']) oth.push(await run2(f, '1'));
+  chk('user_rules.json, fixtures, 룰 문서 2개, dbconn.json, .env.asis, 마지막 패키지(P2) A_DB = 실행', oth.every(x => x === '10'), oth.join());
+  // 개선안 20261214171937_INC: t_cloud_reveal.js 는 README 있는 패키지 중 마지막 1개만 읽음. 마지막이 아닌 P1 변경 = 재사용
+  { const PK = '_artifacts/_deploy_packages/P1/'; const np = [await run2(PK + '00_README.md', 'p1 changed\n'), await run2(PK + 'A_DB/01.sql', '1')];
+    chk('마지막이 아닌 패키지(P1) README, A_DB 변경 = 재사용(시험 0회)', np.every(x => x === '00'), np.join());
+    const ta0 = path.join(vm, 'test', 't_a.js'); const s0 = fs.readFileSync(ta0, 'utf8'); fs.writeFileSync(ta0, `require('fs').appendFileSync(${JSON.stringify(path.join(root, PK, '00_README.md'))}, 'y\\n');\n${s0}`);
+    await pre(); const st0 = !S2().stale; a = await pre(); const nP1 = a.n; fs.writeFileSync(ta0, s0); await pre();
+    chk('게이트 시험 도중 마지막이 아닌 패키지(P1) 변경 = stale 아님, 다시 잼 0번', st0 && nP1 === 0, `${st0}/${nP1}`); }
   const c1 = await run2(V + 'CHANGELOG.md', CL(1) + OLD); const c2 = await run2(V + 'CHANGELOG.md', CL(2) + OLD); const c3 = await run2(V + 'CHANGELOG.md', CL(2) + OLD + '- 변경: z\n'); const c4 = await run2(V + 'CHANGELOG.md', CL(2) + OLD + '- 변경: z\n\n## 일자 없는 절\n- 변경: w\n');
   chk('CHANGELOG.md = 표본 절(11-26 이전, 일자 없음) 변경만 실행, 새 절은 재사용', [c1, c2, c3, c4].join() === '10,00,10,10', [c1, c2, c3, c4].join());
   // 개선안 20261210003109_INC: 반영 전 게이트는 실패가 있는 S2 도 지문이 같으면 재사용하고 실패 키를 넘김(종전 = 매번 실행)
@@ -64,6 +70,15 @@ const pre = () => go({ baseline: true });
     chk('S2 실패 저장 뒤 정기 무거운 점검 = 시험 1회', nf === 1 && lastHist().ran.includes('S2'), String(nf));
     await go(); n0 = calls(); await tk(); const h3 = lastHist();
     chk('게이트 통과 뒤 같은 지문 정기 무거운 점검 = 시험 0회, 이력 reused S2', calls() - n0 === 0 && JSON.stringify(h3.reused) === '["S2"]' && !h3.ran.includes('S2'), `${calls() - n0} ${JSON.stringify(h3)}`); }
+  // 개선안 20261216020630_INC: 위 확인은 읽기 표를 끈(s2ExtDeps false) 종전 동작. 켜면 VM 밖 변경 = 그 파일을 읽는 시험만 다시 실행
+  { harness({ s2ExtDeps: true }); const ta2 = path.join(vm, 'test', 't_a.js'); const src2 = fs.readFileSync(ta2, 'utf8'); const fa = path.join(root, 'tools', 'Docs', 'a.py');
+    await go(); const dep1 = fs.existsSync(sc._depsFile()); W('tools/Docs/a.py', 'x = 501\n'); a = await pre(); const nUnread = a.n;
+    fs.writeFileSync(ta2, `require('fs').readFileSync(${JSON.stringify(fa)});\n${src2}`); await go(); W('tools/Docs/a.py', 'x = 502\n'); a = await pre(); const nRead = a.n; const ex = (S2().info || {}).extRerun;
+    chk('읽기 표 켬: 읽는 시험 없는 VM 밖 변경 = 0회, 읽는 시험 있음 = 그 시험만 1회(extRerun 기록)', dep1 && nUnread === 0 && nRead === 1 && !!ex && ex.tests.join() === 't_a.js', `${dep1}/${nUnread}/${nRead} ${JSON.stringify(ex)}`);
+    // 개선안 20261216034537_SELF: 정기 무거운 점검도 VM 밖 변경이면 읽는 시험만 다시 실행하고 S2 재사용(종전 = S2 전체)
+    { const SET = ['S1', 'S2', 'S4']; W('tools/Docs/a.py', 'x = 503\n'); const n0 = calls(); await sc._heavyRun(Date.now(), sc.fingerprint(), SET); const hh = lastHist(); const ex2 = (S2().info || {}).extRerun;
+      chk('정기 무거운 점검: 읽는 시험 있는 VM 밖 변경 = 그 시험만 1회, 이력 reused S2', calls() - n0 === 1 && JSON.stringify(hh.reused) === '["S2"]' && !hh.ran.includes('S2') && !!ex2 && ex2.tests.join() === 't_a.js', `${calls() - n0} ${JSON.stringify(hh)} ${JSON.stringify(ex2)}`); }
+    fs.writeFileSync(ta2, src2); harness(); }
   try { sc.dispose && sc.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

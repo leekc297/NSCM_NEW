@@ -1,0 +1,12 @@
+{
+ "jobId": "J20261216_0050_SCP",
+ "module": "SCP",
+ "at": "2026-12-16T00:50:00+09:00",
+ "author": "조재훈",
+ "date": "2026-12-16",
+ "version": "Ver 1.0",
+ "sample": "c:\\Users\\LG\\Downloads\\SCM_IM_사용자매뉴얼_DM_v1.0.pptx",
+ "captures": [
+  "C:\\Projects\\NSCM\\Doc\\UserManual\\SCP\\_capture_src"
+ ]
+}

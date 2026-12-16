@@ -1,0 +1,78 @@
+{
+ "id": "SCP0053",
+ "uiName": "SCP BOM (Cell~Pack)",
+ "menuPath": "SCP> Supply Master> SCP BOM (Cell~Pack)",
+ "captures": [
+  "captures/SCP0053.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0053/",
+  "Doc/asisfacts/screens/SCP0053/"
+ ],
+ "buttons": [
+  "SCP BOM:SAVE",
+  "SCP BOM:SEARCH"
+ ],
+ "definition": "Model 의 Cell~Pack BOM 을 조회하고 대체 BOM(Alter BOM)의 SCP YN, Simulator 값을 수정하는 화면",
+ "pages": [
+  {
+   "title": "SCP BOM (Cell~Pack)",
+   "keyPoint": "Alter BOM 에 등록되지 않은 행은 SCP YN 값이 비어 있고 수정할 수 없음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.2,
+     "y": 0.14
+    },
+    {
+     "no": 2,
+     "x": 0.648,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한 Division 이 없으면 Search 때 \"Please select Division.\" 메시지가 뜸",
+      "Plant Site: 고른 Div 의 Plant Site 만 콤보에 나옴",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 품목 찾기 팝업을 열어 고름",
+      "Parent Item, Child Item: 품번 직접 입력",
+      "Alter BOM: 체크하면 대체 BOM 데이터만 조회함. 체크하지 않으면 전체 BOM 을 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save(F7): 바뀐 행이 없으면 \"No changes to save.\" 메시지가 뜸. 저장 뒤 \"{0} data saved.\" 형식으로 저장 건수가 표시되고 다시 조회됨",
+      "저장 실패 때는 \"Failed to save.\" 또는 SP 오류 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "SCP BOM 그리드",
+     "lines": [
+      "조회 칸: Div, Plant Code, Model, Model Name, BOM Level, Parent Item, Parent Item Name, Child Item, Child Item Name, Common Cell, Alt ID, Alt Priority, Effective Start Date, Effective End Date, Eco Code",
+      "입력 칸(노란 칸): SCP YN, Simulator Alt Priority, Simulator SCP YN",
+      "Simulator Alt Priority: 1~20 중 정수로 고름",
+      "조회 때 SCP YN 이 Y, N 이 아닌 행은 행 전체가 수정 불가임"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Model 단위로 Parent Item, Child Item, BOM Level, Alt ID, Alt Priority, 유효기간을 조회하고 공급계획에 쓸 Child(SCP YN)를 정하는 기준정보 화면임",
+  "위쪽 조회 조건과 SCP BOM 그리드 1개로 구성됨. Model/Nickname 칸에서 품목 찾기 팝업을 열 수 있음. 행 추가, 삭제 없음",
+  "Div, Model 또는 Parent Item, Child Item 입력 → Search → SCP YN, Simulator Alt Priority, Simulator SCP YN 수정 → Save 순서로 작업함",
+  "저장 SP SCP0053_SAVE_SCP_BOM 이 SCM_MST_ALTER_BOM 을 수정하고 SCM_MST_ALTER_BOM_H 에 이력을 남김"
+ ]
+}

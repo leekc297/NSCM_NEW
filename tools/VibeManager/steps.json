@@ -3515,6 +3515,7 @@
           "title_en": "Generate golden cases (As-is SP ↔ To-Be PROC pairs) — gen_golden_cases.py"
         },
         {
+          "requiresAsis": true,
           "id": "S4.golden",
           "title": "골든 테스트 실행 (양쪽 SP 결과 대조) — golden.py",
           "kind": "python",

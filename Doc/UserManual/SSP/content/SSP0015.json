@@ -1,0 +1,164 @@
+{
+ "id": "SSP0015",
+ "uiName": "SSP Plan(Mobility & IT)",
+ "menuPath": "SSP> Shipping Schedule> SSP Plan(Mobility & IT)",
+ "captures": [
+  "captures/SSP0015.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0015/",
+  "Doc/asisfacts/screens/SSP0015/",
+  "Doc/gen/SSP0015/"
+ ],
+ "buttons": [
+  "calendar:SEARCH",
+  "confirmDetail:SAVE",
+  "confirmDetail:SEARCH",
+  "holdStock:SAVE",
+  "holdStock:SEARCH",
+  "main:CHECK_CONFIRM_CHANGETIME",
+  "main:DELETE",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+  "main:EDIT",
+  "main:ERP_ERROR_CONFIRM",
+  "main:GET_BLOCK_STOCK",
+  "main:GET_ERP_SO_NO_CNT",
+  "main:GET_MES_STOCK",
+  "main:GET_ORDER_DETAIL",
+  "main:GET_REQ_DRAFTING",
+  "main:GET_SCS_STOCK",
+  "main:GET_SHIPMENT_CONFIRM_DETAIL",
+  "main:GET_SHIPMENT_CONFIRM_DETAIL_PACKER",
+  "main:GET_SHIPMENT_PSI",
+  "main:GET_SHIPMENT_PSI_COMMENTS",
+  "main:GET_SHIPMENT_PSI_PACKER",
+  "main:GET_SHIPMENT_PSI_PACKER_PAST",
+  "main:GET_SHIPMENT_RESULT",
+  "main:GET_SHIPMENT_RESULT_PACKER",
+  "main:GET_SHIPMENT_STATUS",
+  "main:GET_STOCK_LOCATION_DETAIL",
+  "main:GET_WH_STOCK",
+  "main:IF_CHECK",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SAVE_BLOCK_STOCK_DATA",
+  "main:SAVE_MES_STOCK",
+  "main:SAVE_SHIPMENT_PSI",
+  "main:SAVE_SHIPMENT_PSI_COMMENTS",
+  "main:SAVE_SHIPMENT_REQUEST_CONFIRM_40",
+  "main:SAVE_SHIPMENT_REQUEST_CONFIRM_PACKER",
+  "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+  "main:SAVE_SHIPMENT_REQUEST_DRAFTING_PACKER",
+  "main:SEARCH",
+  "main:USER_CHECK",
+  "mainPacker:SEARCH",
+  "mesStock:SAVE",
+  "mesStock:SEARCH",
+  "scsStock:SEARCH",
+  "shipmentResult:SEARCH",
+  "stockLocationDetail:SEARCH",
+  "whStock:SEARCH"
+ ],
+ "definition": "Mobility & IT(Div 40) 출하 PSI 를 일자별로 조회하고 아래 탭에서 출하 확정, 재고, Hold 재고, 출하 실적을 조회하고 수정하는 화면",
+ "pages": [
+  {
+   "title": "SSP Plan(Mobility & IT)",
+   "keyPoint": "최신 Plan Date 에서만 수정, 저장할 수 있음. 이전 Plan Date 를 고르고 Save 하면 \"이전 Plan은 편집할 수 없습니다.\" 메시지 표시.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.527,
+     "y": 0.228
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    },
+    {
+     "no": 4,
+     "x": 0.145,
+     "y": 0.655
+    },
+    {
+     "no": 5,
+     "x": 0.145,
+     "y": 0.7
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 40 Mobility & IT Battery 고정. 변경 불가",
+      "From Site: 복수 선택 가능",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 고른 단위의 일자, 주, 월 칸만 그리드에 보임",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업에서 골라 넣음",
+      "Plan Date: 필수. 최신 Plan Date 가 기본으로 선택됨. 바꾸면 Period 가 다시 채워짐",
+      "Period: 필수. 비어 있으면 \"조회 기간을 입력하세요.\", 시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\", 1년 7일을 넘으면 \"최대 조회일은 From Date + 371 입니다.\" 메시지 표시",
+      "My Model, Part Leader, Team Leader, Delegatee Model: 체크 여부를 조회 조건으로 씀",
+      "수정 중인 데이터가 있을 때 Search 하면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인창이 나타남"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Sum: 체크하면 위 그리드에 합계 칸이 보임",
+      "Measure(Insert 왼쪽 아이콘): 위 그리드에 보일 Measure 를 고름. 아래 그리드에 커서가 있으면 열리지 않음",
+      "Insert(F8): Shipment Confirm Detail 탭에서는 고른 확정(Status C) 행을 복사해 Shipment Qty 0 인 분할 행을 추가함. Hold stock 탭에서는 위 그리드에서 고른 Model 로 새 행을 추가함",
+      "Delete(F9): Hold stock 탭에서 저장 전 새 행만 지움",
+      "Save(F7): 커서가 있는 그리드(위 PSI 또는 아래 탭)를 저장함. 바뀐 내용이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Excel(F2): 위 PSI 그리드를 내려받음. Sort, Filter, Condition, Reset Condition 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment PSI(Mobility & IT), Shipment PSI(Packer) 탭",
+     "lines": [
+      "Model 별로 Measure 행과 일자 칸 수량을 보여줌. 왼쪽에 Div, From Site, Model, Nick Name, Aging L/T, Yield(%), BOH(TYPE, Figure), PSI 컬럼이 있음",
+      "WH in Plan 행의 일자 칸만 입력 가능(노란 칸). 음수를 넣고 저장하면 \"수량은 0 이상의 값이어야 합니다.\" 메시지 표시",
+      "Shipment Confirm 행 일자 칸을 더블클릭하면 그 날짜로 Shipment Confirm Detail 탭이 조회됨. Warehouse Stock 행은 W/H stock 탭이 조회됨",
+      "Figure 칸 더블클릭: Release Stock 행은 Hold stock 탭, Hold Stock, Warehouse Stock, Balance 행은 Stock Detail 탭이 조회됨",
+      "WH in Plan 일자 칸을 오른쪽 클릭해 Memo 를 고르면 Memo 팝업에서 코멘트를 저장함. 코멘트 저장 권한이 있을 때만 보임"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "아래 조회 조건",
+     "lines": [
+      "고른 아래 탭에 따라 Shipment Date, Model/Nickname, Lot ID, Requestor, Result Type 조건이 바뀌어 보임",
+      "Search: 고른 아래 탭만 다시 조회함"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "아래 탭",
+     "lines": [
+      "Shipment Confirm Detail: Shipment Qty, Shipment Date, Trans Mode 필수(제목 앞 빨간 점). Building, Remarks, Customer Requirement 도 입력 가능. Packer 탭에서는 Ship to 도 입력 가능",
+      "Status 가 C 이고 ERP 에 DO 가 없는 확정 행만 수정됨. 같은 SO No 행은 한 행을 바꾸면 같이 바뀜",
+      "Shipment Date 가 입력 가능 기간 밖이면 \"변경요청은 현재일 기준 D+{0} 출하일부터 가능합니다.\" 메시지 표시",
+      "저장 때 다른 사용자가 변경요청한 Confirm ID, Qty 0 으로 삭제된 Confirm ID, ERP 에 DO 가 만들어진 건, 같은 SO No 건수가 다른 건, 2분 안에 다시 바꾼 건은 메시지를 띄우고 저장하지 않음",
+      "Change Request No 셀을 누르면 Request Info Popup, SO No 셀을 더블클릭하면 ERP Order Detail 팝업이 열림",
+      "Hold stock: End Date, Amend Qty 필수. Start Date 가 End Date 보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지 표시",
+      "Stock Detail: User Modified Release Date, Remarks 입력 가능. Change Status 가 D 이거나 Available stock YN 이 - 인 행은 입력 불가",
+      "W/H stock, W/H stock Detail, Hold stock Detail, WH In Plan Detail, Shipment Result 는 조회만 됨"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Div 40 Model 별 Shipment Request, Shipment Confirm, WH in Plan, Production, 재고(Hold Stock, Warehouse Stock), Balance 를 일자 칸으로 보여주는 출하 PSI 화면임",
+  "위쪽 조회 조건, Shipment PSI(Mobility & IT), Shipment PSI(Packer) 탭 그리드, 아래 조회 조건과 Shipment Confirm Detail, W/H stock, W/H stock Detail, Hold stock, Hold stock Detail, Stock Detail, WH In Plan Detail, Shipment Result 탭으로 구성됨",
+  "조회 조건 입력 → Search(F5) → 위 그리드에서 WH in Plan 수량 수정 또는 일자 칸 더블클릭으로 아래 탭 조회 → 아래 탭에서 확정 건 수정 → Save(F7) 순서로 작업함",
+  "Shipment Confirm Detail 에서 확정 건을 바꿔 저장하면 변경요청이 만들어지고 ERP 로 보내짐. 변경 이력은 SSP Change History 화면에서 봄"
+ ]
+}

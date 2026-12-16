@@ -1,0 +1,30 @@
+{
+  "id": "20261216062701_SELF",
+  "at": "2026-12-16T06:27:01+09:00",
+  "ms": 1797370021124,
+  "source": "self",
+  "status": "pending",
+  "sig": "scpn excelpopup columnset_popup 을 여는 곳 찾기",
+  "title": "SCP0050 ExcelPopup, ColumnSet_Popup 을 여는 곳 찾기",
+  "evidence": "SCP0050_CAPA_PIC 폴더 .cs 를 Grep 한 결과 ExcelPopup, ColumnSet_Popup 을 new 하는 줄 0건. 공용 기반 클래스에서 여는지는 미확인. btnCheckAll, btnLeft, btnRight, btnUncheckAll 4건 실행 불가",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_run.py"
+  ],
+  "before_after": "화면 폴더 원문만 찾기 → scenarios_src.csv observe 의 '팝업:new' 와 진입점에서 여는 버튼을 찾고, 없으면 공용 기반 폼 원문에서 찾음",
+  "verify": "python tools/AsisLive/asis_live_scen_run.py SCP0050 --plan. 지금 값 = 여는 버튼·셀 찾음 1. 기대값 = 5 이하에서 찾은 수 증가. 반영 전 원인 미확인",
+  "rollback": ".bak 백업으로 asis_live_scen_run.py 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213074658_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797371526103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

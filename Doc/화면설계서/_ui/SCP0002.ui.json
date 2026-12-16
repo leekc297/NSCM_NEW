@@ -1,0 +1,173 @@
+{
+ "title": "Line Master",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Building",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Operation",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Line",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Active",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 650,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Plant",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Packer",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총358건",
+   "headers": [
+    "Div",
+    "Plant Site Code",
+    "Plant Site",
+    "Building Code",
+    "Building",
+    "Operation Code",
+    "Operation",
+    "Line Code",
+    "Line",
+    "Line Setup Group",
+    "Electrode Type",
+    "Valid"
+   ],
+   "visibleRows": 34,
+   "x": 270,
+   "y": 320,
+   "w": 1620,
+   "h": 724
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0002",
+ "menu": "Line Master",
+ "url": "/view/SCP0002",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:41:39.755Z"
+}

@@ -1,0 +1,84 @@
+{
+ "id": "SCP0018",
+ "uiName": "Shipment Plan Semi Waterfall",
+ "menuPath": "SCP> Waterfall> Shipment Plan Semi Waterfall",
+ "captures": [
+  "captures/SCP0018.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0018/",
+  "Doc/asisfacts/screens/SCP0018/",
+  "Doc/gen/SCP0018/"
+ ],
+ "buttons": [
+  "main:MEASURE_SELECT",
+  "main:SEARCH",
+  "spreadTitle:SEARCH",
+  "spreadTitleIso:SEARCH"
+ ],
+ "definition": "계획 Version 별 반제품(Cell, 전극) 출하요청, 출하계획, 재고를 From Site, To Site 와 날짜 Bucket 단위로 비교 조회하는 화면",
+ "pages": [
+  {
+   "title": "Shipment Plan Semi Waterfall",
+   "keyPoint": "조회 종료일은 선택한 Version 의 계획 구간 마지막 날을 넘을 수 없음. 넘으면 종료일이 계획 구간 마지막 날로 바뀌고 조회가 멈추므로 Search 를 다시 누름.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.145,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Ver., Period: 필수. 비어 있으면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸",
+      "Ver.: 복수 선택 가능. 기본값 없음. Version 을 고르면 가장 최근 Version 날짜 기준으로 Period 가 다시 채워짐",
+      "Operation group: Div 에 맞는 값만 나옴. 단일 선택",
+      "Model/Nickname: 돋보기로 자재 찾기 팝업을 엶. 복수 선택 가능",
+      "Electrode: 전극(EE) Division 에서만 입력 가능. 비우면 전체",
+      "Bucket: Daily, Weekly, Monthly, Only Weekly 중 선택. 기본 Daily. Only Weekly 로 바꾸거나 다른 값으로 돌아오면 그리드가 비워짐",
+      "Period 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지가 뜸",
+      "종료일이 계획 구간을 넘으면 \"SCP구간 내 Plan 조회가 가능합니다(~계획수립주차 + {0}주 = {1})\" 메시지가 뜸",
+      "권한이 있는 Division 이 없으면 조회 조건이 비활성되고 \"Division 을 선택하세요.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Sum: 체크하면 합계 컬럼이 보임. Bucket 이 Only Weekly 이면 나오지 않음",
+      "Measure(아이콘 버튼): 표시할 Measure 를 고르는 팝업을 엶. 적용하면 그리드가 비워지므로 다시 조회함",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Waterfall Shipment Plan 그리드",
+     "lines": [
+      "Division, Operation Group, Model, Nick Name, From Site, BOH (From Site), To Site, Trans Mode, L/T(Day), Version, Measure 와 날짜 컬럼이 나옴. 입력 불가",
+      "EE Division 에서는 Electrode Type, Origin From Div, Origin To Div 컬럼이 더 보임",
+      "Cell Measure: Ship Req, Ship Plan, Ship Plan Amend, Char. Complete Qty, Inventory",
+      "전극 Measure: Ship Req, Ship Req(Cell Qty), Ship Plan, Ship Plan(Cell Qty), Ship Plan Amend, Ship Plan Amend(Cell Qty), Complete Qty, Inventory"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Version 을 여러 개 골라 Model 별 출하계획이 Version 마다 어떻게 바뀌었는지 보는 Waterfall 조회 화면임. 저장 기능 없음",
+  "위쪽 조회 조건, Waterfall Shipment Plan 그리드로 구성됨. Model/Nickname 찾기 팝업과 Measure 선택 팝업이 있음",
+  "Div, Ver. 선택 → Period, Bucket 확인 → Search 순서로 조회함"
+ ]
+}

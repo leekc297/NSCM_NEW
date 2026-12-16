@@ -10,7 +10,7 @@ def body():
 def ddl():
     cur.execute("select to_char(last_ddl_time,'YYYY-MM-DD HH24:MI:SS'), status from all_objects where owner='SCM_MGR' and object_name='PKG_SCP0098' and object_type='PACKAGE BODY'"); return cur.fetchone()
 src = sys.argv[1]
-before = io.open('PKG_SCP0098.BODY.AFTER6.sql', encoding='utf-8', newline='').read()
+before = io.open('PKG_SCP0098.BODY.AFTER7.sql', encoding='utf-8', newline='').read()
 new = io.open(src, encoding='utf-8', newline='').read()
 cur_body = body()
 print('pre LAST_DDL', ddl(), 'db len', len(cur_body))

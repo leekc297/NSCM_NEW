@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:09:49+09:00",
   "ms": 1797156589421,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "n n n n n 뒤 생긴 미분류 소스 n건 분류",
   "title": "2026-12-09 11:15 뒤 생긴 미분류 소스 54건 분류",
   "evidence": "gen_move_list.py 사본 실행(2026-12-13 18:52:20)에서 '분류 원장에 없음' 중 .pyc, .vsix, .log 아닌 것 54건. tools/VibeManager/test 36, tools/VibeManager 그 밖 6(cpu-sampler.js, msg-guard.js, orch-awake.js, orch-slow.js, vmo-engine.js, scripts/batch_slow.js), tools/packs 5(domain/mes 2, domain/scm 2, tobe-db/mssql/compile.js), tools/Harness 4, tools/Gen 2, tools/DbConn 1. 목록 %TEMP%/vmo_120611/rest_after.json",
@@ -18,13 +18,150 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:01:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:01:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0801"
+    },
+    {
+      "at": "2026-12-16T08:01:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:04:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:04:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T08:04:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 08:02:36 regen.py pre: 분류 원장에 없음 594 / .pyc .vsix .log 아닌 것 91 · 08:04:01 regen.py after: 540 / 37, 54건 중 미분류 54 → 0 · add54.py 출력: 앞부분 바이트 같음 True, 행 1570 → 1624, 중복 0, 빈 분류 0, 54건 중 원장에 있음 54 · git diff --stat: 54 insertions(+), 삭제 0 · 변경 34개 파일 · 대상 목록 밖 변경 30개: Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+      "log": ".vibe\\logs\\2026-12-16T08-01-58_20261213190949SELF_claude_orch.log",
+      "sec": 159,
+      "costUsd": 1.3145446000000003,
+      "files": [
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "Doc/vm_multi_project/p9/new_assets_class.csv",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_fp.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_live_auto.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_live_rows.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__gen_param_map_manual.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_audit.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_diff.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_diff_targets.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/domain___lib__domain_check.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/selftest_all.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/packs/spec__doc-spec__gen__spec_xlsx.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/AsisLive__asis_live_fill.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/CloudPkg__cloud_pkg.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/DbConn__golden.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__consult_followup.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__doc_drift.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__noop_apply.js.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__pivot_col_limit.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__test_combo_sql_lint.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__test_pivot_col_limit.py.diff",
+        "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dbeng__batch_duration_rank.py.diff"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209120611_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375698141,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797375718116,
+  "aiEndMs": 1797375877005,
+  "verifyJudge": {
+    "at": "2026-12-16T08:04:40+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0801",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375880419,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 -u %TEMP%/vmo_120611/regen.py after: 반영 전 08:02:36 '.pyc .vsix .log 아닌 것' 91 → 반영 뒤 08:04:01 37. 남은 37건은 모두 54건 목록 밖 새 파일이고 54건 중 0건. 개선안 verify 단서(새 파일이 더 생겼으면 54건 중 미분류 0 으로 판정)를 적용함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "miss54.txt(54건 원본 목록)와 regen.py after 가 쓴 미분류 목록 대조: 반영 전 54건 중 미분류 54 → 반영 뒤 0. regen.py:20 이 rest_after.json 을 덮어써 54건 목록으로 되돌리고 실행 결과는 rest_after_run_20261216.json 에 남김"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/new_assets_class.csv"
+    ],
+    "verify_result": "2026-12-16 08:02:36 regen.py pre: 분류 원장에 없음 594 / .pyc .vsix .log 아닌 것 91 · 08:04:01 regen.py after: 540 / 37, 54건 중 미분류 54 → 0 · add54.py 출력: 앞부분 바이트 같음 True, 행 1570 → 1624, 중복 0, 빈 분류 0, 54건 중 원장에 있음 54 · git diff --stat: 54 insertions(+), 삭제 0",
+    "obsolete": null,
+    "note": "앞선 반영 20261213190946_SELF 가 넣은 5행(tools/Role/security 4건, .env.example.tpl)은 원장에 있고 54건과 겹치지 않음(regen 출력 '대상 5건 중 미분류 0'). 1차 분류기 %TEMP%/p9m/classify.py 출력을 행마다 검토함. 기술 낱말이 잘못 걸린 9건은 근거 줄을 읽고 분류를 바꿈: orch-slow.js, t_orch_bakkeep.js, toolhealth_t6_ok.csv → BASE · msg-guard.js, t_msg_guard.js, t_orch_propwait.js, t_next_prompt_echo.js, t_perf_note.js → BASE-TPL · batch_perf_bench.py → PACK(oracle19c). 나머지 45건은 1차 분류 유지. confirm 은 모두 N. 행은 원장 끝에 추가하고 기존 행은 바꾸지 않음.",
+    "followups": [
+      {
+        "title": "2026-12-13 18:52 뒤 생긴 미분류 소스 37건 분류",
+        "evidence": "regen.py after(2026-12-16 08:04:01) '.pyc .vsix .log 아닌 것' 37건. tools/VibeManager/test 30, tools/Analysis/scp_flow.py, tools/Docs/_once/ssp0020_style_fix_20261216.py, tools/Docs/doc_inputs.py, tools/Docs/manual_capture.js, tools/Harness/test/t_check_asis_none.js, tools/VibeManager/host-lag-prof.js, tools/VibeManager/orch-cofix.js. 목록 %TEMP%/vmo_120611/rest_after_run_20261216.json",
+        "targets": [
+          "Doc/vm_multi_project/p9/new_assets_class.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "37건 미분류 → 파일을 읽고 분류, 팩, 근거 줄을 적은 행을 원장 끝에 추가",
+        "verify": "python -X utf8 -u %TEMP%/vmo_120611/regen.py after 의 37건 목록(rest_after_run_20261216.json) 중 미분류. 지금 37 → 기대 0",
+        "rollback": "추가 행 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213190949_SELF",
+  "earlyClosed": "2026-12-16T08:04:40+09:00"
 }

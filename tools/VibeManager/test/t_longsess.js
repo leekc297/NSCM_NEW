@@ -41,6 +41,10 @@ const sess = (id, lines) => W(path.join(sd, id + '.jsonl'), lines.map(l => l.rep
       chk('2 옮김 기록 = 기록 크기, 시각. 없는 파일, 7일 지난 줄 지움', mk.size === fs.statSync(bf).size && Object.keys(mv).length === 1 && mv[bf] && mv[bf].at === now, JSON.stringify(mv));
       r = await LS.scan({ root, home, now, vibeDir: vd }); chk('2 옮긴 뒤 기록 크기 그대로 = 알림에서 뺌', r.length === 0, JSON.stringify(r.map(x => x.id)));
       r = await LS.scan({ root, home, now }); chk('2 vibeDir 없이 부르면 종전대로 1건', r.length === 1);
+      { // 개선안 20261214013314_SELF: 옮긴 뒤 부가 기록(last-prompt, cost-state)만 늘면 계속 뺌
+        fs.appendFileSync(bf, JSON.stringify({ type: 'last-prompt', lastPrompt: '계속' }) + '\n' + JSON.stringify({ type: 'cost-state', v: 1 }) + '\n');
+        r = await LS.scan({ root, home, now, vibeDir: vd }); chk('2 옮긴 뒤 부가 기록 줄만 늘면 알림에서 계속 뺌', r.length === 0, JSON.stringify(r.map(x => x.id)));
+        const rv = await LS.scan({ root, home, now, vibeDir: vd }); chk('2 같은 크기 다시 scan 도 0건(memo 재사용)', rv.length === 0); }
       fs.appendFileSync(bf, asst('claude-desktop', 460000).replace('"sessionId":"S"', '"sessionId":"big00001"') + '\n');
       r = await LS.scan({ root, home, now, vibeDir: vd }); chk('2 옮긴 뒤 이전 대화를 다시 쓰면 다시 알림', r.length === 1 && r[0].id === 'big00001' && r[0].ctx === 460000, JSON.stringify(r.map(x => x.id + ':' + x.ctx)));
       fs.rmSync(path.join(vd, 'orch', 'handover', 'moved.json')); W(bf, [JSON.stringify({ type: 'custom-title', customTitle: '긴 작업' }), user('첫 요청', { origin: { kind: 'human' } }), asst('claude-desktop', 450000, { cwd: 'C:/Proj' }), JSON.stringify({ type: 'last-prompt', lastPrompt: '계속' })].map(l => l.replace('"sessionId":"S"', '"sessionId":"big00001"')).join('\n') + '\n');

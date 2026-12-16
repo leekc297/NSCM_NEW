@@ -6,7 +6,10 @@ const Module = require('module'); const path = require('path'); const fs = requi
 const net = require('net'); const http = require('http');
 const vs = new Proxy({}, { get: (t, k) => k === 'window' ? { createStatusBarItem: () => ({ show() { }, hide() { }, dispose() { } }) } : k === 'StatusBarAlignment' ? { Left: 1, Right: 2 } : new Proxy(function () { }, { get: () => function () { } }) });
 let testPort = 0; let deadPort = 0; const to = p => (Number(p) === 8080 ? testPort : deadPort);
-const netX = Object.assign({}, net, { connect: o => net.connect(Object.assign({}, o, { port: to(o.port) })) });
+// connLag: 연결 단계 시간 초과를 걸고 곧바로 이벤트 루프를 막아 시간 초과가 늦게 처리되게 함(2026-12-16 개선안 20261212143721_SELF)
+let connLag = 0;
+const fakeSock = () => { const EE = require('events'); const e = new EE(); e.setTimeout = (ms, cb) => { setTimeout(cb, ms); const b = connLag; connLag = 0; block(b); }; e.destroy = () => { }; return e; };
+const netX = Object.assign({}, net, { connect: o => (connLag && Number(o.port) === 8080) ? fakeSock() : net.connect(Object.assign({}, o, { port: to(o.port) })) });
 const httpX = Object.assign({}, http, { get: (o, cb) => http.get(Object.assign({}, o, { port: to(o.port), agent: false }), cb) });
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const svcFile = path.join(dir, 'server-service.js');
@@ -35,7 +38,9 @@ const srv = http.createServer((q, r) => { if (mode === 'ok') { r.end('ok'); retu
   chk('지연 없는 시간 초과 = listen', ls.state === 'listen' && posts === n + 1, JSON.stringify(ls));
   blockMs = 6000; await ss.pollOnce(); s = st();
   chk('listen 중 지연 시간 초과 = listen 과 since 유지', blockMs === 0 && s.state === 'listen' && s.since === ls.since, JSON.stringify(s));
-  mode = 'ok'; await ss.pollOnce(); chk('응답 회복 = up', st().state === 'up');
+  mode = 'ok'; await ss.pollOnce(); const rc = st(); chk('응답 회복 = up', rc.state === 'up');
+  connLag = 4000; n = posts; await ss.pollOnce(); s = st();
+  chk('연결 단계 지연 시간 초과 = lag, 상태 유지', connLag === 0 && s.state === 'up' && s.since === rc.since && posts === n, JSON.stringify(s));
   srv.closeAllConnections(); srv.close();
   try { ss.dispose(false); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

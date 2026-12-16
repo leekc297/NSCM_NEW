@@ -80,4 +80,5 @@
 │    └─ SaveData(875)    ─▶ SSP.SSP0202_SAVE_SHIPMENT_REQUEST_CONFIRM_40  또는  SSP.SSP0202_SAVE_SHIPMENT_REQUEST_CONFIRM
 │                          └─ FindData_Main 재조회
 ├─ Reject (BtnReject_Click)          :",문장
+3.VALIDATION취합,E35,수식어,저장 SP 모두). 일반,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ETA는 FN_GET_SSP_ETA_DATE를 참조합니다(두 저장 SP 모두). 일반 저장 SP는 FN_NEXT_DAY도 참조합니다, 근거: endpoints.csv, 날짜 산식은 확인 필요",문장
 4.MATRIX_Division,A14,수식어,Grid 모두 14개 d,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"Division별 차이: 메타 규칙과 최종 Grid 모두 14개 division 키(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC)에서 같습니다.",문장

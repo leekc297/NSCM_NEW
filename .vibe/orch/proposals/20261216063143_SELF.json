@@ -1,0 +1,30 @@
+{
+  "id": "20261216063143_SELF",
+  "at": "2026-12-16T06:31:43+09:00",
+  "ms": 1797370303023,
+  "source": "self",
+  "status": "pending",
+  "sig": "judge.py 가 전환 프로젝트 안 신규 화면의 as is 실측 차등 검증 행을 대상 아님으로 처리",
+  "title": "judge.py 가 전환 프로젝트 안 신규 화면의 AS-IS 실측, 차등 검증 행을 대상 아님으로 처리",
+  "evidence": "tools/Harness/verify/judge.py:55-60 은 kind 가 NEW_KINDS 일 때만 stage_applies 를 부르고 화면ID 없이 판정함. 전환 프로젝트 안 신규 화면(screens.greenfield)은 new False 라서 new_project_na(judge.py:78-84) 가 0건",
+  "targets": [
+    "tools/Harness/verify/judge.py"
+  ],
+  "before_after": "_judge_ctx() 가 프로젝트 단위로만 판정 → 판정 대상 화면ID 로 stage_applies(_lite_pick(), 2, mid) 를 불러 신규 화면이면 AS-IS 실측, 차등 검증 행을 NA 로, 기대값 원천은 요구 원장 경로로",
+  "verify": "임시 전환 프로젝트 screens.greenfield=[NEW001] 에서 new_project_na 가 AS-IS 실측 행을 NA 로 바꾸는 행 수. 반영 전 미측정. 기대값 = AS-IS 실측, 차등 검증 행 수와 같음, NSCM 은 0",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213150445_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797371526103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

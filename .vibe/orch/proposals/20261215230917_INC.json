@@ -1,0 +1,25 @@
+{
+  "id": "20261215230917_INC",
+  "at": "2026-12-15T23:09:17+09:00",
+  "ms": 1797343757507,
+  "source": "incident",
+  "status": "pending",
+  "sig": "workbench.js n vmbackuptarget 주석이 업로드 gyucheolleen 사유를 그대로 옮겨 적음",
+  "title": "workbench.js:266 vmBackupTarget 주석이 업로드(gyucheollee297) 사유를 그대로 옮겨 적음",
+  "evidence": "workbench.js:266 주석 'gyucheollee297 토큰을 못 받음'. 백업 계정은 leekc297(workbench.js:252 VM_BACKUP). 같은 주석이 업로드 경로 workbench.js:5417 에 있음",
+  "targets": [
+    "tools/VibeManager/workbench.js"
+  ],
+  "before_after": "266행 주석을 백업 계정 leekc297 기준 사유로 고침. 백업에 helper=manager 가 필요한 사유는 미확인이라 확인 뒤 적음",
+  "verify": "node --check tools/VibeManager/workbench.js, node tools/VibeManager/test/t_backup_push.js tools/VibeManager. 주석만 바뀌므로 결과 변화 없음. 반영 전 미측정",
+  "rollback": "266행 주석 원문 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261215_230750_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": ""
+}

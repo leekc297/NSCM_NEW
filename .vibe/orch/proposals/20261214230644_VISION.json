@@ -3,14 +3,51 @@
   "at": "2026-12-14T23:06:44+09:00",
   "ms": 1797257204384,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "컨설팅 대기 안에 함께 담긴 고침이 이미 소스에 있으면 그 부분과 대상 파일을 빼서 같은 파일 겹침을 없앰",
   "title": "컨설팅: 대기 안에 함께 담긴 고침이 이미 소스에 있으면 그 부분과 대상 파일을 빼서 같은 파일 겹침을 없앰",
   "evidence": "open_proposals.md 505건 중 33건의 제목에 't_orch_agent.js 실패 원인(조치 중 사건에 담당이 붙음)을 함께 고침'이 있고 33건 모두 대상에 tools/VibeManager/orch-improve.js 가 있음. 그 고침(if (i.status === 'acting' && !same) continue;)은 orch-improve.js:218 에 있고 20261212192641_INC 가 2026-12-14 10:50 에 반영함(CHANGELOG.md:453). orch-improve.js 는 CORE_APPLY 라 묶음에 1건만 들어감(orch-batch.js:831, 852, 866). 실례 20261214055503_SELF 는 before_after (1)(2)가 이 고침이고 자기 변경 (3)(4)(5)는 orch-state.js, orch-watch.js, t_orch_watch.js 임. 같은 원인 사례 33건이라 L3",
   "targets": [
     "tools/VibeManager/orch-cofix.js",
     "tools/VibeManager/orch-batch.js",
-    "tools/VibeManager/test/t_orch_cofix.js"
+    "tools/VibeManager/test/t_orch_cofix.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_cfg_once.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_batch_urgent_turns.js",
+    "tools/VibeManager/test/t_batch_view_reads.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_verdict.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_repair_blocked.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "전: 함께 담긴 고침이 먼저 반영돼도 대상 파일과 자동으로 더한 시험 목록이 안에 남아 겹침으로 판정됨. 후: 새 모듈 orch-cofix.js 의 함수 trim(p, root)이 before_after 의 번호 항목을 나눠, '이미 있으면 그대로 둠' 표시가 있고 항목에 적힌 코드 줄이 그 파일에 그대로 있으면 끝난 항목으로 봄. 다른 항목이 그 파일을 쓰지 않을 때만 대상에서 파일을 빼고, testsAdded 중 그 파일 때문에 더한 시험도 뺌. 다른 항목이 같은 파일을 쓰면 대상을 그대로 둠. 원래 대상은 targetsTrimmed 칸에, 뺀 사유는 history 에 남김. orch-batch.js tickOnce 가 pending 안에만 부르고 안마다 파일 수정 시각이 바뀐 때만 다시 봄",
   "verify": "반영할 때: node tools/VibeManager/test/t_orch_cofix.js(표본 4개 = 코드 줄이 있으면 대상에서 빠짐, 코드 줄이 없으면 그대로, 다른 항목이 같은 파일을 쓰면 그대로, 반영 중인 안은 건드리지 않음. 반영 전 미측정), node tools/VibeManager/test/t_orch_batch.js, node tools/VibeManager/test/t_orch_wave.js, node tools/VibeManager/test/run_all.js(지금 309/310, 실패 t_packs.js). 반영 뒤 확인: 창 다시 로드 뒤 위 조건의 안 수가 지금 33건에서 orch-improve.js 를 자기 변경으로도 쓰는 안만 남는지 history 로 대조",
@@ -20,14 +57,195 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T04:12:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T04:12:20+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 37개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_cfg_once.js, tools/VibeManager/test/t_batch_close_release.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_slow.js, tools/VibeManager/test/t_batch_start_fast.js"
+    },
+    {
+      "at": "2026-12-16T04:12:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 113개 파일 통과, 시험 331/332개 파일 통과(PASS 9728, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 04:12:00), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0412"
+    },
+    {
+      "at": "2026-12-16T04:12:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 04:19:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T04:22:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 332/333개 파일 통과(PASS 9734, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-cofix.js, orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 04:22:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216042258_SELF"
+    },
+    {
+      "at": "2026-12-16T04:22:59+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 반영 뒤 확인: 창 다시 로드 뒤 위 조건의 안 수가 지금 33건에서 orch-improve.js 를 자기 변경으로도 쓰는 안만 남는지 history 로 대조 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-16T04:22:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 2026-12-16 04:13~04:19. node --check orch-batch.js, orch-cofix.js → SYNTAX_OK. t_orch_cofix.js 반영 전 파일 없음 → 6/6 PASS. t_orch_batch.js ALL PASS(175). t_orch_wave.js ALL PASS(68). run_all 반영 전 309/310 실패 t_packs.js → 반영 뒤 332/333, 실패 t_packs.js 1개(반영 전부터 어긋난 항목). doc_style --quiet: 'orch-cofix.js | 문장 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-batch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T04-12-32_20261214230644VISION_claude_orch.log",
+      "sec": 444,
+      "costUsd": 1.4143995999999996,
+      "files": [
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-cofix.js",
+        "tools/VibeManager/test/t_orch_cofix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:16:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T07:15:53+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/orch-cofix.js",
     "tools/VibeManager/test/t_orch_cofix.js"
   ],
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797258451549,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797361937649,
+  "autoFp": "f2cc17ddb6",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_cfg_once.js",
+    "tools/VibeManager/test/t_batch_close_release.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_slow.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_batch_urgent_turns.js",
+    "tools/VibeManager/test/t_batch_view_reads.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_verdict.js",
+    "tools/VibeManager/test/t_improve_link.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_closeidle.js",
+    "tools/VibeManager/test/t_orch_batch_gateid.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_rolepark.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve_prior.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_propwait.js",
+    "tools/VibeManager/test/t_orch_roles.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_repair_blocked.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1797361952792,
+  "aiEndMs": 1797362396521,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "반영 뒤 확인: 창 다시 로드 뒤 위 조건의 안 수가 지금 33건에서 orch-improve.js 를 자기 변경으로도 쓰는 안만 남는지 history 로 대조",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-16T04:20:00+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T04:20:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 332/333개 파일 통과(PASS 9734, FAIL 2), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261216_self0412",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-cofix.js",
+    "orch-batch.js"
+  ],
+  "appliedMs": 1797362576991,
+  "synced": [
+    "orch-cofix.js",
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_cofix.js → 6/6 PASS, ALL PASS(04:13). 표본 4개 = 코드 줄이 있으면 대상에서 빠짐, 코드 줄이 없으면 그대로, 다른 항목이 같은 파일을 쓰면 그대로, 반영 중인 안은 건드리지 않음. 반영 전 = 시험 파일 없음(미측정)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_orch_batch.js PASS 175, ALL PASS. t_orch_wave.js PASS 68, ALL PASS. run_all.js → 'SOME FAIL 파일 332/333 PASS 9734 FAIL 2 175.5s', 실패 파일은 반영 전부터 실패한 t_packs.js 1개(04:19:31). 반영 전 309/310 실패 t_packs.js → 반영 뒤 332/333 실패 t_packs.js. 시험 파일이 309에서 333으로 는 원인은 미확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-cofix.js",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_cofix.js"
+    ],
+    "verify_result": "2026-12-16 04:13~04:19. node --check orch-batch.js, orch-cofix.js → SYNTAX_OK. t_orch_cofix.js 반영 전 파일 없음 → 6/6 PASS. t_orch_batch.js ALL PASS(175). t_orch_wave.js ALL PASS(68). run_all 반영 전 309/310 실패 t_packs.js → 반영 뒤 332/333, 실패 t_packs.js 1개(반영 전부터 어긋난 항목). doc_style --quiet: 'orch-cofix.js | 문장 3 | 위반 0', 'orch-batch.js | 문장 213 | 위반 2 | 수식어 1 번역투 1'(반영 전 0, 2 → 반영 뒤 0, 2). 실제 대기 안 대상 판정 시험(쓰기 없음): 't_orch_agent.js 실패 원인' 제목 pending 33건 중 judge 가 orch-improve.js 를 빼는 안 10건",
+    "obsolete": null,
+    "note": "orch-cofix.js 를 새로 만듦. trim(p, root) = before_after 를 (n) 항목으로 나누고, '이미 있으면 그대로' 표시와 코드 줄(한글 없는 구간 중 ';', '===', '=>' 가 있고 괄호 짝이 맞는 15자 이상)이 있는 항목에서 코드 줄이 그 항목이 가리키는 파일에 다 있으면 끝난 항목으로 봄. 끝나지 않은 항목이 같은 파일을 가리키지 않을 때만 대상에서 뺌. testsAdded 중 뺀 모듈을 부르고 남은 모듈은 부르지 않는 시험도 뺌. 원래 대상 = targetsTrimmed, 사유 = history. sweep 는 pending 안만 보고 안 내용과 관련 파일 수정 시각이 바뀐 때만 다시 봄. orch-batch.js tickOnce 의 gateBlockFix 묶음 바로 뒤에 1줄로 연결함(x.get 으로 다시 읽어 pending 일 때만 x.save). 다른 작업이 고치는 orch-batch.js 는 고치기 직전에 다시 읽고 Edit 1곳만 바꿈. 남은 23건은 orch-improve.js 코드 줄 항목에 표시가 없어 대상에 그대로 둠. 확인한 2건(20261213021353_SELF, 20261214092047_SELF)은 표시가 (2) 항목에만 있음. 나머지 21건은 열지 않음",
+    "followups": [
+      {
+        "title": "함께 담긴 고침 판정에서 '이미 있으면 그대로' 표시를 같은 안의 다른 항목에서도 인정함",
+        "evidence": "pending 33건 중 23건이 그대로 남음. 확인한 2건(20261213021353_SELF, 20261214092047_SELF)은 (1) 항목에 orch-improve.js 코드 줄 \"if (i.status === 'acting' && !same) continue;\" 이 있고 표시는 (2) 항목에만 있음. 나머지 21건은 미확인. 20261213021353_SELF 는 (4) 항목도 orch-improve.js 를 고쳐 기준을 넓혀도 남음",
+        "targets": [
+          "tools/VibeManager/orch-cofix.js",
+          "tools/VibeManager/test/t_orch_cofix.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 표시가 코드 줄이 있는 항목 안에 있어야 끝난 항목으로 봄. 후: 표시가 before_after 어디든 있고 항목의 코드 줄을 '후 =' 뒤 구간에서만 뽑아 그 줄이 파일에 다 있으면 끝난 항목으로 봄",
+        "verify": "node tools/VibeManager/test/t_orch_cofix.js 에 표본 2개 추가(다른 항목 표시 + 후 구간 코드 = 빠짐, 전 구간 코드만 있음 = 그대로). 지금 값 = 대상 33건 중 뺄 수 있음 10건. 이 변경만으로 늘어나는 건수는 반영 전 미측정",
+        "rollback": "orch-cofix.js 의 doneOf 조건을 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261214230644_VISION",
+  "effectiveMs": 1797372953856,
+  "effectiveAt": "2026-12-16T07:15:53+09:00"
 }

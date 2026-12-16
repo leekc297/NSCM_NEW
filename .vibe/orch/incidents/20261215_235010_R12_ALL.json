@@ -1,0 +1,136 @@
+{
+  "id": "20261215_235010_R12_ALL",
+  "at": "2026-12-15T23:50:10+09:00",
+  "ms": 1797346210653,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U68 VMA 보고 뒤 사용자 입력 없는 결과 1회 2026-12-15 20:12",
+  "screen": "",
+  "sig": "R12|S13|U68|3|1797333153788",
+  "count": 1,
+  "repeat": null,
+  "detail": "events.jsonl 창 3 실행 'DB모드의 범위 내애서 개선할 수 있는 속도개선 진행해주세요' 첫 보고 2026-12-15 19:46, 마지막 보고 2026-12-15 20:12, 끝 2026-12-15 20:12(종료 0), 중간 보고 0회",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U68|3|1797333153788",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:10:04+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-16 00:07:58). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-16T02:01:04+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 107분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-16T02:09:38+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T02:20:00+09:00",
+      "by": "VMO 에이전트",
+      "grade": "A",
+      "what": "원인 확인: 창 3 실행에서 19:42:11 nscm-fe find 명령이 Bash 120초 제한을 넘어 백그라운드로 옮겨짐. 19:46 보고 뒤 30분 한도 20:12 에 끊긴 알림으로 Claude 가 2턴 더 돌고 결과를 냄. 다른 세션 작업 대기 없음. U67 사건 20261215_235009_R12_ALL 과 같은 실행. U68 감지기 개선안(다른 작업 대기일 때만 U68)으로 넘김"
+    },
+    {
+      "at": "2026-12-16T02:11:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: U68 감지기 postReportNoInput 이 U67 과 같은 조건(보고 뒤 claude.label 없는 claude.result 1회 이상)만 보고, 지적 원문의 '다른 세션 작업 때문에' 조건을 보지 않음(tools/VibeManager/orch-usercheck.js:2111-2135, user_checks.json U67·U68 detector 같음). 이번 실행(창 3)의 후속 결과는 VMA 자기 find 명령(console.jsonl t=1797331212074)이 120초 제한으로 백그라운드로 넘어간 뒤(t=1797 · 감지기 판정 오판(detectorVerdict false) · 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md · 개선안 등록 20261216021142_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216021144_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T02-09-46_inc20261215235010R12ALL_claude_orch.log",
+      "sec": 110,
+      "turns": 18,
+      "costUsd": 0.9506735999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T02:11:48+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261216021142_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U68 감지기 postReportNoInput 이 U67 과 같은 조건(보고 뒤 claude.label 없는 claude.result 1회 이상)만 보고, 지적 원문의 '다른 세션 작업 때문에' 조건을 보지 않음(tools/VibeManager/orch-usercheck.js:2111-2135, user_checks.json U67·U68 detector 같음). 이번 실행(창 3)의 후속 결과는 VMA 자기 find 명령(console.jsonl t=1797331212074)이 120초 제한으로 백그라운드로 넘어간 뒤(t=1797331331665) 30분 한도로 끊긴 알림에서 나옴(t=1797333140071). 다른 작업 대기 기록 없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 창 3 claude.* 4줄, console.jsonl 20261215_192745_claude 보고 뒤 24줄, selfcheck/result.json U67·U68 항목 대조",
+        "result": "같은 실행이 U67(사건 20261215_235009_R12_ALL)과 U68 로 두 번 걸림 확인. 후속 결과 원인 = 자기 find 명령의 자동 백그라운드 이동"
+      },
+      {
+        "grade": "A",
+        "what": "사건 20261215_235010_R12_ALL.json actions 에 조치 기록 추가(열린 일 장부)",
+        "result": "actions 4건"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261215_235010_R12_ALL.json"
+    ],
+    "verify": "미실행. 코드 변경 없음(개선안으로 올림)",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "false",
+    "proposal": {
+      "title": "U68 감지기를 다른 작업 대기가 있는 실행으로 좁혀 U67 과 겹쳐 걸리지 않게 함",
+      "level": "L2",
+      "levelWhy": "U68 이 U67 과 같은 실행으로 겹쳐 걸린 오판 1건(S13|U68|3|1797333153788). 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 해당 없음",
+      "evidence": "orch-usercheck.js:2116-2136 postReportNoInput 은 u.id 를 구분하지 않음. user_checks.json U67·U68 detector postReportNoInput, params {tailSec:60} 같음. selfcheck/result.json 에 S13|U67|3|1797333153788, S13|U68|3|1797333153788 두 줄. console.jsonl 보고 뒤 구간(t 1797331565652~1797333153720)에 다른 작업 ID·대기 글 없음",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: U67, U68 이 같은 조건으로 같은 실행을 두 번 실패 처리함. 후: U68 항목 params.needWait true 면, 그 실행 console.jsonl 의 첫 보고 → 끝 구간 assistant, meta 글에 PT_WAIT_RE 와 PT_ID_RE(업무 작업 J, BATCH JOB B, 화면 ID)가 함께 있을 때만 실패 처리함. 없으면 U67 만 남음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 표본 2개 추가(자기 백그라운드 명령 후속 결과 = U67 실패·U68 통과, 'J20261215_xxxxxx 대기' 글이 있는 후속 결과 = U68 실패). 지금 값: 같은 실행 키 U67·U68 2건. 반영 뒤 기대값: 이 실행은 U67 1건만",
+      "rollback": "user_checks.json U68 params.needWait 를 지우면 종전 판정으로 돌아감. 코드는 .bak 로 되돌림",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U68"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:postReportNoInput"
+        ],
+        "events": []
+      },
+      "plain": ""
+    },
+    "followups": [
+      {
+        "title": "VMA 보고 때 자동 백그라운드로 넘어간 명령이 남으면 보고 뒤 입력 없는 결과가 생김(U67 원인)",
+        "evidence": "console.jsonl 20261215_192745_claude t=1797331331665 'Command did not complete within its 120s timeout and was moved to the background'. 명령 = nscm-fe find, -not -path 로 node_modules 탐색 계속, timeout 없음(t=1797331212074). 30분 한도 뒤 2턴 추가 결과(t=1797333140071)",
+        "targets": [
+          "tools/VibeManager/run-rule.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: A-13 5) 는 '30초 넘을 수 있는 실행은 시간 제한' 만 적음. 후: find 는 -prune 으로 node_modules 를 빼고 timeout 을 건다는 문구, 자동으로 백그라운드로 넘어간 명령은 보고 전에 끝내거나 TaskStop 으로 멈춘다는 문구를 더함",
+        "verify": "node tools/VibeManager/orch-usercheck.js 자가진단 S13 U67 건수. 지금 값: 이 실행 1건. 반영 전 미측정(다른 실행 기준 건수)",
+        "rollback": "run-rule.js 해당 문구 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261216021142_INC",
+  "autoRec": "2026-12-16T02:11:48+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216021142_INC",
+    "at": "2026-12-16T02:11:48+09:00"
+  },
+  "progressAt": "2026-12-16T02:11:48+09:00"
+}

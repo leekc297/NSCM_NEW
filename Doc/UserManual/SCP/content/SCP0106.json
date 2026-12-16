@@ -1,0 +1,130 @@
+{
+ "id": "SCP0106",
+ "uiName": "Loss Plan",
+ "menuPath": "SCP> Capa Plan> Loss Plan",
+ "captures": [
+  "captures/SCP0106.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0106/",
+  "Doc/asisfacts/screens/SCP0106/"
+ ],
+ "buttons": [
+  "1ST_CUTOFF_LINE_ASSEMBLY:DELETE",
+  "1ST_CUTOFF_LINE_ASSEMBLY:EDIT",
+  "1ST_CUTOFF_LINE_ASSEMBLY:EXCEL",
+  "1ST_CUTOFF_LINE_ASSEMBLY:INSERT",
+  "1ST_CUTOFF_LINE_ASSEMBLY:SAVE",
+  "1ST_CUTOFF_LINE_ASSEMBLY:SEARCH",
+  "1ST_CUTOFF_LINE_ELTR:DELETE",
+  "1ST_CUTOFF_LINE_ELTR:EDIT",
+  "1ST_CUTOFF_LINE_ELTR:EXCEL",
+  "1ST_CUTOFF_LINE_ELTR:INSERT",
+  "1ST_CUTOFF_LINE_ELTR:SAVE",
+  "1ST_CUTOFF_LINE_ELTR:SEARCH",
+  "2ND_CUTOFF_LINE_ASSEMBLY:DELETE",
+  "2ND_CUTOFF_LINE_ASSEMBLY:EDIT",
+  "2ND_CUTOFF_LINE_ASSEMBLY:EXCEL",
+  "2ND_CUTOFF_LINE_ASSEMBLY:INSERT",
+  "2ND_CUTOFF_LINE_ASSEMBLY:SAVE",
+  "2ND_CUTOFF_LINE_ASSEMBLY:SEARCH",
+  "2ND_CUTOFF_LINE_ELTR:DELETE",
+  "2ND_CUTOFF_LINE_ELTR:EDIT",
+  "2ND_CUTOFF_LINE_ELTR:EXCEL",
+  "2ND_CUTOFF_LINE_ELTR:INSERT",
+  "2ND_CUTOFF_LINE_ELTR:SAVE",
+  "2ND_CUTOFF_LINE_ELTR:SEARCH",
+  "CURRENT_ASSEMBLY:DELETE",
+  "CURRENT_ASSEMBLY:EDIT",
+  "CURRENT_ASSEMBLY:EXCEL",
+  "CURRENT_ASSEMBLY:INSERT",
+  "CURRENT_ASSEMBLY:SAVE",
+  "CURRENT_ASSEMBLY:SEARCH",
+  "CURRENT_ELTR:DELETE",
+  "CURRENT_ELTR:EDIT",
+  "CURRENT_ELTR:EXCEL",
+  "CURRENT_ELTR:INSERT",
+  "CURRENT_ELTR:SAVE",
+  "CURRENT_ELTR:SEARCH",
+  "CUTOFF_MODEL_ASSEMBLY:DELETE",
+  "CUTOFF_MODEL_ASSEMBLY:EDIT",
+  "CUTOFF_MODEL_ASSEMBLY:EXCEL",
+  "CUTOFF_MODEL_ASSEMBLY:INSERT",
+  "CUTOFF_MODEL_ASSEMBLY:SAVE",
+  "CUTOFF_MODEL_ASSEMBLY:SEARCH",
+  "CUTOFF_MODEL_ELTR:DELETE",
+  "CUTOFF_MODEL_ELTR:EDIT",
+  "CUTOFF_MODEL_ELTR:EXCEL",
+  "CUTOFF_MODEL_ELTR:INSERT",
+  "CUTOFF_MODEL_ELTR:SAVE",
+  "CUTOFF_MODEL_ELTR:SEARCH",
+  "spreadTitle:SEARCH"
+ ],
+ "definition": "CAPA 버전(Plan Month, Ver.)별로 라인, 모델의 CAPA Loss 계획을 Measure 단위로 조회하고 저장하는 화면",
+ "pages": [
+  {
+   "title": "Loss Plan",
+   "keyPoint": "편집 가능 여부는 고른 버전의 현재 진행상태로 정해짐. 읽기 전용 버전에서는 Save(F7) 버튼이 보이지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.677,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Operation group: Electrode, Cell, Module/Pack 중 선택. 바꾸면 아래 Site ~ Line Type 이 ALL 로 돌아감",
+      "Material: Electrode 에서는 Material, Cell, Module/Pack 에서는 Basic Nickname 으로 표시됨. 직접 입력하거나 돋보기 버튼으로 찾기 팝업에서 고름",
+      "Show Rate Columns: 기본 체크됨. 1차, 2차 컷오프 LINE 시트에서는 보이지 않음. 체크를 바꿔도 그리드 변화 없음",
+      "Div: 권한이 있는 Division 만 나옴. 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회 조건이 비활성됨",
+      "Plan Month, Ver.: CAPA 버전과 차수를 고름. 오른쪽 칸에 계획 구분(RP 또는 BP)이 표시되며 입력 불가",
+      "Status: 고른 버전의 진행상태까지만 콤보에 나옴. 1차, 2차 컷오프에서는 오른쪽에 MODEL, LINE 선택 콤보가 붙음",
+      "Search(F5) 오른쪽 펼침 버튼: Site, Plant, Building, Line 조건이 보임. 복수 선택 가능하며 상위 값을 바꾸면 하위는 ALL 로 돌아감. Operation 은 Electrode 가 아닐 때, Line Type 은 Cell 일 때만 보임"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Setting(Sort 왼쪽 아이콘): 그리드 컬럼 표시 설정 팝업이 열림. OK 를 누르면 그리드가 비워지므로 다시 조회함",
+      "Save(F7): 편집 가능한 버전일 때만 보임. 성공하면 \"성공적으로 저장되었습니다.\", 바뀐 칸이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Insert, Delete 버튼 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Loss Plan 그리드",
+     "lines": [
+      "Operation group, Status, MODEL/LINE 조합으로 시트가 정해지고 고정 컬럼과 Measure 가 달라짐",
+      "고정 컬럼 예(Pre, Electrode): Div, Plant Name, Building Name, Line Name, Equipment Name, Equipment Type, Model, Nickname, Operation Name, Level 1, Level 2",
+      "Level 1, Level 2: Measure 그룹과 Measure 이름. Rate of Operation Time, Rate of Loading Time, Daily Production Capacity 등이 행으로 나옴",
+      "오른쪽 기간 칸: 월, 연 단위 3단 헤더임. 편집 가능한 Measure 행의 칸을 더블클릭해 입력함",
+      "값을 고치면 같은 열의 Rate of Operation Time, Rate of Loading Time, Daily Production Capacity 등 계산 Measure 가 다시 계산됨",
+      "칸을 선택하고 Delete 키를 누르면 선택 범위에 0 이 입력됨"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Operation group(Electrode, Cell, Module/Pack)과 Status 에 따라 그리드 시트가 바뀌며, 라인별, 모델별 Loss Measure 값을 월, 연 컬럼으로 보여줌",
+  "위쪽 조회 조건(펼침 버튼으로 Site, Plant, Building, Line, Operation, Line Type 추가), 버튼 줄, Loss Plan 그리드로 구성됨. Material 찾기 팝업과 Column Setting 팝업이 있음",
+  "Operation group, Div, Plan Month, Ver., Status 선택 → Search(F5) → 기간 칸 수정 → Save(F7) 순서로 작업함",
+  "버전 진행상태가 Pre, 2차 컷오프이면 조회만 됨. 1차 컷오프 버전은 Status 1차 컷오프에서 LINE 시트만 수정함"
+ ]
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-13T22:42:22+09:00",
   "ms": 1797169342467,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "게이트 n 모델 설정 키 n개 claudemodel modellist claudemodelset planmodel 차이를 기준값과 종전 계산에 반영",
   "title": "게이트 3 모델 설정 키 4개(claudeModel, modelList, claudeModelSet, planModel) 차이를 기준값과 종전 계산에 반영",
   "evidence": "2026-12-13 22:19:03 p4/B1/gate3.json diff_total 21. 종전 계산 대비 차이 claudeModel, claudeModelSet, planModel(claudeModel 은 p0_paths.js 값 빈 문자열, vibe-ctx.js 값 claude-opus-5-5). baseline 대비 차이는 여기에 modelList 추가(기준값 claude-fable-5-1, 지금 claude-fable-5-2). p0_paths.js 에는 claudeModelSet, planModel 문자열이 없음. 20261209042908_SELF 가 출처 파일을 vibe-ctx.js, model-list.js, package.json(2026-12-08 수정)으로 확인함",
@@ -24,6 +24,64 @@
       "at": "2026-12-14 18:54:44",
       "by": "VMO",
       "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204223435_SELF): 게이트 3 모델 설정 키 4개 차이를 기준값과 종전 계산에 반영 / 2026-12-13 22:53:19 p1_paths_diff.js 3경우 종료 코드 1,1,1, 비환경 차이 claudeModel, modelList, claudeModelSet, planModel"
+    },
+    {
+      "at": "2026-12-16T08:01:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:01:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0801"
+    },
+    {
+      "at": "2026-12-16T08:01:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:03:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:03:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 08:03:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216080346_SELF"
+    },
+    {
+      "at": "2026-12-16T08:03:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 08:02:03 gate3 실패 diff_total 21 → 반영 뒤 08:03:17 gate3 통과 diff_total 0. baseline.json json.load 통과, node --check p0_paths.js 통과. p1 결과 sha256 paths_after.json 277640792f44…, paths_diff.json ae544b634d53… 반영 전과 같음 · 변경 13개 파일 · 대상 목록 밖 변경 9개: Doc/vm_multi_project/p4/B1/gate3.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json, Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json, Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+      "log": ".vibe\\logs\\2026-12-16T08-01-44_20261213224222SELF_claude_orch.log",
+      "sec": 116,
+      "costUsd": 1.1253880000000003,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "Doc/vm_multi_project/p9/refs.csv",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
     }
   ],
   "self": true,
@@ -31,7 +89,65 @@
   "selfKey": "FU|20261204035314_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375677629,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797375704741,
+  "aiEndMs": 1797375821189,
+  "verifyJudge": {
+    "at": "2026-12-16T08:03:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0801",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375824771,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 반영 전 2026-12-16 08:02:03 '게이트 3 실패' gate3.json diff_total 21(경우마다 종전 대비 3 claudeModel,claudeModelSet,planModel + baseline 비환경 4) → 반영 뒤 08:03:17 '[gates] B1 게이트 3 통과' diff_total 0, pass true, 3경우 모두 종전 대비 35/35 같음, baseline 대비 차이는 환경 키 extDir, claude 2건만"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/p0_paths.js",
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "반영 전 08:02:03 gate3 실패 diff_total 21 → 반영 뒤 08:03:17 gate3 통과 diff_total 0. baseline.json json.load 통과, node --check p0_paths.js 통과. p1 결과 sha256 paths_after.json 277640792f44…, paths_diff.json ae544b634d53… 반영 전과 같음",
+    "obsolete": null,
+    "note": "p0_paths.js 144줄 claudeModelSet, planModel 키를 추가하고 claudeModel 을 getter 로 바꿈(model-list.js defaultModel, vibe-ctx.js 259줄과 같은 식). baseline.json paths.values 4키를 지금 값으로 바꾸고 paths.updates 에 4건(proposal 20261213224222_SELF)을 기록함. 앞선 20261213224220_SELF 의 rulesDir 갱신은 baseline.json 70줄에 그대로 있음. 반영 중 p1_paths_diff.js 를 직접 1회 실행해 p1/paths_after.json, paths_diff.json 이 덮어써졌고, git HEAD 바이트로 복원해 sha256 이 반영 전 gate3 기록과 같은 것을 확인함",
+    "followups": [
+      {
+        "title": "p0_paths.js agentModel 계산을 vibe-ctx.js 261줄 식(defaultModel, 빈 목록이면 opus)과 맞춤",
+        "evidence": "p0_paths.js 146줄 agentModel = c.get('agentModel') || 'claude-opus-5-5'. vibe-ctx.js 261줄은 model-list defaultModel({claudeModelSet, modelList}) 사용. 2026-12-16 08:03:17 gate3 에서 agentModel 값은 같아 차이 0",
+        "targets": [
+          "Doc/vm_multi_project/p0/p0_paths.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "전: 고정 기본값 claude-opus-5-5. 후: vibe-ctx.js 261줄과 같은 계산",
+        "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 통과 diff_total 0 → 반영 뒤도 diff_total 0(modelList 최상위 Opus 가 바뀌는 경우에만 차이가 생기는 것을 막음)",
+        "rollback": "p0_paths.js 146줄 원래 식으로 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213224222_SELF",
+  "earlyClosed": "2026-12-16T08:03:44+09:00"
 }

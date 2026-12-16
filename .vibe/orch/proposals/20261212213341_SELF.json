@@ -120,6 +120,11 @@
         "tools/VibeManager/orch-improve.js",
         "tools/VibeManager/test/t_improve_link.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "plain": {
@@ -213,9 +218,7 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "auto": true,
   "gated": true,
   "autoTried": true,
@@ -293,5 +296,7 @@
     "note": "추가한 함수 = waitOnlyOf, linkDupIncident. 종전 similarOpen 안의 사건 담당 연결 코드를 linkDupIncident 로 옮겨 같이 씀(동작 같음). targets 의 나머지 시험 파일은 고칠 것이 없어 바꾸지 않음",
     "followups": []
   },
-  "snap": "prop_20261212213341_SELF"
+  "snap": "prop_20261212213341_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

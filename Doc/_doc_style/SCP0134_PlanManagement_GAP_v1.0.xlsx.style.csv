@@ -1,0 +1,11 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+4.AS-IS↔TO-BE 매핑,C48,틀,벤트 재진입이 아니라 상태 기반,'A가 아니라 B' 틀 → B 만 쓰기,"미해당에 가까움: TO-BE 는 이벤트 재진입이 아니라 상태 기반. cellEditEnded 는 편집 커밋 시 1회만 발화하고, 같은 값 재선택은 editStartValueRef 비교로 무시",문장
+4.AS-IS↔TO-BE 매핑,C53,추상어,함(향후 재활성화 참고 기록,추상어 → 대상과 값으로,"비노출(hotkeyConfig 에 edit 키 자체 없음, 공용 SubTitle 표준에서 Edit 는 hotkeyConfig 대상 아님). 주석 로직(잠금 토글)은 재현 안 함(향후 재활성화 참고 기록만, design 01 §2 행9)",문장
+4.AS-IS↔TO-BE 매핑,C56,추상어,만 기록(재활성화 결정 시,추상어 → 대상과 값으로,"미재현: AS-IS 현재 동작(무조건 닫힘)과 동일. TO-BE 등가 MSG01455(""There's the Plan you excute. Do you want to exit?"") 가 등록돼 있음을 확인만 기록(재활성화 결정 시 사용)",문장
+4.AS-IS↔TO-BE 매핑,B86,용어,NFIRM/call-proc (수동 경,call-proc → 서버 호출(규칙 19),planMgmt/CONFIRM/call-proc (수동 경로: BUTTON_TYPE 에 CONFIRM 없음),문장
+4.AS-IS↔TO-BE 매핑,B87,용어,/STOP/call-proc (수동 경,call-proc → 서버 호출(규칙 19),planMgmt/STOP/call-proc (수동 경로),문장
+4.AS-IS↔TO-BE 매핑,B88,용어,ECUTE/call-proc: SP 본,call-proc → 서버 호출(규칙 19),"planMgmt/EXECUTE/call-proc: SP 본문 P_RAISE_NOT_MIGRATED(convert-sp 백로그), 실패 메시지 그대로 안내. 성공 시 새 REVISION 감지 즉시 선택/Engine 컨텍스트를 새 revision 으로 전환(AS-IS CallEnginRun 등가, iter-1 gap-audit G3 보완)",문장
+4.AS-IS↔TO-BE 매핑,A90,용어,보완): payload 는 PRO,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"저장 3종 공통(iter-2, gap-audit G1 보완): payload 는 PROC_M COL_NM 평면 최상위 키 그대로 전송",문장
+4.AS-IS↔TO-BE 매핑,A91,용어,ata: [payload] } 래핑,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,{ data: [payload] } 래핑 금지(BaseService.makeProcedure 는 최상위 키만 name-lookup → 전 파라미터,문장
+4.AS-IS↔TO-BE 매핑,A122,용어,저장 payload 평면화 +,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"저장 payload 평면화 + O_RESULT_CURSOR 판정, DIVISION_NAME 전용 MergeManager, RUN 성공 후 새 REVISION 컨텍스트 전환)",문장
+4.AS-IS↔TO-BE 매핑,A133,추상어,N='Y' 활성화 적용 완료,추상어 → 대상과 값으로,SCM_ADM_MNU_M.ROUTE_PATH: 2단('supply/plan-management') 정정 + USE_YN='Y' 활성화 적용 완료,문장

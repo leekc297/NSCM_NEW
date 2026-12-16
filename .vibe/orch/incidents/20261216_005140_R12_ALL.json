@@ -1,0 +1,102 @@
+{
+  "id": "20261216_005140_R12_ALL",
+  "at": "2026-12-16T00:51:40+09:00",
+  "ms": 1797349900186,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 자가 보완 뒤에도 남음: t_orch_usercheck.js 의 U62 시험이 같은 크기, 같은 수정 시각으로 다시 쓴 파일의 옛 값",
+  "screen": "",
+  "sig": "R12|S8|20261215030342_SELF",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261215030342_SELF 반영 2026-12-16 00:32 · 점검 항목 S2|flaky|t_orch_usercheck.js 가 2026-12-16 00:50 점검에 다시 나옴",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261215030342_SELF",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:53:32+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T00:54:26+09:00",
+      "by": "VMO",
+      "what": "창 다시 로드 뒤 에이전트 대기열 되살림(조치 중이던 사건 다시 진단)"
+    },
+    {
+      "at": "2026-12-16T00:54:26+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T00:58:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-selfcheck.js:640 의 S8 still 판정이 반영 뒤 점검에 같은 selfKey 항목이 있으면 재발로 셈. S2|flaky|<파일> 항목은 orch-selfcheck.js:240~247 flakyItems 가 7일 창 기록 수로 만들어 반영 전 기록만으로 7일간 남음. flaky_tests.jsonl 의 t_orch_usercheck.js 5건 중 반영 시각 2026-12-16 00:32:57 뒤 기록 0건(마지막 2026-12-14 15:03, 00:57 조회)이므로 S8 오판임 · 개선안 등록 20261216005814_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T00-54-31_claude_orch.log",
+      "sec": 217,
+      "turns": 1,
+      "costUsd": 0.8794647999999998,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-selfcheck.js:640 의 S8 still 판정이 반영 뒤 점검에 같은 selfKey 항목이 있으면 재발로 셈. S2|flaky|<파일> 항목은 orch-selfcheck.js:240~247 flakyItems 가 7일 창 기록 수로 만들어 반영 전 기록만으로 7일간 남음. flaky_tests.jsonl 의 t_orch_usercheck.js 5건 중 반영 시각 2026-12-16 00:32:57 뒤 기록 0건(마지막 2026-12-14 15:03, 00:57 조회)이므로 S8 오판임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261215030342_SELF 반영 기록, result.json S2·S8 항목, flaky_tests.jsonl 조회",
+        "result": "t_orch_usercheck.js 흔들림 기록 5건, 반영 뒤 0건. 반영 기록에 반영 뒤 5번 연속 실행 U62 FAIL 0 있음"
+      },
+      {
+        "grade": "A",
+        "what": "selfKey 가 S2|flaky| 인 개선안, '자가 보완 뒤에도 남음' 사건 검색",
+        "result": "흔들림 selfKey 개선안은 20261215030342_SELF 1건뿐. 같은 서명 과거 사건 0건이라 L2 로 판정"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-16 00:57 node -e 로 flaky_tests.jsonl 조회: records 5, after apply 0, last 2026-12-14T15:03:00+09:00. 코드 수정이 없어 시험은 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "자가진단 S8 이 흔들림 시험 항목(S2|flaky)을 반영 전 7일 기록만으로 '자가 보완 뒤에도 남음'으로 올리는 오판을 고침",
+      "evidence": "사건 20261216_005140_R12_ALL. orch-selfcheck.js:640 still 판정은 같은 key 항목이 있는지만 봄. orch-selfcheck.js:240~247 flakyItems 는 7일 창 기록 수로 항목을 만듦. flaky_tests.jsonl 의 t_orch_usercheck.js 기록 5건 중 반영(2026-12-16 00:32:57) 뒤 0건, 00:50 점검 항목 상세 '마지막 2026-12-14T15:03:00+09:00'",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_s8_reload_wait.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "변경 전: chk.items 에 key 가 p.selfKey 인 항목이 있으면 still. 변경 후: 맞은 항목이 x.flaky 면 flakyRead() 에 file === x.file 이고 ms > t 인 기록이 1건 이상일 때만 still. 흔들림이 아닌 항목 판정과 flakyItems 의 7일 창, 경고 문구는 그대로 둠. 다른 작업(443a2ee0)이 orch-selfcheck.js 를 고치는 중이므로 고치기 직전에 다시 읽고 640줄 still 식만 Edit 로 고침",
+      "verify": "1) t_s8_reload_wait.js 에 시험 2건 추가: (a) 반영 전 기록만 있는 flaky 항목이면 S8 항목 0건, (b) 반영 뒤 기록 1건이 있으면 '자가 보완 뒤에도 남음' 1건. 2) node tools/VibeManager/test/t_s8_reload_wait.js tools/VibeManager, node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 의 FAIL 0. 3) 지금 값: 00:51 점검 S8 에 S8|20261215030342_SELF fail 1건. 이 변경만으로 기대하는 값은 다음 점검에서 0건(반영 뒤 U62 흔들림 기록이 없을 때)",
+      "rollback": "orch-selfcheck.js 640줄 still 식과 t_s8_reload_wait.js 추가 시험을 반영 전 사본으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "S8 판정 오판 1건. selfKey 가 S2|flaky| 인 개선안은 20261215030342_SELF 1건뿐이고, 흔들림 항목에서 같은 오판이 난 사건은 이번 1건이라 L3 조건(사례 2건 이상)에 해당하지 않음",
+      "recurSig": {
+        "rules": [],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:s8"
+        ],
+        "events": []
+      },
+      "followups": []
+    }
+  },
+  "proposal": "20261216005814_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216005814_INC",
+    "at": "2026-12-16T00:58:14+09:00"
+  },
+  "progressAt": "2026-12-16T00:58:14+09:00"
+}

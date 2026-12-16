@@ -1,0 +1,30 @@
+{
+  "id": "20261216143314_SELF",
+  "at": "2026-12-16T14:33:14+09:00",
+  "ms": 1797399194312,
+  "source": "self",
+  "status": "pending",
+  "sig": "vm wizard panel.js n projectopts 예비 팩 경로 root/tools/packs 가 이동 뒤 기준과 다름",
+  "title": "vm-wizard-panel.js:73 projectOpts 예비 팩 경로 root/tools/packs 가 이동 뒤 기준과 다름",
+  "evidence": "vm-wizard-panel.js:73 str(q.packsDir) || path.join(root, 'tools', 'packs'). 이동 뒤 팩 위치는 vibe-ctx.js:343 packsDirOf 기준",
+  "targets": [
+    "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+  ],
+  "before_after": "packsDir 인자가 없을 때 vibe-ctx packsDirOf 결과를 쓰는 절을 넣을지 판단",
+  "verify": "git apply --check vibemanager.diff rc 0 유지. 반영 전 미측정",
+  "rollback": "vibemanager.diff 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213191857_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797400663472,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

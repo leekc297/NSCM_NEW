@@ -87,6 +87,8 @@ const same = (a, b) => a.length === b.length && a.every((q, i) => key(q) === key
   await new Promise(r => setTimeout(r, 1500)); hl.stop();
   const f = path.join(hv, 'orch', 'host_block.jsonl'); const rows = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(x => JSON.parse(x)) : [];
   chk('⑥ 3.5초 멈춤 = 기록 1건(타이머 지연 2초 이상)', rows.length === 1 && rows[0].ms >= 2000, JSON.stringify(rows.map(r => r.ms)));
+  // 개선안 20261212192224_VISION: 프로파일 없는 멈춤 = top 칸 없이 바로 기록(worker 요청 안 함)
+  chk('⑥ 프로파일 없음 = top 칸 없음', rows.length === 1 && rows[0].profiles.length === 0 && !('top' in rows[0]) && !('topWhy' in rows[0]), JSON.stringify(rows[0] && Object.keys(rows[0])));
   chk('⑥ 기록에 멈춘 동안 돈 작업 이름', rows.length === 1 && rows[0].tasks.some(t => t.name === '시험 동기 작업' && t.ms >= 3400), JSON.stringify(rows[0] && rows[0].tasks));
   // 개선안 20261204130234_SELF: 사건 줄의 ms 는 기록 시각, 멈춘 시간은 blockMs
   const ef = path.join(hv, 'orch', 'events.jsonl'); const evh = fs.existsSync(ef) ? fs.readFileSync(ef, 'utf8').trim().split('\n').map(x => JSON.parse(x)).filter(x => x.type === 'host.block') : [];

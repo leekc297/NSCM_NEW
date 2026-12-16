@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:09:10+09:00",
   "ms": 1797048550467,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch consult.js|vmo가스스로돌린컨설팅이batchjob을만들때role값이없어orchbat",
   "title": "사용자 지시 R562 같은 문제: tools/VibeManager/orch-consult.js:201 VMO 가 스스로 돌린 컨설팅이 BATCH JOB 을 만들 때 role 값이 없어 orch-batch.js 125 줄의 보관 조건(o.role && roleBat",
   "evidence": "규칙 R562 \"VMO 가 스스로 만든 BATCH JOB(Role 출처)은 사용자가 요청한 BATCH JOB 이 모두 끝나고 사용자가 보관을 풀 때까지 보관하고 그 뒤 일괄 진행함\" (원래 지시 2026-12-09 09:40 \"role 에서 생성한 batch job 의 경우 project 생성 관련 batch 와 보완 batch job 이 모두 종료된 후에 프로젝트 작업에 대한 완성도를 확인한 후에 role 에서 생성한 batch job 을 진행하도록 하겠습니다. role 에 대한 작업은 지금은 멈춰주세요. \") · tools/VibeManager/orch-consult.js:201 bt.request({ title: `컨설팅 결과 작업: ${topic || 'VM 전체 진단'}`.slice(0, 80), ... ids: ids.filter(Boolean), origin: 'consult' })",
@@ -33,7 +33,115 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:19:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:20:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0920"
+    },
+    {
+      "at": "2026-12-16T09:20:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 09:22:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:22:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(27.3초), 문장 규칙 위반 0 · 39.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-consult.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 09:22:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216092256_SELF"
+    },
+    {
+      "at": "2026-12-16T09:22:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전: node --check orch-consult.js → CHECK_OK, node test/t_consult_batch.js → ALL PASS, doc_style.py orch-consult.js → 문장 69 위반 0. 반영 뒤(2026-12-16 09:21:37): node --check orch-consult.js → CHECK_OK, node --check test/t_consult_batch.js → TCHECK_OK, t_consult_batch.js → 'PASS 정기 컨설팅 = 줄에 안 넣고 보관 파일에  · 변경 10개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-20-50_20261212130910SELF_claude_orch.log",
+      "sec": 76,
+      "costUsd": 0.7577276,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_consult_batch.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_task_pick_edge.js",
+        "tools/VibeManager/user_rules.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:07+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 16개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:07+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 16개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:51:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:51:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0951"
+    },
+    {
+      "at": "2026-12-16T09:51:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:51:51+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:07.252Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 16개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 09:52:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:52:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(18.2초), 문장 규칙 위반 0 · 30초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-consult.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:52:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전: node --check orch-consult.js → CHECK_OK, node test/t_consult_batch.js → ALL PASS, doc_style.py orch-consult.js → 문장 69 위반 0. 반영 뒤(2026-12-16 09:21:37): node --check orch-consult.js → CHECK_OK, node --check test/t_consult_batch.js → TCHECK_OK, t_consult_batch.js → 'PASS 정기 컨설팅 = 줄에 안 넣고 보관 파일에  · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-20-50_20261212130910SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_consult_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "plain": {
     "what": "VMO 가 스스로 만든 BATCH JOB(Role 출처)은 사용자가 요청한 BATCH JOB 이 모두 끝나고 사용자가 보관을 풀 때까지 보관하고 그 뒤 일괄 진행함 규칙을 tools/VibeManager/orch-consult.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -60,7 +168,73 @@
     "tools/VibeManager/test/t_preflight_newfile.js",
     "tools/VibeManager/test/t_u33_consult.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382296051,
+  "autoFp": "074ab8dff1",
+  "applyStartMs": 1797382311558,
+  "aiEndMs": 1797382311773,
+  "verifyJudge": {
+    "at": "2026-12-16T09:52:27+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 18개 파일 통과, 시험 15개 통과(18.2초), 문장 규칙 위반 0 · 30초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0951",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-consult.js"
+  ],
+  "synced": [
+    "orch-consult.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/test/t_consult_batch.js"
+    ],
+    "verify_result": "반영 전: node --check orch-consult.js → CHECK_OK, node test/t_consult_batch.js → ALL PASS, doc_style.py orch-consult.js → 문장 69 위반 0. 반영 뒤(2026-12-16 09:21:37): node --check orch-consult.js → CHECK_OK, node --check test/t_consult_batch.js → TCHECK_OK, t_consult_batch.js → 'PASS 정기 컨설팅 = 줄에 안 넣고 보관 파일에 role consultant', 'PASS 직접 요청 컨설팅 = 줄에 넣고 role 없음, 보관 그대로 1건', ALL PASS. 관련 시험 t_orch_consult, t_consult_wait, t_orch_consult_roles, t_u33_consult FAIL 줄 0,0,0,0. doc_style.py orch-consult.js → 문장 69 위반 0(반영 전 0 → 반영 뒤 0). run_all.js 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행).",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트가 판정하는 항목이고 묶음 지시로 전체 시험 run_all.js 를 실행하지 않음. 대신 node --check orch-consult.js CHECK_OK, t_consult_batch.js ALL PASS, 관련 consult 시험 4개 FAIL 0 을 실행함. 웹뷰 파일 아님"
+      }
+    ],
+    "obsolete": null,
+    "note": "before_after 중 orch-batch.js 125줄 보관 조건 확장과 parkAdd(118줄) ids, origin 저장은 targets 밖이고, 같은 묶음 다른 안이 고치는 파일(읽지도 고치지도 않음 지시)이라 고치지 않음. targets 안 orch-consult.js 에서 정기 실행(manual false)일 때 role consultant 를 붙여 orch-batch.js:302 보관 조건(o.role && roleBatchPark)에 걸리게 함. t_orch_batch_rolepark.js 는 targets 밖이라 표본 추가하지 않음.",
+    "followups": [
+      {
+        "title": "Role 보관(parkAdd)이 ids, origin 을 저장하지 않아 보관을 풀 때 컨설팅 개선안 범위가 사라짐",
+        "evidence": "tools/VibeManager/orch-batch.js:293 parkAdd 기록 항목에 ids, origin 없음. 같은 파일 306줄 일반 요청은 ids, origin 저장",
+        "targets": [
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/test/t_orch_batch_rolepark.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "parkAdd 가 o.ids(최대 40건), o.origin 을 함께 저장하고, 보관을 풀어 줄에 넣을 때 그대로 넘김. 보관 조건을 o.role 또는 origin consult(manual 아님)로 넓힐지는 함께 판단",
+        "verify": "node tools/VibeManager/test/t_orch_batch_rolepark.js tools/VibeManager · 반영 전 미측정. 기대값 = 보관 항목에 ids, origin 이 남고 풀었을 때 요청 ids 가 같음",
+        "rollback": "tools/VibeManager/orch-batch.js 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212130910_SELF",
+  "earlyClosed": "2026-12-16T09:52:58+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382377644,
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

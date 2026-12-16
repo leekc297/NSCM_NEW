@@ -1,0 +1,14 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,A32,수식어,역조회로 정확히 일치하는,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),> 축이 다른 별개 문구다. 번호를 답습하면 9축 중복을 5축으로 잘못 안내한다 → 문구 역조회로 정확히 일치하는,문장
+4.AS-IS↔TO-BE 매핑,A32,기호,잘못 안내한다 → 문구 역조,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),> 축이 다른 별개 문구다. 번호를 답습하면 9축 중복을 5축으로 잘못 안내한다 → 문구 역조회로 정확히 일치하는,문장
+4.AS-IS↔TO-BE 매핑,C137,틀,는 기간칼럼이 아니라 제외(U3,'A가 아니라 B' 틀 → B 만 쓰기,Page handleBodSelected ③: 대상 = 기간칼럼 전체(pivotCols ∪ 행 객체의 M_/W_/D_ 키). 가시 컬럼(grid.columns)으로 뽑으면 Weekly/Monthly 에서 D_ 가 생성되지 않아 한 칸도 못 지우고 이전 BOD 수량이 저장된다(N-03). hidden BOD_FROM/TO 는 기간칼럼이 아니라 제외(U3),문장
+4.AS-IS↔TO-BE 매핑,A187,주어,로 바뀌었다. 이 문서는 그 회차에,문맥으로 아는 주어 삭제,> 으로 바뀌었다. 이 문서는 그 회차에 갱신되지 않아 고친 결함을 그대로 기술하고 있었다(N-08).,문장
+4.AS-IS↔TO-BE 매핑,A187,소개·맺음,바뀌었다. 이 문서는 그 회차에,문서를 소개하는 문장 삭제,> 으로 바뀌었다. 이 문서는 그 회차에 갱신되지 않아 고친 결함을 그대로 기술하고 있었다(N-08).,문장
+4.AS-IS↔TO-BE 매핑,A192,번역투,가드가 앞에 있어 조회 결과,'~에 있어서' → '~에서' · '~할 때',> 수집 → 변경0. iter-3 까지는 변경0 가드가 앞에 있어 조회 결과의 기존 중복이 경고 없이,문장
+4.AS-IS↔TO-BE 매핑,C230,용어,도착/실패 폴백. [202,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"Form useTabComboQueries(COMBO.DAY_PERIOD) → 서버 산출 from:to 로 기간 세팅(KST FN_MULTY_TIME + 달력 마스터 clamp). makeInitPeriod(dayjs)는 콤보 미도착/실패 폴백. [2026-10-21 갱신] 콤보가 전역 기등록(SCM_ADM_CMBO_SQL_M, ALL/USE_YN=Y)이라 PKG 배포와 무관, call-proc 대신 콤보 배선(사용자 결정).",문장
+4.AS-IS↔TO-BE 매핑,C230,용어,"와 무관, call-proc 대신 콤보",call-proc → 서버 호출(규칙 19),"Form useTabComboQueries(COMBO.DAY_PERIOD) → 서버 산출 from:to 로 기간 세팅(KST FN_MULTY_TIME + 달력 마스터 clamp). makeInitPeriod(dayjs)는 콤보 미도착/실패 폴백. [2026-10-21 갱신] 콤보가 전역 기등록(SCM_ADM_CMBO_SQL_M, ALL/USE_YN=Y)이라 PKG 배포와 무관, call-proc 대신 콤보 배선(사용자 결정).",문장
+4.AS-IS↔TO-BE 매핑,C231,용어,EARCH/call-proc → o_r,call-proc → 서버 호출(규칙 19),Page useTabProcQuery(SHEETS.MAIN): 10 파라미터 배선 완비. [2026-10-21 확인] PKG 배포됨(VALID)·SCM_ADM_PROC_M 등록(12칸) 확인. 런타임 실측: main/SEARCH/call-proc → o_rc1 실데이터(PIVOT 포함)+O_RESULT_CURSOR{MSG:SUCCESS},문장
+4.AS-IS↔TO-BE 매핑,C233,용어,EARCH/call-proc → 3단,call-proc → 서버 호출(규칙 19),Page useTabProcQuery(SHEETS.CALENDAR): 자매 SCP0100 배선 미러. [2026-10-21 확인] PKG 배포됨(VALID)·등록(4칸) 확인. 런타임 실측: calendar/SEARCH/call-proc → 3단 헤더 메타 반환,문장
+4.AS-IS↔TO-BE 매핑,A309,주어,이는 conver,대명사 주어 삭제,이는 convert-sp 소관이라 이 화면이 닫을 수 없다. 제외 전건의 사유는 본문에 명시했다.,문장
+4.AS-IS↔TO-BE 매핑,A310,틀,(배포 시점이 아니라 2026-,'A가 아니라 B' 틀 → B 만 쓰기,"[2026-10-21 해소] PKG_SSP0045 배포됨(PACKAGE+BODY VALID)·SCM_ADM_PROC_M 4 proc 등록 확인으로 SP 미배포 축 전건 해소(배포 시점이 아니라 2026-10-21 확인·해소). SP03 GET·SP05 CALENDAR 는 런타임 실데이터 반환 실측, SP04 SAVE 는 배선·등록 완비 + 사용자 E2E 검증 완료, PU04 는 배포됐으나 신규행 비활성(Q1)으로 미도달. 미완 0건.",문장

@@ -3,7 +3,7 @@
   "at": "2026-12-13T12:48:47+09:00",
   "ms": 1797133727114,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pulse batch job 표 걸린 시간 시작 열 글자 넘침 npx 과 기본값과 겹치는 열 너비 규칙 정리",
   "title": "PULSE BATCH JOB 표: 걸린 시간, 시작 열 글자 넘침 10px 과 기본값과 겹치는 열 너비 규칙 정리",
   "evidence": "tools/VibeManager/orch-orbit.js:157~165. table-layout fixed 에 시작 40px, 걸린 시간 46px 이고 두 열은 nowrap 이라 '12-12 10:25', '1시간 23분' 이 칸을 넘음. 2026-12-13 12:40 Edge 실측에서 표 폭 420, 700, 1100px 의 가로 넘침이 각각 10px(20261209074722_SELF 반영 전후 같음). 158, 159, 161, 162줄의 18, 34, 40, 46px 은 orchestra.js:368 기본값과 같은 값임",
@@ -28,7 +28,104 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T12:06:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:06:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:32), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1206"
+    },
+    {
+      "at": "2026-12-16T12:07:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:10:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(19.8초), 문장 규칙 위반 0 · 22초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T12:10:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 12:08:24 반영 전: Edge 넘침 {420:7,700:7,1100:7}px, t_jv_bj_cols ALL PASS 216. 2026-12-16 12:09:08 반영 뒤: Edge 넘침 {420:0,700:0,1100:0}px, t_jv_bj_cols ALL PASS 216(PASS 6건), node --check orch-orbit.js, t_jv_bj_cols.js 통과, python tools/Docs/doc_style.py tools/VibeManager/orch-orbit.js --quiet →  · 변경 13개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T12-07-09_20261213124847SELF_claude_orch.log",
+      "sec": 157,
+      "costUsd": 0.9466159999999998,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_jv_bj_cols.js",
+        "tools/VibeManager/test/t_orch_busy.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:15:57+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 11개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T12:15:57+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_orch_propstate.js 실패: exit 1 · PASS 15 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL · AI 편집 되돌림(대상 파일 11개) · 설치 폴더 다시 복사 1개 · 5건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_orch_propstate.js 관련 안 20261213164132_SELF 은 먼저 종료한 안이 아님"
+    },
+    {
+      "at": "2026-12-16T12:50:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:50:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9951, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:50:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1250"
+    },
+    {
+      "at": "2026-12-16T12:51:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:51:08+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T03:15:56.998Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 11개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T12:51:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(11.4초), 문장 규칙 위반 0 · 31.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-orbit.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T12:51:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 12:08:24 반영 전: Edge 넘침 {420:7,700:7,1100:7}px, t_jv_bj_cols ALL PASS 216. 2026-12-16 12:09:08 반영 뒤: Edge 넘침 {420:0,700:0,1100:0}px, t_jv_bj_cols ALL PASS 216(PASS 6건), node --check orch-orbit.js, t_jv_bj_cols.js 통과, python tools/Docs/doc_style.py tools/VibeManager/orch-orbit.js --quiet →  · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T12-07-09_20261213124847SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/test/t_jv_bj_cols.js",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:53:52+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T12:52:48+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209074722_SELF",
@@ -44,7 +141,62 @@
     "tools/VibeManager/test/t_orch_improve.js",
     "tools/VibeManager/test/t_orch_orbit.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797393037180,
+  "autoFp": "b2aeaf569e",
+  "applyStartMs": 1797393068617,
+  "aiEndMs": 1797393069023,
+  "verifyJudge": {
+    "at": "2026-12-16T12:51:19+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 13개 파일 통과, 시험 10개 통과(11.4초), 문장 규칙 위반 0 · 31.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1250",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-orbit.js"
+  ],
+  "synced": [
+    "orch-orbit.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_jv_bj_cols.js tools/VibeManager. 반영 전 ALL PASS(고정 열 합 216) → 반영 뒤 ALL PASS, '고정 열 5개 합 260px 이하 216', 열별 1:18 3:34 4:78 5:40 6:46(1, 3, 5, 6열은 orchestra.js 기본값), 추가 확인 2건 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/bjm/m.js 가 orchestra.js .bj-held 줄(368)과 orch-orbit.js '#jvDockBj .bj-t' 규칙을 Edge headless --dump-dom 으로 그려 .bj-tw scrollWidth-clientWidth 를 잼. 반영 전 420/700/1100px 모두 7px(셀 최대 19px) → 반영 뒤 모두 0px(셀 최대 0px). 반영 전 값이 개선안의 10px 과 다른 것은 측정 글꼴(Segoe UI 13px) 차이이고 기대값 0px 은 그대로임"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-orbit.js",
+      "tools/VibeManager/test/t_jv_bj_cols.js"
+    ],
+    "verify_result": "2026-12-16 12:08:24 반영 전: Edge 넘침 {420:7,700:7,1100:7}px, t_jv_bj_cols ALL PASS 216. 2026-12-16 12:09:08 반영 뒤: Edge 넘침 {420:0,700:0,1100:0}px, t_jv_bj_cols ALL PASS 216(PASS 6건), node --check orch-orbit.js, t_jv_bj_cols.js 통과, python tools/Docs/doc_style.py tools/VibeManager/orch-orbit.js --quiet → 'orch-orbit.js | 문장 71 | 위반 0'(반영 전 0). 관련 시험 t_orch_orbit.js, t_dblscroll_orbit.js ALL PASS(FAIL 0). 전체 시험 run_all.js 는 묶음 지시로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "orch-orbit.js 157~165: 1, 3, 5, 6열 너비 규칙(orchestra.js:368 기본값 18, 34, 40, 46px 과 같음) 4줄 삭제, 상태 열 78px 유지, td:nth-child(5),(6) 에 white-space:normal;overflow-wrap:anywhere 추가. t_jv_bj_cols.js 는 orch-orbit.js 값이 없으면 orchestra.js 기본값으로 합을 계산하고, 5, 6열 줄바꿈과 기본값 중복 규칙 없음 확인을 추가함. targets 중 나머지 테스트 8개는 이 규칙을 참조하지 않아(test/*.js Grep 결과 t_jv_bj_cols.js 1건) 고치지 않음. 앞선 반영 20261212072622_VISION 은 이 CSS 줄을 바꾸지 않았음(편집 전 157~165 원문에 넘침 규칙 그대로 있었음). followups 없음"
+  },
+  "snap": "prop_20261213124847_SELF",
+  "earlyClosed": "2026-12-16T12:51:51+09:00",
+  "waveMax": 5,
+  "appliedMs": 1797393111423,
+  "effectiveMs": 1797393168022,
+  "effectiveAt": "2026-12-16T12:52:48+09:00"
 }

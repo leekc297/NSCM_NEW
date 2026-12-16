@@ -3,7 +3,7 @@
   "at": "2026-12-14T16:14:36+09:00",
   "ms": 1797232476005,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "마법사 n번 팩 없음 경고 줄 시험 추가",
   "title": "마법사 3번 '팩 없음' 경고 줄 시험 추가",
   "evidence": "tools/VibeManager/test/t_wizard_panel.js 의 3번 훑기 시험은 팩이 있는 .cs 폴더의 상태 값만 보고, 추천 팩이 없는 폴더와 웹뷰 경고 줄은 보지 않음",
@@ -18,13 +18,196 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:59:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:59:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0859"
+    },
+    {
+      "at": "2026-12-16T09:00:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:01:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(0.6초) · 2.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:01:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. node --check tools/VibeManager/test/t_wizard_panel.js 통과. node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: 반영 전 PASS 105/FAIL 0/ALL PASS/해당 줄 0건 → 반영 뒤 PASS 106/FAIL 0/ALL PASS/해당 줄 1건, 2026-12-16 09:01:35. 전체 시험 run_all.js 는 묶음 지시로 미실행 · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/vm-wizard-model.js",
+      "log": ".vibe\\logs\\2026-12-16T09-00-15_20261214161436SELF_claude_orch.log",
+      "sec": 93,
+      "costUsd": 0.8094520000000003,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:01+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:02+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:14:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:14:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0914"
+    },
+    {
+      "at": "2026-12-16T09:14:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:14:52+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:01.059Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:15:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(13.3초) · 25.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:15:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. node --check tools/VibeManager/test/t_wizard_panel.js 통과. node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: 반영 전 PASS 105/FAIL 0/ALL PASS/해당 줄 0건 → 반영 뒤 PASS 106/FAIL 0/ALL PASS/해당 줄 1건, 2026-12-16 09:01:35. 전체 시험 run_all.js 는 묶음 지시로 미실행 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-00-15_20261214161436SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:02+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:02+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:45:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:46:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0946"
+    },
+    {
+      "at": "2026-12-16T09:46:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:46:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:02.326Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:47:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1.5초) · 33초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:47:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. node --check tools/VibeManager/test/t_wizard_panel.js 통과. node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: 반영 전 PASS 105/FAIL 0/ALL PASS/해당 줄 0건 → 반영 뒤 PASS 106/FAIL 0/ALL PASS/해당 줄 1건, 2026-12-16 09:01:35. 전체 시험 run_all.js 는 묶음 지시로 미실행 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-00-15_20261214161436SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_wizard_panel.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204200754_SELF",
   "kind": "detector",
   "changeKind": "request",
-  "autoWaitMs": 1797233700702,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381922810,
+  "autoFp": "b843a94a7f",
+  "applyStartMs": 1797381989564,
+  "aiEndMs": 1797381989738,
+  "verifyJudge": {
+    "at": "2026-12-16T09:46:47+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(1.5초) · 33초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0946",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager 실행. 반영 뒤 PASS 106, FAIL 0, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 같은 명령: PASS 105, FAIL 0, ALL PASS, '추천 팩 없는' 시험 줄 0건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤: ALL PASS, 'PASS 추천 팩 없는 폴더 훑기 = recommend visual-basic-net, exists false, 상태 팩 없음, 웹뷰 경고 문구 {\"rec\":\"visual-basic-net\",\"exists\":false,\"status\":\"팩 없음\"}' 1건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "node --check tools/VibeManager/test/t_wizard_panel.js 통과. node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager: 반영 전 PASS 105/FAIL 0/ALL PASS/해당 줄 0건 → 반영 뒤 PASS 106/FAIL 0/ALL PASS/해당 줄 1건, 2026-12-16 09:01:35. 전체 시험 run_all.js 는 묶음 지시로 미실행",
+    "obsolete": null,
+    "note": "3번 훑기 시험 뒤에 블록 1개 추가. .vb 2개, .vbproj 1개 임시 폴더를 emptyPacks 로 scanAsis 해 recommend, exists, status 확인. vm-wizard-panel.js 웹뷰 '팩 없음: 추천 팩' 경고 errs 호출 원문 포함 여부 확인(정적, 화면 그리기는 미확인). 경고 코드를 지웠을 때 이 시험이 실패하는지는 돌려 보지 않아 미확인. 대상 밖 수정 없음, followups 없음"
+  },
+  "snap": "prop_20261214161436_SELF",
+  "earlyClosed": "2026-12-16T09:47:20+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382040863
 }

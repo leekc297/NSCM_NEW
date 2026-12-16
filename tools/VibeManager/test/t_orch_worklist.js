@@ -89,11 +89,11 @@ if (process.argv[3] === '--own') { // 개선안 20261213004643_INC: 에이전트
   fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
   fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { worklistDueMin: 60, selfDiagGapMin: 60, agentAllIncidents: true } }));
   const MIN = 60000; const T = Date.parse('2026-12-12T23:52:00+09:00');
-  const props = [{ id: 'P_PEND', status: 'pending' }, { id: 'P_DONE', status: 'applied' }, { id: 'P_REJ', status: 'rejected' }, { id: 'P_OTHER', status: 'pending' }, { id: 'S_OLD', status: 'superseded', supersededBy: 'P_PEND' }];
+  const props = [{ id: 'P_PEND', status: 'pending' }, { id: 'P_DONE', status: 'applied' }, { id: 'P_REJ', status: 'rejected' }, { id: 'P_OTHER', status: 'pending' }, { id: 'S_OLD', status: 'superseded', supersededBy: 'P_PEND' }, { id: 'P_EFF', status: 'applied', appliedMs: T - 5 * MIN }];
   const mk = (id, proposal, ref, o) => Object.assign({ id, rule: 'R12', status: 'open', title: id, ms: T - 300 * MIN, proposal, handler: ref === null ? undefined : { by: 'selfdiag', ref, at: '' }, actions: [{ at: new Date(T - 120 * MIN).toISOString(), by: 'VMO', what: '개선안 연결' }] }, o);
-  const incs = [mk('I_OWN', 'P_PEND', 'P_OTHER'), mk('I_SUP', 'S_OLD', 'P_DONE'), mk('I_DONE', 'P_DONE', 'P_OTHER'), mk('I_REJ', 'P_REJ', 'P_OTHER'), mk('I_REF', '', 'P_OTHER'), mk('I_NONE', '', null), mk('I_CODE', 'P_PEND', 'P_OTHER', { rule: 'R7' }), mk('I_CUR', 'P_PEND', 'P_OTHER')];
+  const incs = [mk('I_OWN', 'P_PEND', 'P_OTHER'), mk('I_SUP', 'S_OLD', 'P_DONE'), mk('I_DONE', 'P_DONE', 'P_OTHER'), mk('I_REJ', 'P_REJ', 'P_OTHER'), mk('I_REF', '', 'P_OTHER'), mk('I_NONE', '', null), mk('I_CODE', 'P_PEND', 'P_OTHER', { rule: 'R7' }), mk('I_CUR', 'P_PEND', 'P_OTHER'), mk('I_EFF', 'P_EFF', null, { actions: [] })];
   const enq = []; const watch = { list: () => incs, get: id => incs.find(i => i.id === id) || null, update: () => true };
-  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => ({ root, vibeDir }), mods: { 'orch-watch': watch, 'orch-improve': { list: () => [], get: id => props.find(q => q.id === id) || null }, 'orch-agent': { status: () => ({ busy: true, on: true, enabled: true, current: 'I_CUR' }), enqueue: id => { enq.push(id); return true; } }, 'orch-ledger': null, 'orch-ladder': null } });
+  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => ({ root, vibeDir }), mods: { 'orch-watch': watch, 'orch-improve': { list: () => [], get: id => props.find(q => q.id === id) || null, effectiveMsOf: q => Number(q && q.appliedMs) || null }, 'orch-agent': { status: () => ({ busy: true, on: true, enabled: true, current: 'I_CUR' }), enqueue: id => { enq.push(id); return true; } }, 'orch-ledger': null, 'orch-ladder': null } });
   const r = WL.tick({ now: T, lastDiagMs: 0 }); const it = id => r.items.find(i => i.id === id) || {};
   const held = (id, w) => it(id).overdue === true && it(id).wait === w && !enq.includes(id); const again = id => it(id).overdue === true && !it(id).wait && enq.includes(id);
   chk('own: 자기 안 pending, handler 는 다른 안 = 시한이 지나도 다시 넘기지 않음', it('I_OWN').owner === 'agent' && held('I_OWN', '개선안 P_PEND 진행'), JSON.stringify(it('I_OWN')));
@@ -104,6 +104,8 @@ if (process.argv[3] === '--own') { // 개선안 20261213004643_INC: 에이전트
   chk('own: 자기 안과 ref 없음 = 시한 뒤 다시 넘김', again('I_NONE'), it('I_NONE').wait);
   chk('own: 코드 조치 담당(R7)도 같은 기준', it('I_CODE').owner === 'code' && held('I_CODE', '개선안 P_PEND 진행'), it('I_CODE').wait);
   chk('own: 조치 중 표시가 먼저', held('I_CUR', '조치 중'), it('I_CUR').wait);
+  // 개선안 20261215231345_SELF: 자기 안 applied 효력 5분 전, 마지막 기록 300분 전 = 시한 = 효력 시각 + 60분, 다시 넘김 0건
+  chk('own: 자기 안 applied 효력 5분 전 = 시한을 효력 시각부터 셈, 다시 넘기지 않음', it('I_EFF').overdue === false && it('I_EFF').dueMs === T + 55 * MIN && !enq.includes('I_EFF'), JSON.stringify(it('I_EFF')));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 }
@@ -122,7 +124,8 @@ if (process.argv[3] === '--contract') { // need-user 계약(개선안 2026112610
     { id: '20261120_201206_R5_SCP0028', rule: 'R5', status: 'need-user', ms: T - 76 * 60 * MIN, title: 'R5', actions: [A(76 * 60 - 8, 'Claude 조치 중단, 사용자 확인 필요. 원인 engine: diff_verify.py 호출 #47, 수정 2개 파일, 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md')], agent: { cause_class: 'engine', cause: 'diff_verify.py 호출 #47 이 AS-IS MSSQL 세션 55 에서 997초째 끝나지 않음(tools/DbConn/dbconn.py:93)', next_for_user: '실행 중인 SCP0028 CheckList 를 멈추고 다시 실행할지 결정 필요' } },
   ];
   const enq = []; const watch = { list: () => incs, get: id => incs.find(i => i.id === id) || null, update: (id, patch, act) => { const i = incs.find(x => x.id === id); if (!i) return false; if (patch) Object.assign(i, patch); if (act) i.actions.push(Object.assign({ at: new Date(T).toISOString() }, act)); return true; } };
-  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => p, mods: { 'orch-watch': watch, 'orch-improve': { list: () => [], get: id => (id === '20261120_DONE_INC' ? { id, status: 'applied' } : id === '20261124_X_SELF' ? { id, status: 'pending' } : null) }, 'orch-agent': { status: () => ({ busy: false, on: true, enabled: true }), enqueue: (id, m, extra) => { enq.push({ id, extra }); return true; } }, 'orch-ledger': null, 'orch-ladder': null } });
+  const cprops = {}; const realImp = require(path.join(dir, 'orch-improve')); // 개선안 20261215011508_SELF: 효력 시각 사례용 안(창 로드 기록 없음 = [])
+  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => p, mods: { 'orch-watch': watch, 'orch-improve': { list: () => [], get: id => cprops[id] || (id === '20261120_DONE_INC' ? { id, status: 'applied' } : id === '20261124_X_SELF' ? { id, status: 'pending' } : null), effectiveMsOf: q => realImp.effectiveMsOf(q, []) }, 'orch-agent': { status: () => ({ busy: false, on: true, enabled: true }), enqueue: (id, m, extra) => { enq.push({ id, extra }); return true; } }, 'orch-ledger': null, 'orch-ladder': null } });
   const own = w => Object.fromEntries(w.items.map(i => [i.id, i.owner]));
   let w = WL.build({ now: T, lastDiagMs: 0 }); let o = own(w);
   chk('contract: S7 need-user 4건 담당 사용자 또는 VMO', incs.every(i => o[i.id] === 'user' || o[i.id] === 'vmo'), JSON.stringify(o));
@@ -151,6 +154,27 @@ if (process.argv[3] === '--contract') { // need-user 계약(개선안 2026112610
     chk('contract: 중지 표시 없는 같은 사건 = 종전대로 다시 열고 넘김', free.status === 'open' && enq.some(e => e.id === 'H_FREE'));
     chk('contract: 중지 표시가 있어도 진행 중 개선안 사유는 그대로', /개선안 20261124_X_SELF 진행/.test(it('H_PROP').wait) && prop.status === 'need-user', it('H_PROP').wait);
     for (const i of [...held, free, prop]) incs.splice(incs.indexOf(i), 1);
+  }
+  { // 개선안 20261215011508_SELF: 개선안이 막 반영된 사건 = 시한을 효력 시각부터 셈. planned 안, 창 다시 로드 대기 안 = 기다리는 사유
+    //   표본 = 2026-12-15 01:12 넘김 사례(20261213023714_INC 반영 38초 뒤 1486분 사건 넘김, 20261213022554_INC needsReload 6분 뒤 1324분 사건 넘김), 20261213190743_VISION planned 831분 사건 넘김
+    const S = 1000; Object.assign(cprops, {
+      E1: { id: 'E1', status: 'applied', appliedMs: T - 38 * S, needsReload: false },
+      E2: { id: 'E2', status: 'applied', appliedMs: T - 6 * MIN, needsReload: true },
+      E3: { id: 'E3', status: 'planned' },
+      E4: { id: 'E4', status: 'applied', appliedMs: T - 20 * MIN, needsReload: true, effectiveMs: T - 8 * MIN },
+      E5: { id: 'E5', status: 'applied', appliedMs: T - 61 * MIN, needsReload: false },
+      E6: { id: 'E6', status: 'rejected' },
+    });
+    const mk = (id, rule, m, prop) => ({ id, rule, status: 'need-user', ms: T - m * MIN, title: id, proposal: prop, actions: [A(m, 'Claude 조치, 사용자 확인 필요')], agent: { cause_class: 'engine', cause: 'orch-watch.js', next_for_user: '' } });
+    const es = [mk('S1', 'R12', 1486, 'E1'), mk('S2', 'R12', 1324, 'E2'), mk('S3', 'R12', 831, 'E3'), mk('S4', 'R5', 300, 'E4'), mk('S5', 'R5', 300, 'E5'), mk('S6', 'R5', 90, 'E6')]; incs.push(...es); enq.length = 0;
+    const rs = WL.tick({ now: T, lastDiagMs: 0 }); const it = id => rs.items.find(i => i.id === id) || {}; const sent = id => enq.some(e => e.id === id) || rs.diagIds.includes(id);
+    chk('since 1: 반영 38초 뒤, 마지막 기록 1486분 전 = 다시 넘김 0건, 진단 대상 아님', !sent('S1') && !it('S1').overdue && es[0].status === 'need-user', JSON.stringify(it('S1')));
+    chk('since 2: 반영 6분 뒤, needsReload, 창 로드 없음 = 창 다시 로드 대기, 다시 넘김 0건', /창 다시 로드 대기/.test(it('S2').wait || '') && !sent('S2'), JSON.stringify(it('S2')));
+    chk('since 3: planned 안, 마지막 기록 831분 전 = 단계 진행, 다시 넘김 0건', /단계 진행/.test(it('S3').wait || '') && !sent('S3'), JSON.stringify(it('S3')));
+    chk('since 4: 효력 8분 전 = 다시 넘김 0건', !sent('S4') && !it('S4').overdue, JSON.stringify(it('S4')));
+    chk('since 5: 효력 61분 전, 사건 그대로 열림 = 1번 다시 넘김', enq.filter(e => e.id === 'S5').length === 1, JSON.stringify(it('S5')));
+    chk('since 6: rejected 안 = 시한 뒤 다시 넘김', enq.filter(e => e.id === 'S6').length === 1, JSON.stringify(it('S6')));
+    for (const i of es) incs.splice(incs.indexOf(i), 1);
   }
   chk('contract: 기록 글의 허용 범위 밖 CHANGELOG.md 부기는 원인으로 읽지 않음(201206 = 사용자)', WL.needUserContract(incs.find(i => i.id === '20261120_201206_R5_SCP0028')).owner === 'user');
   setCfg({ needUserContract: false }); incs.forEach(i => { i.status = 'need-user'; }); o = own(WL.build({ now: T, lastDiagMs: 0 }));

@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -34,6 +34,18 @@
       "turns": 16,
       "costUsd": 1.2870514,
       "files": []
+    },
+    {
+      "at": "2026-12-15T23:50:22+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261213000000_SELF 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-16T03:12:44+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "waitWhy": "",
@@ -74,5 +86,6 @@
     "proposal": null,
     "followups": []
   },
-  "proposal": "20261213000000_SELF"
+  "proposal": "20261213000000_SELF",
+  "gone": true
 }

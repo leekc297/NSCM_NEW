@@ -3,7 +3,7 @@
   "at": "2026-12-14T11:48:22+09:00",
   "ms": 1797216502726,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "rn status 단계 작업 재개 잠금 시험을 t_webview_syntax.js 에 추가",
   "title": "R319 Status 단계, 작업 재개 잠금 시험을 t_webview_syntax.js 에 추가",
   "evidence": "이번 안의 targets 가 workbench.js 뿐이라 저장소 시험에 넣지 않음. 잠금 시험은 %TEMP%/r319_lock/t_lock.js 에만 있음",
@@ -18,13 +18,119 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T12:04:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:05:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:32), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1204"
+    },
+    {
+      "at": "2026-12-16T12:05:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 12:07:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T12:07:48+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 12:07:12 node test/t_webview_syntax.js . 실행. 반영 전 PASS 141, ALL PASS → 반영 뒤 PASS 153, FAIL 0, ALL PASS. 첫 반영 뒤 실행은 'FAIL R319 Status 잠금 검사 The \"path\" argument must be of type string' 이었고 _html 3번째 인자의 id 를 빼서 고친 뒤 통과 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T12-05-17_20261214114822SELF_claude_orch.log",
+      "sec": 142,
+      "costUsd": 0.9418298,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_project_roundtrip.js",
+        "tools/VibeManager/test/t_s8_reload_wait.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:17:08+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216121708_SELF 로 다시 올림(자동 반영). 원인 verify 에 반영 전 PASS 139 가 고정값으로 적혀 있었음. 이 값은 2026-12-14 11:41 %TEMP%/r319_lock/v1.txt(140줄) 기준임. 2026-12-16 12:0x 반영 세션이 잰 반영 전 값은 PASS 141, 반영 뒤 값은 PASS 153, FAIL 0, ALL PASS 였음. 반영 세션이 기대값을 '141 → 153' 으로 바꿔 verify_items expect 로 냈는데, 반영 전 [기대값 확인] 으로 등록하지 않아 orch-verify.js:152-155 judge() 가 '기대값 바로잡음 인정 안 됨' 으로 fail 처리함(history 12:07:48). 편집과 시험에는 결함 없음."
+    },
+    {
+      "at": "2026-12-16 12:17:08",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216121708_SELF 에 포함됨(등록 안 함): 개선안 20261214114822_SELF verify 기준값 139와 반영 전 실측 141 차이"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204134509_SELF",
   "kind": "detector",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797390282429,
+  "autoFp": "de230f370e",
+  "applyStartMs": 1797390317052,
+  "aiEndMs": 1797390459462,
+  "verifyJudge": {
+    "at": "2026-12-16T12:07:48+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "반영 전 PASS 141(적힌 139와 다름) → 추가한 12건만큼 늘어 PASS 153, ALL PASS",
+        "note": "기대값 바로잡음 인정 안 됨. node --check test/t_webview_syntax.js 통과. node test/t_webview_syntax.js . (tools/VibeManager 에서): 반영 전 PASS 141, ALL PASS → 반영 뒤 PASS 153, ALL PASS. 새 줄 142~153 'PASS R319 Status slKey ...' ~ 'PASS R319 확장: 다른 메시지 = startDone 없음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "2026-12-16 12:07:12 node test/t_webview_syntax.js . 실행. 반영 전 PASS 141, ALL PASS → 반영 뒤 PASS 153, FAIL 0, ALL PASS. 첫 반영 뒤 실행은 'FAIL R319 Status 잠금 검사 The \"path\" argument must be of type string' 이었고 _html 3번째 인자의 id 를 빼서 고친 뒤 통과",
+    "obsolete": null,
+    "note": "slLockTest() 추가. lockTest() 다음에 체인으로 실행함. 생성 HTML 의 SLK~MutationObserver 줄, startDone 메시지 줄, workbench.js onDidReceiveMessage 래퍼 문구를 잘라 모의 요소로 실행함. 소스를 깨뜨려 새 시험이 실패하는지는 시간 제한으로 확인하지 않음. run_all.js 는 지시대로 실행하지 않음. 안에 적힌 반영 전 값 139와 지금 잰 141의 차이는 followups 1건",
+    "followups": [
+      {
+        "title": "개선안 20261214114822_SELF verify 기준값 139와 반영 전 실측 141 차이",
+        "evidence": "2026-12-16 12:0x 반영 전 node test/t_webview_syntax.js . 출력 PASS 141, ALL PASS",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "개선안 verify 의 반영 전 값 139 → 실측 141. 안을 만든 뒤 다른 안이 시험 2건을 더한 것으로 보이나 미확인",
+        "verify": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 지금 PASS 153",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T12:17:07+09:00",
+    "decision": "revise",
+    "cause": "verify 에 반영 전 PASS 139 가 고정값으로 적혀 있었음. 이 값은 2026-12-14 11:41 %TEMP%/r319_lock/v1.txt(140줄) 기준임. 2026-12-16 12:0x 반영 세션이 잰 반영 전 값은 PASS 141, 반영 뒤 값은 PASS 153, FAIL 0, ALL PASS 였음. 반영 세션이 기대값을 '141 → 153' 으로 바꿔 verify_items expect 로 냈는데, 반영 전 [기대값 확인] 으로 등록하지 않아 orch-verify.js:152-155 judge() 가 '기대값 바로잡음 인정 안 됨' 으로 fail 처리함(history 12:07:48). 편집과 시험에는 결함 없음.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T12-16-09_claude_orch.log",
+    "costUsd": 0.6575871999999999,
+    "sec": 58
+  },
+  "supersededBy": "20261216121708_SELF"
 }

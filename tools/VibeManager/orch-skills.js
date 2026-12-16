@@ -20,7 +20,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.t', JSON.stringify(v, null, 1), 'utf8'); fs.renameSync(f + '.t', f); } catch (e) { errlog.note('orch-skills', 'write', e); } };
 const home = () => opts.home || os.homedir();
 const ledF = k => path.join(P().vibeDir, 'orch', 'roles', k, 'skills.json');
-function cfg() { let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}; } catch { h = {}; } return Object.assign({}, DEF, h.orch || {}); }
+function cfg() { let h = {}; try { h = require('./vibe-ctx').readHarnessOf(P()) || {}; } catch { h = {}; } return Object.assign({}, DEF, h.orch || {}); }
 function led(k) { const l = readJson(ledF(k), {}) || {}; return { have: l.have || {}, need: Array.isArray(l.need) ? l.need : [], cand: Array.isArray(l.cand) ? l.cand : [], lastFind: l.lastFind || 0 }; }
 function save(k, l) { l.need = l.need.slice(-100); l.cand = l.cand.slice(-60); writeJson(ledF(k), l); }
 const norm = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 120);

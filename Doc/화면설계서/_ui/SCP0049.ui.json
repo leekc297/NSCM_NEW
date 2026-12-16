@@ -1,0 +1,172 @@
+{
+ "title": "CAPA",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Operation group",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Plant",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Building",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1349,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Line",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Operation",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Material",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1349,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Version Info",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 281
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 281
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 281
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 281
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 281
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총47,917건",
+   "headers": [
+    "Site",
+    "Plant",
+    "BLD ID",
+    "BLD Name",
+    "Line ID",
+    "Line Name",
+    "Work Center",
+    "ERP Send",
+    "Operation ID",
+    "Operation Name",
+    "Line Type",
+    "Group",
+    "Level 1",
+    "Level 2",
+    "Material",
+    "Lane",
+    "PIC(Team)",
+    "PIC(Person)",
+    "Finish"
+   ],
+   "visibleRows": 35,
+   "x": 270,
+   "y": 313,
+   "w": 1620,
+   "h": 731
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0049",
+ "menu": "CAPA",
+ "url": "/view/SCP0049",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:47:23.442Z"
+}

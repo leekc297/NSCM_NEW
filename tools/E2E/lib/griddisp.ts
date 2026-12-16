@@ -31,7 +31,7 @@ export function judgeEditMode(s: { save: boolean; editBtn: boolean; rows: number
   if (s.rows <= 0) return { result: 'ERROR', why: '[측정 경로 없음] 조회 0행 — 편집 가능 여부 판정 불가' };
   if (s.editBtn) return { result: 'FAIL', why: `툴바에 Edit 버튼 노출 — TO-BE 는 Edit 없이 상시 편집(CR-093)` };
   if (!s.save) return s.editable.length ? { result: 'FAIL', why: `저장 버튼 없는 화면인데 편집 가능 칸 ${s.editable.length}개: ${s.editable.slice(0, 5).join(', ')}` } : { result: 'PASS', why: `조회 전용 — Save 없음 · 칸 ${s.checked}개 편집 불가` };
-  if (!s.editable.length) return { result: 'NA', why: `Save 있으나 첫 기존 행 편집 가능 칸 0(행 조건부 잠금일 수 있음 · 칸 ${s.checked}개 확인)` };
+  if (!s.editable.length) return { result: 'NA', why: `Save 있으나 첫 기존 행 편집 가능 칸 0(행 조건부 잠금 여부 미확인 · 칸 ${s.checked}개 확인)` };
   return { result: 'PASS', why: `Edit 버튼 없이 조회 직후 편집 가능 칸 ${s.editable.length}개` };
 }
 

@@ -1,0 +1,145 @@
+{
+ "title": "SSP Master Electrode",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Material",
+   "required": false,
+   "kind": "여러 줄 입력",
+   "value": ", x",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "여러 줄 입력",
+   "value": ", x",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총190건",
+   "headers": [
+    "Div",
+    "Plant Site Code",
+    "Plant Site",
+    "Material",
+    "Model",
+    "Cell Type",
+    "Nick Name",
+    "Electrode Type",
+    "UOM",
+    "Post Oper.",
+    "Post Oper.LT(Day)",
+    "Pancake (m/cell)",
+    "Pancake Roll Length",
+    "Package Type",
+    "Steelcrate/Cut",
+    "Box/Cut",
+    "Steelrack/Cut",
+    "DOM/EXP."
+   ],
+   "visibleRows": 38,
+   "x": 270,
+   "y": 236,
+   "w": 1620,
+   "h": 808
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0024",
+ "menu": "SSP Master Electrode",
+ "url": "/view/SSP0024",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:59:04.946Z"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261216084420_SELF",
+  "at": "2026-12-16T08:44:20+09:00",
+  "ms": 1797378260057,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 n 기준선에 n n n n 에 수정된 자산 파일 n개의 해시 반영 여부 판정 n_self 기대값 n n 차이분",
+  "title": "게이트 6 기준선에 12-14~12-16 에 수정된 자산 파일 9개의 해시 반영 여부 판정(20261213214002_SELF 기대값 0 → 9 차이분)",
+  "evidence": "rt_build.py --dry 2026-12-16 08:35 hash_diff_by_p3 9: tools/Harness/rules/confirmed_requirements.csv, design_decisions.csv, diff_rule_map.csv, tobe_rule_registry.csv(12-16 01:46), improve_discover_ignore.csv(12-16 05:48), tobe_catalog.csv(12-15 21:55, p1 known), vmo_work_areas.csv(12-16 07:48), .claude/hooks/attach-context.sh(12-14 15:29), .claude/hooks/check-vm-doc-style.py(12-14 15:15). 안 작성(12-13 21:40) 뒤 수정이라 20261213214002_SELF 범위 밖",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "파일마다 고친 개선안 또는 사용자 지시 기록을 확인한 것만 sha256 을 지금 값으로 바꾸고 assets.updates 에 종전 값과 last_applied 를 남김. hash_diff_by_p3 9 → 0(9개 다 확인된 때)",
+  "verify": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM --dry 의 gate6 verdict hash_diff_by_p3. 지금 잰 값 9(2026-12-16 08:35), 이 안만으로 기대 0(그 사이 다른 자산 파일 수정이 없을 때)",
+  "rollback": "baseline.json 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213214002_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797379471071,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

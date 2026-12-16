@@ -1,0 +1,20 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-15T23:41:30+09:00",
+  "end": null,
+  "exit": null,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) 남은 23화면의 AS-IS 분석이 진행 중이고, 23:15:25에 시작했습니다. 끝나는 시각은 미측정입니다. 2) 진행은 agent_r0.log, agent_r1.log, agent_r2.log 끝 줄의 EXIT_DONE으로 확인합니다. 3) 끝난 뒤 원천 현황 표를 다시 만들고 최종 보고를 드려야 합니다. 이 세션에는 이제 기다리는 프로세스가 없어서 저절로 이어지지 않습니다. 다음 프롬프트를 주시면 그때 진행합니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-15T23-41-30_claude_wb5.log"
+  ]
+}

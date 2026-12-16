@@ -38,7 +38,7 @@ try {
 
   // 쓰기 감시 대상
   const tfCfg = readJson(path.join(ROOT, 'tools', 'TobeFacts', 'tobefacts.json'));
-  const hCfg = readJson(path.join(ROOT, 'tools', 'Harness', 'harness.json'));
+  const hCfg = require(path.join(ROOT, 'tools', 'VibeManager', 'vibe-ctx')).absHarnessPaths(readJson(path.join(ROOT, 'tools', 'Harness', 'harness.json')), ROOT);  // 2026-12-16 VMO 20261213154425_SELF
   const idx = require(path.join(ROOT, 'tools', 'TobeFacts', 'src', 'util')).readCsv(path.join(tfCfg.outDir, 'screens', '_index.csv')).find(r => r.menu_id === SCREEN);
   const pageDir = idx ? path.join(tfCfg.feRoot, 'features', idx.feature, 'src', 'pages', idx.page_dir) : null;
   const curDir = path.join(tfCfg.outDir, 'screens', SCREEN);

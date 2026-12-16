@@ -1,0 +1,284 @@
+{
+ "title": "SSP Plan(Auto & ESS)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Company",
+   "required": true,
+   "kind": "콤보",
+   "value": "ESOC",
+   "disabled": false,
+   "x": 634,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Daily",
+   "disabled": false,
+   "x": 1393,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Plan Date",
+   "required": true,
+   "kind": "콤보",
+   "value": "2026-12-03",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12.03 ~ 2027.01.27",
+   "disabled": true,
+   "x": 634,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Shipment Date",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12.03 ~ 2027.01.27",
+   "disabled": false,
+   "x": 278,
+   "y": 711,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 666,
+   "y": 711,
+   "w": 380,
+   "h": 36
+  },
+  {
+   "label": "Requestor",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 711,
+   "w": 380,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Search",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 711
+  },
+  {
+   "text": "Shipment Plan Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 755
+  },
+  {
+   "text": "Stock Location Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 755
+  },
+  {
+   "text": "oWMS Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 755
+  },
+  {
+   "text": "MES Stock",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 755
+  },
+  {
+   "text": "MES Stock Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 755
+  },
+  {
+   "text": "Shipment Result",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 755
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총45건",
+   "headers": [
+    "Div",
+    "From Site",
+    "Model",
+    "Nick Name",
+    "BOH",
+    "PSI",
+    "Measure",
+    "2026-12",
+    "W49",
+    "W50",
+    "W51",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "visibleRows": 18,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 411
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Status",
+    "SO No",
+    "Confirm/Plan ID",
+    "Model",
+    "Nick Name",
+    "From Site",
+    "To Site",
+    "Project Code",
+    "Project Name",
+    "End Customer",
+    "MKT Owner",
+    "Team",
+    "Shipment Requestor",
+    "Shipment Qty"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 791,
+   "w": 1620,
+   "h": 253
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0021",
+ "menu": "SSP Plan(Auto & ESS)",
+ "url": "/view/SSP0021",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:58:24.616Z"
+}

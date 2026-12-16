@@ -13,6 +13,10 @@ chk('repair.stop(마지막 실패와 같은 시각, 진단 줄은 실패로 안 
 chk('repair.retry = open, 실패 뒤 재진단 있음', st('R3') === 'open' && ps.repairAfterFail(all.R3) > 0 && !ps.repairAfterFail(all.R2));
 { const W1 = { id: 'W1', status: 'apply-failed', ms: Date.parse(T1), history: [{ at: T2, what: '병렬 반영에서 합격하지 못함: 반영 안 됨: x · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)' }], repair: { at: T1, decision: 'retry' } }; // 개선안 20261201180703_SELF
   chk('병렬 실패 줄 = lastFailMs 에 잡힘, 그 앞 재진단은 실패 뒤 재진단 아님', ps.lastFailMs(W1) === Date.parse(T2) && !ps.repairAfterFail(W1), ps.lastFailMs(W1)); }
+{ const S = '2026-11-27 12:00:05', D = w => ({ at: S, what: w }); // 개선안 20261213144130_SELF: 같은 초면 history 순서로 판정
+  const Q1 = { id: 'Q1', status: 'apply-failed', history: [F(T1), D('반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 x'), D('반영 실패. 검증 실패')], repair: { at: S, decision: 'retry' } };
+  const Q2 = { id: 'Q2', status: 'apply-failed', history: [D('반영 실패. 검증 실패'), D('반영 실패 진단: 자동으로 풀 수 없음. 원인 x')], repair: { at: S, decision: 'stop' } };
+  chk('같은 초에 진단 다음 실패 = 0(다시 진단 대상), 실패 다음 진단 = 진단 시각', ps.repairAfterFail(Q1) === 0 && ps.repairAfterFail(Q2) === Date.parse(S.replace(' ', 'T')) && ps.stateOf(Q2, by) === 'hold' && ps.stateOf(Q1, by) === 'open', `${ps.repairAfterFail(Q1)} ${ps.repairAfterFail(Q2)}`); }
 chk('되풀이 참조 C1 → C2 → C1 = 멈춤, open', st('C1') === 'open' && ps.lastOf(all.C1, by) === all.C1);
 chk('가리키는 안 없음 = null(keepLast 면 그 앞의 안), open', ps.lastOf(all.G, by) === null && ps.lastOf(all.G, by, true) === all.G && st('G') === 'open');
 { const pk = { group: '보완' }; const s = o => ps.stateOf(Object.assign({ id: 'PK', park: pk }, o), by); // 개선안 20261209073902_INC

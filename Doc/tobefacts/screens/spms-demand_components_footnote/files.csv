@@ -1,0 +1,8 @@
+﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/Footnote.module.scss","style","46"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/Footnote.tsx","page","42"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/footnote.types.ts","types","21"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/footnotes.ts","other","58"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/GridFootnotes.tsx","page","147"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/index.ts","index","6"
+"spms-demand/components/footnote","","feature-component","spms-demand","footnote","features/spms-demand/src/components/footnote/useFootnoteTooltip.ts","hook","80"

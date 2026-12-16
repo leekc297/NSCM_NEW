@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T07:19:11+09:00",
+  "end": "2026-12-16T07:19:36+09:00",
+  "exit": 1,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. CPU 상위 함수 확인. 감시 로그에 결과 줄이 생기면 확인할 수 있고, 2시간 동안 프로파일이 붙은 멈춤 기록이 없으면 \"기록 없음\"이 남습니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T07-19-11_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

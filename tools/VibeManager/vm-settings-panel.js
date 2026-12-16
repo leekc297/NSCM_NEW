@@ -95,9 +95,10 @@ function openFileTab(m){let id=FT[m.key];const tabs=document.querySelector('.tab
  if(!id){id='f'+(++ftN);FT[m.key]=id;const b=document.createElement('button');b.className='ft';b.dataset.t=id;b.innerHTML='<span class="t"></span><span class="x" title="닫기">✕</span>';tabs.appendChild(b);
   b.onclick=e=>{if(e.target.classList.contains('x')){closeFileTab(m.key);return;}showTab(id);};const p=document.createElement('div');p.className='pane';p.id='p-'+id;document.body.appendChild(p);}
  const b=document.querySelector('.tabs button[data-t="'+id+'"]');b.title=m.path;b.querySelector('.t').textContent=m.title;
- const p=$('p-'+id);p.innerHTML='<div class="fbar"><button class="b" data-fr="1">다시 읽기</button>'+(m.canEditor?'<button class="b" data-fe="1">편집기로 열기</button>':'')+'<span class="sub">'+esc(m.path)+(m.meta?' · '+esc(m.meta):'')+(m.masked?' · 비밀번호 줄 '+m.masked+'개 가림':'')+'</span></div>'+(m.html||'');
+ const p=$('p-'+id);p.innerHTML='<div class="fbar"><button class="b" data-fr="1">다시 읽기</button>'+(m.canEditor?'<button class="b" data-fe="1">편집기로 열기</button>':'')+'<button class="b" data-fx="1" title="파일 위치를 탐색기로 엶">탐색기</button><span class="sub">'+esc(m.path)+(m.meta?' · '+esc(m.meta):'')+(m.masked?' · 비밀번호 줄 '+m.masked+'개 가림':'')+'</span></div>'+(m.html||'');
  p.querySelector('[data-fr]').onclick=()=>vscode.postMessage({type:'envOpen',file:m.path,line:m.line||0});
  if(p.querySelector('[data-fe]'))p.querySelector('[data-fe]').onclick=()=>vscode.postMessage({type:'envEdit',file:m.path,line:m.line||0});
+ p.querySelector('[data-fx]').onclick=()=>vscode.postMessage({type:'envReveal',file:m.path});
  p.querySelectorAll('a[data-open]').forEach(a=>a.onclick=()=>vscode.postMessage({type:'envOpen',file:a.dataset.open}));
  const cf=p.querySelector('.csvf');if(cf)cf.oninput=()=>{const q=cf.value.toLowerCase();p.querySelectorAll('.csvt tbody tr').forEach(r=>r.style.display=!q||r.textContent.toLowerCase().includes(q)?'':'none');};
  showTab(id);const hl=p.querySelector('tr.hl');if(hl)hl.scrollIntoView({block:'center'});}
@@ -231,6 +232,11 @@ async function openFile(file, line) {
   catch { await vscode.commands.executeCommand('vscode.open', uri); } // 글이 아닌 파일 = VS Code 기본 열기
   return true;
 }
+/** 탐색기로 열기(파일 탭의 '탐색기' 단추). 파일이 없으면 '파일 없음' 경고 */
+async function revealFile(file) {
+  const fs = require('fs'); if (!file || !fs.existsSync(file)) { vscode.window.showWarningMessage(`파일 없음: ${file || '(빈 경로)'}`); return false; }
+  await vscode.commands.executeCommand('revealFileInOS', vscode.Uri.file(file)); return true;
+}
 async function onMsg(m) {
   if (m.type === 'close') { if (panel) panel.dispose(); return; } // 모달 닫기(✕, Esc)
   const post = x => { try { if (panel) panel.webview.postMessage(x); } catch { /* 닫힌 창 */ } };
@@ -267,6 +273,8 @@ async function onMsg(m) {
   }
   if (m.type === 'cpModels') { const cl = require('./copilot-lm'); try { post({ type: 'cpModels', models: await cl.listModels(vscode) }); } catch (e) { post({ type: 'cpModels', models: [], err: cl.errText(e) }); } return; } // 2026-12-07 Copilot 모델 목록
   if (m.type === 'envEdit') { await openFile(m.file, Number(m.line) || 0); return; }
+  // 2026-12-10 사용자 지시 R585: 파일 탭 상단 '탐색기' 단추 = 그 파일 위치를 탐색기로 엶
+  if (m.type === 'envReveal') { await revealFile(m.file); return; }
   if (m.type === 'set') { const err = vs.set(m.key, m.reset ? undefined : m.value); post({ type: 'setRes', key: m.key, err }); if (!err) post(state()); if (!err) setTimeout(() => post({ type: 'setRes', key: m.key, err: '' }), 50); return; }
   if (m.type === 'modelsNow') { const r = await require('./model-list').refreshDaily({ force: true }); post(state()); post({ type: 'setRes', key: 'modelList', err: r.ok ? '' : `다시 모으기 실패(종전 목록 유지): ${r.why}` }); return; }
   if (m.type === 'vsSnap') { const n = vs.vscodeSnapshot(vscode); post(state()); post({ type: 'vsRes', msg: `VS Code 설정 ${n}개를 VM 에 보관함` }); return; }

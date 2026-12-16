@@ -1,0 +1,8 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C58,틀,회조건 토글이 아니라 팝업 로컬,'A가 아니라 B' 틀 → B 만 쓰기,Modal:87 (onChange → 로컬 dayWeekCode) → Page:256 handleInputConfirm 일괄입력 분기 키(SelectDay/EveryDay/Mon~Sun). AS-IS 조회조건 토글이 아니라 팝업 로컬 상태(2026-10-15),문장
+4.AS-IS↔TO-BE 매핑,C77,기호,O/M 미포함 → isEdi,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Grid:169-172,213-225 (editableStaticBindings 메타 O/M 미포함 → isEditableBinding=false → beginningEdit e.cancel; 키/식별 컬럼 메타 INPUT_TP_CD='S')",문장
+4.AS-IS↔TO-BE 매핑,C122,기호,nges 없음 → MSG.N,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),Page:243-248 (selectedRanges 없음 → MSG.NO_CELL_SELECTED) + Page:285-288 (편집셀 0건 → 재알림),문장
+4.AS-IS↔TO-BE 매핑,C129,기호,장 대상 없음 → MSG.N,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Page:178-180 (저장 대상 없음 → MSG.NO_SAVE_DATA ""No data to save"")",문장
+4.AS-IS↔TO-BE 매핑,D142,주어,이 화면은 신규행 In,문맥으로 아는 주어 삭제,"이 화면은 신규행 Insert 없음(Insert=NO-OP, Page:222; pivot 셀 편집 전용). 신규행 개념 부재 → 해당없음",문장
+4.AS-IS↔TO-BE 매핑,D144,주어,이 화면은 Column,문맥으로 아는 주어 삭제,이 화면은 Column/Measure 설정 UI 진입점 없음(SHEET_MEASURE 0행). admin 메타 변경은 Search refetch 로 반영,문장

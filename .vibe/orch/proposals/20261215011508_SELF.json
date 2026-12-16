@@ -3,7 +3,7 @@
   "at": "2026-12-15T01:15:08+09:00",
   "ms": 1797264908016,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "worklist 시한 기준 개선안 효력 시각 planned 대기",
   "title": "열린 일 장부가 개선안이 막 반영된 사건을 시한 초과로 보고 진단에 다시 넘기지 않게, 시한을 개선안 효력 시각부터 세고 단계 진행(planned) 안과 창 다시 로드 대기 안은 기다리는 사유로 둠",
   "evidence": "원인: orch-worklist.js:58 needUserContract 는 안 상태가 pending, approved, applying, apply-failed 가 아니면 wait 를 빈칸으로 돌려줌. orch-worklist.js:96, 120 은 시한을 사건의 마지막 조치 기록 + 60분으로 셈. 개선안을 기다린 시간이 그대로 남아 있어 반영이 끝난 순간 시한 초과가 되고 :296 이 진단에 넘김. 사례 1: 20261213023714_INC 반영 완료 2026-12-15 01:11:36(appliedMs 1797264695941), 이 안을 기다리던 사건 4건을 01:12:13~01:12:14 에 '마지막 기록 뒤 136~1486분'으로 넘김. 사례 2: 20261213022554_INC 반영 완료 01:06:27(appliedMs 1797264387781, needsReload true), 사건 3건을 01:12:13~01:12:15 에 넘김. 사례 3: 20261214183903_INC 반영 완료 12-14 23:37:30(appliedMs 1797259050829, needsReload true), 사건 20261214_182643_R12_ALL 을 23:45:08 에 넘김. 사례 4: 20261213190743_VISION 은 planned(단계 원장 진행 중)인데 사건 20261214_063701_R12_ALL 을 12-14 23:45:09, 12-15 00:58:08 에 '개선안 결과 확인 뒤 사건 닫기'로 넘김. 사건을 닫는 코드는 따로 있음: orch-selfcheck.js:958 이 다음 점검에서 항목이 없고 기다리는 안이 없으면 닫음. 01:12 의 7건은 마지막 정기 점검(00:57:51) 뒤에 반영이 끝나 닫을 차례가 오기 전에 넘어감. 비용: events.jsonl 에 01:12:15 worklist handed 8, 01:12:16 claude.start 'VM 자가진단'. 12-14 23:45:09 에도 handed 2 뒤 같은 진단이 시작됨. 대기 안 대조: 20261213004643_INC 는 :101~107 분기(담당 칸이 다른 안으로 바뀐 사건)만 고치고 '자기 안 applied = 시한 뒤 다시 넘김'을 유지하므로 이 결함이 남음. 20261213134526_INC 는 orch-selfcheck.js waitProp 만 고침",
@@ -25,7 +25,50 @@
   "levelWhy": "같은 원인으로 다시 넘어간 기록 10건(기준 2건 이상). 개선안 반영 뒤 60분 안에 넘긴 사건 8건, planned 안을 끝난 안으로 본 넘김 2번. 장부가 기다림 사유를 놓쳐 다시 넘기는 결함은 12-10 04:05, 12-12 14:17, 12-12 19:07 에 경우마다 따로 고쳤음(CHANGELOG.md:4588, 2200, 1721)",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-15T23:04:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-15T23:08:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 112개 파일 통과, 시험 315/317개 파일 통과(PASS 9469, FAIL 3)(시험 다시 잼: 앞 S2 뒤 1123분 지남(기준 120분)), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261215_self2304"
+    },
+    {
+      "at": "2026-12-15T23:08:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-15 23:10:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-15T23:13:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 315/317개 파일 통과(PASS 9475, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-12-15 23:13:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261215231345_SELF"
+    },
+    {
+      "at": "2026-12-15T23:13:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-15 23:1x 실행. 반영 전: t_orch_worklist.js PASS 85, ALL PASS. 사례 6개 추가 뒤 --contract 실행 = FAIL since 1~4, PASS since 5~6, SOME FAIL. 반영 뒤: node --check orch-worklist.js, t_orch_worklist.js 통과. t_orch_worklist.js PASS 91, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-worklist.js - · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-15T23-08-04_claude_orch.log",
+      "sec": 157,
+      "costUsd": 1.2288435999999998,
+      "files": [
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_worklist.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -58,5 +101,93 @@
     "tools/VibeManager/test/t_orch_plans.js",
     "tools/VibeManager/test/t_orch_propstate.js"
   ],
-  "autoTried": false
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797343476513,
+  "autoFp": "e5b0e33c03",
+  "applyStartMs": 1797343684872,
+  "aiEndMs": 1797343841875,
+  "verifyJudge": {
+    "at": "2026-12-15T23:10:44+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 315/317개 파일 통과(PASS 9475, FAIL 3), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261215_self2304",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1797344023959,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager: 반영 전 FAIL since 1(handed 1, overdue true) → 반영 뒤 PASS since 1(overdue false, dueMs = 반영 시각 + 60분, 다시 넘김 0건, diagIds 에 없음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 FAIL since 2(wait 빈칸, handed 1) → 반영 뒤 PASS since 2(wait '개선안 E2 창 다시 로드 대기', 다시 넘김 0건)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 FAIL since 3(wait 빈칸, handed 1) → 반영 뒤 PASS since 3(wait '개선안 E3 단계 진행', 다시 넘김 0건)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 전 FAIL since 4(handed 1) → 반영 뒤 PASS since 4(overdue false, 다시 넘김 0건)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "반영 전 PASS → 반영 뒤 PASS since 5(효력 61분 전, handed 1, 에이전트 대기열 1건)"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "반영 전 PASS → 반영 뒤 PASS since 6(rejected 안, handed 1). appliedMs 없는 기존 사례 '붙은 개선안 반영 끝(applied)'도 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_worklist.js"
+    ],
+    "verify_result": "2026-12-15 23:1x 실행. 반영 전: t_orch_worklist.js PASS 85, ALL PASS. 사례 6개 추가 뒤 --contract 실행 = FAIL since 1~4, PASS since 5~6, SOME FAIL. 반영 뒤: node --check orch-worklist.js, t_orch_worklist.js 통과. t_orch_worklist.js PASS 91, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-worklist.js --quiet = '문장 81 | 위반 0'(반영 전 0 → 반영 뒤 0). targets 의 시험 t_agent_all_incidents, t_fs_retry, t_orch_agent_dupof, t_orch_hotreload, t_orch_plans, t_orch_propstate = FAIL 0, ALL PASS 6건. run_all.js 전체는 VMO 게이트가 실행하므로 미실행",
+    "obsolete": null,
+    "note": "needUserContract(inc, getProp, effOf)에 세 번째 인자 effOf(orch-improve effectiveMsOf)를 더함. planned = '단계 진행' 대기. applied + needsReload + 효력 전(appliedMs 있음) = '창 다시 로드 대기'. applied + 효력 시작 = sinceMs 반환(effOf 없으면 appliedMs). build 는 시한을 max(last, sinceMs) + worklistDueMin 으로 셈. appliedMs 없음, rejected, 안 없음 = 종전. 앞선 반영 20261213004643_INC 는 ownWait(orch-worklist.js:73)로 에이전트 분기만 고쳤고 needUserContract 의 applied 시한은 남아 있었음(반영 전 사례 1~4 FAIL 로 확인). 다른 작업이 고치는 파일 목록의 orch-worklist.js 는 이 안 자신이라 해당 없음. 설치 폴더와 CHANGELOG.md 는 건드리지 않음",
+    "followups": [
+      {
+        "title": "에이전트, 코드 조치 담당 사건도 자기 개선안 효력 시각부터 시한을 셈",
+        "evidence": "orch-worklist.js build 의 agent/code 분기(ownWait → propWait)는 applied 안에 '' 를 돌려줌. sinceMs 가 need-user 와 autoapply 계약 경로에만 들어가서 status open, acting 사건은 반영 직후에도 사건 마지막 기록 + 60분으로 넘김. 이번 안 대상(needUserContract 경로) 밖이라 고치지 않음",
+        "targets": [
+          "tools/VibeManager/orch-worklist.js",
+          "tools/VibeManager/test/t_orch_worklist.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "변경 전 = agent/code 분기 시한 = 사건 마지막 기록 + worklistDueMin. 변경 후 = 자기 안(inc.proposal)이 applied 이고 효력 시각이 있으면 max(마지막 기록, 효력 시각) + worklistDueMin",
+        "verify": "node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager --own 에 사례(status open, 자기 안 applied 효력 5분 전, 마지막 기록 300분 전 = 다시 넘김 0건) 추가. 반영 전 미측정",
+        "rollback": "orch-worklist.js, t_orch_worklist.js 를 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261215011508_SELF"
 }

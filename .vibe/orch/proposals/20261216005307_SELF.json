@@ -1,0 +1,149 @@
+{
+  "id": "20261216005307_SELF",
+  "at": "2026-12-16T00:53:07+09:00",
+  "ms": 1797349987818,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/dbconn/_scratch/gen_ssp_usage_save.py|생성기의spool폴더가클라우드pc에없는로컬경로이고변수결합경로임배포본doc",
+  "title": "사용자 지시 R596 같은 문제: tools/DbConn/_scratch/gen_ssp_usage_save.py:23 생성기의 SPOOL 폴더가 클라우드 PC 에 없는 로컬 경로이고 &변수 결합 경로임. 배포본 Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE_V4.",
+  "evidence": "규칙 R596 \"사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함\" (원래 지시 2026-12-14 13:46 \"쿼리 실행 시 아래와 같이 오류 메세지 계속 발생 합니다. The filename, directory name, or volume label syntax is incorrect. SP2-0556: 파일 이름이 부적합합니다. TAG,DB_NAME,D_FROM,D_TO,SAVED_AT \"U\") · tools/DbConn/_scratch/gen_ssp_usage_save.py:23 DEFINE OUT_DIR = 'C:/Projects/NSCM/Doc/SSP_USAGE/data'  /  36행: SPOOL &OUT_DIR/SSP_USAGE_{t}.csv",
+  "targets": [
+    "tools/DbConn/_scratch/gen_ssp_usage_save.py"
+  ],
+  "before_after": "OUT_DIR 을 C:\\TRANFILE\\RECEIVE\\SSP_USAGE 로 바꾸고, 파일 머리에서 HOST mkdir 를 쓰지 않으며 폴더를 미리 만들게 안내함. 생성 뒤 sqlplus 로 SPOOL 줄 1개를 실행해 SP2-0556 이 없는지 확인함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/DbConn/_scratch/gen_ssp_usage_save.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:49:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:49:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0549"
+    },
+    {
+      "at": "2026-12-16T05:49:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 05:51:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T05:51:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 05:51:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216055117_SELF"
+    },
+    {
+      "at": "2026-12-16T05:51:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 05:5x 실행. python -m py_compile tools/DbConn/_scratch/gen_ssp_usage_save.py → COMPILE_OK. 생성기 원문의 결과 경로만 %TEMP%/vmo_ssp_gen/gen.sql 로 바꿔 실행 → 반영 전 DEFINE OUT_DIR = 'C:/Projects/NSCM/Doc/SSP_USAGE/data', SPOOL &OUT_DIR/SSP_USAGE_U0~U5.csv → 반영 뒤 DEFINE OUT_DIR = 'C:\\TRANFILE\\RECEIVE\\SSP_USA · 변경 11개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_perf_job.js, Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+      "log": ".vibe\\logs\\2026-12-16T05-49-24_20261216005307SELF_claude_orch.log",
+      "sec": 108,
+      "costUsd": 0.9470088000000001,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/DbConn/_scratch/gen_ssp0200_err.py",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+        "tools/VibeManager/test/t_trim_done_fix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함 규칙을 tools/DbConn/_scratch/gen_ssp_usage_save.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R596|tools/DbConn/_scratch/gen_ssp_usage_save.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367732367,
+  "autoFp": "642d9dcf45",
+  "applyStartMs": 1797367764863,
+  "aiEndMs": 1797367872979,
+  "verifyJudge": {
+    "at": "2026-12-16T05:51:16+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0549",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797367876205,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/DbConn/_scratch/gen_ssp_usage_save.py"
+    ],
+    "verify_result": "2026-12-16 05:5x 실행. python -m py_compile tools/DbConn/_scratch/gen_ssp_usage_save.py → COMPILE_OK. 생성기 원문의 결과 경로만 %TEMP%/vmo_ssp_gen/gen.sql 로 바꿔 실행 → 반영 전 DEFINE OUT_DIR = 'C:/Projects/NSCM/Doc/SSP_USAGE/data', SPOOL &OUT_DIR/SSP_USAGE_U0~U5.csv → 반영 뒤 DEFINE OUT_DIR = 'C:\\TRANFILE\\RECEIVE\\SSP_USAGE', SPOOL &OUT_DIR\\SSP_USAGE_U0~U5.csv 6줄, HOST 0건, C:/Projects 0건, 머리에 SP2-0556 안내 줄 있음. sqlplus /nolog SPOOL 실행 확인은 권한 승인 대기로 막혀 미실행. v1 run_all.js 는 VMO 게이트 판정 대상이라 미실행.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트가 반영 전후로 판정함. 지시상 이 반영 중에는 run_all.js 전체 시험을 실행하지 않음. 고친 파일이 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음"
+      }
+    ],
+    "obsolete": null,
+    "followups": [
+      {
+        "title": "gen_ssp_usage_save.py 결과 파일 이름을 배포본 V4 이름과 머리 문구에 맞춤",
+        "evidence": "tools/DbConn/_scratch/gen_ssp_usage_save.py:70 p='.../SSP_사용현황_결과저장_ORACLE.sql' 이지만 Doc/SSP_USAGE 에는 SSP_사용현황_결과저장_ORACLE_V4.sql 만 있음. V4 머리 3~5행(압축 풀 위치, html 붙여넣기 안내)과 23행 PROMPT [V4] 줄이 생성기에 없음",
+        "targets": [
+          "tools/DbConn/_scratch/gen_ssp_usage_save.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "결과 파일 이름 = ..._ORACLE.sql → ..._ORACLE_V4.sql 또는 다음 판 번호, V4 머리 줄과 PROMPT 판 표시 줄을 생성기 H 에 넣음",
+        "verify": "생성기를 임시 경로로 돌려 V4 배포본과 diff. 반영 전 미측정",
+        "rollback": "tools/DbConn/_scratch/gen_ssp_usage_save.py.bak_<날짜>",
+        "impact": "fix"
+      }
+    ],
+    "note": "SQL*Plus SPOOL 확인 시험은 %TEMP%/vmo_ssp_gen/spool_test.sql 에 만들었으나 Bash, PowerShell 둘 다 실행 승인 대기에서 막혀 실행하지 못함. C:\\TRANFILE\\RECEIVE\\SSP_USAGE 는 이 PC 에 없음. 생성기 기본 결과 파일 Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE.sql 은 범위 밖이라 새로 만들지 않음."
+  },
+  "snap": "prop_20261216005307_SELF",
+  "earlyClosed": "2026-12-16T05:51:16+09:00"
+}

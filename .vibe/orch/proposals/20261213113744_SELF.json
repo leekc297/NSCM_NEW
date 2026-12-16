@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:37:44+09:00",
   "ms": 1797129464157,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "pn 표본 머리글 검사 종류 를 cond_kind 로 읽지 못하고 컨트롤 그리드 열 표가 n행",
   "title": "p11 표본 머리글 '검사 종류'를 cond_kind 로 읽지 못하고 컨트롤, 그리드 열 표가 0행",
   "evidence": "2026-12-13 표본 Markdown 3개만 실행: validations.csv 10행 전부 미해결(필수 열 없음: cond_kind), controls.csv 0행, grid_columns.csv 0행. 표본 TST0001 md 50줄 머리글은 '검사 종류', spec_xlsx.py:107 cond_kind 별칭은 '검증 종류', '종류'. 컨트롤 표(20줄)와 그리드 열 표(29줄)는 원본에 있음. 0행 원인은 미확인",
@@ -18,12 +18,69 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:46:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:46:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:45:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self0646"
+    },
+    {
+      "at": "2026-12-16T06:46:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:49:51+09:00",
+      "by": "VMO",
+      "what": "먼저 반영된 같은 파일 안 20261213111158_SELF 으로 이미 해결됨(AI 확인: 해결 근거: spec_xlsx.py:107 cond_kind 별칭에 '검사 종류'가 이미 있음. tools/VibeManager/CHANGELOG.md:79~81 20261213111158_SELF 가 controls '이름', grid_columns '열'과 '셀 종류', validations '검사 종류' 별칭과 '그리드 열 <이름>' 제목 읽기를 반영). 고치지 않고 대체 처리 · 반영 중 바뀐 다른 파일 6개(AI 편집 아님)는 그대로 둠"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205170850_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797371179854,
+  "autoFp": "629bd04a12",
+  "applyStartMs": 1797371211356,
+  "aiEndMs": 1797371385828,
+  "verifyJudge": {
+    "at": "2026-12-16T06:49:49+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "supersededBy": "20261213111158_SELF",
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "resolved_by": "20261213111158_SELF",
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/spec/doc-spec/gen/spec_build.py --project C:/Users/LG/AppData/Local/Temp/p11_before (sample_src TST0001, TST0002, TST0003 md): validations.csv 10행 초안 10 미해결 0, controls.csv 12행, grid_columns.csv 35행. 기대(미해결 0, 1행 이상, 1행 이상) 충족. 파일을 고치지 않아 반영 전 값과 반영 뒤 값이 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "spec_xlsx.py --selftest '결과 10/10 통과', spec_md.py --selftest '결과 10/10 통과'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 06:5x 실행(분 단위 시각 미측정). spec_build p11 표본 3개: validations 미해결 0 → 0, controls 12행 → 12행, grid_columns 35행 → 35행(이번 수정 없음, 0행 → 1행 이상은 앞선 안 20261213111158_SELF 가 달성함). spec_xlsx --selftest 10/10 통과, spec_md --selftest 10/10 통과",
+    "obsolete": null,
+    "followups": [],
+    "note": "해결 근거: spec_xlsx.py:107 cond_kind 별칭에 '검사 종류'가 이미 있음. tools/VibeManager/CHANGELOG.md:79~81 20261213111158_SELF 가 controls '이름', grid_columns '열'과 '셀 종류', validations '검사 종류' 별칭과 '그리드 열 <이름>' 제목 읽기를 반영함. 컨트롤 표와 그리드 열 표 0행 원인도 이 머리글 별칭 누락이었음. 남은 문제는 grid_columns 35행 전부 미해결(사유 '필수 열 없음: label'). TST0001 md 29줄 머리글 '라벨', '정렬 순서'에 맞는 grid_columns 별칭이 spec_xlsx.py:81 에 없음. 대기 개선안 20261216061647_SELF(.vibe/orch/open_proposals.md:481)가 같은 원인과 대상을 맡고 있어 followups 에 올리지 않음. 표본 경로를 찾으려 띄운 find 가 60초 제한에 걸려 백그라운드 작업 bl19t5tai 로 넘어감(읽기 전용)."
+  }
 }

@@ -1,0 +1,203 @@
+{
+ "title": "Line Assign",
+ "conditions": [
+  {
+   "label": "Operation group",
+   "required": false,
+   "kind": "콤보",
+   "value": "Electrode",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Material",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Active",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 995,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 1349,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Plan Month",
+   "required": false,
+   "kind": "콤보",
+   "value": "202612",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Ver.",
+   "required": false,
+   "kind": "콤보",
+   "value": "1, RP",
+   "disabled": false,
+   "x": 641,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Plant",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1349,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Line Assign",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "SOP",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "ELTR",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 332
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Site",
+    "Site Name",
+    "Company",
+    "Company Name",
+    "Plant",
+    "Plant Name",
+    "Building",
+    "Building Name",
+    "Line",
+    "Line Name",
+    "Model",
+    "Nickname",
+    "Operation"
+   ],
+   "visibleRows": 31,
+   "x": 270,
+   "y": 380,
+   "w": 1620,
+   "h": 664
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0104",
+ "menu": "Line Assign",
+ "url": "/view/SCP0104",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:48:59.074Z"
+}

@@ -8,8 +8,8 @@
 | file | role | lines |
 |---|---|---|
 | features/spms-demand/src/components/process-flow/index.ts | index | 3 |
-| features/spms-demand/src/components/process-flow/ProcessFlow.module.scss | style | 8 |
-| features/spms-demand/src/components/process-flow/ProcessFlow.tsx | page | 19 |
+| features/spms-demand/src/components/process-flow/ProcessFlow.module.scss | style | 21 |
+| features/spms-demand/src/components/process-flow/ProcessFlow.tsx | page | 91 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 (없음)

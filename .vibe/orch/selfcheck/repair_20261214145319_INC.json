@@ -1,0 +1,81 @@
+{
+ "proposal": {
+  "id": "20261214145319_INC",
+  "title": "t_orch_batch_yield.js 의 고정 0.3초 대기 2곳(112, 137줄)을 조치가 끝날 때까지 기다리는 조건 대기로 변경",
+  "evidence": "사건 20261214_144219_R12_ALL_3. .vibe/orch/selfcheck/flaky_tests.jsonl 2026-12-14T13:36:44 실패 상태값 busy true, current 20261214_133526_R12_ALL, queued 1. t_orch_batch_yield.js:112~113, 137~138 고정 300ms 대기. orch-agent.js:619~650 drain 은 앞 조치가 끝난 뒤 다음 사건을 꺼냄. 같은 파일 144줄 주석에 전체 실행에서 R12 조치가 362~506ms 더 돈 기록 있음. 2026-12-14 14:52 재현: 종료 알림 400ms 지연 때 원본 FAIL 4건, 수정 사본 FAIL 0건",
+  "targets": [
+   "tools/VibeManager/test/t_orch_batch_yield.js"
+  ],
+  "before_after": "변경 전: 112줄 kick 뒤, 137줄 release 뒤 300ms 고정 대기 후 단언. 변경 후: 파일 앞에 waitFor(fn, ms = 20000)(20ms 간격 확인)를 두고 두 곳을 await waitFor(() => agent.status().queued === 0 && !agent.status().busy) 로 바꿈. 단언과 기대값은 그대로 둠. 20초 안에 끝나지 않으면 종전처럼 실패함. 125줄(반영 중 R6, R9 처리 대기)은 이번 재현에서 실패하지 않아 그대로 둠",
+  "verify": "1) node --check tools/VibeManager/test/t_orch_batch_yield.js. 2) node tools/VibeManager/test/t_orch_batch_yield.js = PASS 61 FAIL 0(지금 값 같음). 3) SLOW_MS=400 과 1500 으로 node -r %TEMP%/byield_diag/slow.js tools/VibeManager/test/t_orch_batch_yield.js 실행(slow.js 는 child_process.spawn 의 close, exit, error 알림을 SLOW_MS 만큼 늦춤). 지금 FAIL 4건, 3건 → 반영 뒤 기대 0건, 0건. 4) 전체 시험 run_all.js 에서 이 파일 통과",
+  "sig": "t_orch_batch_yield.js 의 고정 n초 대기 n곳 n n줄 을 조치가 끝날 때까지 기다리는 조건 대기로 변경"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node --check tools/VibeManager/test/t_orch_batch_yield.js → CHECK_OK(반영 전, 반영 뒤 둘 다)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "PASS 64 FAIL 0",
+    "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_orch_batch_yield.js 반영 전 PASS 64 FAIL 0 → 반영 뒤 PASS 64 FAIL 0(09:18:46, 출력 %TEMP%/byield_diag/post_plain.txt). 적힌 61 은 안 작성 뒤 단언 3건 추가로 64 로 바로잡음"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "expect": "반영 전 FAIL 3, 3 → 반영 뒤 0, 0",
+    "note": "기대값 바로잡음 인정 안 됨. %TEMP%/byield_diag/measure.js(SLOW_MS 0, 400, 1500 으로 node -r slow.js 실행). 반영 전 09:17:56: 400ms FAIL 3(R12 대기열에서 꺼냄, 반영이 AI 자리를 잡음, 자리 놓은 뒤 대기열 0건), 1500ms FAIL 3 → 반영 뒤 09:18:27: 0ms PASS 64 FAIL 0, 400ms PASS 64 FAIL 0, 1500ms PASS 64 FAIL 0"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/test/t_orch_batch_yield.js"
+  ],
+  "verify_result": "2026-12-16 09:17:56 반영 전: --check 통과, SLOW_MS 0/400/1500 = FAIL 0/3/3. 09:18:27 반영 뒤: --check 통과, SLOW_MS 0/400/1500 = PASS 64 FAIL 0 세 번. 09:18:46 단독 실행 PASS 64 FAIL 0. 4) run_all.js 는 묶음 끝 VMO 게이트 몫이라 미실행",
+  "obsolete": null,
+  "note": "대상 줄이 안 작성 때 112, 137 에서 지금 126, 151 로 바뀜(kick 뒤, release 뒤 고정 대기). 139줄 R6, R9 처리 대기 0.3초는 안대로 그대로 둠. 기대값 바로잡음: v2 61 → 64(t_orch_batch_yield.js:45~57 개선안 20261216000303_INC 단언 추가), v3 반영 전 4건 → 3건. 반영 뒤 기대값 0건, 0건은 그대로. 측정 보조 스크립트 %TEMP%/byield_diag/measure.js 새로 만듦(저장소 밖)",
+  "followups": [
+   {
+    "title": "개선안 20261214145319_INC verify 기대값을 지금 값으로 맞춤",
+    "evidence": "반영 전 실행 PASS 64(안에는 61), SLOW_MS=400 반영 전 FAIL 3(안에는 4)",
+    "targets": [
+     ".vibe/orch/proposals/20261214145319_INC.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "verify 2) PASS 61 → PASS 64, 3) 지금 FAIL 4건, 3건 → 3건, 3건",
+    "verify": "node tools/VibeManager/test/t_orch_batch_yield.js = PASS 64 FAIL 0(09:18:46 잰 값). 이 안의 변경만으로 시험 결과는 달라지지 않음",
+    "rollback": "proposal 파일 verify 문구를 이전 값으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "09:16:13 VMO 자동(게이트 통과 조건): 승인",
+  "09:16:44 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0916",
+  "09:17:01 VMO: 반영 시작",
+  "09:20:11 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:20:12 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v2, v3) 2026-12-16 09:17:56 반영 전: --check 통과, SLOW_MS 0/400/1500 = FAIL 0/3/3. 09:18:27 반영 뒤: --check 통과, SLOW_MS 0/400/1500 = PASS 64 FAIL 0 세 번. 09:18:46 단독 실행 PASS 64 FAIL 0. 4) run_all.js 는 묶음 끝 VMO 게이트 몫이라 미실행 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261214145319_INC",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261214145319_INC verify 기대값을 지금 값으로 맞춤",
+   "evidence": "반영 전 실행 PASS 64(안에는 61), SLOW_MS=400 반영 전 FAIL 3(안에는 4)",
+   "targets": [
+    ".vibe/orch/proposals/20261214145319_INC.json"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

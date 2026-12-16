@@ -1,0 +1,123 @@
+{
+  "id": "20261216044349_SELF",
+  "at": "2026-12-16T04:43:49+09:00",
+  "ms": 1797363829733,
+  "source": "self",
+  "status": "applied",
+  "sig": "sspn_style_fix_n.py 에 dry 만 받는 인자 검사 추가 모르는 인자면 사용법 찍고 끝냄",
+  "title": "ssp0020_style_fix_20261216.py 에 --dry 만 받는 인자 검사 추가(모르는 '-' 인자면 사용법 찍고 끝냄)",
+  "evidence": "T6 입력 1건(T6|tools/Docs/_once/ssp0020_style_fix_20261216.py|argv). :7 DRY = '--dry' in sys.argv 만 보므로 '--help', '-h', '--dyr' 는 DRY False 로 :84~87 CODE(make_testcases.py, judge.py 등 10개), RULES 7개, SSP0020 기록 파일에 치환을 바로 씀. 1회 실행은 끝남(tools/Docs/make_testcases.py.bak_20261216_style 있음), 그 뒤 다시 만든 기록 파일에 옛 문장이 있으면 다시 바뀜. 사람이 맡은 DOCS_TOOL 영역이라 이 파일만 대상으로 따로 올림.",
+  "targets": [
+    "tools/Docs/_once/ssp0020_style_fix_20261216.py"
+  ],
+  "before_after": "전: '--help', 오타 옵션으로 원본 파일 치환. 후: :7 앞에서 '--dry' 밖 '-' 인자면 __doc__ 출력, --help/-h rc 0, 그 밖 rc 2, 파일 쓰기 0. '--dry' 와 인자 없음 동작은 같음.",
+  "verify": "임시 폴더 사본(ROOT 를 임시 폴더로 바꾼 사본, 대상 파일 1개에 옛 문장 1줄)에서 '--help', '-h', '--bogus', '--dry', 인자 없음 실행: 반영 전 미측정(정적 읽기로는 --help 에서 대상 파일 바뀜), 반영 뒤 '--help'/'-h'/'--bogus' 대상 파일 그대로, 새 .bak 0, rc 0/0/2. '--dry' 는 [바꿈] 출력만, 인자 없음은 치환. python -m py_compile tools/Docs/_once/ssp0020_style_fix_20261216.py 통과. toolhealth_scan.py 실행 결과에서 이 key 빠짐.",
+  "rollback": "파일을 반영 전 백업(.bak_<yyyymmdd>_orch)으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:42:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:47:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0542"
+    },
+    {
+      "at": "2026-12-16T05:47:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:48:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:48:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 05:4x. v1 반영 전 → 반영 뒤: --help 대상 바뀜·.bak 1·rc 0 → 대상 그대로·.bak 0·rc 0, -h 같음, --bogus 대상 바뀜·rc 0 → 대상 그대로·rc 2, --dry·인자 없음 동작 같음. v2 py_compile_ok. v3 work_VERIFY.json key 4건 → toolhealth_scan 새 결과 0건 · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-16T05-47-14_20261216044349SELF_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.7620044,
+      "files": [
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Docs/_once/ssp0020_style_fix_20261216.py",
+        "tools/VibeManager/orch-cofix.js",
+        "tools/VibeManager/test/t_orch_cofix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Docs/_once/ssp0020_style_fix_20261216.py|argv",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367327964,
+  "autoFp": "555dc4da04",
+  "applyStartMs": 1797367634197,
+  "aiEndMs": 1797367718814,
+  "verifyJudge": {
+    "at": "2026-12-16T05:48:42+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0542",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797367722696,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/vmo_44349/harness.py (ROOT=임시 폴더 사본, tools/Docs/make_testcases.py 에 옛 문장 1줄). 반영 전: --help/-h/--bogus rc 0/0/0, 대상 바뀜, .bak 1. 반영 뒤: --help rc=0 대상그대로=True bak=0, -h rc=0 대상그대로=True bak=0, --bogus rc=2 대상그대로=True bak=0, --dry rc=0 대상그대로=True bak=0 첫줄=[바꿈], 인자 없음 rc=0 대상그대로=False bak=1(치환)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -m py_compile tools/Docs/_once/ssp0020_style_fix_20261216.py → py_compile_ok"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 .vibe/orch/selfcheck/work_VERIFY.json 에 key 4건 → 반영 뒤 python tools/Harness/verify/toolhealth_scan.py --out %TEMP%/vmo_44349/th.json: 묶음 42개, T6 42, 예외 13, th.json 에서 ssp0020_style_fix_20261216 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/_once/ssp0020_style_fix_20261216.py"
+    ],
+    "verify_result": "2026-12-16 05:4x. v1 반영 전 → 반영 뒤: --help 대상 바뀜·.bak 1·rc 0 → 대상 그대로·.bak 0·rc 0, -h 같음, --bogus 대상 바뀜·rc 0 → 대상 그대로·rc 2, --dry·인자 없음 동작 같음. v2 py_compile_ok. v3 work_VERIFY.json key 4건 → toolhealth_scan 새 결과 0건",
+    "obsolete": null,
+    "note": ":7 앞에 _BAD 검사 4줄 추가(--dry 밖 '-' 인자면 __doc__ 출력, --help/-h 만이면 rc 0, 그 밖 rc 2). toolhealth_scan 은 --out 임시 파일로 돌려 VMO 의 work_VERIFY.json 은 고치지 않음. 전체 시험 run_all.js 는 지시대로 미실행."
+  },
+  "snap": "prop_20261216044349_SELF",
+  "earlyClosed": "2026-12-16T05:48:42+09:00"
+}

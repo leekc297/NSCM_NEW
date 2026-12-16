@@ -1,0 +1,110 @@
+-- UI_속도점검_SCP0009_20261216_1125_3차_세션정리 (2차 회신 11:06 뒤. 멈춘 저장 세션 정리와 PKG_SCP0009 클라우드 원문 회신)
+-- ==============================================================================================================
+-- 목적
+--   [W1] 지금 PKG_SCP0009 저장, RTF 실행 세션과 잠금 순서(읽기 전용)
+--   [W2] 세션 종료 문장 만들기(읽기 전용. 출력된 ALTER SYSTEM 문장은 DBA 가 승인 뒤 따로 실행)
+--   [W3] 되돌림 진행(읽기 전용. 세션 종료 뒤 USED_UREC 가 0 이 될 때까지 다시 실행)
+--   [W4] PKG_SCP0009 본문 원문(읽기 전용. 사내 원문과 합쳐 클라우드 적용 패키지를 만들 때 씀)
+-- 세션 종료 영향
+--   2026-12-15 22:33:46 ~ 22:34:35 fran.d.k 저장 6건, RTF 실행 1건의 변경이 모두 되돌려짐. 화면에서 다시 저장해야 함
+--   SID 10650 트랜잭션 되돌림 기록 54,146,909건(2차 [V8]). 되돌림이 끝날 때까지 메인 조회 지연이 이어짐. 되돌림 소요 미측정
+-- 실행 : SQL*Plus @파일 또는 SQL Developer F5. SQL*Plus 는 실행 전 NLS_LANG=KOREAN_KOREA.AL32UTF8 설정
+-- 결과 : C:\TRANFILE\RECEIVE\UI_SCP0009_20261216_1125_RESULT.log 파일 1개를 회신
+-- ==============================================================================================================
+SET DEFINE OFF
+SET ECHO OFF
+SET FEEDBACK ON
+SET TIMING ON
+SET LINESIZE 32767
+SET PAGESIZE 50000
+SET LONG 4000
+SET TAB OFF
+SET TRIMSPOOL ON
+SET SQLBLANKLINES ON
+SET AUTOCOMMIT OFF
+SET COLSEP ' |~| '
+WHENEVER SQLERROR CONTINUE
+SPOOL C:\TRANFILE\RECEIVE\UI_SCP0009_20261216_1125_RESULT.log APPEND
+PROMPT
+PROMPT ===== START UI_SCP0009_20261216_1125
+SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS START_DT FROM DUAL;
+
+PROMPT
+PROMPT ===== [W0] 현재 스키마 고정
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+PROMPT ===== END [W0]
+
+PROMPT
+PROMPT ===== [W1] 지금 PKG_SCP0009 를 실행 중인 세션과 막는 세션
+-- 확인 : LAST_CALL_SEC 가 3600 넘는 저장, RTF 실행 세션. BLOCKING_SESSION 으로 잠금 순서
+SELECT S.INST_ID
+     , S.SID
+     , S.SERIAL#
+     , S.SQL_ID
+     , S.LAST_CALL_ET AS LAST_CALL_SEC
+     , DECODE(S.STATE, 'WAITING', S.EVENT, 'ON CPU') AS EVENT
+     , S.BLOCKING_INSTANCE
+     , S.BLOCKING_SESSION
+     , T.START_TIME AS TX_START
+     , T.USED_UREC
+  FROM GV$SESSION S
+     , GV$TRANSACTION T
+ WHERE S.TYPE = 'USER'
+   AND T.INST_ID(+) = S.INST_ID
+   AND T.ADDR(+) = S.TADDR
+   AND S.PLSQL_ENTRY_OBJECT_ID IN (SELECT O.OBJECT_ID FROM ALL_OBJECTS O WHERE O.OWNER = 'SCM_MGR' AND O.OBJECT_NAME = 'PKG_SCP0009')
+ ORDER BY S.LAST_CALL_ET DESC;
+PROMPT ===== END [W1]
+
+PROMPT
+PROMPT ===== [W2] 세션 종료 문장(3600초 넘게 실행 중인 PKG_SCP0009 저장, RTF 실행 세션). 이 블록은 문장만 출력함
+-- 확인 : 출력된 문장을 DBA 가 [W1] 과 대조한 뒤 실행. 조회 세션(INSERT GT_SCP0009_FG_RAW)은 대상 아님
+SELECT 'ALTER SYSTEM KILL SESSION ''' || S.SID || ',' || S.SERIAL# || ',@' || S.INST_ID || ''' IMMEDIATE;' AS KILL_SQL
+     , S.SQL_ID
+     , S.LAST_CALL_ET AS LAST_CALL_SEC
+  FROM GV$SESSION S
+ WHERE S.TYPE = 'USER'
+   AND S.LAST_CALL_ET > 3600
+   AND S.PLSQL_ENTRY_OBJECT_ID IN (SELECT O.OBJECT_ID FROM ALL_OBJECTS O WHERE O.OWNER = 'SCM_MGR' AND O.OBJECT_NAME = 'PKG_SCP0009')
+   AND S.PLSQL_ENTRY_SUBPROGRAM_ID IN (SELECT P.SUBPROGRAM_ID FROM ALL_PROCEDURES P
+                                        WHERE P.OWNER = 'SCM_MGR' AND P.OBJECT_NAME = 'PKG_SCP0009'
+                                          AND P.PROCEDURE_NAME IN ('P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY_JSON', 'P_SCP0009_SAVE_ANL_SHIP_PLAN_FG_WEEKLY',
+                                                                   'P_SCP0009_SAVE_ANL_SHIP_FG_FIX_DATASET_JSON', 'P_SCP0009_EXE_RTF_SIMULATION'))
+ ORDER BY S.LAST_CALL_ET DESC;
+PROMPT ===== END [W2]
+
+PROMPT
+PROMPT ===== [W3] 되돌림 진행(세션 종료 뒤 다시 실행)
+-- 확인 : USED_UREC 가 줄어드는지. 0행이면 되돌림 끝
+SELECT T.INST_ID
+     , S.SID
+     , S.STATUS
+     , T.START_TIME
+     , T.USED_UBLK
+     , T.USED_UREC
+     , TO_CHAR(SYSDATE, 'HH24:MI:SS') AS NOW
+  FROM GV$TRANSACTION T
+     , GV$SESSION S
+ WHERE S.INST_ID(+) = T.INST_ID
+   AND S.TADDR(+) = T.ADDR
+   AND T.USED_UREC > 10000
+ ORDER BY T.USED_UREC DESC;
+PROMPT ===== END [W3]
+
+PROMPT
+PROMPT ===== [W4] PKG_SCP0009 본문 원문
+-- 확인 : 줄 수 6,572(1차 [U0-1]). 사내 원문과 합쳐 클라우드 적용 패키지를 만듦
+SELECT 'PKG_SCP0009 BODY LAST_DDL ' || TO_CHAR(O.LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI:SS') AS INFO
+  FROM ALL_OBJECTS O
+ WHERE O.OWNER = 'SCM_MGR' AND O.OBJECT_NAME = 'PKG_SCP0009' AND O.OBJECT_TYPE = 'PACKAGE BODY';
+SELECT LPAD(S.LINE, 5, '0') || '|' || RTRIM(S.TEXT, CHR(10) || CHR(13)) AS SRC
+  FROM ALL_SOURCE S
+ WHERE S.OWNER = 'SCM_MGR'
+   AND S.NAME = 'PKG_SCP0009'
+   AND S.TYPE = 'PACKAGE BODY'
+ ORDER BY S.LINE;
+PROMPT ===== END [W4]
+
+SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS END_DT FROM DUAL;
+PROMPT ===== END UI_SCP0009_20261216_1125
+SPOOL OFF

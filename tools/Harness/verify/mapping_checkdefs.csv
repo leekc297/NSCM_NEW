@@ -91,7 +91,7 @@ K5,COMMON,ELEM,Y,verify,E2E,_verify.spec(@verify) K5 — 표준 셀 타입 밖 A
 L2,GEN,ELEM,Y,trace,E2E,_trace.spec(@trace) W4d 입력 중 그리드 재렌더 0,입력 중 불필요 재렌더·깜박임 0 — 조회조건·셀 입력 중 그리드 이동·깜박임 0
 X-LOC,GEN,ROW,Y,verify,STATIC,mapping_trace 정적(구현 위치 실존),대조표 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존
 MS1,GEN,MSG,Y,static,STATIC,judge.py MS1(impl_engine.msg_mapper 문구 매핑 · FE 페이지 폴더(주석 제외)·TO-BE PKG(sort_check tobe_pkg_msgs.csv) 사용 ID · E4 실측 알림 문구),AS-IS 메시지와 같은 의미의 TO-BE MSG_ID 사용 여부
-G9,GEN,ELEM,Y,verify,E2E,_verify.spec(@verify) 조회조건 텍스트 — 대소문자(G8)·콤마 다중(G9),텍스트 조건 콤마 다중값 입력 — 두 값 모두 조회·결과가 그 값들만(팝업 포함)
+G9,GEN,ELEM,Y,verify,E2E,_verify.spec(@verify) 조회조건 텍스트 — 대소문자(G8)·콤마 다중(G9),텍스트 조건 콤마 다중값 입력 — 두 값 조회·결과가 그 값들만(팝업 포함)
 E7,EDIT,ELEM,Y,verify,E2E,_verify.spec(@verify) 팝업 입력 컬럼 Key-in 검증(E7),팝업 셀 직접 입력 잘못된 값 → 되돌림/검증 메시지(저장 차단)
 F9,CRUD,ELEM,Y,verify,E2E+DB,_verify.spec(@verify) F9 — Bucket=Weekly 편집 가능 주 셀 +7 저장 → Daily 재조회 같은 행(rowKey) 그 주 일자 합계=입력 · 비0 일자 1개 = DEFAULT_BUCKET_DAY(tools/DbConn/bucket_day.py · 없으면 마지막 날) · Weekly 원복 저장,주/월 입력 수량 일자 배분 = AS-IS 규칙
 F10,DB,SP,Y,static,STATIC+DB,f10_check.py — 저장 PROC(PROC_M SAVE/INS/UPD/DEL)+1단계 하위 호출 본문(ALL_SOURCE) COMMIT·TRUNCATE·DDL·DBMS_STATS·AUTONOMOUS 0건,저장 SP 트랜잭션 원자성

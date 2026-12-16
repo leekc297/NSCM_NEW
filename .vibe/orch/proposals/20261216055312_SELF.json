@@ -1,0 +1,30 @@
+{
+  "id": "20261216055312_SELF",
+  "at": "2026-12-16T05:53:12+09:00",
+  "ms": 1797367992674,
+  "source": "self",
+  "status": "pending",
+  "sig": "ssp 사전점검 일괄 실행 spool 폴더 c tranfile receive ssp_vq 가 클라우드 pc 에 있는지와 sql plus spool 열기 확인",
+  "title": "SSP 사전점검 일괄 실행 SPOOL 폴더 C:\\TRANFILE\\RECEIVE\\SSP_VQ 가 클라우드 PC 에 있는지와 SQL*Plus SPOOL 열기 확인",
+  "evidence": "SQL*Plus 는 SPOOL 대상 폴더를 만들지 않음. 메모리 reference_cloud_pc_receive_folder 에 'HOST mkdir 에 기대지 않는다'로 적혀 있음. 이번 반영에서 SQL*Plus /nolog 시험이 권한 승인 필요로 막힘",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+  ],
+  "before_after": "SPOOL_DIR 를 C:\\TRANFILE\\RECEIVE\\ 바로 아래로 두거나 이관 묶음에 SSP_VQ 폴더를 넣음 → 클라우드 PC 에 폴더가 없어도 SPOOL 이 열림",
+  "verify": "sqlplus -S /nolog 로 SPOOL <SPOOL_DIR>x.log → SP2-0556, SP2-0606 없음. 반영 전 미측정",
+  "rollback": "SPOOL_DIR 값 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261216005311_SELF",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "autoWaitMs": 1797370119088,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

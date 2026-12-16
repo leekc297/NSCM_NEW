@@ -1,0 +1,107 @@
+{
+ "id": "SCP0039",
+ "uiName": "Master Validation",
+ "menuPath": "SCP> Validation> Master Validation",
+ "captures": [
+  "captures/SCP0039.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0039/",
+  "Doc/asisfacts/screens/SCP0039/",
+  "Doc/gen/SCP0039/"
+ ],
+ "buttons": [
+  "bod:SEARCH",
+  "bom:SEARCH",
+  "intransitInventory:SEARCH",
+  "lineAssign:SEARCH",
+  "main:EXCEL",
+  "outsourcingCapacity:SEARCH",
+  "planGroup:SEARCH",
+  "projectRoute:SEARCH",
+  "projectRouteElec:SEARCH",
+  "stockOsp:SEARCH",
+  "tactTime:SEARCH",
+  "tactTimeOsp:SEARCH",
+  "yield:SEARCH"
+ ],
+ "definition": "공급계획 기준정보를 검증 유형 12개로 나눠 오류 건수와 오류 내역을 조회하는 화면",
+ "pages": [
+  {
+   "title": "Master Validation",
+   "keyPoint": "Tact Time(OSP) [82] 는 Div 82, Outsourcing Capacity [40] 은 Div 40 에서만 조회되고 다른 Div 로 Search 하면 Count 가 비어 있음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.2,
+     "y": 0.14
+    },
+    {
+     "no": 2,
+     "x": 0.695,
+     "y": 0.196
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.226
+    },
+    {
+     "no": 4,
+     "x": 0.37,
+     "y": 0.226
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 1개만 고름. 수정 중인 데이터가 있을 때 Div 를 바꾸면 \"There is data being modified. Would you like to retrieve it?\" 확인 창이 나타남",
+      "Plan Group: 고른 Div 의 Plan Group 만 콤보에 나옴. 복수 선택 가능. 검증 유형 행 설정(CONSTRAINTS01)에 PlanGroup 제약이 있으면 그 행을 클릭할 때 입력 불가로 바뀜",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 품목 찾기 팝업을 열어 선택",
+      "Div 나 Plan Group 을 바꾸면 Count 와 오른쪽 탭 조회 결과가 비워짐"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Search(F5): 12개 검증 유형을 함께 조회해 Count 와 탭 데이터를 채움",
+      "Insert, Delete, Save 버튼 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음",
+      "조회 중 오류가 나면 \"An error has occurred when inquiring.\" 메시지 표시"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "검증 유형 목록",
+     "lines": [
+      "Validation Type: BOM, Project Route, Project Route (Elec), BOD / BOD Item, CAPA : Line Assign, CAPA : Tact Time, Tact Time(OSP) [82], Outsourcing Capacity [40], Stock OSP, Plan Group, Intransit Inventory, CAPA : Yield (Formation) 12건",
+      "Count: 조회한 오류 건수",
+      "QUERY: 그 유형만 조회하고 오른쪽 탭을 그 유형으로 바꿈",
+      "OPEN: 그 유형의 기준정보 화면을 새 탭으로 호출. 메뉴 권한이 없는 화면은 열리지 않음",
+      "QUERY, OPEN 외 칸을 클릭하면 다시 조회하지 않고 오른쪽 탭만 바뀜"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "검증 결과 탭",
+     "lines": [
+      "탭 이름은 왼쪽 Validation Type 과 같음. 입력 불가",
+      "공통 칸: Div, Model, Nick Name, Basic Nick/PLAN GROUP, ERROR MESSAGE, VALID INFO",
+      "유형별 칸: SALES SITE 또는 SALES/PLANT SITE, PROJECT/OPERATION ID, INCOTERMS 또는 INCOTERMS/LINE, QTY",
+      "Intransit Inventory 탭은 Shipment No, RESULT TYPE, Ex-Factory Date, BOD 칸, Stock OSP 탭은 W0~W-4 주차별 품목 건수 칸을 보여줌",
+      "총 건수 표시는 왼쪽 Count 합계임"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "공급계획 실행 전 기준정보에 빠지거나 맞지 않는 값이 있는지 검증 유형별로 확인하는 조회 전용 화면임. 저장 기능 없음",
+  "왼쪽 검증 유형 목록(Validation Type, Count, Action)과 오른쪽 검증 유형별 탭 그리드로 구성됨",
+  "Div 선택 → Search 로 12개 유형을 한 번에 조회하거나 행의 QUERY 로 1개 유형만 조회 → 오른쪽 탭에서 ERROR MESSAGE 확인 → OPEN 으로 해당 기준정보 화면을 열어 고침",
+  "OPEN 은 검증 유형 행마다 등록된 PROGRAM_ID 화면을 호출. http 주소가 등록된 행은 브라우저 새 창으로 호출"
+ ]
+}

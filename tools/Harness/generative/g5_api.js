@@ -23,7 +23,7 @@ const G1 = require('./g1_interview.js');
 const G2 = require('./g2_scope.js');
 const P = require('./profile.js');
 
-const APPROVAL = { name: 'API 계약 확정', plan: '3.9.6 G5 (G6 와 같이 확정 4)' };
+const APPROVAL = { name: 'API 계약 확정', plan: '3.9.6 G5 (G6 와 같이 확정 5)' };
 const OUT_CSV = 'vibe/gen/api.csv';
 const OUT_JSON = 'vibe/gen/api_contract.json';
 const COLS = ['화면ID', 'API', '방식', '입력 칸', '출력 칸', 'SP 또는 SQL 이름'];

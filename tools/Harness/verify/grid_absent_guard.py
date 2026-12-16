@@ -128,7 +128,7 @@ def selftest():
         {'row_id': 'V-9', 'source': 'COLUMN', 'rule_id': 'H2', 'target': 'S1.One_X (x)', 'result': 'NA', 'evidence': 'O 현재 그리드에 없음', 'tobe_ref': 'E2E'},
         {'row_id': 'V-10', 'source': 'COLUMN', 'rule_id': 'H2', 'target': 'W/H stock.DIVISION_ID (Div)', 'result': 'PASS', 'evidence': 'DIVISION_ID: 기존행 편집=false 표시 일치', 'tobe_ref': 'E2E'},
         {'row_id': 'V-11', 'source': 'COLUMN', 'rule_id': 'H13', 'target': 'W/H stock.LONG_TERM_QTY (Long)', 'result': 'NA', 'evidence': 'LONG_TERM_QTY 현재 그리드에 없음', 'tobe_ref': 'E2E'},
-        {'row_id': 'V-12', 'source': 'COLUMN', 'rule_id': 'E2', 'target': 'S1.DT_X (d)', 'result': 'PASS', 'evidence': 'DT_X 신규행·기존행 모두 편집 불가(입력 경로 없음)', 'tobe_ref': 'E2E @verify'},
+        {'row_id': 'V-12', 'source': 'COLUMN', 'rule_id': 'E2', 'target': 'S1.DT_X (d)', 'result': 'PASS', 'evidence': 'DT_X 신규행·기존행 편집 불가(입력 경로 없음)', 'tobe_ref': 'E2E @verify'},
         {'row_id': 'V-13', 'source': 'COLUMN', 'rule_id': 'H2', 'target': 'S1.DT_X (d)', 'result': 'NA', 'evidence': 'DT_X 현재 그리드에 없음', 'tobe_ref': 'E2E'},
     ]
     n = apply(rows); by = {r['row_id']: r for r in rows}

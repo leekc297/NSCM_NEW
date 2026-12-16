@@ -37,7 +37,7 @@ const t3 = B.timesOf(p, q3, '', 5600000);
 chk('② 다시 세운 안 진행 중 = 다시 시작한 시각부터 셈', t3.start === 5000000 && t3.sec === 600, JSON.stringify(t3));
 const same = { id: 'S', status: 'applied', autoMs: 7000000, appliedMs: 7120000, history: [] };
 chk('② 같은 안 다시 시도 = 시도마다 적은 autoMs 부터', B.timesOf(same, same, '반영', 8000000).sec === 120);
-chk('① 16:00 멈춤: 개선안 목록이 최신 500개만 읽어도 진행 중 BATCH JOB 의 ids, order, deferred 는 더함', /function propList\(\) \{\s*const \{ d, names \} = propNames\(\); const L = names\.slice\(0, 500\)/.test(src) /* 개선안 20261201120857_SELF: 앞 500개 + 끝나지 않은 안 */ && /st\.ids \|\| \[\]\), \.\.\.\(st\.order \|\| \[\]\), \.\.\.\(st\.deferred \|\| \[\]\)/.test(src));
+chk('① 16:00 멈춤: 개선안 목록이 최신 500개만 읽어도 진행 중 BATCH JOB 의 ids, order, deferred 는 더함', /function propList0?\(\) \{\s*const \{ d, names \} = propNames\(\); const L = names\.slice\(0, 500\)/.test(src) /* 개선안 20261201120857_SELF: 앞 500개 + 끝나지 않은 안 */ && /function propList\(\) \{[\s\S]{0,200}propList0\(\)/.test(src) /* 개선안 20261216031558_SELF: 껍데기 propList 가 propList0 을 부름 */ &&/st\.ids \|\| \[\]\), \.\.\.\(st\.order \|\| \[\]\), \.\.\.\(st\.deferred \|\| \[\]\)/.test(src));
 chk('② autoApplyNext 가 시도마다 autoMs 를 새로 적음', /cur\.autoMs = Date\.now\(\); cur\.autoFp = fpNow; imp\.save\(cur\);/.test(src));
 const st = fs.readFileSync(path.join(dir, 'orch-state.js'), 'utf8');
 // 2026-12-10 개선안 20261210025217_SELF: 80% 조건 없이 5분에 1번 기록 · 칸 src(counter, oscpus)

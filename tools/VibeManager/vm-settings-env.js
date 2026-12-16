@@ -40,10 +40,17 @@ function loadQuick(p) {
   for (const f of [path.join(p.root || '', '.vibe', 'quick.json'), path.join(p.root || '', 'tools', 'VibeManager', 'quick.json'), path.join(p.extDir || '', 'quick.json')]) if (fs.existsSync(f)) return require('./quick-tpl').expand(JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')));
   return { groups: [] };
 }
+// 개선안 20261214140323_SELF: 항목 kinds = 그 프로젝트 종류(project.json kind)에서만 보임. workbench.js projectKind, quickByKind 와 같은 기준
+//   workbench.js 는 vscode 를 읽어 이 파일(vscode 없이 씀)에서 부르지 않음. 같은 결과는 test/t_quick_common.js 가 확인
+function projectKind(root) { try { const pj = require('./vibe-ctx').loadProject(root); const k = pj && !pj.error && pj.data && pj.data.kind; return k ? String(k) : 'conversion'; } catch { return 'conversion'; } }
+function quickByKind(groups, kind) {
+  const k = String(kind || 'conversion'); const hide = it => !!it && Array.isArray(it.kinds) && !it.kinds.includes(k); const src = groups || [];
+  return src.map(g => ((g.items || []).some(hide) ? Object.assign({}, g, { items: g.items.filter(it => !hide(it)) }) : g)).filter((g, i) => (g.items || []).length || !(src[i].items || []).length);
+}
 /** 설정 항목 줄. api = extension wbApi(paths, findTask) */
 function rows(api) {
   const p = api.paths(); const H = harnessOf(p); const fd = flagDefaults(p.harnessDir || path.dirname(H.file || ''));
-  let g = null; try { g = (loadQuick(p).groups || []).find(x => x.area === 'settings'); } catch { /* 없음 */ }
+  let g = null; try { g = quickByKind(loadQuick(p).groups, projectKind(p.root)).find(x => x.area === 'settings'); } catch { /* 없음 */ }
   let items = (g && g.items) || [];
   try { const cr = require('./chain-runner'); if (!cr.projectHasAsis(p.root)) items = items.filter(it => !cr.needsAsis(it)); } catch { /* 판별 실패 = 다 보임 */ }
   return items.map((it, i) => {
@@ -146,4 +153,4 @@ function runOption(api, row, value) {
     });
   });
 }
-module.exports = { rows, runOption, CATS, VALUES, flagDefaults, catOf, orchFlagText };
+module.exports = { rows, runOption, CATS, VALUES, flagDefaults, catOf, orchFlagText, quickByKind, projectKind };

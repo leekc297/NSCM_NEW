@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | component | 337 |
-| features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | component | 710 |
+| features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | component | 762 |
 | features/supply/src/pages/integration-psi/index.ts | index | 2 |
 | features/supply/src/pages/integration-psi/integration-psi.constants.ts | constants | 236 |
 | features/supply/src/pages/integration-psi/integration-psi.types.ts | types | 34 |
@@ -27,8 +27,8 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:81 IntegrationPsiGrid.tsx:145 IntegrationPsi.tsx:293 |
-| (useTabLookupQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:91 IntegrationPsiGrid.tsx:148 IntegrationPsi.tsx:239 |
+| (useTabComboQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:81 IntegrationPsiGrid.tsx:157 IntegrationPsi.tsx:293 |
+| (useTabLookupQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:91 IntegrationPsiGrid.tsx:160 IntegrationPsi.tsx:239 |
 | SCP0111/main//call-proc | hook | 1 | Y | IntegrationPsi.tsx:173 |
 | SCP0111/essPackLine//call-proc | hook | 1 | Y | IntegrationPsi.tsx:190 |
 | /admin/menu/SCP0111/column | http | 1 | Y | useIntegrationPsiStore.ts:200 |
@@ -49,15 +49,15 @@
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 244 |
 | InputField | onChange | <arrow> set | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 284 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 327 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 336 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 413 |
-| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 425 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 534 |
-| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 535 |
-| g | formatItem | formatHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 616 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 635 |
-| g.hostElement | keydown | blockNonIntegerKey | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 648 |
-| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 683 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 359 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 436 |
+| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 448 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 571 |
+| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 572 |
+| g | formatItem | formatHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 665 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 687 |
+| g.hostElement | keydown | blockNonIntegerKey | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 700 |
+| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 735 |
 | IntegrationPsiForm | onSearch | handleSearch | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 527 |
 | IntegrationPsiForm | onItemSearch | <arrow> setOpenItemModal | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 528 |
 | IntegrationPsiGrid | onDerivMismatch | <arrow> t,setAlert | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 581 |

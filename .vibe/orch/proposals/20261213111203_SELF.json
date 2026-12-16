@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:12:03+09:00",
   "ms": 1797127923524,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "같은 화면을 담은 xlsx 와 md 를 함께 읽으면 값이 같은 행도 키 중복 미해결이 됨",
   "title": "같은 화면을 담은 xlsx 와 md 를 함께 읽으면 값이 같은 행도 키 중복 미해결이 됨",
   "evidence": "2026-12-13 spec_build p11 표본 data.csv 미해결 34행의 사유가 전부 '키 중복'. spec_crosscheck p11 결과는 '차이 0'이라 두 원천 값이 같음. spec_build.py:167 이 값 비교 없이 뒤 행을 미해결로 둠",
@@ -18,12 +18,114 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:12:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:13:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0612"
+    },
+    {
+      "at": "2026-12-16T06:13:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:16:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:16:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 구문 검사 ast.parse COMPILE_OK. --selftest 25/25 통과(종전 23건 + 추가 2건). p11 표본 data.csv 68행(미해결 34, 초안 34) → 34행(초안 34). 키 중복 미해결 반영 전 screens 3, actions 13, validations 10, data 34, rules 8 → 반영 뒤 0. 2026-12-16 06:15:31 · 변경 19개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-13-06_20261213111203SELF_claude_orch.log",
+      "sec": 187,
+      "costUsd": 0.9161226000000002,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205174120_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797369165857,
+  "autoFp": "97023c428b",
+  "applyStartMs": 1797369186668,
+  "aiEndMs": 1797369373479,
+  "verifyJudge": {
+    "at": "2026-12-16T06:16:17+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0612",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369377186,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u spec_build.py --project Doc/vm_multi_project/p11 Doc/vm_multi_project/p11/sample_src --out %TEMP%/spb_before|spb_after. 반영 전 data.csv 68행(미해결 34, 초안 34) → 반영 뒤 34행(초안 34, 미해결 0). 다른 파일 같은 값 중복 115건은 _summary.json same_value_dup_sources 에 기록함. 2026-12-16 06:15:31"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u spec_build.py --selftest → '결과 25/25 통과', 종료코드 0. 추가한 2건: 'xlsx + md 같은 값 중복 = 행 안 더함, 요약에 원천 26' PASS, '다른 파일 다른 값 = 키 중복 미해결 유지 | SCR001 2행(초안,미해결)' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_build.py"
+    ],
+    "verify_result": "구문 검사 ast.parse COMPILE_OK. --selftest 25/25 통과(종전 23건 + 추가 2건). p11 표본 data.csv 68행(미해결 34, 초안 34) → 34행(초안 34). 키 중복 미해결 반영 전 screens 3, actions 13, validations 10, data 34, rules 8 → 반영 뒤 0. 2026-12-16 06:15:31",
+    "obsolete": null,
+    "note": "seen 을 키별 앞 행 목록(본문 값, 원천 파일, source_id)으로 바꿈. 다른 파일에서 온 같은 값이면 source_id 를 매기지 않아 sources.csv 1:1 대응 유지(115 = 7종 합 115). 반영 뒤 측정에서 grid_columns.csv 미해결 35행이 보임. 사유는 35행 다 '필수 열 없음: label' 이고 키 중복 0건. 같은 묶음에서 반영 중인 spec_xlsx.py 머리글 별칭 안의 범위라 이번 안에서 고치지 않음. 전체 시험 run_all.js 는 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261213111203_SELF",
+  "earlyClosed": "2026-12-16T06:16:17+09:00"
 }

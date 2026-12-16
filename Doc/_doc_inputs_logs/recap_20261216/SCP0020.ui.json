@@ -1,0 +1,178 @@
+{
+ "title": "Tact Time(OSP)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "82 ESS Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Operation group",
+   "required": true,
+   "kind": "콤보",
+   "value": "Pack",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Line",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총873건",
+   "headers": [
+    "Div",
+    "Plant Site",
+    "Model",
+    "Nick Name",
+    "Line",
+    "Priority",
+    "Yield(%)",
+    "Daily Capacity",
+    "Tact Time",
+    "Created By",
+    "Creation Date",
+    "Last Updated By",
+    "Last Update Date",
+    "OSP_YN"
+   ],
+   "visibleRows": 20,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 449
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Plant Site",
+    "Operation",
+    "Model",
+    "Nick Name",
+    "Line",
+    "Start Date",
+    "End Date",
+    "Daily Capacity",
+    "Tact Time",
+    "Yield(%)",
+    "Comment",
+    "Product YN",
+    "Created By",
+    "Creation Date"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 745,
+   "w": 1620,
+   "h": 299
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0020",
+ "menu": "Tact Time(OSP)",
+ "url": "/view/SCP0020",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:44:28.312Z"
+}

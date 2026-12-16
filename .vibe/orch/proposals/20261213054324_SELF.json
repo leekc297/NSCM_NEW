@@ -3,7 +3,7 @@
   "at": "2026-12-13T05:43:24+09:00",
   "ms": 1797108204068,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch proptarget.js|저장소밖대상tempc은새파일표시를보기전에파일유무만보고돌려줌신규로적은새파일",
   "title": "사용자 지시 R566 같은 문제: tools/VibeManager/orch-proptarget.js:104 저장소 밖 대상(%TEMP%/…, C:/…)은 새 파일 표시를 보기 전에 파일 유무만 보고 돌려줌. '(신규)' 로 적은 새 파일도 '대상 파일 없음' 으로 반영",
   "evidence": "규칙 R566 \"VMO 반영 전 확인은 개선안이 새로 만들 파일을 기존 대상 파일과 구분해, 파일이 아직 없다는 이유로 실패 처리하지 않음\" (원래 지시 2026-12-10 00:36 \"추가 조치 진행해 주세요. 1) 반영 전 확인이 새로 만들 파일을 \"없음\"으로 실패 처리하는지 봐야 합니다. 반영 실패 진단 결과를 보고 판단할 일입니다. 2) AI 작업이 이어지는 동안 배치 점검이 밀리는 구조도 남아 있습니다. 다시 로드 뒤 24분 만에 첫 점검이 돌았습니다.\") · tools/VibeManager/orch-proptarget.js:104 const ab = envAbs(t); if (ab) { try { return !fs.existsSync(ab); } catch { return true; } }",
@@ -23,7 +23,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:53:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:53:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0953"
+    },
+    {
+      "at": "2026-12-16T09:53:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:54:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(2초), 문장 규칙 위반 0 · 2.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-proptarget.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:54:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 09:54:29. node --check tools/VibeManager/orch-proptarget.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/t_orch_proptarget.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS, 새 시험 'PASS ⑦ 저장소 밖 새 파일 (신규) 표시 = 없음 아님 []', 'PASS ⑦ 저장소 밖 새 파일 newFiles 칸 = 없음 아님 []', 'PASS ⑦ 저장소 밖 표시 없는 없는 파일 =  · 변경 8개 파일 · 대상 목록 밖 변경 3개: tools/Docs/ops_struct.py, tools/Docs/ops_tobe.py, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-53-41_20261213054324SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.6883436,
+      "files": [
+        "tools/Docs/ops_struct.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_orch_proptarget.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "plain": {
     "what": "VMO 반영 전 확인은 개선안이 새로 만들 파일을 기존 대상 파일과 구분해, 파일이 아직 없다는 이유로 실패 처리하지 않음 규칙을 tools/VibeManager/orch-proptarget.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -40,7 +84,57 @@
     "tools/VibeManager/test/t_orch_backup_gen.js",
     "tools/VibeManager/test/t_orch_proptarget.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382397864,
+  "autoFp": "337959bcf9",
+  "applyStartMs": 1797382420989,
+  "aiEndMs": 1797382483707,
+  "verifyJudge": {
+    "at": "2026-12-16T09:54:47+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 5개 통과(2초), 문장 규칙 위반 0 · 2.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0953",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-proptarget.js"
+  ],
+  "appliedMs": 1797382489697,
+  "synced": [
+    "orch-proptarget.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/orch-proptarget.js",
+      "tools/VibeManager/test/t_orch_proptarget.js"
+    ],
+    "verify_result": "2026-12-16 09:54:29. node --check tools/VibeManager/orch-proptarget.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/t_orch_proptarget.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS, 새 시험 'PASS ⑦ 저장소 밖 새 파일 (신규) 표시 = 없음 아님 []', 'PASS ⑦ 저장소 밖 새 파일 newFiles 칸 = 없음 아님 []', 'PASS ⑦ 저장소 밖 표시 없는 없는 파일 = 없음, 있는 파일 = 통과'. python tools/Docs/doc_style.py tools/VibeManager/orch-proptarget.js --quiet: 반영 전 위반 0 → 반영 뒤 '위반 0'. run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트가 판정하는 항목이고 지시상 전체 시험 run_all.js 는 지금 실행하지 않음. 대신 node --check 는 CHECK_OK, t_orch_proptarget.js 는 ALL PASS 확인함. 웹뷰 파일 아님"
+      }
+    ],
+    "obsolete": null,
+    "followups": [],
+    "note": "missing() 의 envAbs 분기에서 has(nf, norm(t)) || newMark(t) 이면 먼저 false 를 돌려주고, 표시가 없을 때만 existsSync 로 판정함(orch-proptarget.js:105). 나머지 test 대상 4건(t_apply_stale_code, t_ladder_step_newfiles, t_no_human_stop, t_orch_backup_gen)은 변경이 필요 없어 고치지 않음. t_apply_stale_code.js 는 같은 묶음의 다른 안이 고치는 파일이기도 함"
+  },
+  "snap": "prop_20261213054324_SELF",
+  "earlyClosed": "2026-12-16T09:54:49+09:00",
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

@@ -1,16 +1,16 @@
 # SYS0016 — To-Be Fact Pack 요약
 
 - page_key: `admin/notice-setup` · feature: admin · As-is Fact Pack 없음(화면ID 미대응)
-- 파일 20 · 엔드포인트 호출 10 (미해결 2, 주석 속 3) · 이벤트 55 · 컴포넌트 사용 31 · 하드코딩 컬럼 0 · 메시지 56
+- 파일 20 · 엔드포인트 호출 10 (미해결 2, 주석 속 3) · 이벤트 58 · 컴포넌트 사용 31 · 하드코딩 컬럼 0 · 메시지 57
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 0건
 
 ## 1. 파일
 | file | role | lines |
 |---|---|---|
-| features/admin/src/pages/notice-setup/components/NoticePreviewDialog.module.scss | component | 313 |
+| features/admin/src/pages/notice-setup/components/NoticePreviewDialog.module.scss | component | 334 |
 | features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx | component | 176 |
-| features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.module.scss | component | 178 |
-| features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | component | 748 |
+| features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.module.scss | component | 206 |
+| features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | component | 891 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.module.scss | component | 411 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | component | 453 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupForm.module.scss | component | 4 |
@@ -20,8 +20,8 @@
 | features/admin/src/pages/notice-setup/index.ts | index | 2 |
 | features/admin/src/pages/notice-setup/notice-setup.constants.ts | constants | 23 |
 | features/admin/src/pages/notice-setup/notice-setup.types.ts | types | 30 |
-| features/admin/src/pages/notice-setup/notice-setup.util.test.ts | test | 59 |
-| features/admin/src/pages/notice-setup/notice-setup.util.ts | other | 179 |
+| features/admin/src/pages/notice-setup/notice-setup.util.test.ts | test | 89 |
+| features/admin/src/pages/notice-setup/notice-setup.util.ts | other | 195 |
 | features/admin/src/pages/notice-setup/NoticeSetup.tsx | page | 231 |
 | features/admin/src/pages/notice-setup/useAttachmentUpload.ts | hook | 33 |
 | features/admin/src/pages/notice-setup/useNoticeAttachments.ts | hook | 38 |
@@ -54,32 +54,35 @@
 | button | onClick | <arrow> setZoomedImage | jsx | features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx | 117 |
 | Checkbox | onChange | setPreviewHideToday | jsx | features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx | 156 |
 | button | onClick | <arrow> setZoomedImage | jsx | features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx | 166 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 624 |
-| button | onClick | <arrow> applyTextFormat | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 625 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 633 |
-| button | onClick | <arrow> applyTextFormat | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 634 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 642 |
-| button | onClick | <arrow> applyTextFormat | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 643 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 652 |
-| button | onClick | <arrow> handleToggleStyle | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 653 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 661 |
-| button | onClick | <arrow> handleToggleStyle | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 662 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 670 |
-| button | onClick | <arrow> handleToggleStyle | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 671 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 680 |
-| button | onClick | <arrow> runCommand | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 681 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 689 |
-| button | onClick | <arrow> runCommand | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 690 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 698 |
-| button | onClick | handleCreateLink | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 699 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 708 |
-| button | onClick | <arrow> saveEditorSelection,imageInputRef.current?.click | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 709 |
-| input | onChange | handleImageInputChange | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 721 |
-| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 727 |
-| button | onClick | clearNoticeFormatting | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 728 |
-| div | onInput | handleInput | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 741 |
-| div | onPaste | handlePaste | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 742 |
-| div | onBlur | syncContent | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 743 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 745 |
+| button | onClick | <arrow> applyTextFormat | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 746 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 754 |
+| button | onClick | <arrow> applyTextFormat | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 755 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 763 |
+| button | onClick | <arrow> applyTextFormat | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 764 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 773 |
+| button | onClick | <arrow> handleToggleStyle | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 774 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 782 |
+| button | onClick | <arrow> handleToggleStyle | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 783 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 791 |
+| button | onClick | <arrow> handleToggleStyle | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 792 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 804 |
+| button | onClick | handleOpenColorPicker | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 805 |
+| input | onChange | handleColorInputChange | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 815 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 823 |
+| button | onClick | <arrow> runCommand | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 824 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 832 |
+| button | onClick | <arrow> runCommand | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 833 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 841 |
+| button | onClick | handleCreateLink | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 842 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 851 |
+| button | onClick | <arrow> saveEditorSelection,imageInputRef.current?.click | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 852 |
+| input | onChange | handleImageInputChange | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 864 |
+| button | onMouseDown | handleToolbarMouseDown | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 870 |
+| button | onClick | clearNoticeFormatting | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 871 |
+| div | onInput | handleInput | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 884 |
+| div | onPaste | handlePaste | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 885 |
+| div | onBlur | syncContent | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 886 |
 | CustomDropdown | onChange | <arrow> rawSubModules.find,setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 180 |
 | InputField | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 222 |
 | input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 241 |
@@ -143,6 +146,7 @@
 | LBL00837 | 1 |
 | LBL00838 | 1 |
 | LBL00839 | 1 |
+| LBL00688 | 1 |
 | LBL00840 | 1 |
 | LBL00841 | 1 |
 | LBL00842 | 1 |

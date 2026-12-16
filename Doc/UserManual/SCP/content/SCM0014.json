@@ -1,0 +1,79 @@
+{
+ "id": "SCM0014",
+ "uiName": "Intransit Inventory",
+ "menuPath": "SCP> Validation> Intransit Inventory",
+ "captures": [
+  "captures/SCM0014.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCM0014/",
+  "Doc/asisfacts/screens/SCM0014/"
+ ],
+ "buttons": [
+  "main:SEARCH"
+ ],
+ "definition": "ERP 출하 실적과 SCM 기준정보(Plant Site, Sales Site, BOD), GTS 운송 일자를 출하 건별로 대조해 조회하는 화면",
+ "pages": [
+  {
+   "title": "Intransit Inventory",
+   "keyPoint": "권한이 있는 Division 이 없으면 \"Division 을 선택하세요.\" 메시지가 뜨고 조회 조건과 Search(F5) 가 막힘.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.15,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.69,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 단일 선택. 권한이 있는 Division 만 나오고 ALL 없음. Div 를 바꾸면 Div, Period 를 뺀 조건이 기본값으로 돌아감",
+      "Plant Site, Sales Site: 복수 선택. 기본값 ALL. 고른 Div 의 Site 만 나옴",
+      "PJT: 직접 입력하거나 돋보기 버튼으로 프로젝트 찾기 팝업에서 고름. 2건 이상 고르면 쉼표로 이어 들어감",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 자재 찾기 팝업에서 고름. 쉼표로 2건 이상 입력 가능",
+      "Period: 시작일 ~ 종료일. 기본값은 시작일, 종료일 어제 날짜임",
+      "Type: 단일 선택. ALL 없음. 첫 값 Intransit(GTS) 가 기본으로 선택됨"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Search(F5): 조회 조건으로 그리드를 조회함",
+      "Excel(F2): 조회 결과가 없으면 \"조회된 데이터가 없습니다.\" 메시지 표시",
+      "Sort, Filter, Condition, Reset Condition 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "그리드",
+     "lines": [
+      "Result Date, Result Type: 출하 실적 일자와 구분",
+      "ERP Shipment Performance Info: Div, Shipment No, PJT Code, Model, Nick Name, Plant, Trans Mode, Operation Group, Delivery Qty, Sold-To, Ship-To, Incoterms",
+      "SCM Info: Plant Site, Sales Site, BOD",
+      "오른쪽 일자 컬럼: Ex-Factory Date, POL Date(Departure), POD Date(Arrive), F.Dest Date, POD Date (Departure), POD Date (ETA), F.Dest Date (ETA)",
+      "전체 컬럼 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Division, 기간, Type 조건으로 ERP 출하 실적 건을 조회하고 SCM 기준정보와 GTS 일자를 같은 행에서 확인하는 조회 전용 화면임",
+  "위쪽 조회 조건, 아래 그리드 1개로 구성됨. Insert, Delete, Save 버튼 없음. PJT, Model/Nickname 찾기 팝업이 있음",
+  "Div, Period, Type 선택 → Search(F5) → 그리드 확인 → 필요하면 Excel(F2) 순서로 작업함",
+  "Plant Site, Sales Site 콤보 값은 BOD 화면의 From Site, To Site 목록과 같음"
+ ]
+}

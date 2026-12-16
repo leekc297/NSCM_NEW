@@ -1,6 +1,6 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-13 22:51:34",
+  "made": "2026-12-16 08:03:17",
   "command": "node Doc/vm_multi_project/p1/p1_paths_diff.js --no-claude-version",
   "cwd": "C:\\Projects\\NSCM",
   "workspaceFolders": [

@@ -20,7 +20,7 @@ const ORCH_ROTATED = /^[a-z][a-z0-9_]*?(?:\.1|_(\d{8}))\.jsonl$/i;
 const dayEnd = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8) + 1).getTime(); // 그 날짜가 끝나는 시각
 const low = s => String(s).replace(/\\/g, '/').toLowerCase();
 function readJson(f, d) { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } }
-function cfg(root) { const o = (readJson(require('./vibe-ctx').harnessFileOf(root), {}) || {}).orch || {}; const kd = Number(o.logKeepDays); return { off: o.logRetention === false, keepDays: Number.isFinite(kd) && kd >= 0 ? kd : 7 }; }
+function cfg(root) { const o = (require('./vibe-ctx').readHarnessOf(root) || {}).orch || {}; const kd = Number(o.logKeepDays); return { off: o.logRetention === false, keepDays: Number.isFinite(kd) && kd >= 0 ? kd : 7 }; }
 /** 실행 중 서버 로그(소문자 전체 경로). servers.json logF 와 그 분할 파일의 원 이름 */
 function activeLogs(vibeDir) { const a = readJson(path.join(vibeDir, 'orch', 'servers.json'), []); return new Set((Array.isArray(a) ? a : []).map(s => s && s.logF).filter(Boolean).map(low)); }
 

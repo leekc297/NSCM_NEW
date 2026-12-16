@@ -12,7 +12,7 @@ let P = null, ask = null, timer = null, orchEv = null; const shown = new Map(); 
 try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 const emit = (t, d) => { try { if (orchEv && orchEv.emit) orchEv.emit(t, d); } catch { /* 기록 실패는 무시 */ } };
 const REASK_MS = 30 * 60000;
-function cfg() { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(P()), 'utf8').replace(/^﻿/, '')); return (h && h.orch) || {}; } catch { return {}; } }
+function cfg() { try { const h = require('./vibe-ctx').readHarnessOf(P()); return (h && h.orch) || {}; } catch { return {}; } }
 const stF = () => path.join(P().vibeDir, 'orch', 'batch.json');
 function readSt() { try { return JSON.parse(fs.readFileSync(stF(), 'utf8')); } catch { return null; } }
 function writeSt(st) { const f = stF(); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(st, null, 2)); fs.renameSync(t, f); }

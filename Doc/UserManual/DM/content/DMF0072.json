@@ -40,8 +40,8 @@
       "Data Type: ERP/SCM 구분. 초기값 ALL",
       "Div: 필수. 권한이 있는 Division 만 나옴",
       "Team, End Customer, Sales Site: 앞 조건에 맞는 값만 콤보에 나옴. 초기값 ALL",
-      "Project: 돋보기 버튼으로 Project 찾기 팝업을 엶. Div 40 에서는 입력 불가",
-      "Model/ Nickname: 돋보기 버튼으로 품목 찾기 팝업을 엶"
+      "Project: 돋보기 버튼으로 Project 찾기 팝업을 호출. Div 40 에서는 입력 불가",
+      "Model/ Nickname: 돋보기 버튼으로 품목 찾기 팝업을 호출"
      ]
     },
     {
@@ -49,7 +49,7 @@
      "title": "버튼",
      "lines": [
       "Insert(F8), Delete(F9), Save(F7) 는 아래 그리드에 적용됨",
-      "Delete 는 새로 추가한 행만 지움. 저장된 행이면 \"신규 입력 (Insert) 한 행만 삭제할 수 있습니다.\" 메시지가 뜸",
+      "Delete 는 새로 추가한 행만 지움. 저장된 행이면 \"신규 입력 (Insert) 한 행만 삭제할 수 있습니다.\" 메시지 표시",
       "Sort, Filter, Condition, Reset Condition 은 공통 기능과 같음"
      ]
     },
@@ -70,10 +70,10 @@
      "lines": [
       "Cust. Item ID 1건에 MDM CODE 를 행마다 1건씩 연결함",
       "MAPPING 컬럼: 더블클릭하면 품목 찾기 팝업이 열림",
-      "저장 때 필수값이 비면 \"{0} 값은 필수 입력입니다.\" 형식으로 컬럼 이름이 들어간 메시지가 뜸",
-      "Valid From, Valid To 는 YYYYMMDD 형식. 틀리면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\" 메시지가 뜸",
-      "Cust. Unload 35자, Cust. Plant 10자, Cust. Item ID 50자를 넘으면 \"Unloading(≤35) / Plant(≤10) / Customer Item ID(≤50) 최대 입력길이 초과.\" 메시지가 뜸",
-      "저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜸"
+      "저장 때 필수값이 비면 \"{0} 값은 필수 입력입니다.\" 형식으로 컬럼 이름이 들어간 메시지 표시",
+      "Valid From, Valid To 는 YYYYMMDD 형식. 틀리면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\" 메시지 표시",
+      "Cust. Unload 35자, Cust. Plant 10자, Cust. Item ID 50자를 넘으면 \"Unloading(≤35) / Plant(≤10) / Customer Item ID(≤50) 최대 입력길이 초과.\" 메시지 표시",
+      "저장되면 \"성공적으로 저장되었습니다.\" 메시지 표시"
      ]
     }
    ]

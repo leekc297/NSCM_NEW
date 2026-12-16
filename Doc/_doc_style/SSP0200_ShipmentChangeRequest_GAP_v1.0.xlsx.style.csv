@@ -1,0 +1,17 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C27,용어,ERIOD/call-proc. dayj,call-proc → 서버 호출(규칙 19),fetchDayRange → /SSP0200/main/GET_SCP_DAY_PERIOD/call-proc. dayjs 근사 아님(자매 3화면이 근사로 우회한 것과 다르다),문장
+4.AS-IS↔TO-BE 매핑,A136,기호,근거를 남겼다 → 실 미이식,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),단 PlanType1(L-050)은 위 표대로 의도적으로 노출해 dead 미이식에서 제외했고 근거를 남겼다 → 실 미이식 37.,문장
+4.AS-IS↔TO-BE 매핑,D149,수식어,"해 버튼이 실제로 노출된다,",삭제,"셀 콤보 7종 전건 dataMap 주입이라 공용 export 가 NAME 을 쓴다(cellCboDataTp 비움). 이번 회차에 EXCEL 버튼 메타를 등록(05_register_excel_btn.sql 적용·재조회 확인)해 버튼이 실제로 노출된다, 등록 전에는 excel:false 로 숨겨져 이 축이 도달 불가였다(gap G4-M2)",문장
+4.AS-IS↔TO-BE 매핑,B161,기호,전부 다르다 → 파일 복사,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"features/shipping/src/pages/shipment-change-request 는 SSP0201(Packer 판) 으로 별개 화면이다. 컬럼셋(68/56 vs 65/58)·hotkeyConfig·MENU_ID·AS-IS 소스(GSCM.SSP.Plan.UIL/SSP0201_*.cs 5,838행) 전부 다르다 → 파일 복사 금지. 단 UI 수정 금지는 해제됐다(사용자 지시 2026-10-07): SSP0200 의 사용자 피드백 교정분을 항목별로 AS-IS 대조해 선별 이식한다. 이식/비이식 판정은 SSP0201 __asis-mapping__.md 의 「2026-10-07 UI 패리티 이식」 절이 정본",문장
+4.AS-IS↔TO-BE 매핑,C170,주어,이 화면이 쓰는 코드,문맥으로 아는 주어 삭제,이 화면이 쓰는 코드,문장
+4.AS-IS↔TO-BE 매핑,C173,용어,Value fallback. 번호 재,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,등가 미발견 → 영문 defaultValue fallback. 번호 재사용 금지,문장
+4.AS-IS↔TO-BE 매핑,C180,용어,Value fallback 으로 표시,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,번호는 상수에 두되 영문 defaultValue fallback 으로 표시된다. 등록은 별도 요청(설계 R-4),문장
+4.AS-IS↔TO-BE 매핑,A188,틀,잠금은 모드가 아니라,'A가 아니라 B' 틀 → B 만 쓰기,editMode/setEditMode state 0건(self-check grep 0 hit). 컬럼 단위 잠금은 모드가 아니라,문장
+4.AS-IS↔TO-BE 매핑,A192,접속,하지 않았다. 따라서 그리드 편집,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,DB 에 적용하지 않았다. 따라서 그리드 편집·useSaveWithValidation 필수검증 축은 미검증이다.,문장
+4.AS-IS↔TO-BE 매핑,C207,용어,"roc', payload): 31",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"apiClient.post('/SSP0200/main/SAVE/call-proc', payload): 31 camelCase 키(SCM_ADM_PROC_M.COL_NM 실측)의 ^ 결합 평면 문자열",문장
+4.AS-IS↔TO-BE 매핑,D212,기호,잘못 잡힌다 → conve,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),이관 SP 가 토큰을 8자리 VARCHAR 컬럼과 직접 비교(PKG 본문 2182~2183 / SCP_MST_BOD_N_V.FROM_YYYYMMDD='20220411'). AS-IS 문자열을 그대로 보내면 하이픈 때문에 범위 비교가 전건 참이 되어 BOD 가 조용히 잘못 잡힌다 → convert-sp 확정 필요(04 ⑤ #5),문장
+4.AS-IS↔TO-BE 매핑,D214,틀,조용한 제외가 아니라 04 ⑤,'A가 아니라 B' 틀 → B 만 쓰기,조용한 제외가 아니라 04 ⑤ #6 에 기재,문장
+4.AS-IS↔TO-BE 매핑,C219,용어,Value fallback(설계단계,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,TO-BE 미등록 → 영문 defaultValue fallback(설계단계 INSERT 금지),문장
+4.AS-IS↔TO-BE 매핑,C220,용어,"(미등록, fallback)",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"동일(미등록, fallback)",문장
+4.AS-IS↔TO-BE 매핑,C221,용어,"(미등록, fallback)",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"동일(미등록, fallback)",문장

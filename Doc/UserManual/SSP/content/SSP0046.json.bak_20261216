@@ -1,0 +1,130 @@
+{
+ "id": "SSP0046",
+ "uiName": "SSP Request(Auto&ESS)",
+ "menuPath": "SSP> Shipping Schedule> SSP Request(Auto&ESS)",
+ "captures": [
+  "captures/SSP0046.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0046/",
+  "Doc/asisfacts/screens/SSP0046/",
+  "Doc/gen/SSP0046/"
+ ],
+ "buttons": [
+  "Cell Biz:COLUMN_SETUP",
+  "Cell Biz:DELETE",
+  "Cell Biz:EXCEL",
+  "Cell Biz:INSERT",
+  "Cell Biz:MEASURE_SELECT",
+  "Cell Biz:SAVE",
+  "Cell Biz:SEARCH",
+  "Pack Biz:COLUMN_SETUP",
+  "Pack Biz:DELETE",
+  "Pack Biz:EXCEL",
+  "Pack Biz:INSERT",
+  "Pack Biz:MEASURE_SELECT",
+  "Pack Biz:SAVE",
+  "Pack Biz:SEARCH",
+  "bodPopup:SEARCH",
+  "spreadTitle:SEARCH",
+  "titleSet:SAVE",
+  "titleSet:SEARCH"
+ ],
+ "definition": "Division 별 출하 요청 수량을 Pack Biz, Cell Biz 탭에서 Model, From, To, Project 단위 날짜 칸에 입력하고 저장하는 화면",
+ "pages": [
+  {
+   "title": "SSP Request(Auto&ESS)",
+   "keyPoint": "날짜 칸은 Measure 가 Ship Req 인 행만 수정할 수 있음. From Site 별 Frozen 구간 날짜는 잠기고, From 이 비어 있는 신규 행은 오늘+10일 이전 날짜가 잠김.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.141,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.527,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.141,
+     "y": 0.268
+    },
+    {
+     "no": 4,
+     "x": 0.141,
+     "y": 0.31
+    },
+    {
+     "no": 5,
+     "x": 0.62,
+     "y": 0.31
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 콤보에 나옴. 바꾸면 그리드가 비워지고 아래 콤보 목록이 다시 구성됨",
+      "Div 없이 Search 하면 \"Division 을 선택하세요.\" 메시지가 뜸",
+      "Team, End Customer, Sales Site: 앞 조건에 맞는 값만 콤보에 나옴. 복수 선택 가능",
+      "Period: 필수. 오늘 ~ 오늘+55일로 고정되며 변경 불가",
+      "PJT: 돋보기 버튼으로 Project 찾기 팝업을 열어 고름. Div 40 에서는 입력 불가",
+      "Model/Nickname: 돋보기 버튼으로 Model 찾기 팝업을 열어 고름. 쉼표로 구분해 복수 입력 가능",
+      "From Site: 복수 선택 가능. Div 40 에서는 입력 불가",
+      "Bucket: Search 옆 펼침 버튼을 누르면 보임. Daily(기본값), Weekly, Monthly 중 고름. Insert 한 행이나 고친 값이 있으면 \"Insert 된 행이 있어 Bucket 을 변경할 수 없습니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): 선택한 탭 그리드 위쪽에 신규 행을 추가함. Div 는 조회 조건 값, Measure 는 Ship Req 로 채워짐",
+      "Delete(F9): 저장 전 신규 행만 지움. 저장된 행은 날짜 칸 값을 0 으로 바꿔 Save 하면 지워짐",
+      "Save(F7): 확인 창 없이 저장함. 성공하면 \"성공적으로 저장되었습니다.\" 메시지 뒤 다시 조회됨. 바뀐 값이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Measure 아이콘 버튼(Insert 왼쪽): 그리드에 보일 Measure 를 고르는 팝업을 엶. 저장하면 그리드가 비워지고 Search 로 다시 조회함",
+      "고친 값이 있는 채로 Search 하면 \"수정 중인 데이터가 있습니다. 이 화면을 닫으시겠습니까?\" 확인 창이 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Pack Biz, Cell Biz 탭",
+     "lines": [
+      "탭마다 따로 조회함. 탭을 바꾸면 저장하지 않은 수정 내용은 지워지고, 조회하지 않은 탭은 비어 있음"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "출하 요청 그리드",
+     "lines": [
+      "필수 입력: Div, Model, From ( Plant ), To ( Sales-Site ), Project Code, Incoterms, FCST Type, Trans Mode, Measure",
+      "신규 행에 빈 필수 칸이 있으면 \"{0} 값은 필수 입력 항목입니다.\" 메시지에 칸 이름과 행 번호가 붙어 뜸",
+      "Incoterms, FCST Type: 신규 행에서 콤보로 고름. 기존 행 FCST Type 은 Measure 가 Ship Req 인 행만 수정 가능",
+      "날짜 칸: 음수는 저장 안 됨. Weekly, Monthly 칸에 넣은 값은 아래 일자 칸으로 나뉘어 들어감",
+      "월, 주 머리글을 더블클릭하면 아래 주, 일 칸이 펼쳐지거나 접힘",
+      "Frozen 구간 날짜를 고쳐 Save 하면 \"수정할 수 없는 플랜입니다.\" 메시지와 From Site, 마지막 Frozen 일자가 뜨고 해당 칸으로 커서가 감"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "신규 행 찾기 팝업",
+     "lines": [
+      "Model: 더블클릭하면 Model 찾기 팝업이 열려 Model, Nick Name 이 채워짐",
+      "Project Code: 더블클릭하면 Project 찾기 팝업이 열려 Project Code, End Customer 가 채워짐",
+      "Trans Mode: 더블클릭하면 BOD Item 팝업이 열려 From, To, Incoterms, Trans Mode, BOD, End Customer, Team 이 채워짐",
+      "Model 이 비어 있는 행에서 Trans Mode 를 더블클릭하면 \"먼저 Model을(를) 선택하십시오.\" 메시지가 뜸",
+      "BOD Item 팝업으로 From 이 채워지면 그 From Site 의 Frozen 구간으로 잠금 날짜가 바뀜"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Shipping Schedule 메뉴 뒤쪽 SSP Request(Auto&ESS) 항목 화면임. 앞쪽 같은 이름 항목(DMF0045)과 같은 출하 요청 자료를 조회, 저장함",
+  "위쪽 조회 조건, Pack Biz, Cell Biz 탭, Measure 별 행과 월, 주, 일 날짜 칸으로 된 그리드로 구성됨. Project, Model, BOD Item 찾기 팝업과 Measure 선택 팝업이 있음",
+  "Div 와 조건 선택 → 탭 선택 → Search → Insert 로 행 추가 또는 Ship Req 행 수량 수정 → Save 순서로 작업함"
+ ]
+}

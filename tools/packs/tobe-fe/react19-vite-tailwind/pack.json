@@ -6,7 +6,8 @@
   "contract_file": "tools/packs/contract_v1.json",
   "written_at": "2026-12-05",
   "proposal": "20261204233545_SELF",
-  "entry": { "js": "contract.js", "selftest": "selftest.js" },
+  "entry": { "js": "contract.js" },
+  "selftest": "selftest.js",
   "provides": ["tobeFacts"],
   "contracts": {
     "genGate": {

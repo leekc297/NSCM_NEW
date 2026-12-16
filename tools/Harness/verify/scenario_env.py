@@ -21,7 +21,9 @@ if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
     import os as _o, sys as _s
     try:
         _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
-        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+        _ids = [a for a in _s.argv[1:] if not a.startswith('-')]  # 화면ID 인자(개선안 20261213150445_SELF). 전부 신규 화면이면 대상 아님
+        _p = _vc._lite_pick(); _sts = [_vc.stage_applies(_p, 2, i) for i in _ids] or [_vc.stage_applies(_p, 2)]
+        _st = next((x for x in _sts if x.get('applies', True)), _sts[0])
     except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
         _st = {'applies': True, 'reason': ''}
     if not _st['applies']:

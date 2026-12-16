@@ -1,0 +1,33 @@
+{
+  "id": "20261216_005454_R5_ALL",
+  "at": "2026-12-16T00:54:54+09:00",
+  "ms": 1797350094044,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|104332",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude R12 VM 자가진단 S8 개선안 효과: 자가 보완 뒤에도 남음: t_orch_usercheck.js 의 U62 시험이 같은 크기, 같은 수정 시각으로 다시 쓴 파일의 옛 값 · 시작 00:53",
+  "evidence": {
+    "owner": 104332,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "R12 VM 자가진단 S8 개선안 효과: 자가 보완 뒤에도 남음: t_orch_usercheck.js 의 U62 시험이 같은 크기, 같은 수정 시각으로 다시 쓴 파일의 옛 값",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-16T00:54:54+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

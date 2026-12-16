@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:06:13+09:00",
   "ms": 1797120373842,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "crosscheck_pb.py classify 가 단독 cr 파일의 차이를 cn 로 먼저 분류하는 규칙 제거",
   "title": "crosscheck_pb.py classify 가 단독 CR 파일의 차이를 C02 로 먼저 분류하는 규칙 제거",
   "evidence": "classify() 의 'if ctx.lone_cr and (kind == file or ...): return cause(C02)' 와 comment_mismatch() 의 'if self.lone_cr' 조건은 B 가 단독 CR 을 줄로 세던 때의 규칙. 두 구현의 줄 기준이 같아져, 단독 CR 파일에 새 차이가 생기면 다른 원인이 C02 로 덮이고 원인 미분류로 드러나지 않음",
@@ -18,12 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:56:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:56:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0556"
+    },
+    {
+      "at": "2026-12-16T05:56:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:00:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:00:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 05:57~05:59. py_compile 통과. 자기 시험 26/26 → 27/27(새 검사 'PASS 단독 CR 파일 결함 주입(B 이벤트 1행 삭제) 원인 = 미분류'). 실제 원천 3864파일: 차이 1227행 → 1227행, 차이 있는 파일 502 → 502, 원인 미분류 0 → 0, C02 0 → 0, 원인별 건수 줄 diff 없음. grep lone_cr|first_cr_line|'C02' 0건 · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-56-48_20261213090613SELF_claude_orch.log",
+      "sec": 216,
+      "costUsd": 0.897083,
+      "files": [
+        "tools/DbConn/dbconn.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/domain/scm/glossary.csv",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-grid/tanstack-table-v8/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205160152_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368201260,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797368208686,
+  "aiEndMs": 1797368424724,
+  "verifyJudge": {
+    "at": "2026-12-16T06:00:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0556",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368427607,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --selftest: 반영 전 'selftest 26/26 ALL PASS' → 반영 뒤 'selftest 27/27 ALL PASS'. --root C:/Projects/SAMWON_PartnerERP/asis_source --out %TEMP%/xpb_before, xpb_after: 반영 전 '차이 1227행, 차이 있는 파일 502 / 3864', '원인 미분류 0행', C02 0줄 → 반영 뒤 같은 값. 두 출력 diff 는 시간 줄과 출력 경로 줄만 다름"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"
+    ],
+    "verify_result": "2026-12-16 05:57~05:59. py_compile 통과. 자기 시험 26/26 → 27/27(새 검사 'PASS 단독 CR 파일 결함 주입(B 이벤트 1행 삭제) 원인 = 미분류'). 실제 원천 3864파일: 차이 1227행 → 1227행, 차이 있는 파일 502 → 502, 원인 미분류 0 → 0, C02 0 → 0, 원인별 건수 줄 diff 없음. grep lone_cr|first_cr_line|'C02' 0건",
+    "obsolete": null,
+    "note": "새 검사의 옛 코드 실패 여부는 돌려보지 않음. 표본은 11줄 단독 CR, 13줄 event open 이라 옛 classify 조건(ln >= first_cr_line, event_script in LINE_KINDS)이면 C02 로 덮였을 경우를 재현함(원문으로만 확인). 전체 시험 run_all.js 는 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261213090613_SELF",
+  "earlyClosed": "2026-12-16T06:00:27+09:00"
 }

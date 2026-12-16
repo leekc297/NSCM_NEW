@@ -1,8 +1,8 @@
 {
- "lastMs": 1797263898550,
- "lastAt": "2026-12-15T00:58:18+09:00",
- "log": ".vibe\\logs\\2026-12-15T00-57-28_claude_orch.log",
- "sec": 50,
+ "lastMs": 1797349980201,
+ "lastAt": "2026-12-16T00:53:00+09:00",
+ "log": ".vibe\\logs\\2026-12-16T00-51-28_claude_orch.log",
+ "sec": 92,
  "rules": [
   "R1",
   "R2",
@@ -595,9 +595,68 @@
   "R589",
   "R590",
   "R591",
-  "R592"
+  "R592",
+  "R593",
+  "R594",
+  "R595",
+  "R596"
  ],
- "found": [],
- "lastResult": "규칙 1개 점검: 남은 곳 0, 개선안 0, 이미 올라간 안 0",
+ "found": [
+  {
+   "rule": "R593",
+   "file": "tools/DbConn/_scratch/gen_ssp0200_err.py",
+   "line": 15,
+   "what": "일자가 고정값 20261211 이고 화면ID SSP0200 이 쿼리 본문에 문자열로 박혀 있어 머리 변수로 바꿀 수 없음. 108~112행도 ('20261211','SSP0200') 조합을 문자열 치환으로 만듦"
+  },
+  {
+   "rule": "R595",
+   "file": "tools/VibeManager/orch-selfcheck.js",
+   "line": 2165,
+   "what": "lastDaily 값이 그대로여도 1분마다 daily.json 을 다시 저장함"
+  },
+  {
+   "rule": "R595",
+   "file": "tools/VibeManager/extension.js",
+   "line": 765,
+   "what": "WATCH_GLOBS 감시 이벤트마다 지연 모음 없이 refreshDashboard 가 webview.html 전체를 다시 만듦(897행). 파일 여러 개가 연달아 바뀌면 같은 횟수만큼 다시 그림"
+  },
+  {
+   "rule": "R595",
+   "file": "tools/VibeManager/workbench.js",
+   "line": 4733,
+   "what": "4725행 postBatch, 4733행 postRoles 가 5초마다 내용 비교 없이 보내고, 받는 쪽 orchestra.js 1473~1474행(paintRoles, paintBatch)이 바뀐 것이 없어도 목록 전체를 다시 그림"
+  },
+  {
+   "rule": "R596",
+   "file": "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+   "line": 23,
+   "what": "생성기의 SPOOL 폴더가 클라우드 PC 에 없는 로컬 경로이고 &변수 결합 경로임. 배포본 Doc/SSP_USAGE/SSP_사용현황_결과저장_ORACLE_V4.sql 24행은 손으로 C:\\TRANFILE\\RECEIVE\\SSP_USAGE 로 바꿨는데 생성기를 다시 돌리면 옛 경로가 돌아옴"
+  },
+  {
+   "rule": "R596",
+   "file": "tools/Analysis/verify_query/verify_query.py",
+   "line": 954,
+   "what": "클라우드 점검 쿼리의 SPOOL 경로가 드라이브 없는 상대 경로라서 SQL Developer F5 의 작업 폴더에 따라 저장 위치가 달라짐"
+  },
+  {
+   "rule": "R596",
+   "file": "tools/Analysis/perf_check/perf_check.py",
+   "line": 150,
+   "what": "일괄 실행 파일의 SPOOL 이 드라이브 없는 상대 경로임"
+  },
+  {
+   "rule": "R596",
+   "file": "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+   "line": 124,
+   "what": "검증쿼리 일괄 실행의 결과와 진행 기록 SPOOL 이 상대 경로임. @{done} 도 같은 상대 경로를 읽어 작업 폴더가 바뀌면 건너뛰기 판단이 틀어짐"
+  },
+  {
+   "rule": "R596",
+   "file": "tools/Analysis/ssp_batch_vt/gen_run.py",
+   "line": 58,
+   "what": "클라우드에서 실행하는 배치 시험 파일 3곳의 SPOOL 이 상대 경로이고, 155행은 치환 변수로 만든 파일 이름이라 SPOOL 이 열리는지 확인한 기록이 없음"
+  }
+ ],
+ "lastResult": "규칙 4개 점검: 남은 곳 9, 개선안 9, 이미 올라간 안 0",
  "skipped": []
 }

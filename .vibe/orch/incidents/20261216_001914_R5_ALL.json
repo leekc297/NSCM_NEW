@@ -1,0 +1,33 @@
+{
+  "id": "20261216_001914_R5_ALL",
+  "at": "2026-12-16T00:19:14+09:00",
+  "ms": 1797347954606,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|48300",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 개선안 반영 20261215230914_INC 가 BATCH JOB 목록 항목보다 앞 차례로 골라진 근거 확인 · 시작 00:18",
+  "evidence": {
+    "owner": 48300,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "개선안 반영 20261215230914_INC 가 BATCH JOB 목록 항목보다 앞 차례로 골라진 근거 확인",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-16T00:19:14+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

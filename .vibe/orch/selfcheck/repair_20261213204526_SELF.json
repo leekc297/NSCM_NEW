@@ -1,0 +1,99 @@
+{
+ "proposal": {
+  "id": "20261213204526_SELF",
+  "title": "부분표 vm_items.csv 의 class 12건을 합본 asset_class.csv 와 맞춤",
+  "evidence": "부분표 5 건수가 vm_items.csv 는 BASE 63, BASE-TPL 34 이고 합본은 BASE 75, BASE-TPL 22 임. 2026-12-02 판과 비교하면 합본의 부분표 5 에서 BASE-TPL → BASE 12건",
+  "targets": [
+   "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+   "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "before_after": "vm_items.csv BASE 63, BASE-TPL 34 → BASE 75, BASE-TPL 22. 요약 문서 검증 절의 차이 설명 줄 삭제",
+  "verify": "vm_items.csv 와 asset_class.csv part 5 의 class별 행 수 대조. 지금 BASE 63/75, BASE-TPL 34/22, 기대값 75/75, 22/22",
+  "sig": "부분표 vm_items.csv 의 class n건을 합본 asset_class.csv 와 맞춤",
+  "check": "FU",
+  "selfKey": "FU|20261203192545_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python csv 대조(2026-12-16 08:02:32): vm_items.csv 와 asset_class.csv part 5 의 class별 행 수 BASE 66/66, BASE-TPL 22/22, PACK 18/18, PROJECT 29/29, 행 135/135, 행 단위 전 칸 차이 0건. 반영 전 BASE 59/66, BASE-TPL 29/22, 다른 행 7건(class 칸만)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "BASE 66/66, BASE-TPL 22/22",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 BASE 59/66, BASE-TPL 29/22 → 반영 뒤 BASE 66/66, BASE-TPL 22/22. 적힌 기대값 75/75 는 합본이 12-16 08:01 에 다시 쓰여 part 5 가 135행(BASE 66)이라 나올 수 없음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+   "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "verify_result": "2026-12-16 08:02:32 python -I csv 대조. 반영 전 → 반영 뒤: BASE 59/66 → 66/66, BASE-TPL 29/22 → 22/22, PACK 18/18, PROJECT 29/29, 다른 행 7건 → 0건. diff 결과 vm_items.csv 바뀐 줄 7(Q046, Q050, Q086, Q087, Q088, Q089, Q091). 'grep -c \"종전 값(BASE 63\" asset_class_summary.md' 결과 0",
+  "obsolete": null,
+  "followups": [
+   {
+    "title": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
+    "evidence": "asset_class_summary.md:15 부분표 5 = 143행, BASE 75, BASE-TPL 22, PROJECT 28, :20 합계 1,482. 2026-12-16 08:02 측정 합본 part 5 = 135행, BASE 66, BASE-TPL 22, PACK 18, PROJECT 29, asset_class.csv 1,475줄(머리 포함)",
+    "targets": [
+     "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "표 5행 143/75/22/18/28 → 135/66/22/18/29, 합계, 검증 절 행 수 식을 합본 08:01 판 기준으로 갱신",
+    "verify": "python csv 로 part별 class 집계 뒤 표 값과 대조. 지금 part 5 표 143행, 합본 135행. 기대 표 = 합본 값",
+    "rollback": "이전 판 복원",
+    "impact": "fix"
+   },
+   {
+    "title": "개선안 20261213204526_SELF 기대값 바로잡음 기록(75/75 → 66/66)",
+    "evidence": "개선안 기대값 BASE 75/75, BASE-TPL 22/22. 반영 시점 합본 part 5 BASE 66, 135행(asset_class.csv 2026-12-16 08:01:51 수정). 다른 행 7건으로 근거의 12건과 다름",
+    "targets": [
+     "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기록만 함. 파일 변경 없음",
+    "verify": "합본 part 5 BASE 수 재확인. 지금 66",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ],
+  "note": "합본 asset_class.csv 는 다른 안 20261213182939_SELF 가 고치는 파일이라 읽기만 함. 요약 문서는 고치기 직전에 다시 확인했고, 12-13 21:36 판 뒤로 바뀌지 않아 차이 설명 줄 1줄만 지움. 반영 전 7건은 개선안 근거의 12건과 다름(합본이 12-16 08:01 에 다시 쓰임). 소요 약 2분이며 쉼표가 든 kind 칸 처리로 스크립트를 1번 고침."
+ },
+ "gate": null,
+ "history": [
+  "08:01:18 VMO 자동(게이트 통과 조건): 승인",
+  "08:01:25 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0801",
+  "08:01:43 VMO: 반영 시작",
+  "08:02:57 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "08:02:57 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 08:02:32 python -I csv 대조. 반영 전 → 반영 뒤: BASE 59/66 → 66/66, BASE-TPL 29/22 → 22/22, PACK 18/18, PROJECT 29/29, 다른 행 7건 → 0건. diff 결과 vm_items.csv 바뀐 줄 7(Q046, Q050, Q086, Q087, Q088, Q089, Q091). 'grep -c \"종전 값(BASE 63\" asset_class_summary.md' 결과 0 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213204526_SELF",
+ "heldFollowups": [
+  {
+   "title": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
+   "evidence": "asset_class_summary.md:15 부분표 5 = 143행, BASE 75, BASE-TPL 22, PROJECT 28, :20 합계 1,482. 2026-12-16 08:02 측정 합본 part 5 = 135행, BASE 66, BASE-TPL 22, PACK 18, PROJECT 29, asset_class.csv 1,475줄(머리 포함)",
+   "targets": [
+    "Doc/vm_multi_project/p0/asset_class_summary.md"
+   ]
+  },
+  {
+   "title": "개선안 20261213204526_SELF 기대값 바로잡음 기록(75/75 → 66/66)",
+   "evidence": "개선안 기대값 BASE 75/75, BASE-TPL 22/22. 반영 시점 합본 part 5 BASE 66, 135행(asset_class.csv 2026-12-16 08:01:51 수정). 다른 행 7건으로 근거의 12건과 다름",
+   "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

@@ -42,7 +42,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); try { require('./fs-retry').renameSyncRetry(f + '.t', f); } catch { fs.copyFileSync(f + '.t', f); try { fs.unlinkSync(f + '.t'); } catch { } } return true; } catch (e) { errlog.note('orch-worklist', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const mod = n => { if (opts.mods && n in opts.mods) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-worklist', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 const tms = s => { const v = Date.parse(String(s || '')); return Number.isFinite(v) ? v : 0; };
 const lastAt = arr => (arr || []).reduce((m, h) => Math.max(m, tms(h && h.at)), 0);
 
@@ -50,11 +50,23 @@ function ownerOfIncident(inc, c) { if (c.agentAllIncidents !== false && !CODE_RU
 /** need-user 사건의 담당(계약). 반환 { owner: 'user'|'vmo', why, next, wait } */
 //   원인 글 = agent.cause(결과 JSON 이 없을 때만 마지막 기록). 기록 글의 '허용 범위 밖 파일 변경: tools/VibeManager/CHANGELOG.md' 같은 부기를 원인으로 읽지 않음
 //   getProp(id) = 개선안 조회(선택). 개선안이 끝난 상태(반영, 반려 등)면 기다리는 사유 없이 VMO 가 확인 뒤 닫기를 이어 감
-function needUserContract(inc, getProp) {
+//   개선안 20261215011508_SELF: effOf(p) = 효력 시각(orch-improve effectiveMsOf). planned = '단계 진행' 대기. applied + needsReload + 효력 전 = '창 다시 로드 대기'.
+//     applied + 효력 시작 = sinceMs(효력 시각, effOf 없으면 appliedMs)를 돌려주고 build 가 시한을 max(마지막 기록, sinceMs) + worklistDueMin 으로 셈.
+//     종전: 개선안을 기다린 시간이 시한에 남아 반영 직후 진단에 다시 넘김(2026-12-15 01:12 사건 7건, 12-14 23:45 2건). appliedMs 없음, rejected = 종전
+function needUserContract(inc, getProp, effOf) {
   const ag = (inc && inc.agent) || {}; const acts = (inc && inc.actions) || [];
   const userAct = String(ag.next_for_user || '').trim(); const cause = inc && inc.agent ? String(ag.cause || '') : String((acts[acts.length - 1] || {}).what || '');
   if (inc && inc.proposal) {
-    let ps = ''; try { const p = getProp ? getProp(inc.proposal) : null; ps = p ? String(p.status || '') : ''; } catch { ps = ''; }
+    let ps = ''; let p = null; try { p = getProp ? getProp(inc.proposal) : null; ps = p ? String(p.status || '') : ''; } catch { ps = ''; }
+    const id = inc.proposal;
+    if (ps === 'planned') return { owner: 'vmo', why: `개선안 ${id} planned`, next: `개선안 ${id} 남은 단계`, wait: `개선안 ${id} 단계 진행` };
+    if (ps === 'applied') {
+      let eff = null; let hasEff = false; try { if (typeof effOf === 'function') { hasEff = true; eff = effOf(p); } } catch (e) { errlog.note('orch-worklist', `effectiveMsOf ${id}`, e); hasEff = false; }
+      const am = Number(p.appliedMs) || 0;
+      if (p.needsReload && hasEff && eff == null && am) return { owner: 'vmo', why: `개선안 ${id} applied`, next: '창 다시 로드 뒤 개선안 결과 확인', wait: `개선안 ${id} 창 다시 로드 대기` };
+      const since = hasEff ? Number(eff) || 0 : am;
+      if (since > 0) return { owner: 'vmo', why: `개선안 ${id} applied`, next: '개선안 결과 확인 뒤 사건 닫기', wait: '', sinceMs: since };
+    }
     if (ps && !/^(pending|approved|applying|apply-failed)$/.test(ps)) return { owner: 'vmo', why: `개선안 ${inc.proposal} ${ps}`, next: '개선안 결과 확인 뒤 사건 닫기', wait: '' };
     return { owner: 'vmo', why: `개선안 ${inc.proposal} 로 이어 감`, next: `개선안 ${inc.proposal} 반영`, wait: `개선안 ${inc.proposal} 진행` };
   }
@@ -72,6 +84,15 @@ function refWait(inc, imp) { return propWait(String((inc && inc.handler && inc.h
  *   종전: handler 가 다른 안으로 바뀐 사건(20261212_212917_R12_ALL, 자기 안 20261212144520_INC)을 에이전트에 다시 넘김 */
 function ownWait(inc, imp) { const own = String((inc && inc.proposal) || '').trim(); return own ? propWait(own, imp) : refWait(inc, imp); }
 /** 개선안 1건을 마지막 안까지 따라가 열려 있으면 '개선안 <id> 진행', 아니면 '' */
+/** 에이전트, 코드 조치 담당 사건의 자기 안(inc.proposal) 효력 시각(개선안 20261215231345_SELF). applied 가 아니거나 효력 시각이 없으면 0
+ *   효력 시각 = orch-improve effectiveMsOf(없으면 appliedMs). build 가 시한을 max(마지막 기록, 효력 시각) + worklistDueMin 으로 셈
+ *   종전: agent/code 분기는 sinceMs 를 쓰지 않아 반영 직후에도 마지막 기록 + 60분으로 다시 넘김 */
+function ownSinceMs(inc, imp) {
+  const own = String((inc && inc.proposal) || '').trim(); if (!own || !imp || typeof imp.get !== 'function') return 0;
+  let p = null; try { p = imp.get(own); } catch (e) { errlog.note('orch-worklist', `ownSinceMs ${own}`, e); return 0; }
+  if (!p || p.status !== 'applied') return 0;
+  try { return Number(typeof imp.effectiveMsOf === 'function' ? imp.effectiveMsOf(p) : p.appliedMs) || 0; } catch (e) { errlog.note('orch-worklist', `effectiveMsOf ${own}`, e); return 0; }
+}
 function propWait(ref, imp) {
   if (!ref || !imp || typeof imp.get !== 'function') return '';
   let q = null; try { const byId = id => imp.get(id) || null; q = require('./orch-propstate').lastOf(byId(ref), byId); } catch (e) { errlog.note('orch-worklist', `propWait ${ref}`, e); return ''; }
@@ -100,12 +121,12 @@ function build(x) {
   for (const inc of incs) {
     if (!inc || inc.notice || !/^(open|acting|need-user)$/.test(inc.status || '')) continue;
     let owner = ownerOfIncident(inc, c); const acts = inc.actions || []; const last = Math.max(inc.ms || 0, lastAt(acts));
-    let wait = ''; let next = ''; let contract = '';
+    let wait = ''; let next = ''; let contract = ''; let sinceMs = 0;
     // 개선안 20261128162907_SELF: 자동 반영 대상 개선안이 붙어 조치 중(handler autoapply)인 사건도 같은 계약으로 '개선안 진행' 대기(시한 넘겨 에이전트에 다시 넘기지 않음)
-    if ((inc.status === 'need-user' || (inc.proposal && inc.handler && inc.handler.by === 'autoapply')) && c.needUserContract !== false) { const k = needUserContract(inc, id => (imp && imp.get ? imp.get(id) : null)); owner = k.owner; wait = k.wait; next = k.next; contract = k.why; }
+    if ((inc.status === 'need-user' || (inc.proposal && inc.handler && inc.handler.by === 'autoapply')) && c.needUserContract !== false) { const k = needUserContract(inc, id => (imp && imp.get ? imp.get(id) : null), imp && typeof imp.effectiveMsOf === 'function' ? q => imp.effectiveMsOf(q) : null); owner = k.owner; wait = k.wait; next = k.next; contract = k.why; sinceMs = Number(k.sinceMs) || 0; }
     else if (inc.status === 'need-user') wait = '사용자 확인';
     else if (owner === 'agent' || owner === 'code') {
-      const pw = ownWait(inc, imp);
+      const pw = ownWait(inc, imp); sinceMs = ownSinceMs(inc, imp);
       if (ag.current === inc.id) wait = '조치 중';
       else if (pw) wait = pw;
       else if (ag.unavailable) wait = '에이전트 준비 전';
@@ -125,7 +146,7 @@ function build(x) {
     if (inc.status === 'need-user' && inc.cancelHold && !wait) wait = `사용자 중지(${dfmt.fmtDT(tms(inc.cancelHold))})`;
     // 자가진단 사건이 아직 진단에 넘어간 적이 없으면 바로 시한(종전 새 사건 반응과 같은 시점). 나머지는 마지막 조치 기록 + 시한
     const handed = acts.some(a => String(a.what || '').startsWith(TAG));
-    const due = owner === 'selfdiag' && !handed ? (inc.ms || 0) : last + dueMs;
+    const due = owner === 'selfdiag' && !handed ? (inc.ms || 0) : Math.max(last, sinceMs) + dueMs; // sinceMs = 붙은 개선안 효력 시각(개선안 20261215011508_SELF)
     const it = { id: inc.id, kind: 'incident', rule: inc.rule, title: String(inc.title || '').slice(0, 120), status: inc.status, owner, lastMs: last, dueMs: due, wait, overdue: now >= due };
     if (next) { it.next = next; it.contract = contract; }
     items.push(it);

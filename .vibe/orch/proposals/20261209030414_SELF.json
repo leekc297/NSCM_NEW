@@ -3,7 +3,7 @@
   "at": "2026-12-09T03:04:14+09:00",
   "ms": 1796753054590,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "생성 흐름 탐지기 genflow_scan.py 작성 genwait gengate covered 전환",
   "title": "생성 흐름 탐지기 genflow_scan.py 작성(GENWAIT, GENGATE covered 전환)",
   "evidence": "vmo_work_areas.csv GENWAIT, GENGATE 행 scan_cmd 빈칸, status uncovered. orch-sessionwork.js 50줄 areaOn 이 scan_cmd 없으면 false",
@@ -19,10 +19,124 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:34:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:38:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9803, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0734"
+    },
+    {
+      "at": "2026-12-16T07:38:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 07:41:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T07:41:50+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 07:41 genflow_scan.py --selftest ALL PASS(13/13). 켜지는 행 conversion 30/10 → 30/10, generative 6 → 8 켜짐. 시험 프로젝트 g5flow_20261213 탐지 0 → GENWAIT 1(원본 대조 일치), 나머지 2개 프로젝트와 NSCM 0건. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, VMO 게이트가 실행 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T07-38-21_20261209030414SELF_claude_orch.log",
+      "sec": 207,
+      "costUsd": 1.4009378,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_gatekey.js",
+        "tools/Harness/verify/genflow_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:46:10+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216074610_SELF 로 다시 올림(자동 반영). 원인 검증 2번 기대값 'NSCM conversion 켜지는 행 29 유지'가 안을 쓴 뒤(12-09 15:58 SELFTEST 행 추가) 실제와 달라졌다. 지금 conversion 종류 행 30, 켜진 행 10이다. 반영 세션이 결과 expect 를 '종류 행 30, 켜진 행 10 유지'로 고쳤지만 편집 전 기대값 확인으로 인정받지 않았다. tools/VibeManager/orch-verify.js:151-155 가 이 pass 를 fail('기대값 바로잡음 인정 안 됨')로 바꿨다(12-16 07:41:50 이력). selftest 13/13 통과, 시험 프로젝트 탐지 GENWAIT 1 원본 대조 일치. 편집 내용 결함 없음. 대상 2개는 되돌려졌다(genflow_scan.py 없음, csv 32~33줄 uncovered)."
+    },
+    {
+      "at": "2026-12-16 07:46:10",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216074610_SELF 에 포함됨(등록 안 함): 생성 흐름 탐지기 개선안 verify 기대값 29 를 30 으로 바로잡음"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261208230532_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209030416_SELF(다시 세운 20261212191547_SELF)"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797374045621,
+  "autoFp": "7741323793",
+  "applyStartMs": 1797374301123,
+  "aiEndMs": 1797374507756,
+  "verifyJudge": {
+    "at": "2026-12-16T07:41:50+09:00",
+    "verified": false,
+    "text": "실행 통과 2건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/genflow_scan.py --selftest → PASS 13줄, 'ALL PASS'(2026-12-16 07:41:27, py_compile 통과)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "conversion 종류 행 30 유지, 그중 켜지는 행 10 유지",
+        "note": "기대값 바로잡음 인정 안 됨. python csv 집계: 반영 전 conversion rows 30 on 10 → 반영 뒤 conversion rows 30 on 10. generative on 6 → 8. GENWAIT, GENGATE 는 kinds=generative 라 conversion 에서 빠짐(orch-sessionwork.js:49 kindOk)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 탐지기 없음(0). 반영 뒤 --root %TEMP%/g5flow_20261213 → 'GENWAIT 1 · GENGATE 0', GENWAIT|5 확정 5 화면 설계 대기 235369초(원본 approvals 지점 1~4만, 대조 일치). mes_s_o5cQRf, vmo_flow_by_LaEsUK = paused 0건. NSCM 루트 = 상태 없음 0건, 오류 0. --if-changed 다시 실행 = '바뀐 것 없음'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/genflow_scan.py",
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "07:41 genflow_scan.py --selftest ALL PASS(13/13). 켜지는 행 conversion 30/10 → 30/10, generative 6 → 8 켜짐. 시험 프로젝트 g5flow_20261213 탐지 0 → GENWAIT 1(원본 대조 일치), 나머지 2개 프로젝트와 NSCM 0건. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행, VMO 게이트가 실행",
+    "obsolete": null,
+    "note": "GENWAIT, GENGATE 두 행이 같은 scan_cmd 를 쓰므로 --out 파일 이름 work_<영역>.json 으로 영역을 골라 같은 묶음이 두 영역에 겹치지 않게 함(--area 로도 고를 수 있음). 탐지기는 읽기만 하고 확정(--approve)이나 approvals.jsonl 쓰기는 하지 않음. 시험 프로젝트 출력은 %TEMP%/genflow_v3_*.json, work_GENGATE.json 에만 씀",
+    "followups": [
+      {
+        "title": "생성 흐름 탐지기 개선안 verify 기대값 29 를 30 으로 바로잡음",
+        "evidence": "vmo_work_areas.csv 12줄 SELFTEST 행 since 2026-12-09 15:58 가 개선안 작성(03:04) 뒤 추가되어 conversion 종류 행 29 → 30. 켜진 행 기준은 10",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기대값 '29 유지' → '종류 행 30, 켜진 행 10 유지'. 파일 변경 없음",
+        "verify": "python csv 집계 conversion rows 30 on 10(07:41 측정)",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T07:46:09+09:00",
+    "decision": "revise",
+    "cause": "검증 2번 기대값 'NSCM conversion 켜지는 행 29 유지'가 안을 쓴 뒤(12-09 15:58 SELFTEST 행 추가) 실제와 달라졌다. 지금 conversion 종류 행 30, 켜진 행 10이다. 반영 세션이 결과 expect 를 '종류 행 30, 켜진 행 10 유지'로 고쳤지만 편집 전 기대값 확인으로 인정받지 않았다. tools/VibeManager/orch-verify.js:151-155 가 이 pass 를 fail('기대값 바로잡음 인정 안 됨')로 바꿨다(12-16 07:41:50 이력). selftest 13/13 통과, 시험 프로젝트 탐지 GENWAIT 1 원본 대조 일치. 편집 내용 결함 없음. 대상 2개는 되돌려졌다(genflow_scan.py 없음, csv 32~33줄 uncovered).",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T07-45-23_claude_orch.log",
+    "costUsd": 0.5233882,
+    "sec": 46
+  },
+  "supersededBy": "20261216074610_SELF"
 }

@@ -27,7 +27,7 @@ const SERVER_CMD = /gradlew(\.bat)?\b.*\bbootRun\b|\bvite(\.cmd)?\b|\bfe_start\.
 let getPaths = null; let timer = null; let busy = false; let last = null; let raiseFn = null; let manualHold = null; let last0 = null; // last0 = 지난 측정에서 알린 pid(같은 묶음 다시 알리지 않음)
 const P = () => getPaths();
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
-function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 function freeMin() { const e = readJson(path.join(P().root, 'tools', 'E2E', 'e2e.config.json'), {}); const v = Number(e && e.verifyLoadMemFreeMinMB); return v > 0 ? v : 3072; }
 const two = n => String(n).padStart(2, '0');
 const nowLocal = ms => { const d = new Date(ms == null ? Date.now() : ms); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };

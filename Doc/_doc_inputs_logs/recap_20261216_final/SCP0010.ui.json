@@ -1,0 +1,211 @@
+{
+ "title": "Shipment Plan SEMI",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Operation group",
+   "required": true,
+   "kind": "콤보",
+   "value": "Cell",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "To Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Electrode",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": true,
+   "x": 650,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Daily",
+   "disabled": false,
+   "x": 1013,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Date/Type/Seq.",
+   "required": true,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": false,
+   "kind": "기간",
+   "value": "2026.11.16 ~ 2027.11.14",
+   "disabled": false,
+   "x": 287,
+   "y": 235,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 239
+  },
+  {
+   "text": "신규",
+   "disabled": true,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Fix",
+   "disabled": true,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Unfix",
+   "disabled": true,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 292
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총170건",
+   "headers": [
+    "Division",
+    "Operation Group",
+    "Model",
+    "Nick Name",
+    "From Site",
+    "To Site",
+    "Trans Mode",
+    "L/T(Day)",
+    "Measure",
+    "2026-11",
+    "W47",
+    "W48",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26"
+   ],
+   "visibleRows": 34,
+   "x": 270,
+   "y": 324,
+   "w": 1620,
+   "h": 720
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0010",
+ "menu": "Shipment Plan SEMI",
+ "url": "/view/SCP0010",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:42:36.630Z"
+}

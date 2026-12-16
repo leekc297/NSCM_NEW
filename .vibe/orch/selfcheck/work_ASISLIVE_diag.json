@@ -13,8 +13,8 @@
    "at": "2026-11-28 03:38:08"
   },
   "S16|A|ASISLIVE|A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)": {
-   "rows": 8,
-   "at": "2026-12-11 20:40:54"
+   "rows": 10,
+   "at": "2026-12-16 04:38:10"
   },
   "S16|A|ASISLIVE|A2|화면 열기 실패: InvalidOperationException: ProgramID not in this u": {
    "rows": 205,
@@ -41,10 +41,10 @@
    "at": "2026-11-28 09:57:39"
   }
  },
- "lastMs": 1796989254914,
- "lastAt": "2026-12-11 20:40:54",
- "lastResult": "개선안 1건",
- "summary": "항목 1개 = 원인 1개. A1 SCP0095, SCP0100 화면 열기 실패 = 실행기 결함임. 화면 열 때 AS-IS 프로시저가 UI 스레드에서 5분 상한 안에 끝나는데(SCP0095 run_20261211_190840 UP_FX_GetCommonDataList_SCP_ALL 285,884ms, SCP0100 run_20261211_182233 SCP0100_GET_SITE 207,384ms + 77,573ms) 실행기가 115초 만에 포기함(asis_live_run.py:398 열기 대기 180 → 호스트 55초, AsisLiveHost.cs:140, :210 UI 확인 60초 1번 넘으면 예외). 실행 종료 시각 19:13:55, 18:27:55 직전에 화면이 열린 기록이 calls.json 에 있음. AS-IS 환경: SCP0095 run_20261211_181503, run_20261211_185102 는 같은 프로시저가 300,022ms, 300,020ms 에 0행으로 끝남(AS-IS 서버 300초 시간 초과). 계정 jaeuk.shin, 메뉴 255개로 계정, 권한 문제 없음. AlertForm 'New SCM DM System Go-Live'",
+ "lastMs": 1797363490768,
+ "lastAt": "2026-12-16 04:38:10",
+ "lastResult": "개선안 0건",
+ "summary": "항목 1개 = 원인 1개. A1 UI thread busy: SCP0095(아직 실패, run_20261213_074000·073318·20261211_190840)는 AS-IS 환경이 원인. 화면 열기 때 AS-IS 프로시저 UP_FX_GetCommonDataList_SCP_ALL(@Code='GLOBAL_PSI_ELEC_DATE1')이 12-11에 285,884ms, 12-13에 300,005.9ms가 걸려 AS-IS 300초 제한을 넘김(Doc/asislive/SCP0095/run_20261213_074000/calls.json:223-234, 07:45:29). 계정 jaeuk.shin, 메뉴 255개로 정상. AlertForm 'New SCM DM System Go-Live'는 공지 창으로 막은 창이 아님. SCP0100은 run_20261213_062759(열기 288초 ok, 기다린 시간 240.4초)로 해소. 차이는 20261211204055_SELF 열기 대기 325초 연장. 미확인: 12-13 SCP0095 열기 대기가 기대 325초 대신 210초에서 끝난 이유(asis_live_run.py:34, :107). 더 볼 파일은 그 실행 cmd",
  "left": {},
  "remaining": []
 }

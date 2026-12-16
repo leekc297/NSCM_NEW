@@ -9,7 +9,7 @@
   python -u tools/packs/spec/doc-spec/gen/spec_build.py --project <프로젝트 폴더>      (원천 = vibe/project.json paths.spec, 없으면 project.json)
   python -u tools/packs/spec/doc-spec/gen/spec_build.py --selftest
 
-출력(<프로젝트>/Doc/spec/)
+출력(--out, 없으면 project.json paths.specLedger, 없으면 <프로젝트>/<doc>/spec/)
   screens.csv ~ rules.csv 7종  행마다 row_status, source_id, raw. 생성기가 만든 행은 초안 또는 미해결
   sources.csv                  원장 행 1개당 원천 위치 1행(file, page, section, doc_kind, sha256)
                                → sources.csv 행 수 = 7종 중 source_id 있는 행 수 합
@@ -19,7 +19,9 @@
   - 생성기는 '확정'을 만들지 않음. 확정은 사람이 CSV 에서 row_status 를 바꿔 정함
   - 다시 만들 때 앞 판의 확정 행과 키·값(공통 열 제외)이 같으면 확정 유지. 값이 바뀌면 초안으로 되돌리고 _summary.json 에 적음
   - 앞 판에서 source_id 가 빈 행(사람 또는 AI 초안이 직접 넣은 행)은 그대로 둠
-  - 같은 파일 안 키 중복 = 뒤 행 미해결(사유 '키 중복')
+  - 키 중복 = 뒤 행 미해결(사유 '키 중복'). 다른 파일에서 온 행이 앞 행과 공통 열 밖 값까지 같으면 원장 행을
+    더하지 않고 _summary.json same_value_dup_sources 에 원천 위치와 남긴 행 source_id 를 적음
+    (2026-12-16 VMO 20261213111203_SELF. 같은 화면을 담은 xlsx 와 md 를 함께 읽을 때)
 원장 열로 표현 못 한 문장(대상 파일 없음)은 7종 어디에도 넣을 수 없어 _summary.json unmapped 에 원문과 위치를 남김.
 """
 import csv
@@ -69,6 +71,25 @@ def spec_dir_of(project):
             if spec_dir:
                 return spec_dir
     raise SystemExit('원천 인자 없음, project.json paths.spec 없음: ' + ', '.join(tried))
+
+
+def ledger_dir_of(project):
+    """요구 원장 폴더 = paths.specLedger, 없으면 <doc>/spec. 맥락 해석기 expectDir(vibe_ctx.spec_ledger_dir_of)와 같은 식.
+       layout 이 없거나 legacy-in-repo 면 paths.doc 를 쓰지 않고 Doc. project.json 이 없으면 종전 <project>/Doc/spec.
+       2026-12-16 개선안 20261213105925_SELF"""
+    pj = {}
+    for f in (os.path.join(project, 'vibe', 'project.json'), os.path.join(project, 'project.json')):
+        if os.path.isfile(f):
+            try:
+                with open(f, encoding='utf-8-sig') as fh:
+                    pj = json.load(fh)
+            except (OSError, ValueError):
+                pj = {}
+            break
+    ps = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+    legacy = (pj.get('layout') or 'legacy-in-repo') == 'legacy-in-repo'
+    rel = ps.get('specLedger') or os.path.join('Doc' if legacy else (ps.get('doc') or 'Doc'), 'spec')
+    return os.path.normpath(rel if os.path.isabs(rel) else os.path.join(project, rel))
 
 
 def collect_sources(args, project):
@@ -132,7 +153,7 @@ def body_of(row, columns):
 
 def build(project, src_args, out_dir=None):
     sp = load_specpack()
-    out_dir = out_dir or os.path.join(project, 'Doc', 'spec')
+    out_dir = out_dir or ledger_dir_of(project)  # --out 없으면 paths.specLedger, 없으면 <doc>/spec(개선안 20261213105925_SELF)
     files, skipped = collect_sources(src_args, project)
     if not files:
         raise SystemExit('원천 파일 0개(xlsx, md). 건너뜀 %d개' % len(skipped))
@@ -145,8 +166,9 @@ def build(project, src_args, out_dir=None):
     prev = {f: read_csv(os.path.join(out_dir, f)) for f in LEDGER_FILES}
 
     ledger = {f: [] for f in LEDGER_FILES}
-    sources, unmapped, unresolved = [], [], []
-    seen = {f: set() for f in LEDGER_FILES}
+    sources, unmapped, unresolved, same_dups = [], [], [], []
+    # 키 → 앞 행들(원천 파일, source_id, 공통 열 밖 값). 키 중복 때 다른 파일의 같은 값이면 행을 더하지 않음
+    seen = {f: {} for f in LEDGER_FILES}
     n = 0
     for x in inter:
         t = x['target']
@@ -155,19 +177,29 @@ def build(project, src_args, out_dir=None):
                              'raw': x['raw'], 'reason': x['reason'],
                              'screen_id': (x['values'] or {}).get('screen_id', '')})
             continue
-        n += 1
-        sid = 'S%05d' % n
         cols = sp[t]['columns']
         row = {c: x['values'].get(c, '') for c in cols if c not in COMMON}
         row['row_status'] = x['row_status']
-        row['source_id'] = sid
         row['raw'] = x['raw']
         reason = x['reason']
         k = key_of(row, sp[t]['key'])
-        if k in seen[t]:
+        body = body_of(row, cols)
+        prev_rows = seen[t].get(k, [])
+        same = next((p for p in prev_rows if p['body'] == body and p['file'] != x['file']), None)
+        if same:
+            same_dups.append({'ledger': t, 'key': dict(zip(sp[t]['key'], k)),
+                              'kept_source_id': same['sid'], 'kept_file': same['file'],
+                              'file': x['file'], 'page': x['page'],
+                              'section': x['section'] or ('행 %s' % x['row'] if x['row'] else ''),
+                              'raw': x['raw']})
+            continue
+        n += 1
+        sid = 'S%05d' % n
+        row['source_id'] = sid
+        if prev_rows:
             row['row_status'] = '미해결'
             reason = (reason + '; ' if reason else '') + '키 중복(%s)' % ','.join(k)
-        seen[t].add(k)
+        seen[t].setdefault(k, []).append({'body': body, 'file': x['file'], 'sid': sid})
         ledger[t].append(row)
         sources.append({'source_id': sid, 'file': x['file'], 'page': x['page'],
                         'section': x['section'] or ('행 %s' % x['row'] if x['row'] else ''),
@@ -236,6 +268,8 @@ def build(project, src_args, out_dir=None):
         'unresolved': unresolved,
         'unmapped_count': len(unmapped),
         'unmapped': unmapped,
+        'same_value_dup_count': len(same_dups),
+        'same_value_dup_sources': same_dups,
         'confirmed_kept': kept,
         'confirmed_reset': reset,
         'confirmed_dropped': dropped,
@@ -252,8 +286,8 @@ def print_summary(out_dir, s):
         c = s['counts'][t]
         print('  %-18s %d행 (%s)' % (t, sum(c.values()), ', '.join('%s %d' % kv for kv in sorted(c.items())) or '-'))
     print('  sources.csv        %d행' % s['sources_rows'])
-    print('  미해결 %d건, 열로 표현 못 한 문장 %d건, 원천 없는 행 유지 %d건' % (
-        s['unresolved_count'], s['unmapped_count'], s['manual_rows_kept']))
+    print('  미해결 %d건, 열로 표현 못 한 문장 %d건, 원천 없는 행 유지 %d건, 다른 파일 같은 값 중복 %d건' % (
+        s['unresolved_count'], s['unmapped_count'], s['manual_rows_kept'], s.get('same_value_dup_count', 0)))
     print('  확정 유지 %d, 초안으로 되돌림 %d, 원천에서 사라짐 %d' % (
         len(s['confirmed_kept']), len(s['confirmed_reset']), len(s['confirmed_dropped'])))
 
@@ -369,6 +403,39 @@ def selftest():
     except SystemExit as e:
         src4 = [str(e)]
     res.append(('vibe/project.json paths.spec 먼저 읽음', src4 == ['Doc/spec_src/sample_spec.md'], ','.join(src4)))
+    # 5 같은 표본 xlsx + md 함께 읽음 → 다른 파일 같은 값은 행을 더하지 않음(7종 행 수, 미해결 그대로)
+    pb = os.path.join(tmp, 'pb')
+    os.makedirs(pb)
+    core.write_sample_xlsx(os.path.join(pb, 'sample_spec.xlsx'))
+    spec_md.write_sample_md(os.path.join(pb, 'sample_spec.md'))
+    outb, sb = build(pb, [os.path.join(pb, 'sample_spec.xlsx'), os.path.join(pb, 'sample_spec.md')],
+                     os.path.join(pb, 'out'))
+    gotb = {f: len(read_csv(os.path.join(outb, f))) for f in LEDGER_FILES}
+    srcb = len(read_csv(os.path.join(outb, SOURCES)))
+    exp_dup = sum(EXP_ROWS.values())
+    ok5 = (gotb == EXP_ROWS and sb['unresolved_count'] == EXP_UNRESOLVED and sb['same_value_dup_count'] == exp_dup
+           and srcb == sum(gotb.values())
+           and all(d['kept_file'] != d['file'] and d['kept_source_id'] for d in sb['same_value_dup_sources']))
+    res.append(('xlsx + md 같은 값 중복 = 행 안 더함, 요약에 원천 %d' % exp_dup, ok5,
+                '%s · 미해결 %d · 같은 값 중복 %d · sources %d' % (
+                    json.dumps(gotb, ensure_ascii=False), sb['unresolved_count'], sb['same_value_dup_count'], srcb)))
+    # 6 다른 파일인데 값이 다르면 종전대로 미해결(화면명 1개 바꾼 md)
+    pd_ = os.path.join(tmp, 'pd')
+    os.makedirs(pd_)
+    core.write_sample_xlsx(os.path.join(pd_, 'sample_spec.xlsx'))
+    pmd = os.path.join(pd_, 'sample_spec.md')
+    spec_md.write_sample_md(pmd)
+    with open(pmd, encoding='utf-8') as f:
+        txt = f.read()
+    with open(pmd, 'w', encoding='utf-8') as f:
+        f.write(txt.replace('- 화면명: 생산계획 조회\n', '- 화면명: 생산계획 조회 변경\n', 1))
+    outd, sd = build(pd_, [os.path.join(pd_, 'sample_spec.xlsx'), pmd], os.path.join(pd_, 'out'))
+    scrd = [r for r in read_csv(os.path.join(outd, 'screens.csv')) if r['screen_id'] == 'SCR001']
+    ok6 = (len(scrd) == 2 and [r['row_status'] for r in scrd].count('미해결') == 1
+           and sd['unresolved_count'] == EXP_UNRESOLVED + 1 and sd['same_value_dup_count'] == exp_dup - 1)
+    res.append(('다른 파일 다른 값 = 키 중복 미해결 유지', ok6,
+                'SCR001 %d행(%s) · 미해결 %d · 같은 값 중복 %d' % (
+                    len(scrd), ','.join(r['row_status'] for r in scrd), sd['unresolved_count'], sd['same_value_dup_count'])))
     return res, tmp
 
 

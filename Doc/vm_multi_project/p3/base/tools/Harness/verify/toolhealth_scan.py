@@ -31,7 +31,7 @@ OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_VERIFY.json')
 AREAS = ('VERIFY', 'HARNESS', 'TOOLS'); LOG_DAYS = 14; TAIL = 8 * 1024 * 1024
 KINDS = {'T1': '실행 오류', 'T2': '정적 오류', 'T3': '시간 초과', 'T4': '자체 시험 실패', 'T5': '결과 없이 끝남', 'T6': '옵션 이름 검사 없음'}
 DIRS = ['tools/Harness', 'tools/Env', 'tools/DbConn', 'tools/CommonSync', 'tools/AsisLocal', 'scripts/rules']
-T6_DIRS = DIRS + ['tools/Docs', 'tools/AsisLive', 'tools/Gen']
+T6_DIRS = DIRS + ['tools/Docs', 'tools/AsisLive', 'tools/Gen', 'tools/VibeManager/scripts']   # VibeManager/scripts = 영역 VM(covered) · prompt_catalog.py 등 파이썬 도구(2026-12-16)
 RX_FILE = re.compile(r'File "([^"]+)", line (\d+)')
 RX_END = re.compile(r'^\s*((?:[A-Za-z_][\w.]*)?(?:Error|Exception|Interrupt|Exit|Expired))\b:?(.*)$')
 RX_TMO = re.compile(r'(?:TimeoutExpired|시간 제한 \d+\s*(?:s|초) 초과).{0,200}?((?:tools|scripts)[\\/][\w\\/.\-]+\.(?:py|js))')
@@ -580,6 +580,11 @@ def selftest():
         w('tools/Docs/none.py', smp['none']); w('tools/Harness/verify/pa.py', smp['argparse']); w('tools/Harness/verify/al.py', smp['allow']); w('tools/Harness/hooks/hk.py', smp['none'])
         c6 = [c for c in scan(tmp, run_tests=False, watch=(set(), set()))['clusters'] if c['kind'] == 'T6']
         chk('T6 검사 없음 1건, argparse, 허용 목록, 실행 hook 0건', [(c['key'], c['area'], c['count']) for c in c6] == [('T6|tools/Docs/none.py|argv', 'DOCS_TOOL', 1)])
+        w('tools/Harness/rules/vmo_work_areas.csv', 'area,name,path_regex,status\nVERIFY,v,^tools/Harness/verify/,covered\nHOOKS,k,^tools/Harness/hooks/,human\nDOCS_TOOL,d,^tools/Docs/,human\nVM,m,^tools/VibeManager/,covered\n')
+        vm = w('tools/VibeManager/scripts/vs.py', smp['none'])
+        c6 = [c for c in scan(tmp, run_tests=False, watch=(set(), set()))['clusters'] if c['kind'] == 'T6']
+        chk('T6 tools/VibeManager/scripts 검사 없음 1건(영역 VM)', [(c['key'], c['area']) for c in c6 if 'VibeManager' in c['key']] == [('T6|tools/VibeManager/scripts/vs.py|argv', 'VM')])
+        os.remove(vm)
         t6 = lambda: (lambda r: ([c['key'] for c in r['clusters'] if c['kind'] == 'T6'], r['ignored']))(scan(tmp, run_tests=False, watch=(set(), set())))
         ok_csv = 'tools/Harness/rules/toolhealth_t6_ok.csv'; f3 = fingerprint(tmp)
         w(ok_csv, 'tool,argv_line,write_line,reason\ntools/Docs/none.py,3: a = sys.argv[1:],"5: open(\'o.csv\', \'w\').write(\'x\')",폴더 없음 종료\n')

@@ -1,0 +1,30 @@
+{
+  "id": "20261216090231_SELF",
+  "at": "2026-12-16T09:02:31+09:00",
+  "ms": 1797379351215,
+  "source": "self",
+  "status": "pending",
+  "sig": "분류표 asset_class.csv 에 팩 n개 reactn vite tailwind express mssql powerbuilder sp first 낱말이 붙은 행 없음 이 팩만 고르면 상속 pack 행 n건",
+  "title": "분류표 asset_class.csv 에 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 낱말이 붙은 행 없음, 이 팩만 고르면 상속 PACK 행 0건",
+  "evidence": "python 집계: asset_class.csv pack 열 낱말 15종(csharp-winforms 172, oracle 146, react-fe 100 ...)에 4개 팩 낱말 0건",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "팩 4개 선택 시 counts.pack 0 → 해당 팩에 맞는 자산 행에 낱말을 붙여 상속 건수 1 이상",
+  "verify": "node -e \"console.log(require('./tools/VibeManager/vm-wizard-model').inheritPreview(['react19-vite-tailwind'],'greenfield').counts.pack)\" 반영 전 미측정",
+  "rollback": "분류표에 붙인 낱말 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214160027_SELF",
+  "kind": "fix",
+  "changeKind": "defect",
+  "autoWaitMs": 1797380892572,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

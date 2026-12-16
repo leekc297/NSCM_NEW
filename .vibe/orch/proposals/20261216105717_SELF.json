@@ -1,0 +1,30 @@
+{
+  "id": "20261216105717_SELF",
+  "at": "2026-12-16T10:57:17+09:00",
+  "ms": 1797386237206,
+  "source": "self",
+  "status": "pending",
+  "sig": "spec_text.json quick.json qn 행 키 빈 값 채우기",
+  "title": "spec_text.json quick.json Q057 행 키 빈 값 채우기",
+  "evidence": "Doc/vm_multi_project/p3/spec_draft/spec_text.json Q057 행 key '' 이고 text 없음. spec_draft_index.csv 99행 Q057 미해결 2. textFile 연결 뒤에도 NO_ROW 1",
+  "targets": [
+    "Doc/vm_multi_project/p3/spec_draft/spec_text.json"
+  ],
+  "before_after": "Q057 key '' → quick.json 합치기 행 키(groups[n].items[m])",
+  "verify": "node vm_spec_measure.js <repo> text. 지금 NO_ROW 1. 이 변경만으로 기대 NO_ROW 0",
+  "rollback": "spec_text.json .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213115846_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797387445450,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

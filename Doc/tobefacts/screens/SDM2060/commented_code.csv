@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/sample-prod-approval","SDM2060","features/spms-demand/src/pages/sample-prod-approval/SampleProdApproval.tsx","666","code","applyResult( await callRequestApproval(MENU_ID, { ...approvalKey, apprTitle: reqDraft.aprTitNm, formEditorData: reqDraft.ctn, sesDivisionId, }) );"

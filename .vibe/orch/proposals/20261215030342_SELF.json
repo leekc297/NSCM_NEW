@@ -3,7 +3,7 @@
   "at": "2026-12-15T03:03:42+09:00",
   "ms": 1797271422920,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "un 시험 hb_cache 같은 크기 같은 수정 시각 흔들림",
   "title": "t_orch_usercheck.js 의 U62 시험이 같은 크기, 같은 수정 시각으로 다시 쓴 파일의 옛 값을 읽어 흔들리는 결함을 고침",
   "evidence": "(1) .vibe/orch/selfcheck/flaky_tests.jsonl 의 t_orch_usercheck.js 5건 중 4건의 첫 실패가 U62 임: 12-13 01:46 'U62 check() 결과에 U62 실패', 12-13 08:51, 12-14 10:50, 12-14 15:03 'U62 graceSec 10 지정'. (2) orch-usercheck.js:2094~2095 extHostBlock 은 console.jsonl 의 크기와 수정 시각이 같으면 HB_CACHE 의 옛 기록을 씀. (3) test/t_orch_usercheck.js 의 U62 절은 con([t0 + 22초]), con([t0 + 30초]), con([t0 + 21초]) 로 같은 파일을 이어서 다시 씀. 시각 값이 13자리로 같아 파일 크기가 같고, 두 쓰기의 수정 시각까지 같으면 22초 표본이 그대로 쓰임. 그때 graceSec 시험의 det().length === 0 이 깨지며, 이는 기록된 실패 문장과 맞음. (4) 실제 console.jsonl 은 줄이 더해져 크기가 바뀌므로 감지기는 고치지 않음. 흔들림을 직접 재현하지는 않음(이 세션에서 node 실행이 승인 대상). 나머지 1건(12-13 18:59 U67)은 원인 미확인이라 넣지 않음",
@@ -18,7 +18,65 @@
   "levelWhy": "시험 1곳의 원인 1개. 흔들림 기록 5건 중 첫 실패가 U62 인 4건이 대상이고 고친 뒤 재발 기록은 없음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T00:27:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T00:27:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 112개 파일 통과, 시험 319/321개 파일 통과(PASS 9547, FAIL 3)(반영 전 시험 결과 재사용, 잰 시각 00:26:12), 정의 정합 통과 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261216_self0027"
+    },
+    {
+      "at": "2026-12-16T00:27:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T00:32:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 319/321개 파일 통과(PASS 9547, FAIL 3), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T00:32:57+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 3) 반영 뒤 7일 동안 flaky_tests.jsonl 에서 첫 실패가 U62 인 새 줄: 반영 전 7일 4건 → 기대 0건 (관찰 항목(효력 시작 뒤 24시간, 반영 게이트 밖, 열린 일로 판정))"
+    },
+    {
+      "at": "2026-12-16T00:32:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 반영 전: 고정 수정 시각 재현에서 U62 graceSec 10 지정 FAIL 1건(00:28:10) → 반영 뒤: 5번 연속 실행 U62 FAIL 0, 전체 PASS 1098, FAIL 0(00:28:40~00:29:25). node --check exit 0 · 변경 22개 파일 · 대상 목록 밖 변경 21개: tools/Harness/gate_baseline.tsv, Doc/UserManual/SCP/_capture_src/SCP0001.png, Doc/UserManual/SCP/_capture_src/SCP0002.png, Doc/UserManual/SCP/_capture_src/SCP0006.png, Doc/UserManual/SCP/_capture_src/SCP0007.png, Doc/UserManual/SCP/_capture_src/SCP0019.png",
+      "log": ".vibe\\logs\\2026-12-16T00-27-27_claude_orch.log",
+      "sec": 132,
+      "costUsd": 0.8836478,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/UserManual/SCP/_capture_src/SCP0001.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0002.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0006.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0007.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0019.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0020.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0022.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0023.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0027.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0030.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0037.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0041.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0048.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0053.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0080.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0087.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0096.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0097.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0098.png",
+        "Doc/UserManual/SCP/_capture_src/SCP0110.png"
+      ]
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -28,5 +86,71 @@
   "check": "S2",
   "selfKey": "S2|flaky|t_orch_usercheck.js",
   "kind": "detector",
-  "changeKind": "defect"
+  "changeKind": "defect",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797348433133,
+  "autoFp": "14e63618bb",
+  "applyStartMs": 1797348447674,
+  "aiEndMs": 1797348580029,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "3) 반영 뒤 7일 동안 flaky_tests.jsonl 에서 첫 실패가 U62 인 새 줄: 반영 전 7일 4건 → 기대 0건",
+      "why": "관찰 항목(효력 시작 뒤 24시간, 반영 게이트 밖, 열린 일로 판정)",
+      "status": "open",
+      "at": "2026-12-16T00:29:43+09:00"
+    }
+  ],
+  "observe": [
+    {
+      "n": 3,
+      "text": "3) 반영 뒤 7일 동안 flaky_tests.jsonl 에서 첫 실패가 U62 인 새 줄: 반영 전 7일 4건 → 기대 0건",
+      "hours": 24,
+      "status": "open",
+      "at": "2026-12-16T00:29:43+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T00:29:43+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 319/321개 파일 통과(PASS 9547, FAIL 3), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self0027",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797348777360,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "시험 사본 _tmp_repro_u62.js 에서 con() 이 고정 수정 시각(지금-60초)을 적게 바꿔 실행(00:28:10). 'FAIL U62 graceSec 10 지정 = 멈춤 끝 10초 뒤 기록도 실패', 나머지 U62 7줄 PASS. 원인(같은 크기, 같은 수정 시각 → HB_CACHE 옛 값, orch-usercheck.js:2149~2150) 재현됨. 사본 삭제"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node --check t_orch_usercheck.js exit 0. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 5번 연속(00:28:40~00:29:25): run1~5 모두 exit=0, PASS=1098, 전체 FAIL=0, U62 8줄 중 FAIL=0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전: 고정 수정 시각 재현에서 U62 graceSec 10 지정 FAIL 1건(00:28:10) → 반영 뒤: 5번 연속 실행 U62 FAIL 0, 전체 PASS 1098, FAIL 0(00:28:40~00:29:25). node --check exit 0",
+    "obsolete": null,
+    "note": "con() 이 쓸 때마다 fs.utimesSync 로 수정 시각을 지금-60초부터 1초씩 늘려 적음. 감지기의 수정 시각 조건은 24시간(orch-usercheck.js:2148)뿐이라 영향 없음. 확인 문장, 기대값, 감지기 코드는 바꾸지 않음. v3(7일 flaky 관찰)은 반영 뒤 확인 항목이라 실행 안 함. followups: []"
+  },
+  "snap": "prop_20261215030342_SELF"
 }

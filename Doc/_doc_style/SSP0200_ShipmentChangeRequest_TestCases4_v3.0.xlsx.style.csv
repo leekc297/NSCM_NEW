@@ -1,0 +1,646 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+Div40,W41,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+Div40,AQ41,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, PASS 5, NA 27, ERROR 2
+[FAIL I1] t() 코드 21개 중 미등록 1: MSG00050(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-change-request-plan/shipment-change-request-plan.constants.ts:450)
+[FAIL I2] KO 화면에 다른 언어 문구 1건: 'New'→'신규'(버튼), 사전에 없는 문구 16건
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, lang:0행·신규0·호출1·요청26 → 언어 KOR→KOR → search:0행·신규0·호출1·요청27 → save:25행·신규0·호출3·요청31 → 언어 복원 → KOR → 끝:25행·신규0·호출3·요청31, 문서 자
+[PASS I",문장
+Div40,AQ41,용어,면 '_' 폴백 0,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, PASS 5, NA 27, ERROR 2
+[FAIL I1] t() 코드 21개 중 미등록 1: MSG00050(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-change-request-plan/shipment-change-request-plan.constants.ts:450)
+[FAIL I2] KO 화면에 다른 언어 문구 1건: 'New'→'신규'(버튼), 사전에 없는 문구 16건
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, lang:0행·신규0·호출1·요청26 → 언어 KOR→KOR → search:0행·신규0·호출1·요청27 → save:25행·신규0·호출3·요청31 → 언어 복원 → KOR → 끝:25행·신규0·호출3·요청31, 문서 자
+[PASS I",문장
+Div40,AQ56,기호,판정 불가 —,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, FAIL 1, ERROR 3
+[FAIL B2] 조회조건 To Site 후보 1362건, 중복 AZ Mobile Assy-Cell×3
+[PASS B1] 조회조건 To Site 후보 1362건, 빈 항목 0
+[PASS B6] 조회조건 To Site: 다중선택 기대 true/화면 true, ALL 기대 true/화면 true, 기대 원천 AS-IS 원문 UsrCheckedList
+[ERROR B3] [화면 초기(선택 Div=40)] 정렬 컬럼 ['CODE'] 이 사내 SCM_MST_SITE 에 없음, 원천 UP_FX_GetCommonDataList_SCP ToSiteByDivisionEEForSSP @SetChangedControl (SSP0200_ShipmentChangeRequest.cs:566 ← SSP0200_ShipmentChang), 표현 NAME → 기계 판정 불가 — ",문장
+Div40,AQ70,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #1] main/GET_SCP_DAY_PERIOD AS-IS SCM0001_GET_SCP_DAY_PERIOD ↔ TO-BE PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 컬럼 집합 차이 AS-IS 전용 [''] / TO-BE 전용 ['p
+[NA A6] PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD: AS-IS ORDER BY 없음, 결과 순서 미정(실측 비교 대상 아님, TO-",문장
+Div40,AQ72,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div40,AQ75,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div40,AQ79,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #14] main/GET_SHIPMENT_STATUS AS-IS SSP0200_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #21] main/GET_SHIPMENT_STATUS AS-IS SSP0200_GET_SHIPMENT_STATUS ↔ TO-",문장
+Div40,AQ81,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #13] main/GET_CHANGE_REQ_NO AS-IS SSP0200_GET_CHANGE_REQ_NO ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 컬럼 집합 차이 AS-IS 전용 [''] / TO-BE 전용 ['cha
+[ERROR A6] PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+Div40,AQ115,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 6
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 ETD: r0 편집=false / AS-IS 잠금(BtnNew_Click:3429 SHEET==""Shipment Change Request"" → 잠금) OK (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true[accounts.json], 조회 Di
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div40,AQ117,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 6
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 ETA: r0 편집=false / AS-IS 잠금(BtnNew_Click:3429 SHEET==""Shipment Change Request"" → 잠금) OK (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true[accounts.json], 조회 Di
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div40,AQ127,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_ETD: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETD 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ129,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_ETA: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ131,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1, NA 4, PASS 1
+[PASS E2] NEW_SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_SHIPMENT_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ257,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 37
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ257,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 37
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ259,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 43
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ259,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 43
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ260,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 30
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div40,AQ266,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 24
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ266,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 24
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ267,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 32
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ267,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 32
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ268,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div40,AQ269,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 20
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ269,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 20
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div40,AQ270,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div40,AQ297,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 5, FAIL 1
+[FAIL D1] 기존행 r0 ETD 편집=false (AS-IS 편집 가능)
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div40,AQ298,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 5, FAIL 1
+[FAIL D1] 기존행 r0 ETA 편집=false (AS-IS 편집 가능)
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div40,AQ303,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_ETD: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETD 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ304,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_ETA: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div40,AQ305,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1, NA 4, PASS 1
+[PASS E2] NEW_SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_SHIPMENT_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,W40,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+Div81,AQ40,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, PASS 5, NA 27, ERROR 2
+[FAIL I1] t() 코드 21개 중 미등록 1: MSG00050(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-change-request-plan/shipment-change-request-plan.constants.ts:450)
+[FAIL I2] KO 화면에 다른 언어 문구 1건: 'New'→'신규'(버튼), 사전에 없는 문구 16건
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, lang:0행·신규0·호출1·요청26 → 언어 KOR→KOR → search:0행·신규0·호출1·요청27 → save:25행·신규0·호출3·요청31 → 언어 복원 → KOR → 끝:25행·신규0·호출3·요청31, 문서 자
+[PASS I",문장
+Div81,AQ40,용어,면 '_' 폴백 0,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, PASS 5, NA 27, ERROR 2
+[FAIL I1] t() 코드 21개 중 미등록 1: MSG00050(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-change-request-plan/shipment-change-request-plan.constants.ts:450)
+[FAIL I2] KO 화면에 다른 언어 문구 1건: 'New'→'신규'(버튼), 사전에 없는 문구 16건
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, lang:0행·신규0·호출1·요청26 → 언어 KOR→KOR → search:0행·신규0·호출1·요청27 → save:25행·신규0·호출3·요청31 → 언어 복원 → KOR → 끝:25행·신규0·호출3·요청31, 문서 자
+[PASS I",문장
+Div81,AQ55,기호,판정 불가 —,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, FAIL 1, ERROR 3
+[FAIL B2] 조회조건 To Site 후보 1362건, 중복 AZ Mobile Assy-Cell×3
+[PASS B1] 조회조건 To Site 후보 1362건, 빈 항목 0
+[PASS B6] 조회조건 To Site: 다중선택 기대 true/화면 true, ALL 기대 true/화면 true, 기대 원천 AS-IS 원문 UsrCheckedList
+[ERROR B3] [화면 초기(선택 Div=40)] 정렬 컬럼 ['CODE'] 이 사내 SCM_MST_SITE 에 없음, 원천 UP_FX_GetCommonDataList_SCP ToSiteByDivisionEEForSSP @SetChangedControl (SSP0200_ShipmentChangeRequest.cs:566 ← SSP0200_ShipmentChang), 표현 NAME → 기계 판정 불가 — ",문장
+Div81,AQ69,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #1] main/GET_SCP_DAY_PERIOD AS-IS SCM0001_GET_SCP_DAY_PERIOD ↔ TO-BE PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 컬럼 집합 차이 AS-IS 전용 [''] / TO-BE 전용 ['p
+[NA A6] PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD: AS-IS ORDER BY 없음, 결과 순서 미정(실측 비교 대상 아님, TO-",문장
+Div81,AQ71,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div81,AQ74,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div81,AQ78,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #14] main/GET_SHIPMENT_STATUS AS-IS SSP0200_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #21] main/GET_SHIPMENT_STATUS AS-IS SSP0200_GET_SHIPMENT_STATUS ↔ TO-",문장
+Div81,AQ80,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #13] main/GET_CHANGE_REQ_NO AS-IS SSP0200_GET_CHANGE_REQ_NO ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 컬럼 집합 차이 AS-IS 전용 [''] / TO-BE 전용 ['cha
+[ERROR A6] PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+Div81,AQ114,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 6
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 ETD: r0 편집=false / AS-IS 잠금(BtnNew_Click:3429 SHEET==""Shipment Change Request"" → 잠금) OK (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true[accounts.json], 조회 Di
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div81,AQ116,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 6
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 ETA: r0 편집=false / AS-IS 잠금(BtnNew_Click:3429 SHEET==""Shipment Change Request"" → 잠금) OK (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true[accounts.json], 조회 Di
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div81,AQ126,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_ETD: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETD 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ128,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_ETA: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ130,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1, NA 4, PASS 1
+[PASS E2] NEW_SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_SHIPMENT_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ256,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 37
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ256,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 37
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ258,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 43
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ258,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 43
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ259,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 30
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div81,AQ265,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 24
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ265,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 24
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ266,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 32
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ266,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 32
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ267,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div81,AQ268,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 20
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ268,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 20
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div81,AQ269,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div81,AQ296,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 5, FAIL 1
+[FAIL D1] 기존행 r0 ETD 편집=false (AS-IS 편집 가능)
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div81,AQ297,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 5, FAIL 1
+[FAIL D1] 기존행 r0 ETA 편집=false (AS-IS 편집 가능)
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div81,AQ302,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_ETD: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETD 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ303,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_ETA: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div81,AQ304,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1, NA 4, PASS 1
+[PASS E2] NEW_SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_SHIPMENT_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,W40,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+Div82,AQ40,용어,"N 없음, fallback '', n",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"FAIL 2, PASS 5, NA 27, ERROR 2
+[FAIL I1] t() 코드 21개 중 미등록 1: MSG00050(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-change-request-plan/shipment-change-request-plan.constants.ts:450)
+[FAIL I2] KO 화면에 다른 언어 문구 1건: 'New'→'신규'(버튼), 사전에 없는 문구 16건
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, lang:0행·신규0·호출1·요청26 → 언어 KOR→KOR → search:0행·신규0·호출1·요청27 → save:25행·신규0·호출3·요청31 → 언어 복원 → KOR → 끝:25행·신규0·호출3·요청31, 문서 자
+[PASS I",문장
+Div82,AQ40,용어,면 '_' 폴백 0,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"FAIL 2, PASS 5, NA 27, ERROR 2
+[FAIL I1] t() 코드 21개 중 미등록 1: MSG00050(KO/EN/CN 없음, fallback '', nscm-fe/features/shipping/src/pages/shipment-change-request-plan/shipment-change-request-plan.constants.ts:450)
+[FAIL I2] KO 화면에 다른 언어 문구 1건: 'New'→'신규'(버튼), 사전에 없는 문구 16건
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, lang:0행·신규0·호출1·요청26 → 언어 KOR→KOR → search:0행·신규0·호출1·요청27 → save:25행·신규0·호출3·요청31 → 언어 복원 → KOR → 끝:25행·신규0·호출3·요청31, 문서 자
+[PASS I",문장
+Div82,AQ55,기호,판정 불가 —,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 2, FAIL 1, ERROR 3
+[FAIL B2] 조회조건 To Site 후보 1362건, 중복 AZ Mobile Assy-Cell×3
+[PASS B1] 조회조건 To Site 후보 1362건, 빈 항목 0
+[PASS B6] 조회조건 To Site: 다중선택 기대 true/화면 true, ALL 기대 true/화면 true, 기대 원천 AS-IS 원문 UsrCheckedList
+[ERROR B3] [화면 초기(선택 Div=40)] 정렬 컬럼 ['CODE'] 이 사내 SCM_MST_SITE 에 없음, 원천 UP_FX_GetCommonDataList_SCP ToSiteByDivisionEEForSSP @SetChangedControl (SSP0200_ShipmentChangeRequest.cs:566 ← SSP0200_ShipmentChang), 표현 NAME → 기계 판정 불가 — ",문장
+Div82,AQ69,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #1] main/GET_SCP_DAY_PERIOD AS-IS SCM0001_GET_SCP_DAY_PERIOD ↔ TO-BE PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 컬럼 집합 차이 AS-IS 전용 [''] / TO-BE 전용 ['p
+[NA A6] PKG_COM0000.P_SCM0001_GET_SCP_DAY_PERIOD: AS-IS ORDER BY 없음, 결과 순서 미정(실측 비교 대상 아님, TO-",문장
+Div82,AQ71,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div82,AQ74,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_ERP_SO_NO_CNT [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님",문장
+Div82,AQ78,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_SHIPMENT_STATUS [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #14] main/GET_SHIPMENT_STATUS AS-IS SSP0200_GET_SHIPMENT_STATUS ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_SHIPMENT_STATUS, 판정 ROWS_ONLY, 공통행 0(키 CONFIRM_ID), AS-IS 0행 ↔ TO-BE 0행, 데이터 불일치(DEV MSSQL≠사내 Oracle) 또
+[NA A6] [ORDER] [차등 검증 #21] main/GET_SHIPMENT_STATUS AS-IS SSP0200_GET_SHIPMENT_STATUS ↔ TO-",문장
+Div82,AQ80,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1
+[NA A6] AS-IS ORDER BY [] ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO [], AS-IS·TO-BE 모두 ORDER BY 없음, 그리드 비바인딩 룩업 SP(PROC_M sheet 'main' 는 SHEET_COLUMNS 없음) → CR-075 대상 아님
+[NA A6] [ORDER] [차등 검증 #13] main/GET_CHANGE_REQ_NO AS-IS SSP0200_GET_CHANGE_REQ_NO ↔ TO-BE PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO, 판정 PASS, 키 없이 판정, 전 결과셋 행 집합 완전 일치(셋1 1행, 한쪽 전용 0), 컬럼 집합 차이 AS-IS 전용 [''] / TO-BE 전용 ['cha
+[ERROR A6] PKG_SSP0200.P_SSP0200_GET_CHANGE_REQ_NO: 화면 진입·조회 경로에서 이 SP 가 결과를 반환하지 않음(팝",문장
+Div82,AQ114,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 6
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 ETD: r0 편집=false / AS-IS 잠금(BtnNew_Click:3429 SHEET==""Shipment Change Request"" → 잠금) OK (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true[accounts.json], 조회 Di
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div82,AQ116,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 6
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 ETA: r0 편집=false / AS-IS 잠금(BtnNew_Click:3429 SHEET==""Shipment Change Request"" → 잠금) OK (계정 minyonglee1 그룹 ADMIN/DM ADMIN/DM Planner/DM Planner (W/S)/DM Viewer/JV Planner/SCP Planner admin=true[accounts.json], 조회 Di
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div82,AQ126,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_ETD: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETD 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ128,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_ETA: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ130,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1, NA 4, PASS 1
+[PASS E2] NEW_SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 NEW_SHIPMENT_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ256,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 37
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ256,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 37
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ258,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 43
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ258,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 43
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ259,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 30
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div82,AQ265,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 24
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ265,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 24
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ266,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 32
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ266,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 32
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ267,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 14
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div82,AQ268,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 20
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ268,수식어,앞 40행 모두) → 기계,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, ERROR 20
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5830 SSP0200_ShipmentChange)
+[PASS C3] 신규행 연쇄 TRANSPORT_MODE='TRK' → EDIT_MAIN='Y', 값 채워짐(같은 원천의 기존 행 없음, 값 대조 미실시) (AS-IS SSP0200_ShipmentChangeRequest.cs:5855 SSP0200_ShipmentChange)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)
+[ERROR C6] 원천 TRANSPORT_MODE 기존행 r4 편집 불가(신규행·기존행·앞 40행 모두) → 기계 판정 불가, 수동 검수 대상",문장
+Div82,AQ269,수식어,앞 40행 모두): 검사기,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 10
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:5874 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 함께 표시 안 됨 [Shipment Change Request/Div기본 탭이동 컬럼28], AS-IS 그리드 siMain (AS-IS SSP0200_ShipmentChangeRequest.cs:6505 SSP0200_ShipmentChange)
+[ERROR C2] [측정 경로 없음] 어느 탭·Division 에도 CHANGE_REASON_CODE",문장
+Div82,AQ296,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 5, FAIL 1
+[FAIL D1] 기존행 r0 ETD 편집=false (AS-IS 편집 가능)
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] ETD: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div82,AQ297,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2, ERROR 1, PASS 5, FAIL 1
+[FAIL D1] 기존행 r0 ETA 편집=false (AS-IS 편집 가능)
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] ETA: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd",문장
+Div82,AQ302,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETD 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETD(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_ETD: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETD 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ303,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 4, PASS 1
+[PASS E2] NEW_ETA 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_ETA(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_ETA: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_ETA 현재 그리드에 없음, 표시 여부는 A5",문장
+Div82,AQ304,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1, NA 4, PASS 1
+[PASS E2] NEW_SHIPMENT_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: NEW_SHIPMENT_DATE(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 NEW_SHIPMENT_DATE: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정
+[NA D5] NEW_SHIPMENT_DATE 현재 그리드에 없음, 표시 여부는 A5",문장
+공통,W127,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+공통,W128,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 조건·결과 모두 영문,문장
+공통,W149,틀,것은 오류가 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,- SCP·SSP 화면의 컬럼(그리드·팝업 그리드) 명칭과 조회조건 명칭 'Valid' 는 'Active' 로 변경한다(일괄 적용). ① AS-IS 라벨 'Valid'(또는 'Valid*') 이 TO-BE 에서 'Active' 로 바뀐 것은 오류가 아니라 PASS 다. ② 실제 개발·보완 시 TO-BE 에 'Valid' 로 남아 있는 라벨(메타 SHEET_CO,문장
+공통,T174,용어,S 대조: payload 12키 c,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"AS-IS 대조: payload 12키 cs:1468~1482, 1540~1541, 키명은  실측 대조 완료(2026-09-27 o",문장
+공통,AQ174,용어,: GAP payload 12키 ',개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"ERROR 1, FAIL 1, NA 1
+[FAIL G1] 행 집계: GAP payload 12키 'cs:1468~1482 · 1540~1541' 의 G1 12요소: PASS:6, ERROR:3, NA:2, FAIL:1, FAIL 요소: cboStatus / Status, 원장 V-38259ec9 SEARCH / E2E smoke cond combo
+[NA G6] GAP 행 payload 12키() 은 조회조건 칸이 아님(패널 토글·셀 콤보·SP 조회 등): 조회조건 초기값 규칙 대상 아님(조건별 G6 는 COND 요소에서 판정)
+[ERROR G4] 행 집계: GAP payload 12키 'cs:1468~1482 · 1540~1541' 의 G4 15요소: NA:7, ERROR:6, PASS:2",문장
+공통,AQ174,용어,GAP 행 payload 12키(),개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"ERROR 1, FAIL 1, NA 1
+[FAIL G1] 행 집계: GAP payload 12키 'cs:1468~1482 · 1540~1541' 의 G1 12요소: PASS:6, ERROR:3, NA:2, FAIL:1, FAIL 요소: cboStatus / Status, 원장 V-38259ec9 SEARCH / E2E smoke cond combo
+[NA G6] GAP 행 payload 12키() 은 조회조건 칸이 아님(패널 토글·셀 콤보·SP 조회 등): 조회조건 초기값 규칙 대상 아님(조건별 G6 는 COND 요소에서 판정)
+[ERROR G4] 행 집계: GAP payload 12키 'cs:1468~1482 · 1540~1541' 의 G4 15요소: NA:7, ERROR:6, PASS:2",문장
+공통,AQ174,용어,: GAP payload 12키 ',개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"ERROR 1, FAIL 1, NA 1
+[FAIL G1] 행 집계: GAP payload 12키 'cs:1468~1482 · 1540~1541' 의 G1 12요소: PASS:6, ERROR:3, NA:2, FAIL:1, FAIL 요소: cboStatus / Status, 원장 V-38259ec9 SEARCH / E2E smoke cond combo
+[NA G6] GAP 행 payload 12키() 은 조회조건 칸이 아님(패널 토글·셀 콤보·SP 조회 등): 조회조건 초기값 규칙 대상 아님(조건별 G6 는 COND 요소에서 판정)
+[ERROR G4] 행 집계: GAP payload 12키 'cs:1468~1482 · 1540~1541' 의 G4 15요소: NA:7, ERROR:6, PASS:2",문장
+공통,AQ180,기호,tatus —,줄표 삭제 — 문장을 나누거나 쉼표로,"ERROR 3, FAIL 4, NA 1
+[FAIL G1] 행 집계: GAP R-13 'div 셀 변경 cascade(행 축) 23건' 의 G1 12요소: PASS:6, ERROR:3, NA:2, FAIL:1, FAIL 요소: cboStatus / Status, 원장 V-38259ec9 SEARCH / E2E smoke cond combo
+[FAIL A5] 행 집계: GAP R-13 'div 셀 변경 cascade(행 축) 23건' 의 A5 38요소: PASS:19, ERROR:11, FAIL:6, REVIEW:2, FAIL 요소: EDIT_MAIN, E2E smoke columns / 실측[T-4e2e49d9]: [증거 부족: 기대원천 GENERAL = FAIL 불가 순위(expected_s; NEW_LT_DAY / L/T(Day 
+[FAIL H2] 행 집계: GAP R-13 'div 셀 변경 cascade(행 축) 23건' 의 H2 48요소: ERROR:20, NA:14, PASS",문장
+공통,W205,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+공통,AQ209,기호,: 재료 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 2, PASS 1, ERROR 1
+[PASS G2] E2E smoke 조회조건 'SO No' [OK] 입력 'E2E_ZZZ' → 조회 정상, 조회 인자 변화 있음, ALL/다중 사양은 @verify G2 미실행(6개 초과 조건), smoke 동작 결과로 대체
+[NA G1] SO No 콤보 아님(text): 멀티선택 검사 대상 아님
+[NA G4] 기준 순서 8번째 'SO No': 화면 7번째, 순서 차이는 [V-923e300d] 1건으로 집계(같은 원인)
+[ERROR G8] 기본 조회 결과에 'ERP_SO_NO' 값 없음(또는 전부 콤마 포함): 재료 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,AQ218,추측,른 칸 검색일 수 있음),'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"ERROR 1
+[ERROR G1] Shipment Date, [확인 대상] '026-11-1' 조회 25행 중 SHIPMENT_DATE 에 그 문자열 없는 값 3종: 2026-11-23, 2026-11-30, 2026-12-10(ID·명칭 등 다른 칸 검색일 수 있음)",문장
+공통,W229,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+공통,W230,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+공통,AQ250,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 1행이 모두 NA: [V-aaa30360] 조회조건 Model/Nickname: 기준 순서 7번째 'Model/Nickname', 화면 6번째, 순서 차이는 [V-923e300d] 1건으로 집계(같은 원인)",문장
+공통,AQ258,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 1행이 모두 NA: [T-715a4ab0] cboChangeType / Change Type: 실측[T-715a4ab0]: 조회조건 'changetype' 은 TO-BE 조회조건 기준표(조회조건 기준표) 대상이 아님(기준표에 없는 AS-IS 조건), TO-BE 룰 CR-071(기준표 정의 조건만) → 검사 대상 아님, 원 실측:",문장
+공통,AQ285,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 1행이 모두 NA: [T-715a4ab0] cboChangeType / Change Type: 실측[T-715a4ab0]: 조회조건 'changetype' 은 TO-BE 조회조건 기준표(조회조건 기준표) 대상이 아님(기준표에 없는 AS-IS 조건), TO-BE 룰 CR-071(기준표 정의 조건만) → 검사 대상 아님, 원 실측:",문장
+공통,W287,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+공통,AQ305,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 1행이 모두 NA: [V-aaa30360] 조회조건 Model/Nickname: 기준 순서 7번째 'Model/Nickname', 화면 6번째, 순서 차이는 [V-923e300d] 1건으로 집계(같은 원인)",문장
+공통,W324,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+공통,W324,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+공통,W335,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+공통,AQ338,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G4] 규칙 G4 대상 일치 1행이 모두 NA: [V-aaa30360] 조회조건 Model/Nickname: 기준 순서 7번째 'Model/Nickname', 화면 6번째, 순서 차이는 [V-923e300d] 1건으로 집계(같은 원인)",문장
+공통,W343,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,- 팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+공통,W366,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'MCCH129520B1T000,MCCH129520B1-M02' → 두 값 모두 조회",문장
+공통,AQ366,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'MCCH129520B1T000,MCCH129520B1-M02' → 두 값 모두 조회, 실제 6행, 'MCCH129520B1T000' true, 'MCCH129520B1-M02' true, AS-IS 콤마 분해=true, 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",문장
+공통,W433,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+공통,W451,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+공통,W455,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W456,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W456,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W456,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W456,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W457,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W457,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W457,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W457,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W458,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W459,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W459,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,W460,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+공통,AQ504,수식어,"앞 40행 모두), 연쇄",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1
+[ERROR C3] 규칙 C3 판정 10행 중 FAIL 0, 판정필요 0, 미검증 7: [V-f218a18c] PROJECT_CODE: 원천 DIVISION_ID 신규행 편집 불가(신규행·기존행·앞 40행 모두), 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [T-2d2ee10c] TO_SITE / To S",문장
+공통,W506,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+공통,AQ521,수식어,"앞 40행 모두), 연쇄",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1
+[ERROR C3] 규칙 C3 판정 7행 중 FAIL 0, 판정필요 0, 미검증 6: [V-f218a18c] PROJECT_CODE: 원천 DIVISION_ID 신규행 편집 불가(신규행·기존행·앞 40행 모두), 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [T-2d2ee10c] TO_SITE / To Si",문장
+공통,AQ530,수식어,"앞 40행 모두), 연쇄",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"ERROR 1
+[ERROR C3] 규칙 C3 판정 8행 중 FAIL 0, 판정필요 0, 미검증 6: [V-f218a18c] PROJECT_CODE: 원천 DIVISION_ID 신규행 편집 불가(신규행·기존행·앞 40행 모두), 연쇄 프로브 불가, 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님) → 수동 검수 대상(작업 원장 W7) | [T-2d2ee10c] TO_SITE / To Si",문장
+공통,W535,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+공통,AQ547,기호,[try ▸ if (s,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C3] CONFIRM_ID 연쇄 원천 컬럼 해석 불가: AS-IS InitSpread:608 spdMain.ActiveSheet.Columns[siMain.GetColumnIndex(DefColumns.CONFIRM_ID)].Width = 0 [try ▸ if (spreadInfo.SheetName == SpdSheet.shtMain) ▸ if (cboChangeType.SelectedValue.",문장
+공통,AQ547,기호,Main) ▸ if (c,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C3] CONFIRM_ID 연쇄 원천 컬럼 해석 불가: AS-IS InitSpread:608 spdMain.ActiveSheet.Columns[siMain.GetColumnIndex(DefColumns.CONFIRM_ID)].Width = 0 [try ▸ if (spreadInfo.SheetName == SpdSheet.shtMain) ▸ if (cboChangeType.SelectedValue.",문장
+공통,AQ555,기호,ount) ▸ if (s,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR C3] REQUEST_USER_NAME 연쇄 원천 컬럼 해석 불가: AS-IS SetMainStatus:3037 siMain.SetValue(iRow, siMain.GetColumnIndex(DefColumns.REQUEST_USER_NAME), sRequestName) [for (iRow < siMain.ActiveSheet.RowCount) ▸ if (string.IsNullOrWhiteSpa",문장
+공통,AQ580,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-fc7c52bc]: 진입점 동작 재현 시나리오 필요, 문장 종류 ENTRY/FLAG/VALUE_CLEAR/VALUE_SET, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+공통,W630,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+공통,W636,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+공통,W652,수식어,오류' 로 명확히 보인다. 시,삭제,"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+공통,W652,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+공통,AQ653,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D1] 규칙 D1 대상 일치 2행이 모두 NA: [V-f44b11e4] Shipment Change Request.EDIT_MAIN (EDIT_MAIN): 신규행 r0 EDIT_MAIN: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정 | [V-7fab3cbd] Shipment Change Request.EDIT_MAIN (EDIT_MAIN): 기존행 r0",문장
+공통,AQ719,수식어,행·기존행 모두 직접 편집,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E7] ERP_SO_NO: 신규행·기존행 모두 직접 편집 불가(팝업으로만 입력), key-in 경로 없음(D1 기대 충족)",문장
+공통,AQ721,수식어,행·기존행 모두 직접 편집,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2
+[PASS E7] PROJECT_CODE: 신규행·기존행 모두 직접 편집 불가(팝업으로만 입력), key-in 경로 없음(D1 기대 충족)
+[PASS E7] PROJECT_CODE: 신규행·기존행 모두 직접 편집 불가(팝업으로만 입력), key-in 경로 없음(D1 기대 충족)",문장
+공통,AQ721,수식어,행·기존행 모두 직접 편집,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2
+[PASS E7] PROJECT_CODE: 신규행·기존행 모두 직접 편집 불가(팝업으로만 입력), key-in 경로 없음(D1 기대 충족)
+[PASS E7] PROJECT_CODE: 신규행·기존행 모두 직접 편집 불가(팝업으로만 입력), key-in 경로 없음(D1 기대 충족)",문장
+공통,AQ737,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA E1] 규칙 E1 대상 일치 1행이 모두 NA: [T-ab3a76f5] ITEM_ID / Model: ITEM_ID AS-IS 셀 규칙이 숫자 아님(TEXT), 숫자 검사 대상 아님",문장
+공통,W741,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+공통,T778,기호,글 미이식 —,줄표 삭제 — 문장을 나누거나 쉼표로,AS-IS 대조: L-025·L-029·L-031·L-034·L-142·L-143  ReadOnly/Enabled 토글 미이식 —,문장
+공통,AQ836,기호,실측 없음 —,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 1
+[NA MS1] AS-IS MSG00286 '{0}열 출하 변경사항이 없습니다.\n\r Change_Reason를 입' → 같은 문구의 TO-BE ID MSG01290 '{0}열 출하 변경사항이 없습니다.\\n\\r Change_Reason를 입': TO-BE 코드(FE shipment-change-request-plan 폴더, PKG)에 MSG00286/MSG01290 참조 없음, E4 실측 없음 —",문장
+공통,W842,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',- 동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+공통,W858,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+공통,W861,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+공통,V876,수식어,정 17개 모두 권한 보유,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"Division 권한이 없는 계정(시험 데이터 준비: 테스트 계정 17개 모두 권한 보유), Sales Plan 진입 → Division 빈 값 상태로 Search",문장
+공통,W887,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+자동검증 전용,F5,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F6,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F7,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F8,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F9,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F10,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F12,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F13,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F14,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F15,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F16,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F17,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F18,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F20,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F21,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F22,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F23,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F24,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F25,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F27,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F28,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F29,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F30,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F31,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F32,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F33,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F34,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F35,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F36,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F37,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F38,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,D41,기호,", 요지: —",줄표 삭제 — 문장을 나누거나 쉼표로,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: —",문장
+자동검증 전용,F54,기호,.tsx 없음 → GAP 문,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"구현 위치 실존 안 함: MainGrid.tsx 없음, SubGrid.tsx 없음 → GAP 문서 보강 항목(화면 결함 아님), 조치 필요에 올리지 않음(2026-10-29)",문장
+자동검증 전용,F56,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F57,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F58,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F59,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F60,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F61,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F62,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F63,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F64,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F65,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F66,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F67,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F68,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F69,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F70,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F71,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F72,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F73,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F74,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F75,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F76,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F77,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F78,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F79,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F80,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F81,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F82,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F83,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F84,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F85,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F86,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F87,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F88,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,D89,기호,", 요지: —",줄표 삭제 — 문장을 나누거나 쉼표로,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: —",문장
+자동검증 전용,F89,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,D90,기호,", 요지: —",줄표 삭제 — 문장을 나누거나 쉼표로,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: —",문장
+자동검증 전용,F90,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,D91,기호,", 요지: —",줄표 삭제 — 문장을 나누거나 쉼표로,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: —",문장
+자동검증 전용,F91,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,D92,기호,", 요지: —",줄표 삭제 — 문장을 나누거나 쉼표로,"GAP 상태 구현 행의 구현 위치(파일:라인)가 TO-BE 소스에 실존, GAP 1행, 요지: —",문장
+자동검증 전용,F92,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F93,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F94,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F95,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F113,기호,.tsx 없음 → GAP 문,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"구현 위치 실존 안 함: MainGrid.tsx 없음 → GAP 문서 보강 항목(화면 결함 아님), 조치 필요에 올리지 않음(2026-10-29)",문장

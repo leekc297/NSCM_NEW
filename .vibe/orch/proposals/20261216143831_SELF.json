@@ -1,0 +1,114 @@
+{
+  "id": "20261216143831_SELF",
+  "at": "2026-12-16T14:38:31+09:00",
+  "ms": 1797399511593,
+  "source": "self",
+  "status": "applied",
+  "sig": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 n건 빼기 rn",
+  "title": "stay_list.csv 에서 move_list 제외 행과 같은 경로 101건 빼기(검증 기대값 다시 잡음)",
+  "evidence": "2026-12-16 측정: stay_list.csv 583행, move_list 구분 '제외' 행과 같은 경로 101건(ov_probe.py Counter 제외 사유 __pycache__ 74, .log 27), 이동·남김 행과 같은 경로 357건(20261216111033_SELF 남김 269행 포함, 의도된 행). 앞선 반영(12-16 14:34)에서 같은 편집으로 482행이 됐으나 기대값 '겹침 2'가 12-13 기준이라 실패함 (반영 실패한 20261213191153_SELF 를 고친 안 · 원인 검증 기대값이 낡음. 반영(2026-12-16 14:34:37)은 stay_list.csv 583행에서 move_list 제외 행과 같은 경로 101행을 지워 482행이 됐고 순번 1..482, BOM, CRLF 유지됨. 안의 기대값 '겹침 2'는 12-13 기준이고, 그 뒤 20261216111033_SELF 가 남김 269행을 더해 check_excl.py:23-24(move_list 전체 경로와 겹침 셈) 출력은 357이 맞는 값임. 검증 2번이 기대 2와 달라 실패 처리되고 편집이 되돌려짐. 지금 측정: 전체 겹침 458, 제외 행 겹침 101(__pycache__ 74, .log 27), 이동·남김 겹침 357, stay 583행)",
+  "targets": [
+    "Doc/vm_multi_project/p9/stay_list.csv"
+  ],
+  "before_after": "stay_list 583행 중 move_list 구분 '제외' 행과 같은 경로 101행 삭제 → 482행, 순번 1..482 다시 매김. BOM, CRLF 유지. 이동·남김 행과 겹치는 357행은 그대로 둠",
+  "verify": "python -c \"import csv;D='Doc/vm_multi_project/p9/';r=lambda p:list(csv.DictReader(open(D+p,encoding='utf-8-sig',newline='')));m=r('move_list.csv');s={x['경로'] for x in r('stay_list.csv')};print(len(s&{x['현재 경로'] for x in m if x['구분']=='제외'}),len(s&{x['현재 경로'] for x in m if x['구분']!='제외'}),len(r('stay_list.csv')))\" 반영 전 '101 357 583' → 반영 뒤 기대 '0 357 482'. python %TEMP%/p9mv/check_excl.py 'stay_list 와 겹침' 반영 전 458 → 기대 357",
+  "rollback": "git checkout -- Doc/vm_multi_project/p9/stay_list.csv 또는 VMO 백업본으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T16:21:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:22:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10033, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:12:37), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1622"
+    },
+    {
+      "at": "2026-12-16T16:22:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:23:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T16:23:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 16:22:45 실행. v1 '101 357 583' → '0 357 482'. v2 'stay_list 와 겹침 458' → 'stay_list 와 겹침 357'. 순번 1..482 연속 True, BOM True, CRLF 483/LF 483. 변경 스크립트 drop 101 keep 482, 원본 다시 쓰기 비교 roundtrip same True · 변경 4개 파일 · 대상 목록 밖 변경 3개: tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261216_1650_사내분석.md",
+      "log": ".vibe\\logs\\2026-12-16T16-22-11_20261216143831SELF_claude_orch.log",
+      "sec": 50,
+      "costUsd": 0.521012,
+      "files": [
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261216_1650_사내분석.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261209120612_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261213191153_SELF",
+  "repairRoot": "20261213191153_SELF",
+  "repairDepth": 1,
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797405709710,
+  "autoFp": "f743349222",
+  "applyStartMs": 1797405731674,
+  "aiEndMs": 1797405781733,
+  "verifyJudge": {
+    "at": "2026-12-16T16:23:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1622",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797405814399,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c 겹침 셈 명령: 반영 전 '101 357 583' → 반영 뒤 '0 357 482'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python %TEMP%/p9mv/check_excl.py 5행 'stay_list 와 겹침': 반영 전 458 → 반영 뒤 357"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "verify_result": "2026-12-16 16:22:45 실행. v1 '101 357 583' → '0 357 482'. v2 'stay_list 와 겹침 458' → 'stay_list 와 겹침 357'. 순번 1..482 연속 True, BOM True, CRLF 483/LF 483. 변경 스크립트 drop 101 keep 482, 원본 다시 쓰기 비교 roundtrip same True",
+    "obsolete": null,
+    "note": "155KB CSV 라 Edit/Write 로 행 101개 삭제와 순번 재부여를 할 수 없어 %TEMP%/p9mv/stay_drop_excl.py(csv 모듈, 다시 쓰기 결과가 원본과 같은지 먼저 확인) 로 고침. 대상 파일 외 변경 없음"
+  },
+  "snap": "prop_20261216143831_SELF",
+  "earlyClosed": "2026-12-16T16:23:34+09:00"
+}

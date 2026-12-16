@@ -148,5 +148,16 @@ fs.writeFileSync(path.join(root, 'orch-improve.js'), 'const g = 2;\n');
 r = run('orch-improve.js', logOf([{ tool: 'Bash', input: { command: REAL_READ[0][1] } }, edit(fp, 'const g = 1;', 'const g = 2;')]), () => false);
 chk('실제 grep 명령 + AI 편집 = undo', r.how === 'undo' && read('orch-improve.js') === 'const g = 1;\n', `${r.how} ${r.why}`);
 
+{ // 개선안 20261215023414_SELF: 사본 복원 복사 일시 실패(UNKNOWN copyfile) 다시 시도 · 계속 실패면 fail + 덮기 전 파일 남음
+  const origC = fs.copyFileSync; const mkc = (nm, before, cur) => { fs.writeFileSync(path.join(snap, nm), before); fs.writeFileSync(path.join(root, nm), cur); };
+  mkc('cp1.js', 'const a = 1;\n', 'const a = 2;\n'); let n = 0, r1;
+  try { fs.copyFileSync = (...a) => { if (++n < 3) { const e = new Error('UNKNOWN: unknown error, copyfile'); e.code = 'UNKNOWN'; throw e; } return origC(...a); };
+    r1 = U.restoreFile({ root, rel: 'cp1.js', snapFile: path.join(snap, 'cp1.js'), info: U.readOps(root, ''), wholeOk: () => true }); } finally { fs.copyFileSync = origC; }
+  chk('복원 복사 UNKNOWN 2번 뒤 성공 = whole, 반영 전 내용', r1.how === 'whole' && n === 3 && fs.readFileSync(path.join(root, 'cp1.js'), 'utf8') === 'const a = 1;\n', `${r1.how} 시도 ${n}`);
+  mkc('cp2.js', 'const b = 1;\n', 'const b = 2;\n'); let r2;
+  try { fs.copyFileSync = () => { const e = new Error('EBUSY'); e.code = 'EBUSY'; throw e; };
+    r2 = U.restoreFile({ root, rel: 'cp2.js', snapFile: path.join(snap, 'cp2.js'), info: U.readOps(root, ''), wholeOk: () => true }); } finally { fs.copyFileSync = origC; }
+  chk('복원 복사 계속 실패 = fail, 덮기 전 파일 남음', r2.how === 'fail' && !!r2.keep && fs.readFileSync(path.join(root, r2.keep), 'utf8') === 'const b = 2;\n', JSON.stringify(r2));
+}
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

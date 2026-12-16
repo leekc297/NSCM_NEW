@@ -3,7 +3,7 @@
   "at": "2026-12-13T20:45:26+09:00",
   "ms": 1797162326083,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "부분표 vm_items.csv 의 class n건을 합본 asset_class.csv 와 맞춤",
   "title": "부분표 vm_items.csv 의 class 12건을 합본 asset_class.csv 와 맞춤",
   "evidence": "부분표 5 건수가 vm_items.csv 는 BASE 63, BASE-TPL 34 이고 합본은 BASE 75, BASE-TPL 22 임. 2026-12-02 판과 비교하면 합본의 부분표 5 에서 BASE-TPL → BASE 12건",
@@ -19,13 +19,152 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:01:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:01:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0801"
+    },
+    {
+      "at": "2026-12-16T08:01:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:02:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:02:57+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 08:02:32 python -I csv 대조. 반영 전 → 반영 뒤: BASE 59/66 → 66/66, BASE-TPL 29/22 → 22/22, PACK 18/18, PROJECT 29/29, 다른 행 7건 → 0건. diff 결과 vm_items.csv 바뀐 줄 7(Q046, Q050, Q086, Q087, Q088, Q089, Q091). 'grep -c \"종전 값(BASE 63\" asset_class_summary.md' 결과 0 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T08-01-43_20261213204526SELF_claude_orch.log",
+      "sec": 71,
+      "costUsd": 0.6671007999999999,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "Doc/vm_multi_project/p1/paths_after.json",
+        "Doc/vm_multi_project/p1/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/summary.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p9/_v1.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:09:44+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216080944_SELF 로 다시 올림(자동 반영). 원인 반영 결과 vm_items.csv 와 합본 asset_class.csv 5번 부분이 일치했음(08:02:32 대조, 기본 66/66, 템플릿 22/22, 행 135/135, 다른 행 7 → 0건). 실패 원인은 검증 기대값임. 안 verify 의 '기대값 75/75, 22/22' 는 대상 밖 합본 asset_class.csv 의 절대값이고, 합본이 2026-12-16 08:01:51 에 다시 쓰여 5번 부분이 135행, 기본 66건이 됨. 반영 결과 verify_items n=2 note 에 '75/75 는 나올 수 없음' 기록됨(repair_20261213204526_SELF.json result). 근거의 12건도 지금 값과 다름. 12-16 지금 측정 = 분류 칸만 다른 행 7건(Q046, Q050, Q086, Q087, Q088, Q089, Q091), 부분표 BASE 59, BASE-TPL 29, 합본 BASE 66, BASE-TPL 22. asset_class_summary.md:39 의 종전 값 설명 줄 남아 있음."
+    },
+    {
+      "at": "2026-12-16 08:09:44",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216080944_SELF 에 포함됨(등록 안 함): 개선안 20261213204526_SELF 기대값 바로잡음 기록(75/75 → 66/66)"
+    },
+    {
+      "at": "2026-12-16 08:09:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216080945_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203192545_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375677626,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797375703216,
+  "aiEndMs": 1797375774438,
+  "verifyJudge": {
+    "at": "2026-12-16T08:02:57+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv 대조(2026-12-16 08:02:32): vm_items.csv 와 asset_class.csv part 5 의 class별 행 수 BASE 66/66, BASE-TPL 22/22, PACK 18/18, PROJECT 29/29, 행 135/135, 행 단위 전 칸 차이 0건. 반영 전 BASE 59/66, BASE-TPL 29/22, 다른 행 7건(class 칸만)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "BASE 66/66, BASE-TPL 22/22",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 BASE 59/66, BASE-TPL 29/22 → 반영 뒤 BASE 66/66, BASE-TPL 22/22. 적힌 기대값 75/75 는 합본이 12-16 08:01 에 다시 쓰여 part 5 가 135행(BASE 66)이라 나올 수 없음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+      "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "verify_result": "2026-12-16 08:02:32 python -I csv 대조. 반영 전 → 반영 뒤: BASE 59/66 → 66/66, BASE-TPL 29/22 → 22/22, PACK 18/18, PROJECT 29/29, 다른 행 7건 → 0건. diff 결과 vm_items.csv 바뀐 줄 7(Q046, Q050, Q086, Q087, Q088, Q089, Q091). 'grep -c \"종전 값(BASE 63\" asset_class_summary.md' 결과 0",
+    "obsolete": null,
+    "followups": [
+      {
+        "title": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
+        "evidence": "asset_class_summary.md:15 부분표 5 = 143행, BASE 75, BASE-TPL 22, PROJECT 28, :20 합계 1,482. 2026-12-16 08:02 측정 합본 part 5 = 135행, BASE 66, BASE-TPL 22, PACK 18, PROJECT 29, asset_class.csv 1,475줄(머리 포함)",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_summary.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "표 5행 143/75/22/18/28 → 135/66/22/18/29, 합계, 검증 절 행 수 식을 합본 08:01 판 기준으로 갱신",
+        "verify": "python csv 로 part별 class 집계 뒤 표 값과 대조. 지금 part 5 표 143행, 합본 135행. 기대 표 = 합본 값",
+        "rollback": "이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "개선안 20261213204526_SELF 기대값 바로잡음 기록(75/75 → 66/66)",
+        "evidence": "개선안 기대값 BASE 75/75, BASE-TPL 22/22. 반영 시점 합본 part 5 BASE 66, 135행(asset_class.csv 2026-12-16 08:01:51 수정). 다른 행 7건으로 근거의 12건과 다름",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기록만 함. 파일 변경 없음",
+        "verify": "합본 part 5 BASE 수 재확인. 지금 66",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ],
+    "note": "합본 asset_class.csv 는 다른 안 20261213182939_SELF 가 고치는 파일이라 읽기만 함. 요약 문서는 고치기 직전에 다시 확인했고, 12-13 21:36 판 뒤로 바뀌지 않아 차이 설명 줄 1줄만 지움. 반영 전 7건은 개선안 근거의 12건과 다름(합본이 12-16 08:01 에 다시 쓰임). 소요 약 2분이며 쉼표가 든 kind 칸 처리로 스크립트를 1번 고침."
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T08:09:43+09:00",
+    "decision": "revise",
+    "cause": "반영 결과 vm_items.csv 와 합본 asset_class.csv 5번 부분이 일치했음(08:02:32 대조, 기본 66/66, 템플릿 22/22, 행 135/135, 다른 행 7 → 0건). 실패 원인은 검증 기대값임. 안 verify 의 '기대값 75/75, 22/22' 는 대상 밖 합본 asset_class.csv 의 절대값이고, 합본이 2026-12-16 08:01:51 에 다시 쓰여 5번 부분이 135행, 기본 66건이 됨. 반영 결과 verify_items n=2 note 에 '75/75 는 나올 수 없음' 기록됨(repair_20261213204526_SELF.json result). 근거의 12건도 지금 값과 다름. 12-16 지금 측정 = 분류 칸만 다른 행 7건(Q046, Q050, Q086, Q087, Q088, Q089, Q091), 부분표 BASE 59, BASE-TPL 29, 합본 BASE 66, BASE-TPL 22. asset_class_summary.md:39 의 종전 값 설명 줄 남아 있음.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T08-08-16_claude_orch.log",
+    "costUsd": 0.7418582,
+    "sec": 86
+  },
+  "supersededBy": "20261216080944_SELF"
 }

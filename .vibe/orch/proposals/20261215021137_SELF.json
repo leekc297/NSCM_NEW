@@ -3,7 +3,7 @@
   "at": "2026-12-15T02:11:37+09:00",
   "ms": 1797268297184,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn 미해결 사건 개선안 대기 분리 오래된 순",
   "title": "S7 미해결 사건 목록을 '개선안 대기'와 '기다리는 안 없음'으로 나누고, 기다리는 안 없는 사건을 오래된 순으로 먼저 보임",
   "evidence": "orch-selfcheck.js:562-563 은 stale 을 이름순 최신 10건만 items 에 넣음. diag_in.json S7 은 stale 52건 중 27~42시간째 10건만 보임. 이 10건은 모두 handler.ref 가 있고, 가리키는 안 9개 중 8개가 pending 임(20261213180801_SELF, 20261213210557_INC, 20261213164846_SELF, 20261212182225_INC, 20261213024703_INC, 20261213101909_INC, 20261213080806_INC, 20261213072011_INC). 나머지 20261213160613_INC 는 점검 뒤 applied 됨. 반영이 끝났는데 열린 12-04 사건 5건(20261204_072239, 080409, 111313, 172207, 220551)은 목록에 나오지 않음",
@@ -103,7 +103,76 @@
   "levelWhy": "자가진단 표시 1곳(orch-selfcheck.js:563). 사건 처리 동작은 바뀌지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T15:52:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T15:58:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10030, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/user_manual.py), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261216_self1552"
+    },
+    {
+      "at": "2026-12-16T15:58:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:58:42+09:00",
+      "by": "VMO",
+      "what": "AI 호출을 시작하지 못함(PC 메모리 부족(커밋 86.6%(기준 85%), 측정 2026-12-16 15:57:05)). 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T16:00:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:00:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:58:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1600"
+    },
+    {
+      "at": "2026-12-16T16:01:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:05:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 88개 파일 통과, 시험 85개 통과(77.8초), 문장 규칙 위반 0 · 86.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T16:05:24+09:00",
+      "by": "VMO",
+      "what": "changed_files 에 결과 JSON 에 없던 대상 파일 1개 더함: tools/VibeManager/test/t_orch_bjrun.js"
+    },
+    {
+      "at": "2026-12-16T16:05:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤: t_orch_selfcheck.js ALL PASS(2026-12-16 16:01:55) → ALL PASS(2026-12-16 16:03:24, S7-가, S7-나, S7-다 PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: '문장 507 | 위반 0' (반영 전 0 → 반영 뒤 0). 새 시험을 반영 전 코드에 돌려 FAIL 을 보는 확인은 미실행(남은 시간). 전체 시험 run_all.js 는 묶음 지시로  · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T16-01-17_20261215021137SELF_claude_orch.log",
+      "sec": 151,
+      "costUsd": 1.3510035999999996,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:07:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T16:06:05+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -200,7 +269,64 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797269499107,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797404424338,
+  "autoFp": "0c01e1f47c",
+  "applyStartMs": 1797404477253,
+  "aiEndMs": 1797404628415,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-16T16:03:54+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 88개 파일 통과, 시험 85개 통과(77.8초), 문장 규칙 위반 0 · 86.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1600",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797404723021,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 반영 전 ALL PASS(16:01:55) → 반영 뒤 ALL PASS(16:03:24). node --check orch-selfcheck.js, t_orch_selfcheck.js 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "더한 시험 3개 통과: (S7-가) 안 pending 사건 12건 = [\"S7|stale|waiting\"] / (S7-나) 안 applied 인 40시간 된 사건이 첫 줄, 다음 24.5시간 사건, 마지막 S7|stale|waiting, detail 끝 '안 상태 TS7_DONE applied' / (S7-다) [stale 14, staleWaiting 12, staleNoWait 2]. 첫 실행은 시험 자료의 대기 사건 5건이 19~23시간 전으로 24시간 기준 밖이라 FAIL [9,7,2], 자료 시각을 25~30.5시간 전으로 고친 뒤 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js",
+      "tools/VibeManager/test/t_orch_bjrun.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: t_orch_selfcheck.js ALL PASS(2026-12-16 16:01:55) → ALL PASS(2026-12-16 16:03:24, S7-가, S7-나, S7-다 PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: '문장 507 | 위반 0' (반영 전 0 → 반영 뒤 0). 새 시험을 반영 전 코드에 돌려 FAIL 을 보는 확인은 미실행(남은 시간). 전체 시험 run_all.js 는 묶음 지시로 미실행",
+    "obsolete": null,
+    "note": "S7 stale 사건을 proposal, handler.ref 안 상태로 나눔. 대기(pending, approved, applying, apply-failed)는 S7|stale|waiting 1줄(건수, 가장 오래된 사건 id, 시간, 안 id와 상태). 그 밖은 오래된 순 10건, 종전 문구와 키 S7|stale|<id>, detail 끝에 '안 상태 <id> <status>' 또는 '안 상태 없음'. 이 사건 줄이 먼저이고 대기 묶음 줄이 마지막. info.staleWaiting, info.staleNoWait 추가, info.stale 총수 유지. 시험은 만든 사건과 안 파일을 끝에서 지움. targets 의 다른 시험 파일은 고칠 것이 없어 손대지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261215021137_SELF",
+  "earlyClosed": "2026-12-16T16:05:24+09:00",
+  "effectiveMs": 1797404765627,
+  "effectiveAt": "2026-12-16T16:06:05+09:00"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-13T20:25:08+09:00",
   "ms": 1797161108546,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "리허설 사본을 저장소와 같은 줄바꿈 lf 으로 다시 준비하는 순서를 rehearsal_env.md 에 적기",
   "title": "리허설 사본을 저장소와 같은 줄바꿈(LF)으로 다시 준비하는 순서를 rehearsal_env.md 에 적기",
   "evidence": "%TEMP%/p9_rehearsal/VibeCore 의 tools/VibeManager 와 test 에서 저장소 원문은 LF 인데 사본은 CRLF 인 파일 19개(extension.js, t_longsess.js, t_packs.js 등). 시험이 extension.js 에서 줄바꿈 \\n 을 찾아 t_vm_settings.js 와 t_vm_settings_env.js 의 '진행 현황' 항목이 실패함. LF 로 바꾸면 두 항목이 통과함(2026-12-13 20:17 → 20:21 측정). 12-09 15:04 측정 진행기는 git -c core.autocrlf=false apply 를 썼고 그때 t_vm_settings.js 는 통과함",
@@ -18,13 +18,271 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:58:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:58:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0858"
+    },
+    {
+      "at": "2026-12-16T08:59:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 09:02:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:02:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 09:02:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261216090244_SELF, 20261216090245_SELF"
+    },
+    {
+      "at": "2026-12-16 09:02:45",
+      "by": "VMO",
+      "what": "등록하지 않은 추가 항목 1건: 개선안의 반영 전 측정값 19가 지금 24로 바뀜(대상 없음)"
+    },
+    {
+      "at": "2026-12-16T09:02:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 24(기존 사본, 08:59:45) → 반영 뒤 0(적은 명령으로 다시 만든 tools/VibeManager 범위 사본, 09:01:49). 같은 범위에서 조건 없는 git apply 는 21. doc_style.py rehearsal_env.md → '문장 45 | 위반 0' 09:02:15 · 변경 11개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T08-59-07_20261213202508SELF_claude_orch.log",
+      "sec": 213,
+      "costUsd": 1.1197214,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:10:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:13:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0910"
+    },
+    {
+      "at": "2026-12-16T09:13:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:13:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:03.447Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 09:14:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:14:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 09:14:10",
+      "by": "VMO",
+      "what": "등록하지 않은 추가 항목 1건: 개선안의 반영 전 측정값 19가 지금 24로 바뀜(대상 없음)"
+    },
+    {
+      "at": "2026-12-16T09:14:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 24(기존 사본, 08:59:45) → 반영 뒤 0(적은 명령으로 다시 만든 tools/VibeManager 범위 사본, 09:01:49). 같은 범위에서 조건 없는 git apply 는 21. doc_style.py rehearsal_env.md → '문장 45 | 위반 0' 09:02:15 · 변경 7개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-59-07_20261213202508SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/orch-batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:42:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:43:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0943"
+    },
+    {
+      "at": "2026-12-16T09:44:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:44:11+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:00.670Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 09:44:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:44:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 09:45:01",
+      "by": "VMO",
+      "what": "등록하지 않은 추가 항목 1건: 개선안의 반영 전 측정값 19가 지금 24로 바뀜(대상 없음)"
+    },
+    {
+      "at": "2026-12-16T09:45:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 24(기존 사본, 08:59:45) → 반영 뒤 0(적은 명령으로 다시 만든 tools/VibeManager 범위 사본, 09:01:49). 같은 범위에서 조건 없는 git apply 는 21. doc_style.py rehearsal_env.md → '문장 45 | 위반 0' 09:02:15 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-59-07_20261213202508SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209150717_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381776153,
+  "autoFp": "2b2962ab3f",
+  "applyStartMs": 1797381851185,
+  "aiEndMs": 1797381851326,
+  "verifyJudge": {
+    "at": "2026-12-16T09:44:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0943",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전: python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/VibeCore tools/VibeManager → count 24(test 12), 2026-12-16 08:59:45. 개선안 기재값 19와 다름. 12-13 측정 뒤 사본, 저장소 변경분임. 반영 뒤: 적은 순서(복사 → 패치)로 tools/VibeManager 만 다시 만든 사본 eol_scoped.py rejlf(git -c core.autocrlf=false apply --reject) → 'rejlf count 0 test 0' 09:01:49. 대조 rejplain(git apply --reject) → 'rejplain count 21 test 11'. 사본 전체 재복사는 하지 않음. 1회 480초 넘고 다른 반영이 같은 사본을 씀. 이동 단계는 shutil.copy2 바이트 복사(p9_move.py:157)라 줄바꿈 불변"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/rehearsal_env.md"
+    ],
+    "verify_result": "반영 전 24(기존 사본, 08:59:45) → 반영 뒤 0(적은 명령으로 다시 만든 tools/VibeManager 범위 사본, 09:01:49). 같은 범위에서 조건 없는 git apply 는 21. doc_style.py rehearsal_env.md → '문장 45 | 위반 0' 09:02:15",
+    "obsolete": null,
+    "note": "rehearsal_env.md 에 '패치 적용(줄바꿈 LF 유지)' 절 추가. 패치 순서, git -c core.autocrlf=false apply(--check, 적용, -R 확인), 이동 뒤 연결 전 줄바꿈 확인 명령(%TEMP%/p9_tools/eol_diff.py, count 0 이어야 진행), 측정표 3행을 적음. 저장소 밖 측정 도구 %TEMP%/p9_tools/eol_diff.py, eol_scoped.py 를 새로 만듦. 앞선 반영 20261209153723_SELF 의 node_modules 연결 절은 그대로 둠. 문서가 참조하는 eol_diff.py 는 %TEMP% 에만 있음. proc_check.py 와 같은 방식임",
+    "followups": [
+      {
+        "title": "리허설 패치 적용 스크립트 2개에 core.autocrlf=false 넣기",
+        "evidence": "%TEMP%/p9_tools/p9_rehearsal_apply.py:15,19,23 과 apply_1515.py:10,13,14 가 ['git','apply',...] 를 조건 없이 부름. 범위 사본에서 조건 없이 적용하면 LF→CRLF 21건, autocrlf=false 는 0건(2026-12-16 09:01)",
+        "targets": [
+          "%TEMP%/p9_tools/p9_rehearsal_apply.py",
+          "%TEMP%/p9_tools/apply_1515.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "['git','apply',...] → ['git','-c','core.autocrlf=false','apply',...]",
+        "verify": "스크립트로 적용한 뒤 python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/VibeCore tools/VibeManager. 지금 24, 기대 0",
+        "rollback": "두 스크립트의 git 인자에서 -c core.autocrlf=false 를 뺌",
+        "impact": "fix"
+      },
+      {
+        "title": "vibemanager.diff 를 현재 소스에 맞게 다시 만들기",
+        "evidence": "eol_scoped.py 실행(2026-12-16 09:00~09:01) 출력에서 vibemanager apply_rc 1. 'patch failed: tools/VibeManager/claim_proposal.js:12', 't_orbit_ask.js:37', 'vm-proj...' 절이 적용되지 않음",
+        "targets": [
+          "Doc/vm_multi_project/p9/patches/vibemanager.diff"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "현재 소스에서 --check 실패 → git -c core.autocrlf=false apply --check rc 0",
+        "verify": "tools/VibeManager 를 복사한 사본에서 git -c core.autocrlf=false apply --check --include=tools/VibeManager/* vibemanager.diff. 지금 rc 1, 기대 rc 0",
+        "rollback": "vibemanager.diff 를 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "개선안의 반영 전 측정값 19가 지금 24로 바뀜",
+        "evidence": "eol_diff.py 2026-12-16 08:59:45 count 24(test 12). 개선안 evidence 는 2026-12-13 20:17 측정 19개. 그 뒤 사본, 저장소가 바뀜. 기대값 0은 그대로 유효함",
+        "targets": [],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "기록값 19 → 지금 24",
+        "verify": "python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/VibeCore tools/VibeManager. 지금 24",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213202508_SELF",
+  "earlyClosed": "2026-12-16T09:44:58+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797381898888
 }

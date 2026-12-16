@@ -1,41 +1,28 @@
 {
   "id": "20261202133648_SELF_2",
-  "made": "2026-12-13 22:51:35",
+  "made": "2026-12-16 08:03:17",
   "summary": {
     "keys": 35,
     "compare1_vs_p0_same_time": {
       "label": "(1) 같은 시각 p0_paths.js 종전 계산 대비",
-      "same": 32,
-      "diff": 3,
-      "diff_keys": [
-        "claudeModel",
-        "claudeModelSet",
-        "planModel"
-      ]
+      "same": 35,
+      "diff": 0,
+      "diff_keys": []
     },
     "compare2_vs_baseline": {
       "label": "(2) baseline.json values(12:15) 대비",
       "baseline": "Doc/vm_multi_project/p0/baseline.json",
-      "same": 29,
-      "diff": 6,
+      "same": 33,
+      "diff": 2,
       "diff_keys": [
         "extDir",
-        "claude",
-        "claudeModel",
-        "modelList",
-        "claudeModelSet",
-        "planModel"
+        "claude"
       ],
       "diff_env_keys": [
         "extDir",
         "claude"
       ],
-      "diff_non_env_keys": [
-        "claudeModel",
-        "modelList",
-        "claudeModelSet",
-        "planModel"
-      ]
+      "diff_non_env_keys": []
     },
     "root_source": "env:VIBE_PROJECT",
     "project_file": "C:\\Projects\\NSCM\\vibe\\project.json",
@@ -211,11 +198,18 @@
       "cause": ""
     },
     {
-      "key": "claudeModel",
+      "key": "claudeModelSet",
       "before": "",
-      "after": "claude-opus-5-5",
-      "same": false,
-      "cause": "계산식 차이"
+      "after": "",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "planModel",
+      "before": "",
+      "after": "",
+      "same": true,
+      "cause": ""
     },
     {
       "key": "modelList",
@@ -279,6 +273,13 @@
           "label": "haiku (최신 Haiku 별칭)"
         }
       ],
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "claudeModel",
+      "before": "claude-opus-5-5",
+      "after": "claude-opus-5-5",
       "same": true,
       "cause": ""
     },
@@ -348,18 +349,6 @@
       ],
       "same": true,
       "cause": ""
-    },
-    {
-      "key": "claudeModelSet",
-      "after": "",
-      "same": false,
-      "cause": "종전 계산에 키 없음"
-    },
-    {
-      "key": "planModel",
-      "after": "",
-      "same": false,
-      "cause": "종전 계산에 키 없음"
     }
   ],
   "compare2": [
@@ -553,26 +542,34 @@
       "after": "claude",
       "same": false,
       "env_key": true,
-      "cause": "Claude CLI 자동 선택 결과가 바뀜(설치된 Claude Code 확장 2.1.333 → claude). 계산식 차이 아님. 후보 = C:\\Users\\LG\\.local\\bin\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe = ?"
+      "cause": "Claude CLI 자동 선택 결과가 바뀜(설치된 Claude Code 확장 2.1.333 → claude). 계산식 차이 아님. 후보 = C:\\Users\\LG\\.local\\bin\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.347-win32-x64\\resources\\native-binary\\claude.exe = ?"
     },
     {
-      "key": "claudeModel",
+      "key": "claudeModelSet",
       "before": "",
-      "after": "claude-opus-5-5",
-      "same": false,
+      "after": "",
+      "same": true,
       "env_key": false,
-      "cause": "계산식 차이"
+      "cause": ""
+    },
+    {
+      "key": "planModel",
+      "before": "",
+      "after": "",
+      "same": true,
+      "env_key": false,
+      "cause": ""
     },
     {
       "key": "modelList",
       "before": [
         {
-          "id": "claude-opus-5-5",
-          "label": "Opus 5.5"
+          "id": "claude-fable-5-2",
+          "label": "Fable 5.2"
         },
         {
-          "id": "claude-fable-5-1",
-          "label": "Fable 5.1"
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -625,9 +622,17 @@
           "label": "haiku (최신 Haiku 별칭)"
         }
       ],
-      "same": false,
+      "same": true,
       "env_key": false,
-      "cause": "12:15 이후 설정 또는 파일 변경(종전 계산도 같은 값)"
+      "cause": ""
+    },
+    {
+      "key": "claudeModel",
+      "before": "claude-opus-5-5",
+      "after": "claude-opus-5-5",
+      "same": true,
+      "env_key": false,
+      "cause": ""
     },
     {
       "key": "permissionMode",
@@ -702,20 +707,6 @@
       "same": true,
       "env_key": false,
       "cause": ""
-    },
-    {
-      "key": "claudeModelSet",
-      "after": "",
-      "same": false,
-      "env_key": false,
-      "cause": "baseline 에 키 없음"
-    },
-    {
-      "key": "planModel",
-      "after": "",
-      "same": false,
-      "env_key": false,
-      "cause": "baseline 에 키 없음"
     }
   ]
 }

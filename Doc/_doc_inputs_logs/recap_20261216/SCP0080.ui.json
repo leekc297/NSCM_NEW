@@ -1,0 +1,135 @@
+{
+ "title": "Model Code Master",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Operation",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model Attribute",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총4,655건",
+   "headers": [
+    "Div",
+    "Operation",
+    "Model Type",
+    "Model",
+    "Manage Code",
+    "PIC",
+    "Reference data",
+    "Production Model",
+    "NickName",
+    "Assy Code",
+    "Cell Nickname",
+    "Replacement code",
+    "Product level1",
+    "Product level2",
+    "Product level3",
+    "ID",
+    "Name",
+    "GPLM Cell Conversion factor",
+    "Replacement Y/N",
+    "Discontinuation of SCP"
+   ],
+   "visibleRows": 38,
+   "x": 270,
+   "y": 236,
+   "w": 1620,
+   "h": 808
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0080",
+ "menu": "Model Code Master",
+ "url": "/view/SCP0080",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:47:45.608Z"
+}

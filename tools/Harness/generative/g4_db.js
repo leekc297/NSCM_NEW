@@ -7,8 +7,10 @@
 //     조직 키 orgKey   S 회사 · M, L 회사 + 사업장 · E 테넌트 + 그룹 + 회사 + 사업장. 표마다 앞 칸, 기본 키 앞부분
 //     이력·감사 audit  전 등급 등록·수정 칸 · M 이상 <표>_HIST 변경 이력 표 · L 이상 SYS_AUDIT_LOG, SYS_PRIV_ACCESS_LOG · E 서명 칸, SYS_RETENTION_POLICY
 //                      표·칸 이름 = tools/catalog/scale_profiles.json audit.gen 과 같음(대조 시험 t_gen_db.js ⑫). 이름을 바꾸면 두 곳을 같이 고침
-//     다국어 i18n      L 이상 SYS_LANG, 이름 칸(_NM) 있는 표의 <표>_LANG · E SYS_CURRENCY, SYS_EXCH_RATE
-//     번호 codeScheme  M 이상 SYS_CODE_GRP, SYS_CODE · L 이상 SYS_NUM_RULE(번호 규칙)
+//                      조직 기준 표 S TB_COMPANY · M 이상 TB_PLANT · L 이상 TB_COMP_PLANT_MAP · E TB_TENANT, TB_GROUP(개선안 20261213141903_SELF)
+//     다국어 i18n      M 이상 TB_MSG · L 이상 SYS_LANG, TB_CODE_LANG, TB_MENU_LANG, 이름 칸(_NM) 있는 표의 <표>_LANG · E SYS_CURRENCY, SYS_EXCH_RATE, TB_TIMEZONE
+//     번호 codeScheme  전 등급 SYS_CODE · M 이상 SYS_CODE_GRP · L 이상 SYS_NUM_RULE(번호 규칙), TB_NUM_SEQ(채번 일련번호)
+//                      표 목록 = scale_profiles.json orgKey, codeNumbering, localeCurrency gen(대조 시험 t_gen_db.js ⑫-3)
 //     인터페이스 interface M 이상 TB_IF_FILE_LOG(파일 연동) · L 이상 TB_IF_MASTER, TB_IF_LOG, TB_BATCH_JOB, TB_BATCH_LOG(API 연동, 배치)
 //     성능 perf        전 등급 FK 칸 인덱스 · M 이상 상태 칸, 필수 일자 칸 인덱스 · L 이상 이력 표 일시 인덱스, SYS_RETENTION_POLICY · E 필수 일자 칸 있는 표 REG_DT 월 파티션
 //     화면 screen      L 이상 TB_USER_GRID_LAYOUT(그리드 칸 순서, 너비 개인화 저장)
@@ -111,18 +113,58 @@ function commonTables(prof, grade) {
   const out = [];
   const audit = AUDIT_COLS.map(c => Object.assign({}, c));
   const org = () => orgCols(grade);
+  const aud = () => AUDIT_COLS.map(c => Object.assign({}, c));
+  // 조직 기준 표(개선안 20261213141903_SELF · scale_profiles.json orgKey.gen tables, inherits 펼침)
+  //   S TB_COMPANY · M + TB_PLANT · L + TB_COMP_PLANT_MAP · E + TB_TENANT, TB_GROUP. 기본 키 = 조직 키 중 그 단계까지
+  const okeys = ORG_COLS[grade];
+  const upTo = id => okeys.slice(0, okeys.indexOf(id) + 1);
+  const above = id => okeys.slice(0, okeys.indexOf(id));
+  const ocols = ids => ids.map(id => col(id, ORG_NAME[id], 'code', true));
+  if (okeys.includes('TENANT_ID')) {
+    out.push({ name: 'TB_TENANT', label: '테넌트', kind: 'common', item: 'orgKey',
+      cols: ocols(upTo('TENANT_ID')).concat([col('TENANT_NM', '테넌트 이름', 'text', true), col('USE_YN', '사용 여부', 'flag', true)], aud()),
+      pk: upTo('TENANT_ID'), fks: [], indexes: [] });
+  }
+  if (okeys.includes('GROUP_CD')) {
+    out.push({ name: 'TB_GROUP', label: '그룹', kind: 'common', item: 'orgKey',
+      cols: ocols(upTo('GROUP_CD')).concat([col('GROUP_NM', '그룹 이름', 'text', true), col('USE_YN', '사용 여부', 'flag', true)], aud()),
+      pk: upTo('GROUP_CD'), fks: above('GROUP_CD').length ? [{ cols: above('GROUP_CD'), refTable: 'TB_TENANT', refCols: above('GROUP_CD') }] : [], indexes: [] });
+  }
+  out.push({ name: 'TB_COMPANY', label: '회사', kind: 'common', item: 'orgKey',
+    cols: ocols(upTo('COMPANY_CD')).concat([col('COMPANY_NM', '회사 이름', 'text', true), col('USE_YN', '사용 여부', 'flag', true)], aud()),
+    pk: upTo('COMPANY_CD'), fks: above('COMPANY_CD').length ? [{ cols: above('COMPANY_CD'), refTable: 'TB_GROUP', refCols: above('COMPANY_CD') }] : [], indexes: [] });
+  if (okeys.includes('PLANT_CD')) {
+    out.push({ name: 'TB_PLANT', label: '사업장', kind: 'common', item: 'orgKey',
+      cols: ocols(upTo('PLANT_CD')).concat([col('PLANT_NM', '사업장 이름', 'text', true), col('USE_YN', '사용 여부', 'flag', true)], aud()),
+      pk: upTo('PLANT_CD'), fks: [{ cols: upTo('COMPANY_CD'), refTable: 'TB_COMPANY', refCols: upTo('COMPANY_CD') }], indexes: [] });
+  }
+  if (atLeast(grade, 'L') && okeys.includes('PLANT_CD')) {
+    // 회사별 사용 사업장(회사 n, 회사별 사업장 n). 다른 회사 소속 사업장을 쓰는 회사를 OWN_COMPANY_CD 로 연결
+    const head = above('COMPANY_CD');
+    out.push({ name: 'TB_COMP_PLANT_MAP', label: '회사별 사업장', kind: 'common', item: 'orgKey',
+      cols: ocols(upTo('COMPANY_CD')).concat([col('OWN_COMPANY_CD', '사업장 소속 회사 코드', 'code', true), col('PLANT_CD', ORG_NAME.PLANT_CD, 'code', true), col('DEFAULT_YN', '기본 사업장 여부', 'flag', true), col('USE_YN', '사용 여부', 'flag', true)], aud()),
+      pk: upTo('COMPANY_CD').concat(['OWN_COMPANY_CD', 'PLANT_CD']),
+      fks: [{ cols: upTo('COMPANY_CD'), refTable: 'TB_COMPANY', refCols: upTo('COMPANY_CD') },
+        { cols: head.concat(['OWN_COMPANY_CD', 'PLANT_CD']), refTable: 'TB_PLANT', refCols: upTo('PLANT_CD') }],
+      indexes: [{ cols: head.concat(['OWN_COMPANY_CD', 'PLANT_CD']), why: '사업장별 사용 회사 조회' }] });
+  }
+  // 공통 코드 = S 부터 SYS_CODE(scale_profiles codeNumbering.gen.S) · M 부터 SYS_CODE_GRP 와 FK
   if (atLeast(it('codeScheme'), 'M')) {
     out.push({ name: 'SYS_CODE_GRP', label: '공통 코드 그룹', kind: 'common', item: 'codeScheme',
       cols: org().concat([col('GRP_CD', '코드 그룹', 'code', true), col('GRP_NM', '코드 그룹 이름', 'text', true), col('USE_YN', '사용 여부', 'flag', true)], audit),
       pk: ORG_COLS[grade].concat(['GRP_CD']), fks: [], indexes: [] });
-    out.push({ name: 'SYS_CODE', label: '공통 코드', kind: 'common', item: 'codeScheme',
-      cols: org().concat([col('GRP_CD', '코드 그룹', 'code', true), col('CODE_CD', '코드', 'code', true), col('CODE_NM', '코드 이름', 'text', true), col('SORT_SEQ', '정렬 순서', 'number', false), col('USE_YN', '사용 여부', 'flag', true)], AUDIT_COLS.map(c => Object.assign({}, c))),
-      pk: ORG_COLS[grade].concat(['GRP_CD', 'CODE_CD']), fks: [{ cols: ORG_COLS[grade].concat(['GRP_CD']), refTable: 'SYS_CODE_GRP', refCols: ORG_COLS[grade].concat(['GRP_CD']) }], indexes: [] });
   }
+  out.push({ name: 'SYS_CODE', label: '공통 코드', kind: 'common', item: 'codeScheme',
+    cols: org().concat([col('GRP_CD', '코드 그룹', 'code', true), col('CODE_CD', '코드', 'code', true), col('CODE_NM', '코드 이름', 'text', true), col('SORT_SEQ', '정렬 순서', 'number', false), col('USE_YN', '사용 여부', 'flag', true)], aud()),
+    pk: ORG_COLS[grade].concat(['GRP_CD', 'CODE_CD']), fks: atLeast(it('codeScheme'), 'M') ? [{ cols: ORG_COLS[grade].concat(['GRP_CD']), refTable: 'SYS_CODE_GRP', refCols: ORG_COLS[grade].concat(['GRP_CD']) }] : [], indexes: [] });
   if (atLeast(it('codeScheme'), 'L')) {
     out.push({ name: 'SYS_NUM_RULE', label: '번호 규칙', kind: 'common', item: 'codeScheme',
       cols: org().concat([col('RULE_CD', '번호 규칙 코드', 'code', true), col('RULE_NM', '번호 규칙 이름', 'text', true), col('PREFIX', '앞 글자', 'code', false), col('DATE_FMT', '일자 형식', 'code', false), col('SEQ_LEN', '일련번호 자리수', 'number', true), col('RESET_UNIT', '초기화 단위', 'code', true), col('LAST_KEY', '마지막 기준 값', 'code', false), col('LAST_SEQ', '마지막 일련번호', 'number', true)], AUDIT_COLS.map(c => Object.assign({}, c))),
       pk: ORG_COLS[grade].concat(['RULE_CD']), fks: [], indexes: [] });
+    // 채번 일련번호(scale_profiles codeNumbering.gen.L '채번 함수'). 규칙, 기준 값(일자 등)마다 마지막 번호 1행
+    out.push({ name: 'TB_NUM_SEQ', label: '채번 일련번호', kind: 'common', item: 'codeScheme',
+      cols: org().concat([col('RULE_CD', '번호 규칙 코드', 'code', true), col('SEQ_KEY', '기준 값', 'code', true), col('LAST_SEQ', '마지막 일련번호', 'number', true)], aud()),
+      pk: ORG_COLS[grade].concat(['RULE_CD', 'SEQ_KEY']), fks: [{ cols: ORG_COLS[grade].concat(['RULE_CD']), refTable: 'SYS_NUM_RULE', refCols: ORG_COLS[grade].concat(['RULE_CD']) }], indexes: [] });
   }
   if (atLeast(it('audit'), 'L')) {
     const sign = atLeast(it('audit'), 'E') ? [col('SIGN_ID', '서명자', 'code', false), col('SIGN_DT', '서명 일시', 'datetime', false), col('SIGN_HASH', '서명 해시', 'text', false)] : [];
@@ -144,7 +186,27 @@ function commonTables(prof, grade) {
       cols: [col('LANG_CD', '언어 코드', 'lang', true), col('LANG_NM', '언어 이름', 'text', true), col('USE_YN', '사용 여부', 'flag', true)],
       pk: ['LANG_CD'], fks: [], indexes: [] });
   }
+  // 다국어 문구, 이름 표(개선안 20261213141903_SELF · scale_profiles localeCurrency.gen M TB_MSG, L TB_CODE_LANG, TB_MENU_LANG, E TB_TIMEZONE)
+  //   언어 FK(SYS_LANG) = 언어 표가 생기는 L 부터
+  const langFk = atLeast(it('i18n'), 'L') ? [{ cols: ['LANG_CD'], refTable: 'SYS_LANG', refCols: ['LANG_CD'] }] : [];
+  if (atLeast(it('i18n'), 'M')) {
+    out.push({ name: 'TB_MSG', label: '문구', kind: 'common', item: 'i18n',
+      cols: [col('MSG_CD', '문구 코드', 'code', true), col('LANG_CD', '언어 코드', 'lang', true), col('MSG_TEXT', '문구 내용', 'text', true), col('MSG_TYPE', '문구 구분', 'code', false)].concat(aud()),
+      pk: ['MSG_CD', 'LANG_CD'], fks: langFk.slice(), indexes: [] });
+  }
+  if (atLeast(it('i18n'), 'L')) {
+    const ck = ORG_COLS[grade].concat(['GRP_CD', 'CODE_CD']);
+    out.push({ name: 'TB_CODE_LANG', label: '공통 코드 다국어', kind: 'common', item: 'i18n',
+      cols: org().concat([col('GRP_CD', '코드 그룹', 'code', true), col('CODE_CD', '코드', 'code', true), col('LANG_CD', '언어 코드', 'lang', true), col('CODE_NM', '코드 이름', 'text', true)], aud()),
+      pk: ck.concat(['LANG_CD']), fks: [{ cols: ck, refTable: 'SYS_CODE', refCols: ck }].concat(langFk), indexes: [] });
+    out.push({ name: 'TB_MENU_LANG', label: '메뉴 다국어', kind: 'common', item: 'i18n',
+      cols: [col('MENU_ID', '메뉴 ID', 'code', true), col('LANG_CD', '언어 코드', 'lang', true), col('MENU_NM', '메뉴 이름', 'text', true)].concat(aud()),
+      pk: ['MENU_ID', 'LANG_CD'], fks: langFk.slice(), indexes: [] });
+  }
   if (atLeast(it('i18n'), 'E')) {
+    out.push({ name: 'TB_TIMEZONE', label: '시간대', kind: 'common', item: 'i18n',
+      cols: [col('TZ_CD', '시간대 코드', 'code', true), col('TZ_NM', '시간대 이름', 'text', true), col('UTC_OFFSET', 'UTC 차이', 'code', true), col('USE_YN', '사용 여부', 'flag', true)].concat(aud()),
+      pk: ['TZ_CD'], fks: [], indexes: [] });
     out.push({ name: 'SYS_CURRENCY', label: '통화', kind: 'common', item: 'i18n',
       cols: [col('CUR_CD', '통화 코드', 'code', true), col('CUR_NM', '통화 이름', 'text', true), col('DEC_LEN', '소수 자리수', 'number', true), col('USE_YN', '사용 여부', 'flag', true)],
       pk: ['CUR_CD'], fks: [], indexes: [] });

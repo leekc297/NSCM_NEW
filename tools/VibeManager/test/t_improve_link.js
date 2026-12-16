@@ -35,7 +35,7 @@ chk('9 titleSim 같은 제목 1', im.titleSim('가 나다 라마', '가 나다 �
 // ③ ④ 원문 확인
 const S = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8'); const G = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
 chk('10 반영 지시문에 먼저 반영된 안 목록과 resolved_by', /laterOnSame\(pr\)/.test(S) && /resolved_by 에 그 안 id/.test(S));
-chk('11 resolved_by = 목록에 있는 id, 바뀐 파일 0 일 때만 대체', /rbOk = rb && laterOnSame\(pr\)\.some/.test(S) && /rbOk && !files\.length/.test(S) && /cur\.status = 'superseded'; cur\.supersededBy = rb/.test(S));
+chk('11 resolved_by = 목록에 있는 id, 대상 변경 0, 대상 밖은 실행 기록 읽음 + AI 편집 0 일 때만 대체', /rbOk = rb && laterOnSame\(pr\)\.some/.test(S) && /rbOk && files && !rbHit\.length && \(!files\.length \|\| set\.info\.ok && !set\.aiNew\.length/.test(S) && /cur\.status = 'superseded'; cur\.supersededBy = rb/.test(S));
 chk('12 사건 해결 뒤 같은 문제 사건 닫음', /if \(status === 'resolved'\) \{ try \{ sameIssueDone\(inc\)/.test(G) && /key\(x\) !== k/.test(G) && /j\.manual/.test(G));
 chk('13 sameIssueDone 대기열 비면 0', agent.sameIssueDone({ id: 'x', rule: 'R1', title: 't' }) === 0);
 // 개선안 20261211160454_SELF: 다른 시각에 올라온 같은 출처 안 비교, 제목 '<id> 와 같음', 해결됨 + 시험만 바꾼 반영 = 대체
@@ -86,13 +86,30 @@ const tick = () => new Promise(r => setImmediate(r)); const cp = require('child_
     const OLD = '20261210999810_INC', FAR = '20261210999811_INC'; pv(OLD, now - 9000000, TV, { status: 'applied', appliedMs: now - 7300000 }); pv(FAR, now - 9000000, ['tools/VibeManager/zz-far.js'], { status: 'applied', appliedMs: now - 1000 });
     const ids = im.laterOnSame(im.get(CS[0])).map(x => x.id); chk('21b 앞선 반영 9건이면 가장 이른 안도 laterOnSame 에 있음', ids.length === 9 && ids[8] === FIX, ids.join());
     chk('21c 이 안 등록 전에 반영된 안은 없음', !ids.includes(OLD)); chk('21d 다른 파일 안은 없음', !ids.includes(FAR));
-    const CSV = ['Doc/_doc_style/orch-usercheck.js.style.csv', 'Doc/_doc_style/orch-vision.js.style.csv'];
+    const CSV = ['Doc/_doc_style/orch-usercheck.js.style.csv', 'Doc/_doc_style/orch-vision.js.style.csv']; const LOG21 = '.vibe/logs/t_link_21e.log'; W(LOG21, '{"type":"system"}\n'); // 개선안 20261212144520_INC: 대상 밖 변경 대체는 실행 기록을 읽은 때만
     for (const id of CS) {
-      agent.runClaude = async () => { for (const f of CSV) W(f, `${id}\n`); return { ok: true, code: 0, ms: 5, costUsd: 0, log: '', text: '```json\n' + JSON.stringify({ applied: false, already_applied: false, verified: true, resolved_by: FIX, changed_files: [], verify_result: 'ok', note: `${FIX} 로 해결됨` }) + '\n```' }; };
+      agent.runClaude = async () => { for (const f of CSV) W(f, `${id}\n`); return { ok: true, code: 0, ms: 5, costUsd: 0, log: LOG21, text: '```json\n' + JSON.stringify({ applied: false, already_applied: false, verified: true, resolved_by: FIX, changed_files: [], verify_result: 'ok', note: `${FIX} 로 해결됨` }) + '\n```' }; };
       const r = await im.approve(id, '시험'); const q = im.get(id); const last = q.history.slice(-1)[0].what;
       chk(`21e ${id}: resolved_by 가 9번째 앞선 반영, 대상 밖 CSV 2개 = superseded`, r.status === 'superseded' && q.supersededBy === FIX && /다른 파일 2개/.test(last) && CSV.every(f => fs.readFileSync(path.join(root, f), 'utf8') === `${id}\n`), JSON.stringify([q.status, q.supersededBy, last]));
     }
     for (const id of [...PR, OLD, FAR]) im.save(Object.assign(im.get(id), { status: 'rejected' })); }
+  // 개선안 20261212144520_INC: 사건 20261212_144213_R12_ALL 사례(대상 밖 Doc/_doc_style/orch-selfcheck.js.style.csv 1개). 대상 밖 다른 작업 변경만 = 대체, 대상 변경, 대상 밖 AI 편집, 실행 기록 못 읽음 = 대체 안 함
+  { const LOG0 = '.vibe/logs/t_link_noedit.log'; W(LOG0, '{"type":"system"}\n'); const OUT = 'Doc/_doc_style/orch-selfcheck.js.style.csv';
+    const LOGAI = '.vibe/logs/t_link_aiedit.log'; W(LOGAI, JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'u1', name: 'Write', input: { file_path: path.join(root, OUT), content: 'x' } }] } }) + '\n');
+    const go2 = async (word, edits, logRel) => {
+      const a1 = im.add({ title: word + ' 대상 안 다른 작업', evidence: 'e', targets: [F, TF], before_after: 'x' }, 'self'); await tick();
+      const done = im.add({ title: word + ' 먼저 반영된 해결 안', evidence: 'e', targets: [F] }, 'incident'); const dn = im.get(done.id); dn.status = 'applied'; dn.appliedMs = Date.now() + 1000; im.save(dn); await tick();
+      agent.runClaude = async () => { for (const [f, s] of Object.entries(edits)) W(f, s); return { ok: true, code: 0, ms: 5, costUsd: 0, log: logRel, text: '```json\n' + JSON.stringify({ applied: false, already_applied: false, verified: true, resolved_by: done.id, changed_files: [], verify_result: 'ok', note: `${done.id} 로 해결됨` }) + '\n```' }; };
+      const r = await im.approve(a1.id, '시험'); return { r, p: im.get(a1.id), by: done.id };
+    };
+    const k1 = await go2('하늘', { [OUT]: 'a\n' }, LOG0); const l1 = k1.p.history.slice(-1)[0].what;
+    chk('21f 대상 밖 다른 작업 변경 1개, 실행 기록 읽음, AI 편집 0 = superseded, 이력에 파일 이름', k1.p.status === 'superseded' && k1.p.supersededBy === k1.by && l1.includes(OUT) && fs.readFileSync(path.join(root, OUT), 'utf8') === 'a\n', show(k1));
+    const k2 = await go2('바다', { [F]: '// 설명\nmodule.exports = 7;\n' }, LOG0);
+    chk('21g 대상 파일이 바뀜 = 대체 안 함', k2.p.status !== 'superseded', show(k2));
+    const k3 = await go2('구름', { [OUT]: 'b\n' }, LOGAI);
+    chk('21h 대상 밖 AI 편집 있음 = 대체 안 함', k3.p.status !== 'superseded', show(k3));
+    const k4 = await go2('바람', { [OUT]: 'c\n' }, '');
+    chk('21i 실행 기록 못 읽음 + 대상 밖 변경 = 대체 안 함', k4.p.status !== 'superseded', show(k4)); }
   Object.assign(sc, { gate: keep.gate, preflight: keep.pre, syncInstalled: keep.sync }); agent.runClaude = keep.run;
   // 개선안 20261212213341_SELF: 바꿀 내용 없이 열린 안을 기다리라고만 적은 안은 등록하지 않고 그 안에 근거와 사건을 붙임. 제목, 본문, 대상 = 실제 안 3건 원문(대상의 시험 파일은 비교에 쓰지 않아 1개만 둠)
   const IMP = 'tools/VibeManager/orch-improve.js', SC = 'tools/VibeManager/orch-selfcheck.js', TL = 'tools/VibeManager/test/t_improve_link.js'; const A = '20261209162457_SELF', B = '20261210164625_INC';

@@ -1,0 +1,4 @@
+{
+ "SCP0041": [{"label": "Div", "value": "40"}, {"label": "Inventory Date", "from": "2025.12.14", "to": "2026.11.14"}],
+ "SSP0005": [{"label": "Div", "value": "40"}, {"label": "Company", "try": 16}]
+}

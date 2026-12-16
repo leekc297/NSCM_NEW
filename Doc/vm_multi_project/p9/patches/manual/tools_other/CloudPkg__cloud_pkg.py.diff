@@ -1,0 +1,12 @@
+diff --git a/tools/CloudPkg/cloud_pkg.py b/tools/CloudPkg/cloud_pkg.py
+--- a/tools/CloudPkg/cloud_pkg.py
++++ b/tools/CloudPkg/cloud_pkg.py
+@@ -69,7 +69,7 @@
+     TOOLS = _vc.tools_root()
+     HARNESS_FILE = _vc.harness_file()
+ except Exception:
+-    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'Harness'))
+     TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+     HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
+ sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))

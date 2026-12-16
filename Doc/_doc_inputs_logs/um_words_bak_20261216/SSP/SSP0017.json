@@ -1,0 +1,81 @@
+{
+ "id": "SSP0017",
+ "uiName": "Inventory Raw(Mobility & IT)",
+ "menuPath": "SSP> Shipping Schedule> Inventory Raw(Mobility & IT)",
+ "captures": [
+  "captures/SSP0017.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0017/",
+  "Doc/asisfacts/screens/SSP0017/",
+  "Doc/gen/SSP0017/"
+ ],
+ "buttons": [
+  "main:EXCEL",
+  "main:MANUAL",
+  "main:SEARCH"
+ ],
+ "definition": "Plan Date 기준 40 Mobility & IT Battery 재고 Raw 데이터(Lot, Pallet, 공정, 수량)를 조회하는 화면",
+ "pages": [
+  {
+   "title": "Inventory Raw(Mobility & IT)",
+   "keyPoint": "",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.136,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.695,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.15,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 40 Mobility & IT Battery 로 고정. 변경 불가",
+      "From Site: Div 에 속한 Plant Site 목록이 나옴. 복수 선택 가능",
+      "Model/Nickname: 돋보기를 누르면 Division 품목 찾기 팝업이 열리고 고른 Model 이 채워짐",
+      "Inventory Type: ALL 또는 재고 유형 1개 선택",
+      "Plan Date: 필수. 출하계획 일자 목록에서 고르며 목록 첫 값이 기본으로 들어감. 비우고 조회하면 \"{0} 값은 필수 입력입니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Search(F5) 로 조회함. 저장, 입력 버튼은 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Inventory Raw 그리드",
+     "lines": [
+      "재고 식별 칸: Div, Plant Site, Inventory Type, Model, Nick Name, Lot ID, Lot, Production Date, Building, Pallet ID",
+      "셀 특성 칸: Valtage, Capacity, SOC, Inventory Status",
+      "공정 칸: Route, Operation, Line, Current OP Start Date, Remain Lead Time(Day), Exp. Formation End Date",
+      "수량 칸: Stock Qty, Available Qty, Hold Qty, Expiration Qty. 그 밖에 Hold YN, Special YN, Customer 칸이 있음",
+      "Route Name, Route Type, Operation Name, Long-Term Qty 는 기본 숨김 칸임",
+      "입력 가능한 칸 없음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "SSP 출하계획 계산에 쓰는 재고 원장(SSP_ANL_INVENTORY_RAW)을 Plant Site, Model, Lot, Pallet 단위로 보는 조회 전용 화면임",
+  "위쪽 조회 조건, Inventory Raw 그리드 1개로 구성됨. Model 찾기 팝업이 있음",
+  "Plan Date 선택 → Search(F5) → 그리드 확인 → Excel(F2) 내려받기 순서로 작업함",
+  "일 마감 점검(S03-16)에서 SSP Plan(Mobility & IT) 화면 조회 결과와 맞춰 봄"
+ ]
+}

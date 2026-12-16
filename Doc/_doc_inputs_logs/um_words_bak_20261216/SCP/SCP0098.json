@@ -1,0 +1,90 @@
+{
+ "id": "SCP0098",
+ "uiName": "CAPA (Mobility IT)",
+ "menuPath": "SCP> Supply Master> CAPA (Mobility IT)",
+ "captures": [
+  "captures/SCP0098.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0098/",
+  "Doc/asisfacts/screens/SCP0098/",
+  "Doc/gen/SCP0098/"
+ ],
+ "buttons": [
+  "capaMonth:SAVE",
+  "capaProductRate:SAVE",
+  "capaWork:SAVE",
+  "copy:SAVE",
+  "main:EDIT",
+  "main:EXCEL",
+  "main:MEASURE_SELECT",
+  "main:SEARCH",
+  "titleSet:SAVE",
+  "titleSet:SEARCH"
+ ],
+ "definition": "Div 40(Mobility & IT Battery) 라인, Material 별 월 Daily Capa 와 생산준비율을 조회하고 저장하는 화면",
+ "pages": [
+  {
+   "title": "CAPA (Mobility IT)",
+   "keyPoint": "Daily Capa 는 0 ~ 1000000, 생산준비 (%) 는 0 ~ 100 범위만 저장됨. 범위를 벗어난 칸이 하나라도 있으면 저장 전체가 멈춤.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.555,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 40 Mobility & IT Battery 고정이며 바꿀 수 없음",
+      "Plant Site: Div 40 의 Plant Site 를 고름. Plant Site 를 고르면 Line 목록이 그 Plant Site 라인으로 바뀜",
+      "Line: ALL 또는 라인 1개를 고름",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 품목 찾기 팝업에서 고름",
+      "Period: 필수. 년월 단위로 시작 ~ 종료를 지정함. 비어 있거나 시작이 종료보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Copy Data: Copy Type 팝업에서 Week 또는 Month 를 고르고 OK 를 누름. Week 는 \"전 주 데이터를 금 주로 복사\", Month 는 \"전 월 데이터를 금 월로 복사\" 함. 복사 뒤 다시 조회됨",
+      "Bulk Update: Type(Every Month, Select Month)과 Input Value 를 넣고 OK 를 누르면 Daily Capa 행에 값이 일괄 입력됨. Every Month 는 대상 행의 모든 월, Select Month 는 그리드에서 선택한 칸에만 입력함",
+      "Bulk Update 에서 Select Month 인데 선택한 칸이 없으면 \"날짜 선택 후 입력하세요.\", 대상 행을 정할 수 없으면 \"선택된 행이 없습니다.\" 메시지가 뜸. Input Value 가 0 미만이면 \"Daily Capa 는 0보다 큰 값을 입력하시오.\" 메시지가 뜸",
+      "Save(F7): 생산준비율, 월 Capa 를 저장함. 성공하면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 다시 조회됨. 바뀐 칸이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Excel(F2): Excel 옵션 팝업이 열림. Merged Column 또는 Seperated Column, Show Cell Border 또는 Hide Cell Border, Hide 0 을 골라 내려받음",
+      "Insert, Delete 버튼 없음. Sort, Filter, Condition, Reset Condition 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "CAPA 그리드",
+     "lines": [
+      "고정 컬럼: Plant, BLD ID, BLD Name, Operation ID, Line, Line Name, 생산준비 (%), Material, Nick Name, Measure. 생산준비 (%) 만 입력 가능",
+      "Measure 는 Daily Capa 1개가 보임. Period 범위의 월 칸이 오른쪽에 펼쳐지고 Daily Capa 월 칸에 값을 입력함",
+      "생산준비 (%) 값이 비어 있으면 \"[ Line ] 생산준비율 값이 없습니다.\", 100 을 넘으면 \"[ Line ] 생산준비율 값 허용 범위 오류 (0 ~ 100).\" 메시지가 뜸",
+      "Daily Capa 값이 비어 있으면 \"값이 없습니다.\", 음수면 \"값에 숫자(양수)를 입력해 주세요.\", 1000000 을 넘으면 \"값 허용 범위 오류 (0 ~ 1000000).\" 메시지가 뜸. 메시지 앞에 [ Line Material 년월 ] 이 붙음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "라인, Material 단위 Capa 값을 월별로 조회하고 SCP_MST_CAPA, SCP_MST_CAPA_WORK 에 저장하는 Capa 기준정보 화면임. Div 는 40 으로 고정됨",
+  "위쪽 조회 조건, 버튼 줄, CAPA 그리드로 구성됨. Copy Type 선택, Bulk Update, Excel 옵션 팝업이 있음",
+  "Period 지정 → Search(F5) → 월 칸에 Daily Capa 입력 또는 Bulk Update 로 일괄 입력 → Save(F7) 순서로 작업함",
+  "전 주, 전 월 값을 그대로 쓸 때는 Copy Data 로 금 주, 금 월에 복사함"
+ ]
+}

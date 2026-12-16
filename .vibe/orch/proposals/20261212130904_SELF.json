@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:09:04+09:00",
   "ms": 1797048544144,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/tobefacts/src/fe.js|n수정은components바로아래시험파일의묶음이름만바꿈시험파",
   "title": "사용자 지시 R561 같은 문제: tools/TobeFacts/src/fe.js:98 2026-12-09 수정은 components 바로 아래 시험 파일의 묶음 이름만 바꿈. 시험 파일의 상수, 호출, 메시지, 컬럼은 화면 자료로 뽑힘. Doc/t",
   "evidence": "규칙 R561 \"TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌\" (원래 지시 2026-12-09 00:47 \"planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요\") · tools/TobeFacts/src/fe.js:98 if (!/\\.tsx?$/.test(f)) continue;",
@@ -18,7 +18,80 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:55:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:55:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0555"
+    },
+    {
+      "at": "2026-12-16T05:55:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 05:56:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T05:56:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 05:56:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216055610_SELF"
+    },
+    {
+      "at": "2026-12-16T05:56:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 05:55:12 반영 전 node --check CHECK_OK → 05:55:37 반영 뒤 node --check CHECK_OK. isTestFile 표본 6건 일치. run_all.js 는 이번 지시대로 미실행이고 VMO 게이트가 실행함 · 변경 27개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-55-07_20261212130904SELF_claude_orch.log",
+      "sec": 58,
+      "costUsd": 0.551777,
+      "files": [
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/golden.py",
+        "tools/Harness/actions-checklist.js",
+        "tools/Harness/check-pkg.js",
+        "tools/Harness/check.js",
+        "tools/Harness/gap.js",
+        "tools/Harness/gen-pkg.js",
+        "tools/Harness/gen-register-sql.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/harness.json",
+        "tools/Harness/mine-examples.js",
+        "tools/Harness/new-screen.ps1",
+        "tools/Harness/pipeline.js",
+        "tools/Harness/repair-loop.js",
+        "tools/Harness/snapshot.js",
+        "tools/Harness/suggest-rules.js",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/Recon/recon.js",
+        "tools/TobeFacts/src/fe.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "plain": {
     "what": "TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌 규칙을 tools/TobeFacts/src/fe.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +101,64 @@
   "check": "S13",
   "selfKey": "S13|R561|tools/TobeFacts/src/fe.js",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368101643,
+  "autoFp": "d0d9d49fa2",
+  "applyStartMs": 1797368107925,
+  "aiEndMs": 1797368165825,
+  "verifyJudge": {
+    "at": "2026-12-16T05:56:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0555",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368168925,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/TobeFacts/src/fe.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. isTestFile 표본 6건 기대와 일치(.test.ts, __tests__, .spec.tsx true / planHorizon.ts, testUtil.ts, contest.tsx false). run_all.js 전체 시험은 이번 지시대로 묶음 끝 VMO 게이트가 실행(여기서 blocked). 웹뷰 파일 아님 → t_webview_syntax 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/TobeFacts/src/fe.js"
+    ],
+    "verify_result": "2026-12-16 05:55:12 반영 전 node --check CHECK_OK → 05:55:37 반영 뒤 node --check CHECK_OK. isTestFile 표본 6건 일치. run_all.js 는 이번 지시대로 미실행이고 VMO 게이트가 실행함",
+    "obsolete": null,
+    "note": "fe.js:28 isTestFile 추가, 70줄 상수 수집과 100줄 추출에서 시험 파일 제외, files.csv 의 role=test 행은 유지. crosscheck.py:76 은 targets 밖이라 followup 으로 적음",
+    "followups": [
+      {
+        "title": "TobeFacts crosscheck.py 대조에서도 시험 파일 빼기(R561)",
+        "evidence": "tools/TobeFacts/verify/crosscheck.py:76 if not re.search(r'\\.tsx?$', f) or f.endswith('.d.ts'): continue 에 시험 파일 조건 없음. fe.js 는 20261212130904_SELF 로 시험 파일을 뺐음",
+        "targets": [
+          "tools/TobeFacts/verify/crosscheck.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "76줄 조건에 '.test.', '.spec.', __tests__ 경로 제외를 더해 fe.js isTestFile 과 같게 함",
+        "verify": "python -c 'import ast;ast.parse(open(\"tools/TobeFacts/verify/crosscheck.py\",encoding=\"utf-8\").read())' 와 crosscheck.py 실행 뒤 시험 파일에서 온 불일치 0건. 반영 전 미측정",
+        "rollback": "tools/TobeFacts/verify/crosscheck.py.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261212130904_SELF",
+  "earlyClosed": "2026-12-16T05:56:08+09:00"
 }

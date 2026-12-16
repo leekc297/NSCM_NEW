@@ -1,0 +1,8 @@
+login 200
+url http://127.0.0.1:5173/view/home
+url2 http://127.0.0.1:5173/view/SCP0098
+{"run":1,"click_to_resp":2.208,"click_to_drawn":2.517,"after_resp_draw":0.309,"visibleRows":31,"rowsBefore":0,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.085,"sec":2.108,"bytes":346675}]}
+{"run":2,"click_to_resp":2.457,"click_to_drawn":2.673,"after_resp_draw":0.216,"visibleRows":31,"rowsBefore":36,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.127,"sec":2.228,"bytes":346675,"same":true},{"url":"SCP0098/main/SEARCH/call-proc","start":0.127,"sec":2.33,"bytes":346659,"same":true}]}
+{"run":3,"click_to_resp":2.623,"click_to_drawn":2.695,"after_resp_draw":0.072,"visibleRows":36,"rowsBefore":36,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.089,"sec":2.207,"bytes":346659,"same":true},{"url":"SCP0098/main/SEARCH/call-proc","start":0.089,"sec":2.523,"bytes":346667,"same":true}]}
+{"run":4,"click_to_resp":2.628,"click_to_drawn":2.677,"after_resp_draw":0.049,"visibleRows":36,"rowsBefore":36,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.08,"sec":2.172,"bytes":346675,"same":true},{"url":"SCP0098/main/SEARCH/call-proc","start":0.08,"sec":2.547,"bytes":346675,"same":true}]}
+{"run":5,"click_to_resp":2.678,"click_to_drawn":2.927,"after_resp_draw":0.249,"visibleRows":31,"rowsBefore":36,"totalText":"총1,942건","reqs":[{"url":"SCP0098/main/SEARCH/call-proc","start":0.069,"sec":2.473,"bytes":346659,"same":true},{"url":"SCP0098/main/SEARCH/call-proc","start":0.069,"sec":2.593,"bytes":346675,"same":true}]}

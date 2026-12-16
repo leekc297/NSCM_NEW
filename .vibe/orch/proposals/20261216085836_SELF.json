@@ -1,0 +1,30 @@
+{
+  "id": "20261216085836_SELF",
+  "at": "2026-12-16T08:58:36+09:00",
+  "ms": 1797379116492,
+  "source": "self",
+  "status": "pending",
+  "sig": "settings_draft.md n줄 readme 표 고침 문구에서 harness.json 은 프로젝트 경로로 따로 적기",
+  "title": "settings_draft.md 67줄 README 표 고침 문구에서 harness.json 은 프로젝트 경로로 따로 적기",
+  "evidence": "settings_draft.md:67 'README.md:10, 16, 17, 26~29 | 파일 구성 표의 tools/Harness/hooks 3 스크립트, tools/Harness/harness.json | 적용 뒤 표를 CORE 경로로 고침'. core_root_design.md:47 harnessFile 은 프로젝트 파일",
+  "targets": [
+    "Doc/vm_multi_project/p9/settings_draft.md"
+  ],
+  "before_after": "67줄 '표를 CORE 경로로 고침' → 'hooks 3 스크립트는 CORE 경로로, harness.json 은 프로젝트 루트 경로로 고침'",
+  "verify": "settings_draft.md 67줄에서 harness.json 을 CORE 로 고친다고 읽히는 문구 수: 지금 1, 기대 0",
+  "rollback": "settings_draft.md 67줄을 종전 문구로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213192204_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797380892572,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

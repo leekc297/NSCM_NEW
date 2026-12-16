@@ -513,8 +513,6 @@ class FileCtx:
         a_text = t.replace('\r\n', '\n')
         self.a_lines = a_text.split('\n')
         self.b_lines = a_text.split('\n')
-        self.lone_cr = a_text.count('\r')
-        self.first_cr_line = a_text.count('\n', 0, a_text.find('\r')) + 1 if self.lone_cr else 0
         self.a_code = a_strip_lines(a_text)
         self.b_code = B.strip_comments(self.b_lines)
         self.text = a_text
@@ -524,7 +522,7 @@ class FileCtx:
         return ls[ln - 1] if 0 < ln <= len(ls) else ''
 
     def comment_mismatch(self, ln):
-        if self.lone_cr or not (0 < ln <= len(self.a_code)) or ln > len(self.b_code):
+        if not (0 < ln <= len(self.a_code)) or ln > len(self.b_code):
             return False
         return bool(self.a_code[ln - 1].strip()) != bool(self.b_code[ln - 1].strip())
 
@@ -544,7 +542,6 @@ LINE_KINDS = {'control', 'event_script', 'event_decl', 'function', 'variable', '
               'dw_column_ctl', 'dw_compute', 'srj_entry'}
 
 CAUSE_TEXT = {
-    'C02': '단독 CR 이 든 파일의 차이: 단독 CR 은 두 구현 모두 줄 안 문자라 줄 번호 기준은 같음',
     'C03': '잘린 파일(32,770바이트) 끝 문장: B 는 ; 없는 마지막 SQL 을 문장으로 냄, A 는 내지 않음',
     'C04': '중첩 블록 주석(/* 안 /*): B 는 중첩을 세어 바깥 */ 에서 닫고, A 는 첫 */ 에서 닫아 그 사이 코드를 읽음',
     'C05': '잘린 파일(32,770바이트) 마지막 줄이 중간에서 끊김(type 줄의 within 이 잘림): B 는 컨트롤로 읽고 A 는 읽지 않음',
@@ -624,9 +621,7 @@ def classify(kind, side, d, other_rows, cols, ctx, fn):
             ln = 0
     sl = ctx.line(side, ln).strip() if ln else ''
     low = sl.lower()
-    # 파일 공통 원인
-    if ctx.lone_cr and (kind == 'file' or (kind in LINE_KINDS and ln >= ctx.first_cr_line)):
-        return cause('C02')
+    # 파일 공통 원인. 단독 CR 은 두 구현 모두 줄 안 문자라 따로 원인을 두지 않음
     if kind in LINE_KINDS and ln and ctx.comment_mismatch(ln):
         return cause('C04')
     if ctx.truncated and kind in ('sql', 'sql_tables', 'sql_sp') and ln and \
@@ -893,6 +888,26 @@ def selftest():
         hit = [d for d in d2 if d['kind'] == 'event_script' and d['only_in'] == 'A']
         check('결함 주입(B 이벤트 1행 삭제) → A만 차이 1행', len(hit) == 1, d2[:3])
         check('결함 주입 원인 = 미분류(알려진 규칙으로 덮지 않음)', hit and hit[0]['cause'] == '원인 미분류', hit[:1])
+        # 단독 CR 이 든 파일에서도 B 이벤트 1행 삭제는 원인 미분류로 드러나야 함
+        src_cr = os.path.join(tmp, 'src_cr')
+        os.makedirs(src_cr)
+        with open(os.path.join(src_cr, 'w_cr.srw'), 'w', encoding='utf-8-sig', newline='\r\n') as f:
+            f.write('\n'.join([
+                '$PBExportHeader$w_cr.srw', 'forward', 'global type w_cr from window', 'end type', 'end forward', '',
+                'global type w_cr from window', 'end type', 'global w_cr w_cr', '',
+                '// note\rcr', '',
+                'event open;messagebox("a","b")', 'end event', '',
+            ]) + '\n')
+        files_cr, _ = collect(src_cr)
+        a_cr = run_a(files_cr)
+        B.parse_file = broken
+        try:
+            _kc3, d3, _ = compare(src_cr, files_cr, a_cr, B)
+        finally:
+            B.parse_file = orig
+        hit_cr = [d for d in d3 if d['kind'] == 'event_script' and d['only_in'] == 'A']
+        check('단독 CR 파일 결함 주입(B 이벤트 1행 삭제) 원인 = 미분류',
+              len(hit_cr) == 1 and hit_cr[0]['cause'] == '원인 미분류', d3[:3])
         check('맞춤 SQL 분류', a_sql_cat({'kind': 'EXEC', 'text': 'execute dynamic c1'}) == 'DYNAMIC'
               and b_sql_cat({'kind': 'sql'}, 'declare c cursor for select 1') == 'CURSOR')
         check('맞춤 테이블(dbo. 뺌)', tab_norm(['dbo.[T_a]', 'T_B', 't_b']) == 'T_A;T_B')

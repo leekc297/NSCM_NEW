@@ -12,7 +12,9 @@ const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'V
 const { readCsv } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const ID0 = (a.find(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--config') || '').toUpperCase(); if (!ID0) { console.error('화면ID'); process.exit(2); }
-const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
+// 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로(vibe-ctx absHarnessPaths). 해석 실패 = 원문 값
+const absCfg = h => { try { const vc = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); return vc.absHarnessPaths(h, vc.projectRoot()); } catch (_) { return h; } };
+const cfg = absCfg(JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, '')));
 const R = cfg.rulesDir || path.join(__dirname, 'rules'); const rc = p => fs.existsSync(p) ? readCsv(p) : [];
 const mapScreen = rc(path.join(R, 'map_screen.csv')); const mA = mapScreen.find(r => r.asis_id.toUpperCase() === ID0), mT = mapScreen.find(r => r.tobe_id.toUpperCase() === ID0);
 const ID = mA ? mA.tobe_id.toUpperCase() : ID0, AID = mT ? mT.asis_id.toUpperCase() : ID0;

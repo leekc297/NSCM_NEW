@@ -1,0 +1,97 @@
+{
+  "id": "20261216_093557_R12_ALL",
+  "at": "2026-12-16T09:35:57+09:00",
+  "ms": 1797381357802,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_task_pick.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_task_pick.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 83 · FAIL 2 · FAIL ⑪ routine_work.json 문서 > 사용설명서 > UI 사용설명서(AS-ISvsTO-BE), 사용자 매뉴얼, 운영자 매뉴얼(VMA 에만) [\"DB:2\",\"문서:3\"] / FAIL ⑪ routine_work.json 문서 > 화면 문서 > 문서 생성, UI 설계서(VMA 에만, 화면 ID·작성자·작성일 칸, UI 설계서는 캡처 칸)  / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_task_pick.js",
+    "file": "t_task_pick.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T09:35:58+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T09:38:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 09:28:08 묶음 끝 게이트가 개선안 20261212130856_SELF(R555)를 되돌릴 때 tools/VibeManager/orch-improve.js:1351 waveFinal.revert 가 restoreTargets 만 불러 대상 파일 routine_work.json(문서 5건 → 3건)만 복원함. 같은 안이 고친 대상 밖 파일 tools/VibeManager/test/t_task_pick.js:102-108 의 R555 시험 줄은 남음. 다른 되돌림 경로 6곳(1512, 1521, 1569, 1596, 1599, 1 · 같이 도는 반영이 바꾼 파일 2개: tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_batch_park.js · 개선안 등록 20261216093801_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T09-36-02_inc20261216093557R12ALL_claude_orch.log",
+      "sec": 110,
+      "turns": 24,
+      "costUsd": 1.0501954000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T10:11:40+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라졌지만 개선안 20261216093801_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "09:28:08 묶음 끝 게이트가 개선안 20261212130856_SELF(R555)를 되돌릴 때 tools/VibeManager/orch-improve.js:1351 waveFinal.revert 가 restoreTargets 만 불러 대상 파일 routine_work.json(문서 5건 → 3건)만 복원함. 같은 안이 고친 대상 밖 파일 tools/VibeManager/test/t_task_pick.js:102-108 의 R555 시험 줄은 남음. 다른 되돌림 경로 6곳(1512, 1521, 1569, 1596, 1599, 1601줄)은 revertOutside(681줄)를 함께 부름.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261212130856_SELF 이력, events.jsonl 9998·10059줄, snap/prop_20261212130856_SELF/before.json(kept = routine_work.json 1개), git diff t_task_pick.js 확인",
+        "result": "09:23:27 반영 통과(문서:5) 뒤 09:28:08 묶음 끝 되돌림에서 대상 파일 1개만 복원한 기록 확인"
+      },
+      {
+        "grade": "A",
+        "what": "node tools/VibeManager/test/t_task_pick.js 재실행(2026-12-16 09:37:25)",
+        "result": "FAIL 2건 재현: 문서 n ['DB:2','문서:3'], 화면 문서 없음, SOME FAIL"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-16 09:37:25 node tools/VibeManager/test/t_task_pick.js = FAIL 2(⑪ 문서 > 사용설명서 ['DB:2','문서:3'], ⑪ 문서 > 화면 문서), SOME FAIL. 코드 수정 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "묶음 끝 되돌림(waveFinal.revert)에서 대상 밖 AI 편집도 되돌림",
+      "evidence": "tools/VibeManager/orch-improve.js:1351 revert = restoreTargets 만 부름. 같은 파일 1512, 1521, 1569, 1596, 1599, 1601줄 = restoreTargets + revertOutside. 20261212130856_SELF 이력 09:28:08 'AI 편집 되돌림(대상 파일 1개)' 뒤 t_task_pick.js 에 R555 시험 줄이 남아 사건 20261216_093557_R12_ALL(S2 t_task_pick.js FAIL 2) 발생",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_wave_early_close.js"
+      ],
+      "before_after": "전: revert 가 restoreTargets(c, e.rsOpt)만 실행해 대상 밖 시험·소스 편집이 남음. 후: 1350줄 블록에서 읽은 bf(before.json), af.log 를 블록 밖으로 올리고 restoreTargets 뒤 const ro = revertOutside(c, e.files, bf, af.log, e.rsOpt && e.rsOpt.info) 를 부름. 되돌린 tools/VibeManager 파일(ro.undone)도 syncInstalled 대상 vm 목록에 더하고 ro.note 를 logWhat 끝에 붙임. t_wave_early_close.js 에 '먼저 종료한 안이 대상 밖 시험 파일을 고친 뒤 묶음 끝 되돌림 = 그 파일도 반영 전 내용' 단언 추가",
+      "verify": "node tools/VibeManager/test/t_wave_early_close.js 새 단언 PASS, node tools/VibeManager/test/t_orch_improve.js ALL PASS, node tools/VibeManager/test/run_all.js 새 FAIL 0. 지금 값 t_task_pick.js FAIL 2(09:37:25). 이 변경만으로는 지금 FAIL 이 바뀌지 않음. R555 안 재반영 또는 다음 묶음 끝 되돌림부터 대상 밖 파일이 남지 않는지로 확인",
+      "rollback": "tools/VibeManager/orch-improve.js, test/t_wave_early_close.js 를 반영 전 백업으로 복원하고 설치 폴더 다시 복사",
+      "level": "L2",
+      "levelWhy": "같은 서명 과거 사건 0건. 묶음 끝 되돌림 1건(20261212130856_SELF 09:28:08)의 대상 밖 파일 누락. 다른 묶음 끝 되돌림에서도 대상 밖 파일이 남았는지는 미확인",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S2|t_task_pick.js"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:waveFinal"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261216093801_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216093801_INC",
+    "at": "2026-12-16T09:38:01+09:00"
+  },
+  "progressAt": "2026-12-16T09:38:01+09:00",
+  "gone": true
+}

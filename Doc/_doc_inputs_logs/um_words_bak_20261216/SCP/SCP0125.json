@@ -1,0 +1,141 @@
+{
+ "id": "SCP0125",
+ "uiName": "Workbench",
+ "menuPath": "SCP> OPT Plan> Workbench",
+ "captures": [
+  "captures/SCP0125.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0125/",
+  "Doc/asisfacts/screens/SCP0125/",
+  "Doc/gen/SCP0125/"
+ ],
+ "buttons": [
+  "elecDemand:DELETE",
+  "elecDemand:EDIT",
+  "elecDemand:EXCEL",
+  "elecDemand:INSERT",
+  "elecDemand:SAVE",
+  "elecDemand:SEARCH",
+  "init:SEARCH",
+  "mktFcst:DELETE",
+  "mktFcst:EDIT",
+  "mktFcst:EXCEL",
+  "mktFcst:INSERT",
+  "mktFcst:SAVE",
+  "mktFcst:SEARCH",
+  "stock:DELETE",
+  "stock:EDIT",
+  "stock:EXCEL",
+  "stock:INSERT",
+  "stock:SAVE",
+  "stock:SEARCH",
+  "stock2ndOcv:DELETE",
+  "stock2ndOcv:EDIT",
+  "stock2ndOcv:EXCEL",
+  "stock2ndOcv:INSERT",
+  "stock2ndOcv:SAVE",
+  "stock2ndOcv:SEARCH",
+  "stockElec:DELETE",
+  "stockElec:EDIT",
+  "stockElec:EXCEL",
+  "stockElec:INSERT",
+  "stockElec:SAVE",
+  "stockElec:SEARCH",
+  "stockElecUc:DELETE",
+  "stockElecUc:EDIT",
+  "stockElecUc:EXCEL",
+  "stockElecUc:INSERT",
+  "stockElecUc:SAVE",
+  "stockElecUc:SEARCH",
+  "stockUc:DELETE",
+  "stockUc:EDIT",
+  "stockUc:EXCEL",
+  "stockUc:INSERT",
+  "stockUc:SAVE",
+  "stockUc:SEARCH"
+ ],
+ "definition": "OPT Plan 투입 전 MKT FCST 수요, 재고, 전극 수요, 2nd OCV 재고 수량을 조회하고 조정 수량(Changed Qty)과 사유를 입력하는 화면",
+ "pages": [
+  {
+   "title": "Workbench",
+   "keyPoint": "조회된 기존 행은 Changed Qty, Reason 2칸만 고칠 수 있음. 저장하지 않은 행이 있으면 다른 탭으로 넘어가지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.543,
+     "y": 0.19
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.225
+    },
+    {
+     "no": 4,
+     "x": 0.145,
+     "y": 0.268
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 만 나오고 전극(EE) Division 은 빠짐. 권한 있는 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조건이 잠김",
+      "Plan Date: 주 단위 콤보(예: 2026-11-16 (W47)). GM Division(81_UC, EE_UC)에서 Stock, Stock(Elec. Plant), Stock(2nd OCV) 탭을 열면 일 단위 달력으로 바뀜",
+      "MKT FCST Ver.: MKT FCST 탭에서만 보임",
+      "Model/Nickname: 돋보기를 누르면 자재 찾기 팝업이 열림",
+      "수정 중인 행이 있는 상태에서 Div 를 바꾸면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): 열려 있는 탭의 그리드에 적용됨. EDIT 권한이 없으면 Delete, Save 가 나오지 않고 그리드는 조회 전용임",
+      "Insert: Div 가 조회 조건 값으로, Change Type 이 New 로 채워짐",
+      "Delete: Change Type 이 New 또는 Change 인 행만 지워짐. Change Type 이 빈 원본 행은 지워지지 않음",
+      "Save: 저장 뒤 \"{0}개의 데이터가 저장되었습니다.\" 메시지가 뜸. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "탭 공통 입력 규칙",
+     "lines": [
+      "기존 행: Changed Qty, Reason 만 입력 가능. 처음 고치면 Change Type 이 Change 로 바뀜",
+      "신규 행: 탭마다 정해진 키 칸과 Changed Qty, Reason 을 입력함. Project Code, Item 칸은 더블클릭하면 찾기 팝업이 열림",
+      "신규 행 필수 칸이 비어 있으면 \"모든 항목은 필수 입력입니다.\", 조회된 행과 키가 같으면 \"신규 입력 데이터 중 중복된 데이터가 있습니다.\" 메시지가 뜸",
+      "날짜가 형식에 맞지 않으면 \"유효한 날짜 형식이 아닙니다. {0}\", Plan 시작일보다 이르면 \"Plan 시작일자보다 이른 Date를 확인하시기 바랍니다.\" 메시지가 뜸",
+      "Changed Qty 가 음수면 \"유효한 숫자 형식이 아닙니다. {0}\" 메시지가 뜸",
+      "저장하지 않은 행이 있는 상태에서 탭을 바꾸면 \"{0}를 수정 중이어서 시트를 변경 할 수 없습니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "탭별 필수 칸",
+     "lines": [
+      "MKT FCST: Project Code, Sales site, Item, FCST Type, Incoterms, Plant site, Cell Prod site, Due Date, Changed Qty, Reason. Div 40 은 Plant site, Cell Prod site 를 빼고, Div 82 는 Plant site 를 뺌",
+      "MKT FCST: Div 40 이 아니면 Cell Prod site 는 '-' 로 고정됨. Project Code, Item 이 없는 값이면 \"PROJECT_CODE: {0} 유효하지 않은 프로젝트 코드입니다!\", \"MODEL: {0} 유효하지 않은 모델입니다!\" 메시지가 뜸",
+      "Stock: Stock Type, Item, Incoterms, SCM site, Date, Changed Qty, Reason. Div 81_UC 에서는 Line, Before Degas 가 보이고 필수임",
+      "Stock(Elec. Plant): Stock 탭 필수 칸에 Location 이 더해짐",
+      "Elec. Demand: Plant Site, Line, Operation ID, Item, Date, Changed Qty, Reason. 신규 행 Plan Type 은 FN 으로 채워짐",
+      "Stock(2nd OCV): Stock Type, Item, Plant, Operation ID, Changed Qty, Reason. 2nd OCV Date 는 비워 둘 수 있음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plan Date 기준 OPT Plan 투입 수요와 재고를 탭 5개에서 조회하고 수량을 조정하는 화면임",
+  "위쪽 조회 조건, MKT FCST, Stock, Stock(Elec. Plant), Elec. Demand, Stock(2nd OCV) 탭으로 구성됨. Project Code, Item 은 찾기 팝업에서 고름",
+  "Div, Plan Date 선택 → 탭 선택 → Search → Changed Qty, Reason 수정 또는 Insert 로 행 추가 → Save 순서로 작업함",
+  "MKT FCST 조정은 SCP_OPMZ_DMD_ADJ, Stock 조정은 SCP_OPMZ_INV_ADJ, Elec. Demand 조정은 SCP_OPMZ_DMD_ELEC, Stock(2nd OCV) 조정은 SCP_OPMZ_INV_SECOND_OCV 에 저장됨"
+ ]
+}

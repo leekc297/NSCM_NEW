@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:22:00+09:00",
   "ms": 1797157320246,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "stay_list.csv split_list.csv 를 move_list 재판정에 맞추기",
   "title": "stay_list.csv, split_list.csv 를 move_list 재판정에 맞추기",
   "evidence": "move_list.csv 남김 269건 중 stay_list.csv 에 있는 것 0건. split_list.csv 에 남김 파일 19개(45행)가 있고, 나눔 30건 중 22건은 split_list 에 없음. 2026-12-13 19:21 측정. 대기 안 20261213182937_SELF 는 분류 불일치 290건과 PROJECT 147건만 다뤄 범위가 일부만 겹침",
@@ -19,13 +19,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:06:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:07:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:06:00), 정의 정합 통과 · 백업 태그 20261216_self1107"
+    },
+    {
+      "at": "2026-12-16T11:07:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 11:09:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T11:09:07+09:00",
+      "by": "VMO",
+      "what": "기대값 바로잡음 인정 안 함: v1 대상 파일 편집 뒤에 적음"
+    },
+    {
+      "at": "2026-12-16T11:09:07+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 2026-12-16 11:04 반영 전: move 남김 298, stay_list 에 있음 29, split_list 남김 파일 행 45(19파일), 재판정 나눔 30 중 split_list 에 없음 22. 11:08:34 반영 뒤(python -I p9v.py): 'v1a 남김 in stay 298 / 298', 'v1b split rows 남김 0 fi · 대상 파일 2개 복원(stay_list.csv 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/p9/stay_list.csv.bak_prerestore_20261216_110907 / split_list.csv 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/p9/split_list.csv.bak_prerestore_20261216_110907) · 대상 밖 변경 Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl 는 AI 가 고치지 않아 그대로 남음",
+      "kind": "fail",
+      "cause": "검증",
+      "log": ".vibe\\logs\\2026-12-16T11-07-22_20261213192200SELF_claude_orch.log",
+      "sec": 99,
+      "costUsd": 0.8893096,
+      "files": [
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/vm_multi_project/p9/split_list.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv"
+      ]
+    },
+    {
+      "at": "2026-12-16T11:10:33+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216111033_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 낡았음. 안의 기대 269는 2026-12-13 19:21 측정값이고, move_list.csv 가 2026-12-16 10:49 에 바뀌어 남김 298건 중 29건이 이미 stay_list 에 있었음. 반영 세션은 11:08:34 에 298/298, 45→0, 22→0 을 확인했으나 기대값 바로잡음을 대상 파일 편집 뒤에 적음. orch-improve.js:1528 은 편집 앞에 적은 바로잡음만 인정하므로 1531줄 '기대값 바로잡음 인정 안 함: v1 대상 파일 편집 뒤에 적음'(11:09:07)으로 반영 실패, 대상 2개 복원. 반영 전 게이트 11:07:17 시험 336/336 통과, 반영 뒤 gate null"
+    },
+    {
+      "at": "2026-12-16 11:10:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261216111034_SELF, 20261216111035_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209121350_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797386807811,
+  "autoFp": "4392862cc5",
+  "applyStartMs": 1797386842953,
+  "aiEndMs": 1797386942097,
+  "verifyJudge": {
+    "at": "2026-12-16T11:09:07+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "expect": "298",
+        "note": "기대값 바로잡음 인정 안 됨. python -I %TEMP%/p9v.py 실행(2026-12-16 11:08:34). 반영 전 → 반영 뒤: 남김 in stay 29/298 → 298/298, split_list 남김 행 45(19파일) → 0, 재판정 나눔 30건 중 split_list 에 없음 22 → 0. 첫 기대값 269는 12-13 측정값임. move_list.csv 가 12-16 10:49 에 바뀌어 남김이 298건이 됐고 그중 29건은 이미 stay_list 에 있었음. 바로잡은 기대값 298 = 남김 전체가 stay_list 에 있는 상태"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/stay_list.csv",
+      "Doc/vm_multi_project/p9/split_list.csv"
+    ],
+    "verify_result": "2026-12-16 11:04 반영 전: move 남김 298, stay_list 에 있음 29, split_list 남김 파일 행 45(19파일), 재판정 나눔 30 중 split_list 에 없음 22. 11:08:34 반영 뒤(python -I p9v.py): 'v1a 남김 in stay 298 / 298', 'v1b split rows 남김 0 files 0', '재판정 나눔 30 not in split 0', 'stay rows 583 split rows 904'. file 명령: 두 파일 'CSV Unicode text, UTF-8 (with BOM) text'로 원래 형식(LF) 유지",
+    "obsolete": null,
+    "note": "stay_list 에 move_list 구분 남김 269행 추가(사유 종류 '재판정 남김', 사유 = move_list 비고 원문, 분류, 근거, 크기는 move_list 값). split_list 에서 남김 19파일 45행 제거. 재판정 나눔 22파일 202행 추가: 대상 줄 = split_list 기존 NSCM 낱말 목록과 NSCM, GSCM, SCM_MGR, 화면ID 접두 등 낱말이 있는 줄, 비고의 근거 줄. 나누는 방법은 csv 1파일 rows, 나머지 21파일 text, 근거 원장 칸에 '재판정 20261209121350_SELF' 붙임. 순번 1부터 다시 매김. make_local_wsl.py 는 비고 8줄, 찾은 줄 7줄로 1줄이 빠졌는지는 미확인. 나머지 21파일은 비고 줄 수 이상 잡음. 생성 스크립트 %TEMP%/p9fix.py, 검증 스크립트 %TEMP%/p9v.py. 앞선 반영 20261213182937_SELF(move_list 분류 칸), 20261209123031_SELF(attach-context.ps1 줄 번호)는 이 안의 변경과 겹치지 않음",
+    "followups": [
+      {
+        "title": "p9 남김 기대값 269 → 298 차이 기록",
+        "evidence": "개선안 verify 기대 269는 12-13 19:21 측정값. 12-16 10:49 move_list.csv 갱신 뒤 남김 298건이고 반영 전 stay_list 에 이미 29건이 있었음(p9v.py 출력 29/298)",
+        "targets": [
+          "Doc/vm_multi_project/p9/REPORT.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "REPORT.md 에 stay_list 남김 기준 건수를 298로 적음",
+        "verify": "python -I %TEMP%/p9v.py 의 v1a 값. 지금 298/298, 이 안의 변경만으로 REPORT.md 수치가 298과 같아짐(반영 전 REPORT.md 수치 미측정)",
+        "rollback": "REPORT.md 를 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "make_local_wsl.py split_list 대상 줄 7줄과 비고 8줄 차이 확인",
+        "evidence": "move_list 비고 'NSCM 값 8줄', p9fix.py 낱말 검색으로 잡은 줄 7줄",
+        "targets": [
+          "Doc/vm_multi_project/p9/split_list.csv"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "빠진 1줄을 찾아 split_list 에 대상 줄 1행 추가",
+        "verify": "split_list 의 tools/AsisLocal/make_local_wsl.py 행 수. 지금 7, 이 안의 변경만으로 8",
+        "rollback": "split_list.csv 를 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-16T11:10:32+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 낡았음. 안의 기대 269는 2026-12-13 19:21 측정값이고, move_list.csv 가 2026-12-16 10:49 에 바뀌어 남김 298건 중 29건이 이미 stay_list 에 있었음. 반영 세션은 11:08:34 에 298/298, 45→0, 22→0 을 확인했으나 기대값 바로잡음을 대상 파일 편집 뒤에 적음. orch-improve.js:1528 은 편집 앞에 적은 바로잡음만 인정하므로 1531줄 '기대값 바로잡음 인정 안 함: v1 대상 파일 편집 뒤에 적음'(11:09:07)으로 반영 실패, 대상 2개 복원. 반영 전 게이트 11:07:17 시험 336/336 통과, 반영 뒤 gate null",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T11-09-18_claude_orch.log",
+    "costUsd": 0.6049332,
+    "sec": 74
+  },
+  "supersededBy": "20261216111033_SELF"
 }

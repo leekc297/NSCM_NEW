@@ -1,0 +1,30 @@
+{
+  "id": "20261216105005_SELF",
+  "at": "2026-12-16T10:50:05+09:00",
+  "ms": 1797385805459,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_paths_diff.js n경우 종료 코드 n 원인 확인 종전 계산 대비 claudemodel claudemodelset planmodel 차이 n",
+  "title": "p1_paths_diff.js 3경우 종료 코드 1 원인 확인(종전 계산 대비 claudeModel, claudeModelSet, planModel 차이 3)",
+  "evidence": "%TEMP%/p9g3_post_1100/gate3_paths.json exit_codes [1,1,1], 각 경우 '종전 계산 대비 같음 32/35, 차이 3 (claudeModel,claudeModelSet,planModel)'. p12/gate3_paths.json 도 [1,1,1]",
+  "targets": [
+    "Doc/vm_multi_project/p1/p1_paths_diff.js"
+  ],
+  "before_after": "미확인. 모델 키가 시험 HOME 설정에 따라 달라지는 값인지 확인한 뒤 env 키로 분류할지 정함",
+  "verify": "p9_gates.py --gates 3 실행. 지금 exit_codes [1,1,1]. 기대값은 원인 확인 전이라 반영 전 미측정",
+  "rollback": "p1_paths_diff.js 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213205502_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797387332231,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

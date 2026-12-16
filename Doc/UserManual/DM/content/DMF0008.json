@@ -5,7 +5,7 @@
   "위쪽 조회 조건과 마지막 상태 갱신 정보(Last Update Start, Last Update End, Updated by), 왼쪽 Summary, 오른쪽 List of SCM Master Data Requiring Maintenance, 아래 Sales Site, SSPM 탭으로 구성됨",
   "Status Update → Summary 에서 EDI Sender 행 더블클릭 → 정비 대상 행 더블클릭 → 아래 Sales Site, SSPM 탭에서 행 추가, 수정 → Save 순서로 작업함",
   "아래 탭에는 고객, 팀, 프로젝트, 모델, Owner 찾기 팝업이 있음",
-  "Sales Site 가 없는 건은 Sales Site 화면, SSPM 이 없는 건은 Sales Site Project Model 화면에서 추가하라는 메시지가 뜸"
+  "Sales Site 가 없는 건은 Sales Site 화면, SSPM 이 없는 건은 Sales Site Project Model 화면에서 추가하라는 메시지 표시"
  ],
  "pages": [
   {
@@ -60,7 +60,7 @@
      "title": "Summary",
      "lines": [
       "EDI Sender 별 GSCM Master Data 정비필요, 정상, 예외처리 건수가 나옴",
-      "행을 더블클릭하면 그 Sender 의 정비 대상이 오른쪽 그리드에 조회됨. 정비할 건이 없으면 \"정비할 데이터가 없습니다.\" 메시지가 뜸"
+      "행을 더블클릭하면 그 Sender 의 정비 대상이 오른쪽 그리드에 조회됨. 정비할 건이 없으면 \"정비할 데이터가 없습니다.\" 메시지 표시"
      ]
     },
     {
@@ -70,7 +70,7 @@
       "EDI 의 Cust. Unloading Point, Cust. Plant, Cust. Item ID 와 ERP. Soldto, ERP. Shipto, ERP. Item ID 가 나옴",
       "GSCM. Sales Site, Active SS, GSCM. SSPM, GSCM. SSPM INCOTERMS, Active. SSPM 칸에 마스터가 없거나 맞지 않으면 빨간 \"확인필요\" 가 표시됨",
       "행을 더블클릭하면 아래 Sales Site, SSPM 탭에 그 건의 마스터가 조회됨",
-      "Sales Site 가 없으면 \"Sales Site UI에서 Sales Site를 추가하시기 바랍니다.\", SSPM 이 없으면 \"Sales Site Project Model UI에서 데이터를 추가하시기 바랍니다.\" 메시지가 뜸"
+      "Sales Site 가 없으면 \"Sales Site UI에서 Sales Site를 추가하시기 바랍니다.\", SSPM 이 없으면 \"Sales Site Project Model UI에서 데이터를 추가하시기 바랍니다.\" 메시지 표시"
      ]
     },
     {
@@ -80,9 +80,9 @@
       "Sales Site: Div, Sold-To, Rep Ship-To, Sales Site, Site Active, Customer Active 필수",
       "SSPM: Div, Sales Site, Project Code, Sales Plant, EDI Incoterms, Active 필수(제목 앞 빨간 점)",
       "행을 추가하면 Div, Sold-To, Ship-To 가 위 그리드 선택 행 값으로 채워짐. SSPM 은 Item ID 도 채워짐",
-      "SCP Planner 권한으로 행을 추가하면 \"권한이 없습니다.\" 메시지가 뜸",
+      "SCP Planner 권한으로 행을 추가하면 \"권한이 없습니다.\" 메시지 표시",
       "Sales Site 탭은 고객, Team 찾기 팝업, SSPM 탭은 Project, Item, Owner 찾기 팝업에서 값을 고름",
-      "저장 때 바뀐 행이 없으면 \"수정한 내용이 없습니다.\", 저장되면 \"저장되었습니다.\" 메시지가 뜸"
+      "저장 때 바뀐 행이 없으면 \"수정한 내용이 없습니다.\", 저장되면 \"저장되었습니다.\" 메시지 표시"
      ]
     }
    ]

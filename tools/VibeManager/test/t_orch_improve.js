@@ -343,6 +343,22 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     setMode('apply-dirok2'); const w2 = await im.approve(W2, '사용자');
     chk('쓴 파일 기록: 다음 시도 결과가 0건이어도 앞 시도가 쓴 new.csv 를 적음, 되돌린 keep.csv 는 안 적음', w2.ok === true && cfOf() === 'Doc/w/rows/new.csv', JSON.stringify([w2, cfOf()]));
     fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${W2}.json`)); }
+  // 개선안 20261214184152_INC: 임시 스크립트가 폴더 대상 안 파일을 셸 명령에 경로 없이 바꿈. 반영 전 = 전부 '다른 작업'으로 보고 그대로 둠(실례 20261203201717_SELF base 30개)
+  { const RID = 'T_SAID'; const sdir = path.join(vibeDir, 'orch', 'snap', `prop_${RID}`); const D = 'Doc/s/rows'; const ex = rel => fs.existsSync(path.join(root, rel));
+    const fl = ['a.csv', 'b.csv', 'c.csv', 'o.csv'].map(n => `${D}/${n}`);
+    for (const f of fl) { W(f, 'v0\n'); const s = path.join(sdir, 'files', f); fs.mkdirSync(path.dirname(s), { recursive: true }); fs.writeFileSync(s, 'v0\n'); }
+    fs.writeFileSync(path.join(sdir, 'before.json'), JSON.stringify({ kept: fl, dirFiles: fl, dirs: [D], absent: [], absentDirs: [], skipped: [] }));
+    await sleep(30); for (const f of fl) W(f, 'v1 ai\n'); W(`${D}/n.csv`, 'new\n'); // a, b, c, n = AI(임시 스크립트), o = 다른 작업
+    const sig = f => { const st = fs.statSync(path.join(root, f)); return `${st.size}|${Math.round(st.mtimeMs)}`; }; const af = {}; for (const f of [...fl, `${D}/n.csv`]) af[f] = sig(f);
+    fs.writeFileSync(path.join(sdir, 'after.json'), JSON.stringify({ at: 'x', sig: af, dirNew: [`${D}/n.csv`], log: '' }));
+    await sleep(30); W(`${D}/c.csv`, 'v2 AI 끝난 뒤 다른 편집\n');
+    const info = { ok: true, ops: [], shells: ['python C:/Temp/fix_base.py'] };
+    const rs = im._restoreTargets({ id: RID }, { info, said: [`${D}/a.csv`, path.join(root, D, 'b.csv'), `${D}/c.csv`, `${D}/n.csv`] });
+    chk('결과 JSON 폴더 파일(가): 셸 명령에 경로 없이 바꾼 a, b 2개 = 반영 전 내용', R(`${D}/a.csv`) === 'v0\n' && R(`${D}/b.csv`) === 'v0\n', JSON.stringify(rs));
+    chk('결과 JSON 폴더 파일(나): changed_files 에 없는 o = 그대로, left', R(`${D}/o.csv`) === 'v1 ai\n' && (rs.left || []).includes(`${D}/o.csv`), JSON.stringify(rs.left));
+    chk('결과 JSON 폴더 파일(다): AI 끝난 뒤 바뀐 c = 덮지 않고 skipped', R(`${D}/c.csv`) === 'v2 AI 끝난 뒤 다른 편집\n' && (rs.skipped || []).includes(`${D}/c.csv`) && rs.ok === false, JSON.stringify(rs.skipped));
+    chk('결과 JSON 폴더 파일(라): 새로 만든 n = .bak_failed_ 로 이름 바뀜', !ex(`${D}/n.csv`) && ex(`${D}/n.csv.bak_failed_${RID}`), JSON.stringify(rs.done));
+    chk('결과 JSON 폴더 파일: left 안내가 note 맨 앞', /^폴더 대상 안에서 다른 작업이 바꾼 파일/.test(rs.note || ''), rs.note); }
   // 반려 → 같은 안 재등록 불가
   im.reject(id, '간격을 줄이면 BE 풀 고갈', '사용자');
   const again = im.add({ title: '입장 간격 120초 → 60초', evidence: 'x', sig: 'admit ramp' }, 'review');

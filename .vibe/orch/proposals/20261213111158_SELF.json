@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:11:58+09:00",
   "ms": 1797127918197,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn 표본 controls grid_columns validations 머리글 별칭 누락",
   "title": "p11 표본 controls, grid_columns, validations 머리글 별칭 누락",
   "evidence": "2026-12-13 spec_build p11 표본 결과 controls.csv 0행, grid_columns.csv 0행, validations.csv 20행 전부 미해결(사유 '필수 열 없음: cond_kind'). 표본 머리글 '이름'(TST0002 md 20줄), '열'(29줄), '검사 종류'(64줄)가 spec_xlsx.py ALIASES 에 없음",
@@ -18,12 +18,139 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:12:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:12:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0612"
+    },
+    {
+      "at": "2026-12-16T06:13:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 06:16:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T06:16:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 06:16:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216061647_SELF"
+    },
+    {
+      "at": "2026-12-16T06:16:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:2x 실행(분 단위 시각 미측정). spec_build p11 표본: controls 0행 → 12행(초안 12), grid_columns 0행 → 35행(미해결 35, 사유 '필수 열 없음: label'), validations 'cond_kind 없음' 20건 → 0건(validations 10행 초안). selftest: spec_xlsx '결과 10/10 통과', spec_md '결과 10/10 통과', spec_crosscheck '결과 7/7 통과'. 반영 뒤 screens, actions, da · 변경 19개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-13-01_20261213111158SELF_claude_orch.log",
+      "sec": 221,
+      "costUsd": 0.9213794,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205174120_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797369165855,
+  "autoFp": "97023c428b",
+  "applyStartMs": 1797369181828,
+  "aiEndMs": 1797369403368,
+  "verifyJudge": {
+    "at": "2026-12-16T06:16:46+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0612",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369406591,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -B -u tools/packs/spec/doc-spec/gen/spec_build.py --project . Doc/vm_multi_project/p11/sample_src --out %TEMP%/p11_before → p11_after. controls 0 → 12행, grid_columns 0 → 35행, _summary.json '필수 열 없음: cond_kind' 20 → 0건. 그리드 이름 GRD_MASTER 5, GRD_DETAIL 9, GRD_STOCK 9, GRD_PLAN 12행으로 읽음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "spec_xlsx.py --selftest 결과 10/10 통과, spec_md.py --selftest 결과 10/10 통과, spec_crosscheck.py --selftest 결과 7/7 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+    ],
+    "verify_result": "2026-12-16 06:2x 실행(분 단위 시각 미측정). spec_build p11 표본: controls 0행 → 12행(초안 12), grid_columns 0행 → 35행(미해결 35, 사유 '필수 열 없음: label'), validations 'cond_kind 없음' 20건 → 0건(validations 10행 초안). selftest: spec_xlsx '결과 10/10 통과', spec_md '결과 10/10 통과', spec_crosscheck '결과 7/7 통과'. 반영 뒤 screens, actions, data 건수 감소는 같은 묶음 spec_build.py 중복 처리 반영이 섞인 결과임",
+    "obsolete": null,
+    "note": "ALIASES 에 controls name '이름', grid_columns column '열'과 cell_type '셀 종류', validations cond_kind '검사 종류'를 더함. _title_hint 가 구분 기호 없는 '그리드 열 GRD_MASTER', '그리드 GRD_MAIN' 제목에서도 그리드 이름을 읽음('그리드 열'만 있으면 빈 값). grid_columns 35행은 '라벨' 별칭이 없어 미해결로 남음. 대상 밖이라 followups 에 적음.",
+    "followups": [
+      {
+        "title": "p11 표본 grid_columns '라벨', '정렬 순서', rules '열', actions '내용', '호출 주소' 머리글 별칭 누락",
+        "evidence": "반영 뒤 %TEMP%/p11_after/_summary.json: '필수 열 없음: label' 35건, '열 '라벨' 값 표현 못 함(grid_columns.csv 행)' 70건, '열 '정렬 순서' 값 표현 못 함' 10건, rules '열' 16건, actions '내용' 26건, '호출 주소' 18건. 표본 TST0002 md 30줄 머리글 '라벨', '정렬 순서'",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "ALIASES grid_columns label 에 '라벨', data_sort 에 '정렬 순서', rules columns 에 '열', actions meaning 에 '내용', endpoint 에 '호출 주소' 추가",
+        "verify": "python -B -u tools/packs/spec/doc-spec/gen/spec_build.py --project . Doc/vm_multi_project/p11/sample_src --out <임시 폴더>: 지금 grid_columns 35행 미해결 35, '필수 열 없음: label' 35건 → grid_columns 미해결 0, label 없음 0건. spec_xlsx, spec_md, spec_crosscheck --selftest 통과",
+        "rollback": "추가한 별칭 5개 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213111158_SELF",
+  "earlyClosed": "2026-12-16T06:16:46+09:00"
 }

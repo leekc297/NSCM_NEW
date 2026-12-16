@@ -46,6 +46,17 @@ const putBatch = () => { fs.mkdirSync(path.dirname(stF), { recursive: true }); f
   out = { summary: 's', assessment: [], roadmap: [], proposals: [{ title: 'C', evidence: 'z.js:3', targets: ['z.js'] }] };
   r = await cs.run(true, ''); chk('consultToBatch false = 요청 없음', r.ok && r.added === 1 && !r.batchReq);
   fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: {} }));
+  // 4-1) 2026-12-16 R562: 정기 컨설팅 = role consultant 로 보관(roleBatchPark), 직접 요청 = 종전대로 줄
+  { const parkF = path.join(vibeDir, 'orch', 'roles', 'batch_parked.json'); const rd = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return []; } };
+    fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { roleBatchPark: true } })); fs.writeFileSync(reqF, '[]');
+    out = { summary: 's', assessment: [], roadmap: [], proposals: [{ title: 'D', evidence: 'w.js:4', targets: ['w.js'] }] };
+    r = await cs.run(false, ''); const pk = rd(parkF);
+    chk('정기 컨설팅 = 줄에 안 넣고 보관 파일에 role consultant', r.ok && rd(reqF).length === 0 && pk.length === 1 && pk[0].role === 'consultant', { r, pk, q: rd(reqF) });
+    out = { summary: 's', assessment: [], roadmap: [], proposals: [{ title: 'E', evidence: 'v.js:5', targets: ['v.js'] }] };
+    r = await cs.run(true, 'UI'); const q2 = rd(reqF);
+    chk('직접 요청 컨설팅 = 줄에 넣고 role 없음, 보관 그대로 1건', r.ok && q2.length === 1 && !q2[0].role && q2[0].origin === 'consult' && rd(parkF).length === 1, { q2, pk: rd(parkF) });
+    try { fs.unlinkSync(parkF); } catch (e) { /* 없음 */ }
+    fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: {} })); }
   // 5) orch-batch: ids 요청 = 범위 확정 AI 호출 없이 그 안으로 플랜
   fs.writeFileSync(reqF, '[]'); props.get('P2').status = 'applied';
   const rq = B.request({ title: '컨설팅 결과 작업: T', text: 't', ids: ['P1', 'P2', 'P9'], origin: 'consult' }); let intakeAi = 0;

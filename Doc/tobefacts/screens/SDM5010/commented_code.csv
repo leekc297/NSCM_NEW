@@ -1,3 +1,6 @@
 ﻿"page_key","menu_id","file","line","kind","snippet"
-"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/ProjectMaster.tsx","126","endpoint","mount 시 persist filters 무효화 + admin 메타 fetch (master hook §2.3 — E01-3)"
-"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/useProjectMasterStore.ts","158","endpoint","⭐ master hook §2.3 — Column 동적 fetch (SHEET_COLUMNS — 시트별. hook #113 서버 직접 비교)"
+"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/components/ProjectMasterTab1Grid.tsx","183","code","toggleClass(e.cell, styles.rowMod, isModRow(rowItem) && editable);"
+"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/components/ProjectMasterTab1Grid.tsx","317","code","g.cellEditEnding.addHandler(editChangeHandler);"
+"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/components/ProjectMasterTab2Grid.tsx","367","code","const id = toText(rec[MGMT_ID_BINDING]);"
+"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/ProjectMaster.tsx","131","endpoint","mount 시 persist filters 무효화 + admin 메타 fetch (master hook §2.3 — E01-3)"
+"spms-demand/project-master","SDM5010","features/spms-demand/src/pages/project-master/useProjectMasterStore.ts","176","endpoint","⭐ master hook §2.3 — Column 동적 fetch (SHEET_COLUMNS — 시트별. hook #113 서버 직접 비교)"

@@ -23,7 +23,5 @@
   "history": [],
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797232254791,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "창 다시 로드 대기"
 }

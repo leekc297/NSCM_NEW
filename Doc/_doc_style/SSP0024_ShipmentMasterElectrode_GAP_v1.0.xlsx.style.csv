@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C121,용어,"CHECK/call-proc), 배선",call-proc → 서버 호출(규칙 19),"hooks/useShipmentMasterElectrodeValidation.ts:28 checkEditPermission (USER_CHECK/call-proc), 배선 완료, 런타임은 convert-sp 후속",문장
+4.AS-IS↔TO-BE 매핑,C144,틀,는 권한거부가 아니라 환경문제라,'A가 아니라 B' 틀 → B 만 쓰기,"ShipmentMasterElectrode.tsx:132~140 거부(반환 0건)일 때만 MSG.EDIT_NO_PERMISSION(MSG01261) alert, available=false(PKG_SSP0002 미배포·호출실패)는 권한거부가 아니라 환경문제라 문구를 띄우지 않고 편집만 차단한다(false-success 방지)",문장

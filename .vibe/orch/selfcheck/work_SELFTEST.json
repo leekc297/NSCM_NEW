@@ -1,44 +1,34 @@
 {
- "at": "2026-12-15 00:07:50",
+ "at": "2026-12-16 06:46:03",
  "days": 3,
  "totals": {
-  "S1": 52
+  "S1": 49
  },
  "prio": {
-  "1": 0,
-  "2": 4,
-  "3": 48
+  "1": 2,
+  "2": 1,
+  "3": 46
  },
  "clusters": [
   {
-   "key": "S1|tools/Harness/verify/facts_popup_golden.py",
+   "key": "S1|tools/Harness/verify/impl_engine.py",
    "kind": "S1",
-   "prio": 2,
+   "prio": 1,
    "count": 1,
    "refs": [
-    "tools/Harness/verify/facts_popup_golden.py"
+    "tools/Harness/verify/impl_engine.py"
    ],
-   "what": "자가 시험 없는 검증 도구 facts_popup_golden.py 142줄 · 우선순위 2(최근 커밋 내용 변경)"
+   "what": "자가 시험 없는 검증 도구 impl_engine.py 192줄 · 우선순위 1(HEAD 뒤 내용 변경)"
   },
   {
-   "key": "S1|tools/Harness/verify/facts_popup_meta.py",
+   "key": "S1|tools/Harness/verify/repair_plan.py",
    "kind": "S1",
-   "prio": 2,
+   "prio": 1,
    "count": 1,
    "refs": [
-    "tools/Harness/verify/facts_popup_meta.py"
+    "tools/Harness/verify/repair_plan.py"
    ],
-   "what": "자가 시험 없는 검증 도구 facts_popup_meta.py 78줄 · 우선순위 2(최근 커밋 내용 변경)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/run_docs_batch.py",
-   "kind": "S1",
-   "prio": 2,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/run_docs_batch.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 run_docs_batch.py 71줄 · 우선순위 2(최근 커밋 내용 변경)"
+   "what": "자가 시험 없는 검증 도구 repair_plan.py 71줄 · 우선순위 1(HEAD 뒤 내용 변경)"
   },
   {
    "key": "S1|tools/Harness/verify/verify_if_stale.py",
@@ -291,16 +281,6 @@
    "what": "자가 시험 없는 검증 도구 gen_cleanup_spec.py 140줄 · 우선순위 3(나머지)"
   },
   {
-   "key": "S1|tools/Harness/verify/impl_engine.py",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/impl_engine.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 impl_engine.py 191줄 · 우선순위 3(나머지)"
-  },
-  {
    "key": "S1|tools/Harness/verify/keyset_guard.py",
    "kind": "S1",
    "prio": 3,
@@ -369,16 +349,6 @@
     "tools/Harness/verify/regress.py"
    ],
    "what": "자가 시험 없는 검증 도구 regress.py 256줄 · 우선순위 3(나머지)"
-  },
-  {
-   "key": "S1|tools/Harness/verify/repair_plan.py",
-   "kind": "S1",
-   "prio": 3,
-   "count": 1,
-   "refs": [
-    "tools/Harness/verify/repair_plan.py"
-   ],
-   "what": "자가 시험 없는 검증 도구 repair_plan.py 66줄 · 우선순위 3(나머지)"
   },
   {
    "key": "S1|tools/Harness/verify/save_residue.py",
@@ -531,13 +501,14 @@
    "what": "자가 시험 없는 검증 도구 xlsx_probe.py 104줄 · 우선순위 3(나머지)"
   }
  ],
- "cluster_count": 52,
+ "cluster_count": 49,
  "ignored": {
   "tools/Harness/verify/_tmp_new_sort.py": "facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음) (tools/Harness/verify/_tmp_new_sort.py:4)",
-  "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)"
+  "tools/Harness/verify/facts_auth_db.py": "판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup) (tools/Harness/verify/facts_auth_db.py:60)",
+  "tools/Harness/verify/run_docs_batch.py": "run_verify.py·save_residue.py 메뉴별 실행 껍데기(판정 함수 없음 · 메뉴 고르기는 main 안) (tools/Harness/verify/run_docs_batch.py:56)"
  },
  "ignore_bad": [],
  "errors": [],
  "tool": "tools/Harness/verify/selftest_scan.py",
- "fingerprint": "1167937a0ac2fe9d8d0c35fdf3146e5c85a072c6"
+ "fingerprint": "af04441d8d3a66cb8f3adde68e5291595c858d38"
 }

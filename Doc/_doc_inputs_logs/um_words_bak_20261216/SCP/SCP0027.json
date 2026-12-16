@@ -1,0 +1,104 @@
+{
+ "id": "SCP0027",
+ "uiName": "ProjectRoute(Electrode)",
+ "menuPath": "SCP> Supply Master> ProjectRoute(Electrode)",
+ "captures": [
+  "captures/SCP0027.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0027/",
+  "Doc/asisfacts/screens/SCP0027/"
+ ],
+ "buttons": [
+  "Main:DELETE",
+  "Main:EDIT",
+  "Main:EXCEL",
+  "Main:INSERT",
+  "Main:SAVE",
+  "Main:SEARCH"
+ ],
+ "definition": "Model 별 전극 공정 Plant Site 와 Priority, 적용 기간(FROM~TO)을 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "ProjectRoute(Electrode)",
+   "keyPoint": "같은 Model 의 기간은 겹치지 않고 이어져야 하며(종료일 +1 = 다음 시작일), 같은 기간에 Priority 1 행이 있어야 저장됨. Operation group 이 Electrode 가 아닌 행은 Plant Site, Priority, FROM, TO 를 고칠 수 없음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.2,
+     "y": 0.14
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.236
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    },
+    {
+     "no": 4,
+     "x": 0.53,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 만 콤보에 나옴. 권한 Division 이 없으면 조회 조건과 버튼이 잠김",
+      "Plant Site: 고른 Div 에 속한 Plant Site 만 콤보에 나옴",
+      "Operation group: ALL, P, A, E 중 선택. E 가 Electrode 임",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 품목 찾기 팝업을 열어 고름",
+      "Active: ALL, Y, N 중 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): Operation group 이 E 또는 ALL 일 때 행이 추가됨. P, A 로 조회한 상태에서는 행이 추가되지 않음",
+      "새 행 기본값: Div = 조회 조건 Div(1개 고른 경우), Operation Group = Electrode, Active = Y",
+      "Delete(F9): 새로 추가한 행만 지워짐. 조회된 행은 지워지지 않음",
+      "Save(F7): 바뀐 행이 없으면 \"No changes to save.\" 메시지가 뜸. 저장 뒤 \"Saved successfully.\" 표시 후 다시 조회됨",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Main 그리드 입력",
+     "lines": [
+      "필수 입력: Div, Model, Plant Site, Priority, FROM, TO, Active(제목 앞 빨간 점)",
+      "Div: 새 행에서만 고를 수 있음. Div 를 바꾸면 Plant Site 값이 지워짐",
+      "Model: 새 행에서 더블클릭하면 품목 찾기 팝업이 열리고 Nick Name 이 같이 채워짐. Div 가 비어 있으면 \"Please select Division.\" 메시지가 뜸",
+      "Plant Site: 행의 Div, Model 기준 콤보에서 고름. 고르면 Tact Time Flag 가 Y 또는 N 으로 채워짐. 조회된 Electrode 행은 수정 불가",
+      "Active: Electrode 가 아닌 행에서 N 을 Y 로 바꾸면 N 으로 되돌아가고 \"Can not modify its Valid.\" 메시지가 뜸",
+      "Operation Group, Nick Name, Tact Time Flag, Created By, Creation Date, Last Updated By, Last Update Date: 입력 불가"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "저장 검증 메시지",
+     "lines": [
+      "Active = Y 인 행을 같은 Model 단위로 검사하고, 걸린 칸은 파란 배경으로 표시됨",
+      "새 행 Model 이 전극 품목이 아니면 \"The selected item does not exist.\"",
+      "시작일이 같고 종료일이 다르면 \"There are overlapping end dates.\", 종료일이 같고 시작일이 다르면 \"There is a starting date that overlaps.\"",
+      "같은 기간 Plant Site 중복은 \"Plant site was duplicated during the same period.\", Priority 중복은 \"Priority was duplicated during the same period.\"",
+      "기간이 겹치면 \"The period overlaps with an existing one.\", 기간이 이어지지 않으면 \"Period must be entered consecutively.\"",
+      "Priority 가 1 이상 정수가 아니면 \"Priority is a positive integer.\", 같은 기간에 Priority 1 이 없으면 \"Priority 1 is not available for that period.\"",
+      "FROM, TO 가 8자리 날짜가 아니거나 17530101 보다 작으면 저장되지 않음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "전극(Electrode) 공정 Model 의 생산 Plant Site 를 Priority 와 적용 기간 단위로 관리하는 기준정보 화면임",
+  "위쪽 조회 조건과 Main 그리드 1개로 구성됨. Model 칸에서 품목 찾기 팝업을 열 수 있음",
+  "Search → Insert 로 행 추가 → Div, Model, Plant Site, Priority, FROM, TO 입력 → Save 순서로 작업함",
+  "저장 SP SCP0027_SAVE_PROJECTROUTE_ELECTRODE 가 SCM_MST_SITE_ITEM, SCM_MST_SITE_ITEM_PRIORITY 에 저장함. Project Route 화면과 같은 저장 검증 규칙을 씀"
+ ]
+}

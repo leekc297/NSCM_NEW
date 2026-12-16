@@ -72,6 +72,8 @@ const keys = r => (r.items || []).map(i => i.key).sort().join(',');
   const hbe = path.join(vibeDir, 'orch', 'host_block_engine.jsonl'); const recE = fs.existsSync(hbe) ? fs.readFileSync(hbe, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
   chk('⑦ 멈춤 기록 확장 = host_block.jsonl proc ext 1건', recs.length === 1 && recs[0].proc === 'ext', recs.map(r => r.proc).join(','));
   chk('⑦ 멈춤 기록 엔진 = host_block_engine.jsonl proc engine 1건(별도 파일, 프로파일 없음)', recE.length === 1 && recE[0].proc === 'engine' && recE[0].profiles.length === 0, recE.map(r => r.proc).join(','));
+  // 개선안 20261212192224_VISION: 엔진 멈춤은 프로파일이 없어 top 칸도 없음
+  chk('⑦ 멈춤 기록 엔진 = top 칸 없음', recE.length === 1 && !('top' in recE[0]), JSON.stringify(recE[0] && Object.keys(recE[0])));
   // ⑨ 작업 이력 취합: 엔진 켜짐 = 엔진 collectHere 호출, 끝 알림 proc engine · 엔진 실패 = 종전 경로 + engineFail · 꺼짐 = 엔진 안 부름
   const seen = []; const off = hist.on(m => seen.push(m)); const calls = []; const orig2 = eng.call;
   eng.enable(true); eng.call = spec => { calls.push(spec); return Promise.resolve({ at: 'x', sources: { n: 1 } }); };
@@ -82,6 +84,39 @@ const keys = r => (r.items || []).map(i => i.key).sort().join(',');
   const h2 = await hist.collect();
   chk('⑨ sessionDirs(시험 경로) = 엔진 안 부름', calls.length === 1 && h2 && !h2.engineFail, JSON.stringify(h2 && Object.keys(h2)).slice(0, 120));
   eng.call = orig2; eng.enable(false); off();
+  // ⑩ 개선안 20261214234822_SELF: 엔진 호출이 걸린 채 창을 닫음(enable(false) 뒤 '엔진 멈춤' 거절) = 기록, 확장 안 실행 없이 끝남
+  const el = require(path.join(dir, 'orch-errlog')); const origNote = el.note; const notes = []; el.note = (m, f, e, x) => { notes.push(`${m}|${f}`); return null; };
+  const hang = () => { let rej = null; eng.call = () => new Promise((_, r) => { rej = r; }); return () => { eng.enable(false); rej(new Error('엔진 멈춤')); }; };
+  eng.enable(true); let close = hang(); const p10 = sc._runCheck('S2'); await new Promise(r => setTimeout(r, 20)); close();
+  let r10 = null; let e10 = null; try { r10 = await p10; } catch (e) { e10 = e; }
+  chk('⑩ 닫힘 = S2 확장 안 실행 0번(결과 없이 closing 오류)', !r10 && e10 && e10.closing === true, r10 ? `결과 ${r10.status} ${JSON.stringify(r10.info || {}).slice(0, 80)}` : String(e10 && e10.message));
+  chk('⑩ 닫힘 = engine S2 오류 기록 0건', !notes.some(n => /engine S2/.test(n)), notes.join(','));
+  const rj = path.join(vibeDir, 'orch', 'selfcheck', 'result.json'); fs.writeFileSync(rj, '{"mark":"before"}'); notes.length = 0;
+  eng.enable(true); close = hang(); const p10b = sc.run(['S2', 'S1'], '시험 닫힘'); await new Promise(r => setTimeout(r, 50)); close();
+  let rr = null; try { rr = await p10b; } catch (e) { rr = { err: e.message }; }
+  chk('⑩ 닫힘 = result.json 내용 그대로, 남은 점검 안 함', fs.readFileSync(rj, 'utf8') === '{"mark":"before"}' && !(rr && rr.checks && rr.checks.S1) && !sc.status().running, `${fs.readFileSync(rj, 'utf8').slice(0, 60)} ${JSON.stringify(rr || {}).slice(0, 80)}`);
+  hist.init({ paths: () => p, vmDir: vmT, timer: false }); eng.enable(true); close = hang(); const p10c = hist.collect(); await new Promise(r => setTimeout(r, 20)); close();
+  let h10 = null; try { h10 = await p10c; } catch (e) { h10 = { err: e.message }; }
+  chk('⑩ 닫힘 = 작업 이력 취합 확장 안 실행 0번, 기록 0건', h10 && h10.closing === true && !h10.engineFail && !notes.some(n => /collect engine/.test(n)), `${JSON.stringify(h10 || {}).slice(0, 80)} ${notes.join(',')}`);
+  el.note = origNote; eng.call = orig2; eng.enable(false);
+  // ⑪ 개선안 20261215235709_INC: 실제 엔진에 오래 걸리는 call → enable(false) = 거절 code ENGINE_STOPPED · 시간 초과 거절은 code 없음
+  eng.enable(true); await eng.ping();
+  const slow = eng.call({ module: 'orch-selfcheck.js', fn: '_runLocal', args: ['S2', {}], init: { paths: p, opts: { timer: false, autoSync: false, incidents: false, hotStale: false, selfTestTimeoutSec: 30 } } }, { timeoutMs: 60000 });
+  eng.enable(false); // 같은 틱에서 끔 = 엔진 응답 전(응답은 다음 이벤트 루프 차례에 옴)
+  let e11 = null; try { await slow; } catch (e) { e11 = e; }
+  chk('⑪ enable(false) 거절 code = ENGINE_STOPPED', e11 && e11.code === 'ENGINE_STOPPED' && eng.STOP_CODE === 'ENGINE_STOPPED', e11 ? `${e11.code} ${e11.message}` : '거절 없음');
+  eng.enable(true);
+  let e11t = null; try { await eng.call({ module: 'orch-selfcheck.js', fn: '_runLocal', args: ['S2', {}], init: { paths: p, opts: { timer: false, autoSync: false, incidents: false, hotStale: false } } }, { timeoutMs: 1 }); } catch (e) { e11t = e; }
+  chk('⑪ 시간 초과 거절 = code 없음', e11t && /시간 초과/.test(e11t.message) && !e11t.code, e11t ? `${e11t.code} ${e11t.message}` : '거절 없음');
+  // ⑪ runCheck 가 ENGINE_STOPPED 를 받음(켜짐 유지 = 같은 프로세스 재실행) = errlog.note 0번
+  notes.length = 0; el.note = (m, f) => { notes.push(`${m}|${f}`); return null; };
+  eng.call = () => { const x = new Error('엔진 끝냄(창 닫힘)'); x.code = 'ENGINE_STOPPED'; return Promise.reject(x); };
+  const r11 = await sc._runCheck('S1');
+  chk('⑪ runCheck ENGINE_STOPPED = errlog.note 0번, 같은 프로세스 결과', notes.length === 0 && keys(r11) === keys(a1), notes.join(','));
+  eng.call = () => Promise.reject(new Error('VMO 엔진 시간 초과 1초'));
+  await sc._runCheck('S1');
+  chk('⑪ runCheck 시간 초과 = errlog.note 1번(종전대로)', notes.filter(n => /engine S1/.test(n)).length === 1, notes.join(','));
+  el.note = origNote; eng.call = orig2; eng.enable(false);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); try { require(path.join(dir, 'vmo-engine')).stop(); } catch { } process.exit(1); });

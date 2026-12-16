@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/supply/src/pages/scp-bom/components/ScpBomForm.tsx | component | 213 |
-| features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | component | 177 |
+| features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | component | 184 |
 | features/supply/src/pages/scp-bom/hooks/useScpBomValidation.ts | hook | 35 |
 | features/supply/src/pages/scp-bom/index.ts | index | 2 |
 | features/supply/src/pages/scp-bom/scp-bom.constants.ts | constants | 85 |
@@ -43,11 +43,11 @@
 | InputField | onChange | <arrow> set | jsx | features/supply/src/pages/scp-bom/components/ScpBomForm.tsx | 171 |
 | InputField | onChange | <arrow> set | jsx | features/supply/src/pages/scp-bom/components/ScpBomForm.tsx | 187 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/scp-bom/components/ScpBomForm.tsx | 203 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 71 |
-| g | formatItem | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 89 |
-| g | beginningEdit | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 107 |
-| g | pastingCell | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 125 |
-| g | formatItem | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 141 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 77 |
+| g | formatItem | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 95 |
+| g | beginningEdit | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 113 |
+| g | pastingCell | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 131 |
+| g | formatItem | handler | addHandler | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 147 |
 | ScpBomForm | onSearch | handleSearch | jsx | features/supply/src/pages/scp-bom/ScpBom.tsx | 189 |
 | ScpBomForm | onModelSearch | <arrow> setOpenMaterial | jsx | features/supply/src/pages/scp-bom/ScpBom.tsx | 190 |
 | ScpBomForm | onDivisionAuth | setDivisionAuth | jsx | features/supply/src/pages/scp-bom/ScpBom.tsx | 191 |
@@ -99,16 +99,16 @@
 | kind | snippet | file | line |
 |---|---|---|---|
 | code | 개인화 복원(restoreSearchConditions)으로 들어온 유효 divisionId 는 그대로 둔다(옵션에 있으면 early return). | features/supply/src/pages/scp-bom/components/ScpBomForm.tsx | 72 |
-| code | useEffect(() => { | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 150 |
-| code | if (!g) return; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 152 |
-| code | const handler = (sender: FlexGrid, e: FormatItemEventArgs) => { | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 153 |
-| code | if (e.panel.cellType !== CellType.Cell) return; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 154 |
-| code | e.cell.style.backgroundColor = isRowLocked(row) ? ROW_LOCK_BG : ''; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 156 |
-| code | }; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 157 |
-| code | g.formatItem.addHandler(handler); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 158 |
-| code | g.invalidate(); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 159 |
-| code | return () => g.formatItem?.removeHandler(handler); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 160 |
-| code | }, [gridRef, rows]); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 161 |
+| code | useEffect(() => { | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 156 |
+| code | if (!g) return; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 158 |
+| code | const handler = (sender: FlexGrid, e: FormatItemEventArgs) => { | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 159 |
+| code | if (e.panel.cellType !== CellType.Cell) return; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 160 |
+| code | e.cell.style.backgroundColor = isRowLocked(row) ? ROW_LOCK_BG : ''; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 162 |
+| code | }; | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 163 |
+| code | g.formatItem.addHandler(handler); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 164 |
+| code | g.invalidate(); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 165 |
+| code | return () => g.formatItem?.removeHandler(handler); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 166 |
+| code | }, [gridRef, rows]); | features/supply/src/pages/scp-bom/components/ScpBomGrid.tsx | 167 |
 | code | import { useScpBomValidation } from './hooks/useScpBomValidation'; | features/supply/src/pages/scp-bom/ScpBom.tsx | 21 |
 | code | import { findInvalidScpYnParents } from './utils/scp-bom.scpYn'; | features/supply/src/pages/scp-bom/ScpBom.tsx | 27 |
 | code | const { validateSearch } = useScpBomValidation(); // V1 가드 임시 비활성 (2026-10-07) | features/supply/src/pages/scp-bom/ScpBom.tsx | 37 |

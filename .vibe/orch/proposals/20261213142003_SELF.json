@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:20:03+09:00",
   "ms": 1797139203450,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scm 팩 pack.json selftest 키를 selftest.js 로 바꿈",
   "title": "SCM 팩 pack.json selftest 키를 selftest.js 로 바꿈",
   "evidence": "tools/packs/domain/scm/pack.json selftest = ../_lib/domain_check.js. selftest_all.js runSelftest 는 인자 없이 실행해 run.last 가 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}'(2026-12-13 14:18). selftest.js 를 만드는 20261208235232_SELF 대상에 pack.json 이 없음",
@@ -18,12 +18,109 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:10:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:11:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0610"
+    },
+    {
+      "at": "2026-12-16T06:11:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:13:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:13:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 06:1x 반영 전: selftest '../_lib/domain_check.js', errors 0, run pass 0. 2026-12-16 06:12:11 반영 뒤: selftest 'selftest.js', errors 0, run code 0 pass 1 fail 0, ALL PASS 팩 1/1. pack.json JSON 파싱 ok · 변경 19개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-11-51_20261213142003SELF_claude_orch.log",
+      "sec": 87,
+      "costUsd": 0.46828939999999997,
+      "files": [
+        "tools/E2E/gen-e2e.js",
+        "tools/Harness/verify/asis_fp.py",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/g2_asis.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/port_review.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/Harness/verify/scenario_env.py",
+        "tools/Harness/verify/sp_dml_check.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/fs-retry.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-undo.js",
+        "tools/packs/domain/mes/pack.json",
+        "tools/packs/domain/mes/ui_patterns/query_grid.json",
+        "tools/packs/domain/scm/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209010106_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368993730,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797369111855,
+  "aiEndMs": 1797369199020,
+  "verifyJudge": {
+    "at": "2026-12-16T06:13:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0610",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369201788,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only domain-scm: 반영 전 PACK selftest '../_lib/domain_check.js', errors [], run.last 'RESULT {\"packs\":0,\"pass\":0,\"fail\":0}' → 반영 뒤 PACK selftest 'selftest.js', errors [], domain errors 0, run {code 0, pass 1, fail 0, last 'ALL PASS 오류 0'}, 'ALL PASS 팩 1/1'"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/domain/scm/pack.json"
+    ],
+    "verify_result": "2026-12-16 06:1x 반영 전: selftest '../_lib/domain_check.js', errors 0, run pass 0. 2026-12-16 06:12:11 반영 뒤: selftest 'selftest.js', errors 0, run code 0 pass 1 fail 0, ALL PASS 팩 1/1. pack.json JSON 파싱 ok",
+    "obsolete": null,
+    "note": "tools/packs/domain/scm/selftest.js 있음 확인 뒤 selftest 키 변경, selftest_note 삭제. 전체 시험은 지시대로 미실행(VMO 게이트가 실행)"
+  },
+  "snap": "prop_20261213142003_SELF",
+  "earlyClosed": "2026-12-16T06:13:21+09:00"
 }

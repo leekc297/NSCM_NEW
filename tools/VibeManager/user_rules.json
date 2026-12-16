@@ -4048,8 +4048,11 @@
    "category": "output",
    "scope": "tools/Analysis/ssp_batch_vt/evidence_xlsx.py, gen_run.py 와 같은 종류의 클라우드 회신 정리 생성기(tools/Docs/verify_query.py, perf_check.py, lookup_migrate.py 의 결과 정리 단계)",
    "check": "사용자 실행용 SQL 을 만드는 생성기 중 실행 결과 파일을 읽어 최종 Excel, 문서를 만드는 짝 스크립트가 없는 것과, 짝이 있어도 빠진 케이스와 저장이 끝나지 않은 파일을 확인하지 않는 것을 찾음",
-   "fixedIn": "Claude Code 2026-11-30T22:12 tools/Analysis/ssp_batch_vt/evidence_xlsx.py",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-11-30T22:12 tools/Analysis/ssp_batch_vt/evidence_xlsx.py / Claude Code 2026-12-14T10:13 Doc/SSP_USAGE/build_dashboard.py, Doc/SSP_USAGE/dashboard_template.html, tools/DbConn/_scratch/shot_ssp_dash.py",
+   "status": "active",
+   "also": [
+    "2026-12-14T10:13:32+09:00 이쿼리의 결과를 폴더에 저장하고, 그 저장결과로 DASHBOARD 로 볼 수 있도록 생성해주세요"
+   ]
   },
   {
    "id": "R318",
@@ -7328,7 +7331,7 @@
    "id": "R589",
    "at": "2026-12-11 13:57",
    "quote": "BATCH JOB 30분 이상 소요되는 케이스의 경우에는 보류로 처리하고 차후 별도로 처리 될 수 있도록 목록 관리해주세요. 지금과 같이 2시간이상 시간 소요되는 것들은 SKIP 해주세요. 전체를 마무리 한 후  시간이 많이 소요되는 것들은 별도로 보완 진행 하도록 하겠습니다.",
-   "rule": "여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 2시간을 넘으면 SKIP 으로 두고 다음 항목을 진행하며 그 항목은 목록에 남겨 전체 마무리 뒤 따로 보완함",
+   "rule": "여러 항목을 차례로 도는 작업은 항목 소요가 30분을 넘으면 보류, 1시간을 넘으면 SKIP(2026-12-11 15:33 R591 로 바꿈) 으로 두고 다음 항목을 진행하며 그 항목은 목록에 남겨 전체 마무리 뒤 따로 보완함",
    "category": "flow",
    "scope": "orch-slow.js, orch-batch.js, orch-roles.js 작업, job-runner.js(VMW 여러 화면 작업)",
    "check": "항목을 차례로 도는 실행 경로마다 항목별 시간 상한, 보류 목록, 보류를 푸는 방법이 있는지 봄",
@@ -7366,6 +7369,108 @@
    "scope": "tools/VibeManager/orchestra.js 상단 줄(.top)",
    "check": "orchestra.js 화면 원문에 cload 가 0건인지, Overview 부하 고리(#bLoad)와 PULSE 부하 띠(#jvBand)가 1개씩 있는지 확인함(test/t_orch_orbit.js)",
    "fixedIn": "Claude Code 2026-12-14T16:27 tools/VibeManager/orchestra.js",
+   "status": "active",
+   "also": [
+    "2026-12-14T16:23:18+09:00 VMO NORMAL 모드 에서 상단에 부하내역 보이는 것 안보이도록 해주세요."
+   ]
+  },
+  {
+   "id": "R593",
+   "at": "2026-12-14 11:05",
+   "quote": "일자와 화면을 변수로 입력 받을 수 있도록 해주세요.",
+   "rule": "사용자에게 주는 점검, 조회 쿼리 생성기는 일자, 화면 ID 같은 조건값을 파일 머리 변수로 받고 기간 기본값은 당일로 둠",
+   "category": "output",
+   "scope": "tools/DbConn/_scratch/gen_ui_err.py 와 같은 종류 쿼리 생성기(tools/DbConn/_scratch/gen_*.py, tools/Harness 의 verify_query.py, tools/Docs 쿼리 생성기)",
+   "check": "생성기 출력 SQL 에 TO_DATE('2026, 'SSP0 같은 고정 일자, 화면 ID 문자열이 DEFINE, 바인드 변수 없이 들어간 곳을 Grep",
+   "fixedIn": "Claude Code 2026-12-14T11:05 tools/DbConn/_scratch/gen_ui_err.py",
+   "status": "active"
+  },
+  {
+   "id": "R594",
+   "at": "2026-12-14 11:23",
+   "quote": "VMO 조치 결과를 먼저 확인한 뒤 orch-improve.js 186줄 linkIncidents와 613줄 반영 전후 비교를 고쳐 주세요.",
+   "rule": "반영 전후 게이트 비교는 실행마다 바뀌는 개선안 번호, 사건 번호, 시각을 빼고 대조하며 같은 시험의 FAIL 건수가 늘 때만 새 실패로 셈",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-improve.js gateKey, gateNewBad, runVals, orch-selfcheck.js 의 게이트 비교, orch-batch.js 묶음 끝 게이트 비교, test/t_orch_gatekey.js",
+   "check": "게이트 결과 문장을 비교 키로 쓰는 함수에서 \\d{14}_(SELF|INC), \\d{8}_\\d{6}, HH:MM 시각을 지우는 처리가 있는지 Grep. 되돌림 기록끼리 비교해 새 실패 0건인지 확인",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R595",
+   "at": "2026-12-14 11:33",
+   "quote": "VM 창 멈춤(반영할 때마다 4~14분)의 원인을 orch-improve.js 반영 절차에서 확인해 주세요.",
+   "rule": "VM 상태 파일은 내용이 바뀐 때만 저장하고 웹뷰는 저장 알림을 모아 목록을 1번만 다시 그림",
+   "category": "speed",
+   "scope": "tools/VibeManager/orch-batch.js, orch-worklist.js, workbench.js, orchestra.js 와 상태 파일을 주기 저장하는 orch-*.js, 파일 감시로 목록을 다시 그리는 웹뷰",
+   "check": "setInterval, 타이머 안의 writeFileAtomic, writeFileSync 호출에서 이전 내용 비교가 없는 곳과 fs.watch, onDidChange 처리기에서 지연 모음 없이 render 를 부르는 곳을 Grep",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R596",
+   "at": "2026-12-14 13:46",
+   "quote": "쿼리 실행 시 아래와 같이 오류 메세지 계속 발생 합니다. \n\nThe filename, directory name, or volume label syntax is incorrect.\n\nSP2-0556: 파일 이름이 부적합합니다.\nTAG,DB_NAME,D_FROM,D_TO,SAVED_AT\n\n\"U0\",\"OCGSCMQ_P01\",\"20261214\",\"20261214\",\"2026-12-14 13:43:33\"\nnot spooling currently\nSP2-0556: 파일 이름이 부적합합니다.\nTAG,PERIOD,SCREEN_ID,SCREEN_NAME,USER_CNT,OPEN_CNT,SEARCH_CNT,SAVE_CNT,UPLOAD_CNT,ETC_CNT,TOTAL_CNT,USE_DAYS,FIRST_TIME,LAST_TI",
+   "rule": "사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함",
+   "category": "output",
+   "scope": "Doc/SSP_USAGE 쿼리와 bat, 클라우드 점검 쿼리 생성기(tools/DbConn/_scratch/gen_*.py, verify_query.py), 클라우드 이관 패키지 생성기",
+   "check": "생성 SQL 의 SPOOL 줄에서 &변수 결합, 따옴표, 드라이브 경로 없는 상대 경로를 Grep 하고 sqlplus 로 SPOOL 1회 실행해 SP2-0556 이 없는지 확인",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R597",
+   "at": "2026-12-15 09:57",
+   "quote": "SSP0026 적용 시 원문이 달라 오류 발생 합니다. 아래는 DUMP 결과 입니다.\n\n\n-- PACKAGE BODY VALID LAST_DDL=2026-11-25 09:24:53 LINES=6389 CHARS=346046\n\n1|PACKAGE BODY         PKG_SSP0026\n2|IS\n3|/*\n4| * Program ID   : PKG_SSP0026\n5| * Description  : SSP0026 Shipment Request Pack (외주 Packer 출하 지시)\n6| * Program History\n7| *===================================================================================================\n8| *",
+   "rule": "클라우드 수정본 생성기는 제공 전에 클라우드 원문 판(LAST_DDL, 줄 수, 글자 수)을 사내 원문과 대조하고 다르면 클라우드 원문 덤프를 기준으로 수정본을 다시 만들어 부분 적용이 원문 불일치로 멈추지 않게 함",
+   "category": "output",
+   "scope": "tools/CloudPkg/patchgen.py, 클라우드 수정본(_artifacts/_deploy_packages/*_PERF_CLOUD_*) 생성 경로",
+   "check": "patchgen.py 의 RAISE_APPLICATION_ERROR(-20012) 경로 앞에 클라우드 원문 판 대조 단계가 있는지 확인. 회신 글에서 ORA-20012, '원문이 달라' 건수를 셈",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-15T10:09:10+09:00 PKG_SSP0023 적용 시 소스가 다르다고 합니다. 아래 DUMP 입니다. -- PACKAGE BODY VALID LAST_DDL=2026-11-30 19:51:02 LINES=7201 CHARS=383917 1|PACKAGE BODY PKG_SSP0023 2|IS 3|/* 4| * Program ID : PKG_SSP0023 5| * Descripti",
+    "2026-12-15T11:53:06+09:00 20 실행 시 아래 오류 발생 OK 실행 계정 SCM_MGR · CURRENT_SCHEMA SCM_MGR · 권한 CREATE PROCEDURE PL/SQL 프로시저가 성공적으로 완료되었습니다. 경과 시간: 00:00:00.046 > WARN PACKAGE PKG_SCP0049 — 변경 없음이지만 클라우드 원문이 사내와 다름(적용 안 함 · 필요하면 전체 ",
+    "2026-12-15T14:17:28+09:00 실행 시 오류 발생합니다. OK 실행 계정 SCM_MGR · CURRENT_SCHEMA SCM_MGR · 권한 CREATE PROCEDURE PL/SQL 프로시저가 성공적으로 완료되었습니다. > SKIP PACKAGE PKG_SCP0098 — 변경 없음 · 클라우드 원문 = 사내 PL/SQL 프로시저가 성공적으로 완료되었습니다. DECLARE * 오류 발생"
+   ]
+  },
+  {
+   "id": "R598",
+   "at": "2026-12-15 11:17",
+   "quote": "메모리 여유가 있는데 vma scp0049 속도개선 작업이 진행이 되고 있지 않습니다.",
+   "rule": "PC 부하(CPU, 메모리) 기준 멈춤은 VMO 자동 작업에만 적용하고 사용자가 지시한 VMA, VMU, VMW 작업은 AI 주간 사용량 100% 전까지 실행함",
+   "category": "flow",
+   "scope": "tools/VibeManager/workbench.js 부하 입장 경로, ai-gate.js, job-runner.js, chain-runner.js",
+   "check": "부하 입장(admit) 판정 함수를 부르는 곳에서 창 종류(VMA, VMU, VMW)를 빼는 분기가 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-15T11:19 tools/VibeManager/workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-15T11:19:27+09:00 vma scp0030 속도개선도 진행이 되지 않습니다.vma 는 ai 주간 사용량이 100%가 아니면 진행될 수 있도록 해주세요. 부하의 영향을 받아서 멈추는 것은vmo 의 작업들입니다. vma, vmu, vmw 등 사용자가 지시한 작업을 계속 진행되어야 합니다."
+   ]
+  },
+  {
+   "id": "R599",
+   "at": "2026-12-15 11:21",
+   "quote": "현재 pc 의 메모리 사용을 보면 openJDK가 4기가를 사용하고 있습니다. 필수가 아니면 메모리 사용해제 할 수 있도록 해주세요.",
+   "rule": "VM 이 띄우는 Java 프로세스(BE 서버, Gradle 데몬)는 최대 힙(1GB)을 정해 띄우고, 필수가 아닌 Java 프로세스는 작업이 끝나면 종료함",
+   "category": "speed",
+   "scope": "tools/VibeManager 서버 기동 경로(bootRun 인자, gradle.properties org.gradle.jvmargs), proc-registry 원장",
+   "check": "bootRun, gradlew 호출부에 -Xmx 또는 JAVA_TOOL_OPTIONS 가 있는지, 작업 종료 뒤 Gradle 데몬을 종료(--stop)하는지 확인",
+   "fixedIn": "Claude Code 2026-12-15T11:21 tools/VibeManager/CHANGELOG.md",
+   "status": "active",
+   "also": [
+    "2026-12-15T11:24:01+09:00 1GB 제한"
+   ]
+  },
+  {
+   "id": "R600",
+   "at": "2026-12-15 13:27",
+   "quote": "source down & merge 실패 사유 확인해서 보완해주세요.",
+   "rule": "소스 다운로드, 병합 같은 공통 작업은 실패하면 종료 코드와 원인 줄을 VMO TASK LOG 와 알림에 남기고, VMO 가 사건으로 올려 원인을 확인하고 보완함",
+   "category": "flow",
+   "scope": "tools/VibeManager/workbench.js 공통 작업 실행부, tools/CommonSync/common_sync.py, 같은 종류 공통 작업(서버 기동, 소스 백업)",
+   "check": "workbench.js 에서 common_sync 를 부르는 곳의 종료 코드 처리와 사건 등록 여부를 확인",
+   "fixedIn": "Claude Code 2026-12-15T13:27 tools/VibeManager/workbench.js, tools/CommonSync/common_sync.py, tools/VibeManager/CHANGELOG.md",
    "status": "active"
   }
  ],

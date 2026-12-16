@@ -15,7 +15,9 @@ const fs = require('fs'); const path = require('path'); const { spawnSync } = re
 const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 if (a.includes('--selftest')) process.exit(selftest());
-const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
+// 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로(vibe-ctx absHarnessPaths). 해석 실패 = 원문 값
+const absCfg = h => { try { const vc = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); return vc.absHarnessPaths(h, vc.projectRoot()); } catch (_) { return h; } };
+const cfg = absCfg(JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, '')));
 const MAX = Number(opt('--max', 3)); const DRY = a.includes('--dry'); const NOGEN = a.includes('--no-gen'); const PKG = a.includes('--pkg');
 const DESIGN = opt('--design', ''); // 화면설계서(md) 경로 — 지정 시 Fact Pack 보다 설계서를 우선 적용(사용자가 고친 설계 반영)
 const repo = path.dirname(cfg.feRoot);

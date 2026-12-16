@@ -1,0 +1,93 @@
+{
+  "id": "20261216_003836_R12_ALL",
+  "at": "2026-12-16T00:38:36+09:00",
+  "ms": 1797349116012,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 5건이 영문 2026-12-16 00:34",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261216_002733_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261216_002733_claude console.jsonl, 답변 6건 중 5건, 마지막 'Both images show the correct screen. The grep counted 56 bec' 한글 0자, 영문 102자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261216_002733_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:41:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T00:42:15+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VMA 창 실행이 tools/VibeManager/workbench.js:501~504 claudeArgs 로 Claude 를 띄우는데 한국어 답변 시스템 지시 인자가 없음. 실행 로그 .vibe/logs/2026-12-16T00-27-33_claude_wb1.log 1행 인자에 --append-system-prompt 없음. 그 결과 도구 호출 사이 진행 답변 5건이 영문(console.jsonl 1797348817005, 1797348834638, 1797348856044, 1797348859075, 1797348882829)이 · 감지기 판정 맞음(detectorVerdict real) · 같은 개선안에 연결 20261216004023_INC(pending)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T00-41-28_inc20261216003836R12ALL_claude_orch.log",
+      "sec": 43,
+      "turns": 8,
+      "costUsd": 0.5783112,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T02:01:01+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261216004023_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-16T03:12:45+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VMA 창 실행이 tools/VibeManager/workbench.js:501~504 claudeArgs 로 Claude 를 띄우는데 한국어 답변 시스템 지시 인자가 없음. 실행 로그 .vibe/logs/2026-12-16T00-27-33_claude_wb1.log 1행 인자에 --append-system-prompt 없음. 그 결과 도구 호출 사이 진행 답변 5건이 영문(console.jsonl 1797348817005, 1797348834638, 1797348856044, 1797348859075, 1797348882829)이고 최종 보고만 한국어(1797348901237, 한글 459자)임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "U93 원장(user_checks.json) 원문 인용과 감지기 answerLangKo 확인",
+        "result": "원문 인용 '대화는 한글로.. 왜 영문이 나오는 걸까요?', status active"
+      },
+      {
+        "grade": "A",
+        "what": ".vibe/history/_공통/20261216_002733_claude console.jsonl 52줄의 답변별 한글, 영문 글자 수 집계",
+        "result": "도구 사이 답변 5건 한글 0자, 최종 보고 한글 459자"
+      },
+      {
+        "grade": "A",
+        "what": "실행 로그 첫 줄 인자, workbench.js claudeArgs(491~505행) 확인",
+        "result": "시스템 지시 인자 없음. 대기 개선안 20261216004023_INC 의 근거와 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않았음. 같은 원인의 대기 안 20261216004023_INC 를 반영한 뒤 VMA 실행 로그 1행에 --append-system-prompt 가 붙는지와 t_claude_args_lang.js 로 확인함",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "dupOf": "20261216004023_INC",
+    "level": "L2",
+    "levelWhy": "결함 1건. 같은 서명의 과거 사건 0건. 같은 원인의 개선안은 아직 반영 전이라 재발로 세지 않음",
+    "summary": "S13 U93 사건은 감지기가 맞게 잡음. 원인과 대상(workbench.js claudeArgs)이 대기 개선안 20261216004023_INC 와 같아 새 안을 올리지 않음. 이번 세션(20261216_002733, resume e8d5ed74)은 그 안의 근거 사례 2번째임",
+    "proposal": null,
+    "followups": []
+  },
+  "proposal": "20261216004023_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216004023_INC",
+    "at": "2026-12-16T00:42:15+09:00"
+  },
+  "progressAt": "2026-12-16T00:42:15+09:00",
+  "gone": true
+}

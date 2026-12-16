@@ -233,6 +233,11 @@
         "tools/VibeManager/test/t_gate_flaky_rerun.js",
         "tools/VibeManager/test/t_orch_gatekey.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "plain": {
@@ -329,9 +334,7 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -415,5 +418,7 @@
     "note": "개선안에는 gatekey 확인이 18개로 적혀 있으나 반영 전 실측은 26개임. 12-14 변경(개선안 번호, 사건 번호, 시각 치환)이 먼저 들어가 있었고, 이번 반영은 gateKey 가 모르는 값을 처리하는 남은 부분임. 게이트 전체를 다시 돌리는 경로는 (3)의 범위가 rr 분기라 종전 그대로 둠. 숫자가 아닌 무작위 영문자가 바뀌는 값은 (1)의 조건에 따라 새 실패로 남음. 대상 목록의 나머지 시험 파일은 고치지 않음. verify 에 없는 run_all.js 를 1회 추가 실행함.",
     "followups": []
   },
-  "snap": "prop_20261212215625_SELF"
+  "snap": "prop_20261212215625_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

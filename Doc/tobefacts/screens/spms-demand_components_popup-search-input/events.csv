@@ -1,0 +1,5 @@
+﻿"page_key","menu_id","file","line","in_function","element","event","handler","via"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","46","PopupSearchInput","InputField","onFocus","<arrow> onFocus","jsx"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","50","PopupSearchInput","InputField","onBlur","<arrow> setText","jsx"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","54","PopupSearchInput","InputField","onChange","<arrow> setText,onValueChange","jsx"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","65","PopupSearchInput","Button","onClick","<arrow> onOpenPopup","jsx"

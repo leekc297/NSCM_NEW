@@ -1,0 +1,7 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+테스트,AQ250,틀,화면 결함이 아니라 측정,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language), 조회영역 칸은 입력 영역이라 검사 대상 아님, 원 판정: Delegate, [측정 전제 미충족] 조회 행 0(호출 5건), 화면 결함이 아니라 측정 ",문장
+테스트,AQ252,틀,화면 결함이 아니라 측정,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language), 조회영역 칸은 입력 영역이라 검사 대상 아님, 원 판정: Delegate, [측정 전제 미충족] 조회 행 0(호출 7건), 화면 결함이 아니라 측정 ",문장
+자동검증 전용,F7,용어,UNSET/call-proc,call-proc → 서버 호출(규칙 19),실측[T-37f523d6]: [정적 판정] GAP 4절 3·4행 SSP0020_SAVE_UNSET(AS-IS cs:657·715 두 호출 지점)의 구현 위치 = nscm-fe/features/shipping/src/pages/delegate/Delegate.tsx:347 apiClient.post(/SSP0020/Delegate/UNSET/call-proc,문장
+자동검증 전용,F8,용어,UNSET/call-proc,call-proc → 서버 호출(규칙 19),실측[T-7e85b6b0]: [정적 판정] GAP 4절 3·4행 SSP0020_SAVE_UNSET(AS-IS cs:657·715 두 호출 지점)의 구현 위치 = nscm-fe/features/shipping/src/pages/delegate/Delegate.tsx:347 apiClient.post(/SSP0020/Delegate/UNSET/call-proc,문장

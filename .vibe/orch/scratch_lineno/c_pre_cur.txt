@@ -1,0 +1,10 @@
+SCP0016 analysis | 경 때 siMain != null, 근거: 901, 1202
+SCP0018 analysis | " 파랑, "SUN" 빨강 글자색, 근거: 427
+SCP0055 analysis | 1개, 헤더 2행 'Result', 근거: 200, 203
+SCP0055 analysis | 럼 1개, 헤더 2행 'Plan', 근거: 209, 212
+SCP0055 analysis |  필드명 형식 yyMM, 폭 70, 근거: 200, 209, 218, 225
+SCP0105 analysis | 을 CODE, NAME 으로 바꿈, 근거: 896, 901
+SSP0026 analysis | , Visible=false입니다, 근거: 2960
+SSP0026 analysis | _가 들어 있으면 컬럼을 숨깁니다, 근거: 531
+SSP0026 analysis | 랑, SUN이면 빨강 글자색입니다, 근거: 542
+count 9

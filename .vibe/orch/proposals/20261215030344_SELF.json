@@ -3,7 +3,7 @@
   "at": "2026-12-15T03:03:44+09:00",
   "ms": 1797271424947,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "diag_in known open_proposals 중복 제거",
   "title": "자가진단 입력 diag_in.json 에서 open_proposals.md 와 겹치는 미완료 안 목록을 빼 진단 세션이 읽는 양을 줄임",
   "evidence": "(1) 입력 S17: diag_in.json Read 10번, 결과 244K 자, 뒤 응답이 다시 읽은 추정 2.2M 토큰. (2) 이번 diag_in.json 은 200,191바이트이고 failed 뒤 known 부분이 121,643바이트(61%). known 에서 상태가 pending, approved, applying, apply-failed, planned 인 줄 506건, 같은 때 open_proposals.md 는 508건. (3) orch-selfcheck.js:1282 가 known: knownList() 로 미완료 안 전부를 넣음. orch-batch.js 의 note() 는 AI 호출 앞글을 만들 때마다 writeOpen() 으로 open_proposals.md 를 새로 쓰고 먼저 읽으라고 지시함. (4) 진단 세션의 READ_TOOLS(orch-selfcheck.js:27)에는 node 가 없어 앞글 4-2) 의 node -e 방법이 거절됨. 이번 세션에서도 node -e 와 code-map.js 실행이 거절됨. 최근 진단 로그 8개에서 승인 필요 문구가 든 줄은 2~16개",
@@ -105,7 +105,71 @@
   "levelWhy": "같은 목록을 파일 2개로 주는 곳 1곳. 사례는 S17 의 T2 항목 1개",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T15:17:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T15:17:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10022, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:16:50), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1517"
+    },
+    {
+      "at": "2026-12-16T15:17:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:24:10+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 88개(orch-selfcheck.js AI 편집 5건만 되돌림(반영 전과 같음) / t_orch_selfcheck_stale.js AI 편집 2건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T15:25:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T15:33:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10022, FAIL 0)(시험 다시 잼: 앞 S2 결과 skip), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261216_self1525"
+    },
+    {
+      "at": "2026-12-16T15:33:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:41:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10025, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T15:41:51+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 3) 반영 뒤 첫 진단의 diag_in.json 에서 known 부분 크기: 반영 전 121,643바이트 → 반영 뒤 반려, 대체 안 40건 크기 (반영 뒤 첫 실제 자가진단이 diag_in.json 을 만들어야 잴 수 있음(시간 경과 필요). 반영 전 1)"
+    },
+    {
+      "at": "2026-12-16T15:41:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-16 15:4x. node --check orch-selfcheck.js, t_orch_selfcheck_stale.js → CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → 'orch-selfcheck.js | 문장 504 | 위반 0 |'(반영 전 0 → 반영 뒤 0). t_orch_selfcheck_stale.js → ⑩ 3건 PASS, ALL PASS(반영 전 표본 없음 → 반영 뒤 통과). t_orch_s · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T15-33-46_20261215030344SELF_claude_orch.log",
+      "sec": 331,
+      "costUsd": 1.3247436,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck_stale.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T15:43:25+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T15:42:04+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -204,7 +268,76 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797272626497,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797402322494,
+  "autoFp": "de972bdf66",
+  "applyStartMs": 1797402826014,
+  "aiEndMs": 1797403156828,
+  "interrupted": true,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "3) 반영 뒤 첫 진단의 diag_in.json 에서 known 부분 크기: 반영 전 121,643바이트 → 반영 뒤 반려, 대체 안 40건 크기",
+      "why": "반영 뒤 첫 실제 자가진단이 diag_in.json 을 만들어야 잴 수 있음(시간 경과 필요). 반영 전 121,643바이트",
+      "status": "open",
+      "at": "2026-12-16T15:39:20+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T15:39:20+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10025, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self1525",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797403311337,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck_stale.js tools/VibeManager: 반영 전 표본 없음(미측정) → 반영 뒤 '⑩ 목록 파일 없음 = known 에 미완료 안 종전대로, knownOpenFile 없음' PASS, '⑩ 목록 파일 있음 = known 미완료 0건, 반려 안 있음, knownOpenFile 경로와 건수 2' PASS({\"known\":[K3 rejected],\"knownOpenFile\":{\"file\":\".vibe/orch/open_proposals.md\",\"count\":2}}), 지시문 확인 PASS, 끝 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 반영 전 'PASS known: 대기 안 전부(앞 500개 밖 포함)… known 3건', ALL PASS → 반영 뒤 같은 줄 PASS, ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "반영 뒤 첫 실제 자가진단이 diag_in.json 을 만들어야 잴 수 있음(시간 경과 필요). 반영 전 121,643바이트"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck_stale.js"
+    ],
+    "verify_result": "2026-12-16 15:4x. node --check orch-selfcheck.js, t_orch_selfcheck_stale.js → CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → 'orch-selfcheck.js | 문장 504 | 위반 0 |'(반영 전 0 → 반영 뒤 0). t_orch_selfcheck_stale.js → ⑩ 3건 PASS, ALL PASS(반영 전 표본 없음 → 반영 뒤 통과). t_orch_selfcheck.js → 'PASS known: 대기 안 전부 … known 3건', ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL PASS). v3 diag_in.json known 크기는 다음 진단 뒤 측정(반영 전 121,643바이트 → 반영 뒤 미측정)",
+    "obsolete": null,
+    "note": "knownInput(orch-selfcheck.js knownList 바로 뒤) 추가: batchM() 이 켜짐이고 .vibe/orch/open_proposals.md 가 있으면 known = 반려, 대체 안만, knownOpenFile = {file, count}. 아니면 knownList 그대로. diagnose 의 input 은 Object.assign(input, knownInput()) 로 채움. diagPrompt 에 knownOpenFile Grep 대조 문구와 node, python 사용 불가 안내 1줄 추가. knownList, READ_TOOLS, imp.add 는 바꾸지 않음. 시험용 _knownInput 내보냄. 앞선 반영 25건은 knownList, diagPrompt 의 known 설명을 바꾸지 않아 겹침 없음(orch-selfcheck.js:658~666, 1516 확인)",
+    "followups": []
+  },
+  "snap": "prop_20261215030344_SELF",
+  "effectiveMs": 1797403324006,
+  "effectiveAt": "2026-12-16T15:42:04+09:00"
 }

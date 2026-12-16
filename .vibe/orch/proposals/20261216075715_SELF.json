@@ -1,0 +1,30 @@
+{
+  "id": "20261216075715_SELF",
+  "at": "2026-12-16T07:57:15+09:00",
+  "ms": 1797375435484,
+  "source": "self",
+  "status": "pending",
+  "sig": "uncovered 로 남은 specgap specopen specnosrc 행을 spec 영역으로 정리",
+  "title": "uncovered 로 남은 SPECGAP, SPECOPEN, SPECNOSRC 행을 SPEC 영역으로 정리",
+  "evidence": "tools/Harness/rules/vmo_work_areas.csv 29~31줄(SPEC 추가 뒤 30~32줄)의 SPECGAP, SPECOPEN, SPECNOSRC 행. path ^Doc/spec/, status uncovered, note '탐지기 미작성. VMO 개선안 20261205162004_SELF'. 같은 탐지 범주는 spec_scan.py Q3, Q1, Q2(spec_scan.py:10-13)가 맡고 이번에 SPEC 행으로 연결됨",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "SPECGAP, SPECOPEN, SPECNOSRC 가 uncovered 이고 탐지기 빈칸 → 3행을 지우거나, 탐지기 칸에 spec_scan.py Q3/Q1/Q2 를 적고 covered 로 바꿈. SPEC 행 path_regex 에 ^Doc/spec/ 를 더할지도 함께 정함",
+  "verify": "python -c 로 status=uncovered 이고 area 가 SPEC 로 시작하는 행 수 확인. 지금 3(2026-12-16 07:47 grep 결과) → 기대 0",
+  "rollback": "지우거나 바꾼 3행을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205193643_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797376643377,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

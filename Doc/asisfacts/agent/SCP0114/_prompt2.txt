@@ -1,0 +1,1120 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 5개 전부 원문 등장: `biz:CommonData.YesOrNo`, `SCP.SCP0114_GET_CAPA_LINE_MASTER`, `SCP.SCP0114_SAVE_CAPA_LINE_MASTER`, `SystemManager.UP_FX_SaveMenuItemInfo`, `SystemManager.UP_FX_DeleteMenuItemInfo`
+2. business_analysis.md 에 SP 4개 전부 등장: `SCP0114_GET_CAPA_LINE_MASTER`, `SCP0114_SAVE_CAPA_LINE_MASTER`, `UP_FX_SaveMenuItemInfo`, `UP_FX_DeleteMenuItemInfo`
+3. screen_design.md 에 컨트롤 14개 전부 등장: `usrPanel`, `usrLayoutControl2`, `cboDivision`, `spdLevel3`, `spdLevel3_Sheet1`, `spdLevel2`, `spdLevel2_Sheet1`, `spdLevel1`, `spdLevel1_Sheet1`, `spdLevel5`, `spdLevel5_Sheet1`, `spdLevel4`, `spdLevel4_Sheet1`, `usrLabel1`
+4. screen_design.md 에 시트 5개 전부 등장: `Level1`, `Level2`, `Level3`, `Level4`, `Level5`
+5. screen_design.md 에 이벤트 핸들러 23개와 엔드포인트 전부 등장: `Form_Load`, `SpdLevel1_CellDoubleClick`, `SpdLevel2_CellDoubleClick`, `SpdLevel3_CellDoubleClick`, `SpdLevel4_CellDoubleClick`, `SpdLevel5_CellDoubleClick`, `spdAssign_Change`, `cboDivision_SelectedIndexChanged`, `rgrpSearchLevel_SelectedIndexChanged`, `spdLevel1_ClipboardPasted`, `spdLevel2_ClipboardPasted`, `spdLevel3_ClipboardPasted`, `spdLevel4_ClipboardPasted`, `spdLevel5_ClipboardPasted`, `spdLevel1_CellClick`, `spdLevel2_CellClick`, `spdLevel3_CellClick`, `spdLevel4_CellClick`, `spdLevel5_CellClick`, `spdLevel1_ComboSelChange`, `spdLevel2_ComboSelChange`, `spdAssign_ComboSelChange`, `_defaultDataModel_Changed`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0114-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0114 CAPA LineMaster AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0114 |
+| 도메인 | SCP |
+| 클래스 | SCP0114_CAPA_LineMaster |
+| 폼 Text | "CAPA LineMaster" |
+| Grid 구성 방식 | HARDCODED (+코드 표시/라벨 변경) |
+| 시트 | Level1, Level2, Level3, Level4, Level5 |
+| 메타 Grid 정의 | 없음(PROGRAM_ID 행 0건) |
+
+### 1-1. 파일 구성
+
+| 구분 | 본 | 파일 | 줄수 |
+|---|---|---|---:|
+| current | Master 본 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs | 1934 |
+| current | Master 본 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs | 689 |
+| current | Master 본 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\Properties\AssemblyInfo.cs | 37 |
+| current | Report 본 | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs | 1562 |
+| current | Report 본 | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs | 608 |
+| current | Report 본 | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\Properties\AssemblyInfo.cs | 37 |
+| shared | 없음 | Fact Pack 에 행 없음 | |
+| legacy | 없음 | Fact Pack CSV 에 행 없음 | |
+
+- csproj 2개(Master\SCP0114_CAPA_LineMaster.csproj, Report\SCP0114_CAPA_LineMaster.csproj) .sln 미등록, 둘 다 current 로 취급함
+- 두 본의 클래스명 같음. 메뉴(TB_FX_ProgramInfo 1행)에 연결된 본은 확인 필요
+
+## 2. 기능 흐름
+
+### 2-1. Master 본
+
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| button:SaveButton | SaveButton > SaveData | 908 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | MATCH | SCP0114_SAVE_CAPA_LINE_MASTER |
+| button:SaveButton | SaveButton > SaveData > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:cboDivision.SelectedIndexChanged | cboDivision_SelectedIndexChanged > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:rgrpSearchLevel.SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:spdLevel1.CellDoubleClick | SpdLevel1_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:spdLevel2.CellDoubleClick | SpdLevel2_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:spdLevel3.CellDoubleClick | SpdLevel3_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:spdLevel4.CellDoubleClick | SpdLevel4_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| 진입점 미연결 | <field:dtYesOrNo> | 89 | biz:CommonData.YesOrNo | BIZ_MATCH | 없음 |
+
+### 2-2. Report 본
+
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| button:SaveButton | SaveButton > SaveData | 578 | SystemManager.UP_FX_SaveMenuItemInfo | MATCH | UP_FX_SaveMenuItemInfo |
+| button:SaveButton | SaveButton > SaveData | 579 | SystemManager.UP_FX_DeleteMenuItemInfo | MATCH | UP_FX_DeleteMenuItemInfo |
+| button:SaveButton | SaveButton > SaveData | 580 | SystemManager.UP_FX_SaveMenuItemInfo | MATCH | UP_FX_SaveMenuItemInfo |
+| button:SaveButton | SaveButton > SaveData > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:cboDivision.SelectedIndexChanged | cboDivision_SelectedIndexChanged > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:rgrpSearchLevel.SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| event:spdLevel1~4.CellDoubleClick | SpdLevel1~4_CellDoubleClick > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SCP0114_GET_CAPA_LINE_MASTER |
+| 진입점 미연결 | <field:dtYesOrNo> | 88 | biz:CommonData.YesOrNo | BIZ_MATCH | 없음 |
+
+- Report 본 rgrpSearchLevel 진입점은 flow.csv 에만 있음. Report 본 controls.csv 에 rgrpSearchLevel 없고 events.csv 배선 없음. 확인 필요
+- Report 본 SaveData 에 SCP0114_SAVE_CAPA_LINE_MASTER 활성 호출 없음
+- SpdLevel5_CellDoubleClick 은 두 본에서 배선됨. 엔드포인트 경로 없음
+
+### 2-3. 주석 처리된 호출
+
+| 본 | 줄 | 값 | 상태 |
+|---|---:|---|---|
+| Master | 1117 | 없음 | 주석 처리됨(commented:EMPTY) |
+| Master | 1129 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | 주석 처리됨 |
+| Master | 1130 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | 주석 처리됨 |
+| Master | 1131 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | 주석 처리됨 |
+
+- 현행 기능 집계에서 제외함
+
+## 3. 엔드포인트 전체
+
+| 엔드포인트 | 상태 | 호출 수 | 호출 본, 줄 | SP | 참조 테이블 |
+|---|---|---:|---|---|---|
+| biz:CommonData.YesOrNo | BIZ_MATCH | 2 | Master 89, Report 88 | 없음(Data.Common → Data.CallBizData) | 확인 필요 |
+| SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | 2 | Master 729, Report 442 | SCP0114_GET_CAPA_LINE_MASTER | SELECT SCP_MST_CAPA_LINE, SCP_MST_CAPA_ELTR_LINE |
+| SCP.SCP0114_SAVE_CAPA_LINE_MASTER | MATCH | 1 | Master 908 | SCP0114_SAVE_CAPA_LINE_MASTER | INSERT, UPDATE SCP_MST_CAPA_LINE, SCP_MST_CAPA_ELTR_LINE / INSERT SCM_SYS_LOG_BATCH / SELECT SCM_ADM_LOOKUP_MASTER_DETAIL, CTE_DATE |
+| SystemManager.UP_FX_SaveMenuItemInfo | MATCH | 2 | Report 578, 580 | UP_FX_SaveMenuItemInfo | SELECT, MERGE TB_FX_MENUITEMINFO |
+| SystemManager.UP_FX_DeleteMenuItemInfo | MATCH | 1 | Report 579 | UP_FX_DeleteMenuItemInfo | DELETE TB_FX_MENUTITLEINFO, TB_FX_MENUITEMINFO, TB_FX_USERMENUAUTH, TB_FX_USERMENUAUTHEXTENSION, TB_FX_GROUPMENUAUTH, TB_FX_GROUPMENUAUTHEXTENSION |
+
+- SCP0114_SAVE_CAPA_LINE_MASTER 내부 EXEC: PR_SCM_SYS_LOG_BATCH, SP_EXECUTESQL, PR_SCM_SYS_LOG_BATCH_CALL_TRAN
+- SCP0114_SAVE_CAPA_LINE_MASTER 내부 REF: FN_MULTY_TIME, SCM_ARR_SPL_CNT, SCM_ARR_SPL_VAL, FN_WEEKOFDAY_DATE
+- Report 본 578~580 줄 site_kind 는 prop 임. 화면 저장 기능인지 확인 필요
+
+## 4. 이벤트 배선
+
+### 4-1. Master 본 (18건)
+
+| 대상 | 이벤트 | 핸들러 | 줄 |
+|---|---|---|---:|
+| this | Load | Form_Load | 147 |
+| spdLevel1 | CellDoubleClick | SpdLevel1_CellDoubleClick | 149 |
+| spdLevel2 | CellDoubleClick | SpdLevel2_CellDoubleClick | 150 |
+| spdLevel3 | CellDoubleClick | SpdLevel3_CellDoubleClick | 151 |
+| spdLevel4 | CellDoubleClick | SpdLevel4_CellDoubleClick | 152 |
+| spdLevel5 | CellDoubleClick | SpdLevel5_CellDoubleClick | 153 |
+| spdLevel1~5 | Change | spdAssign_Change | 155~159 |
+| cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | 161 |
+| rgrpSearchLevel | SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged | 162 |
+| spdLevel1 | ClipboardPasted | spdLevel1_ClipboardPasted | 163 |
+| spdLevel2 | ClipboardPasted | spdLevel2_ClipboardPasted | 164 |
+| spdLevel3 | ClipboardPasted | spdLevel3_ClipboardPasted | 165 |
+| spdLevel4 | ClipboardPasted | spdLevel4_ClipboardPasted | 166 |
+| spdLevel5 | ClipboardPasted | spdLevel5_ClipboardPasted | 167 |
+
+### 4-2. Report 본 (20건)
+
+| 대상 | 이벤트 | 핸들러 | 줄 |
+|---|---|---|---:|
+| this | Load | Form_Load | 138 |
+| spdLevel1 | CellClick | spdLevel1_CellClick | 139 |
+| spdLevel2 | CellClick | spdLevel2_CellClick | 140 |
+| spdLevel3 | CellClick | spdLevel3_CellClick | 141 |
+| spdLevel4 | CellClick | spdLevel4_CellClick | 142 |
+| spdLevel5 | CellClick | spdLevel5_CellClick | 143 |
+| spdLevel1 | ComboSelChange | spdLevel1_ComboSelChange | 144 |
+| spdLevel2 | ComboSelChange | spdLevel2_ComboSelChange | 145 |
+| spdLevel1~5 | CellDoubleClick | SpdLevel1_CellDoubleClick ~ SpdLevel5_CellDoubleClick | 147~151 |
+| spdLevel1~5 | ComboSelChange | spdAssign_ComboSelChange | 153~157 |
+| cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | 159 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | spdAssign_ComboSelChange 1305 |
+
+- spdLevel1, spdLevel2 ComboSelChange 에 핸들러 2개 배선됨(spdLevelN_ComboSelChange, spdAssign_ComboSelChange)
+- _defaultDataModel_Changed 는 spdAssign_ComboSelChange 안에서 배선됨. dtFilterSpread.Rows[0]["NAME"], rows[0]["CODE"] 읽음(1351~1494 줄)
+
+### 4-3. 핸들러 23개 본별 존재
+
+| 핸들러 | Master | Report |
+|---|---|---|
+| Form_Load | O | O |
+| SpdLevel1_CellDoubleClick | O | O |
+| SpdLevel2_CellDoubleClick | O | O |
+| SpdLevel3_CellDoubleClick | O | O |
+| SpdLevel4_CellDoubleClick | O | O |
+| SpdLevel5_CellDoubleClick | O | O |
+| spdAssign_Change | O | X |
+| cboDivision_SelectedIndexChanged | O | O |
+| rgrpSearchLevel_SelectedIndexChanged | O | X |
+| spdLevel1_ClipboardPasted | O | X |
+| spdLevel2_ClipboardPasted | O | X |
+| spdLevel3_ClipboardPasted | O | X |
+| spdLevel4_ClipboardPasted | O | X |
+| spdLevel5_ClipboardPasted | O | X |
+| spdLevel1_CellClick | X | O |
+| spdLevel2_CellClick | X | O |
+| spdLevel3_CellClick | X | O |
+| spdLevel4_CellClick | X | O |
+| spdLevel5_CellClick | X | O |
+| spdLevel1_ComboSelChange | X | O |
+| spdLevel2_ComboSelChange | X | O |
+| spdAssign_ComboSelChange | X | O |
+| _defaultDataModel_Changed | X | O |
+
+## 5. Grid 구성 방식
+
+- 구성 방식: HARDCODED (+코드 표시/라벨 변경)
+- CreateSpread 가 AddSheet 로 Level1~Level5 시트 생성함(Master 206~219, Report 194~207 줄). 인자 1 ¦ 1 ¦ 30 동일함
+- InitSpread 가 if(level == 1~5) 분기로 AddTextColumn, AddComboColumn 호출함
+- 표시/라벨 변경 = Designer InitializeComponent 의 ColumnHeader 스타일 설정(HorizontalAlignment General, NoteIndicatorColor Red, Parent ColumnHeaderDefaultEnhanced, VerticalAlignment General). 시트당 4건, 본당 20건
+- 메타(PROGRAM_ID 행) 없음. 컬럼은 코드 하드코딩 전용임
+
+### 5-1. 레벨별 컬럼 수
+
+| 시트 | Master | Report |
+|---|---:|---:|
+| Level1 | 5 | 5 |
+| Level2 | 7 | 7 |
+| Level3 | 9 | 9 |
+| Level4 | 11 | 11 |
+| Level5 | 15 | 13 |
+
+### 5-2. 본별 차이
+
+| 항목 | Master | Report |
+|---|---|---|
+| DUMMY_YN(Dummy) | Level1~5 표시 | 없음 |
+| VALID_YN 콤보 | Level5 만, 헤더 "Valid Y/N*", 폭 100 | Level1~5, 헤더 "UseYN*", 폭 60 |
+| SHOP_GROUP_ID(Operation Group) | Level5 표시 | 없음 |
+| 상위 레벨 키 컬럼 | Level2~5 에서 숨김(bVisible false) | Level2 표시, Level3 Div*, Site*, Site Name 표시. 나머지 확인 필요 |
+
+### 5-3. division별 차이
+
+- InitSpread 분기 조건은 level 비교만 있음. division 변수 비교 분기 없음
+- grid_effective 14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 값이 시트마다 15 (?15) 로 같음
+- 15 는 level 분기를 시트로 연결하지 못해 Level1~5 컬럼을 합친 수임(COMPANY_ID, COMPANY_NAME, DIVISION_ID, DUMMY_YN, FACTORY_ID, FACTORY_NAME, LINE_ID, LINE_NAME, PLANT_ID, PLANT_NAME, SHOP_GROUP_ID, SITE_ID, SITE_NAME, SORT_ORDER, VALID_YN)
+- 시트별 실제 컬럼은 5-1 표 기준임
+- 판단불가(?) 6440건은 정적평가 미지원식임
+
+## 6. 확인 필요
+
+| 번호 | 대상 | 내용 |
+|---:|---|---|
+| 1 | 메뉴 연결 본 | Master 본, Report 본 중 TB_FX_ProgramInfo 1행이 가리키는 어셈블리 확인 필요 |
+| 2 | Report SaveData 578~580 | UP_FX_SaveMenuItemInfo, UP_FX_DeleteMenuItemInfo 호출이 화면 저장인지 프레임워크 속성 해석 결과인지 확인 필요 |
+| 3 | Report 저장 | SCP0114_SAVE_CAPA_LINE_MASTER 활성 호출 없음. Report 본 저장 대상 확인 필요 |
+| 4 | SaveButton → PersonalSettingPopup.SaveData | 4-2 메타 소비 표 연결(Master SaveButton 671, Report 388)은 메서드명 일치 결과임. 화면 SaveData 와 구분 확인 필요 |
+| 5 | Report rgrpSearchLevel | flow.csv 에만 진입점 있음. 컨트롤, 배선 없음 |
+| 6 | SpdLevel5_CellDoubleClick | 엔드포인트 경로 없음. 동작 확인 필요 |
+| 7 | Division 라벨 | LayoutControlItem Division 의 Text 미추출 |
+| 8 | rgrpSearchLevel 항목 | 라디오 항목 값, 기본값 미추출. 옆 라벨 usrLabel1 Text "Product Group" |
+| 9 | cboDivision 선택 방식 | GetCheckedListValue(CODE) 호출 있음(Master FindButton 348, cboDivision_SelectedIndexChanged 1839, rgrpSearchLevel_SelectedIndexChanged 1849 / Report FindButton 331, cboDivision_SelectedIndexChanged 1507). 다중 선택 여부 확인 필요 |
+| 10 | SetSpreadNameToCode | CODE, NAME 읽음(Master 1533~1572, Report 821~860). 원본 DataTable 확인 필요 |
+| 11 | InsertRow | SORT_ORDER 읽음(Master 1212, Report 724). 진입 버튼 확인 필요 |
+| 12 | spdAssign_Change, ClipboardPasted, CellClick | 핸들러 본문 동작 Fact Pack 에 없음 |
+| 13 | Report Level3~5 폭, 표시 | grid_code.csv 잘림. Fact Pack CSV 원본 확인 필요 |
+| 14 | YesOrNo 공통코드 원천 테이블 | Data.CallBizData 대상 테이블 미추출 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0114 웹 컴포넌트 매핑
+
+## 1. 컨트롤 매핑
+
+| AS-IS 컨트롤 | 유형 | 라벨(원문) | TO-BE 후보 | 비고 |
+|---|---|---|---|---|
+| this | Form | "CAPA LineMaster" | 화면 타이틀 | 두 본 같음 |
+| usrPanel | UsrConditionPanel | 없음 | 조회조건 영역 | Dock Top, HidePanel. Master 1285x44, Report 1836x66 |
+| usrLayoutControl2 | UsrLayoutControl | "usrLayoutControl2" | 조회조건 배치 | 내부 이름, 화면 표시 문구 아님 |
+| cboDivision | UsrCombo | Division 항목 Text 미추출 | Wijmo ComboBox 또는 MultiSelect | GetCheckedListValue 호출 있음. 다중 선택 확인 필요 |
+| Division | LayoutControlItem | Text 미추출 | 조회조건 라벨 | Control = this.cboDivision |
+| emptySpaceItem1, 3, 8, 9 | EmptySpaceItem | "emptySpaceItem2"(3, 9 번) | 여백 | 화면 표시 없음 |
+| usrLabel1 | UsrLabel | "Product Group" | 라벨 | Master 본만, panel1 안 |
+| rgrpSearchLevel | RadioGroup | 항목 미추출 | 라디오 그룹 | Master 본만, 304x22 |
+| spdLevel1 | FpSpread | Level1 | Wijmo FlexGrid | |
+| spdLevel2 | FpSpread | Level2 | Wijmo FlexGrid | |
+| spdLevel3 | FpSpread | Level3 | Wijmo FlexGrid | |
+| spdLevel4 | FpSpread | Level4 | Wijmo FlexGrid | |
+| spdLevel5 | FpSpread | Level5 | Wijmo FlexGrid | |
+| splitContainer1~3, panel1~6 | SplitContainer, Panel | 없음 | 분할 레이아웃 | 2장 참조 |
+
+## 2. 화면 배치
+
+### 2-1. Master 본
+
+| 컨테이너 | Orientation | Size | SplitterDistance | 분할 |
+|---|---|---|---:|---|
+| splitContainer1 | Horizontal(상/하) | 1285x558 | 271 | 상 271(48.6%) / 하 283(panel1 37 + panel2 246) |
+
+| 위치 | 패널 | Dock | 폭 | 비율 | 시트 |
+|---|---|---|---:|---:|---|
+| 상단 왼쪽 | panel4 | Left | 468 | 36.4% | Level1 |
+| 상단 가운데 | panel5 | Left | 454 | 35.3% | Level2 |
+| 상단 오른쪽 | panel6 | Fill | 363 | 28.2% | Level3 |
+| 하단 위 | panel1 | Top | 1285(높이 37) | 100% | usrLabel1 "Product Group", rgrpSearchLevel |
+| 하단 왼쪽 | panel2 | Left | 468 | 36.4% | Level4 |
+| 하단 오른쪽 | panel3 | Fill | 817 | 63.6% | Level5 |
+
+### 2-2. Report 본
+
+| 컨테이너 | 부모 | Orientation | Size | SplitterDistance | 분할 |
+|---|---|---|---|---:|---|
+| splitContainer1 | this | Horizontal(상/하) | 1836x840 | 410 | 상 410(48.8%) / 하 424(Level5) |
+| splitContainer2 | splitContainer1.Panel1 | 미지정(좌/우) | 1027x410, Dock Left | 315 | Level1 315 / Level2 706 |
+| splitContainer3 | splitContainer1.Panel1 | 미지정(좌/우) | 809x410, Dock Fill | 285 | Level3 285 / Level4 520 |
+
+| 위치 | 시트 | 폭 | 전체 폭 1836 대비 |
+|---:|---|---:|---:|
+| 상단 1 | Level1 | 315 | 17.2% |
+| 상단 2 | Level2 | 706 | 38.5% |
+| 상단 3 | Level3 | 285 | 15.5% |
+| 상단 4 | Level4 | 520 | 28.3% |
+| 하단 | Level5 | 1836 | 100% |
+
+- splitContainer2, 3 Orientation 은 props.csv 에 없음. WinForms 기본값 Vertical 로 좌/우 분할임
+
+## 3. 시트별 Grid 컬럼
+
+- 메타 규칙: 없음(PROGRAM_ID 메타 행 0건, 코드 하드코딩 전용)
+- 표시 Y/N = AddTextColumn, AddComboColumn 의 bVisible
+- division별 표시 차이 없음(grid_effective 14개 division 같은 값)
+- R 칸 '확인 필요' = grid_code.csv 잘림
+
+### 3-1. Level1
+
+| 필드 | 헤더 M | 헤더 R | 유형 | M 폭/표시 | R 폭/표시 |
+|---|---|---|---|---|---|
+| DIVISION_ID | Div* | Div* | Text | 60 / Y | 60 / Y |
+| SITE_ID | Site* | Site* | Text | 60 / Y | 60 / Y |
+| SITE_NAME | Site Name | Site Name | Text | 110 / Y | 110 / Y |
+| DUMMY_YN | Dummy | 없음 | Text | 60 / Y | 없음 |
+| VALID_YN | 없음 | UseYN* | Combo(YesOrNo, Center) | 없음 | 60 / Y |
+| SORT_ORDER | SortOrder | SortOrder | Text | 10 / N | 10 / N |
+
+### 3-2. Level2
+
+| 필드 | 헤더 M | 헤더 R | 유형 | M 폭/표시 | R 폭/표시 |
+|---|---|---|---|---|---|
+| DIVISION_ID | Div* | Div* | Text | 60 / N | 60 / Y |
+| SITE_ID | Site* | Site* | Text | 60 / N | 60 / Y |
+| SITE_NAME | Site Name | Site Name | Text | 110 / N | 110 / Y |
+| COMPANY_ID | Company* | Company* | Text | 100 / Y | 100 / Y |
+| COMPANY_NAME | Company Name | Company Name | Text | 150 / Y | 150 / Y |
+| DUMMY_YN | Dummy | 없음 | Text | 60 / Y | 없음 |
+| VALID_YN | 없음 | UseYN* | Combo(YesOrNo, Center) | 없음 | 60 / Y |
+| SORT_ORDER | SortOrder | SortOrder | Text | 10 / N | 10 / N |
+
+### 3-3. Level3
+
+| 필드 | 헤더 M | 헤더 R | 유형 | M 폭/표시 | R 폭/표시 |
+|---|---|---|---|---|---|
+| DIVISION_ID | Div* | Div* | Text | 60 / N | 60 / Y |
+| SITE_ID | Site* | Site* | Text | 60 / N | 60 / Y |
+| SITE_NAME | Site Name | Site Name | Text | 110 / N | 110 / Y |
+| COMPANY_ID | Company* | Company* | Text | 100 / N | 확인 필요 |
+| COMPANY_NAME | Company Name | Company Name | Text | 120 / N | 확인 필요 |
+| PLANT_ID | Plant* | Plant* | Text | 60 / Y | 확인 필요 |
+| PLANT_NAME | Plant Name | Plant Name | Text | 120 / Y | 확인 필요 |
+| DUMMY_YN | Dummy | 없음 | Text | 60 / Y | 없음 |
+| VALID_YN | 없음 | UseYN* | Combo(YesOrNo) | 없음 | 확인 필요 |
+| SORT_ORDER | SortOrder | SortOrder | Text | 10 / N | 확인 필요 |
+
+### 3-4. Level4
+
+| 필드 | 헤더 M | 헤더 R | 유형 | M 폭/표시 | R 폭/표시 |
+|---|---|---|---|---|---|
+| DIVISION_ID | Div* | Div* | Text | 60 / N | 확인 필요 |
+| SITE_ID | Site* | Site* | Text | 60 / N | 확인 필요 |
+| SITE_NAME | Site Name | Site Name | Text | 110 / N | 확인 필요 |
+| COMPANY_ID | Company* | Company* | Text | 100 / N | 확인 필요 |
+| COMPANY_NAME | Company Name | Company Name | Text | 120 / N | 확인 필요 |
+| PLANT_ID | Plant* | Plant* | Text | 60 / N | 확인 필요 |
+| PLANT_NAME | Plant Name | Plant Name | Text | 120 / N | 확인 필요 |
+| FACTORY_ID | Building* | Building* | Text | 130 / Y | 확인 필요 |
+| FACTORY_NAME | Building Name | Building Name | Text | 170 / Y | 확인 필요 |
+| DUMMY_YN | Dummy | 없음 | Text | 60 / Y | 없음 |
+| VALID_YN | 없음 | UseYN* | Combo(YesOrNo) | 없음 | 확인 필요 |
+| SORT_ORDER | SortOrder | SortOrder | Text | 10 / N | 확인 필요 |
+
+### 3-5. Level5
+
+| 필드 | 헤더 M | 헤더 R | 유형 | M 폭/표시 | R 폭/표시 |
+|---|---|---|---|---|---|
+| DIVISION_ID | Div* | Div* | Text | 60 / N | 확인 필요 |
+| SITE_ID | Site* | Site* | Text | 60 / N | 확인 필요 |
+| SITE_NAME | Site Name | Site Name | Text | 110 / N | 확인 필요 |
+| COMPANY_ID | Company* | Company* | Text | 100 / N | 확인 필요 |
+| COMPANY_NAME | Company Name | Company Name | Text | 120 / N | 확인 필요 |
+| PLANT_ID | Plant* | Plant* | Text | 60 / N | 확인 필요 |
+| PLANT_NAME | Plant Name | Plant Name | Text | 120 / N | 확인 필요 |
+| FACTORY_ID | Building* | Building* | Text | 100 / N | 확인 필요 |
+| FACTORY_NAME | Building Name | Building Name | Text | 150 / N | 확인 필요 |
+| LINE_ID | Line* | Line* | Text | 150 / Y | 확인 필요 |
+| LINE_NAME | Line Name | Line Name | Text | 180 / Y | 확인 필요 |
+| SHOP_GROUP_ID | Operation Group | 없음 | Text | 120 / Y | 없음 |
+| DUMMY_YN | Dummy | 없음 | Text | 60 / Y | 없음 |
+| VALID_YN | Valid Y/N* | UseYN* | Combo(YesOrNo, Center) | 100 / Y | 확인 필요 |
+| SORT_ORDER | SortOrder | SortOrder | Text | 10 / N | 확인 필요 |
+
+### 3-6. 헤더 스타일
+
+- 시트마다 ColumnHeader HorizontalAlignment General, VerticalAlignment General, NoteIndicatorColor Red, Parent "ColumnHeaderDefaultEnhanced" 설정함
+- '*' 붙은 헤더(Div*, Site*, Company*, Plant*, Building*, Line*, Valid Y/N*, UseYN*)는 원문 그대로 둠. 필수 입력 검증 코드 위치 확인 필요
+
+## 4. 시트 연결 규칙
+
+| 시트 | 키 컬럼 추가 | 연결 이벤트 | 결과 |
+|---|---|---|---|
+| Level1 | DIVISION_ID, SITE_ID | SpdLevel1_CellDoubleClick | FindData → SCP0114_GET_CAPA_LINE_MASTER |
+| Level2 | + COMPANY_ID | SpdLevel2_CellDoubleClick | FindData → SCP0114_GET_CAPA_LINE_MASTER |
+| Level3 | + PLANT_ID | SpdLevel3_CellDoubleClick | FindData → SCP0114_GET_CAPA_LINE_MASTER |
+| Level4 | + FACTORY_ID | SpdLevel4_CellDoubleClick | FindData → SCP0114_GET_CAPA_LINE_MASTER |
+| Level5 | + LINE_ID | SpdLevel5_CellDoubleClick | 엔드포인트 경로 없음 |
+
+- 하위 레벨 시트는 상위 레벨 키 컬럼을 포함함. Master 본은 상위 키를 숨김
+- 더블클릭 시 FindData 에 넘기는 조건 값은 Fact Pack 에 없음. 확인 필요
+- Report 본 CellClick(Level1~5) 동작은 엔드포인트 없음. 핸들러 본문 확인 필요
+- Master 본 RefreshEnabled(1707~1711) 가 spdLevel1~5 Enabled = true 설정함
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0114 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| AS-IS 컨트롤 | 유형 | 라벨 | 값 읽기 | 변경 시 동작 | 본 |
+|---|---|---|---|---|---|
+| cboDivision | UsrCombo | LayoutControlItem Division, Text 미추출 | GetCheckedListValue → CODE | cboDivision_SelectedIndexChanged → FindData 재조회 | Master, Report |
+| rgrpSearchLevel | RadioGroup | usrLabel1 "Product Group" | GetCheckedListValue 호출 위치 1849(Master) | rgrpSearchLevel_SelectedIndexChanged → FindData 재조회 | Master |
+
+- 조회조건 패널 위치: Master 본은 usrPanel(Division) 1곳과 하단 panel1(Product Group) 1곳으로 나뉨
+- rgrpSearchLevel 항목, 기본값 확인 필요
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 경로 | API 후보 | 대응 SP |
+|---|---|---|---|
+| 조회 버튼 | FindButton > FindData | 조회 API 1개 | SCP0114_GET_CAPA_LINE_MASTER |
+| 저장 버튼 | SaveButton > SaveData > FindData | 저장 API 1개, 저장 뒤 조회 API 재호출 | SCP0114_SAVE_CAPA_LINE_MASTER (Master 908) |
+| 저장 버튼(Report 본) | SaveButton > SaveData | 확인 필요 | UP_FX_SaveMenuItemInfo, UP_FX_DeleteMenuItemInfo (Report 578~580) |
+| Division 변경 | cboDivision_SelectedIndexChanged > FindData | 조회 API 재호출 | SCP0114_GET_CAPA_LINE_MASTER |
+| Product Group 변경 | rgrpSearchLevel_SelectedIndexChanged > FindData | 조회 API 재호출 | SCP0114_GET_CAPA_LINE_MASTER |
+| Level1~4 더블클릭 | SpdLevel1~4_CellDoubleClick > FindData | 조회 API 재호출 | SCP0114_GET_CAPA_LINE_MASTER |
+| Level5 더블클릭 | SpdLevel5_CellDoubleClick | 없음 | 경로 없음 |
+| 붙여넣기 | spdLevel1~5_ClipboardPasted (Master) | FE 처리 | 없음 |
+| 셀 변경 | spdAssign_Change (Master) | FE 처리 | 없음 |
+| 셀 클릭 | spdLevel1~5_CellClick (Report) | FE 처리 | 없음 |
+| 콤보 변경 | spdLevel1~2_ComboSelChange, spdAssign_ComboSelChange, _defaultDataModel_Changed (Report) | FE 처리 | 없음 |
+| 행 추가 | InsertRow (Master 1212, Report 724) | FE 처리 | 없음, SORT_ORDER 읽음 |
+| VALID_YN 콤보 | dtYesOrNo | 공통코드 조회 API | biz:CommonData.YesOrNo |
+
+- 주석 처리된 Master 1129~1131 SCP0114_SAVE_CAPA_LINE_MASTER 호출은 설계 대상에서 제외함
+- 조회 API 를 레벨별로 나눌지 1회로 받을지는 SP 결과셋 수 확인 뒤 정함
+
+## 3. division별 Grid 변형
+
+- division 분기 없음. 14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 같은 컬럼 구성임
+- 변형은 level 분기 5개뿐임
+
+| 시트 | Master 컬럼 수 | Report 컬럼 수 | 표시 컬럼(Master) |
+|---|---:|---:|---|
+| Level1 | 5 | 5 | DIVISION_ID, SITE_ID, SITE_NAME, DUMMY_YN |
+| Level2 | 7 | 7 | COMPANY_ID, COMPANY_NAME, DUMMY_YN |
+| Level3 | 9 | 9 | PLANT_ID, PLANT_NAME, DUMMY_YN |
+| Level4 | 11 | 11 | FACTORY_ID, FACTORY_NAME, DUMMY_YN |
+| Level5 | 15 | 13 | LINE_ID, LINE_NAME, SHOP_GROUP_ID, DUMMY_YN, VALID_YN |
+
+- 기준 본 결정 뒤 컬럼 정의를 확정함. Master 본은 DUMMY_YN, SHOP_GROUP_ID 있음. Report 본은 Level1~5 VALID_YN("UseYN*") 있음
+
+## 4. 권한(C/R/U/D) 관련 사실
+
+| 메타 테이블 | 행 수 | 내용 |
+|---|---:|---|
+| dbo.TB_FX_MenuItemInfo | 1 | 메뉴 항목. 컬럼 값 미추출 |
+| dbo.TB_FX_ProgramInfo | 1 | 프로그램 정보. 연결 어셈블리 확인 필요 |
+| dbo.TB_FX_GroupMenuAuth | 3 | 그룹 메뉴 권한 3행. C/R/U/D 값 미추출 |
+| dbo.TB_FX_Favorite | 3 | 즐겨찾기 3행 |
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 11 | 스크립트 백업 11행 |
+
+- 화면 코드에 버튼 진입점 FindButton, SaveButton 2개 있음. 삭제 버튼 진입점 없음
+- 권한 값은 dbmeta_dbo_TB_FX_GroupMenuAuth.csv 확인 필요
+
+## 5. 미확정 사항
+
+| 번호 | 항목 | 상태 |
+|---:|---|---|
+| 1 | 기준 본(Master, Report) 선택 | 확인 필요 |
+| 2 | Report 본 저장 버튼의 메뉴 SP 호출 성격 | 확인 필요 |
+| 3 | Division 라벨 원문, 다중 선택 여부 | 확인 필요 |
+| 4 | rgrpSearchLevel 항목, 기본값 | 확인 필요 |
+| 5 | 더블클릭 재조회 조건 값 | 확인 필요 |
+| 6 | Level5 더블클릭 동작 | 확인 필요 |
+| 7 | Report Level3~5 컬럼 폭, 표시 | 확인 필요 |
+| 8 | 필수 표시('*') 헤더 검증 로직 위치 | 확인 필요 |
+| 9 | YesOrNo 공통코드 원천 테이블 | 확인 필요 |
+| 10 | GroupMenuAuth 3행 C/R/U/D 값 | 확인 필요 |
+| 11 | SCP0114_SAVE_CAPA_LINE_MASTER 동적 SQL 원문 | 확인 필요 |
+
+
+# Fact Pack — SCP0114
+# SCP0114 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj, 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj | 1934 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj | 689 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj | 1562 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.csproj | 608 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| button:FindButton | FindButton > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| button:SaveButton | SaveButton > SaveData > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| button:SaveButton | SaveButton > SaveData | 578 | SystemManager.UP_FX_SaveMenuItemInfo | MATCH | SP UP_FX_SaveMenuItemInfo |
+| button:SaveButton | SaveButton > SaveData | 579 | SystemManager.UP_FX_DeleteMenuItemInfo | MATCH | SP UP_FX_DeleteMenuItemInfo |
+| button:SaveButton | SaveButton > SaveData | 580 | SystemManager.UP_FX_SaveMenuItemInfo | MATCH | SP UP_FX_SaveMenuItemInfo |
+| button:SaveButton | SaveButton > SaveData > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| button:SaveButton | SaveButton > SaveData | 908 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | MATCH | SP SCP0114_SAVE_CAPA_LINE_MASTER |
+| event:this.cboDivision.SelectedIndexChanged | cboDivision_SelectedIndexChanged > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.cboDivision.SelectedIndexChanged | cboDivision_SelectedIndexChanged > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.rgrpSearchLevel.SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.rgrpSearchLevel.SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel1.CellDoubleClick | SpdLevel1_CellDoubleClick > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel1.CellDoubleClick | SpdLevel1_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel2.CellDoubleClick | SpdLevel2_CellDoubleClick > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel2.CellDoubleClick | SpdLevel2_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel3.CellDoubleClick | SpdLevel3_CellDoubleClick > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel3.CellDoubleClick | SpdLevel3_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel4.CellDoubleClick | SpdLevel4_CellDoubleClick > FindData | 442 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| event:this.spdLevel4.CellDoubleClick | SpdLevel4_CellDoubleClick > FindData | 729 | SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | SP SCP0114_GET_CAPA_LINE_MASTER |
+| unreached:(진입점 미연결) | <field:dtYesOrNo> | 88 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | <field:dtYesOrNo> | 89 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.YesOrNo | BIZ_MATCH | 2 |  |  |  |
+| SCP.SCP0114_GET_CAPA_LINE_MASTER | MATCH | 2 | SP SCP0114_GET_CAPA_LINE_MASTER | EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE |  |
+| SCP.SCP0114_SAVE_CAPA_LINE_MASTER | MATCH | 1 | SP SCP0114_SAVE_CAPA_LINE_MASTER | EXEC:SCP0114_SAVE_CAPA_LINE_MASTER, REF:FN_MULTY_TIME, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:SP_EXECUTESQL, INSERT:SCP_MST_CAPA_LINE, INSERT:SCP_MST_CAPA_ELTR_LINE, UPDATE:SCP_MST_CAPA_LINE, UPDATE:SCP_MST_CAPA_ELTR_LINE, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_SYS_LOG_BATCH, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE |  |
+| SystemManager.UP_FX_DeleteMenuItemInfo | MATCH | 1 | SP UP_FX_DeleteMenuItemInfo | EXEC:UP_FX_DELETEMENUITEMINFO, DELETE:TB_FX_MENUTITLEINFO, DELETE:TB_FX_MENUITEMINFO, DELETE:TB_FX_USERMENUAUTH, DELETE:TB_FX_USERMENUAUTHEXTENSION, DELETE:TB_FX_GROUPMENUAUTH, DELETE:TB_FX_GROUPMENUAUTHEXTENSION |  |
+| SystemManager.UP_FX_SaveMenuItemInfo | MATCH | 2 | SP UP_FX_SaveMenuItemInfo | EXEC:UP_FX_SAVEMENUITEMINFO, SELECT:TB_FX_MENUITEMINFO, MERGE:TB_FX_MENUITEMINFO |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| _defaultDataModel_Changed | dtFilterSpread.Rows[0] | NAME |
+| _defaultDataModel_Changed | rows[0] | CODE |
+| InsertRow | row | SORT_ORDER |
+| SaveData | dr | A, spreadSeq, RegtUserID |
+| SaveData | row | A |
+| SetSpreadNameToCode | r | CODE, NAME |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | FindButton:348, cboDivision_SelectedIndexChanged:1839, rgrpSearchLevel_SelectedIndexChanged:1849, FindButton:331, cboDivision_SelectedIndexChanged:1507 | CString.GetCheckedListValue | CODE |
+| SaveData | SaveButton:671, SaveButton:388 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+| GetChanges | SaveData:581 | FPExtensions.GetChanges | ROW_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:147 |
+| this.spdLevel1 | CellDoubleClick | SpdLevel1_CellDoubleClick | .ctor:149 |
+| this.spdLevel2 | CellDoubleClick | SpdLevel2_CellDoubleClick | .ctor:150 |
+| this.spdLevel3 | CellDoubleClick | SpdLevel3_CellDoubleClick | .ctor:151 |
+| this.spdLevel4 | CellDoubleClick | SpdLevel4_CellDoubleClick | .ctor:152 |
+| this.spdLevel5 | CellDoubleClick | SpdLevel5_CellDoubleClick | .ctor:153 |
+| this.spdLevel1 | Change | spdAssign_Change | .ctor:155 |
+| this.spdLevel2 | Change | spdAssign_Change | .ctor:156 |
+| this.spdLevel3 | Change | spdAssign_Change | .ctor:157 |
+| this.spdLevel4 | Change | spdAssign_Change | .ctor:158 |
+| this.spdLevel5 | Change | spdAssign_Change | .ctor:159 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | .ctor:161 |
+| this.rgrpSearchLevel | SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged | .ctor:162 |
+| this.spdLevel1 | ClipboardPasted | spdLevel1_ClipboardPasted | .ctor:163 |
+| this.spdLevel2 | ClipboardPasted | spdLevel2_ClipboardPasted | .ctor:164 |
+| this.spdLevel3 | ClipboardPasted | spdLevel3_ClipboardPasted | .ctor:165 |
+| this.spdLevel4 | ClipboardPasted | spdLevel4_ClipboardPasted | .ctor:166 |
+| this.spdLevel5 | ClipboardPasted | spdLevel5_ClipboardPasted | .ctor:167 |
+| this | Load | Form_Load | .ctor:138 |
+| this.spdLevel1 | CellClick | spdLevel1_CellClick | .ctor:139 |
+| this.spdLevel2 | CellClick | spdLevel2_CellClick | .ctor:140 |
+| this.spdLevel3 | CellClick | spdLevel3_CellClick | .ctor:141 |
+| this.spdLevel4 | CellClick | spdLevel4_CellClick | .ctor:142 |
+| this.spdLevel5 | CellClick | spdLevel5_CellClick | .ctor:143 |
+| this.spdLevel1 | ComboSelChange | spdLevel1_ComboSelChange | .ctor:144 |
+| this.spdLevel2 | ComboSelChange | spdLevel2_ComboSelChange | .ctor:145 |
+| this.spdLevel1 | CellDoubleClick | SpdLevel1_CellDoubleClick | .ctor:147 |
+| this.spdLevel2 | CellDoubleClick | SpdLevel2_CellDoubleClick | .ctor:148 |
+| this.spdLevel3 | CellDoubleClick | SpdLevel3_CellDoubleClick | .ctor:149 |
+| this.spdLevel4 | CellDoubleClick | SpdLevel4_CellDoubleClick | .ctor:150 |
+| this.spdLevel5 | CellDoubleClick | SpdLevel5_CellDoubleClick | .ctor:151 |
+| this.spdLevel1 | ComboSelChange | spdAssign_ComboSelChange | .ctor:153 |
+| this.spdLevel2 | ComboSelChange | spdAssign_ComboSelChange | .ctor:154 |
+| this.spdLevel3 | ComboSelChange | spdAssign_ComboSelChange | .ctor:155 |
+| this.spdLevel4 | ComboSelChange | spdAssign_ComboSelChange | .ctor:156 |
+| this.spdLevel5 | ComboSelChange | spdAssign_ComboSelChange | .ctor:157 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | .ctor:159 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | spdAssign_ComboSelChange:1305 |
+
+## 6. 컨트롤 (50개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| FpSpread | 10 | spdLevel3, spdLevel2, spdLevel1, spdLevel5, spdLevel4, spdLevel3, spdLevel4, spdLevel1, spdLevel2, spdLevel5 |
+| SheetView | 10 | spdLevel3_Sheet1, spdLevel2_Sheet1, spdLevel1_Sheet1, spdLevel5_Sheet1, spdLevel4_Sheet1, spdLevel3_Sheet1, spdLevel4_Sheet1, spdLevel1_Sheet1, spdLevel2_Sheet1, spdLevel5_Sheet1 |
+| EmptySpaceItem | 8 | emptySpaceItem3, emptySpaceItem9, emptySpaceItem8, emptySpaceItem1, emptySpaceItem3, emptySpaceItem9, emptySpaceItem8, emptySpaceItem1 |
+| Panel | 6 | panel6, panel5, panel4, panel3, panel2, panel1 |
+| SplitContainer | 4 | splitContainer1, splitContainer1, splitContainer3, splitContainer2 |
+| UsrConditionPanel | 2 | usrPanel, usrPanel |
+| UsrLayoutControl | 2 | usrLayoutControl2, usrLayoutControl2 |
+| UsrCombo | 2 | cboDivision, cboDivision |
+| LayoutControlGroup | 2 | layoutControlGroup2, layoutControlGroup2 |
+| LayoutControlItem | 2 | Division, Division |
+| UsrLabel | 1 | usrLabel1 |
+| RadioGroup | 1 | rgrpSearchLevel |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 11 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.TB_FX_Favorite | 3 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 3 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+
+## 9. 주석/비활성 처리된 호출 (4건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 1117 |  | commented:EMPTY |
+| 1129 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | commented:MATCH |
+| 1130 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | commented:MATCH |
+| 1131 | SCP.SCP0114_SAVE_CAPA_LINE_MASTER | commented:MATCH |
+
+## 10. Division별 Grid 정의
+메타 테이블에 이 화면 PROGRAM_ID 행이 없습니다.
+
+## 11. 코드로 정의된 Grid — 구성 방식: **HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Level1, Level2, Level3, Level4, Level5
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitSpread |  | 244 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 1) |
+| InitSpread |  | 245 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 1) |
+| InitSpread |  | 246 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 1) |
+| InitSpread |  | 247 | 하드코딩 | AddTextColumn | Dummy | DUMMY_YN | if(level == 1) |
+| InitSpread |  | 248 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 1) |
+| InitSpread |  | 261 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 2) |
+| InitSpread |  | 262 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 2) |
+| InitSpread |  | 263 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 2) |
+| InitSpread |  | 264 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 2) |
+| InitSpread |  | 265 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 2) |
+| InitSpread |  | 266 | 하드코딩 | AddTextColumn | Dummy | DUMMY_YN | if(level == 2) |
+| InitSpread |  | 267 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 2) |
+| InitSpread |  | 279 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 3) |
+| InitSpread |  | 280 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 3) |
+| InitSpread |  | 281 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 3) |
+| InitSpread |  | 282 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 3) |
+| InitSpread |  | 283 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 3) |
+| InitSpread |  | 284 | 하드코딩 | AddTextColumn | Plant* | PLANT_ID | if(level == 3) |
+| InitSpread |  | 285 | 하드코딩 | AddTextColumn | Plant Name | PLANT_NAME | if(level == 3) |
+| InitSpread |  | 286 | 하드코딩 | AddTextColumn | Dummy | DUMMY_YN | if(level == 3) |
+| InitSpread |  | 287 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 3) |
+| InitSpread |  | 299 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 4) |
+| InitSpread |  | 300 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 4) |
+| InitSpread |  | 301 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 4) |
+| InitSpread |  | 302 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 4) |
+| InitSpread |  | 303 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 4) |
+| InitSpread |  | 304 | 하드코딩 | AddTextColumn | Plant* | PLANT_ID | if(level == 4) |
+| InitSpread |  | 305 | 하드코딩 | AddTextColumn | Plant Name | PLANT_NAME | if(level == 4) |
+| InitSpread |  | 306 | 하드코딩 | AddTextColumn | Building* | FACTORY_ID | if(level == 4) |
+| InitSpread |  | 307 | 하드코딩 | AddTextColumn | Building Name | FACTORY_NAME | if(level == 4) |
+| InitSpread |  | 308 | 하드코딩 | AddTextColumn | Dummy | DUMMY_YN | if(level == 4) |
+| InitSpread |  | 309 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 4) |
+| InitSpread |  | 321 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 5) |
+| InitSpread |  | 322 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 5) |
+| InitSpread |  | 323 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 5) |
+| InitSpread |  | 324 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 5) |
+| InitSpread |  | 325 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 5) |
+| InitSpread |  | 326 | 하드코딩 | AddTextColumn | Plant* | PLANT_ID | if(level == 5) |
+| InitSpread |  | 327 | 하드코딩 | AddTextColumn | Plant Name | PLANT_NAME | if(level == 5) |
+| InitSpread |  | 328 | 하드코딩 | AddTextColumn | Building* | FACTORY_ID | if(level == 5) |
+| InitSpread |  | 329 | 하드코딩 | AddTextColumn | Building Name | FACTORY_NAME | if(level == 5) |
+| InitSpread |  | 330 | 하드코딩 | AddTextColumn | Line* | LINE_ID | if(level == 5) |
+| InitSpread |  | 331 | 하드코딩 | AddTextColumn | Line Name | LINE_NAME | if(level == 5) |
+| InitSpread |  | 332 | 하드코딩 | AddTextColumn | Operation Group | SHOP_GROUP_ID | if(level == 5) |
+| InitSpread |  | 333 | 하드코딩 | AddTextColumn | Dummy | DUMMY_YN | if(level == 5) |
+| InitSpread |  | 334 | 하드코딩 | AddComboColumn | Valid Y/N* | VALID_YN | if(level == 5) |
+| InitSpread |  | 335 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 5) |
+| InitializeComponent |  | 282 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 283 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 284 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 285 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 343 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 344 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 345 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 346 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 404 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 405 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 406 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 407 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 461 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 462 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 463 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 464 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 518 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 519 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 520 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 521 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitSpread |  | 229 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 1) |
+| InitSpread |  | 230 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 1) |
+| InitSpread |  | 231 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 1) |
+| InitSpread |  | 232 | 하드코딩 | AddComboColumn | UseYN* | VALID_YN | if(level == 1) |
+| InitSpread |  | 233 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 1) |
+| InitSpread |  | 246 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 2) |
+| InitSpread |  | 247 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 2) |
+| InitSpread |  | 248 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 2) |
+| InitSpread |  | 249 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 2) |
+| InitSpread |  | 250 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 2) |
+| InitSpread |  | 251 | 하드코딩 | AddComboColumn | UseYN* | VALID_YN | if(level == 2) |
+| InitSpread |  | 252 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 2) |
+| InitSpread |  | 264 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 3) |
+| InitSpread |  | 265 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 3) |
+| InitSpread |  | 266 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 3) |
+| InitSpread |  | 267 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 3) |
+| InitSpread |  | 268 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 3) |
+| InitSpread |  | 269 | 하드코딩 | AddTextColumn | Plant* | PLANT_ID | if(level == 3) |
+| InitSpread |  | 270 | 하드코딩 | AddTextColumn | Plant Name | PLANT_NAME | if(level == 3) |
+| InitSpread |  | 271 | 하드코딩 | AddComboColumn | UseYN* | VALID_YN | if(level == 3) |
+| InitSpread |  | 272 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 3) |
+| InitSpread |  | 284 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 4) |
+| InitSpread |  | 285 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 4) |
+| InitSpread |  | 286 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 4) |
+| InitSpread |  | 287 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 4) |
+| InitSpread |  | 288 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 4) |
+| InitSpread |  | 289 | 하드코딩 | AddTextColumn | Plant* | PLANT_ID | if(level == 4) |
+| InitSpread |  | 290 | 하드코딩 | AddTextColumn | Plant Name | PLANT_NAME | if(level == 4) |
+| InitSpread |  | 291 | 하드코딩 | AddTextColumn | Building* | FACTORY_ID | if(level == 4) |
+| InitSpread |  | 292 | 하드코딩 | AddTextColumn | Building Name | FACTORY_NAME | if(level == 4) |
+| InitSpread |  | 293 | 하드코딩 | AddComboColumn | UseYN* | VALID_YN | if(level == 4) |
+| InitSpread |  | 294 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 4) |
+| InitSpread |  | 306 | 하드코딩 | AddTextColumn | Div* | DIVISION_ID | if(level == 5) |
+| InitSpread |  | 307 | 하드코딩 | AddTextColumn | Site* | SITE_ID | if(level == 5) |
+| InitSpread |  | 308 | 하드코딩 | AddTextColumn | Site Name | SITE_NAME | if(level == 5) |
+| InitSpread |  | 309 | 하드코딩 | AddTextColumn | Company* | COMPANY_ID | if(level == 5) |
+| InitSpread |  | 310 | 하드코딩 | AddTextColumn | Company Name | COMPANY_NAME | if(level == 5) |
+| InitSpread |  | 311 | 하드코딩 | AddTextColumn | Plant* | PLANT_ID | if(level == 5) |
+| InitSpread |  | 312 | 하드코딩 | AddTextColumn | Plant Name | PLANT_NAME | if(level == 5) |
+| InitSpread |  | 313 | 하드코딩 | AddTextColumn | Building* | FACTORY_ID | if(level == 5) |
+| InitSpread |  | 314 | 하드코딩 | AddTextColumn | Building Name | FACTORY_NAME | if(level == 5) |
+| InitSpread |  | 315 | 하드코딩 | AddTextColumn | Line* | LINE_ID | if(level == 5) |
+| InitSpread |  | 316 | 하드코딩 | AddTextColumn | Line Name | LINE_NAME | if(level == 5) |
+| InitSpread |  | 317 | 하드코딩 | AddComboColumn | UseYN* | VALID_YN | if(level == 5) |
+| InitSpread |  | 318 | 하드코딩 | AddTextColumn | SortOrder | SORT_ORDER | if(level == 5) |
+| InitializeComponent |  | 285 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 286 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 287 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 288 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 337 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 338 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 339 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 340 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 409 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 410 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 411 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 412 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 457 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 458 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 459 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 460 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 509 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 510 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 511 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 512 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Level1 | 코드 하드코딩 전용(메타 없음) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) |
+| Level2 | 코드 하드코딩 전용(메타 없음) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) |
+| Level3 | 코드 하드코딩 전용(메타 없음) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) |
+| Level4 | 코드 하드코딩 전용(메타 없음) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) |
+| Level5 | 코드 하드코딩 전용(메타 없음) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) | 15 (?15) |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+판단불가(?) 분류: 정적평가 미지원식 6440 — 런타임 분류는 실행 시점에만 결정되는 정상 동적 분기, '미지원식'만 파서 보완 대상.
+분기 조건 판단불가 적용 6440건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (8 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","<field:dtYesOrNo>","89","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","Data.Common[case Type.YesOrNo:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","FindData","729","ctor","fox","SCP.SCP0114_GET_CAPA_LINE_MASTER","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","SaveData","908","ctor","fox","SCP.SCP0114_SAVE_CAPA_LINE_MASTER","SCP.SCP0114_SAVE_CAPA_LINE_MASTER","MATCH","SP SCP0114_SAVE_CAPA_LINE_MASTER","EXEC:SCP0114_SAVE_CAPA_LINE_MASTER, REF:FN_MULTY_TIME, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:SP_EXECUTESQL, INSERT:SCP_MST_CAPA_LINE, INSERT:SCP_MST_CAPA_ELTR_LINE, UPDATE:SCP_MST_CAPA_LINE, UPDATE:SCP_MST_CAPA_ELTR_LINE, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_SYS_LOG_BATCH, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","<field:dtYesOrNo>","88","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","Data.Common[case Type.YesOrNo:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","FindData","442","ctor","fox","SCP.SCP0114_GET_CAPA_LINE_MASTER","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","SaveData","578","prop","fox","SystemManager.UP_FX_SaveMenuItemInfo","SystemManager.UP_FX_SaveMenuItemInfo","MATCH","SP UP_FX_SaveMenuItemInfo","EXEC:UP_FX_SAVEMENUITEMINFO, SELECT:TB_FX_MENUITEMINFO, MERGE:TB_FX_MENUITEMINFO","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","SaveData","579","prop","fox","SystemManager.UP_FX_DeleteMenuItemInfo","SystemManager.UP_FX_DeleteMenuItemInfo","MATCH","SP UP_FX_DeleteMenuItemInfo","EXEC:UP_FX_DELETEMENUITEMINFO, DELETE:TB_FX_MENUTITLEINFO, DELETE:TB_FX_MENUITEMINFO, DELETE:TB_FX_USERMENUAUTH, DELETE:TB_FX_USERMENUAUTHEXTENSION, DELETE:TB_FX_GROUPMENUAUTH, DELETE:TB_FX_GROUPMENUAUTHEXTENSION","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","SaveData","580","prop","fox","SystemManager.UP_FX_SaveMenuItemInfo","SystemManager.UP_FX_SaveMenuItemInfo","MATCH","SP UP_FX_SaveMenuItemInfo","EXEC:UP_FX_SAVEMENUITEMINFO, SELECT:TB_FX_MENUITEMINFO, MERGE:TB_FX_MENUITEMINFO","",""
+```
+
+### FILE flow.csv (22 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel1.CellDoubleClick","SpdLevel1_CellDoubleClick > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel1.CellDoubleClick","SpdLevel1_CellDoubleClick > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel2.CellDoubleClick","SpdLevel2_CellDoubleClick > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel2.CellDoubleClick","SpdLevel2_CellDoubleClick > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel3.CellDoubleClick","SpdLevel3_CellDoubleClick > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel3.CellDoubleClick","SpdLevel3_CellDoubleClick > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel4.CellDoubleClick","SpdLevel4_CellDoubleClick > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.spdLevel4.CellDoubleClick","SpdLevel4_CellDoubleClick > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.cboDivision.SelectedIndexChanged","cboDivision_SelectedIndexChanged > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.cboDivision.SelectedIndexChanged","cboDivision_SelectedIndexChanged > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.rgrpSearchLevel.SelectedIndexChanged","rgrpSearchLevel_SelectedIndexChanged > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","event","this.rgrpSearchLevel.SelectedIndexChanged","rgrpSearchLevel_SelectedIndexChanged > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","FindButton","FindButton > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","FindButton","FindButton > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","SaveButton","SaveButton > SaveData","SaveData","908","SCP.SCP0114_SAVE_CAPA_LINE_MASTER","MATCH","SP SCP0114_SAVE_CAPA_LINE_MASTER","EXEC:SCP0114_SAVE_CAPA_LINE_MASTER, REF:FN_MULTY_TIME, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:SP_EXECUTESQL, INSERT:SCP_MST_CAPA_LINE, INSERT:SCP_MST_CAPA_ELTR_LINE, UPDATE:SCP_MST_CAPA_LINE, UPDATE:SCP_MST_CAPA_ELTR_LINE, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_SYS_LOG_BATCH, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","SaveButton","SaveButton > SaveData","SaveData","578","SystemManager.UP_FX_SaveMenuItemInfo","MATCH","SP UP_FX_SaveMenuItemInfo","EXEC:UP_FX_SAVEMENUITEMINFO, SELECT:TB_FX_MENUITEMINFO, MERGE:TB_FX_MENUITEMINFO"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","SaveButton","SaveButton > SaveData","SaveData","579","SystemManager.UP_FX_DeleteMenuItemInfo","MATCH","SP UP_FX_DeleteMenuItemInfo","EXEC:UP_FX_DELETEMENUITEMINFO, DELETE:TB_FX_MENUTITLEINFO, DELETE:TB_FX_MENUITEMINFO, DELETE:TB_FX_USERMENUAUTH, DELETE:TB_FX_USERMENUAUTHEXTENSION, DELETE:TB_FX_GROUPMENUAUTH, DELETE:TB_FX_GROUPMENUAUTHEXTENSION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","SaveButton","SaveButton > SaveData","SaveData","580","SystemManager.UP_FX_SaveMenuItemInfo","MATCH","SP UP_FX_SaveMenuItemInfo","EXEC:UP_FX_SAVEMENUITEMINFO, SELECT:TB_FX_MENUITEMINFO, MERGE:TB_FX_MENUITEMINFO"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","SaveButton","SaveButton > SaveData > FindData","FindData","729","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","button","SaveButton","SaveButton > SaveData > FindData","FindData","442","SCP.SCP0114_GET_CAPA_LINE_MASTER","MATCH","SP SCP0114_GET_CAPA_LINE_MASTER","EXEC:SCP0114_GET_CAPA_LINE_MASTER, SELECT:SCP_MST_CAPA_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","unreached","(진입점 미연결)","<field:dtYesOrNo>","<field:dtYesOrNo>","89","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","unreached","(진입점 미연결)","<field:dtYesOrNo>","<field:dtYesOrNo>","88","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+```
+
+### FILE events.csv (38 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","147","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","149","this.spdLevel1","CellDoubleClick","SpdLevel1_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","150","this.spdLevel2","CellDoubleClick","SpdLevel2_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","151","this.spdLevel3","CellDoubleClick","SpdLevel3_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","152","this.spdLevel4","CellDoubleClick","SpdLevel4_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","153","this.spdLevel5","CellDoubleClick","SpdLevel5_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","155","this.spdLevel1","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","156","this.spdLevel2","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","157","this.spdLevel3","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","158","this.spdLevel4","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","159","this.spdLevel5","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","161","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","162","this.rgrpSearchLevel","SelectedIndexChanged","rgrpSearchLevel_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","163","this.spdLevel1","ClipboardPasted","spdLevel1_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","164","this.spdLevel2","ClipboardPasted","spdLevel2_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","165","this.spdLevel3","ClipboardPasted","spdLevel3_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","166","this.spdLevel4","ClipboardPasted","spdLevel4_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","167","this.spdLevel5","ClipboardPasted","spdLevel5_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","138","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","139","this.spdLevel1","CellClick","spdLevel1_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","140","this.spdLevel2","CellClick","spdLevel2_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","141","this.spdLevel3","CellClick","spdLevel3_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","142","this.spdLevel4","CellClick","spdLevel4_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","143","this.spdLevel5","CellClick","spdLevel5_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","144","this.spdLevel1","ComboSelChange","spdLevel1_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","145","this.spdLevel2","ComboSelChange","spdLevel2_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","147","this.spdLevel1","CellDoubleClick","SpdLevel1_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","148","this.spdLevel2","CellDoubleClick","SpdLevel2_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","149","this.spdLevel3","CellDoubleClick","SpdLevel3_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","150","this.spdLevel4","CellDoubleClick","SpdLevel4_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","151","this.spdLevel5","CellDoubleClick","SpdLevel5_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","153","this.spdLevel1","ComboSelChange","spdAssign_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","154","this.spdLevel2","ComboSelChange","spdAssign_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","155","this.spdLevel3","ComboSelChange","spdAssign_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","156","this.spdLevel4","ComboSelChange","spdAssign_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","157","this.spdLevel5","ComboSelChange","spdAssign_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster",".ctor","159","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","spdAssign_ComboSelChange","1305","_defaultDataModel","Changed","_defaultDataModel_Changed","+="
+```
+
+### FILE controls.csv (50 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","usrPanel","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrPanel","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","Division","DevExpress.XtraLayout.LayoutControlItem","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem9","DevExpress.XtraLayout.EmptySpaceItem","","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem8","DevExpress.XtraLayout.EmptySpaceItem","","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","splitContainer1","System.Windows.Forms.SplitContainer","this","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","panel6","System.Windows.Forms.Panel","splitContainer1.Panel1","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel3","FarPoint.Win.Spread.FpSpread","panel6","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel3_Sheet1","FarPoint.Win.Spread.SheetView","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","panel5","System.Windows.Forms.Panel","splitContainer1.Panel1","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel2","FarPoint.Win.Spread.FpSpread","panel5","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel2_Sheet1","FarPoint.Win.Spread.SheetView","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","panel4","System.Windows.Forms.Panel","splitContainer1.Panel1","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel1","FarPoint.Win.Spread.FpSpread","panel4","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel1_Sheet1","FarPoint.Win.Spread.SheetView","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","panel3","System.Windows.Forms.Panel","splitContainer1.Panel2","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel5","FarPoint.Win.Spread.FpSpread","panel3","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel5_Sheet1","FarPoint.Win.Spread.SheetView","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","panel2","System.Windows.Forms.Panel","splitContainer1.Panel2","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel4","FarPoint.Win.Spread.FpSpread","panel2","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel4_Sheet1","FarPoint.Win.Spread.SheetView","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","panel1","System.Windows.Forms.Panel","splitContainer1.Panel2","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","usrLabel1","GSCM.Windows.Forms.Controls.UsrLabel","panel1","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","rgrpSearchLevel","DevExpress.XtraEditors.RadioGroup","panel1","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","usrPanel","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","32"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrPanel","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","Division","DevExpress.XtraLayout.LayoutControlItem","","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem9","DevExpress.XtraLayout.EmptySpaceItem","","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem8","DevExpress.XtraLayout.EmptySpaceItem","","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","splitContainer1","System.Windows.Forms.SplitContainer","this","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","splitContainer3","System.Windows.Forms.SplitContainer","splitContainer1.Panel1","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel3","FarPoint.Win.Spread.FpSpread","splitContainer3.Panel1","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel3_Sheet1","FarPoint.Win.Spread.SheetView","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel4","FarPoint.Win.Spread.FpSpread","splitContainer3.Panel2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel4_Sheet1","FarPoint.Win.Spread.SheetView","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","splitContainer2","System.Windows.Forms.SplitContainer","splitContainer1.Panel1","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel1","FarPoint.Win.Spread.FpSpread","splitContainer2.Panel1","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel1_Sheet1","FarPoint.Win.Spread.SheetView","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel2","FarPoint.Win.Spread.FpSpread","splitContainer2.Panel2","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel2_Sheet1","FarPoint.Win.Spread.SheetView","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel5","FarPoint.Win.Spread.FpSpread","splitContainer1.Panel2","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","spdLevel5_Sheet1","FarPoint.Win.Spread.SheetView","","53"
+```
+
+### FILE props.csv (88 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","100","usrPanel","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","103","usrPanel","Size","new System.Drawing.Size(1285, 44)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","105","usrPanel","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","111","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","116","usrLayoutControl2","Size","new System.Drawing.Size(1285, 44)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","118","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","153","cboDivision","Size","new System.Drawing.Size(161, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","169","layoutControlGroup2","Size","new System.Drawing.Size(1285, 49)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","174","Division","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","180","Division","Size","new System.Drawing.Size(209, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","192","emptySpaceItem3","Size","new System.Drawing.Size(347, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","193","emptySpaceItem3","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","202","emptySpaceItem9","Size","new System.Drawing.Size(113, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","203","emptySpaceItem9","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","211","emptySpaceItem8","Size","new System.Drawing.Size(107, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","221","emptySpaceItem1","Size","new System.Drawing.Size(489, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","227","splitContainer1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","230","splitContainer1","Orientation","System.Windows.Forms.Orientation.Horizontal"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","243","splitContainer1","Size","new System.Drawing.Size(1285, 558)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","244","splitContainer1","SplitterDistance","271"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","250","panel6","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","254","panel6","Size","new System.Drawing.Size(363, 271)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","260","spdLevel3","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","265","spdLevel3","Size","new System.Drawing.Size(363, 271)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","311","panel5","Dock","System.Windows.Forms.DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","315","panel5","Size","new System.Drawing.Size(454, 271)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","321","spdLevel2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","326","spdLevel2","Size","new System.Drawing.Size(454, 271)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","372","panel4","Dock","System.Windows.Forms.DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","376","panel4","Size","new System.Drawing.Size(468, 271)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","382","spdLevel1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","387","spdLevel1","Size","new System.Drawing.Size(468, 271)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","429","panel3","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","433","panel3","Size","new System.Drawing.Size(817, 246)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","439","spdLevel5","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","444","spdLevel5","Size","new System.Drawing.Size(817, 246)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","486","panel2","Dock","System.Windows.Forms.DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","490","panel2","Size","new System.Drawing.Size(468, 246)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","496","spdLevel4","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","501","spdLevel4","Size","new System.Drawing.Size(468, 246)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","548","panel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","552","panel1","Size","new System.Drawing.Size(1285, 37)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","586","usrLabel1","Size","new System.Drawing.Size(100, 11)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","589","usrLabel1","Text","""Product Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","602","rgrpSearchLevel","Size","new System.Drawing.Size(304, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","615","this","Text","""CAPA LineMaster"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","RefreshEnabled","1707","spdLevel1","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","RefreshEnabled","1708","spdLevel2","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","RefreshEnabled","1709","spdLevel3","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","RefreshEnabled","1710","spdLevel4","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","RefreshEnabled","1711","spdLevel5","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","94","usrPanel","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","98","usrPanel","Size","new System.Drawing.Size(1836, 66)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","100","usrPanel","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","106","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","111","usrLayoutControl2","Size","new System.Drawing.Size(1836, 66)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","113","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","149","cboDivision","Size","new System.Drawing.Size(226, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","165","layoutControlGroup2","Size","new System.Drawing.Size(1836, 66)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","170","Division","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","176","Division","Size","new System.Drawing.Size(298, 36)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","188","emptySpaceItem3","Size","new System.Drawing.Size(123, 36)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","189","emptySpaceItem3","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","198","emptySpaceItem9","Size","new System.Drawing.Size(162, 36)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","199","emptySpaceItem9","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","207","emptySpaceItem8","Size","new System.Drawing.Size(153, 36)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","217","emptySpaceItem1","Size","new System.Drawing.Size(1070, 36)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","223","splitContainer1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","227","splitContainer1","Orientation","System.Windows.Forms.Orientation.Horizontal"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","237","splitContainer1","Size","new System.Drawing.Size(1836, 840)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","238","splitContainer1","SplitterDistance","410"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","244","splitContainer3","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","255","splitContainer3","Size","new System.Drawing.Size(809, 410)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","256","splitContainer3","SplitterDistance","285"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","262","spdLevel3","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","268","spdLevel3","Size","new System.Drawing.Size(285, 410)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","314","spdLevel4","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","320","spdLevel4","Size","new System.Drawing.Size(520, 410)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","365","splitContainer2","Dock","System.Windows.Forms.DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","378","splitContainer2","Size","new System.Drawing.Size(1027, 410)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","379","splitContainer2","SplitterDistance","315"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","386","spdLevel1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","392","spdLevel1","Size","new System.Drawing.Size(315, 410)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","434","spdLevel2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","440","spdLevel2","Size","new System.Drawing.Size(706, 410)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","486","spdLevel5","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","492","spdLevel5","Size","new System.Drawing.Size(1836, 424)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.Designer.cs","SCP0114_CAPA_LineMaster","InitializeComponent","540","this","Text","""CAPA LineMaster"""
+```
+
+### FILE grid_effective.csv (75 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Level1","코드 하드코딩 전용(메타 없음)","COMPANY_ID","Company*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","COMPANY_NAME","Company Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","DIVISION_ID","Div*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","DUMMY_YN","Dummy","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","FACTORY_ID","Building*","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","FACTORY_NAME","Building Name","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","LINE_ID","Line*","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","LINE_NAME","Line Name","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","PLANT_ID","Plant*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","PLANT_NAME","Plant Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","SHOP_GROUP_ID","Operation Group","CODE","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","SITE_ID","Site*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","SITE_NAME","Site Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","SORT_ORDER","SortOrder","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level1","코드 하드코딩 전용(메타 없음)","VALID_YN","Valid Y/N*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","COMPANY_ID","Company*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","COMPANY_NAME","Company Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","DIVISION_ID","Div*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","DUMMY_YN","Dummy","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","FACTORY_ID","Building*","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","FACTORY_NAME","Building Name","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","LINE_ID","Line*","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","LINE_NAME","Line Name","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","PLANT_ID","Plant*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","PLANT_NAME","Plant Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","SHOP_GROUP_ID","Operation Group","CODE","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","SITE_ID","Site*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","SITE_NAME","Site Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","SORT_ORDER","SortOrder","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level2","코드 하드코딩 전용(메타 없음)","VALID_YN","Valid Y/N*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","COMPANY_ID","Company*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","COMPANY_NAME","Company Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","DIVISION_ID","Div*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","DUMMY_YN","Dummy","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","FACTORY_ID","Building*","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","FACTORY_NAME","Building Name","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","LINE_ID","Line*","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","LINE_NAME","Line Name","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","PLANT_ID","Plant*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","PLANT_NAME","Plant Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","SHOP_GROUP_ID","Operation Group","CODE","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","SITE_ID","Site*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","SITE_NAME","Site Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","SORT_ORDER","SortOrder","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level3","코드 하드코딩 전용(메타 없음)","VALID_YN","Valid Y/N*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","COMPANY_ID","Company*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","COMPANY_NAME","Company Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","DIVISION_ID","Div*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","DUMMY_YN","Dummy","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","FACTORY_ID","Building*","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","FACTORY_NAME","Building Name","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","LINE_ID","Line*","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","LINE_NAME","Line Name","CODE","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?","코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","PLANT_ID","Plant*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","PLANT_NAME","Plant Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","SHOP_GROUP_ID","Operation Group","CODE","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?","코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","SITE_ID","Site*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","SITE_NAME","Site Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","SORT_ORDER","SortOrder","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level4","코드 하드코딩 전용(메타 없음)","VALID_YN","Valid Y/N*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level5","코드 하드코딩 전용(메타 없음)","COMPANY_ID","Company*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level5","코드 하드코딩 전용(메타 없음)","COMPANY_NAME","Company Name","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level5","코드 하드코딩 전용(메타 없음)","DIVISION_ID","Div*","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level5","코드 하드코딩 전용(메타 없음)","DUMMY_YN","Dummy","CODE","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가? 코드추가?"
+"Level5","코드 하드코딩 전용(메타 없음)","FACTORY_ID","Building*","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?"
+"Level5","코드 하드코딩 전용(메타 없음)","FACTORY_NAME","Building Name","CODE","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드추가?","코드추가? 코드추가? 코드추가? 코드
+… (truncated, 5401 chars more — 전체는 Fact Pack CSV 참조)
+```
+
+### FILE grid_code.csv (164 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","206","Level1","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Level1 ¦ Level1 ¦ 1 ¦ 1 ¦ 30","","","spdLevel1 ¦ SpdSheet.shtLevel1 ¦ SpdSheet.shtLevel1 ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","207","Level1","SHEET","GetSheetInfo","EXPR","","","","{?spdLevel1.Name} ¦ {?spdLevel1.ActiveSheetIndex}","","","spdLevel1.Name ¦ spdLevel1.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","209","Level2","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Level2 ¦ Level2 ¦ 1 ¦ 1 ¦ 30","","","spdLevel2 ¦ SpdSheet.shtLevel2 ¦ SpdSheet.shtLevel2 ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","210","Level2","SHEET","GetSheetInfo","EXPR","","","","{?spdLevel2.Name} ¦ {?spdLevel2.ActiveSheetIndex}","","","spdLevel2.Name ¦ spdLevel2.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","212","Level3","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Level3 ¦ Level3 ¦ 1 ¦ 1 ¦ 30","","","spdLevel3 ¦ SpdSheet.shtLevel3 ¦ SpdSheet.shtLevel3 ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","213","Level3","SHEET","GetSheetInfo","EXPR","","","","{?spdLevel3.Name} ¦ {?spdLevel3.ActiveSheetIndex}","","","spdLevel3.Name ¦ spdLevel3.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","215","Level4","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Level4 ¦ Level4 ¦ 1 ¦ 1 ¦ 30","","","spdLevel4 ¦ SpdSheet.shtLevel4 ¦ SpdSheet.shtLevel4 ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","216","Level4","SHEET","GetSheetInfo","EXPR","","","","{?spdLevel4.Name} ¦ {?spdLevel4.ActiveSheetIndex}","","","spdLevel4.Name ¦ spdLevel4.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","218","Level5","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Level5 ¦ Level5 ¦ 1 ¦ 1 ¦ 30","","","spdLevel5 ¦ SpdSheet.shtLevel5 ¦ SpdSheet.shtLevel5 ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","219","Level5","SHEET","GetSheetInfo","EXPR","","","","{?spdLevel5.Name} ¦ {?spdLevel5.ActiveSheetIndex}","","","spdLevel5.Name ¦ spdLevel5.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","CreateSpread","221","Level5","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","InitSpread","240","","SHEET","InitSheet","EXPR","","","","{?siLevel1.SheetName}","","if(level == 1)","siLevel1.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0114_CAPA_LineMaster\SCP0114_CAPA_LineMaster.cs","SCP0114_CAPA_LineMaster","Init
+… (truncated, 42970 chars more — 전체는 Fact Pack CSV 참조)

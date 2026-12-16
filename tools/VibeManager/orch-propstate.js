@@ -13,8 +13,16 @@ const msOf = t => { const v = Date.parse(String(t || '').replace(' ', 'T')); ret
 const isFailLine = w => /^반영 실패(?!한|\s*진단)/.test(String(w || '').trim());
 /** 마지막 반영 실패 시각(isFailLine). 병렬 묶음 실패 줄('병렬 반영에서 합격하지 못함', 개선안 20261201180703_SELF)도 셈. 기록이 없으면 등록 시각 */
 function lastFailMs(p) { const f = ((p && p.history) || []).filter(h => isFailLine(h.what) || /^병렬 반영에서 합격하지 못함/.test(String(h.what || '').trim())); return f.length ? msOf(f[f.length - 1].at) : Number(p && p.ms) || 0; }
-/** 마지막 반영 실패 뒤 재진단 시각. 없으면 0 */
-function repairAfterFail(p) { const ra = p && p.repair && p.repair.at ? msOf(p.repair.at) : 0; return ra && ra >= lastFailMs(p) ? ra : 0; }
+const isFailRow = w => isFailLine(w) || /^병렬 반영에서 합격하지 못함/.test(String(w || '').trim());
+const isDiagRow = w => /^반영 실패\s*진단/.test(String(w || '').trim());
+/** 마지막 반영 실패 뒤 재진단 시각. 없으면 0.
+ *  두 시각이 같은 초면(개선안 20261213144130_SELF) history 의 마지막 반영 실패 줄과 마지막 반영 실패 진단 줄 순서로 정함. 진단 줄이 실패 줄보다 앞이면 0. 두 줄 중 하나라도 없으면 종전대로 진단이 뒤라고 봄 */
+function repairAfterFail(p) {
+  const ra = p && p.repair && p.repair.at ? msOf(p.repair.at) : 0; const lf = lastFailMs(p);
+  if (!ra || ra < lf) return 0; if (ra > lf) return ra;
+  const h = (p && p.history) || []; let fi = -1, di = -1; h.forEach((x, i) => { const w = x && x.what; if (isFailRow(w)) fi = i; else if (isDiagRow(w)) di = i; });
+  return fi >= 0 && di >= 0 && di < fi ? 0 : ra;
+}
 /** 보류(park)한 대기 안인가(개선안 20261209073902_INC). 사람 판단 대기와 같이 있어도 true. 반영 줄(orch-selfcheck applyQueue)과 U3 대기 수가 같이 씀 */
 const isParked = p => !!(p && p.park && p.status === 'pending');
 /** done = 반영 완료(대체 안을 따라간 마지막 안 포함) · hold = 사람 판단 대기(userHold, 또는 마지막 실패 뒤 재진단 stop) · park = 보류한 대기 안(hold 가 먼저) · open = 그 밖 */

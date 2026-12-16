@@ -52,8 +52,8 @@
   },
   "skills": { "required": [], "recommended": [] },
   "requires": ["node"],
-  "selftest": "../_lib/domain_check.js",
-  "selftest_note": "팩 전용 selftest 없음. 인자 없이 실행하면 팩 0개를 검사하고 종료 코드 0. 팩 자료 검사는 selftest_all.js applyDomainCheck 가 domain_check.js checkDomainPack 으로 함",
+  "selftest": "selftest.js",
+  "selftest_note": "팩 전용 selftest.js. 팩 자료 검사는 selftest_all.js applyDomainCheck 가 domain_check.js checkDomainPack 으로 함",
   "members": [
     { "file": "tools/packs/domain/mes/modules.csv", "role": "모듈, 화면, 등급별 포함 여부" },
     { "file": "tools/packs/domain/mes/entities.csv", "role": "엔터티, 속성, 관계" },

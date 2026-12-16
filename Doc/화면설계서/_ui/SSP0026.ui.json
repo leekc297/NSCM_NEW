@@ -1,0 +1,282 @@
+{
+ "title": "SSP Request(Mobility & IT)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "40 Mobility & IT Battery",
+   "disabled": true,
+   "x": 287,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Team",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "End Customer",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 147,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Sales Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "PJT",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 641,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 191,
+   "w": 330,
+   "h": 36
+  },
+  {
+   "label": "Shipment Date",
+   "required": false,
+   "kind": "기간",
+   "value": "2026.12.14 ~ 2027.02.09",
+   "disabled": false,
+   "x": 278,
+   "y": 590,
+   "w": 415,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 705,
+   "y": 590,
+   "w": 278,
+   "h": 36
+  },
+  {
+   "label": "Lot ID",
+   "required": false,
+   "kind": "입력칸",
+   "value": "",
+   "disabled": false,
+   "x": 995,
+   "y": 590,
+   "w": 208,
+   "h": 36
+  },
+  {
+   "label": "Requestor",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1215,
+   "y": 590,
+   "w": 236,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Excel Form",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel Upload",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Pack Biz",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Cell Biz",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Search",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 590
+  },
+  {
+   "text": "Shipment Request Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 634
+  },
+  {
+   "text": "Shipment Result Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 634
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총235건",
+   "headers": [
+    "Div",
+    "Model",
+    "Nick Name",
+    "From ( Plant )",
+    "Plant site",
+    "To ( Sales-Site )",
+    "Team",
+    "End Customer",
+    "Trans Mode",
+    "Incoterms",
+    "Measure",
+    "Requestor",
+    "2026-12",
+    "W51",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "visibleRows": 11,
+   "x": 270,
+   "y": 320,
+   "w": 1620,
+   "h": 266
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Status",
+    "Confrim/Plan ID",
+    "From Site",
+    "To Site",
+    "Ship to",
+    "Ship to Name",
+    "End Customer",
+    "Model",
+    "Nick Name",
+    "MKT Owner",
+    "FCST Type",
+    "Shipment Date",
+    "Qty",
+    "Trans Mode",
+    "Incoterms",
+    "Remark"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 670,
+   "w": 1620,
+   "h": 374
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0026",
+ "menu": "SSP Request(Mobility & IT)",
+ "url": "/view/SSP0026",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:59:33.627Z"
+}

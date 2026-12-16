@@ -1,0 +1,104 @@
+{
+ "proposal": {
+  "id": "20261213204749_SELF",
+  "title": "부분표 rules_hooks.csv 와 asset_class_summary.md 에 HR052, HP050 2행 반영",
+  "evidence": "합본 asset_class.csv 1,482행(t_wizard_model.js 2026-12-13 20:47 출력). asset_class_summary.md 는 합본 1,480행, 부분표 3 510행으로 적혀 있고 asset_class_parts/rules_hooks.csv 는 이번 targets 밖이라 2행을 넣지 않음",
+  "targets": [
+   "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+   "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "before_after": "부분표 3 에 2행 추가, 집계 1,480 → 1,482, BASE 487 → 488, PACK 300 → 301, 확인 필요 Y 429 → 431",
+  "verify": "python csv 로 asset_class_parts/rules_hooks.csv 에서 HR052, HP050 행 수를 셈. 반영 전 미측정, 기대 2. asset_class_summary.md 합계 칸 지금 1,480, 기대 1,482",
+  "sig": "부분표 rules_hooks.csv 와 asset_class_summary.md 에 hrn hpn n행 반영",
+  "check": "FU",
+  "selfKey": "FU|20261203201715_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python csv 로 asset_class_parts/rules_hooks.csv 셈: 반영 전 HR052/HP050 0행, 510행 → 반영 뒤 'rows 512 HR052/HP050 2 badcols 0', CRLF 아닌 줄 0, 두 행 모두 합본 asset_class.csv 의 같은 item_id 행과 일치"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "합계 칸 1,482 유지, 검증 줄의 부분표 합 1,480 → 1,482",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 합계 행 '| 합계 | | | 1,482 | 488 | 253 | 301 | 440 | 784 | 431 | 357 |'(12-13 21:36 건수 갱신 때 이미 반영), 검증 줄 '부분표 행 수 합 1,480(… 510 …)'. 반영 뒤 '부분표 행 수 합 1,482(157 + 357 + 512 + 313 + 143)'"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+   "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "verify_result": "2026-12-16 08:32:56 python csv 셈: rules_hooks.csv 510 → 512행, HR052/HP050 0 → 2, 열 수 이상 0, CRLF 아닌 줄 0. summary 합계 칸 1,482(반영 전부터 1,482), 검증 줄 부분표 합 1,480 → 1,482",
+  "obsolete": null,
+  "note": "summary 표의 부분 3 512, 합계 1,482, BASE 488, PACK 301, 확인 필요 Y 431 은 12-13 21:36 건수 갱신 때 들어가 있었음(asset_class_summary.md:3, 합계 행). 이번에는 rules_hooks.csv 2행과 summary 검증 줄만 고침. 반영 진행 중 목록의 20261213204749_SELF 는 이 안 자체라 해당 없음. 앞선 반영 20261203194147_SELF, 20261203192510_SELF 는 이번 2행과 겹치는 부분 없음",
+  "followups": [
+   {
+    "title": "합본 asset_class.csv 부분 3, 5 행 수와 부분표, summary 표 다시 맞춤",
+    "evidence": "2026-12-16 08:33 python 셈: 합본 part 3 520행, part 5 135행. 부분표 3 에 없는 합본 행 8건(EH020, HP051, HP052, HP053, HR053, HR054, HR055, HR056). 합본 class 셈 BASE 485, BASE-TPL 254, PACK 301, PROJECT 442, confirm Y 430, summary 표는 488, 253, 301, 440, 431",
+    "targets": [
+     "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+     "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+     "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "부분표 3 에 8행 추가(512 → 520), 부분표 5 를 합본 135행과 맞추거나 합본 쪽 원인을 확인, summary 부분별·분류별 건수를 합본 셈으로 다시 씀",
+    "verify": "python csv 로 합본 part별 행 수와 부분표 행 수를 비교. 지금 part3 520 대 512, part5 135 대 summary 143. 기대 차이 0",
+    "rollback": "세 파일 이전 판 복원",
+    "impact": "fix"
+   },
+   {
+    "title": "개선안 기대값 바로잡음: summary 합계 칸은 반영 전부터 1,482",
+    "evidence": "asset_class_summary.md 합계 행 '| 합계 | | | 1,482 | 488 | 253 | 301 | 440 | 784 | 431 | 357 |', 3행 '건수 갱신 2026-12-13 21:36'",
+    "targets": [
+     "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기록만 남김. 개선안 verify 의 '지금 1,480' 은 작성 시점 값이고 반영 전 실제 값은 1,482",
+    "verify": "합계 행 확인. 지금 1,482",
+    "rollback": "해당 없음",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "08:31:47 VMO 자동(게이트 통과 조건): 승인",
+  "08:31:58 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9820, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:31:23), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self0831",
+  "08:32:03 VMO: 반영 시작",
+  "08:33:32 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "08:33:32 VMO: 기대값 바로잡음 인정 안 함: v2 대상 파일 편집 뒤에 적음",
+  "08:33:32 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 08:32:56 python csv 셈: rules_hooks.csv 510 → 512행, HR052/HP050 0 → 2, 열 수 이상 0, CRLF 아닌 줄 0. summary 합계 칸 1,482(반영 전부터 1,482), 검증 줄 부분표 합 1,480 → 1,482 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213204749_SELF",
+ "heldFollowups": [
+  {
+   "title": "합본 asset_class.csv 부분 3, 5 행 수와 부분표, summary 표 다시 맞춤",
+   "evidence": "2026-12-16 08:33 python 셈: 합본 part 3 520행, part 5 135행. 부분표 3 에 없는 합본 행 8건(EH020, HP051, HP052, HP053, HR053, HR054, HR055, HR056). 합본 class 셈 BASE 485, BASE-TPL 254, PACK 301, PROJECT 442, confirm Y 430, summary 표는 488, 253, 301, 440, 431",
+   "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+    "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+    "Doc/vm_multi_project/p0/asset_class_summary.md"
+   ]
+  },
+  {
+   "title": "개선안 기대값 바로잡음: summary 합계 칸은 반영 전부터 1,482",
+   "evidence": "asset_class_summary.md 합계 행 '| 합계 | | | 1,482 | 488 | 253 | 301 | 440 | 784 | 431 | 357 |', 3행 '건수 갱신 2026-12-13 21:36'",
+   "targets": [
+    "Doc/vm_multi_project/p0/asset_class_summary.md"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

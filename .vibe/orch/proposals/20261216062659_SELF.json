@@ -1,0 +1,30 @@
+{
+  "id": "20261216062659_SELF",
+  "at": "2026-12-16T06:26:59+09:00",
+  "ms": 1797370019800,
+  "source": "self",
+  "status": "pending",
+  "sig": "팝업 안 팝업 중첩 으로 여는 팝업의 버튼 실행",
+  "title": "팝업 안 팝업(중첩)으로 여는 팝업의 버튼 실행",
+  "evidence": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0121_PlanGroupMaster/SCP0121_PlanGroupInfoPopup.cs:409 new SCP0121_OwnerPopup. popup_openers 는 메인 폼 원문만 봐서 SCP0121 btnLeft, btnRight 2건을 못 찾음",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_run.py"
+  ],
+  "before_after": "메인 폼에서만 여는 곳 찾기 → 같은 폴더 팝업 원문도 찾아 '팝업 A 열기 → A 안 버튼으로 B 열기' 경로를 만듦. 첫 팝업을 여는 버튼이 이름 규칙(btnPlanGroupReg 상태 변경)에 걸리면 그대로 건너뜀",
+  "verify": "python tools/AsisLive/asis_live_scen_run.py SCP0121 --plan. 지금 값 = 여는 버튼·셀 찾음 0. 기대값 = 경로 2건 출력 또는 이름 규칙 건너뜀 사유 출력",
+  "rollback": ".bak 백업으로 asis_live_scen_run.py 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213074658_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797371526103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

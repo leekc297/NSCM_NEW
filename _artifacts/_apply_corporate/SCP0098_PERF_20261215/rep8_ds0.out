@@ -1,0 +1,16 @@
+0 PKG_SCP0098 proc 0.22 fetch 0.96 sum 1.17 1942
+1 PKG_SCP0098 proc 0.23 fetch 0.96 sum 1.2 1942
+2 PKG_SCP0098 proc 0.25 fetch 1.0 sum 1.24 1942
+3 PKG_SCP0098 proc 0.24 fetch 0.99 sum 1.23 1942
+0 PKG_SCP0098_T proc 0.49 fetch 0.43 sum 0.92 1942
+1 PKG_SCP0098_T proc 0.51 fetch 0.47 sum 0.98 1942
+2 PKG_SCP0098_T proc 0.53 fetch 0.45 sum 0.97 1942
+3 PKG_SCP0098_T proc 0.24 fetch 0.43 sum 0.66 1942
+0 PKG_SCP0098 proc 0.22 fetch 1.01 sum 1.23 1942
+1 PKG_SCP0098 proc 0.23 fetch 0.99 sum 1.22 1942
+2 PKG_SCP0098 proc 0.26 fetch 1.0 sum 1.25 1942
+3 PKG_SCP0098 proc 0.23 fetch 1.02 sum 1.25 1942
+0 PKG_SCP0098_T proc 0.22 fetch 0.48 sum 0.7 1942
+1 PKG_SCP0098_T proc 0.23 fetch 0.38 sum 0.62 1942
+2 PKG_SCP0098_T proc 0.25 fetch 0.36 sum 0.61 1942
+3 PKG_SCP0098_T proc 0.25 fetch 0.45 sum 0.7 1942

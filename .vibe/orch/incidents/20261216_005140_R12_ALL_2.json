@@ -1,0 +1,106 @@
+{
+  "id": "20261216_005140_R12_ALL_2",
+  "at": "2026-12-16T00:51:40+09:00",
+  "ms": 1797349900611,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U93 AI 답변 1건이 영문 2026-12-16 00:43",
+  "screen": "",
+  "sig": "R12|S13|U93|_공통|20261216_004028_claude",
+  "count": 1,
+  "repeat": null,
+  "detail": "_공통\\20261216_004028_claude console.jsonl, 답변 6건 중 1건, 마지막 'Now mark the proposal as applied by this session, after re-c' 한글 0자, 영문 64자. 기준 한글 30% 미만",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U93|_공통|20261216_004028_claude",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:59:24+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T01:00:40+09:00",
+      "what": "같은 문제를 다루는 개선안 20261216004023_INC 에 붙임"
+    },
+    {
+      "at": "2026-12-16T01:00:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 unknown: VMA 창 Claude 실행 인자에 한국어 답변 시스템 지시가 없음(.vibe/logs/2026-12-16T00-40-28_claude_wb2.log 1행 실행 인자, workbench.js append-system-prompt 0건). 한국어 지시는 사용자 글 앞 run-rule.js:10 NOTE 뿐이라 도구 호출 사이 진행 문장 6/8건이 영문으로 나옴(console.jsonl 답변 2~7). 감지기는 40자 이상인 1건만 셈(orch-usercheck.js:2015, 2024). · 감지기 판정 맞음(detectorVerdict real) · 같은 개선안이 이미 있음 20261216004023_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T00-59-31_inc20261216005140R12ALL2_claude_orch.log",
+      "sec": 60,
+      "turns": 14,
+      "costUsd": 0.7115055999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-16T02:01:01+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261216004023_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-16T03:12:45+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261216004023_INC",
+    "at": "2026-12-16T01:00:42+09:00"
+  },
+  "progressAt": "2026-12-16T01:00:42+09:00",
+  "agent": {
+    "cause_class": "unknown",
+    "cause": "VMA 창 Claude 실행 인자에 한국어 답변 시스템 지시가 없음(.vibe/logs/2026-12-16T00-40-28_claude_wb2.log 1행 실행 인자, workbench.js append-system-prompt 0건). 한국어 지시는 사용자 글 앞 run-rule.js:10 NOTE 뿐이라 도구 호출 사이 진행 문장 6/8건이 영문으로 나옴(console.jsonl 답변 2~7). 감지기는 40자 이상인 1건만 셈(orch-usercheck.js:2015, 2024).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "20261216_004028_claude console.jsonl, meta.json 답변 8건 추출, 실행 로그 1행 인자 확인, workbench.js, orch-agent.js 시스템 지시 인자 검색, open_proposals.md 대조",
+        "result": "영문 진행 문장 6건 확인, VMA 실행 인자에 시스템 지시 없음, 대기 안 20261216004023_INC 와 원인, 대상 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드 수정 없음. 2026-12-16 01:0x 원본 기록 대조로 감지기 판정 확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "real",
+    "dupOf": "20261216004023_INC",
+    "proposal": {
+      "title": "VM 창 Claude 실행에 한국어 답변 지시를 시스템 지시로 덧붙임(20261216004023_INC 와 같음)",
+      "dupOf": "20261216004023_INC",
+      "level": "L3",
+      "levelWhy": "같은 사용자 지적 감지기 U93 이 다른 세션 2곳(443a2ee0, 20261216_004028_claude)에서 다시 걸림. 기존 안 L3",
+      "evidence": "console.jsonl 답변 8건 중 영문 진행 문장 6건(15:42:23Z~15:52:21Z), 실행 로그 1행 claude.exe 인자에 --append-system-prompt 없음, workbench.js append-system-prompt 0건",
+      "targets": [
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_claude_args_lang.js"
+      ],
+      "before_after": "20261216004023_INC before_after 와 같음",
+      "verify": "20261216004023_INC verify 와 같음. 추가 사례: 20261216_004028_claude 영문 답변 6/8건(반영 전)",
+      "rollback": "workbench.js claudeArgs 의 시스템 지시 인자 줄 삭제",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U93"
+        ],
+        "funcs": [
+          "tools/VibeManager/workbench.js:claudeArgs"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261216004023_INC",
+  "gone": true
+}

@@ -30,6 +30,7 @@ const FE = 'http://127.0.0.1:5173', BE = 'http://localhost:8080', N = Number(pro
     const onFin = async r => { const x = reqs.find(q => r.url().includes(q.url) && !q.t1); if (x) { x.t1 = Date.now(); try { const s = await r.sizes(); x.bytes = s.responseBodySize; } catch (e) {} } };
     page.on('request', onReq); page.on('requestfinished', onFin);
     const before = await page.locator('.wj-flexgrid:visible .wj-cells .wj-row').count().catch(() => 0);
+    await page.evaluate(() => { window.__lt = []; if (!window.__ltObs) { window.__ltObs = new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lt.push([e.startTime + performance.timeOrigin, e.duration]); }); window.__ltObs.observe({ type: 'longtask', buffered: false }); } });
     const tc = Date.now();
     await btn.click();
     // 응답 끝 대기
@@ -39,11 +40,14 @@ const FE = 'http://127.0.0.1:5173', BE = 'http://localhost:8080', N = Number(pro
     await page.evaluate(() => new Promise(res => requestAnimationFrame(() => setTimeout(res, 0))));
     let rows = 0; for (let k = 0; k < 200; k++) { rows = await page.locator('.wj-flexgrid:visible .wj-cells .wj-row').count().catch(() => 0); if (rows > 0) break; await page.waitForTimeout(50); }
     await page.evaluate(() => new Promise(res => requestAnimationFrame(() => setTimeout(res, 0))));
-    const tDraw = Date.now();
+    // 화면 바쁜 구간(50ms 넘는 작업)이 응답 뒤 500ms 동안 새로 생기지 않을 때까지 기다린 뒤, 마지막 바쁜 작업 끝 = 그리기 끝
+    let lastEnd = 0; for (let k = 0; k < 100; k++) { const lt = await page.evaluate(() => window.__lt); lastEnd = Math.max(0, ...lt.map(x => x[0] + x[1])); if (Date.now() - Math.max(lastEnd, tResp) > 500) break; await page.waitForTimeout(100); }
+    const lts = await page.evaluate(() => window.__lt);
+    const tDraw = Math.max(lastEnd, tResp);
     const total = await page.locator('text=/Total|총/').first().innerText({ timeout: 500 }).catch(() => '');
     page.off('request', onReq); page.off('requestfinished', onFin);
-    console.log(JSON.stringify({ run: i, click_to_resp: (tResp - tc) / 1000, click_to_drawn: (tDraw - tc) / 1000, after_resp_draw: (tDraw - tResp) / 1000, visibleRows: rows, rowsBefore: before, totalText: total.slice(0, 60),
-      reqs: reqs.map(q => ({ url: q.url, start: (q.t0 - tc) / 1000, sec: q.t1 ? (q.t1 - q.t0) / 1000 : null, bytes: q.bytes, body: i === 1 ? q.body : undefined })) }));
+    console.log(JSON.stringify({ run: i, click_to_resp: (tResp - tc) / 1000, click_to_drawn: (tDraw - tc) / 1000, after_resp_draw: (tDraw - tResp) / 1000, longtasks: lts.filter(x => x[0] >= tc).map(x => [Math.round(x[0] - tc), Math.round(x[1])]), visibleRows: rows, rowsBefore: before, totalText: total.slice(0, 60),
+      reqs: reqs.map(q => ({ url: q.url, start: (q.t0 - tc) / 1000, sec: q.t1 ? (q.t1 - q.t0) / 1000 : null, bytes: q.bytes, same: reqs.length > 1 ? reqs.every(z => z.body === reqs[0].body && z.url === reqs[0].url) : undefined })) }));
     await page.waitForTimeout(1500);
   }
   await page.screenshot({ path: 'ui_time_last.png' });

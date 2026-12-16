@@ -1,0 +1,120 @@
+{
+  "id": "20261216005309_SELF",
+  "at": "2026-12-16T00:53:09+09:00",
+  "ms": 1797349989026,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/verify_query/verify_query.py|클라우드점검쿼리의spool경로가드라이브없는상대경로라서sqldevelope",
+  "title": "사용자 지시 R596 같은 문제: tools/Analysis/verify_query/verify_query.py:954 클라우드 점검 쿼리의 SPOOL 경로가 드라이브 없는 상대 경로라서 SQL Developer F5 의 작업 폴더에 따라 저장 위치가 달라짐",
+  "evidence": "규칙 R596 \"사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함\" (원래 지시 2026-12-14 13:46 \"쿼리 실행 시 아래와 같이 오류 메세지 계속 발생 합니다. The filename, directory name, or volume label syntax is incorrect. SP2-0556: 파일 이름이 부적합합니다. TAG,DB_NAME,D_FROM,D_TO,SAVED_AT \"U\") · tools/Analysis/verify_query/verify_query.py:954 pre += 'SET ECHO OFF\\nSET FEEDBACK OFF\\nSET LINESIZE 32767\\nSET TRIMSPOOL ON\\nSPOOL %s\\n' % ('%s.log %s' % (os.path.basename(path)[:-4], spool)).strip()",
+  "targets": [
+    "tools/Analysis/verify_query/verify_query.py"
+  ],
+  "before_after": "SPOOL 앞에 고정 폴더 C:\\TRANFILE\\RECEIVE\\VQ\\ 를 붙임. HEAD_VER 를 H3 로 올려 옛 머리 파일을 다시 쓰지 않게 하고, 1670행 셀프테스트 기대 문장을 같이 바꿈",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/verify_query/verify_query.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:49:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:49:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0549"
+    },
+    {
+      "at": "2026-12-16T05:49:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:52:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:52:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. v1 run_all.js = VMO 게이트 판정 대상이라 미실행(지시: 묶음 끝 1회). 이 파일 자체 시험: python -m py_compile → compile_ok · python -u tools/Analysis/verify_query/verify_query.py selftest 반영 전 PASS 57, 'ALL PASS' → 반영 뒤 PASS 57, 'ALL PASS'('SPOOL 머리, 끝' 기대 = '\\nSPOOL C:\\TRANFILE\\RECEIVE\\CLOUD_VQ_REPRO_SSP0001_20260102.log APP · 변경 12개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_perf_job.js, Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+      "log": ".vibe\\logs\\2026-12-16T05-49-19_20261216005309SELF_claude_orch.log",
+      "sec": 182,
+      "costUsd": 0.7751082000000001,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/DbConn/_scratch/gen_ssp0200_err.py",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        ".gitattributes",
+        "Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+        "tools/VibeManager/test/t_trim_done_fix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함 규칙을 tools/Analysis/verify_query/verify_query.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R596|tools/Analysis/verify_query/verify_query.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367732365,
+  "autoFp": "642d9dcf45",
+  "applyStartMs": 1797367759844,
+  "aiEndMs": 1797367942334,
+  "verifyJudge": {
+    "at": "2026-12-16T05:52:25+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0549",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797367945083,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Analysis/verify_query/verify_query.py"
+    ],
+    "verify_result": "v1 run_all.js = VMO 게이트 판정 대상이라 미실행(지시: 묶음 끝 1회). 이 파일 자체 시험: python -m py_compile → compile_ok · python -u tools/Analysis/verify_query/verify_query.py selftest 반영 전 PASS 57, 'ALL PASS' → 반영 뒤 PASS 57, 'ALL PASS'('SPOOL 머리, 끝' 기대 = '\\nSPOOL C:\\TRANFILE\\RECEIVE\\CLOUD_VQ_REPRO_SSP0001_20260102.log APPEND\\n'). 2026-12-16 06:0x. R596 SQL*Plus SPOOL 열림 확인(sqlplus /nolog SPOOL C:\\TRANFILE\\RECEIVE\\...log)은 권한 승인 대기로 막혀 미실행",
+    "verify_items": [],
+    "obsolete": null,
+    "note": "폴더를 개선안의 C:\\TRANFILE\\RECEIVE\\VQ\\ 대신 C:\\TRANFILE\\RECEIVE\\ 로 반영함. 근거 = 메모리 reference_cloud_pc_receive_folder.md(클라우드 SQL Developer 가 새 폴더를 만들지 못해 SPOOL SP2-0556, 이미 있는 이 폴더 아래 저장, HOST mkdir 에 기대지 않음). VQ 하위 폴더는 클라우드 PC 에 있다는 근거가 없어 같은 SP2-0556 이 재발함. 상수 CLOUD_SPOOL_DIR(51행) 신설, HEAD_VER H2 → H3(49행), 954행 SPOOL 경로, 1672행 셀프테스트 기대값 변경. 남은 항목 1건 = SQL*Plus SPOOL 열림 확인(권한 차단, 사용자 실행 또는 허용 필요)",
+    "followups": []
+  },
+  "snap": "prop_20261216005309_SELF",
+  "earlyClosed": "2026-12-16T05:52:25+09:00"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261216111034_SELF",
+  "at": "2026-12-16T11:10:34+09:00",
+  "ms": 1797387034332,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 남김 기대값 n n 차이 기록",
+  "title": "p9 남김 기대값 269 → 298 차이 기록",
+  "evidence": "개선안 verify 기대 269는 12-13 19:21 측정값. 12-16 10:49 move_list.csv 갱신 뒤 남김 298건이고 반영 전 stay_list 에 이미 29건이 있었음(p9v.py 출력 29/298)",
+  "targets": [
+    "Doc/vm_multi_project/p9/REPORT.md"
+  ],
+  "before_after": "REPORT.md 에 stay_list 남김 기준 건수를 298로 적음",
+  "verify": "python -I %TEMP%/p9v.py 의 v1a 값. 지금 298/298, 이 안의 변경만으로 REPORT.md 수치가 298과 같아짐(반영 전 REPORT.md 수치 미측정)",
+  "rollback": "REPORT.md 를 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213192200_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797388242221,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

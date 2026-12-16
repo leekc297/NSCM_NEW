@@ -147,7 +147,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-11 17:29 · 도구 312개 · 손 실행 47개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-16 13:55 · 도구 315개 · 손 실행 49개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -231,14 +231,16 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | 도구 | 진입 | 머리말 첫 줄 |
 |---|---|---|
 | `doc_archive.py` | 다른 도구가 사용: judge.py, make_docs.py, make_test_report.py 외 3 | 버전 문서 공용 — 다음 버전 번호 · 이전 버전 old/ 이동 (2026-10-28 사용자 요청) |
-| `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 12 | 문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13 |
+| `doc_basis_check.py` | 손 실행(진입점 연결 없음) | doc_basis_check: 사용자 매뉴얼 캡처와 화면설계서의 기준 검사(2026-12-16 사용자 지적) |
+| `doc_inputs.py` | 손 실행(진입점 연결 없음) | doc_inputs: 화면설계서, 운영자 매뉴얼, 사용자 매뉴얼을 만들 원천이 화면마다 있는지 대조한다(2026-12-15 사용자 요청: SCP, SSP 문서 생성 자료 취합). |
+| `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 13 | 문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13 |
 | `make_docs.py` | VM S3.xlsx | make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다. |
 | `make_testcases.py` | 다른 도구가 사용: doc_archive.py, make_docs.py | make_testcases — 단위테스트(TestCases4) 를 '실제 사용자 흐름' 으로 재구성해 생성한다 (2026-10-27 사용자 지시). |
 | `md2xlsx.py` | 다른 도구가 사용: agent.ps1 | md2xlsx — 화면 문서(MD) + Fact Pack CSV + GAP CSV 를 사용자가 보는 Excel 1권으로 묶는다. |
 | `ops_draw.py` | 다른 도구가 사용: ops_manual.py, vm_intro.py | 운영자 매뉴얼 그림, 표 그리기(2026-11-24 사용자 지적 반영). ops_manual.py 가 부름. |
 | `ops_manual.py` | VM OM.prep·OM.check·OM.build | 운영자 매뉴얼 생성기(VMW 업무 '🛠 운영자 매뉴얼'). 2026-11-24 사용자 지시. |
 | `ops_struct.py` | 다른 도구가 사용: ops_manual.py, ops_tobe.py, test_ops_struct.py | 운영자 매뉴얼 구성 규칙(2026-11-24 사용자 확정). ops_manual.py 가 부름. |
-| `ops_tobe.py` | 다른 도구가 사용: ops_manual.py, test_ops_struct.py, ui_design.py | 운영자 매뉴얼 TO-BE 사실 수집(2026-11-24 사용자 지시). ops_manual.py prep 이 부름. |
+| `ops_tobe.py` | 다른 도구가 사용: ops_manual.py, ops_struct.py, test_ops_struct.py 외 1 | 운영자 매뉴얼 TO-BE 사실 수집(2026-11-24 사용자 지시). ops_manual.py prep 이 부름. |
 | `screen_status.py` | 다른 도구가 사용: make_verify_docs.py, workbench.js | 화면 건수 현황판 생성 (샘플 2026-11-18). |
 | `test_ops_struct.py` | 손 실행(진입점 연결 없음) | ops_struct.py, ops_tobe.py 규칙 시험(2026-11-24 운영자 매뉴얼 확정 구성, 배치 = TO-BE). 실제 DB, PPT 생성 없음. 출력 줄 = PASS/FAIL, 끝 = ALL PASS/SOME FAIL |
 | `test_ui_design.py` | 다른 도구가 사용: ui_design.py | ui_design 자기 시험: 임시 폴더에 작은 화면 자료를 만들어 검사, Excel 생성, 결과 확인. DB 와 공용 폴더를 쓰지 않음 |
@@ -279,7 +281,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `mine-examples.js` | VM S2.examples | ine-examples — 하우스 스타일 few-shot 코퍼스: 매핑표(상태 구현)의 "As-is 항목 → To-Be 구현 위치(파일:라인)" 짝에서 실제 코드 조각을 떠서 |
 | `mine.js` | VM S2.mine | 짝지어진 화면(As-is Fact ↔ To-Be Fact + __asis-mapping__.md)에서 매핑 사전 초안을 채굴한다. |
 | `pipeline.js` | VM S5.pipeline·S5.pipelinedesign·S5.pipelinedry·S5.pipelineregen | pipeline — 화면 ID 하나로 끝까지: FE 골격 → 등록 SQL → PKG 골격 → FE 수선 루프(게이트 PASS) → PKG 이식 루프 → E2E 스펙 → [E2E 실행] → 대조표 갱신 |
-| `plan_release.js` | 손 실행(진입점 연결 없음) | 대체되거나 되돌린 개선안의 계획 기록(tools/Harness/plan_state.json)을 창 다시 로드 없이 정리(개선안 20261129212957_SELF) |
+| `plan_release.js` | 다른 도구가 사용: orch-selfcheck.js | 대체되거나 되돌린 개선안의 계획 기록(tools/Harness/plan_state.json)을 창 다시 로드 없이 정리(개선안 20261129212957_SELF) |
 | `pre-commit.js` | 다른 도구가 사용: install.js | husky pre-commit 용 — 스테이징된 파일이 속한 화면 폴더마다 check.js (BLOCK 만 커밋 차단, 미구현은 경고) |
 | `repair-loop.js` | VM S5.repair·S5.pkgrepair | pair-loop — 화면 하나를 사람 개입 없이 끝까지: 골격 생성(gen --apply) → Claude Code 채움 → 게이트(check --final: 매핑표·대사·tsc·eslint) → 실패 findings 를 붙여 재시도 … → PASS 또는 사람 확인  |
 | `snapshot.js` | VM S6.snapshot·S6.snapupd | snapshot — 생성기 회귀 테스트: 전 화면 골격을 임시 폴더에 생성해 파일 해시를 기준선과 비교한다 (룰/템플릿 변경이 의도한 화면만 바꿨는지 확인) |
@@ -395,6 +397,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `gen_expect_recall.py` | 다른 도구가 사용: doc_patterns.py, expect_rows.py, gen_expect.py | gen_expect_recall.py [--write] — 자동 생성기 재현율(W8-2 합격 기준, 2026-11-04) |
 | `gen_param_map.py` | 체인 diff(run_verify) | AS-IS SP ↔ TO-BE PROC 짝(sp_pair.csv)·인자 번역표(param_map.csv) 생성 — 차등 검증(diff_verify.py)의 데이터 원천(2026-11-06 플랜 2-2) |
 | `gen_param_map_manual.py` | 손 실행(진입점 연결 없음) | 수동 지정 짝(sp_pair.csv source=manual)의 인자 번역표(param_map.csv) 행 생성 (2026-11-16 · SSP0020·SCP0104 차등 검증 'AS-IS 인자 {}' 실행 오류) |
+| `genflow_scan.py` | 손 실행(진입점 연결 없음) | genflow_scan.py  AI 생성형 신규 프로젝트 생성 흐름 영역 탐지기. 2026-12-16 VMO 20261216074610_SELF. |
 | `grid_absent_guard.py` | 다른 도구가 사용: judge.py, session_work_scan.py | grid_absent_guard.py — '현재 그리드에 없음' 해당없음과 같은 실행의 실측이 어긋나면 미검증(ERROR)으로 (2026-11-26 사용자 '그리드에 없음 해당없음 확인 → 넣어줘') |
 | `guess_scan.py` | 손 실행(진입점 연결 없음) | 추측 지점 원장(2026-11-11 · 플랜 §1) — 도구·체인이 '실행해서 재지 않고' 추정·근사·이름 규칙·LLM 서술로 결론을 내는 지점을 전수 목록으로 관리한다. |
 | `i18n_lang_check.py` | 체인 post(run_verify) | 언어 전환 문구 판정(2026-11-02 엔진 갭 EG361) |
@@ -442,7 +445,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `prereq.py` | 체인 pre(run_verify) / VM S3.prep | 정합검증 사전 작업 점검·선수행 — run_verify.py 1단계 앞에서 실행 (2026-10-28) |
 | `proc_errmsg.py` | 다른 도구가 사용: _trace.spec.ts | 저장 오류코드 → TO-BE 서버 문구(프로시저 원문) 조회 (2026-11-25 T646 · SCP0005 MSG00043 3행) |
 | `proof_backlog.py` | 다른 도구가 사용: asis_live_proof_targets.py, backlog_types.py | proof_backlog.py — "AS-IS 기능 100% 구현 증명"까지 남은 일의 전수 목록 (2026-11-11 사용자 지시: "누락하지 말고 … 순차적으로 하나씩 · 해야 할 일을 누락하고 완료되었다고 보고하지 말 것") |
-| `query_limit.py` | 다른 도구가 사용: align_check.py, dbconn.py, diff_ingest.py | 조회 시간 상한(2026-12-03 사용자 지시 '조회 시 5분 이상 소요되는 것이 있으면 오류로 판정하고 조치대상으로 설정 · 무한정 기다리면 안 됨') |
+| `query_limit.py` | 다른 도구가 사용: align_check.py, asis_live_run.py, dbconn.py 외 1 | 조회 시간 상한(2026-12-03 사용자 지시 '조회 시 5분 이상 소요되는 것이 있으면 오류로 판정하고 조치대상으로 설정 · 무한정 기다리면 안 됨') |
 | `regress.py` | 체인 docs(run_verify) | 검사기 회귀 게이트(2026-10-29 사용자: "검사기 오류로 인한 조치 필요 항목 — 재발하지 않도록") — 사용자 판정을 회귀 오라클로 쓴다. |
 | `repair_apply.py` | 다른 도구가 사용: port_review.py | 레시피 자동 적용기(보완실행 단계 · 2026-11-08 사용자 결정 '남은 것 진행' ③) — fixlist.csv × fix_recipes.csv 중 auto_apply=Y 이고 sql_template 이 있는 DB 레시피만 |
 | `repair_close.py` | VM S8.repairSnapshot·S8.repairClose·S8.repairCompare | 보완 증명 루프(EN-01 · 2026-11-11) — 보완한 항목이 실제로 고쳐졌는지를 '고친 규칙만 다시 측정'해서 증명하고, 다른 항목이 나빠지지 않았는지 확인한다. |
@@ -458,7 +461,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `save_diff.py` | 손 실행(진입점 연결 없음) | save_diff.py — EN-02 ③ 저장 SP 실행 대조 (2026-11-11 · 플랜 '추측 대신 실행' M1 · 사용자 승인 2026-11-11 "AS-IS DEV 저장 SP 트랜잭션+ROLLBACK 대조 허용") |
 | `save_diff_targets.py` | 다른 도구가 사용: save_diff.py, sqllog_calls.py | save_diff_targets.py — EN-02 ③ 저장 SP 실행 대조의 대상·제외 목록 (2026-11-11 · 플랜 '추측 대신 실행' M1) |
 | `save_residue.py` | 다른 도구가 사용: cleanup_marker.py, gen_cleanup_spec.py, run_docs_batch.py | 실저장 잔존 변경 실측(2026-10-31) — 저장 대상 테이블에서 E2E 계정이 --since 이후 만들거나 고친 행 수를 DB 에서 센다. 정리가 끝났다는 주장의 증거. |
-| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 10 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
+| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 11 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
 | `scenario_env.py` | 체인 facts(run_verify) | scenario_env.py <ID> [...] — 화면별 데이터 전제 프로필(W8-5, 2026-11-05) → Doc/verify/<ID>/scenario_env.json |
 | `selftest_scan.py` | 다른 도구가 사용: improve_discover.py | selftest_scan.py — 자가 시험(--selftest) 없는 검증 도구 탐지(VMO 작업 영역 SELFTEST · 개선안 20261204040426_SELF) |
 | `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 5 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |

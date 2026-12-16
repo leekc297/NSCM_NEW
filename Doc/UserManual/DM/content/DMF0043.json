@@ -39,7 +39,7 @@
      "lines": [
       "Year: 필수. 연도와 기여도 버전 이름이 같이 나옴(예: 2026(26년 해외법인 기여도))",
       "By Year: 체크하면 연 단위 비율 칸, 해제하면 월 단위 비율 칸이 보임",
-      "그리드가 편집 상태일 때는 By Year 를 바꿀 수 없고 메시지가 뜸",
+      "그리드가 편집 상태일 때는 By Year 를 바꿀 수 없고 메시지 표시",
       "Discard, History: 둘 중 하나만 체크됨. History 를 체크하면 비율 칸을 편집할 수 없음"
      ]
     },
@@ -48,7 +48,7 @@
      "title": "버튼",
      "lines": [
       "Contribution Version: 기여도 버전 팝업이 열림. 연도별 Version, Memo 를 등록하고 조회함",
-      "팝업에서 Year 를 고르지 않고 조회하면 메시지가 뜸",
+      "팝업에서 Year 를 고르지 않고 조회하면 메시지 표시",
       "Save(F7): 화면에 보이는 단위의 비율만 저장함. By Year 체크 시 연 단위, 해제 시 월 단위로 저장됨",
       "Sort, Filter, Condition, Reset Condition 은 공통 기능과 같음"
      ]

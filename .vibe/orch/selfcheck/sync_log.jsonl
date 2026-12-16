@@ -1486,3 +1486,211 @@
 {"at":"2026-12-15T04:00:13+09:00","by":"VMO 자가 보완","tag":"20261215_self0347","copied":["orch-usercheck.js"],"fail":[]}
 {"at":"2026-12-15T04:05:44+09:00","by":"VMO 자가 보완","tag":"20261215_self0400","copied":["orch-agent.js"],"fail":[]}
 {"at":"2026-12-15T04:22:23+09:00","by":"VMO 자가 보완","tag":"20261215_self0406","copied":["workbench.js"],"fail":[]}
+{"at":"2026-12-15T23:13:43+09:00","by":"VMO 자가 보완","tag":"20261215_self2304","copied":["orch-worklist.js"],"fail":[]}
+{"at":"2026-12-15T23:19:51+09:00","by":"VMO 자가 보완","tag":"20261215_self2313","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-15T23:28:11+09:00","by":"VMO 자가 보완","tag":"20261215_self2320","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-15T23:43:35+09:00","by":"VMO 자가 보완","tag":"20261215_self2328","copied":["orch-ladder.js","orch-orbit.js","orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-15T23:50:04+09:00","by":"VMO 자동(기록 문서)","tag":"20261215_sync2350","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-16T00:26:16+09:00","by":"VMO 자가 보완","tag":"20261216_self0020","copied":[],"fail":[]}
+{"at":"2026-12-16T00:32:57+09:00","by":"VMO 자가 보완","tag":"20261216_self0027","copied":[],"fail":[]}
+{"at":"2026-12-16T00:38:35+09:00","by":"VMO 자동(기록 문서)","tag":"20261216_sync0038","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-16T00:50:45+09:00","by":"VMO 자가 보완","tag":"20261216_self0041","copied":[],"fail":[]}
+{"at":"2026-12-16T01:05:55+09:00","by":"VMO 자가 보완","tag":"20261216_self0058","copied":[],"fail":[]}
+{"at":"2026-12-16T01:22:22+09:00","by":"VMO 자가 보완","tag":"20261216_self0106","copied":["host-lag.js","host-lag-prof.js"],"fail":[]}
+{"at":"2026-12-16T01:32:44+09:00","by":"VMO 자가 보완","tag":"20261216_self0122","copied":["orch-improve.js","orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T01:43:17+09:00","by":"VMO 자가 보완","tag":"20261216_self0133","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T01:57:14+09:00","by":"VMO 자가 보완","tag":"20261216_self0143","copied":["orch-batch.js","orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T02:00:56+09:00","by":"VMO 자동(기록 문서)","tag":"20261216_sync0200","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-16T02:10:58+09:00","by":"VMO 자가 보완","tag":"20261216_self0201","copied":["orch-agent.js","orch-improve.js"],"fail":[]}
+{"at":"2026-12-16T02:21:53+09:00","by":"VMO 자가 보완","tag":"20261216_self0214","copied":["orch-verify.js","orch-improve.js","orch-undo.js"],"fail":[]}
+{"at":"2026-12-16T02:29:18+09:00","by":"VMO 자가 보완","tag":"20261216_self0222","copied":["extension.js"],"fail":[]}
+{"at":"2026-12-16T02:36:47+09:00","by":"VMO 자가 보완","tag":"20261216_self0229","copied":["workbench.js"],"fail":[]}
+{"at":"2026-12-16T02:45:46+09:00","by":"VMO 자가 보완","tag":"20261216_self0237","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T02:53:48+09:00","by":"VMO 자가 보완","tag":"20261216_self0247","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T02:58:41+09:00","by":"VMO 자가 보완","tag":"20261216_self0254","copied":["job-runner.js","orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T03:05:47+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0254","copied":["job-runner.js","orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T03:28:32+09:00","by":"VMO 자가 보완","tag":"20261216_self0316","copied":["workbench.js"],"fail":[]}
+{"at":"2026-12-16T03:45:35+09:00","by":"VMO 자가 보완","tag":"20261216_self0328","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T03:55:22+09:00","by":"VMO 자가 보완","tag":"20261216_self0345","copied":["orchestra.js","workbench.js"],"fail":[]}
+{"at":"2026-12-16T04:04:05+09:00","by":"VMO 자가 보완","tag":"20261216_self0355","copied":["job-runner.js","orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T04:12:03+09:00","by":"VMO 자가 보완","tag":"20261216_self0404","copied":["orch-batch.js","orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T04:22:56+09:00","by":"VMO 자가 보완","tag":"20261216_self0412","copied":["orch-cofix.js","orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T04:33:25+09:00","by":"VMO 자가 보완","tag":"20261216_self0423","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T04:38:55+09:00","by":"VMO 자동(기록 문서)","tag":"20261216_sync0438","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-16T05:14:03+09:00","by":"VMO 자가 보완","tag":"20261216_self0510","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T05:17:45+09:00","by":"VMO 자가 보완","tag":"20261216_self0510","copied":["workbench.js"],"fail":[]}
+{"at":"2026-12-16T05:24:11+09:00","by":"VMO 자동(기록 문서)","tag":"20261216_sync0524","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-16T05:51:34+09:00","by":"VMO 자가 보완","tag":"20261216_self0542","copied":["orch-cofix.js"],"fail":[]}
+{"at":"2026-12-16T05:54:22+09:00","by":"VMO 자가 보완","tag":"20261216_self0548","copied":[],"fail":[]}
+{"at":"2026-12-16T05:56:33+09:00","by":"VMO 자가 보완","tag":"20261216_self0552","copied":[],"fail":[]}
+{"at":"2026-12-16T06:03:53+09:00","by":"VMO 자가 보완","tag":"20261216_self0542","copied":["orch-improve.js"],"fail":[]}
+{"at":"2026-12-16T06:17:35+09:00","by":"VMO 자가 보완","tag":"20261216_self0613","copied":[],"fail":[]}
+{"at":"2026-12-16T06:18:06+09:00","by":"VMO 자가 보완","tag":"20261216_self0613","copied":[],"fail":[]}
+{"at":"2026-12-16T06:25:37+09:00","by":"VMO 자가 보완","tag":"20261216_self0609","copied":["fs-retry.js","orch-improve.js","orch-undo.js"],"fail":[]}
+{"at":"2026-12-16T06:42:34+09:00","by":"VMO 자가 보완","tag":"20261216_self0632","copied":[],"fail":[]}
+{"at":"2026-12-16T06:46:10+09:00","by":"VMO 자동(기록 문서)","tag":"20261216_sync0646","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-16T06:46:10+09:00","by":"VMO 자동","tag":"20261216_sync0646","copied":["vm-settings-env.js"],"fail":[]}
+{"at":"2026-12-16T06:53:24+09:00","by":"VMO 자가 보완","tag":"20261216_self0649","copied":[],"fail":[]}
+{"at":"2026-12-16T07:01:00+09:00","by":"VMO 자가 보완","tag":"20261216_self0646","copied":["orch-improve.js"],"fail":[]}
+{"at":"2026-12-16T07:09:59+09:00","by":"VMO 자가 보완","tag":"20261216_self0704","copied":["orch-improve.js"],"fail":[]}
+{"at":"2026-12-16T07:41:57+09:00","by":"VMO 자가 보완","tag":"20261216_self0734","copied":["orch-improve.js"],"fail":[]}
+{"at":"2026-12-16T07:54:03+09:00","by":"VMO 자가 보완","tag":"20261216_self0746","copied":[],"fail":[]}
+{"at":"2026-12-16T08:00:21+09:00","by":"VMO 자가 보완","tag":"20261216_self0757","copied":[],"fail":[]}
+{"at":"2026-12-16T08:18:16+09:00","by":"VMO 자가 보완","tag":"20261216_self0812","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T08:31:28+09:00","by":"VMO 자가 보완","tag":"20261216_self0822","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T08:37:00+09:00","by":"VMO 자가 보완","tag":"20261216_self0831","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T08:41:23+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0831","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T08:49:49+09:00","by":"VMO 자가 보완","tag":"20261216_self0844","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T08:53:49+09:00","by":"VMO 자가 보완","tag":"20261216_self0850","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T09:01:56+09:00","by":"VMO 자가 보완","tag":"20261216_self0859","copied":[],"fail":[]}
+{"at":"2026-12-16T09:02:18+09:00","by":"VMO 자가 보완","tag":"20261216_self0856","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T09:02:30+09:00","by":"VMO 자가 보완","tag":"20261216_self0859","copied":["vm-wizard-model.js"],"fail":[]}
+{"at":"2026-12-16T09:03:33+09:00","by":"VMO 자가 보완","tag":"20261216_self0859","copied":["vibe-merge.js"],"fail":[]}
+{"at":"2026-12-16T09:08:02+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0859","copied":[],"fail":[]}
+{"at":"2026-12-16T09:08:03+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0856","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T09:08:03+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0859","copied":[],"fail":[]}
+{"at":"2026-12-16T09:08:03+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0859","copied":["vibe-merge.js"],"fail":[]}
+{"at":"2026-12-16T09:15:15+09:00","by":"VMO 자가 보완","tag":"20261216_self0914","copied":["vibe-merge.js"],"fail":[]}
+{"at":"2026-12-16T09:15:26+09:00","by":"VMO 자가 보완","tag":"20261216_self0914","copied":[],"fail":[]}
+{"at":"2026-12-16T09:15:54+09:00","by":"VMO 자가 보완","tag":"20261216_self0910","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T09:16:05+09:00","by":"VMO 자가 보완","tag":"20261216_self0914","copied":[],"fail":[]}
+{"at":"2026-12-16T09:18:12+09:00","by":"VMO 자가 보완","tag":"20261216_self0916","copied":[],"fail":[]}
+{"at":"2026-12-16T09:18:28+09:00","by":"VMO 자가 보완","tag":"20261216_self0915","copied":["orch-propstate.js"],"fail":[]}
+{"at":"2026-12-16T09:19:09+09:00","by":"VMO 자가 보완","tag":"20261216_self0917","copied":[],"fail":[]}
+{"at":"2026-12-16T09:19:25+09:00","by":"VMO 자가 보완","tag":"20261216_self0916","copied":[],"fail":[]}
+{"at":"2026-12-16T09:19:50+09:00","by":"VMO 자가 보완","tag":"20261216_self0915","copied":["orch-recursig.js"],"fail":[]}
+{"at":"2026-12-16T09:20:20+09:00","by":"VMO 자가 보완","tag":"20261216_self0915","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T09:21:06+09:00","by":"VMO 자가 보완","tag":"20261216_self0916","copied":["orch-longsess.js"],"fail":[]}
+{"at":"2026-12-16T09:21:28+09:00","by":"VMO 자가 보완","tag":"20261216_self0920","copied":[],"fail":[]}
+{"at":"2026-12-16T09:21:45+09:00","by":"VMO 자가 보완","tag":"20261216_self0918","copied":["orch-tokwatch.js"],"fail":[]}
+{"at":"2026-12-16T09:22:29+09:00","by":"VMO 자가 보완","tag":"20261216_self0918","copied":["orch-roles.js"],"fail":[]}
+{"at":"2026-12-16T09:22:45+09:00","by":"VMO 자가 보완","tag":"20261216_self0917","copied":[],"fail":[]}
+{"at":"2026-12-16T09:22:54+09:00","by":"VMO 자가 보완","tag":"20261216_self0920","copied":["orch-consult.js"],"fail":[]}
+{"at":"2026-12-16T09:23:10+09:00","by":"VMO 자가 보완","tag":"20261216_self0916","copied":["job-runner.js"],"fail":[]}
+{"at":"2026-12-16T09:23:27+09:00","by":"VMO 자가 보완","tag":"20261216_self0920","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:02+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0914","copied":["vibe-merge.js"],"fail":[]}
+{"at":"2026-12-16T09:28:02+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0914","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:03+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0910","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T09:28:03+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0914","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:03+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0916","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:04+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0915","copied":["orch-propstate.js"],"fail":[]}
+{"at":"2026-12-16T09:28:04+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0917","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:04+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0916","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:04+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0915","copied":["orch-recursig.js"],"fail":[]}
+{"at":"2026-12-16T09:28:05+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0915","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T09:28:05+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0916","copied":["orch-longsess.js"],"fail":[]}
+{"at":"2026-12-16T09:28:05+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0920","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:06+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0918","copied":["orch-tokwatch.js"],"fail":[]}
+{"at":"2026-12-16T09:28:06+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0918","copied":["orch-roles.js"],"fail":[]}
+{"at":"2026-12-16T09:28:06+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0917","copied":[],"fail":[]}
+{"at":"2026-12-16T09:28:07+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0920","copied":["orch-consult.js"],"fail":[]}
+{"at":"2026-12-16T09:28:08+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0916","copied":["job-runner.js"],"fail":[]}
+{"at":"2026-12-16T09:28:08+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self0920","copied":[],"fail":[]}
+{"at":"2026-12-16T09:41:06+09:00","by":"VMO 자가 보완","tag":"20261216_self0933","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T09:47:20+09:00","by":"VMO 자가 보완","tag":"20261216_self0946","copied":[],"fail":[]}
+{"at":"2026-12-16T09:47:50+09:00","by":"VMO 자가 보완","tag":"20261216_self0946","copied":[],"fail":[]}
+{"at":"2026-12-16T09:48:22+09:00","by":"VMO 자가 보완","tag":"20261216_self0946","copied":["vibe-merge.js"],"fail":[]}
+{"at":"2026-12-16T09:49:14+09:00","by":"VMO 자가 보완","tag":"20261216_self0948","copied":[],"fail":[]}
+{"at":"2026-12-16T09:49:44+09:00","by":"VMO 자가 보완","tag":"20261216_self0948","copied":["orch-recursig.js"],"fail":[]}
+{"at":"2026-12-16T09:49:53+09:00","by":"VMO 자가 보완","tag":"20261216_self0948","copied":["orch-propstate.js"],"fail":[]}
+{"at":"2026-12-16T09:50:04+09:00","by":"VMO 자가 보완","tag":"20261216_self0948","copied":["orch-longsess.js"],"fail":[]}
+{"at":"2026-12-16T09:50:33+09:00","by":"VMO 자가 보완","tag":"20261216_self0950","copied":[],"fail":[]}
+{"at":"2026-12-16T09:50:46+09:00","by":"VMO 자가 보완","tag":"20261216_self0950","copied":[],"fail":[]}
+{"at":"2026-12-16T09:50:58+09:00","by":"VMO 자가 보완","tag":"20261216_self0941","copied":["orch-batch.js"],"fail":[]}
+{"at":"2026-12-16T09:51:27+09:00","by":"VMO 자가 보완","tag":"20261216_self0948","copied":["job-runner.js"],"fail":[]}
+{"at":"2026-12-16T09:51:56+09:00","by":"VMO 자가 보완","tag":"20261216_self0951","copied":["orch-tokwatch.js"],"fail":[]}
+{"at":"2026-12-16T09:52:07+09:00","by":"VMO 자가 보완","tag":"20261216_self0951","copied":[],"fail":[]}
+{"at":"2026-12-16T09:52:15+09:00","by":"VMO 자가 보완","tag":"20261216_self0951","copied":["orch-roles.js"],"fail":[]}
+{"at":"2026-12-16T09:52:43+09:00","by":"VMO 자가 보완","tag":"20261216_self0952","copied":[],"fail":[]}
+{"at":"2026-12-16T09:52:57+09:00","by":"VMO 자가 보완","tag":"20261216_self0951","copied":["orch-consult.js"],"fail":[]}
+{"at":"2026-12-16T09:53:09+09:00","by":"VMO 자가 보완","tag":"20261216_self0948","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T09:53:54+09:00","by":"VMO 자가 보완","tag":"20261216_self0952","copied":["vm-state-key.js"],"fail":[]}
+{"at":"2026-12-16T09:54:19+09:00","by":"VMO 자가 보완","tag":"20261216_self0952","copied":[],"fail":[]}
+{"at":"2026-12-16T09:54:49+09:00","by":"VMO 자가 보완","tag":"20261216_self0953","copied":["orch-proptarget.js"],"fail":[]}
+{"at":"2026-12-16T09:56:42+09:00","by":"VMO 자가 보완","tag":"20261216_self0954","copied":["vm-settings-env.js","prompt-panel.js"],"fail":[]}
+{"at":"2026-12-16T09:59:21+09:00","by":"VMO 자가 보완","tag":"20261216_self0954","copied":["history.js"],"fail":[]}
+{"at":"2026-12-16T10:20:30+09:00","by":"VMO 자가 보완","tag":"20261216_self1008","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T10:29:46+09:00","by":"VMO 자가 보완","tag":"20261216_self1021","copied":["ai-gate.js","chain-runner.js","extension.js","flow-panel.js","job-runner.js","jobs.js","log-retention.js","next-prompt.js","orch-afterwork.js","orch-agent.js","orch-batch.js","orch-consult.js","orch-decide.js","orch-improve.js","orch-ladder.js","orch-ledger.js","orch-longrun.js","orch-longsess.js","orch-mem.js","orch-roles.js","orch-selfcheck.js","orch-sessionwork.js","orch-skills.js","orch-usercheck.js","orch-userrule.js","orch-vision.js","orch-watch.js","orch-worklist.js","server-service.js","vq-route.js","workbench.js"],"fail":[]}
+{"at":"2026-12-16T10:39:33+09:00","by":"VMO 자가 보완","tag":"20261216_self1033","copied":[],"fail":[]}
+{"at":"2026-12-16T10:41:18+09:00","by":"VMO 자가 보완","tag":"20261216_self1039","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-16T10:52:10+09:00","by":"VMO 자가 보완","tag":"20261216_self1044","copied":[],"fail":[]}
+{"at":"2026-12-16T11:18:10+09:00","by":"VMO 자가 보완","tag":"20261216_self1112","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-16T11:20:48+09:00","by":"VMO 자가 보완","tag":"20261216_self1118","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-16T11:22:16+09:00","by":"VMO 자가 보완","tag":"20261216_self1118","copied":["orch-recursig.js"],"fail":[]}
+{"at":"2026-12-16T11:28:39+09:00","by":"VMO 자가 보완","tag":"20261216_self1126","copied":["orch-tokwatch.js"],"fail":[]}
+{"at":"2026-12-16T11:30:57+09:00","by":"VMO 자가 보완","tag":"20261216_self1126","copied":["orch-slow.js"],"fail":[]}
+{"at":"2026-12-16T11:37:59+09:00","by":"VMO 자가 보완","tag":"20261216_self1132","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-16T11:38:12+09:00","by":"VMO 자가 보완","tag":"20261216_self1132","copied":["vm-settings-panel.js"],"fail":[]}
+{"at":"2026-12-16T11:39:33+09:00","by":"VMO 자가 보완","tag":"20261216_self1132","copied":["orch-roles.js"],"fail":[]}
+{"at":"2026-12-16T11:39:47+09:00","by":"VMO 자가 보완","tag":"20261216_self1132","copied":["flow-panel.js"],"fail":[]}
+{"at":"2026-12-16T11:39:56+09:00","by":"VMO 자가 보완","tag":"20261216_self1132","copied":["server-service.js"],"fail":[]}
+{"at":"2026-12-16T11:40:16+09:00","by":"VMO 자가 보완","tag":"20261216_self1132","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T11:42:45+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1132","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-16T11:42:46+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1132","copied":["vm-settings-panel.js"],"fail":[]}
+{"at":"2026-12-16T11:42:46+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1132","copied":["orch-roles.js"],"fail":[]}
+{"at":"2026-12-16T11:42:47+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1132","copied":["flow-panel.js"],"fail":[]}
+{"at":"2026-12-16T11:42:47+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1132","copied":["server-service.js"],"fail":[]}
+{"at":"2026-12-16T11:42:48+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1132","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T11:49:25+09:00","by":"VMO 자가 보완","tag":"20261216_self1145","copied":["vm-tobe-propose.js"],"fail":[]}
+{"at":"2026-12-16T11:56:51+09:00","by":"VMO 자가 보완","tag":"20261216_self1152","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T11:57:23+09:00","by":"VMO 자가 보완","tag":"20261216_self1151","copied":["orch-ladder.js"],"fail":[]}
+{"at":"2026-12-16T11:58:39+09:00","by":"VMO 자가 보완","tag":"20261216_self1157","copied":["vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-16T11:58:58+09:00","by":"VMO 자가 보완","tag":"20261216_self1157","copied":["jobs.js"],"fail":[]}
+{"at":"2026-12-16T12:00:07+09:00","by":"VMO 자가 보완","tag":"20261216_self1157","copied":["orch-tokwatch.js"],"fail":[]}
+{"at":"2026-12-16T12:01:09+09:00","by":"VMO 자가 보완","tag":"20261216_self1157","copied":["orch-awake.js"],"fail":[]}
+{"at":"2026-12-16T12:06:36+09:00","by":"VMO 자가 보완","tag":"20261216_self1204","copied":["vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-16T12:07:21+09:00","by":"VMO 자가 보완","tag":"20261216_self1204","copied":[],"fail":[]}
+{"at":"2026-12-16T12:09:26+09:00","by":"VMO 자가 보완","tag":"20261216_self1206","copied":["run-rule.js"],"fail":[]}
+{"at":"2026-12-16T12:10:00+09:00","by":"VMO 자가 보완","tag":"20261216_self1204","copied":[],"fail":[]}
+{"at":"2026-12-16T12:10:12+09:00","by":"VMO 자가 보완","tag":"20261216_self1206","copied":["orch-orbit.js"],"fail":[]}
+{"at":"2026-12-16T12:15:55+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1204","copied":["vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-16T12:15:55+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1204","copied":[],"fail":[]}
+{"at":"2026-12-16T12:15:56+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1206","copied":["run-rule.js"],"fail":[]}
+{"at":"2026-12-16T12:15:56+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1204","copied":[],"fail":[]}
+{"at":"2026-12-16T12:15:57+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1206","copied":["orch-orbit.js"],"fail":[]}
+{"at":"2026-12-16T12:20:21+09:00","by":"VMO 자가 보완","tag":"20261216_self1217","copied":[],"fail":[]}
+{"at":"2026-12-16T12:20:29+09:00","by":"VMO 자가 보완","tag":"20261216_self1217","copied":["vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-16T12:21:04+09:00","by":"VMO 자가 보완","tag":"20261216_self1220","copied":["run-rule.js"],"fail":[]}
+{"at":"2026-12-16T12:21:23+09:00","by":"VMO 자가 보완","tag":"20261216_self1221","copied":["vm-settings-panel.js"],"fail":[]}
+{"at":"2026-12-16T12:21:56+09:00","by":"VMO 자가 보완","tag":"20261216_self1221","copied":["flow-panel.js"],"fail":[]}
+{"at":"2026-12-16T12:24:02+09:00","by":"VMO 자가 보완","tag":"20261216_self1217","copied":["orch-roles.js"],"fail":[]}
+{"at":"2026-12-16T12:24:44+09:00","by":"VMO 자가 보완","tag":"20261216_self1222","copied":["history.js"],"fail":[]}
+{"at":"2026-12-16T12:27:06+09:00","by":"VMO 자가 보완","tag":"20261216_self1220","copied":["quick.json","steps.json"],"fail":[]}
+{"at":"2026-12-16T12:33:17+09:00","by":"VMO 자가 보완","tag":"20261216_self1229","copied":[],"fail":[]}
+{"at":"2026-12-16T12:35:40+09:00","by":"VMO 자가 보완","tag":"20261216_self1229","copied":["quick.json"],"fail":[]}
+{"at":"2026-12-16T12:50:19+09:00","by":"VMO 자가 보완","tag":"20261216_self1243","copied":["orch-ladder.js"],"fail":[]}
+{"at":"2026-12-16T12:51:51+09:00","by":"VMO 자가 보완","tag":"20261216_self1250","copied":["orch-orbit.js"],"fail":[]}
+{"at":"2026-12-16T13:03:30+09:00","by":"VMO 자가 보완","tag":"20261216_self1254","copied":["server-service.js"],"fail":[]}
+{"at":"2026-12-16T13:15:35+09:00","by":"VMO 자가 보완","tag":"20261216_self1307","copied":["orch-orbit.js"],"fail":[]}
+{"at":"2026-12-16T13:17:19+09:00","by":"VMO 자가 보완","tag":"20261216_self1307","copied":["orch-ladder.js","orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T13:43:07+09:00","by":"VMO 자가 보완","tag":"20261216_self1337","copied":["orchestra.js"],"fail":[]}
+{"at":"2026-12-16T13:44:07+09:00","by":"VMO 자가 보완","tag":"20261216_self1337","copied":["orch-watch.js"],"fail":[]}
+{"at":"2026-12-16T13:44:58+09:00","by":"VMO 자가 보완","tag":"20261216_self1337","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T13:47:58+09:00","by":"VMO 자가 보완","tag":"20261216_self1337","copied":["package.json"],"fail":[]}
+{"at":"2026-12-16T13:59:12+09:00","by":"VMO 자가 보완","tag":"20261216_self1350","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T14:08:03+09:00","by":"VMO 자가 보완","tag":"20261216_self1401","copied":["orch-history.js","orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T14:15:17+09:00","by":"VMO 자가 보완","tag":"20261216_self1401","copied":["orch-watch.js"],"fail":[]}
+{"at":"2026-12-16T14:17:42+09:00","by":"VMO 자가 보완","tag":"20261216_self1415","copied":["orch-worklist.js"],"fail":[]}
+{"at":"2026-12-16T14:20:15+09:00","by":"VMO 자가 보완","tag":"20261216_self1415","copied":["orch-history.js","orch-selfcheck.js","vmo-engine.js"],"fail":[]}
+{"at":"2026-12-16T14:21:33+09:00","by":"VMO 자가 보완","tag":"20261216_self1420","copied":[],"fail":[]}
+{"at":"2026-12-16T14:22:45+09:00","by":"VMO 자가 보완","tag":"20261216_self1420","copied":[],"fail":[]}
+{"at":"2026-12-16T14:24:04+09:00","by":"VMO 자가 보완","tag":"20261216_self1417","copied":["vibe-merge.js"],"fail":[]}
+{"at":"2026-12-16T14:24:13+09:00","by":"VMO 자가 보완","tag":"20261216_self1420","copied":["vm-tobe-analyze.js","vm-wizard-panel.js"],"fail":[]}
+{"at":"2026-12-16T14:49:31+09:00","by":"VMO 자가 보완","tag":"20261216_self1445","copied":["orch-batch.js","orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T14:49:54+09:00","by":"VMO 자가 보완","tag":"20261216_self1445","copied":["orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T15:16:54+09:00","by":"VMO 자가 보완","tag":"20261216_self1502","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T15:41:51+09:00","by":"VMO 자가 보완","tag":"20261216_self1525","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T15:50:28+09:00","by":"VMO 자가 보완","tag":"20261216_self1544","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T16:05:23+09:00","by":"VMO 자가 보완","tag":"20261216_self1600","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T16:19:56+09:00","by":"VMO 자가 보완","tag":"20261216_self1617","copied":["orch-dict.js","orch-watch.js"],"fail":[]}
+{"at":"2026-12-16T16:21:44+09:00","by":"VMO 자가 보완","tag":"20261216_self1617","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T16:22:36+09:00","by":"VMO 자가 보완","tag":"20261216_self1617","copied":["orchestra.js"],"fail":[]}
+{"at":"2026-12-16T16:23:58+09:00","by":"VMO 자가 보완","tag":"20261216_self1620","copied":["orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T16:35:30+09:00","by":"VMO 자가 보완","tag":"20261216_self1629","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T16:49:25+09:00","by":"VMO 자가 보완","tag":"20261216_self1645","copied":["orch-ledger.js","orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T16:58:15+09:00","by":"VMO 자가 보완","tag":"20261216_self1654","copied":["orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T17:03:49+09:00","by":"VMO 먼저 종료 되돌림","tag":"20261216_self1654","copied":["orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T17:10:00+09:00","by":"VMO 자가 보완","tag":"20261216_self1704","copied":["orch-usercheck.js"],"fail":[]}
+{"at":"2026-12-16T17:16:23+09:00","by":"VMO 자가 보완","tag":"20261216_self1712","copied":["orchestra.js"],"fail":[]}
+{"at":"2026-12-16T17:29:49+09:00","by":"VMO 자가 보완","tag":"20261216_self1722","copied":["orch-selfcheck.js"],"fail":[]}
+{"at":"2026-12-16T17:33:16+09:00","by":"VMO 자가 보완","tag":"20261216_self1730","copied":["orchestra.js"],"fail":[]}

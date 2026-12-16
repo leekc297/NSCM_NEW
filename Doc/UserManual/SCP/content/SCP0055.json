@@ -1,0 +1,89 @@
+{
+ "id": "SCP0055",
+ "uiName": "Shipment(Allo) Report",
+ "definition": "Plan Date 계획과 Gap Date 계획의 From Site, Team, Model 별 출하 할당 수량을 월별로 보고 두 계획의 소계 차이(GAP)와 비고를 관리하는 화면",
+ "overview": [
+  "위쪽 조회 조건, 그리드 위 Save, Excel 버튼, Main, Gap 탭, 월 피벗 그리드로 구성됨",
+  "Div, Plan Date, Gap Date 선택 → Period 확인 → Search → Main 탭 비고 입력 → Save 순서로 작업함"
+ ],
+ "pages": [
+  {
+   "title": "Shipment(Allo) Report",
+   "keyPoint": "Plan Date 가 Gap Date 보다 빠르거나 같으면 Search 때 \"Plan date 는 Gap date 보다 빠릅니다.\", \"Gap date 와 Plan date 는 같을 수 없습니다.\" 메시지가 뜨고 조회되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.149,
+     "y": 0.152
+    },
+    {
+     "no": 2,
+     "x": 0.674,
+     "y": 0.259
+    },
+    {
+     "no": 3,
+     "x": 0.152,
+     "y": 0.296
+    },
+    {
+     "no": 4,
+     "x": 0.9,
+     "y": 0.335
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Plan Date, Gap Date 필수. Div 는 권한 Division 으로 정해지며 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지 표시",
+      "Plan Date, Gap Date: 주차 콤보. Plan Date 는 Gap Date 보다 늦은 주차를 고름",
+      "Period: 조회할 월 범위. From 이 To 보다 늦으면 \"Period 선택이 잘못되었습니다.\" 메시지 표시",
+      "From Site, Team, Model/Nickname 으로 범위를 줄임. FCST Pegging 을 선택하면 FCST Pegging 기준으로 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save: Main 탭 비고를 저장함. 바꾼 비고가 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Main, Gap 탭",
+     "lines": [
+      "Main: Plan Date 계획. Model 마다 요약 행이 노란색으로 붙음",
+      "Gap: Gap Date 계획. 요약 행, 비고 입력 없음"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "그리드",
+     "lines": [
+      "From Site, Extra Spec, Nick Name, Team 기준으로 행이 나뉨. Period 월마다 Result, Plan 컬럼이 펼쳐지고 뒤에 소계가 붙음",
+      "GAP: Main 소계 − Gap 소계. Gap 탭에 같은 행이 없으면 빈칸",
+      "비고: Main 탭에서 바로 입력함. 입력 뒤 Save 를 누름"
+     ]
+    }
+   ]
+  }
+ ],
+ "menuPath": "SCP> SCM Supply> Shipment(Allo) Report",
+ "captures": [
+  "captures/SCP0055.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0055/",
+  "Doc/asisfacts/screens/SCP0055/"
+ ],
+ "buttons": [
+  "main:EDIT",
+  "main:EXCEL",
+  "main:SAVE",
+  "main:SEARCH",
+  "note:SEARCH"
+ ]
+}

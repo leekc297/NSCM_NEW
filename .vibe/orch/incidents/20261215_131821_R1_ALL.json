@@ -21,15 +21,84 @@
     "whySrc": "tail",
     "pid": 80656
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
       "at": "2026-12-15T13:18:21+09:00",
       "by": "VMO",
       "what": "AI 주간 한도 91%(멈춤 기준 90%), 재설정 2026-12-15 22:59. 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-15T23:50:29+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 632분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-16T00:10:11+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-16 00:07:58). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-16T02:01:05+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 107분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-16T02:15:12+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-16T04:23:42+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 128분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-16T04:28:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T04:28:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 env: PC 전역 git 설정의 github.com 자격 증명 도우미가 gh(계정 leekc297) 하나뿐이어서 gyucheollee297 계정 fetch 가 토큰을 받지 못하고 'could not read Password … terminal prompts disabled' 로 끝남(.vibe/logs/2026-12-15T13-18-19_wb0_1______Source_Download___Merge_____.log:2). 13:23 같은 서명 사건 20261215_132333_R2_ALL 과 원인이 같고, 2026-12-15 13:32 전",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T04-28-20_inc20261215131821R1ALL_claude_orch.log",
+      "sec": 35,
+      "turns": 9,
+      "costUsd": 0.5047944,
+      "files": []
     }
   ],
-  "waitWhy": "AI 주간 한도 91%(멈춤 기준 90%), 재설정 2026-12-15 22:59",
-  "waitAt": "2026-12-15T13:18:21+09:00"
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "env",
+    "cause": "PC 전역 git 설정의 github.com 자격 증명 도우미가 gh(계정 leekc297) 하나뿐이어서 gyucheollee297 계정 fetch 가 토큰을 받지 못하고 'could not read Password … terminal prompts disabled' 로 끝남(.vibe/logs/2026-12-15T13-18-19_wb0_1______Source_Download___Merge_____.log:2). 13:23 같은 서명 사건 20261215_132333_R2_ALL 과 원인이 같고, 2026-12-15 13:32 전 보완으로 tools/CommonSync/common_sync.py:533, tools/VibeManager/workbench.js:269, workbench.js:5423 에 -c credential.https://github.com.helper=manager 를 붙임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건 로그(13:18:19)와 보완 뒤 로그(13:32:27) 대조, helper=manager 반영 위치 Grep",
+        "result": "13:18 로그 2행 실패 문구 확인. 13:32:27 로그 1~15행 fetch 성공(390b405f4 → b5de098a8, 신규 커밋 42), 분류, 미리보기 PLAN_20261215_133227.md 생성, 실패 문구 없음. 반영 3곳 확인"
+      },
+      {
+        "grade": "A",
+        "what": "열린 일 장부 처리 기록",
+        "result": "조치 완료로 닫음. 같은 원인 사건 20261215_132333_R2_ALL 에서 처리됨. 기다리는 사유 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-16 04:28 확인. Read .vibe/logs/2026-12-15T13-32-27_wb0_3______Source_Download___Merge_____.log 1~15행 성공, Grep helper=manager 결과 common_sync.py:533, workbench.js:269, workbench.js:5423, test/t_backup_push.js:24. 이후 Source Download 실행은 13:32:38 Merge 로그까지이고 실패 재발 없음. VS Code 메뉴 재실행 확인과 Source Upload push 는 미실행",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": null,
+    "level": "L2",
+    "levelWhy": "실행 실패 1건. 같은 서명 2건(13:18, 13:23)은 같은 보완 전 발생이며 보완(13:32) 뒤 재발 0건이라 L3 조건 미해당",
+    "dupOf": "20261215_132333_R2_ALL",
+    "followups": []
+  }
 }

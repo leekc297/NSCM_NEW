@@ -1,0 +1,98 @@
+﻿# SCP0013 Oracle 전환 분석
+
+## 1. 호출 SP 인벤토리
+
+| # | SP | 엔드포인트 | 구분 | 참조 테이블 | 하위 EXEC | 임시 테이블 | MSSQL 전용 요소 |
+|---:|---|---|---|---|---|---|---|
+| 1 | SCP0013_GET_EXTRA_SPEC | `SCP.SCP0013_GET_EXTRA_SPEC` | 조회 | SCM_MST_ITEM_SN | 없음 | 없음 | 없음 |
+| 2 | DM0003_GET_BUCKET_TYPE_CODE | `DM.DM0003_GET_BUCKET_TYPE_CODE` | 조회 | SCM_ADM_LOOKUP_MASTER_DETAIL | 없음 | 없음 | 없음 |
+| 3 | SCP0011_GET_LAST_PLAN_VERSION | `SCP.SCP0011_GET_LAST_PLAN_VERSION` | 조회 | SCP_PLAN_VERSION_V | 없음 | 없음 | FN_GET_SCP_LAST_PLAN_VERSION_ID, FN_SCM_SPLIT |
+| 4 | SCP0013_GET_PRODUCTION_PLAN_LINEBY | `SCP.SCP0013_GET_PRODUCTION_PLAN_LINEBY` | 메인 조회 | 27개 (analysis.md 3장) | 없음 | 12개 | STRING_SPLIT, 함수 FN_NEXT_DAY, FN_GET_ITEM_LIKE_CONDITION, FN_GET_DIVISION_DIV, FN_LINE_WORKINGTIME_BY_LOSS, UPDATE 별칭 A |
+| 5 | SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW_DATASET | `SCP\Analysis\SCP0013_ProductionPlanLine#SaveProductionPlanLine` | 저장 | 읽기 10개, 쓰기 SCM_SYS_LOG_BATCH, SCP_ANL_PRODUCTION_PLAN_H, SCP_ANL_PRODUCTION_PLAN_FIX_H | PR_SCM_SYS_LOG_BATCH_CALL_TRAN, PR_SCP_ANL_PRODUCTION_PLAN_HIST_DATASET, PR_SCP_ANL_PRODUCTION_PLAN_FIX_HIST_DATASET | 5개 | FN_GET_JV_REAL_ESS_VIRTUAL_LINE_MAP, FN_GET_JV_REAL_ESS_VIRTUAL_SITE_MAP, UPDATE 별칭 A, 파서가 CC·DD·BB 를 SELECT 대상으로 잡음 |
+| 6 | SCP0024_SAVE_PRODUCTION_PLAN_FIX_DATASET | `SCP\Analysis\SCP0013_ProductionPlanLine#SaveProductionPlanFix` | Fix/Unfix 저장 | 읽기 9개, 쓰기 SCP_ANL_PRODUCTION_PLAN_FIX, SCM_SYS_LOG_BATCH, SCP_ANL_PRODUCTION_PLAN_FIX_H | PR_SCM_SYS_LOG_BATCH, PR_SCP_ANL_PRODUCTION_PLAN_FIX_HIST_DATASET | 4개 | 같은 JV 함수 2개, UPDATE 별칭 A·B·X, DELETE 별칭 A |
+| 7 | SCP0013_GET_PLAN_EDIT_INFO | `SCP.SCP0013_GET_PLAN_EDIT_INFO` | 편집 가능 정보 | SCM_MST_PLAN_DETAIL, SCM_MST_PLAN, SCM_MST_MODELING, SCM_SYS_CALENDAR_M, SCM_MST_SITE, SCM_MST_DIVISION | 없음 | 없음 | FN_ZERO_LPAD, FN_GET_BUCKET_YYYYMMDD, FN_GET_DIVISION_DIV, FN_SPLITSTRING, FN_DATE_TO_CHAR, FN_GET_START_YYYYMMDD |
+| 8 | SCP0013_GET_PLAN_TYPE_SAVE_YN | `SCP.SCP0013_GET_PLAN_TYPE_SAVE_YN` | 저장 가능 여부 | SCM_MST_MODELING, SCM_MST_PLAN_DETAIL, SCM_MST_PLAN, SCM_ADM_LOOKUP_MASTER_DETAIL | 없음 | 없음 | 없음 |
+| 9 | PR_SCM_SYS_LOG_BATCH | `SCP.PR_SCM_SYS_LOG_BATCH` | 로그 | INSERT SCM_SYS_LOG_BATCH | 없음 | 없음 | 없음 |
+| 10 | SCM_SYS_GET_SPREAD_TITLE | `SCM.SCM_SYS_GET_SPREAD_TITLE` | Grid 메타 | SCM_MST_TITLESET_USER, SCM_MST_SHEET_COLUMNS | 없음 | 없음 | 없음 |
+| 11 | SCP0009_GET_SHEET_CALENDAR_3SPAN | `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN` | 날짜 헤더 | SCM_SYS_CALENDAR_M | 없음 | 없음 | 없음 |
+| 12 | SCM0001_GET_SCP_DAILY_PLAN_PERIOD | `SCP.SCM0001_GET_SCP_DAILY_PLAN_PERIOD` | 기간 기본값 | SCM_MST_DIVISION | 없음 | 없음 | 없음 |
+| 13 | SCM0001_GET_SCP_DAY_PERIOD | `SCP.SCM0001_GET_SCP_DAY_PERIOD` | 기간 계산 | SCM_SYS_CALENDAR_M, SCM_ADM_LOOKUP_MASTER_DETAIL | 없음 | 없음 | CTE_DATE, FN_MULTY_TIME, FN_WEEKOFDAY_DATE |
+| 14 | SCP0013_GET_LINE_LIST | `SCP.SCP0013_GET_LINE_LIST` | Line 목록 | SCP_ANL_PRODUCTION_PLAN, SCP_MST_FINAL_ITEM, SCM_MST_LINE_SN | 없음 | #TMP_LINE 1개 | STRING_SPLIT |
+| 15 | SCP0013_PRODUCTION_PLAN_LINE_LOAD_POPUP | `SCM.SCP0013_PRODUCTION_PLAN_LINE_LOAD_POPUP` | 팝업 부하율 조회 | SCP_ANL_PRODUCTION_PLAN, SCM_MST_SITE, SCM_MST_LINE_SN, SCM_MST_FACTORY_SN, SCP_ANL_WORKING_TIME, SCP_ANL_TACT_TIME, SCM_SYS_CALENDAR_M | 없음 | 3개 | STRING_SPLIT, 동적 SQL(DYNAMIC@SCP0013_PRODUCTION_PLAN_LINE_LOAD_POPUP) |
+
+### 1-1. 임시 테이블 목록
+
+| SP | 임시 테이블 |
+|---|---|
+| SCP0013_GET_PRODUCTION_PLAN_LINEBY | #TBLDYNAMICPIVOT_SCP0013_PLANTLINE_BY_SEARCH, #TBLDYNAMICPIVOT_SCP0013_PLANTLINE_BY_TT, #JV_ESS_MAP, #TBLDYNAMICPIVOT_SCP0013_TMP, #TBLDYNAMICPIVOT_SCP0013_KEY, #TBLDYNAMICPIVOT_SCP0013_WORKING_DATA, #TBLDYNAMICPIVOT_SCP0013_LOAD, #ISUZU_SCP0013, #TBLDYNAMICPIVOT_SCP0013_PERFOR, #TBLDYNAMICPIVOT_SCP0013_PERFOR_ESS_JV, #TBLDYNAMICPIVOT_SCP0013_PLAN, #TBLDYNAMICPIVOT_SCP0013 |
+| SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW_DATASET | #TBLDYNAMIC_SCP0013, #TBLDYNAMIC_SCP0013_TEMP, #JV_ESS_LINE_MAP, #JV_ESS_SCM_SITE_MAP, #DIVISION_LAST_PLAN_INFO |
+| SCP0024_SAVE_PRODUCTION_PLAN_FIX_DATASET | #TBLDYNAMIC_SCP0013FIX, #JV_ESS_LINE_MAP, #JV_ESS_SCM_SITE_MAP, #DIVISION_LAST_PLAN_INFO |
+| SCP0013_GET_LINE_LIST | #TMP_LINE |
+| SCP0013_PRODUCTION_PLAN_LINE_LOAD_POPUP | #TBLDYNAMICPIVOT_SCP0013_QTY, #TBLDYNAMICPIVOT_SCP0013_BASE, #TBLDYNAMICPIVOT_SCP0013_SUM |
+
+#JV_ESS_LINE_MAP, #JV_ESS_SCM_SITE_MAP, #DIVISION_LAST_PLAN_INFO 3개는 저장 SP 2개(5번, 6번)에 같은 이름으로 있음.
+
+### 1-2. EXEC 체인
+
+```
+SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW_DATASET
+  ├ PR_SCM_SYS_LOG_BATCH_CALL_TRAN
+  ├ PR_SCP_ANL_PRODUCTION_PLAN_HIST_DATASET
+  └ PR_SCP_ANL_PRODUCTION_PLAN_FIX_HIST_DATASET
+SCP0024_SAVE_PRODUCTION_PLAN_FIX_DATASET
+  ├ PR_SCM_SYS_LOG_BATCH
+  └ PR_SCP_ANL_PRODUCTION_PLAN_FIX_HIST_DATASET
+```
+
+화면 코드도 저장 후 SCM_SYS_LOG_BATCH(3693)에서 PR_SCM_SYS_LOG_BATCH 를 따로 호출함. Fix 저장은 SP 안 호출과 화면 호출이 겹침. 로그 중복 기록 여부 확인 필요.
+
+## 2. 공통코드 분기
+
+| 호출 | code | 분기 SP | 테이블 | 코드값 |
+|---|---|---|---|---|
+| 본 화면 dtElectrodeType(77) | LookupCommon | UP_FX_GetCommonDataList | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL | 확인 필요 |
+| 팝업 dtOperation(40) | LookupCommon | UP_FX_GetCommonDataList | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL | SCP_PLAN_OPERATION |
+| 팝업 Plant Site 콤보 | Data_SCP.Type.AllPlantSite | 확인 필요 | 확인 필요 | |
+
+## 3. FoxQuery 미등록 / 직접 호출 SP
+
+| 엔드포인트 | 경로 | 비고 |
+|---|---|---|
+| `biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveProductionPlanLine]` | DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > CommonRunProcedure2 > _innerRunProcedureCustomTable | FoxQuery ID 없이 procedure 키로 SP 실행. 실제 SP 는 SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW_DATASET |
+| `biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveProductionPlanFix]` | 같은 경로 | 실제 SP 는 SCP0024_SAVE_PRODUCTION_PLAN_FIX_DATASET |
+
+두 저장은 화면이 DataTable 행 묶음(dsInput.Tables[0])을 SP 에 넘김. 저장 SP 이름에 DATASET 이 붙음. Oracle 전환 시 행 묶음 전달 방식(GTT 적재 또는 컬렉션 파라미터) 결정 필요.
+
+SaveProductionPlanLine 입력 컬럼(24개): A, p_active_flag, p_division_id, p_plan_start_yyyymmdd, p_plan_type, p_seq, p_operation_group, p_scm_site_id, p_item_id, p_line_id, p_operation_id, p_measure, p_origin_division_id, p_electrode_type, p_yyyymmdd, p_qty, p_fix, p_loc_flag, p_user_id, p_bucket_type, p_from_yyyymmdd, p_to_yyyymmdd, p_program_id, debug_mode. 결과 컬럼 result_code, err_code, err_message.
+
+SaveProductionPlanFix 입력 컬럼(17개): p_active_flag, p_division_id, p_plan_start_yyyymmdd, p_plan_type, p_seq, p_operation_group, p_scm_site_id, p_line_id, p_item_id, p_operation_id, p_yyyymmdd, p_qty, p_fix_reason, p_origin_division_id, p_electrode_type, p_user_id, p_bucket_type. 결과 컬럼 result_code, result_cnt, err_message.
+
+## 4. 주석 처리된 SP 호출
+
+SCP0011_SAVE_PRODUCTION_PLAN_LINE(2385), SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW(2763~2765), SCP0024_SAVE_PRODUCTION_PLAN_FIX(3258), SCP0013_GET_PLAN_EDIT_INFO(3387), PR_SCM_SYS_LOG_BATCH(3708), GET_DATE_RANGE_1MONTH(4083), SCM0001_GET_SCP_PERIOD(4084)는 주석 처리됨. 전환 대상 아님.
+
+## 5. Oracle 전환 확인 포인트
+
+| # | 대상 SP | 확인 포인트 |
+|---:|---|---|
+| 1 | SCP0013_GET_PRODUCTION_PLAN_LINEBY | 임시 테이블 12개 GTT 전환, STRING_SPLIT 대체, 함수 4개 Oracle 존재 여부 확인 필요 |
+| 2 | SCP0013_GET_PRODUCTION_PLAN_LINEBY | SCM_MST_SHEET_MEASURE, SCM_MST_TITLESET_USER 를 SP 안에서 읽음. 동적 피벗 컬럼 생성 여부와 Oracle 컬럼 1000개 한도 확인 필요 |
+| 3 | SCP0013_PRODUCTION_PLAN_LINE_LOAD_POPUP | 동적 SQL 1건. 문자열 결합 구간 Oracle 문법 변환과 컬럼 한도 확인 필요 |
+| 4 | SCP0013_GET_LINE_LIST | STRING_SPLIT 대체, #TMP_LINE GTT 전환 |
+| 5 | SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW_DATASET | 하위 EXEC 3개 선행 전환 필요, UPDATE 별칭 A 대상 테이블 확인 필요, CC·DD·BB 실체(서브쿼리 별칭 여부) 확인 필요 |
+| 6 | SCP0024_SAVE_PRODUCTION_PLAN_FIX_DATASET | UPDATE ... FROM 별칭 A·B·X, DELETE 별칭 A 를 MERGE 또는 상관 서브쿼리로 변환 필요 |
+| 7 | SCP0013_GET_PLAN_EDIT_INFO | 함수 6개 Oracle 존재 여부 확인 필요 |
+| 8 | SCM0001_GET_SCP_DAY_PERIOD | CTE_DATE 재귀 CTE 여부 확인 필요 |
+| 9 | 저장 2건 | 트랜잭션 경계. PR_SCM_SYS_LOG_BATCH_CALL_TRAN 이름으로 보면 별도 트랜잭션 로그 SP임, 본문 확인 필요 |
+| 10 | 전체 | 금지 키워드(DATEADD, CHARINDEX, STRING_SPLIT, GETDATE, ISNULL, IIF, N', NOLOCK) 잔존 여부는 SP 본문 확인 필요. 파서 추출 결과에는 STRING_SPLIT 3개 SP 확인됨 |
+
+난이도 근거(파서 추출 수치):
+
+| SP | 참조 실테이블 | 임시 테이블 | 하위 EXEC | 함수 | 동적 SQL |
+|---|---:|---:|---:|---:|---|
+| SCP0013_GET_PRODUCTION_PLAN_LINEBY | 27 | 12 | 0 | 5 (STRING_SPLIT 포함) | 미추출 |
+| SCP0013_SAVE_PRODUCTION_PLAN_LINE_ROW_DATASET | 13 | 5 | 3 | 2 | 미추출 |
+| SCP0024_SAVE_PRODUCTION_PLAN_FIX_DATASET | 12 | 4 | 2 | 2 | 미추출 |
+| SCP0013_PRODUCTION_PLAN_LINE_LOAD_POPUP | 7 | 3 | 0 | 1 | 있음 |
+| SCP0013_GET_PLAN_EDIT_INFO | 6 | 0 | 0 | 6 | 미추출 |
+| 나머지 10개 | 1~4 | 0~1 | 0 | 0~3 | 미추출 |

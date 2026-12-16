@@ -1,72 +1,68 @@
 {
- "at": "2026-12-15T08:41:57.925Z",
+ "at": "2026-12-16T06:50:37.641Z",
  "items": [
   {
-   "level": "fail",
-   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/.vibe/orch/selfcheck/diag_in.json(경고 16번 연속)",
-   "detail": "14번, 결과 374K 자, 뒤 응답이 다시 읽은 추정 3.5M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-check. 세션 0988139c, 33bc5b07, 4f081259, 716b9e50, 879bd2eb. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T2|12518ae4f1",
-   "escalated": 16
+   "level": "warn",
+   "what": "편집 없이 끝난 반영 세션 5개",
+   "detail": "5개 4.5M 토큰(이미 반영 2개 1.6M, 결과 있고 바뀐 파일 0 3개 2.9M). 안 20261214163429_SELF, 20261213172912_SELF, 20261213080806_INC, 20261216005814_INC, 20261213113744_SELF. 세션 0495dd85, 2e15e7f1, a2c69395, ca50d96e, d3acdc9c. 이유별로 띄우기 전에 코드로 가를 수 있는 것을 찾음. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T3",
+   "lastAt": "2026-12-16T03:21:26.680Z"
   },
   {
    "level": "fail",
-   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-selfcheck.js(경고 16번 연속)",
-   "detail": "6번, 결과 177K 자, 뒤 응답이 다시 읽은 추정 1.3M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-apply, vmo-check. 세션 13c8eabf, 2ba14032, 8408f5c6, b1ecbb89, b4561aa8. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T2|06f8386c1c",
-   "escalated": 16
-  },
-  {
-   "level": "fail",
-   "what": "큰 도구 결과 반복: Read C:/Projects/NSCM/tools/VibeManager/orch-improve.js(경고 19번 연속)",
-   "detail": "6번, 결과 160K 자, 뒤 응답이 다시 읽은 추정 0.7M 토큰(글자 × 남은 응답 수 × 0.609). 종류 vmo-check, vmo-apply. 세션 5e2ad9f1, 8a877328, 99fda99f, b4561aa8. 필요한 줄 범위, 키만 읽게 하거나(code-map.js, node -e) 출력은 파일로 쓰고 필요한 부분만 보게 함. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
-   "key": "S17|T2|e7102d28c8",
-   "escalated": 19
-  },
-  {
-   "level": "fail",
-   "what": "VMO 호출 첫 응답 맥락 중앙값 62767 토큰(기준 62000)",
-   "detail": "24시간 안 VMO 세션 95개, 최소 42197, 최대 70179. 호출마다 들어가는 고정 비용(MCP 도구 목록, CLAUDE.md, MEMORY.md, 시작 지침, 스킬 목록)을 줄임. orch-agent runClaude 인자(--strict-mcp-config 등)와 지침 파일 크기를 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "what": "VMO 호출 첫 응답 맥락 중앙값 62654 토큰(기준 62000)",
+   "detail": "24시간 안 VMO 세션 349개, 최소 45130, 최대 528069. 호출마다 들어가는 고정 비용(MCP 도구 목록, CLAUDE.md, MEMORY.md, 시작 지침, 스킬 목록)을 줄임. orch-agent runClaude 인자(--strict-mcp-config 등)와 지침 파일 크기를 확인. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
    "key": "S17|T6"
   }
  ],
  "info": {
   "hours": 24,
-  "sessions": 103,
-  "ctx": 429662296,
+  "sessions": 358,
+  "ctx": 916109016,
   "byKind": {
    "vmo-apply": {
-    "sessions": 61,
-    "resp": 626,
-    "ctx": 74128804
+    "sessions": 277,
+    "resp": 4200,
+    "ctx": 343333213
    },
    "vmo-check": {
-    "sessions": 26,
-    "resp": 309,
-    "ctx": 45526931
+    "sessions": 44,
+    "resp": 485,
+    "ctx": 35169462
    },
    "vmo-other": {
-    "sessions": 9,
-    "resp": 93,
-    "ctx": 11827023
+    "sessions": 25,
+    "resp": 338,
+    "ctx": 28672290
+   },
+   "other": {
+    "sessions": 2,
+    "resp": 2,
+    "ctx": 115198
    },
    "vm": {
-    "sessions": 7,
-    "resp": 1421,
-    "ctx": 298179538
+    "sessions": 6,
+    "resp": 2422,
+    "ctx": 505872020
+   },
+   "vmo-batch": {
+    "sessions": 4,
+    "resp": 19,
+    "ctx": 2946833
    }
   },
-  "bigResults": 131,
-  "firstMed": 62767,
-  "firstN": 95,
-  "sameCalls": 4,
+  "bigResults": 23,
+  "firstMed": 62654,
+  "firstN": 349,
+  "sameCalls": 10,
   "cacheBreaks": 0,
-  "cacheExpire": 2,
+  "cacheExpire": 7,
   "cacheCompact": 16,
   "cacheModel": 0,
-  "cacheKept": 9,
+  "cacheKept": 7,
   "skipped": [
    "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 308MB"
   ],
-  "ms": 164
+  "ms": 3338
  }
 }

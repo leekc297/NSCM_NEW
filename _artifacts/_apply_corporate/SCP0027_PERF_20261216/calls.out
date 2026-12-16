@@ -1,0 +1,26 @@
+  [0.01s] 1행
+  [0.01s] 1행
+Traceback (most recent call last):
+  File "C:\Projects\NSCM\tools\Gen\pkg_perf_bench.py", line 444, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\NSCM\tools\Gen\pkg_perf_bench.py", line 435, in main
+    r = {'calls': cmd_calls, 'dump': cmd_dump, 'run': cmd_run, 'diff': cmd_diff, 'plan': cmd_plan}[a.cmd](a)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\NSCM\tools\Gen\pkg_perf_bench.py", line 188, in cmd_calls
+    rows = q(c, "select log_seq, to_char(execute_time,'YYYY-MM-DD HH24:MI:SS'), elapsed_ms, dbms_lob.substr(sql_text,3000,1) "
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\NSCM\tools\Gen\pkg_perf_bench.py", line 156, in q
+    t0 = time.time(); c.execute(sql, **k); r = c.fetchall()
+                                               ^^^^^^^^^^^^
+  File "C:\Python3.11.5\Lib\site-packages\oracledb\cursor.py", line 968, in fetchall
+    row = fetch_next_row(self)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "src/oracledb/impl/base/cursor.pyx", line 578, in oracledb.base_impl.BaseCursorImpl.fetch_next_row
+  File "src/oracledb/impl/thin/cursor.pyx", line 268, in oracledb.thin_impl.ThinCursorImpl._fetch_rows
+  File "src/oracledb/impl/thin/protocol.pyx", line 501, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 502, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 452, in oracledb.thin_impl.Protocol._process_message
+  File "C:\Python3.11.5\Lib\site-packages\oracledb\errors.py", line 199, in _raise_err
+    raise error.exc_type(error) from cause
+oracledb.exceptions.DatabaseError: DPY-4024: call timeout of 60000 ms exceeded

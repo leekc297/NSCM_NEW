@@ -1,0 +1,106 @@
+{
+ "id": "SCP0133",
+ "uiName": "Warehouse Capacity",
+ "menuPath": "SCP> OPT Plan> Warehouse Capacity",
+ "captures": [
+  "captures/SCP0133.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0133/",
+  "Doc/asisfacts/screens/SCP0133/"
+ ],
+ "buttons": [
+  "itemMapping:DELETE",
+  "itemMapping:EXCEL",
+  "itemMapping:INSERT",
+  "itemMapping:SAVE",
+  "itemMapping:SEARCH",
+  "main:DELETE",
+  "main:EXCEL",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Plan Group, Site, Stage 별 창고(WH)의 기간별 최대 보관 용량(Max Capa)과 창고에 넣는 Model 을 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "Warehouse Capacity",
+   "keyPoint": "Warehouse Item Mapping 탭의 WH Name 은 Warehouse Capacity 탭에 등록한 창고만 고를 수 있음. 저장하지 않은 행이 있으면 다른 탭으로 넘어가지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.543,
+     "y": 0.231
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    },
+    {
+     "no": 4,
+     "x": 0.216,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Period: 필수. 비어 있으면 \"필수 입력란을 입력해 주세요.\" 메시지가 뜸",
+      "Period: 기본값은 이번 주 월요일 ~ 52주 뒤 월요일. 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지가 뜸",
+      "SCM Site, Stage, Plan Group, WH Name: 선택한 Div 기준 목록이 나옴. 복수 선택 가능, 고르지 않으면 ALL",
+      "Active: ALL, Y, N 중 선택",
+      "WH Name, Period 는 Warehouse Capacity 탭에서만 보이고, Warehouse Item Mapping 탭에서는 Model/Nickname 이 대신 보임",
+      "Plan Group 콤보는 Warehouse Capacity 탭에서 Plan Group 전체, Warehouse Item Mapping 탭에서 창고 용량에 등록된 Plan Group 만 나옴",
+      "수정 중인 데이터가 있으면 조회되지 않고 경고 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): 열려 있는 탭의 그리드에 적용됨",
+      "Insert: Div 는 조회 조건 값, Active 는 Y 로 채워짐. Warehouse Item Mapping 탭에서는 Storage Per 가 1 로 채워짐",
+      "Delete: 고른 행을 Save 때 삭제함",
+      "Save: 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Warehouse Capacity 탭",
+     "lines": [
+      "필수 입력: Plan Group, WH Name, Site, Stage, Valid From, Valid To, Max Capa(제목 앞 빨간 점)",
+      "Div, Create By, Creation Date, Last Update By, Last Update Date 는 입력 불가",
+      "Valid From, Valid To: YYYYMMDD 형식이 아니면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\", 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지가 뜸",
+      "Max Capa: 정수부 10자리까지 입력됨. 음수나 숫자가 아닌 값은 0 으로 바뀌고 \"{0} 이상의 값만 입력 가능합니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Warehouse Item Mapping 탭",
+     "lines": [
+      "필수 입력: Plan Group, WH Name, Model, Storage Per",
+      "WH Name 을 고르면 그 창고의 Site, Stage 가 숨김 칸에 채워짐. Plan Group 과 WH Name 조합의 창고가 없으면 저장 때 \"필수 입력란을 입력해 주세요.\" 메시지가 뜸",
+      "Model: 직접 입력하거나 칸을 더블클릭해 자재 찾기 팝업에서 고름",
+      "Storage Per: 정수부 10자리까지 입력됨",
+      "저장하지 않은 행이 있는 상태에서 탭을 바꾸면 \"{0}를 수정 중이어서 시트를 변경 할 수 없습니다.\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "OPT Plan 에서 쓰는 창고 보관 용량과 창고별 Model 매핑을 관리하는 기준정보 화면임",
+  "위쪽 조회 조건, Warehouse Capacity 탭, Warehouse Item Mapping 탭으로 구성됨. Model 은 자재 찾기 팝업에서 고름",
+  "Warehouse Capacity 탭에서 창고와 Max Capa 등록 → Save → Warehouse Item Mapping 탭에서 창고별 Model 등록 → Save 순서로 작업함",
+  "Plan Group 콤보는 Plan Group Master(SCP0121)에 등록한 Plan Group 이 나옴"
+ ]
+}

@@ -1,12 +1,21 @@
 diff --git a/tools/VibeManager/vm-tobe-propose.js b/tools/VibeManager/vm-tobe-propose.js
 --- a/tools/VibeManager/vm-tobe-propose.js
 +++ b/tools/VibeManager/vm-tobe-propose.js
-@@ -91,7 +91,7 @@ const constNeeds = (domain) => (DOMAIN_NEEDS[String(domain || '').toUpperCase()]
- const GRADES = ['S', 'M', 'L', 'E'];
- const PACK_REF = { fieldDevice: 'terminal', print: 'label', schedule: 'gantt', grid: 'grid.basic', 'grid.virtualRows': 'grid.virtual', 'grid.bulkEditPaste': 'grid.bulkEdit',
-   'grid.pivot': 'pivot', 'grid.groupSubtotal': 'grid.group', 'grid.excelIO': 'excel.io', 'grid.frozen': 'grid.freeze', 'grid.mergeCells': 'grid.merge' };
--const PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain');
-+const PACKS_DIR = path.join(__dirname, '..', '..', 'packs', 'domain');
+@@ -79,7 +79,7 @@
+ const KEYS = ['fe', 'grid', 'be', 'db', 'logic', 'dataAccess', 'feTemplate'];
+ // 프로젝트 후보 팩 확인 축. tools/packs/tobe-<축>/<값> 폴더(opts.packRoot 로 바꿀 수 있음)
+ const PACK_AXES = ['fe', 'grid', 'be', 'db'];
+-const PACK_ROOT = path.join(__dirname, '..', 'packs');
++const PACK_ROOT = path.join(__dirname, '..', '..', 'packs');
+ const SRC_ORDER = { pack: 0, project: 1, variant: 2, ai: 3 };
+ 
+ const normNeeds = (needs) => (needs || []).map(n => typeof n === 'string' ? { id: n, required: true } : { id: n.id, required: n.required !== false })
+@@ -102,7 +102,7 @@
+ // 2026-12-16 개선안 20261213121159_SELF: 기본 폴더 = vm-wizard-model basePaths().packsDir 아래 domain(설치 폴더에서 불러도 프로젝트 tools/packs 를 봄)
+ //   종전 __dirname 기준 ../packs/domain 은 설치 폴더에서 ~/.vscode/extensions/packs/domain 을 가리켰음. basePaths 실패 때만 종전 값
+ function packsDomainDir() {
+-  try { return path.join(require('./vm-wizard-model').basePaths().packsDir, 'domain'); } catch (e) { return path.join(__dirname, '..', 'packs', 'domain'); }
++  try { return path.join(require('./vm-wizard-model').basePaths().packsDir, 'domain'); } catch (e) { return path.join(__dirname, '..', '..', 'packs', 'domain'); }
+ }
  function readPackNeeds(domain, packsDir) {
-   const f = path.join(packsDir || PACKS_DIR, String(domain || '').toLowerCase(), 'needs.json');
-   try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; }
+   const f = path.join(packsDir || packsDomainDir(), domainKey(domain).toLowerCase(), 'needs.json');

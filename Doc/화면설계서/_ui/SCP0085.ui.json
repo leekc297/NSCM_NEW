@@ -1,0 +1,146 @@
+{
+ "title": "Ending Inventory",
+ "conditions": [
+  {
+   "label": "Month",
+   "required": false,
+   "kind": "날짜",
+   "value": "2026.10",
+   "disabled": false,
+   "x": 529,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 892,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1255,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Item Type",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 529,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Profit Center",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 892,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Material",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1255,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총132,159건",
+   "headers": [
+    "YY.MM",
+    "Div",
+    "Plant Site",
+    "Plant",
+    "Material",
+    "Description",
+    "Unit",
+    "Storage Location",
+    "S.Loc Description",
+    "Quantity",
+    "Amount(KRW)",
+    "Unit Price(KRW)",
+    "Currency",
+    "Amount",
+    "Unit Price"
+   ],
+   "visibleRows": 36,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0085",
+ "menu": "Ending Inventory",
+ "url": "/view/SCP0085",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T05:03:01.881Z"
+}

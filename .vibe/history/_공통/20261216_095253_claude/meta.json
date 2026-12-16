@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T09:52:53+09:00",
+  "end": "2026-12-16T10:03:32+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "SSP  운영자메뉴얼 아래 항목 수정 해주세요. \n1. 8 PAGE 수행 시간 10분간격이거나 블럭 초과할 때는 샘플 몇개 보여주고, 매 10분간격 과 같이 보여줄 수 있도록 \n2. 42 페이지 메뉴목록에  DMF0045 는 제거 \n3. SSP 에서 사용하는 LOOKUP  데이터에 대해서도 운영자메뉴얼에 추가해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T09-52-53_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -1,0 +1,8 @@
+﻿"page_key","menu_id","file","line","in_function","element","event","handler","via"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","395","ItemByDivisionModal","SearchArea","onSearch","handleSearch","jsx"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","448","ItemByDivisionModal","InputField","onChange","<arrow> setItemId","jsx"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","449","ItemByDivisionModal","InputField","onKeyDown","<arrow> handleSearch","jsx"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","465","ItemByDivisionModal","CustomDropdown","onChange","<arrow> setSelectedItemType","jsx"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","481","ItemByDivisionModal","DataGrid","initialized","handleGridInitialized","jsx"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","493","ItemByDivisionModal","Button","onClick","handleSubmit","jsx"
+"spms-demand/components/model-item-popup","","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","500","ItemByDivisionModal","Button","onClick","modalClose","jsx"

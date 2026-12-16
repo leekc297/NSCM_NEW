@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -34,6 +34,18 @@
       "turns": 27,
       "costUsd": 1.2883196,
       "files": []
+    },
+    {
+      "at": "2026-12-15T23:50:21+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라졌지만 개선안 20261212144520_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-16T02:01:00+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "waitWhy": "",
@@ -91,5 +103,6 @@
     },
     "followups": []
   },
-  "proposal": "20261212144520_INC"
+  "proposal": "20261212144520_INC",
+  "gone": true
 }

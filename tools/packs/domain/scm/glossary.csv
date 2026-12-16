@@ -26,6 +26,40 @@ INTRANSIT,운송 중,In Transit,INTRANSIT,업무 용어,초안,
 HOLD,보류,Hold,HOLD,업무 용어,초안,
 HORIZON,계획 구간,Horizon,HORIZON,업무 용어,초안,
 LOAD,부하,Load,LOAD,업무 용어,초안,
+GRP,그룹,Group,GRP,업무 용어,초안,ITEM_GRP_CD CUST_GRP_CD
+UNIT,단위,Unit,UNIT,업무 용어,초안,MES 팩 라벨
+USE,사용,Use,USE,업무 용어,초안,MES 팩 라벨
+REGION,지역,Region,REGION,업무 용어,초안,
+MIN,최소,Minimum,MIN,업무 용어,초안,MIN_LOT_QTY
+LOT,로트,Lot,LOT,업무 용어,초안,MES 팩 라벨
+SIZE,크기,Size,SIZE,업무 용어,초안,LOT_SIZE_QTY
+VALID,적용,Valid,VALID,업무 용어,초안,MES 팩 라벨
+FROM,시작,From,FROM,칸 접미사,초안,MES 팩 라벨 VALID_FROM
+TO,종료,To,TO,칸 접미사,초안,MES 팩 라벨 VALID_TO
+PARENT,상위,Parent,PARENT,업무 용어,초안,MES 팩 라벨
+CHILD,하위,Child,CHILD,업무 용어,초안,MES 팩 라벨
+PER,단위당,Per,PER,업무 용어,초안,MES 팩 라벨 QTY_PER 소요량
+LOSS,손실,Loss,LOSS,업무 용어,초안,MES 팩 라벨
+WORK,근무,Work,WORK,업무 용어,초안,WORK_YN
+START,시작,Start,START,업무 용어,초안,MES 팩 라벨
+WEEKS,주 수,Weeks,WEEKS,칸 접미사,초안,HORIZON_WEEKS
+BASE,기준,Base,BASE,업무 용어,초안,BASE_VER
+CONFIRM,확정,Confirm,CONFIRM,업무 용어,초안,CONFIRM_DT
+PRIORITY,우선순위,Priority,PRIORITY,업무 용어,초안,
+ID,아이디,ID,ID,칸 접미사,초안,MES 팩 라벨
+NET,순,Net,NET,업무 용어,초안,NET_REQ_QTY
+REQ,소요,Requirement,REQ,업무 용어,초안,NET_REQ_QTY
+HOUR,시간,Hour,HOUR,칸 접미사,초안,CAPA_HOUR
+END,종료,End,END,업무 용어,초안,MES 팩 라벨
+METHOD,방법,Method,METHOD,업무 용어,초안,MES 팩 라벨
+MATERIAL,재질,Material,MATERIAL,업무 용어,초안,industry 금속가공 MATERIAL_GRADE
+GRADE,등급,Grade,GRADE,업무 용어,초안,industry 금속가공 MATERIAL_GRADE
+WEIGHT,중량,Weight,WEIGHT,업무 용어,초안,industry 금속가공 WEIGHT_QTY
+SHELF,유통,Shelf Life,SHELF,업무 용어,초안,industry 식품 SHELF_DAYS
+EXPIRE,유효기한,Expiry,EXPIRE,업무 용어,초안,industry 식품 의약품 EXPIRE_DT
+QC,품질 검사,Quality Control,QC,업무 용어,초안,industry 의약품 QC_STATUS
+EOL,단종,End of Life,EOL,업무 용어,초안,industry 전자부품 EOL_DT
+ALT,대체,Alternative,ALT,업무 용어,초안,industry 전자부품 ALT_ITEM_CD
 _CD,코드,Code,CD,칸 접미사,초안,
 _NM,이름,Name,NM,칸 접미사,초안,
 _QTY,수량,Quantity,QTY,칸 접미사,초안,

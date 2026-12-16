@@ -14,7 +14,7 @@ const memo = new Map(); // 파일 → { size, mtime, row }
 
 function readJson(f, d) { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } }
 /** 기준 토큰. harness.json orch.longSessTokens(0 = 끔) */
-function limitOf(root) { let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(root), {}) || {}; } catch { h = {}; } const v = Number((h.orch || {}).longSessTokens); return Number.isFinite(v) && v >= 0 && (h.orch || {}).longSessTokens != null ? v : DEF_LIMIT; }
+function limitOf(root) { let h = {}; try { h = require('./vibe-ctx').readHarnessOf(root) || {}; } catch { h = {}; } const v = Number((h.orch || {}).longSessTokens); return Number.isFinite(v) && v >= 0 && (h.orch || {}).longSessTokens != null ? v : DEF_LIMIT; }
 function sessionDirs(root, home) { try { return require('./orch-busy').sessionDirs(root, home); } catch { return []; } }
 
 async function readTail(f, size) { const n = Math.min(size, TAIL); const fh = await fsp.open(f, 'r'); try { const b = Buffer.alloc(n); await fh.read(b, 0, n, size - n); return b.toString('utf8'); } finally { await fh.close(); } }
@@ -71,7 +71,17 @@ function snooze(o) { const now = o.now || Date.now(); const sz = readSnooze(o.vi
 /** 대상에서 뺄 사유, 없으면 ''. 압축함 = 맥락이 줄어 옮길 이유 없음. 응답이 안 끝남(turnOpen) 또는 작업 목록에 남은 항목이 있고 기록이 idleMin(기본 30분, harness orch.longSessIdleMin) 안에 바뀜 = 작업 진행 중.
  *  idleMin 동안 기록이 안 바뀌면 중지, 오류로 멈춘 세션으로 보고 끝난 것으로 셈(남은 목록이 있어도 영영 안 뜨는 일 방지) */
 function busyWhy(row, mtimeMs, now, idleMin) { if (!row) return ''; if (row.compacted) return '압축함'; const fresh = now - mtimeMs < (Number(idleMin) > 0 ? Number(idleMin) : DEF_IDLE) * 60000; if (!fresh) return ''; if (row.turnOpen) return '응답 진행 중'; if (row.todoLeft > 0) return `작업 목록 ${row.todoLeft}건 남음`; return ''; }
-function idleOf(root) { let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(root), {}) || {}; } catch { h = {}; } const v = Number((h.orch || {}).longSessIdleMin); return v > 0 ? v : DEF_IDLE; }
+function idleOf(root) { let h = {}; try { h = require('./vibe-ctx').readHarnessOf(root) || {}; } catch { h = {}; } const v = Number((h.orch || {}).longSessIdleMin); return v > 0 ? v : DEF_IDLE; }
+/** 옮김 크기(base) 뒤에 user, assistant 대화 줄이 있는지. 개선안 20261214013314_SELF(12-14 실측: 세션 0af975be 옮김 318051444 → 318055570 바이트, 늘어난 8줄이 last-prompt, cost-state 등 부가 기록뿐인데 다시 알림)
+ *   크기가 줄었거나(기록 다시 씀) 늘어난 양이 TAIL 을 넘으면 읽지 않고 대화로 봄. 결과는 memo(m)에 base, size 별로 둠 */
+async function talkAfter(f, base, size, m) {
+  if (!(base >= 0) || size < base || size - base > TAIL) return true;
+  if (m && m.talk && m.talk.base === base && m.talk.size === size) return m.talk.v;
+  let v = true;
+  try { const fh = await fsp.open(f, 'r'); try { const b = Buffer.alloc(size - base); await fh.read(b, 0, b.length, base); v = b.toString('utf8').split('\n').some(ln => { if (!/"type":"(?:user|assistant)"/.test(ln)) return false; try { const j = JSON.parse(ln); return j.type === 'user' || j.type === 'assistant'; } catch { return false; } }); } finally { await fh.close(); } } catch { v = true; }
+  if (m) m.talk = { base, size, v };
+  return v;
+}
 /** [{ id, file, ctx, limit, entrypoint, at, title, prompt }] 기준을 넘은 사람 세션, 맥락 큰 순. o = { root, home, now, limit, activeMin, vibeDir(옮긴 세션 빼기) } */
 async function scan(o) {
   o = o || {}; const limit = o.limit != null ? Number(o.limit) : limitOf(o.root); if (!(limit > 0)) return [];
@@ -87,6 +97,7 @@ async function scan(o) {
       let m = memo.get(f); if (!m || m.size !== st.size || m.mtime !== st.mtimeMs) { let row = null; try { row = parseTail(await readTail(f, st.size)); } catch { row = null; } m = { size: st.size, mtime: st.mtimeMs, row }; memo.set(f, m); }
       if (v) { if (m.row && m.row.ctx >= limit && !skip(f, m.row, st.mtimeMs, !!v.busy)) out.push(Object.assign({ id: n.replace(/\.jsonl$/, ''), file: f, limit }, m.row, { entrypoint: 'vm', win: v.win || 'VMA', wb: v.wb, title: v.title || m.row.title || '' })); continue; }
       if (mv[f] && Number(mv[f].size) === st.size) continue; // 옮긴 뒤 더 쓰지 않은 세션
+      if (mv[f] && !(await talkAfter(f, Number(mv[f].size), st.size, m))) continue; // 개선안 20261214013314_SELF: 옮긴 뒤 부가 기록(last-prompt 등)만 늘면 계속 뺌
       if (m.row && m.row.human && m.row.ctx >= limit && !skip(f, m.row, st.mtimeMs, false)) out.push(Object.assign({ id: m.row.sessionId || n.replace(/\.jsonl$/, ''), file: f, limit }, m.row));
     }
   }

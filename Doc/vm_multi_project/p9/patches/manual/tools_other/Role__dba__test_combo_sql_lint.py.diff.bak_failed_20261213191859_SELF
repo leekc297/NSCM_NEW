@@ -1,0 +1,12 @@
+diff --git a/tools/Role/dba/test_combo_sql_lint.py b/tools/Role/dba/test_combo_sql_lint.py
+--- a/tools/Role/dba/test_combo_sql_lint.py
++++ b/tools/Role/dba/test_combo_sql_lint.py
+@@ -45,7 +45,7 @@
+ 
+ 
+ def test_db():
+-    sys.path.insert(0, os.path.join(L.ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'DbConn'))
+     from dbconn import connect
+     with connect('tobe') as cx:
+         cx.call_timeout = 30000

@@ -27,8 +27,7 @@
   "skills": { "required": [], "recommended": [] },
   "requires": [],
   "requires_note": "자료 파일만 있음. DB 접속, 외부 모듈 없음",
-  "selftest": "../_lib/domain_check.js",
-  "selftest_note": "팩 폴더에 selftest.js 없음(2026-12-13). 공용 도메인 검사기를 씀. selftest.js 작성 = 개선안 20261208235232_SELF",
+  "selftest": "selftest.js",
   "applies_when_kind": ["generative"],
   "files": {
     "modules": "modules.csv",

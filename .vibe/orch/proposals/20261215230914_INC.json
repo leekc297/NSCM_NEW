@@ -1,0 +1,134 @@
+{
+  "id": "20261215230914_INC",
+  "at": "2026-12-15T23:09:14+09:00",
+  "ms": 1797343754437,
+  "source": "incident",
+  "status": "applied",
+  "sig": "t_backup_push.js creduser 없음 시험 기대값을 helper manager 덧붙인 credarg 로 갱신",
+  "title": "t_backup_push.js ③ credUser 없음 시험 기대값을 helper=manager 덧붙인 credArg 로 갱신",
+  "evidence": "tools/VibeManager/workbench.js:266 credArg 반환식(2026-12-15 helper=manager 추가, 커밋 7b8fbb4b9), tools/VibeManager/test/t_backup_push.js:23 예전 문자열 비교. 재실행 23:08:43 FAIL 1건 출력",
+  "targets": [
+    "tools/VibeManager/test/t_backup_push.js"
+  ],
+  "before_after": "23행 t.credArg === '-c credential.https://github.com.username=leekc297 ' → t.credArg === '-c credential.https://github.com.username=leekc297 -c credential.https://github.com.helper=manager '. 머리 주석에 2026-12-15 helper=manager 덧붙임 반영 1줄 추가",
+  "verify": "node tools/VibeManager/test/t_backup_push.js tools/VibeManager. 지금 PASS 24 FAIL 1(23:08:43). 기대 PASS 25 FAIL 0, 종료코드 0",
+  "rollback": "tools/VibeManager/test/t_backup_push.js 23행을 예전 문자열로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "시험 1건이 소스 변경 뒤 기대값을 갱신하지 않음. 같은 서명 과거 사건 0건, 재발 조건 해당 없음",
+  "incident": "20261215_230750_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T00:41:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T00:46:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 112개 파일 통과, 시험 318/321개 파일 통과(PASS 9549, FAIL 4)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json)), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261216_self0041"
+    },
+    {
+      "at": "2026-12-16T00:46:46+09:00",
+      "by": "VMO",
+      "what": "대상 시험 t_backup_push.js 이 반영 전부터 실패: 다른 진행 중 안의 남은 편집 없음(대조한 안 1건), 원인 미확인"
+    },
+    {
+      "at": "2026-12-16T00:46:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T00:50:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 112개 파일 통과, 시험 319/321개 파일 통과(PASS 9550, FAIL 3), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T00:50:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 반영 전 node tools/VibeManager/test/t_backup_push.js tools/VibeManager = PASS 24 FAIL 1 종료코드 1 → 반영 뒤 PASS 25 FAIL 0 'ALL PASS' 종료코드 0. node --check t_backup_push.js 오류 없음 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T00-46-50_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5713352,
+      "files": [
+        "tools/VibeManager/test/t_backup_push.js"
+      ]
+    }
+  ],
+  "recurSig": {
+    "rules": [
+      "R12|S2|t_backup_push.js"
+    ],
+    "funcs": [
+      {
+        "file": "workbench.js",
+        "fn": "vmBackupTarget"
+      }
+    ],
+    "events": []
+  },
+  "kind": "detector",
+  "changeKind": "defect",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797349273300,
+  "autoFp": "055dd420f8",
+  "testsChecked": true,
+  "applyStartMs": 1797349610081,
+  "aiEndMs": 1797349659047,
+  "verifyJudge": {
+    "at": "2026-12-16T00:47:41+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 112개 파일 통과, 시험 319/321개 파일 통과(PASS 9550, FAIL 3), 정의 정합 통과",
+    "preFail": [
+      {
+        "file": "t_backup_push.js",
+        "checked": 1,
+        "causes": []
+      }
+    ]
+  },
+  "selfTag": "20261216_self0041",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797349845786,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_backup_push.js tools/VibeManager 실행. 반영 뒤 출력 끝 'ALL PASS', 종료코드 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 재측정: PASS 24 FAIL 1, 'FAIL ③ credUser 없음 = VM 계정으로 credential 지정' credArg 끝에 helper=manager 포함, 'SOME FAIL', 종료코드 1. 기록값(23:08:43)과 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 PASS 25 FAIL 0, 'PASS ③ credUser 없음 = VM 계정으로 credential 지정', 'ALL PASS', 종료코드 0. 기대값과 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_backup_push.js"
+    ],
+    "verify_result": "2026-12-16 반영 전 node tools/VibeManager/test/t_backup_push.js tools/VibeManager = PASS 24 FAIL 1 종료코드 1 → 반영 뒤 PASS 25 FAIL 0 'ALL PASS' 종료코드 0. node --check t_backup_push.js 오류 없음",
+    "obsolete": null,
+    "note": "24행(머리 주석 1줄을 넣어 23행에서 밀림) 기대 문자열을 workbench.js:266 credArg 반환식과 같게 바꿈. 머리 주석에 2026-12-15 helper=manager 덧붙임 반영 1줄 추가. 반영 전부터 실패하던 t_orch_bjrun.js, t_packs.js 는 이 안의 범위 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261215230914_INC"
+}

@@ -37,7 +37,7 @@
         { "name": "parent_menu", "required": false, "desc": "상위 메뉴 ID" },
         { "name": "sort_order", "required": false, "desc": "메뉴 순서" },
         { "name": "auth_groups", "required": true, "desc": "권한 그룹 목록(세미콜론 구분)" },
-        { "name": "pattern", "required": false, "desc": "화면 패턴(조회, 조회저장, 마스터디테일, 팝업)" }
+        { "name": "pattern", "required": false, "desc": "화면 패턴(조회 그리드; 마스터-디테일; 계획 편집; 간트; 대시보드; 단말 입력; 출력). 여러 개는 세미콜론 구분" }
       ]
     },
     "controls.csv": {

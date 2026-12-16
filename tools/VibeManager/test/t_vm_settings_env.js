@@ -72,6 +72,14 @@ chk('키 없음 = 작업 기본값 + 기본값 표시(snapAutoApprove → OFF)',
 chk('orch 값 읽기(rerunAfterFix none → NONE, agentEnabled false → OFF)', by(/보완 뒤 재수행/).value === 'NONE' && by(/에이전트 자동 진단/).value === 'OFF');
 chk('TO-BE 실측 화면 e2eView record → 녹화', by(/TO-BE 실측/).value === 'record' && by(/TO-BE 실측/).valueLabel === '녹화');
 chk('분류 = 작업 모드 / CheckList, AI 검토 / VMO / 실측 화면', by(/작업 모드/).cat === '작업 모드' && by(/공용 결함/).cat === 'CheckList, AI 검토' && by(/개선안 이어 진행 대상/).cat === 'VMO' && by(/TO-BE 실측/).cat === '실측 화면' && rows.every(r => E.CATS.includes(r.cat) && r.cat !== '그 밖'));
+// 개선안 20261214140323_SELF: 설정 항목 kinds = 그 프로젝트 종류에서만 보임(workbench.quickByKind 와 같은 기준)
+{ const qk = JSON.parse(JSON.stringify(q)); qk.groups.find(g => g.area === 'settings').items.push({ label: '표본 신규 전용', kind: 'work-mode', kinds: ['greenfield'] });
+  fs.mkdirSync(path.join(tmp, '.vibe'), { recursive: true }); const qf = path.join(tmp, '.vibe', 'quick.json'); fs.writeFileSync(qf, JSON.stringify(qk)); const pjf = path.join(tmp, 'vibe', 'project.json'); const pj0 = fs.readFileSync(pjf, 'utf8');
+  const nConv = E.rows(api).filter(r => r.label === '표본 신규 전용').length;
+  fs.writeFileSync(pjf, JSON.stringify({ id: 'T', asis: false, kind: 'greenfield' })); const nGreen = E.rows(api).filter(r => r.label === '표본 신규 전용').length;
+  fs.writeFileSync(pjf, pj0); fs.rmSync(qf);
+  chk('설정 항목 kinds 거르기: conversion 프로젝트 0건, greenfield 프로젝트 1건', nConv === 0 && nGreen === 1, JSON.stringify({ nConv, nGreen }));
+  chk('프롬프트 패널 html = 같은 거르기를 부름', /SE\.quickByKind\(q0\.groups, SE\.projectKind\(p\.root\)\)/.test(fs.readFileSync(path.join(dir, 'prompt-panel.js'), 'utf8'))); }
 chk('단추 글 = 우리말(켜기, 끄기), STATUS 없음', by(/공용 결함/).options.map(o => o.label).join() === '켜기(기본),끄기' && rows.every(r => !r.options.some(o => o.value === 'STATUS')), by(/공용 결함/).options.map(o => o.label).join());
 
 // 4. runOption: 가짜 execFile 로 인자 확인
@@ -136,6 +144,10 @@ chk('하위 프로세스 = proc-registry 경유(child_process 직접 require 없
       chk('없는 파일 = 오류', !!pnm.fileTab(path.join(tmp, '없는파일.json')).err);
       await pnm.onMsg({ type: 'envEdit', file: f, line: 0 });
       chk('편집기로 열기 단추 = 편집기에 바로(openWorkbench 안 부름)', shown.length === 1 && shown[0][0] === f && shown[0][1] === false && !cmds.includes('vibeManager.openWorkbench'), JSON.stringify({ shown, cmds }));
+      // R585: 파일 탭 상단 '탐색기' 단추 = revealFileInOS, 없는 파일 = 경고만
+      const c0 = cmds.length; await pnm.onMsg({ type: 'envReveal', file: f });
+      await pnm.onMsg({ type: 'envReveal', file: path.join(tmp, '없는파일.json') });
+      chk('R585 탐색기 단추 = 파일 위치를 탐색기로 엶, 없는 파일은 열지 않음', cmds.slice(c0).join() === 'revealFileInOS' && /data-fx="1"[^>]*>탐색기</.test(pn) && /type:'envReveal',file:m\.path/.test(pn), JSON.stringify(cmds.slice(c0)));
       chk('설정 화면은 api.openPath(VMU 탭) 를 쓰지 않음', !/api\.openPath\(/.test(pn));
       chk('웹뷰 = 탭 줄에 파일 탭 추가, 닫기', /function openFileTab\(m\)/.test(pn) && /m\.type==='ftab'\)\{openFileTab\(m\)/.test(pn) && /function closeFileTab/.test(pn));
       const ext = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'); const op = ext.slice(ext.indexOf('async function openPath('), ext.indexOf('async function openBrowser('));

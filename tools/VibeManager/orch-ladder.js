@@ -23,7 +23,7 @@ const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: t
 /** events.jsonl 끝 maxBytes 를 읽어 JSON 줄 목록(개선안 20261124000457_VISION: L4-2 효력 뒤 CheckList 실측) */
 function readEventsTail(maxBytes) { const f = path.join(orchDir(), 'events.jsonl'); const out = []; try { const st = fs.statSync(f); const n = Math.min(st.size, maxBytes); const fd = fs.openSync(f, 'r'); const buf = Buffer.alloc(n); try { fs.readSync(fd, buf, 0, n, st.size - n); } finally { fs.closeSync(fd); } const lines = buf.toString('utf8').split(/\r?\n/); if (n < st.size) lines.shift(); for (const ln of lines) { if (!ln.trim()) continue; try { out.push(JSON.parse(ln)); } catch { /* 깨진 줄 */ } } } catch { /* 기록 없음 */ } return out; }
 const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ladder', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = require('./vibe-ctx').readHarnessOf(P()); return Object.assign({}, DEF, (h && h.orch) || {}); }
 function init(o) { if (o.paths) getPaths = o.paths; for (const k of ['improve', 'agent', 'ledger', 'history', 'selfcheck', 'worklist']) if (o[k]) D[k] = o[k]; }
 const ready = () => !!getPaths;
 const normPurpose = s => String(s || '').replace(/\s+/g, '').replace(/[(),.·:'"`]/g, '').slice(0, 24);
@@ -55,6 +55,22 @@ function rediagBaseOf(last, imp, acts) {
 }
 /** 개선안 20261205140427_SELF: 반영 안 selfKey 와 S13 항목 key 가 같은 항목인지. 같거나 한쪽이 다른 쪽의 앞부분('|' 경계)이면 같음(S13|U23 ↔ S13|U23|wb|…) */
 function sameItemKey(selfKey, itemKey) { const a = String(selfKey || ''); const b = String(itemKey || ''); if (!a || !b) return false; return a === b || b.startsWith(`${a}|`) || a.startsWith(`${b}|`); }
+/** 개선안 20261213043228_SELF: 안의 글(title, sig, evidence)이 사용자 지적을 가리키는지. 지적 번호(U8, U80 은 다름), 항목 key, 지적 원문(user_checks.json quote 앞 40자) 중 하나가 있으면 맞음.
+ *  원문 대조 = 번호 없이 원문만 인용한 안(20261120131343_SELF_2) 때문에 둠 */
+function mentionsUid(o, uid, itemKey, quote) {
+  const n = s => String(s || '').replace(/\s+/g, ' ').trim(); const text = n([o && o.title, o && o.sig, o && o.evidence].join(' ')); const q = n(quote).slice(0, 40);
+  if (uid && new RegExp('(^|[^A-Za-z0-9])' + String(uid).replace(/[^\w]/g, '') + '(?![A-Za-z0-9])').test(text)) return true;
+  return (!!itemKey && text.includes(n(itemKey))) || (q.length >= 10 && text.includes(q));
+}
+/** 사용자 지적 번호 → 원문 */
+function userQuotes() { const uc = readJson(path.join(P().root, 'tools', 'VibeManager', 'user_checks.json'), {}) || {}; return Object.fromEntries((uc.items || []).filter(u => u && u.id).map(u => [u.id, u.quote || ''])); }
+/** 묶음 L3|usercheck|<uid> 의 진단(runs)이 낸 안 id */
+function runIdsOf(bundles, uid) { const b = (bundles || {})[`L3|usercheck|${uid}`]; return new Set(((b && b.runs) || []).flatMap(r => [r.proposal].concat(r.proposals || [])).filter(Boolean)); }
+/** 개선안 20261213043228_SELF: 사용자 지적 uid 를 고친 반영 완료 안. (a) 그 지적 묶음 진단이 낸 안, (b) selfKey 가 uid 이고 글이 그 지적을 가리키는 안 */
+function fixedPropsOf(props, uid, itemKey, runIds, quote) {
+  const keyHit = p => { const k = String(p.selfKey || ''); return k.includes(`|${uid}|`) || k.endsWith(`|${uid}`); };
+  return props.filter(p => p && p.status === 'applied' && (runIds.has(p.id) || (keyHit(p) && mentionsUid(p, uid, itemKey, quote))));
+}
 /** 묶음 종류별 L3 기준 수(scan 의 minOf 와 같은 표) */
 const minOfKind = (c, k) => ({ recur: c.l3RepeatMin, applyfail: c.l3ApplyFailMin, nodata: c.l3ApplyFailMin, false: c.l3FalseMin, edits: c.l3FileEditsMin }[k] || 1);
 /** 개선안 20261209043907_SELF: 앞 진단(runs 마지막 줄) 개선안 중 반영 전 안 id. 반영 완료, 반려(rejected, cancel), 대체(superseded) 안과 못 찾은 안은 뺌. pending, approved, apply-failed, park, batchWait 붙은 안은 셈 */
@@ -129,10 +145,17 @@ function scan() {
   const skipText = f => { const s = skips[f]; const a = []; if (s && s.na) a.push(`반영할 수 없는 안 ${s.na}건`); if (s && s.rej) a.push(`할 일 없음 반려 ${s.rej}건`); if (s && s.gone) a.push(`원인이 없어진 공통 시험 실패 ${s.gone}건`); return a.length ? ` · ${a.join(', ')} 제외` : ''; };
   // 개선안 20261214225751_SELF: 여러 안을 함께 막은 시험 실패가 자가진단 S2 에서 다시 통과하면 세지 않음(orch-usercheck.js gateCauseGone, U21 과 같은 판정). 같은 실패로 막힌 안 수는 반영 완료된 안까지 7일 안 전부를 봄
   let gone = new Set(); if (ucK && typeof ucK.gateCauseGone === 'function') { const rows = []; for (const p of props) for (const h of p.history || []) { const t = Date.parse(h.at); if (Number.isFinite(t) && now - t <= 7 * DAY && /^반영 실패\./.test(String(h.what || '')) && kindOf(h) === 'fail') rows.push({ id: p.id, ms: t, text: h.what, h }); } gone = new Set([...ucK.gateCauseGone(rows, res.checks.S2)].map(r => r.h)); }
-  const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; const cut = repairCut(p); const rej = noopRejected(p); for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || t < cut || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = fileOf((p.targets || [])[0] || 'unknown');
+  // 개선안 20261215005356_SELF: 게이트 시험 실패는 첫 대상 파일 대신 실패한 시험 파일로 묶음(gate:<t_이름.js>). 첫 대상 이름은 끝의 ' (신규)' 와 '/' 를 뺌. 제외 건수(skips)는 종전대로 첫 대상 파일에 셈
+  //   근거의 안이 모두 대체됐고 마지막 고친 안이 모두 반영 전(pending, approved, applying)이면 대기 후보로 냄
+  const firstTarget = p => fileOf(String((p.targets || [])[0] || 'unknown').replace(/\s*\(신규\)\s*$/, '').replace(/[\\/]+$/, '')) || 'unknown';
+  const gateTestOf = w => { const m = /게이트에서 새로 어긋난 항목 \d+건: S2 (t_[\w.-]+\.js) 실패:/.exec(String(w || '')); return m ? `gate:${m[1]}` : ''; };
+  const fixWaitOf = ids => { const last = ids.map(id => { const p = byId(id); const q = p && p.status === 'superseded' ? lastOf(p) : null; return q && q !== p && /^(pending|approved|applying)$/.test(String(q.status || '')) ? q.id : ''; }); return last.length && last.every(Boolean) ? [...new Set(last)] : null; };
+  const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; const cut = repairCut(p); const rej = noopRejected(p); for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || t < cut || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = firstTarget(p);
     if (rej) { skipOf(f).rej++; continue; } const k = kindOf(h); if (k !== 'fail') { if (k === 'notApplicable') skipOf(f).na++; continue; } if (gone.has(h)) { skipOf(f).gone++; continue; }
-    (fails[f] || (fails[f] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
-  for (const [f, ev] of Object.entries(fails)) if (ev.length >= c.l3ApplyFailMin) out.push({ key: `L3|applyfail|${f}`, level: 'L3', kind: 'applyfail', title: `${f} 대상 개선안 반영 실패 ${ev.length}건(7일)`, evidence: ev, why: `반영 실패 ${ev.length}건 ≥ ${c.l3ApplyFailMin}${skipText(f)}` });
+    const g = gateTestOf(h.what) || f; (fails[g] || (fails[g] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
+  for (const [f, ev] of Object.entries(fails)) if (ev.length >= c.l3ApplyFailMin) { const ids = [...new Set(ev.map(e => e.proposal))]; const wait = fixWaitOf(ids);
+    const title = f.startsWith('gate:') ? `${f.slice(5)} 게이트 실패로 반영 실패 ${ev.length}건(7일), 개선안 ${ids.length}건` : `${f} 대상 개선안 반영 실패 ${ev.length}건(7일)`;
+    out.push(Object.assign({ key: `L3|applyfail|${f}`, level: 'L3', kind: 'applyfail', title, evidence: ev, why: `반영 실패 ${ev.length}건 ≥ ${c.l3ApplyFailMin}${skipText(f)}` }, wait ? { wait: true, waitLabel: `고친 안 반영 대기(${wait.join(', ')})` } : {})); }
   // L3-5 사용자 지적 재발: S13 에 지금 걸린 지적 중, 같은 지적 감지기를 대상으로 반영 완료된 개선안이 있음
   //   개선안 20261120184003_SELF: 개선안마다 효력 시각(effMs)을 정하고, 항목이 생긴 시각(ms)이 effMs 뒤인 것만 재발로 셈
   //   effMs = needsReload 이면 appliedMs 뒤 첫 창 로드(activations.jsonl ms) · 로드 기록 없음 = 효력 전(제외) · 아니면 appliedMs
@@ -151,7 +174,9 @@ function scan() {
   const NODATA_KEY = /\|(norep|nomenu|err)(\||$)/; const nodata = {};
   //   개선안 20261123122722_SELF: L3-5 는 kind fix 개선안만 셈(proposalKind)
   const isDet = p => proposalKind(p) === 'detector';
-  for (const it of s13) { const uid = it.uid || String(it.key || '').split('|')[1]; if (!uid) continue; const applied = props.filter(p => p.status === 'applied' && String(p.selfKey || '').includes(`|${uid}|`) || (p.status === 'applied' && String(p.selfKey || '').endsWith(`|${uid}`)));
+  //   개선안 20261213043228_SELF: 고친 안 = 그 지적 묶음 진단이 낸 안, 또는 selfKey 가 맞고 글이 그 지적을 가리키는 안(fixedPropsOf)
+  const ladB = readLadder().bundles; const quotes = userQuotes();
+  for (const it of s13) { const uid = it.uid || String(it.key || '').split('|')[1]; if (!uid) continue; const runIds = runIdsOf(ladB, uid); const applied = fixedPropsOf(props, uid, it.key, runIds, quotes[uid]);
     const ims = itemMs(it);
     if (it.level !== 'fail') { if (it.level === 'warn' && NODATA_KEY.test(String(it.key || ''))) { const n = nodata[uid] || (nodata[uid] = { ev: [], after: 0, eff: [] }); n.ev.push({ src: 'S13', what: it.what, detail: it.detail, key: it.key, ms: ims }); const fx = applied.filter(p => { const e = effMsOf(p); return e != null && ims > e; }); if (fx.length) { n.after++; for (const p of fx) if (!n.eff.includes(p)) n.eff.push(p); } } continue; }
     //   개선안 20261123112024_SELF: 감지기 추가·수정 개선안(sig sn|newdet · targets 가 감지기 파일뿐)은 동작을 고치지 않았으므로 fixed 에서 뺌
@@ -159,7 +184,8 @@ function scan() {
     const effective = applied.filter(p => { const e = effMsOf(p); return e != null && ims > e; });
     //   개선안 20261205140427_SELF: 재발(fixed)은 반영 안 selfKey 가 걸린 항목 key 와 같거나 앞부분이 같을 때만 셈(S13|U3|idleInc 항목에 S13|U3|propQueue 안은 세지 않음). 맞는 안이 없으면 L2 '같은 항목 반영 안 없음'
     //   U21 은 항목 key 가 원인 부류라 key 대조 대신 아래 L3 → L4 의 고친 부류 거름(20261210025907_SELF, orch.u21ByCause)을 씀. u21ByCause false 면 key 대조
-    const sameItem = p => (uid === 'U21' && c.u21ByCause !== false) || sameItemKey(p.selfKey, it.key);
+    //   개선안 20261213043228_SELF: 묶음 진단이 낸 안 중 selfKey 가 빈 옛 안은 항목을 알 수 없어 같은 항목으로 셈
+    const sameItem = p => (uid === 'U21' && c.u21ByCause !== false) || (!p.selfKey && runIds.has(p.id)) || sameItemKey(p.selfKey, it.key);
     const fixedAll = effective.filter(p => !isDet(p)); const fixed = fixedAll.filter(sameItem); const dets = effective.filter(isDet);
     const ev0 = { src: 'S13', what: it.what, detail: it.detail, ms: ims, key: it.key };
     if (!fixed.length && fixedAll.length) { out.push({ key: `L2|usercheck|${uid}`, level: 'L2', kind: 'usercheck', title: `사용자 지적 ${uid} 다른 항목이 고친 뒤 걸림`, evidence: [ev0].concat(fixedAll.slice(0, 3).map(p => ({ src: 'applied', what: `${p.id} ${String(p.title).slice(0, 60)} selfKey ${p.selfKey || ''} 효력 ${hmL(effMsOf(p))}`, proposal: p.id }))), why: `같은 항목 반영 안 없음(항목 ${it.key}, 반영 안 ${fixedAll.length}건 selfKey ${fixedAll.slice(0, 3).map(p => p.selfKey).join(', ')}) · 재발로 세지 않음` }); continue; }
@@ -223,6 +249,8 @@ function scan() {
     const pl = pled[d] || null; const plEv = pl ? [{ src: 'ledger', what: `목적 원장 ${d}: ${String(pl.concept || pl.title).slice(0, 60)} 효력 ${pl.effMs ? hmL(pl.effMs) : '전'} · 남은 구현 ${pl.remainingN}건${pl.remainingN ? `(${pl.remaining.slice(0, 5).join(', ')})` : ''}` }] : [];
     if (pl && pl.remainingN > 0) { out.push({ key: `L4|useraxis|${d}`, level: 'L4', kind: 'useraxis', wait: true, waitLabel: `구현 대기: 남은 구현 ${pl.remainingN}건(${pl.remaining.slice(0, 5).join(', ')})`, title: `같은 축 사용자 지적 ${ev.length}건(${d}) · 구현 대기`, evidence: ev.concat(plEv), why: `목적 원장 ${d} 남은 구현 항목 ${pl.remainingN}건 · 남은 구현 중 측정은 개념 판정 근거로 쓰지 않음, L4 진단 안 함` }); continue; }
     if (pl && pl.effMs == null) { out.push({ key: `L4|useraxis|${d}`, level: 'L4', kind: 'useraxis', wait: true, waitLabel: '효력 대기: 목적 원장 출처 반영 뒤 창 다시 로드 필요', title: `같은 축 사용자 지적 ${ev.length}건(${d}) · 효력 대기`, evidence: ev.concat(plEv), why: `목적 원장 ${d} 효력 전 · L4 진단 보류` }); continue; }
+    // 개선안 20261212072622_VISION: 축의 지적이 전부 active 감지기를 갖고 감지기가 지금 거짓이면 묶음을 닫음(지적 건수만으로 L4 를 다시 올리지 않음). 판정 원천 = 감지기(PULSE 는 실제 창 기록 pulse_diag.json)
+    if (axisDetQuiet(uc, d, now)) continue;
     const linked = axisProps(d); const effs = linked.map(p => ({ p, e: effMsOf(p) }));
     if (pl) effs.push({ p: { id: `목적 원장 ${d}`, title: pl.concept || pl.title }, e: pl.effMs, ledger: true });
     if (!linked.length && !pl) { out.push({ key: `L4|useraxis|${d}`, level: 'L4', kind: 'useraxis', title: `같은 축 사용자 지적 ${ev.length}건(${d}, 7일)`, evidence: ev, why: `같은 목적 키 지적 ${ev.length}건 ≥ ${c.l4UserAxisMin} · 같은 목적 반영 개선안 없음` }); continue; }
@@ -378,6 +406,7 @@ function conceptPrompt(b) {
   return ['.claude/agents/vm-orchestra.md 의 지킬 것과 "진단 사다리" 절을 따른다. 이번 일은 L4 개념 재정립이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-concept-review 를 불러 그 순서(목적 다시 읽기 → 지금 개념 → 어긋난 근거 → 대안 개념 2개 이상 → 권장안 → 전환 → 반증)를 따른다. 단계 판정 근거는 vmo-diagnosis-ladder 를 따른다.',
     '결과는 두 가지다. ① 개념 재정립 문서(마크다운, vmo-concept-review 의 결과 문서 형식)를 JSON 의 "doc" 에 문자열로. ② 개선안 1건(impact core, level L4, 제목 "개념 재정립: …").',
+    "문서 전환 절의 단계는 한 줄에 한 단계씩 '- 단계 N: 내용. 확인 = 확인 방법' 형식으로 적는다(VMO 원장이 이 줄을 읽어 단계마다 하위 안을 만든다). 관찰 단계는 '- 단계 N(관찰): …' 로 적는다.",
     require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(', "dupOf": ""', '').replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
 }
 
@@ -394,6 +423,7 @@ async function diagnose(b) {
   for (const o of list) {
     if (!o || !o.title) continue; const o2 = Object.assign({}, o, { level: l4 ? 'L4' : 'L3', levelWhy: o.levelWhy || b.why, evidence: `${o.evidence || ''} · 진단 사다리 묶음 ${b.key}${docRel ? ` · 문서 ${docRel}` : ''}`.slice(0, 2000) });
     if (l4) o2.impact = 'core'; // 개념 재정립 = 항상 사용자 승인
+    else if (b.kind === 'usercheck') { const e13 = (b.evidence || []).find(e => e && e.src === 'S13' && e.key); if (e13) { o2.selfKey = e13.key; o2.check = 'S13'; } } // 개선안 20261213043228_SELF: 걸린 점검 항목과 이음
     // 개선안 20261210130032_SELF: L3 결과의 dupOf 가 끝나지 않은 안이고 시험 밖 대상이 겹치면(orch-batch.js dupTarget) 새로 등록하지 않고 그 안 history 에 근거만 더함
     if (!l4 && o.dupOf) { let dp = null; try { dp = require('./orch-batch').dupTarget(o, imp); } catch (e) { errlog.note('orch-ladder', 'dupTarget', e); }
       if (dp) { (dp.history = dp.history || []).push({ at: nowLocal(), by: 'VMO', what: `진단 사다리 묶음 ${b.key} 같은 원인: ${String(o.title).replace(/\s+/g, ' ').slice(0, 200)}`, evidence: String(o.evidence || '').slice(0, 2000) }); imp.save(dp); if (!ids.includes(dp.id)) ids.push(dp.id); if (!dups.includes(dp.id)) dups.push(dp.id); continue; } }
@@ -493,17 +523,33 @@ function readPlans() { const v = readJson(plansFile(), null); return v && v.plan
 const planOn = () => cfg().l4PlanEnabled !== false;
 const pcfg = () => Object.assign({}, PLAN_DEF, cfg());
 const normT = t => String(t || '').replace(/\\/g, '/').replace(/\s*\(신규\)\s*$/, '').trim().replace(/^\.\//, '');
+/** 개선안 20261212072622_VISION: 목적 키 d 의 지적 항목이 1건 이상이고 전부 status active + 감지기 함수가 있으며, 감지기가 지금 모두 거짓(결과 0건)이면 true */
+function axisDetQuiet(uc, d, now) {
+  const items = (uc && uc.items || []).filter(u => purposeKey(u) === d); if (!items.length) return false;
+  let DET = null; try { DET = require('./orch-usercheck').DETECTORS; } catch { return false; }
+  for (const u of items) { const fn = u.detector && DET && DET[u.detector]; if (u.status !== 'active' || typeof fn !== 'function') return false;
+    let r; try { r = fn.call(DET, Object.assign({}, u, { params: u.params || {} }), { now, state: {} }); } catch { return false; } if (!Array.isArray(r) || r.length) return false; }
+  return true;
+}
 const axisOfKey = k => { const m = /^L4\|(?:useraxis|purpose)\|(.+)$/.exec(String(k || '')); return m ? m[1] : ''; };
 const keyOfProposal = p => { const m = /진단 사다리 묶음 (\S+)/.exec(String((p && p.evidence) || '')); return m ? m[1] : ''; };
 const docOfProposal = p => { const m = /문서 (\.vibe\/orch\/vision\/\S+?\.md)/.exec(String((p && p.evidence) || '')); return m ? m[1] : ''; };
 /** 대상 파일 겹침: 여러 안이 함께 고치는 공용 파일(harness.json, orchestra.js, 시험, plans.json)을 빼고 공통 3개 이상이고 작은 쪽의 절반 이상 */
 const COMMON_T = t => /plans\.json$|(^|\/)harness\.json$|(^|\/)orchestra\.js$|(^|\/)test\//.test(t);
 function overlap(a, b) { const A = new Set((a || []).map(normT).filter(t => !COMMON_T(t))); const B = (b || []).map(normT).filter(t => !COMMON_T(t)); const n = B.filter(t => A.has(t)).length; return n >= 3 && n >= Math.ceil(Math.min(A.size, B.length) / 2); }
-/** 개념 문서 전환 절의 '- 단계 N: 내용. 확인 = …' 줄 → [{ n, text, change, check, observe }] */
+/** 개념 문서 전환 절의 '- 단계 N: 내용. 확인 = …' 줄 → [{ n, text, change, check, observe }]
+ *  개선안 20261214220626_SELF: '- 단계: 1) … 2) …' 한 줄 형식도 읽음(12-10, 12-11 U3 문서). 이 형식의 확인은 같은 절 '- 확인: …' 줄 전체를 단계마다 붙임 */
 function parseSteps(text) {
-  const out = [];
-  for (const ln of String(text || '').split(/\r?\n/)) { const m = /^\s*[-*]\s*단계\s*(\d+)\s*(?:\(([^)]*)\))?\s*[:：]\s*(.+)$/.exec(ln); if (!m) continue; const body = m[3].trim(); const i = body.search(/확인\s*=/);
+  const out = []; const lines = String(text || '').split(/\r?\n/);
+  for (const ln of lines) { const m = /^\s*[-*]\s*단계\s*(\d+)\s*(?:\(([^)]*)\))?\s*[:：]\s*(.+)$/.exec(ln); if (!m) continue; const body = m[3].trim(); const i = body.search(/확인\s*=/);
     out.push({ n: Number(m[1]), text: body.slice(0, 1200), change: (i >= 0 ? body.slice(0, i) : body).replace(/[.\s]+$/, '').slice(0, 800), check: i >= 0 ? body.slice(i).replace(/^확인\s*=\s*/, '').slice(0, 800) : '', observe: /^관찰/.test(body) || /관찰/.test(m[2] || '') }); }
+  if (!out.length) {
+    const one = lines.find(ln => /^\s*[-*]\s*단계\s*[:：]\s*\S/.test(ln)); const chkLn = lines.find(ln => /^\s*[-*]\s*확인\s*[:：=]\s*\S/.test(ln));
+    const shared = chkLn ? chkLn.replace(/^\s*[-*]\s*확인\s*[:：=]\s*/, '').trim().slice(0, 800) : '';
+    if (one) { const body = one.replace(/^\s*[-*]\s*단계\s*[:：]\s*/, ''); const parts = body.split(/(?:^|\s)(\d+)\)\s*/);
+      for (let k = 1; k + 1 < parts.length; k += 2) { const t = parts[k + 1].trim(); if (!t) continue; const i = t.search(/확인\s*=/);
+        out.push({ n: Number(parts[k]), text: t.slice(0, 1200), change: (i >= 0 ? t.slice(0, i) : t).replace(/[.\s]+$/, '').slice(0, 800), check: i >= 0 ? t.slice(i).replace(/^확인\s*=\s*/, '').slice(0, 800) : shared, observe: /^관찰/.test(t) }); } }
+  }
   return out.sort((a, b) => a.n - b.n);
 }
 const lastOfP = (imp, p) => propState.lastOf(p, id => imp.get(id), true);
@@ -536,7 +582,10 @@ function planFromProposal(id, opt) {
   // 개선안 20261126190700_SELF: 원장 쓰기 실패면 개선안 상태를 바꾸지 않고 { writeFailed } 반환(종전 = 쓰기 결과를 보지 않고 planned 로 바꿔 원장 없는 진행 안이 남음. 실례 20261126001528_VISION 11-26 17:21:44, vm_errors.jsonl:128 plans.json UNKNOWN)
   if (same) { absorbInto(same, pr, imp); if (!writeJson(plansFile(), all)) return { writeFailed: true, id }; return same; }
   const doc = docOfProposal(pr); let steps = []; try { if (doc) steps = parseSteps(fs.readFileSync(path.join(P().root, doc), 'utf8')); } catch (e) { errlog.note('orch-ladder', 'planDoc', e); }
-  if (!steps.length) return null;
+  if (!steps.length) { // 개선안 20261214220626_SELF: 단계를 못 읽은 L4 안은 이력에 남김(같은 글 1번만)
+    const NOSTEP = '단계 줄 없음, 한 번에 반영'; const cur = imp.get(id); const h = cur && (cur.history || (cur.history = []));
+    if (h && !h.some(x => x && x.what && String(x.what).startsWith(NOSTEP))) { h.push({ at: nowLocal(), by: o.by || 'VMO', what: `${NOSTEP}(개념 문서 ${doc || '없음'} 에서 '- 단계 N:' 줄을 읽지 못함)` }); imp.save(cur); }
+    return null; }
   const now = Date.now(); const lad = readLadder(); const related = [];
   for (const b of Object.values(lad.bundles)) if (b.key === key) for (const r of b.runs || []) for (const x of (r.proposals && r.proposals.length ? r.proposals : [r.proposal])) if (x && x !== id && !related.includes(x)) related.push(x);
   const pl = { id, proposal: id, title: String(pr.title || '').slice(0, 200), axis: axisOfKey(key), keys: key ? [key] : [], doc, targets: (pr.targets || []).map(normT), rollback: pr.rollback || '', status: 'open', at: nowLocal(now), ms: now, by: o.by || '', related, absorbed: [], history: [],
@@ -640,5 +689,5 @@ function planDue(planId, n) {
 }
 function planSummary() { if (!ready()) return []; return Object.values(readPlans().plans).sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 6).map(p => ({ id: p.id, title: p.title, status: p.status, steps: (p.steps || []).length, done: (p.steps || []).filter(s => /^(applied|done)$/.test(s.status)).length, cur: ((p.steps || []).find(s => !/^(applied|done)$/.test(s.status)) || {}).n || null, curStatus: ((p.steps || []).find(s => !/^(applied|done)$/.test(s.status)) || {}).status || '', absorbed: p.absorbed || [] })); }
 
-module.exports = { purposeLedger, improveRef: () => D.improve || null, init, ready, scan, update, tick, pendingRunIdsOf, diagnose, summary, readLadder, structPrompt, conceptPrompt, DEF, normPurpose, purposeKey, proposalKind,
+module.exports = { axisDetQuiet, purposeLedger, improveRef: () => D.improve || null, init, ready, scan, update, tick, pendingRunIdsOf, diagnose, summary, readLadder, structPrompt, conceptPrompt, DEF, normPurpose, purposeKey, proposalKind, mentionsUid, userQuotes, runIdsOf, fixedPropsOf,
   PLAN_DEF, readPlans, planFromProposal, planProgress, planSteps, planAction, planDue, planSummary, parseSteps, openPlanFor, overlap };

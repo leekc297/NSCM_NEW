@@ -1,0 +1,94 @@
+SCP0016 analysis | 경 때 siMain != null, 근거: 901, 1202
+SCP0018 analysis | " 파랑, "SUN" 빨강 글자색, 근거: 427
+SCP0055 analysis | 1개, 헤더 2행 'Result', 근거: 200, 203
+SCP0055 analysis | 럼 1개, 헤더 2행 'Plan', 근거: 209, 212
+SCP0055 analysis |  필드명 형식 yyMM, 폭 70, 근거: 200, 209, 218, 225
+SCP0105 analysis | 을 CODE, NAME 으로 바꿈, 근거: 896, 901
+SSP0026 analysis | , Visible=false입니다, 근거: 2960
+SSP0026 analysis | _가 들어 있으면 컬럼을 숨깁니다, 근거: 531
+SSP0026 analysis | 랑, SUN이면 빨강 글자색입니다, 근거: 542
+count 9
+LEN SCM0014 design 58 14
+LEN SCP0001 design 145 50
+LEN SCP0002 design 88 36
+LEN SCP0005 design 108 50
+LEN SCP0006 design 161 128
+LEN SCP0007 design 137 40
+LEN SCP0009 design 185 120
+LEN SCP0010 design 180 64
+LEN SCP0011 design 151 44
+LEN SCP0013 design 167 92
+LEN SCP0016 design 97 32
+LEN SCP0017 design 88 36
+LEN SCP0018 design 97 28
+LEN SCP0019 design 106 56
+LEN SCP0020 design 147 76
+LEN SCP0022 design 154 56
+LEN SCP0023 design 82 32
+LEN SCP0024 design 132 60
+LEN SCP0025 design 114 44
+LEN SCP0027 design 135 82
+LEN SCP0028 design 84 56
+LEN SCP0030 design 139 22
+LEN SCP0031 design 90 28
+LEN SCP0033 design 88 34
+LEN SCP0037 design 98 34
+LEN SCP0039 design 63 12
+LEN SCP0041 design 88 64
+LEN SCP0048 design 158 82
+LEN SCP0049 design 215 100
+LEN SCP0053 design 82 40
+LEN SCP0055 design 96 32
+LEN SCP0080 design 103 28
+LEN SCP0084 design 99 30
+LEN SCP0085 design 94 26
+LEN SCP0087 design 67 18
+LEN SCP0095 design 109 32
+LEN SCP0096 design 93 44
+LEN SCP0097 design 71 24
+LEN SCP0098 design 137 44
+LEN SCP0100 design 123 16
+LEN SCP0101 design 76 18
+LEN SCP0104 design 105 26
+LEN SCP0105 design 95 30
+LEN SCP0106 design 113 34
+LEN SCP0107 design 81 26
+LEN SCP0108 design 78 30
+LEN SCP0110 design 96 26
+LEN SCP0111 design 96 56
+LEN SCP0114 design 88 34
+LEN SCP0120 design 79 54
+LEN SCP0121 design 88 40
+LEN SCP0122 design 77 26
+LEN SCP0123 design 120 86
+LEN SCP0124 design 42 18
+LEN SCP0125 design 118 58
+LEN SCP0126 design 166 112
+LEN SCP0127 design 108 48
+LEN SCP0128 design 105 52
+LEN SCP0129 design 109 30
+LEN SCP0130 design 131 48
+LEN SCP0131 design 111 46
+LEN SCP0132 design 106 58
+LEN SCP0133 design 132 44
+LEN SSP0003 design 133 72
+LEN SSP0005 design 97 44
+LEN SSP0012 design 62 24
+LEN SSP0014 design 64 36
+LEN SSP0015 design 257 120
+LEN SSP0017 design 57 12
+LEN SSP0019 design 42 18
+LEN SSP0020 design 130 64
+LEN SSP0021 design 243 104
+LEN SSP0022 design 257 76
+LEN SSP0023 design 278 152
+LEN SSP0024 design 106 40
+LEN SSP0025 design 90 36
+LEN SSP0026 design 201 86
+LEN SSP0045 design 146 60
+LEN SSP0046 design 148 64
+LEN SSP0060 design 302 136
+LEN SSP0200 design 240 128
+LEN SSP0201 design 265 104
+LEN SSP0202 design 123 52
+changed 0 dropped [] 0

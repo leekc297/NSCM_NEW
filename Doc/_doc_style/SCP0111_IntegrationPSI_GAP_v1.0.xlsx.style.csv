@@ -1,0 +1,46 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,A31,틀,상수 이식이 아니라 로직 재현,'A가 아니라 B' 틀 → B 만 쓰기,"(design 03 §4-저장 cs:1233-1626 규칙 재현, 상수 이식이 아니라 로직 재현.)",문장
+4.AS-IS↔TO-BE 매핑,A37,용어,"+ 한글 fallback ""Oper",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"OPERATION_GROUP 무효 → MSG.OP_GROUP_INVALID(비카탈로그 key + 한글 fallback ""Operation 은 Pack / Cell / Electrode 중 하나로 입력하세요"", DERIV_MISMATCH 선례). 종전 OP_GROUP_LOOKUP_MISSING(MSG00013) 대체.",문장
+4.AS-IS↔TO-BE 매핑,A64,용어,admin payload 가 코드,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"일관, admin payload 가 코드 변환 U-14와 짝).",문장
+4.AS-IS↔TO-BE 매핑,A69,수식어,ODUCT(깔끔한 원천 없음),꾸밈말 삭제 — 대상만 적기,보류(소스 미확정): COMPANY/PLANT/TO_SITE(연동 필요) = Wave2. VALUE_TYPE/UOM/TO_PRODUCT(깔끔한 원천 없음).,문장
+4.AS-IS↔TO-BE 매핑,A81,용어,등록해야 call-proc 타입/파라,call-proc → 서버 호출(규칙 19),config 소유자가 등록해야 call-proc 타입/파라미터 매핑이 완성된다. IN/OUT 는 PKG_SCP0111 ALL_ARGUMENTS,문장
+4.AS-IS↔TO-BE 매핑,A82,용어,"되, FE payload 키는 다음",개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"실측(convert-sp)으로 확정하되, FE payload 키는 다음 camelCase 로 보낸다(COL_NM 과 일치 필수):",문장
+4.AS-IS↔TO-BE 매핑,A93,수식어,대한 값이 너무 큼(실제:,강조 부사 삭제,"[-12899]ORA-12899: ""SCM_MGR"".""SCP_ANL_PSI_INTEGRATION"".""OPERATION_GROUP"" 열에 대한 값이 너무 큼(실제: 4, 최대값: 1)",문장
+4.AS-IS↔TO-BE 매핑,A93,번역투,"OUP"" 열에 대한 값이 너무",'~에 대한/관한' → 목적어로 바로 쓰기(예: 조회 조건에 대한 검증 → 조회 조건 검증),"[-12899]ORA-12899: ""SCM_MGR"".""SCP_ANL_PSI_INTEGRATION"".""OPERATION_GROUP"" 열에 대한 값이 너무 큼(실제: 4, 최대값: 1)",문장
+4.AS-IS↔TO-BE 매핑,A102,수식어,실패 시 반드시 MSG.S,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"수정(FE, 완료): handleSave 저장 실행부를 try/catch 로 감싸 실패 시 반드시 MSG.SAVE_FAIL+상세 alert 표시.",문장
+4.AS-IS↔TO-BE 매핑,A103,수식어,ERE / 모두,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"수정(FE, 완료: SP 무변경): ADMIN SP 는 원래 코드(""P"") 계약이다(INSERT ·WHERE / 모두",문장
+4.AS-IS↔TO-BE 매핑,A104,접속,SE 없음). 즉 FE 가 a,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,"값을 그대로 씀, 내부 CASE 없음). 즉 FE 가 admin 저장에 표시명(""Pack"")을 보낸 게 문제였다. buildAdminPayload 가",문장
+4.AS-IS↔TO-BE 매핑,A120,기호,모 확정 필요 → 사용자/메,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),1. UPPR_MNU_ID: 05_register 는 'Supply_Plan' 추정. DB 실측 ora.py 로 SCM_ADM_MNU_M 부모 확정 필요 → 사용자/메뉴 소유자 결정(R3).,문장
+4.AS-IS↔TO-BE 매핑,A121,용어,). FE payload camel,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,2. SCM_ADM_PROC_M 파라미터 메타: GET/SAVE/SAVE_ADMIN 3종 미등록. convert-sp 책임(ALL_ARGUMENTS 실측). FE payload camelCase 키가 COL_NM 과 일치해야 함(R3-선행).,문장
+4.AS-IS↔TO-BE 매핑,A123,틀,PARAM 이 아니라 화면 클라,'A가 아니라 B' 틀 → B 만 쓰기,COMPANY_ID 는 PARAM 이 아니라 화면 클라 필터로 재현한다(그리드 lineDataMap 분기 A 로직은 이미 완성). 단 원천 데이터,문장
+4.AS-IS↔TO-BE 매핑,A134,용어,시 산술 fallback.,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"P-MED-1 To월 HORIZON: SCPPlanPeriod_SCP(@planName/@divisionId) HORIZON_END_DATE 우선, 부재 시 산술 fallback.",문장
+4.AS-IS↔TO-BE 매핑,A146,기호,목록이 비었다 → param,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),조회가 실패하고 월 목록이 비었다 → param1/param2 로 교정. 라벨은 CODE(YYYYMM)에서 YYYY-MM 으로,문장
+4.AS-IS↔TO-BE 매핑,A150,기호,자동선택한다 →,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"명시 지정(cs:237 ControlValues = ""81"")은 주석 처리돼 있어 UsrCombo 가 첫 행을 자동선택한다 →",문장
+4.AS-IS↔TO-BE 매핑,A153,수식어,re 7행 모두 DIVIS,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),Integration PSI 컬럼 24행·measure 7행 모두 DIVISION_ID IS NULL 이고 SP 필터가,문장
+4.AS-IS↔TO-BE 매핑,A156,기호,를 돌려줬다 → 화면 최초,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),rows.length === 0 이면 [] 를 돌려줬다 → 화면 최초 진입·Period 지정 직후에는 고정 컬럼만 보였다.,문장
+4.AS-IS↔TO-BE 매핑,A160,기호,로 재생성한다. → perio,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"InitSpread 로 재생성한다. → periodMonthRange(from,to) 추가 + buildPivotColumns 를",문장
+4.AS-IS↔TO-BE 매핑,A171,기호,전환해 쓴다 → 표준이 있,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),AS-IS 월 콤보를 이 표준으로 전환해 쓴다 → 표준이 있으므로 AS-IS 월 콤보 재구현 대신 표준을 채택.,문장
+4.AS-IS↔TO-BE 매핑,A174,수식어,y 의존이 모두 제거됐다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),PeriodRangePicker/monthOnly 의존이 모두 제거됐다(IntegrationPsiForm.tsx).,문장
+4.AS-IS↔TO-BE 매핑,A230,접속,보 세팅뿐). 즉 AS-IS,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,버튼(BtnNickName/BtnItemId/BtnCellItem)에만** 붙는다(그리드 셀클릭은 LINE_ID 콤보 세팅뿐). 즉 AS-IS 는,문장
+4.AS-IS↔TO-BE 매핑,A243,틀,것은 선택이 아니라 제약이다:,'A가 아니라 B' 틀 → B 만 쓰기,저장된 행을 지우지 않는 것은 선택이 아니라 제약이다: SAVE SP 에 행 삭제 경로가 없다.,문장
+4.AS-IS↔TO-BE 매핑,A247,번역투,행만 선택한 경우 무반응 대,'~의 경우' → '~은' · '~이면' · '~할 때',"저장된 행만 선택한 경우 무반응 대신 안내한다, MSG00608(KO ""신규 입력 (Insert) 한 행만 삭제할 수 있습니다."" /",문장
+4.AS-IS↔TO-BE 매핑,A266,기호,구멍이 생긴다 → 판정을 i,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"열리는 구멍이 생긴다 → 판정을 isCellEditable 로 추출해 beginningEdit, pastingCell 양쪽에 동일 적용.",문장
+4.AS-IS↔TO-BE 매핑,A268,기호,자가 실행한다 →,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),CORE-08 / META-13 / decisions R15 에 따라 Claude 는 작성만 하고 사용자가 실행한다 →,문장
+4.AS-IS↔TO-BE 매핑,A288,기호,"서 못 찾는다 → ""-"" 를",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"DataMap.getKeyValue('-') 가 컬렉션에서 못 찾는다 → ""-"" 를 골라도 값이 되돌아오지 않는다.",문장
+4.AS-IS↔TO-BE 매핑,A289,수식어,띄우므로 반드시 왕복해야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"신규행 기본값이 ""-"" 이고 저장검증이 LINE_ID==='-' 로 MSG01434 를 띄우므로 반드시 왕복해야 한다.",문장
+4.AS-IS↔TO-BE 매핑,A295,기호,콤보를 만든다 → senti,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"AS-IS 는 후보 0건이어도 ""-"" 한 건으로 콤보를 만든다 → sentinel 상주로 항상 dataMap 을 돌려준다.",문장
+4.AS-IS↔TO-BE 매핑,A297,접속,P 130). 즉 후보 데이터,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,opGroup 5종(A 372·B 213·E 313·F 330·P 130). 즉 후보 데이터 부족이 원인은 아니다.,문장
+4.AS-IS↔TO-BE 매핑,A300,접속,따라서 essPac,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,"따라서 essPackLineRows={[]} 유지가 맞다. division 82 + Pack 신규행은 ""-"" 만 뜬다(메타 등록 선행).",문장
+4.AS-IS↔TO-BE 매핑,A311,기호,넣지 않았다 → 'Y' 는,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),buildGeneralPayload 가 payload 에 넣지 않았다 → 'Y' 는 'I' 도 'M' 도 아니라 INSERT 분기 미통과.,문장
+4.AS-IS↔TO-BE 매핑,A311,용어,oad 가 payload 에 넣지,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,buildGeneralPayload 가 payload 에 넣지 않았다 → 'Y' 는 'I' 도 'M' 도 아니라 INSERT 분기 미통과.,문장
+4.AS-IS↔TO-BE 매핑,A314,수식어,"(특히 ""activ",삭제,"(특히 ""activeFlag 는 셀별 action 을 ^ 로 이어 보낸다 — Y 고정 금지"", 토큰 수 일치 검증).",문장
+4.AS-IS↔TO-BE 매핑,A318,기호,보지 않는다 → 계획행 0,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),LINE_ID·SEQ_FLAG 를 보지 않는다 → 계획행 0건 갱신인데 INV 는 움직였다.,문장
+4.AS-IS↔TO-BE 매핑,A321,번역투,", BOH 와의 차이가 1",조사 겹침('~에서의') → 풀어 쓰기(예: 화면에서의 조회 → 화면 조회),"정상값은 QTY = BOH_QTY 인데, BOH 와의 차이가 1배/2배로 정확히 누적돼 있었다",문장
+4.AS-IS↔TO-BE 매핑,A321,수식어,배/2배로 정확히 누적돼 있,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"정상값은 QTY = BOH_QTY 인데, BOH 와의 차이가 1배/2배로 정확히 누적돼 있었다",문장
+4.AS-IS↔TO-BE 매핑,A322,용어,= QTY+delta 를 >=2,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,"(AAEF −103/−206, ACEF +100/+200 = QTY+delta 를 >=202608·>=202609 로 두 번 적용한 지문).",문장
+4.AS-IS↔TO-BE 매핑,A341,접속,들 수 없다. 즉 이 수정은,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,SP 의 무조건 INV 재계산이 재고를 흔들 수 없다. 즉 이 수정은 파리티 교정이면서 재발 방지다.,문장
+4.AS-IS↔TO-BE 매핑,A347,기호,컬럼)를 썼다 → 행이 모자,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),TO-BE 는 gridPeriodMonths(화면 조회기간의 렌더 컬럼)를 썼다 → 행이 모자라게 생성.,문장
+4.AS-IS↔TO-BE 매핑,A354,용어,일반 저장 payload 에 p_b,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,그 리터럴을 YYYYMM 컬럼에 넣었다. AS-IS 신규 경로에는 BOH 토큰이 없다(일반 저장 payload 에 p_boh_qty,문장
+4.AS-IS↔TO-BE 매핑,A361,수식어,1 재발을 실제로 막았음이 확,삭제,SP 의 무조건 INV 재계산이 돌 여지가 없었다. U-12 가 U-11 재발을 실제로 막았음이 확인됐다.,문장
+4.AS-IS↔TO-BE 매핑,A365,용어,+11월 fallback).,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,HORIZON 부재 시 +11월 fallback).,문장

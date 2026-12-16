@@ -3,7 +3,7 @@
   "at": "2026-12-12T16:33:56+09:00",
   "ms": 1797060836390,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "토큰 낭비 점검 tn 상세의 편집 없음 n개 가 changed_files 를 보지 않음",
   "title": "토큰 낭비 점검 T1 상세의 '편집 없음 n개'가 changed_files 를 보지 않음",
   "evidence": "tools/VibeManager/orch-tokwatch.js scan 의 T1 부분 noEd = a.filter(s => !s.edits). T3 는 이번 안에서 !s.edits && !s.changed 로 바뀌어 두 항목의 편집 기준이 다름. T1 의 실패 판정은 세션 수만 써서 영향 없음",
@@ -19,12 +19,106 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:26:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:26:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9892, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:24:57), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1126"
+    },
+    {
+      "at": "2026-12-16T11:27:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:28:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(1.3초), 문장 규칙 위반 0 · 3.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T11:28:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 11:2x 반영 전: t_tokwatch.js 새 표본 FAIL '편집 없음 5개'(SOME FAIL) → 반영 뒤: PASS '편집 없음 0개', ALL PASS. node --check orch-tokwatch.js, t_tokwatch.js = SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-tokwatch.js --quiet = '문장 21 | 위반 0'(반영 전 0 → 반영 뒤 0), 2026-12-16 11:28:09. run_all. · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/orch-slow.js.tmp.93376.cab95388f679",
+      "log": ".vibe\\logs\\2026-12-16T11-27-01_20261212163356SELF_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.6252483999999999,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/packs/specpack_v1.json",
+        "tools/VibeManager/orch-slow.js.tmp.93376.cab95388f679"
+      ]
+    },
+    {
+      "at": "2026-12-16T11:32:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T11:31:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209101257_INC",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797387947567,
+  "autoFp": "b331294e8a",
+  "applyStartMs": 1797388021081,
+  "aiEndMs": 1797388106476,
+  "verifyJudge": {
+    "at": "2026-12-16T11:28:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(1.3초), 문장 규칙 위반 0 · 3.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1126",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-tokwatch.js"
+  ],
+  "appliedMs": 1797388119781,
+  "synced": [
+    "orch-tokwatch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tokwatch.js: 'T1: changed_files 만 있는 같은 안 세션 5개 = 편집 없음 0개' 표본 추가. 반영 전 FAIL(상세 '편집 없음 5개'), 반영 뒤 PASS(상세 '24시간 안 세션 5개(편집 없음 0개)'), 전체 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-tokwatch.js",
+      "tools/VibeManager/test/t_tokwatch.js"
+    ],
+    "verify_result": "2026-12-16 11:2x 반영 전: t_tokwatch.js 새 표본 FAIL '편집 없음 5개'(SOME FAIL) → 반영 뒤: PASS '편집 없음 0개', ALL PASS. node --check orch-tokwatch.js, t_tokwatch.js = SYNTAX_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-tokwatch.js --quiet = '문장 21 | 위반 0'(반영 전 0 → 반영 뒤 0), 2026-12-16 11:28:09. run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "앞선 반영 20261213114920_INC, 20261214183903_INC, 20261212120851_INC, 20261213023714_INC 는 T1 시각, 상태 파일 쓰기, propOf 를 고친 안이고 orch-tokwatch.js:143 noEd 는 반영 전 !s.edits 그대로였음. 이번 안 부분(noEd 기준)만 고침",
+    "followups": []
+  },
+  "snap": "prop_20261212163356_SELF",
+  "earlyClosed": "2026-12-16T11:28:39+09:00",
+  "effectiveMs": 1797388274268,
+  "effectiveAt": "2026-12-16T11:31:14+09:00"
 }

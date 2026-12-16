@@ -1,0 +1,16 @@
+diff --git a/tools/Role/consultant/doc_drift.js b/tools/Role/consultant/doc_drift.js
+--- a/tools/Role/consultant/doc_drift.js
++++ b/tools/Role/consultant/doc_drift.js
+@@ -134,9 +134,9 @@
+ }
+ 
+ function run(o) {
+-  const root = path.resolve(o.root || path.join(__dirname, '..', '..', '..'));
+-  const rolesF = o.roles || path.join(root, 'tools', 'VibeManager', 'orch-roles.js');
+-  const brandF = o.brand || path.join(root, 'tools', 'VibeManager', 'BRAND.md');
++  const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const root = path.resolve(o.root || ctx.projectRoot()); const toolsDir = root === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
++  const rolesF = o.roles || path.join(toolsDir, 'VibeManager', 'orch-roles.js');
++  const brandF = o.brand || path.join(toolsDir, 'VibeManager', 'BRAND.md');
+   const docFiles = o.docs ? String(o.docs).split(',').map(s => path.resolve(root, s.trim())) : defaultDocs(root);
+   const roles = loadRoles(rolesF);
+   const oldNames = oldNamesOf(readText(brandF));

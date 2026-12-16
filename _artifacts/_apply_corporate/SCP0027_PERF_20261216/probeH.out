@@ -1,0 +1,20 @@
+'20261109' N0 0 (486, 996156615483) 15.86
+'20261109' N0 1 (486, 996156615483) 15.4
+|   0 | SELECT STATEMENT                                       |                                 |      1 |        |      1 |00:00:15.37 |    2196K|       |    
+|* 15 |          TABLE ACCESS FULL                             | SCM_MST_MODEL_BOM               |      1 |   2183K|   1847K|00:00:01.01 |     282K|       |    
+'20261109' N0_noIX03 0 (486, 996156615483) 15.46
+'20261109' N0_noIX03 1 (486, 996156615483) 15.13
+ION_GROUP_ID)) FROM (SELECT /*+ NO_INDEX(XA IX03_SCM_MST_MODEL_BOM) */  
+|   0 | SELECT STATEMENT                                       |                                 |      1 |        |      1 |00:00:15.10 |    2196K|       |    
+|* 15 |          TABLE ACCESS FULL                             | SCM_MST_MODEL_BOM               |      1 |   2183K|   1847K|00:00:01.00 |     282K|       |    
+'20261109' N4 0 DPY-4024: call timeout of 200000 ms exceeded 200.04
+PLANT_ID FROM SCM_MST_MODEL_BOM WHERE DIVISION_ID IN (SELECT 
+|   0 | SELECT STATEMENT                                       |                                 |      1 |        |      0 |00:00:00.01 |       0 |      0 |   
+|* 20 |            TABLE ACCESS FULL                           | SCM_MST_MODEL_BOM               |      1 |   2183K|    393K|00:00:00.22 |   36407 |      0 |   
+|*325 |       INDEX FAST FULL SCAN                             | IX01_SCM_MST_MODEL_BOM          |      0 |   5750K|      0 |00:00:00.01 |       0 |      0 |   
+'20261109' N4_noIX03 0 DPY-4024: call timeout of 200000 ms exceeded 200.32
+ION_GROUP_ID)) FROM (SELECT /*+ NO_INDEX(XA IX03_SCM_MST_MODEL_BOM) */  
+PLANT_ID FROM SCM_MST_MODEL_BOM WHERE DIVISION_ID IN (SELECT DI
+|   0 | SELECT STATEMENT                                       |                                 |      1 |        |      0 |00:00:00.01 |       0 |      0 |   
+|* 20 |            TABLE ACCESS FULL                           | SCM_MST_MODEL_BOM               |      1 |   2183K|    929K|00:00:00.60 |     106K|      0 |   
+|*325 |       INDEX FAST FULL SCAN                             | IX01_SCM_MST_MODEL_BOM          |      0 |   5750K|      0 |00:00:00.01 |       0 |      0 |   

@@ -1,7 +1,7 @@
 diff --git a/tools/VibeManager/test/t_wizard_panel.js b/tools/VibeManager/test/t_wizard_panel.js
 --- a/tools/VibeManager/test/t_wizard_panel.js
 +++ b/tools/VibeManager/test/t_wizard_panel.js
-@@ -156,7 +156,7 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
+@@ -165,7 +165,7 @@
      // 2026-12-09 개선안 20261208230530_SELF: 업무 분야 팩 유무, 모듈 선택지 = 도메인 팩 modules.csv, 등급 기본 포함 미리 채움
      {
        const wmm = require(path.join(dir, 'vm-wizard-model'));
@@ -10,12 +10,3 @@ diff --git a/tools/VibeManager/test/t_wizard_panel.js b/tools/VibeManager/test/t
        const dmw = wmm.domainModules('MES', { packsDir: realPacks });
        const mp = []; const c7 = wp.createController({ post: m => mp.push(m), run }); c7.state.cur = 2;
        for (const [k, v] of [['kind', 'generative'], ['domain', 'MES'], ['scale', 'S']]) await c7.handle({ type: 'wiz:set', field: k, value: v });
-@@ -313,7 +313,7 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
-     chk('workbench 환경설정 연결 = ／ 메뉴 스킬 표, VMO 환경설정 그룹 항목, openSkills', /id="skillT"/.test(wbSrc) && /type:'skillTable'/.test(wbSrc) && /case 'skillTable'/.test(wbSrc) && /g\.title === '환경설정' \? \[SKILL_ITEM\]/.test(wbSrc) && /m\.label === SKILL_ITEM\.label/.test(wbSrc) && /openSkills\(/.test(wbSrc));
- 
-     // 2026-12-04 개선안 20261204224305_SELF: 설치 폴더에서 열어도 팩, 기능표, 승인 기록, 하위 실행 위치 = extension 이 넘긴 프로젝트 루트 기준
--    chk('opts 없음 = 종전 경로(마법사 파일 기준 ../packs, ../catalog, 저장소 .vibe)', JSON.stringify(wp.projectOpts({})) === '{}' && wp.pathsOf({}).packsDir === path.join(dir, '..', 'packs') && wp.pathsOf({}).scaleFile === path.join(dir, '..', 'catalog', 'scale_profiles.json') && wp.pathsOf({}).approvalLog === path.join(path.resolve(dir, '..', '..'), '.vibe', 'skill_approvals.jsonl') && wp.pathsOf({}).cwd === path.resolve(dir, '..', '..'), JSON.stringify(wp.pathsOf({})));
-+    chk('opts 없음 = 종전 경로(마법사 파일 기준 ../../packs, ../catalog, 프로젝트 루트 .vibe)', JSON.stringify(wp.projectOpts({})) === '{}' && wp.pathsOf({}).packsDir === path.join(dir, '..', '..', 'packs') && wp.pathsOf({}).scaleFile === path.join(dir, '..', 'catalog', 'scale_profiles.json') && wp.pathsOf({}).approvalLog === path.join(require(path.join(dir, 'vibe-ctx.js')).projectRoot(), '.vibe', 'skill_approvals.jsonl') && wp.pathsOf({}).cwd === require(path.join(dir, 'vibe-ctx.js')).projectRoot(), JSON.stringify(wp.pathsOf({})));
-     const r9 = path.join(tmp, 'ROOT9'); const pk9 = path.join(r9, 'tools', 'packs'); const vb9 = path.join(r9, '.vibe');
-     fs.mkdirSync(path.join(pk9, 'tobe-fe', 'fe9'), { recursive: true }); fs.mkdirSync(path.join(r9, 'tools', 'catalog'), { recursive: true });
-     fs.writeFileSync(path.join(pk9, 'tobe-fe', 'fe9', 'pack.json'), JSON.stringify({ name: 'fe9' }));

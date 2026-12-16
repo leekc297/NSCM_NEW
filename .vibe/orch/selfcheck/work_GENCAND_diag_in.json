@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15 03:49:54",
+ "at": "2026-12-16 04:39:41",
  "area": {
   "area": "GENCAND",
   "name": "생성기 추가와 속도 개선",
@@ -12,17 +12,144 @@
   "since": "2026-11-30 11:08",
   "kinds": ""
  },
- "scanAt": "2026-12-15 03:49:51",
+ "scanAt": "2026-12-16 04:38:54",
  "totals": {
-  "G1": 13,
+  "G5": 1,
+  "G1": 45,
   "G3": 3
  },
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 70,
-  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 7,
-  "VMO 작업 횟수 3회 미만": 2
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 96,
+  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 16,
+  "VMO 작업 횟수 3회 미만": 4
  },
  "items": [
+  {
+   "key": "G5|G1|조회+속도+개선",
+   "what": "생성기 효과 없음: 조회 속도 개선 측정 적용 전 1347초, 적용 뒤 2203초(2회), 단계 실패 0건",
+   "kind": "G5",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "tools/Harness/rules/vmo_generators.csv",
+    "tools/Gen/pkg_perf_bench.py"
+   ],
+   "samples": [
+    "{\"key\": \"G1|조회+속도+개선\", \"name\": \"조회 속도 개선 측정\", \"baseline_sec\": 1347.0, \"after_n\": 2, \"after_sec\": 2203, \"fails\": 0}"
+   ]
+  },
+  {
+   "key": "G1|_INC+BATCH+JOB+우선권+시한+보완+개선안+반영해서",
+   "what": "요청 작업: 20261216000303_INC(BATCH JOB 우선권 시한 보완) 개선안을 반영해서 20261215230914_INC가 반영 차례를 받도록 해 주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 6582,
+   "sec_total": 6582,
+   "screens": [],
+   "tools": {
+    "Bash": 76,
+    "Read": 7
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T00-40-28_claude_wb2.log",
+    ".vibe/logs/2026-12-16T00-56-53_claude_wb1.log",
+    ".vibe/logs/2026-12-16T01-17-34_claude_wb1.log",
+    ".vibe/logs/2026-12-16T01-35-06_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 8회"
+   ],
+   "last": "2026-12-16 02:46"
+  },
+  {
+   "key": "G1|SCP+화면설계서+운영자메뉴얼+생성+자료+취합해야+파싱+필요하면",
+   "what": "요청 작업: SCP 화면설계서, 운영자메뉴얼 생성을 위한 자료도 모두 취합해야 합니다. 파싱부터 필요하면 다시 파싱부터 분석까지 진행해주세요",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 6486,
+   "sec_total": 6486,
+   "screens": [],
+   "tools": {
+    "Bash": 68,
+    "Read": 10,
+    "Grep": 3,
+    "PowerShell": 6,
+    "Write": 1,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T21-53-00_claude_wb5.log"
+   ],
+   "samples": [
+    "Write doc_inputs.py",
+    "즉석 python 40회"
+   ],
+   "last": "2026-12-15 23:41"
+  },
+  {
+   "key": "G1|SCP+BATCH+JOB+속도개선+PR_SCP_ANL_RTF_SIMULATION_FIXED+PR_SCP_ANL_PRODUCTION_PLAN_FIXED+개의+대해서",
+   "what": "요청 작업: SCP BATCH JOB 속도개선 PR_SCP_ANL_RTF_SIMULATION_FIXED, PR_SCP_ANL_PRODUCTION_PLAN_FIXED 2개의 S",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 3451,
+   "sec_total": 3451,
+   "screens": [],
+   "tools": {
+    "Bash": 95,
+    "Skill": 1,
+    "Read": 7,
+    "Write": 6,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Edit": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T14-12-40_claude_wb4.log"
+   ],
+   "samples": [
+    "Write 30_build_rtf_tobe.py",
+    "Write 30_build_pp_tobe.py",
+    "Write 60_gen_pkg.py",
+    "즉석 python 34회"
+   ],
+   "last": "2026-12-15 15:10"
+  },
+  {
+   "key": "G1|적용+조회해+속도+거의+유사하네요+그럼+처음+진행해볼게요",
+   "what": "요청 작업: 적용 후 조회해도 속도는 거의 유사하네요.. 자.. 그럼 처음부터 다시 진행해볼게요. 81 디비전 기준으로 조회해서 각각의 상세항목 중 어디에서 시간이 많이 소요",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 3364,
+   "sec_total": 3364,
+   "screens": [],
+   "tools": {
+    "Bash": 132,
+    "Write": 7,
+    "TaskStop": 3,
+    "Read": 23,
+    "PowerShell": 1,
+    "ToolSearch": 2,
+    "Edit": 2,
+    "Glob": 1,
+    "Grep": 9
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T15-50-08_claude_wb1.log",
+    ".vibe/logs/2026-12-15T16-18-18_claude_wb1.log",
+    ".vibe/logs/2026-12-15T16-41-24_claude_wb1.log",
+    ".vibe/logs/2026-12-15T16-55-09_claude_wb1.log"
+   ],
+   "samples": [
+    "Write 40_PKG_SCP0049_ITEMPK.sql",
+    "즉석 python 96회"
+   ],
+   "last": "2026-12-15 16:13"
+  },
   {
    "key": "G1|적용+클라우드+조회+소용+됩니다",
    "what": "요청 작업: 적용 후 클라우드에서 조회 시 8초 소용 됩니다.",
@@ -48,151 +175,50 @@
    "last": "2026-12-14 17:19"
   },
   {
-   "key": "G1|화면+조회+속도+개선+매뉴얼+먼저+읽고+순서",
-   "what": "요청 작업: SSP0060, SSP0046 화면 조회 속도를 개선합니다. 작업 매뉴얼 Doc/routine/UI_속도개선_작업매뉴얼.md 를 먼저 읽고 그 순서로 진행해 주세",
+   "key": "G1|조회+건이+나가고+건의+동일+항목+발생된+것이",
+   "what": "요청 작업: 1. 조회 시 2건이 나가고, 2건의 조회는 동일 항목이 2번 발생된 것이 아니라, 다른 2개의 조회를 각각 호출한 것 입니다. 3. 적용해주세요.",
    "kind": "G1",
    "count": 1,
    "runs": 1,
-   "sec_avg": 1989,
-   "sec_total": 1989,
+   "sec_avg": 2704,
+   "sec_total": 2704,
    "screens": [],
    "tools": {
-    "Bash": 83,
+    "Bash": 93,
+    "Read": 4,
     "ToolSearch": 1,
-    "TaskStop": 2
+    "Monitor": 1,
+    "TaskStop": 1,
+    "Grep": 2,
+    "Edit": 1
    },
    "refs": [
-    ".vibe/logs/2026-12-14T15-00-58_claude_wb1.log"
+    ".vibe/logs/2026-12-15T15-57-22_claude_wb3.log"
    ],
    "samples": [
-    "즉석 python 60회"
+    "즉석 python 64회"
    ],
-   "last": "2026-12-14 15:34"
+   "last": "2026-12-15 16:42"
   },
   {
-   "key": "G1|멈춤+반영할+때마다+원인+반영+절차+확인해",
-   "what": "요청 작업: VM 창 멈춤(반영할 때마다 4~14분)의 원인을 orch-improve.js 반영 절차에서 확인해 주세요.",
+   "key": "G1|모드+범위+내애서+개선할+속도개선",
+   "what": "요청 작업: DB모드의 범위 내애서 개선할 수 있는 속도개선 진행해주세요",
    "kind": "G1",
    "count": 1,
    "runs": 1,
-   "sec_avg": 1551,
-   "sec_total": 1551,
+   "sec_avg": 2688,
+   "sec_total": 2688,
    "screens": [],
    "tools": {
-    "Bash": 34
+    "Bash": 68
    },
    "refs": [
-    ".vibe/logs/2026-12-14T11-33-44_claude_wb2.log",
-    ".vibe/logs/2026-12-14T11-42-55_claude_wb2.log"
+    ".vibe/logs/2026-12-15T19-27-45_claude_wb3.log"
    ],
    "samples": [
-    "즉석 python 2회"
+    "즉석 python 46회"
    ],
-   "last": "2026-12-14 12:00"
-  },
-  {
-   "key": "G1|오류확인+돌아가볼게요+오류내역+추출+쿼리로+오류+확인되는데+맞나요",
-   "what": "요청 작업: SSP0200 의 오류확인으로 다시 돌아가볼게요.. 오류내역 추출 쿼리로는 오류가 없는 것으로 확인되는데 맞나요?",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 695,
-   "sec_total": 695,
-   "screens": [],
-   "tools": {
-    "Bash": 25
-   },
-   "refs": [
-    ".vibe/logs/2026-12-14T14-01-27_claude_wb1.log",
-    ".vibe/logs/2026-12-14T14-15-15_claude_wb1.log"
-   ],
-   "samples": [
-    "즉석 python 36회"
-   ],
-   "last": "2026-12-14 14:07"
-  },
-  {
-   "key": "G1|VMO+조치+먼저+확인한+LINKINCIDENTS+반영+전후+비교",
-   "what": "요청 작업: VMO 조치 결과를 먼저 확인한 뒤 orch-improve.js 186줄 linkIncidents와 613줄 반영 전후 비교를 고쳐 주세요.",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 564,
-   "sec_total": 564,
-   "screens": [],
-   "tools": {
-    "Bash": 7
-   },
-   "refs": [
-    ".vibe/logs/2026-12-14T11-23-06_claude_wb2.log"
-   ],
-   "samples": [],
-   "last": "2026-12-14 11:32"
-  },
-  {
-   "key": "G1|VMO+NORMAL+모드+에서+상단+부하내역+보이+안보이도록",
-   "what": "요청 작업: VMO NORMAL 모드 에서 상단에 부하내역 보이는 것 안보이도록 해주세요.",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 497,
-   "sec_total": 497,
-   "screens": [],
-   "tools": {
-    "Bash": 10
-   },
-   "refs": [
-    ".vibe/logs/2026-12-14T16-23-17_claude_wb2.log"
-   ],
-   "samples": [
-    "즉석 python 4회"
-   ],
-   "last": "2026-12-14 16:31"
-  },
-  {
-   "key": "G1|SCP+에서+BATCH+JOB+수행+PR_SSP_ANL_SHIP_REQ_FG+멈춤+현상",
-   "what": "요청 작업: SCP 에서 BATCH JOB 수행 시, PR_SSP_ANL_SHIP_REQ_FG에서 멈춤 현상 발생합니다. 클라우드에서 왜 멈췄는지 로그 확인 할 수 있는 점검",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 485,
-   "sec_total": 485,
-   "screens": [],
-   "tools": {
-    "Bash": 15
-   },
-   "refs": [
-    ".vibe/logs/2026-12-14T18-14-24_claude_wb3.log"
-   ],
-   "samples": [
-    "즉석 python 2회"
-   ],
-   "last": "2026-12-14 18:22"
-  },
-  {
-   "key": "G1|이쿼리+폴더+저장하고+저장결과+DASHBOARD+있도록+생성",
-   "what": "요청 작업: 이쿼리의 결과를 폴더에 저장하고, 그 저장결과로 DASHBOARD 로 볼 수 있도록 생성해주세요",
-   "kind": "G1",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 446,
-   "sec_total": 446,
-   "screens": [],
-   "tools": {
-    "Skill": 1,
-    "Bash": 10,
-    "Write": 3,
-    "Read": 2
-   },
-   "refs": [
-    ".vibe/logs/2026-12-14T10-13-31_claude_wb2.log"
-   ],
-   "samples": [
-    "Write build_dashboard.py",
-    "Write shot_ssp_dash.py",
-    "즉석 python 8회"
-   ],
-   "last": "2026-12-14 10:20"
+   "last": "2026-12-15 20:12"
   }
  ]
 }

@@ -187,6 +187,12 @@ def cmd_prep(a):
                 ADM.append({'id': sc['id'], 'name': sc['name'], 'group': g['group'], 'writes': ' '.join(w), 'saveProcs': ' '.join(sorted(x for x in f['sps'] if 'SAVE' in x))})
     wcsv(os.path.join(d, 'facts', 'admin_screens.csv'), ADM, ['id', 'name', 'group', 'writes', 'saveProcs'])
     plan['struct'] = OS.collect(d, plan, S, B, COMMON_TBL, db, TL)
+    # 2026-12-16 사용자: 모듈이 쓰는 LOOKUP 데이터(부록 LOOKUP 데이터 장 근거)
+    lk_sps = {p for s in S for p in s['sps'].split()} | {p for b in B for p in str(b.get('exec') or '').split(', ') if p}
+    LK, lk_lim = OT.lookup_facts(db, S, lk_sps, os.path.join(OT.ROOT, 'nscm-fe'))
+    wcsv(os.path.join(d, 'facts', 'lookups.csv'), LK, ['lookupType', 'registered', 'desc', 'group', 'masterValid', 'rows', 'validRows', 'sample', 'screens', 'procs', 'via'])
+    plan['struct']['lookups'] = len(LK); plan['struct']['lookupLimits'] = lk_lim
+    out(f'LOOKUP 유형 {len(LK)}개 · 원장에 없는 유형 {sum(1 for r in LK if r["registered"] != "Y")}개')
     # 점검 쿼리 근거: 데이터 구조 테이블 + 로그 테이블의 TO-BE 컬럼(파일에 없는 컬럼은 쓰지 않음)
     names = sorted({r['table'] for r in rcsv(os.path.join(d, 'facts', 'tables.csv'))} | {'SCM_SYS_LOG_BATCH', 'SCM_COM_SQL_LOG', 'SCM_ADM_SMS_MAIL_SEND_LOG', 'DM_MST_VERSION'})
     COLS = []

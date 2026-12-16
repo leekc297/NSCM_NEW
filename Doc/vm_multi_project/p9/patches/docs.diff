@@ -46,18 +46,6 @@ diff --git a/tools/Docs/md2xlsx.py b/tools/Docs/md2xlsx.py
      TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
  try:
      import openpyxl
-diff --git a/tools/Docs/ops_struct.py b/tools/Docs/ops_struct.py
---- a/tools/Docs/ops_struct.py
-+++ b/tools/Docs/ops_struct.py
-@@ -19,7 +19,7 @@
-     ROOT = _vc.project_root()
-     TOOLS = _vc.tools_root()
- except Exception:
--    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-+    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
-     TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
- # 2026-11-24 13:5x 사용자: 매뉴얼 취지 = 운영자가 운영하며 쓰는 정보. 나열식 목록은 본문에서 빼고 부록으로. TO-BE(NSCM) 변경점과 개선점 장 추가
- #   (id, 장 이름, 담당, 본문/부록). 장 번호는 위치로 매김(본문 1.., 부록 A..), 장표 제목 번호도 compose 가 다시 매김
 diff --git a/tools/Docs/ops_tobe.py b/tools/Docs/ops_tobe.py
 --- a/tools/Docs/ops_tobe.py
 +++ b/tools/Docs/ops_tobe.py
@@ -82,51 +70,6 @@ diff --git a/tools/Docs/screen_status.py b/tools/Docs/screen_status.py
      TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
      HARNESS_FILE = os.path.join(TOOLS, 'Harness', 'harness.json')
  RESULTS = ['PASS', 'FAIL', '판정필요', '미검증', '해당없음']
-diff --git a/tools/Docs/uat_guide/annotate.py b/tools/Docs/uat_guide/annotate.py
---- a/tools/Docs/uat_guide/annotate.py
-+++ b/tools/Docs/uat_guide/annotate.py
-@@ -37,7 +37,7 @@
-      boxes=[(1103, 190, 1230, 228), (406, 425, 535, 583), (406, 585, 535, 743), (406, 745, 535, 903)], crop=(240, 90, 1920, 930))
- # Sum 체크박스 SSP0021
- mark(CAP / 'captures/09_ssp0021_init.png', 'T05_sum_tobe.png', [(1, 268, 238)], boxes=[(275, 250, 335, 272)], crop=(240, 90, 1920, 360))
--mark(Path('C:/Projects/NSCM/Doc/asislive/SSP0021/run_20261112_173614/shots/SSP0021_01_load.png'), 'A05_sum_asis.png', [(1, 1340, 170)],
-+mark(Path(__import__('os').path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'Doc', 'asislive', 'SSP0021', 'run_20261112_173614', 'shots', 'SSP0021_01_load.png')), 'A05_sum_asis.png', [(1, 1340, 170)],
-      boxes=[(1345, 180, 1400, 202)], crop=(252, 140, 1930, 260))
- # 우클릭 메뉴
- mark(CAP / 'captures/06_ctx_header.png', 'T06_ctx_header.png', [], boxes=[(472, 402, 690, 688)], crop=(270, 370, 1100, 720))
-@@ -45,8 +45,8 @@
- # 메뉴 구성
- mark(CAP / 'captures/02_shipping_menu.png', 'T08_menu_tobe.png', [(1, 1017, 52), (2, 140, 145), (3, 266, 92), (4, 1820, 92)],
-      boxes=[(760, 5, 1370, 48), (0, 112, 238, 190), (1700, 55, 1918, 82)], crop=(0, 0, 1920, 420))
--mark(Path('C:/Projects/NSCM/Doc/asislive/SSP0046/run_20261203_214458/shots/SSP0046_02_find.png'), 'A08_menu_asis.png', [(1, 300, 40), (2, 120, 110), (3, 1480, 40), (4, 125, 250)],
-+mark(Path(__import__('os').path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'Doc', 'asislive', 'SSP0046', 'run_20261203_214458', 'shots', 'SSP0046_02_find.png')), 'A08_menu_asis.png', [(1, 300, 40), (2, 120, 110), (3, 1480, 40), (4, 125, 250)],
-      boxes=[(12, 40, 600, 62), (12, 64, 232, 135), (1048, 42, 1926, 62), (12, 145, 246, 540)], crop=(0, 0, 1936, 560))
- # AS-IS SSP0046 조회조건
--mark(Path('C:/Projects/NSCM/Doc/asislive/SSP0046/run_20261203_214458/shots/SSP0046_02_find.png'), 'A02_search_asis.png', [(1, 1120, 200)],
-+mark(Path(__import__('os').path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'Doc', 'asislive', 'SSP0046', 'run_20261203_214458', 'shots', 'SSP0046_02_find.png')), 'A02_search_asis.png', [(1, 1120, 200)],
-      boxes=[(1118, 206, 1510, 230)], crop=(252, 145, 1930, 290))
-diff --git a/tools/Docs/uat_guide/capture.js b/tools/Docs/uat_guide/capture.js
---- a/tools/Docs/uat_guide/capture.js
-+++ b/tools/Docs/uat_guide/capture.js
-@@ -1,6 +1,6 @@
- // UAT 화면 변경 안내 문서용 TO-BE 캡처 (SSP0046 SSP Request(Auto&ESS))
- const path = require('path');
--const { chromium } = require(path.join('C:/Projects/NSCM/tools/E2E/node_modules/playwright'));
-+const { chromium } = require(path.join(path.join(require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'tools', 'E2E', 'node_modules', 'playwright')));
- const OUT = process.argv[2];
- const FE = 'http://127.0.0.1:5173';
- const USER = process.argv[3] || 'minyonglee1';
-diff --git a/tools/Docs/uat_guide/capture2.js b/tools/Docs/uat_guide/capture2.js
---- a/tools/Docs/uat_guide/capture2.js
-+++ b/tools/Docs/uat_guide/capture2.js
-@@ -1,6 +1,6 @@
- // UAT 화면 변경 안내 문서용 TO-BE 캡처 (SSP0046 SSP Request(Auto&ESS))
- const path = require('path');
--const { chromium } = require(path.join('C:/Projects/NSCM/tools/E2E/node_modules/playwright'));
-+const { chromium } = require(path.join(path.join(require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'tools', 'E2E', 'node_modules', 'playwright')));
- const OUT = process.argv[2];
- const FE = 'http://127.0.0.1:5173';
- const USER = process.argv[3] || 'minyonglee1';
 diff --git a/tools/Docs/ui_design.py b/tools/Docs/ui_design.py
 --- a/tools/Docs/ui_design.py
 +++ b/tools/Docs/ui_design.py

@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,D110,주어,이 화면은 신규행 In,문맥으로 아는 주어 삭제,"이 화면은 신규행 Insert 없음(pivot 셀 편집 전용, Insert=NO-OP D00-4d/CRUD:INSERT). 신규행 개념 부재 → 해당없음",문장
+4.AS-IS↔TO-BE 매핑,D112,주어,이 화면은 Column,문맥으로 아는 주어 삭제,이 화면은 Column/Measure 설정 UI 진입점 없음(SHEET_MEASURE 0행). admin 메타 변경은 Search refetch 로 반영,문장

@@ -1,0 +1,30 @@
+{
+  "id": "20261216080359_SELF",
+  "at": "2026-12-16T08:03:59+09:00",
+  "ms": 1797375839907,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_refs_scan.py 가 psn ts 폴더 간 참조와 .claude/hooks 를 훑는지 확인",
+  "title": "p9_refs_scan.py 가 ps1, ts 폴더 간 참조와 .claude/hooks 를 훑는지 확인",
+  "evidence": "이번 6행은 refs.csv 에 손으로 덧붙임. 행을 만드는 p9_refs_scan.py 는 이번에 열지 않음. 반영 전 refs.csv 에서 ps1, ts 폴더 간 참조와 .claude 행이 0행이었음",
+  "targets": [
+    "Doc/vm_multi_project/p9/p9_refs_scan.py"
+  ],
+  "before_after": "다시 생성한 refs.csv 에서 1608~1613 행 6건 유지 여부 미확인 → 생성기 출력에 6건 포함",
+  "verify": "p9_refs_scan.py 로 다시 생성한 뒤 같은 (파일, 줄) 6건을 셈. 반영 전 미측정, 기대 6건",
+  "rollback": "p9_refs_scan.py 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213201005_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797377293103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

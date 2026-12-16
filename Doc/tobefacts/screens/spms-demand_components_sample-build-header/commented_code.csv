@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/components/sample-build-header","","features/spms-demand/src/components/sample-build-header/SampleBuildHeader.tsx","52","code","const COMBO_ID = { BUILD_TYPE: 'DpjtBuildType', SEQ: 'SpmsSeqList' } as const;"

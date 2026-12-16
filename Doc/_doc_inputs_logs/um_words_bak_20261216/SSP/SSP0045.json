@@ -1,0 +1,91 @@
+{
+ "id": "SSP0045",
+ "uiName": "SSP Request SEMI",
+ "menuPath": "SSP> Shipping Schedule> SSP Request SEMI",
+ "captures": [
+  "captures/SSP0045.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0045/",
+  "Doc/asisfacts/screens/SSP0045/",
+  "Doc/gen/SSP0045/"
+ ],
+ "buttons": [
+  "bodPopup:SEARCH",
+  "calendar:SEARCH",
+  "main:DELETE",
+  "main:EXCEL",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Model, From Site, To Site 별 출하 요청(Ship Req) 수량을 일자 칸에 입력하고 저장하는 화면",
+ "pages": [
+  {
+   "title": "SSP Request SEMI",
+   "keyPoint": "수량은 Ship Req 행의 일자 칸 중 BOD 기간 안이면서 Frozen 일자 이후인 칸만 입력됨. SUM 칸과 Frozen 이전 칸(회색)은 입력 불가임.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.143,
+     "y": 0.137
+    },
+    {
+     "no": 2,
+     "x": 0.648,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.272
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 콤보에 나옴. 권한이 있는 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조건 입력이 막힘",
+      "Operation group: 필수. 화면을 열면 첫 값이 선택됨",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업을 열어 복수 선택. 고른 Model 은 쉼표로 이어져 들어감",
+      "From Site: Div, Operation group 에 맞는 Site 가 콤보에 나옴. 복수 선택 가능",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 고른 단위의 기간 칸만 그리드에 보임",
+      "Period: 필수 표시. 오늘부터 55일 뒤까지 자동으로 채워지며 입력 불가",
+      "Div, Operation group 이 비어 있으면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Sum: 체크하면 주, 월 SUM 칸이 보임",
+      "Save(F7): 고친 Ship Req 수량을 저장함. 저장 뒤 다시 조회함",
+      "Insert, Delete 버튼은 이 화면에 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment Request 그리드",
+     "lines": [
+      "필수 표시 칸: Div, Model, From Site, To Site, Trans Mode, Incoterms(제목 앞 빨간 점)",
+      "Measure 칸에 Model 별 Measure 행이 나오고 그중 Ship Req 행만 수량 입력 가능",
+      "기간 칸은 Bucket 에 따라 일(D), 주(W), 월(M) 단위로 보임. SUM 칸 제목을 더블클릭하면 그 아래 기간 칸이 펼쳐짐",
+      "토요일 일자 칸은 파란 글자, 일요일 일자 칸은 빨간 글자로 보임",
+      "수량은 -999,999,999 ~ 999,999,999 범위 안에서만 입력됨",
+      "음수가 있으면 해당 칸을 표시하고 \"0보다 큰 정수를 입력하십시오.\" 메시지가 뜨며 저장되지 않음",
+      "9자리를 넘는 값이 있으면 \"입력할 수 있는 자리수를 초과하였습니다.\" 메시지가 뜸",
+      "같은 키(Div, Site, Model, Incoterms, Trans Mode 등 9개)가 겹치면 \"신규 입력 데이터 중 중복된 데이터가 있습니다.\" 메시지와 겹친 키가 뜸",
+      "고친 값이 없으면 \"저장할 대상 데이터가 없습니다.\" 메시지가 뜸. 저장되면 \"{0}개의 데이터가 저장되었습니다.\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Div, Operation group 기준으로 Model 별 출하 요청 수량과 관련 Measure 를 기간 칸(일, 주, 월)으로 조회하고 Ship Req 행 수량을 고쳐 저장하는 화면임",
+  "위쪽 조회 조건, Sum 체크박스와 버튼 줄, Shipment Request 그리드로 구성됨. Model/Nickname 찾기 팝업이 있음",
+  "조회 조건 입력 → Search(F5) → Ship Req 행 일자 칸 수량 입력 → Save(F7) 순서로 작업함",
+  "저장한 요청 수량(DM_PLN_SHIPMENT_REQ)은 SSP Plan(Mobility & IT), SSP Plan(Auto & ESS), SSP Plan(Auto & ESS)-WA_UC, SSP Change Request Confirm 화면에서 읽음"
+ ]
+}

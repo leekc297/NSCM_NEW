@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:29:12+09:00",
   "ms": 1797150552533,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn 시험 폴더 vm_pn_mes_s 의 gn gn 산출물을 다시 생성한 gn gn 기준으로 맞춤",
   "title": "P12 시험 폴더 vm_p12_mes_s 의 G5~G8 산출물을 다시 생성한 G2~G4 기준으로 맞춤",
   "evidence": "2026-12-13 17:28 확인: vibe/gen/scope.csv 에 INV_TRANS 문자열 있음, api.csv, spec_pack.json, build.json, test.json 에는 없음. state.json 은 2026-12-09 실행 기록 그대로 G5~G8 done",
@@ -18,13 +18,149 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:14:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:14:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0914"
+    },
+    {
+      "at": "2026-12-16T09:14:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:16:31+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 2026-12-14 16:48 시험 폴더 재생성으로 개선안 변경이 이미 들어가 있었음. 검증용으로 G5~G8 을 다시 생성함(시험 폴더 생성물, 저장소 파일 변경 없음). 종료 코드는 echo 가 권한 확인에 막혀 직접 출력하지 못함. 끝 줄 '상태 paused' 원인은 미확인이고 추가 확인 후보임. followups: [{\"title\":\"spec_pack). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-16T09:16:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:16:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:14:59 반영 전: api.csv INV_TRANS 3건, 산출물 시각 2026-12-14 16:48:55~16:49:05. flow.js --from G5 --test-confirm --until G8 실행: G5 139ms, G6 105ms, G7 2352ms, G8 11196ms, 모두 done 종료 코드 0. 반영 뒤: api.csv 3건, build.json 3건, test.json 27건. 종료 코드는 echo 가 권한 확인에 막혀 직접 보지 못했고, 실행 도구가 오류를 내지 않은 것으로 판정. · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-14-42_20261213172912SELF_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.625935,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 0개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:45:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:46:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0946"
+    },
+    {
+      "at": "2026-12-16T09:46:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:46:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:03.541Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:46:47+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 2026-12-14 16:48 시험 폴더 재생성으로 개선안 변경이 이미 들어가 있었음. 검증용으로 G5~G8 을 다시 생성함(시험 폴더 생성물, 저장소 파일 변경 없음). 종료 코드는 echo 가 권한 확인에 막혀 직접 출력하지 못함. 끝 줄 '상태 paused' 원인은 미확인이고 추가 확인 후보임. followups: [{\"title\":\"spec_pack). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-16T09:46:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:46:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:14:59 반영 전: api.csv INV_TRANS 3건, 산출물 시각 2026-12-14 16:48:55~16:49:05. flow.js --from G5 --test-confirm --until G8 실행: G5 139ms, G6 105ms, G7 2352ms, G8 11196ms, 모두 done 종료 코드 0. 반영 뒤: api.csv 3건, build.json 3건, test.json 27건. 종료 코드는 echo 가 권한 확인에 막혀 직접 보지 못했고, 실행 도구가 오류를 내지 않은 것으로 판정. · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-14-42_20261213172912SELF_claude_orch.log",
+      "sec": 0,
+      "files": []
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209061556_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381943620,
+  "autoFp": "b843a94a7f",
+  "applyStartMs": 1797381989277,
+  "aiEndMs": 1797381989393,
+  "verifyJudge": {
+    "at": "2026-12-16T09:46:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0946",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep INV_TRANS %TEMP%/vm_p12_mes_s/vibe/gen/api.csv: 반영 전(09:14, 2026-12-14 16:48 생성본) 3건 → flow.js 재실행 뒤 3건. 기대 '있음'과 같음. 개선안 근거 '없음'은 12-14 재생성으로 이미 해소됨"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/Harness/generative/flow.js C:/Users/LG/AppData/Local/Temp/vm_p12_mes_s --from G5 --test-confirm --until G8 실행: G5~G8 모두 'done 종료 코드 0'. 종료 코드를 따로 찍는 echo 는 권한 확인에 막혀 직접 보지 못했고, 실행 도구가 0 이 아닌 종료를 오류로 보고하지 않은 것을 근거로 0 으로 판정. 확정 5 자동 확정 2026-12-16T00:15:13Z, 마지막 줄 '상태 paused · vibe/gen/state.json'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 09:14:59 반영 전: api.csv INV_TRANS 3건, 산출물 시각 2026-12-14 16:48:55~16:49:05. flow.js --from G5 --test-confirm --until G8 실행: G5 139ms, G6 105ms, G7 2352ms, G8 11196ms, 모두 done 종료 코드 0. 반영 뒤: api.csv 3건, build.json 3건, test.json 27건. 종료 코드는 echo 가 권한 확인에 막혀 직접 보지 못했고, 실행 도구가 오류를 내지 않은 것으로 판정. 반영 전 3 → 반영 뒤 3",
+    "obsolete": null,
+    "note": "2026-12-14 16:48 시험 폴더 재생성으로 개선안 변경이 이미 들어가 있었음. 검증용으로 G5~G8 을 다시 생성함(시험 폴더 생성물, 저장소 파일 변경 없음). 종료 코드는 echo 가 권한 확인에 막혀 직접 출력하지 못함. 끝 줄 '상태 paused' 원인은 미확인이고 추가 확인 후보임. followups: [{\"title\":\"spec_pack.json 에 INV_TRANS 가 다시 생성한 뒤에도 0건\",\"evidence\":\"2026-12-16 09:15 Grep 결과 api.csv 3, build.json 3, test.json 27, spec_pack.json 0\",\"targets\":[\"tools/Harness/generative/g6_spec.js\"],\"newFiles\":[],\"deletes\":[],\"before_after\":\"G6 화면 설계 팩에 INV_TRANS 화면 포함 여부 확인 → 빠졌으면 포함\",\"verify\":\"Grep INV_TRANS %TEMP%/vm_p12_mes_s/vibe/gen/spec_pack.json: 지금 0건 → 기대는 원인 확인 뒤 정함\",\"rollback\":\"g6_spec.js 되돌리고 flow.js --from G6 재생성\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261213172912_SELF",
+  "earlyClosed": "2026-12-16T09:46:47+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382007848
 }

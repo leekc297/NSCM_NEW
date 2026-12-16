@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:22:04+09:00",
   "ms": 1797157324644,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "settings_draft.md 의 harness.json 경로를 프로젝트 쪽으로 고치기",
   "title": "settings_draft.md 의 harness.json 경로를 프로젝트 쪽으로 고치기",
   "evidence": "settings_draft.md:40 은 'harness.json 은 CORE 로 이동(move_list.csv:2803)'으로 적고, 51, 56줄은 harness.json 경로를 CORE 기준으로 바꾸라고 적음. 재판정은 남김이고 core_root_design.md 3절도 harnessFile 을 프로젝트 파일로 적음",
@@ -18,13 +18,223 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:57:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:57:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0857"
+    },
+    {
+      "at": "2026-12-16T08:57:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:58:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:58:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 08:58:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216085836_SELF"
+    },
+    {
+      "at": "2026-12-16T08:58:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 08:57:55 반영 전 40, 51, 56줄이 harness.json 을 CORE 기준으로 적음(3) → 08:58:13 반영 뒤 0. python tools/Docs/doc_style.py settings_draft.md: 문장 57, 위반 0 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/settings_draft.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T08-57-38_20261213192204SELF_claude_orch.log",
+      "sec": 52,
+      "costUsd": 0.5936098000000001,
+      "files": [
+        "Doc/_doc_style/settings_draft.md.style.csv",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_park.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:10:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:13:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0910"
+    },
+    {
+      "at": "2026-12-16T09:13:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:13:29+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:00.601Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 09:13:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:13:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:13:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 08:57:55 반영 전 40, 51, 56줄이 harness.json 을 CORE 기준으로 적음(3) → 08:58:13 반영 뒤 0. python tools/Docs/doc_style.py settings_draft.md: 문장 57, 위반 0 · 변경 7개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-57-38_20261213192204SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/settings_draft.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/orch-batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:27:59+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:41:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:41:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0941"
+    },
+    {
+      "at": "2026-12-16T09:42:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:42:13+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:27:59.993Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16 09:42:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:42:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:42:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 08:57:55 반영 전 40, 51, 56줄이 harness.json 을 CORE 기준으로 적음(3) → 08:58:13 반영 뒤 0. python tools/Docs/doc_style.py settings_draft.md: 문장 57, 위반 0 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T08-57-38_20261213192204SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/settings_draft.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209121350_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381682999,
+  "autoFp": "2b2962ab3f",
+  "applyStartMs": 1797381733090,
+  "aiEndMs": 1797381733221,
+  "verifyJudge": {
+    "at": "2026-12-16T09:42:31+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0941",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 settings_draft.md 에서 harness.json 과 CORE 가 함께 있는 줄 출력. 반영 전 08:57:55 harness.json 경로를 CORE 기준으로 적은 줄 3개(40, 51, 56) → 반영 뒤 08:58:13 0개. 남은 3줄 중 40줄은 $harness 의 CORE 이동만 적고 harness.json 은 프로젝트 기준, 58줄은 claim_proposal.js 안내, 67줄은 README 표 문구로 개선안 측정 3건 밖"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/settings_draft.md"
+    ],
+    "verify_result": "2026-12-16 08:57:55 반영 전 40, 51, 56줄이 harness.json 을 CORE 기준으로 적음(3) → 08:58:13 반영 뒤 0. python tools/Docs/doc_style.py settings_draft.md: 문장 57, 위반 0",
+    "obsolete": null,
+    "note": "51줄은 2.2절(.claude/hooks NSCM 에 남음) 기준이라 '바꿈' 대신 '그대로 둠'으로 적음. 56줄은 55줄 root=프로젝트 루트 기준이라 그대로 둠. 40줄만 $harness 가 CORE 로 바뀌므로 기본값을 프로젝트 루트 경로로 따로 적게 함",
+    "followups": [
+      {
+        "title": "settings_draft.md 67줄 README 표 고침 문구에서 harness.json 은 프로젝트 경로로 따로 적기",
+        "evidence": "settings_draft.md:67 'README.md:10, 16, 17, 26~29 | 파일 구성 표의 tools/Harness/hooks 3 스크립트, tools/Harness/harness.json | 적용 뒤 표를 CORE 경로로 고침'. core_root_design.md:47 harnessFile 은 프로젝트 파일",
+        "targets": [
+          "Doc/vm_multi_project/p9/settings_draft.md"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "67줄 '표를 CORE 경로로 고침' → 'hooks 3 스크립트는 CORE 경로로, harness.json 은 프로젝트 루트 경로로 고침'",
+        "verify": "settings_draft.md 67줄에서 harness.json 을 CORE 로 고친다고 읽히는 문구 수: 지금 1, 기대 0",
+        "rollback": "settings_draft.md 67줄을 종전 문구로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213192204_SELF",
+  "earlyClosed": "2026-12-16T09:42:31+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797381751782
 }

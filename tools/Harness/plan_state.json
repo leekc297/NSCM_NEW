@@ -1,26 +1,6 @@
 {
- "plan": "20261203080606_SELF",
- "at": "2026-12-10 08:15:54",
- "items": [
-  {
-   "name": "uncalled-fn-loose-run",
-   "status": "done",
-   "at": "2026-12-10 08:18:09"
-  },
-  {
-   "name": "step-limit-unres",
-   "status": "done",
-   "at": "2026-12-10 08:18:09"
-  },
-  {
-   "name": "REC_V-8",
-   "status": "done",
-   "at": "2026-12-10 08:18:09"
-  },
-  {
-   "name": "selftest-22",
-   "status": "done",
-   "at": "2026-12-10 08:18:09"
-  }
- ]
+ "plan": "",
+ "items": [],
+ "cleared": "2026-12-16 15:27:20",
+ "last": "문장 규칙 위반 정리"
 }

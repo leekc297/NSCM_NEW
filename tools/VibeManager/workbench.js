@@ -21,6 +21,9 @@ const flow = require('./flow-panel');
 const history = require('./history');
 // 2026-11-19 VMO P1: 실행 사건 기록(.vibe/orch/events.jsonl). 모듈이 없거나 기록에 실패해도 본 작업은 그대로 진행한다
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
+// 개선안 20261214230647_VISION: 화면 전송 작업 이름을 멈춤 기록(host-lag.js)에 남김. 모듈이 없으면 함수만 실행
+let hostLag = null; try { hostLag = require('./host-lag'); } catch { hostLag = null; }
+const lagWrap = (n, fn) => (hostLag ? hostLag.wrap(n, fn) : fn());
 function evt(p, type, data) { try { if (!orchEv || !p || !p.vibeDir) return; orchEv.init(p.vibeDir); orchEv.emit(type, data); } catch { } }
 // 개선안 20261120005942_INC: 실행 중 체인(runId → { p, evCh, t0 }). VM 창이 끝날 때(extension.deactivate) 끝 기록 없이 사라지지 않게 chain.end(aborted) 를 남긴다
 //   (실측: events.jsonl:38 체인 job "" · 21:53 체인 4건이 끝 기록 없이 사라져 R5 사건 4건)
@@ -291,7 +294,7 @@ function prePushCheck(cwd, upstream, lim) {
 //   orch-vision.js meta() 는 마지막 1건만 줌. 결과마다 날짜, 요약, 목적 판단 수(어긋남), 그 결과로 등록한 개선안 id. 열기는 orch:visionOpen(VISION_FILE_RE 경로만)
 const VISION_FILE_RE = /^\.vibe\/orch\/vision\/(\d{8}_\d{6}\.json|concept_[^/\\]+\.md|plan_[^/\\]+\.md)$/;
 /** CheckList 1판 목표 시간(분) = harness.json orch.checklistTargetMin(없으면 최상위, 그것도 없으면 30). 웹뷰 CL_TGT(2026-11-27 개선안 20261127114237_VISION) */
-function clTargetMinWb(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return Number(h.orch && h.orch.checklistTargetMin) || Number(h.checklistTargetMin) || 30; } catch { return 30; } }
+function clTargetMinWb(p) { try { const h = require('./vibe-ctx').readHarnessOf(p); return Number(h.orch && h.orch.checklistTargetMin) || Number(h.checklistTargetMin) || 30; } catch { return 30; } }
 function visionHistory(p, limit) {
   const dir = path.join(p.vibeDir || path.join(p.root, '.vibe'), 'orch', 'vision'); let names = []; try { names = fs.readdirSync(dir); } catch { return { results: [], concepts: [] }; }
   const rel = n => `.vibe/orch/vision/${n}`; const n = limit || 20;
@@ -501,12 +504,15 @@ function claudeArgs(p, resume, overrides) {
   const a = ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--permission-mode', mode, '--allowedTools', 'Read,Edit,Write,Glob,Grep,Bash(node *),Bash(dir *),Bash(ls *),Bash(type *),Bash(cat *),Bash(python *),Bash(git status*),Bash(git diff*),Bash(git log*)'];
   if (model) a.push('--model', model);
   if (resume) a.push('--resume', resume);
+  // 개선안 20261216004023_INC: 도구 호출 사이 진행 문장까지 한국어. 설정 language 가 en 이 아니면 시스템 지시로 덧붙임(--resume 에도 매번). Windows 는 shell 실행이라 공백 있는 값을 큰따옴표로 묶음
+  if (p.language !== 'en') a.push('--append-system-prompt', process.platform === 'win32' ? `"${KO_SYS_PROMPT}"` : KO_SYS_PROMPT);
   return a;
 }
+const KO_SYS_PROMPT = '답변, 도구 호출 사이 진행 문장, 최종 보고는 한국어로 쓴다. 코드, 경로, 명령, 원문 인용만 원문 그대로 둔다.';
 // 1.9.37(2026-11-02 사용자): 환경설정 작업 모드 — 단일 원천 tools/Harness/harness.json repairScope(DB_ONLY = DB MODE · DB_FE = UI/DB MODE). 실행 시점마다 읽는다
 function workMode(p) {
   let v = 'DB_ONLY';
-  try { v = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^\uFEFF/, '')).repairScope || 'DB_ONLY'; } catch { }
+  try { v = require('./vibe-ctx').readHarnessOf(p).repairScope || 'DB_ONLY'; } catch { }
   const db = v !== 'DB_FE'; return { code: db ? 'DB_ONLY' : 'DB_FE', db, name: db ? 'DB MODE' : 'UI/DB MODE' };
 }
 // 개선안 20261209030411_SELF(플랜 5.3절): quick.json 항목 kinds = 그 프로젝트 종류(project.json kind)에서만 메뉴에 보임. kinds 없으면 전 종류
@@ -523,7 +529,7 @@ function projConf(p) {
   const vc = require('./vibe-ctx'); const isO = x => !!x && typeof x === 'object' && !Array.isArray(x); const s = v => String(v || '').trim();
   let root = (p && p.root) || ''; try { if (!root) root = vc.projectRoot(); } catch { }
   let pj = {}; try { const r = vc.loadProject(root); if (r && !r.error && isO(r.data)) pj = r.data; } catch { }
-  let hp = {}; try { const h = JSON.parse(fs.readFileSync(vc.harnessFileOf(p && p.root ? p : root), 'utf8').replace(/^﻿/, '')); if (h && isO(h.project)) hp = h.project; } catch { }
+  let hp = {}; try { const h = vc.readHarnessOf(p && p.root ? p : root); if (h && isO(h.project)) hp = h.project; } catch { }
   const pp = isO(pj.paths) ? pj.paths : {}; const up = isO(pj.git) && isO(pj.git.uploadUi) ? pj.git.uploadUi : {};
   const id = s(hp.id || pj.id);
   const feDir = s(hp.feDir || pp.fe); const beDir = s(hp.beDir || pp.be);
@@ -538,7 +544,7 @@ function planPending(root) {
 const MEASURE_RE = /(run_verify|checklist_run|row_run)\.py/i; // check-plan-before-test hook 이 막는 화면 측정 스크립트
 // 개선안 20261124012049_SELF(R83): 산출물 폴더 경로 = harness.json paths.checklistDir(또는 checklistDir) 1곳. 값이 없으면 Doc/UI_CHECKLIST(2026-11-16 지시). 실행 시점마다 읽는다
 function docPaths(root) {
-  let h = {}; try { h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(root), 'utf8').replace(/^﻿/, '')) || {}; } catch { }
+  let h = {}; try { h = require('./vibe-ctx').readHarnessOf(root) || {}; } catch { }
   const rel = (h.paths && h.paths.checklistDir) || h.checklistDir || 'Doc/UI_CHECKLIST';
   return { checklist: path.isAbsolute(rel) ? rel : path.join(root, rel) };
 }
@@ -1020,7 +1026,7 @@ const procDetail = ds => ds.map(x => `· ${x.name}(${x.pid}) ${String(x.cmd || '
 const BG_WATCH_RE = /cap_watch|\bwatch|monitor|tail\s+-f|감시|모니터/i;
 const BG_OTHER_ID_RE = /\b(J\d{8}_\d{6}|B\d{8}_[A-Za-z0-9_]+)\b/;
 function bgKind(desc, cmd) { const s = `${desc || ''} ${cmd || ''}`; return BG_WATCH_RE.test(s) || BG_OTHER_ID_RE.test(s) ? 'watch' : 'own'; }
-function vmaOwnerSplit(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h.vma && h.vma.ownerSplit === false); } catch { return true; } }
+function vmaOwnerSplit(p) { try { const h = require('./vibe-ctx').readHarnessOf(p); return !(h.vma && h.vma.ownerSplit === false); } catch { return true; } }
 // 개선안 20261210164852_INC: 조회는 확장 메인 스레드를 막지 않게 비동기(procList). cb 는 자손 배열 또는 null(조회 실패 = 확인 불가)을 받음. o = procList 의 { p, by, runId, screen }
 function liveDescendantsAsync(pid, cb, o = {}) {
   if (!pid) return cb([]);
@@ -2267,7 +2273,7 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
       const ranRows = res.map((r, k) => ({ a: steps[k] && steps[k].task ? 'script' : 'claude', s: r.status })); const live = x => x.s !== 'SKIP' && x.s !== 'NOT_RUN';
       const sN = ranRows.filter(x => x.a === 'script' && live(x)).length, cN = ranRows.filter(x => x.a === 'claude' && live(x)).length + repN, cSkip = ranRows.filter(x => x.a === 'claude' && !live(x)).length;
       actorNote = `실행 주체: Script ${sN}단계 · AI Agent ${cN}회${cSkip ? ` · AI Agent 단계 건너뜀 ${cSkip}` : ''}`;
-      const uf = path.join(p.root, 'Doc', 'verify', id, 'llm_usage.csv'); const hj = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, ''));
+      const uf = path.join(p.root, 'Doc', 'verify', id, 'llm_usage.csv'); const hj = require('./vibe-ctx').readHarnessOf(p);
       if (steps.some(st => /^S8\.(checklist|verify)/.test(st.task || ''))) {
         let calls = 0, rowsN = 0, cost = 0;
         if (fs.existsSync(uf)) { const rr = parseCsv(fs.readFileSync(uf, 'utf8').replace(/^﻿/, '')); const h = rr[0] || []; const iAt = h.indexOf('at'), iRows = h.indexOf('rows'), iCost = h.indexOf('cost_usd'), iCached = h.indexOf('cached');
@@ -4693,15 +4699,15 @@ function open(api, opts) {
   if (orch) { // 상황판: 3초마다 현재 상태(실행 중 체인·대기·잠금·부하)를 보낸다. 창이 보일 때만
     const orchState = require('./orch-state'); orchState.init(api.paths());
     // P6: 상단에 AI 검토(CheckList 안 Claude 호출) 켬·끔과 화면 1회 비용 상한을 항상 표시 — harness.json 을 매번 다시 읽는다
-    const boardData = () => { const d = orchState.snapshot(); try { d.resume = ledgerView(api.paths(), 'vmo').slice(0, 20).map(r => ({ runId: r.runId, screen: r.screen, label: r.label, from: r.resumeFrom, of: r.steps, at: dfmt.fmtDT(r.interruptedAt || ''), job: r.job || '', wb: r.wb })); } catch { d.resume = []; } /* 2026-11-20 재개 대기 */ try { const hj = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(api.paths()), 'utf8').replace(/^﻿/, '')); d.ai = { on: hj.llmReview === true, budget: Number(hj.llmReviewBudgetUsd) || 0, kinds: hj.llmReviewKinds || [] }; /* 2026-12-07 사용자 지시 '90% 상한이면 90%상한으로 표기': AI 사용률 상한(orch.aiWeeklyStopPct, aiSessionStopPct)과 지금 멈춤 여부 */ try { const gt = require('./ai-gate'); const cp0 = gt.caps(api.paths()); const L0 = gt.check(api.paths()); d.ai.cap = { weekly: cp0.weekly, session: cp0.session, sessionEff: cp0.sessionEff, text: gt.capText(cp0, true), textEn: gt.capText(cp0, false), stop: !!L0.stop, why: L0.why || '' }; } catch { d.ai.cap = null; } d.mode = workModeLabel(api.paths()); } catch { } try { d.timeline = orchState.timeline(wb.tlMin || 60); } catch (ex) { require('./orch-errlog').note('workbench', 'timeline', ex); } return d; }; // timeline = 상황판 하단 시간별 흐름(2026-11-20)
-    const boardErr = new Set(); const postBoard = onlySeen => { try { if (onlySeen && !panel.visible) return; wb.post({ type: 'board', data: boardData() }); } catch (e) { const k = String((e && e.message) || e); if (!boardErr.has(k)) { boardErr.add(k); require('./orch-errlog').note('workbench', 'boardData', e); } } }; // 개선안 20261130212731_SELF: 같은 오류 문구는 창마다 1번만 기록
+    const boardData = () => { const d = orchState.snapshot(); try { d.resume = ledgerView(api.paths(), 'vmo').slice(0, 20).map(r => ({ runId: r.runId, screen: r.screen, label: r.label, from: r.resumeFrom, of: r.steps, at: dfmt.fmtDT(r.interruptedAt || ''), job: r.job || '', wb: r.wb })); } catch { d.resume = []; } /* 2026-11-20 재개 대기 */ try { const hj = require('./vibe-ctx').readHarnessOf(api.paths()); d.ai = { on: hj.llmReview === true, budget: Number(hj.llmReviewBudgetUsd) || 0, kinds: hj.llmReviewKinds || [] }; /* 2026-12-07 사용자 지시 '90% 상한이면 90%상한으로 표기': AI 사용률 상한(orch.aiWeeklyStopPct, aiSessionStopPct)과 지금 멈춤 여부 */ try { const gt = require('./ai-gate'); const cp0 = gt.caps(api.paths()); const L0 = gt.check(api.paths()); d.ai.cap = { weekly: cp0.weekly, session: cp0.session, sessionEff: cp0.sessionEff, text: gt.capText(cp0, true), textEn: gt.capText(cp0, false), stop: !!L0.stop, why: L0.why || '' }; } catch { d.ai.cap = null; } d.mode = workModeLabel(api.paths()); } catch { } try { d.timeline = orchState.timeline(wb.tlMin || 60); } catch (ex) { require('./orch-errlog').note('workbench', 'timeline', ex); } return d; }; // timeline = 상황판 하단 시간별 흐름(2026-11-20)
+    const boardErr = new Set(); const postBoard = onlySeen => lagWrap('화면 전송 상황판', () => { try { if (onlySeen && !panel.visible) return; wb.post({ type: 'board', data: boardData() }); } catch (e) { const k = String((e && e.message) || e); if (!boardErr.has(k)) { boardErr.add(k); require('./orch-errlog').note('workbench', 'boardData', e); } } }); // 개선안 20261130212731_SELF: 같은 오류 문구는 창마다 1번만 기록
     const bt = setInterval(() => postBoard(true), 3000);
     let boardSeen = panel.visible; panel.onDidChangeViewState(e => { const v = !!e.webviewPanel.visible; if (v && !boardSeen) postBoard(); boardSeen = v; }); // 창이 다시 보이면 상황판을 바로 1번 보냄
     panel.onDidDispose(() => clearInterval(bt));
     setTimeout(postBoard, 1000);
     // 사건 탭: 감시기(orch-watch.js)가 사건을 만들거나 바꿀 때마다 목록을 다시 보낸다
     const orchWatch = require('./orch-watch');
-    wb.postIncidents = fresh => { try { const incPick = require('./orch-viewlist').pick('inc', orchWatch.listAll(), 150); try { require('./orch-usercheck').noteSent('inc', incPick.map(x => x.id)); } catch { } /* 개선안 20261202091417_SELF: 보낸 id → U8 누락 종류(cut, time) */ wb.post({ type: 'incidents', fresh: !!fresh, items: incPick.map(x => ({ viewMs: require('./orch-viewlist').lastMsOf('inc', x) /* 개선안 20261202091416_SELF: 끝나지 않은 사건 전부 + 나머지 최근 활동 150건, 화면 시각 = viewMs */, notice: !!x.notice, id: x.id, at: x.at, lastAt: x.lastAt || '', ms: x.ms || 0, lastMs: x.lastMs || 0, rule: x.rule, ruleName: x.ruleName, title: x.title, screen: x.screen, count: x.count, status: x.status, userAsked: x.userAsked || '' /* R356 */, detail: x.detail, snap: x.snap || '', reverted: !!x.reverted, actions: (x.actions || []).slice(-4) })), needTop: (() => { try { return orchWatch.needUserTop ? orchWatch.needUserTop(5) : []; } catch { return []; } })() /* 2026-11-26 개선안 20261126164446_VISION: 요약 맨 위 사람 확인 줄 */ }); } catch { } };
+    wb.postIncidents = fresh => lagWrap('화면 전송 사건', () => { try { const incPick = require('./orch-viewlist').pick('inc', orchWatch.listAll(), 150); try { require('./orch-usercheck').noteSent('inc', incPick.map(x => x.id)); } catch { } /* 개선안 20261202091417_SELF: 보낸 id → U8 누락 종류(cut, time) */ let incPg = null, incCur = ''; try { incPg = require('./orch-improve').get; incCur = require('./orch-agent').status().current || ''; } catch { } /* 개선안 20261214230649_VISION: 반영 대기 판정 재료 */ wb.post({ type: 'incidents', fresh: !!fresh, items: incPick.map(x => Object.assign(incWaitOf(x, incPg, incCur), { viewMs: require('./orch-viewlist').lastMsOf('inc', x) /* 개선안 20261202091416_SELF: 끝나지 않은 사건 전부 + 나머지 최근 활동 150건, 화면 시각 = viewMs */, notice: !!x.notice, id: x.id, at: x.at, lastAt: x.lastAt || '', ms: x.ms || 0, lastMs: x.lastMs || 0, rule: x.rule, ruleName: x.ruleName, title: x.title, screen: x.screen, count: x.count, status: x.status, userAsked: x.userAsked || '' /* R356 */, detail: x.detail, snap: x.snap || '', reverted: !!x.reverted, actions: (x.actions || []).slice(-4) })), needTop: (() => { try { return orchWatch.needUserTop ? orchWatch.needUserTop(5) : []; } catch { return []; } })() /* 2026-11-26 개선안 20261126164446_VISION: 요약 맨 위 사람 확인 줄 */ }); } catch { } });
     // 2026-12-07 토큰 보완 2 긴 대화 알림: 맥락이 harness.json orch.longSessTokens(기본 300000)를 넘은 사람 세션. 1분마다, 창이 보일 때만. 읽기 = 최근 기록 끝 1MB, 비동기
     { let lsBusy = false; const postLong = () => { if (lsBusy || !panel.visible) return; lsBusy = true; require('./orch-longsess').scan({ root: wb.api.paths().root, vibeDir: wb.api.paths().vibeDir, vm: longVm() }).then(items => wb.post({ type: 'longSess', items })).catch(e => require('./orch-errlog').note('workbench', 'longSess', e)).then(() => { lsBusy = false; }); };
       const lsT = setInterval(postLong, 60000); setTimeout(postLong, 4000); panel.onDidDispose(() => clearInterval(lsT)); }
@@ -4715,20 +4721,20 @@ function open(api, opts) {
     panel.onDidDispose(() => { try { unA(); } catch { } clearInterval(at); });
     // 개선안 탭(P5): 승인 대기·반영 결과 목록
     const orchImprove = require('./orch-improve'); let propSeen = -1;
-    wb.postProposals = () => { try { const scq = require('./orch-selfcheck'); const vl = require('./orch-viewlist'); const sk = (() => { try { return scq.status().autoSkip; } catch { return null; } })(); /* 개선안 20261201090516_SELF: 자동 반영 대기 사유는 안마다 읽지 않고 1번만 */ const items = vl.pick('prop', orchImprove.listAll(), 100).map(x => { let e = { ok: false }; try { e = scq.autoEligible(x); } catch { } return Object.assign({}, x, { viewMs: vl.lastMsOf('prop', x) /* 개선안 20261202091416_SELF: 화면 시각 = 감지기 시각 */, autoTarget: !!e.ok && /^(pending|apply-failed|approved|applying|superseded)$/.test(x.status) && !x.reason && !x.needsUser, needsApproval: e.ok ? '' : (x.needsApproval || e.why || ''), waitNote: x.waitNote || (e.ok && e.kind === 'code' && x.status === 'pending' && sk ? `자동 반영 대기: ${sk.skipped}${sk.nextAt ? `, 다시 가능 ${dfmt.fmtDT(sk.nextAt)}` : ''}` : '') }); }); try { require('./orch-usercheck').noteSent('prop', items.map(x => x.id)); } catch { } /* 개선안 20261202091417_SELF: 보낸 id → U8 누락 종류 */ const pend = items.filter(x => x.status === 'pending' && !x.autoTarget && !x.auto).length; wb.post({ type: 'proposals', items, meta: orchImprove.meta(), fresh: propSeen >= 0 && pend > propSeen }); propSeen = pend; } catch { } };
+    wb.postProposals = () => lagWrap('화면 전송 개선안', () => { try { const scq = require('./orch-selfcheck'); const vl = require('./orch-viewlist'); const sk = (() => { try { return scq.status().autoSkip; } catch { return null; } })(); /* 개선안 20261201090516_SELF: 자동 반영 대기 사유는 안마다 읽지 않고 1번만 */ const items = vl.pick('prop', orchImprove.listAll(), 100).map(x => { let e = { ok: false }; try { e = scq.autoEligible(x); } catch { } return Object.assign({}, x, { viewMs: vl.lastMsOf('prop', x) /* 개선안 20261202091416_SELF: 화면 시각 = 감지기 시각 */, autoTarget: !!e.ok && /^(pending|apply-failed|approved|applying|superseded)$/.test(x.status) && !x.reason && !x.needsUser, needsApproval: e.ok ? '' : (x.needsApproval || e.why || ''), waitNote: x.waitNote || (e.ok && e.kind === 'code' && x.status === 'pending' && sk ? `자동 반영 대기: ${sk.skipped}${sk.nextAt ? `, 다시 가능 ${dfmt.fmtDT(sk.nextAt)}` : ''}` : '') }); }); try { require('./orch-usercheck').noteSent('prop', items.map(x => x.id)); } catch { } /* 개선안 20261202091417_SELF: 보낸 id → U8 누락 종류 */ const pend = items.filter(x => x.status === 'pending' && !x.autoTarget && !x.auto).length; wb.post({ type: 'proposals', items, meta: orchImprove.meta(), fresh: propSeen >= 0 && pend > propSeen }); propSeen = pend; } catch { } });
     // 2026-12-14: 저장 알림을 1초 동안 모아 목록을 1번만 보냄. 종전엔 저장 1건마다 개선안 전체를 다시 읽어(1건 1.5초) 245건을 잇달아 저장할 때 VM 창이 4~14분 멈춤
     let propT = null; const unP0 = orchImprove.on(() => { if (propT) return; propT = setTimeout(() => { propT = null; wb.postProposals(); }, 1000); }); const unP = () => { clearTimeout(propT); propT = null; unP0(); };
     // 2026-11-20 큰 그림 점검(Overall Review · orch-vision.js): Overview 패널에 마지막 점검, 다음 점검, 적용 여부
     wb.postVision = () => { try { wb.post({ type: 'vision', meta: Object.assign({}, require('./orch-vision').meta(), { history: visionHistory(wb.api.paths()) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'postVision', ex); } }; // 2026-11-27 09:50 'p is not defined'(창 다시 로드 뒤 첫 호출): 이 위치에 p 없음 → wb.api.paths()
     try { require('./orch-consult').setOnDone(() => wb.postVision()); } catch (ex) { require('./orch-errlog').note('workbench', 'consultOnDone', ex); } // 2026-11-26 자동(주기) 컨설팅이 끝나도 카드 갱신
-    wb.postBatch = extra => { try { const sc = require('./orch-selfcheck'); const bt = require('./orch-batch'); if (!bt.ready()) bt.init({ paths: () => wb.api.paths() }); const ag = require('./orch-agent'); let agent = null; try { const s = ag.status(); const fd = ag.feedList().filter(f => f && f.text).slice(-1)[0]; agent = { busy: !!s.busy, current: s.current || '', queued: s.queued || 0, last: fd ? { at: fd.at || '', text: String(fd.text).slice(0, 160) } : null }; } catch { agent = null; } wb.post({ type: 'batch', data: Object.assign(bt.view(sc.batchX()) || {}, { agent }, extra || {}) }); } catch (ex) { require('./orch-errlog').note('workbench', 'postBatch', ex); } }; // 2026-11-30 일괄 작업 카드
+    wb.postBatch = extra => lagWrap('화면 전송 BATCH JOB', () => { try { const sc = require('./orch-selfcheck'); const bt = require('./orch-batch'); if (!bt.ready()) bt.init({ paths: () => wb.api.paths() }); const ag = require('./orch-agent'); let agent = null; try { const s = ag.status(); const fd = ag.feedList().filter(f => f && f.text).slice(-1)[0]; agent = { busy: !!s.busy, current: s.current || '', queued: s.queued || 0, last: fd ? { at: fd.at || '', text: String(fd.text).slice(0, 160) } : null }; } catch { agent = null; } wb.post({ type: 'batch', data: Object.assign(bt.view(sc.batchX()) || {}, { agent }, extra || {}) }); } catch (ex) { require('./orch-errlog').note('workbench', 'postBatch', ex); } }); // 2026-11-30 일괄 작업 카드
     { const bjT = setInterval(() => { try { if (panel.visible) wb.postBatch(); } catch { } }, 5000); panel.onDidDispose(() => clearInterval(bjT)); }
     // 2026-12-08 VMO 역할 담당자(orch-roles.js R9): 상황판 역할 줄, 역할 탭 자료. 바뀌면 0.5초 묶어 보내고, 보이는 동안 5초마다. 허용 출처 밖 스킬 설치는 VM 팝업으로 승인
     { const askedSk = new Set(); let rT = null;
-      wb.postRoles = () => { try { const v = require('./orch-roles').view(); wb.post({ type: 'roles', v });
+      wb.postRoles = () => lagWrap('화면 전송 역할', () => { try { const v = require('./orch-roles').view(); wb.post({ type: 'roles', v });
         for (const r of v.roles || []) for (const pd of r.pending || []) { const key = `${r.k}|${pd.pkg}`; if (askedSk.has(key)) continue; askedSk.add(key);
           require('./vm-popup').showQuickPick([{ label: '설치', _a: 'install' }, { label: '거절', _a: 'reject' }, { label: '나중에', _a: '' }], { title: `VMO Role ${r.en}: 허용 출처 밖 스킬 설치 승인`, placeHolder: `${pd.pkg}${pd.installs ? ` (${pd.installs})` : ''} · 받은 스킬 파일은 설치 전에 원장에 남김`, ignoreFocusOut: true })
-            .then(pk => { if (!pk || !pk._a) return; const sk = require('./orch-skills'); return Promise.resolve(pk._a === 'install' ? sk.install(r.k, pd.pkg, { approved: true }) : sk.reject(r.k, pd.pkg)).then(x => { if (x && x.error) vscode.window.showInformationMessage(`VIMAESTRO VMO 역할 스킬: ${x.error}`); wb.postRoles(); }); }, ex => require('./orch-errlog').note('workbench', 'roleSkillAsk', ex)); } } catch (ex) { require('./orch-errlog').note('workbench', 'postRoles', ex); } };
+            .then(pk => { if (!pk || !pk._a) return; const sk = require('./orch-skills'); return Promise.resolve(pk._a === 'install' ? sk.install(r.k, pd.pkg, { approved: true }) : sk.reject(r.k, pd.pkg)).then(x => { if (x && x.error) vscode.window.showInformationMessage(`VIMAESTRO VMO 역할 스킬: ${x.error}`); wb.postRoles(); }); }, ex => require('./orch-errlog').note('workbench', 'roleSkillAsk', ex)); } } catch (ex) { require('./orch-errlog').note('workbench', 'postRoles', ex); } });
       const unR = require('./orch-roles').on(() => { if (rT) return; rT = setTimeout(() => { rT = null; wb.postRoles(); }, 500); });
       const rlT = setInterval(() => { try { if (panel.visible) wb.postRoles(); } catch { } }, 5000); setTimeout(() => wb.postRoles(), 300);
       panel.onDidDispose(() => { clearInterval(rlT); if (rT) clearTimeout(rT); try { unR(); } catch { } }); }
@@ -4754,8 +4760,8 @@ function open(api, opts) {
     // 2026-11-23 사용자: DMF0082 최종보고 뒤 AS-IS 조회 백그라운드가 남아 '후속 작업 진행 중' 9분 → 보고 전 정리(10_RULES_KEEP H22)
     const bgNote = '최종보고 전에 이번 턴에 띄운 백그라운드 작업을 확인해 보고에 쓰지 않는 것은 멈추고, 멈추지 못하면 보고 첫 줄에 PID·명령을 적는다. 이 요청 결과에 필요한 백그라운드 작업은 끝날 때까지 기다려 최종 보고를 1회만 한다.다른 세션 작업을 지켜보는 감시처럼 이번 턴보다 오래 도는 작업은 run_in_background 로 띄우지 않고 PowerShell Start-Process 로 분리 실행한 뒤 PID 와 로그 경로를 보고한다(10_RULES_KEEP.md H22)';
     // 2026-12-03 공통 작업 창: 화면 문맥 대신 VM 작업 문맥(대상 범위, 룰, 문장 규칙)
-    if (wb.free) return `[화면 ID 없음 · ${freeName()}] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md · 문장 규칙(답변과 문서 문장 전부): tools/VibeManager/rules/50_DOC_STYLE.md · ${linkNote} · ${bgNote} — 참고 후: ${text}`;
-    if (!id) return `${linkNote} · ${bgNote} — 참고 후: ${text}`;
+    if (wb.free) return `[화면 ID 없음 · ${freeName()}] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md · 문장 규칙(답변과 문서 문장 전부): tools/VibeManager/rules/50_DOC_STYLE.md · ${linkNote}${perfNote(text) ? ' · ' + perfNote(text) : ''} · ${bgNote} — 참고 후: ${text}`; // 개선안 20261216043948_SELF: VMA 창도 측정 생성기 안내
+    if (!id) return `${linkNote}${perfNote(text) ? ' · ' + perfNote(text) : ''} · ${bgNote} — 참고 후: ${text}`;
     const bits = [`[화면 ${id}]`];
     for (const f of ['GEN_NOTES.md', 'CHECK.md', 'DOD.md', 'PIPELINE.md']) if (fs.existsSync(path.join(p.genDir, id, f))) bits.push(`Doc/gen/${id}/${f}`);
     if (fs.existsSync(path.join(p.outDir, 'screens', id, '__asis-actions__.md'))) bits.push(`AS-IS 액션 대조표: Doc/asisfacts/screens/${id}/__asis-actions__.md`);
@@ -5833,8 +5839,10 @@ module.exports._vma = { vmaAttach, vmaReplay, vmaSaveMeta }; // 시험용(test/t
 function perfNote(text) { return /조회\s*속도|속도\s*개선/.test(String(text || '')) ? 'PKG 조회 속도 개선은 python -u tools/Gen/pkg_perf_bench.py calls, dump, run, diff, plan 으로 호출 이력, 원문, 조건별 측정, 전후 대조, 자식 커서 실행 계획(plan <sql_id> [child])을 먼저 하고 AI 는 원인 SQL, 바꿀 문장, 적용, 패키지 작성만 함. run 은 --repeat N(되풀이 측정), --arraysize N(가져오기 행 수), --session "ALTER SESSION SET ..."(세션 설정, 여러 번)을 받음. 생성기가 종료 코드 1 이상이면 종전처럼 스크립트를 써서 진행' : ''; }
 module.exports.quickByKind = quickByKind; module.exports.projectKind = projectKind; // 개선안 20261209030411_SELF: extension.js 메뉴도 같은 거르기를 씀(시험 t_quick_common.js)
 module.exports._perfNote = perfNote;
+module.exports._claudeArgs = claudeArgs; module.exports._KO_SYS_PROMPT = KO_SYS_PROMPT; // 시험용(test/t_claude_args_lang.js)
 // 2026-12-04 사용자 지시 '사람 승인 필요 시 투명 팝업으로 바로 선택': 열린 VMO, VMA, VMU 창 전부에 팝업. 창이 없으면 null(호출 쪽이 VS Code 알림으로 물음)
 // 2026-12-07 VM 설정 화면 환경설정 탭에서 작업 모드를 바꾼 뒤 열린 VM 창(VMU, VMA, VMO)의 작업 모드 표시를 맞춤
+module.exports.hasOrch = () => !!(orchWB && orchWB.panel); // 2026-12-16 다시 로드 때 VMO 탭 중복 정리(vmo-tabs.js): 되살린 VMO 창이 있는지
 module.exports.postOrch = msg => { try { if (orchWB && orchWB.panel) { orchWB.post(msg); return true; } } catch { } return false; }; // 2026-12-07 VM 설정 orbitAlien 바뀜 → 열린 VMO 창에 바로 알림
 module.exports.broadcastWorkMode = p => { let n = 0; for (const w of [...panels, orchWB]) if (w && w.panel) { try { w.post({ type: 'workMode', label: workModeLabel(p), code: workMode(p).code }); n++; } catch { } } return n; };
 module.exports.decideAsk = (text, buttons, o) => require('./decide-popup').ask([...panels, orchWB].filter(w => w && w.panel), text, buttons, o);
@@ -5867,6 +5875,21 @@ function jvDiagWrite(wb, od, data) {
 module.exports._jvDiagWrite = jvDiagWrite; // 시험용(test/t_jvdiag_write.js)
 module.exports._orchAck = orchAck; // 시험용(test/t_wb_resultdone.js · 개선안 20261126192236_SELF)
 module.exports._promptBrief = promptBrief; // 시험용(test/t_vma_vmo_label.js · 2026-12-04 VMO 카드 프롬프트 요약)
+// 개선안 20261214230649_VISION: acting 사건 중 개선안 반영을 기다리는 건(handler.ref 안 = pending, approved, apply-failed, 에이전트가 지금 잡지 않음) = wait.
+// applying, 개선안 파일 없음, handler 없음, 에이전트 current = 종전처럼 조치 중. 저장된 사건 상태는 바꾸지 않음
+const INC_WAIT_ST = /^(pending|approved|apply-failed)$/;
+function incWaitOf(x, propGet, curId) {
+  const h = (x && x.handler) || null; const ref = h && h.ref ? String(h.ref) : '';
+  const o = { handlerBy: h && h.by ? String(h.by) : '', handlerRef: ref, propStatus: '', wait: false, waitSince: '' };
+  if (!x || x.status !== 'acting' || !ref) return o;
+  let pr = null; try { pr = propGet ? propGet(ref) : null; } catch { pr = null; }
+  o.propStatus = pr && pr.status ? String(pr.status) : '';
+  o.wait = !!pr && INC_WAIT_ST.test(o.propStatus) && String(curId || '') !== String(x.id);
+  if (o.wait) o.waitSince = String((h && h.at) || x.progressAt || x.lastAt || x.at || '');
+  return o;
+}
+function incWaitSplit(items) { let acting = 0, wait = 0; for (const x of items || []) { if (x.status !== 'acting') continue; if (x.wait) wait++; else acting++; } return { acting, wait }; }
+module.exports._incWaitOf = incWaitOf; module.exports._incWaitSplit = incWaitSplit; // 시험용(test/t_inc_wait_label.js)
 module.exports._WB = WB; // 시험용(test/t_wb_vma_resume.js · 2026-12-03 VMA 재개)
 module.exports._replayCards = replayCards; // 시험용(test/t_hist_console.js)
 module.exports._ccRes = ccRes; // 시험용(test/t_wb_ccview.js)

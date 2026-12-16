@@ -1,0 +1,12 @@
+diff --git a/tools/VibeManager/vm-wizard-model.js b/tools/VibeManager/vm-wizard-model.js
+--- a/tools/VibeManager/vm-wizard-model.js
++++ b/tools/VibeManager/vm-wizard-model.js
+@@ -15,7 +15,7 @@
+ function basePaths(o) {
+   const path = require('path'); const vc = require('./vibe-ctx');
+   let p = null; try { p = vc.resolve(o || {}); } catch { p = null; }
+-  if (!p || !p.root) p = { root: path.resolve(__dirname, '..', '..') };
++  if (!p || !p.root) p = { root: require(path.join(__dirname, 'vibe-ctx.js')).projectRoot() };
+   const packsDir = vc.packsDirOf(p);
+   return { root: p.root, packsDir, scaleFile: path.join(path.dirname(packsDir), 'catalog', 'scale_profiles.json'), vibeDir: p.vibeDir || path.join(p.root, '.vibe') };
+ }

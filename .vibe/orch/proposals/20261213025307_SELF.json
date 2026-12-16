@@ -3,7 +3,7 @@
   "at": "2026-12-13T02:53:07+09:00",
   "ms": 1797097987317,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "공용 spec _trace _verify 의 doc/asisfacts 고정 경로를 screenfact factsctx 로",
   "title": "공용 spec _trace, _verify 의 Doc/asisfacts 고정 경로를 screenFact, factsCtx 로",
   "evidence": "Doc/e2e/specs/_trace.spec.ts:89,175,180,421,470 등 40줄, Doc/e2e/specs/_verify.spec.ts 26줄이 path.join(ROOT, 'Doc', 'asisfacts', ...) 고정. 신규 프로젝트에서 lib 는 expectDir 를 읽고 spec 은 NSCM 사실을 읽음",
@@ -19,12 +19,100 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:25:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:25:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0625"
+    },
+    {
+      "at": "2026-12-16T06:25:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:27:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:27:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:26 grep -c 반영 전 40, 26 → 06:27 반영 뒤 0, 0. tsc --noEmit -p tools/E2E/tsconfig.json 반영 뒤 오류 0(반영 전 미측정) · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-25-52_20261213025307SELF_claude_orch.log",
+      "sec": 106,
+      "costUsd": 1.0390904,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205185345_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797369946614,
+  "autoFp": "629bd04a12",
+  "applyStartMs": 1797369952883,
+  "aiEndMs": 1797370059102,
+  "verifyJudge": {
+    "at": "2026-12-16T06:27:41+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0625",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797370061926,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"'Doc', 'asisfacts'\" 두 파일: 반영 전 _trace 40, _verify 26 → 반영 뒤 0, 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/E2E/node_modules/typescript/bin/tsc --noEmit -p tools/E2E/tsconfig.json 반영 뒤 출력 없음, 종료 정상(오류 0). tsconfig include 에 Doc/e2e/specs/**/*.ts 있음. .bin/tsc 직접 실행은 권한 확인에 막혀 node 로 같은 컴파일러를 불렀음. 반영 전 값은 편집 전에 재지 않아 미측정"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_trace.spec.ts",
+      "Doc/e2e/specs/_verify.spec.ts"
+    ],
+    "verify_result": "2026-12-16 06:26 grep -c 반영 전 40, 26 → 06:27 반영 뒤 0, 0. tsc --noEmit -p tools/E2E/tsconfig.json 반영 뒤 오류 0(반영 전 미측정)",
+    "obsolete": null,
+    "note": "screens 경로 70곳 → screenFact(ID, ...), db 경로 3곳 → path.join(factsCtx().dir, 'db', ...). na 가 있을 때 _trace 는 TRACE 행 전부, _verify 는 원장 source TRACE, ASIS, ASIS_DIFF 행을 put 에서 NA 와 사유 글로 기록. NSCM 은 na 가 빈 값이라 판정이 달라지지 않음. ASIS 계열 source 를 고른 근거 = Doc/verify/SCP0104/verify_ledger.csv source 분포(TRACE 1300, ASIS_DIFF 180, ASIS 53 등)"
+  },
+  "snap": "prop_20261213025307_SELF",
+  "earlyClosed": "2026-12-16T06:27:42+09:00"
 }

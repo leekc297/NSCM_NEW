@@ -1,0 +1,7 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,D69,추상어,시트 탭 가시성 API.,추상어 → 대상과 값으로,FpSpread 시트 탭 가시성 API. TO-BE 는 시트 탭 개념이 없는 단일 공용 DataGrid 라 대응 호출이 성립하지 않는다(그리드는 항상 표시).,문장
+4.AS-IS↔TO-BE 매핑,D100,틀,매핑(번호가 아니라 문구 기준,'A가 아니라 B' 틀 → B 만 쓰기,AS-IS MSG00093 -> TO-BE 는 문구 대조로 MSG00097 매핑(번호가 아니라 문구 기준).,문장
+4.AS-IS↔TO-BE 매핑,A144,수식어,+BODY 모두 VALID,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"> 2026-11-06(G4) 재동기화: PKG_SCP0033 PACKAGE+BODY 모두 VALID(배포됨), SCM_ADM_PROC_M 등록 완료",문장
+4.AS-IS↔TO-BE 매핑,D160,접속,"되지 않는다. 따라서 ""설정 적용",접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,"이 화면에는 Column/Measure 설정 진입점이 없다, PIVOT 화면이 아니고 SHEET_MEASURE 미사용이며 SubTitle 에 customButtons 를 넘기지 않아(ShipmentSemiDeptDay.tsx:342) 설정 모달이 렌더되지 않는다. 따라서 ""설정 적용 후 Reset"" 상황 자체가 성립하지 않는다. 참고로 admin 컬럼 메타 변경은 mount 와 Search 마다 fetchStaticColumns 재조회(ShipmentSemiDeptDay.tsx:133)로 반영돼 stale 컬럼이 남지 않는다.",문장
+4.AS-IS↔TO-BE 매핑,D162,번역투,ataTp 를 갖고 있어(DIVI,'~을 가지고 있다' → '~이 있다',콤보 4종(DIVISION_ID/OPERATION_GROUP/DEPARTURE_DAY/VALID_YN)이 전부 cellCboDataTp 를 갖고 있어(DIVISION_ID 는 G8 로 메타 등록) 공용 엑셀이 dataMap 의 Name 을 출력한다.,문장

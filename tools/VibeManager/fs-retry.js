@@ -34,4 +34,13 @@ function writeFileAtomic(file, data, opts) {
     }
   } finally { try { fs.unlinkSync(tmp); } catch { /* 바꾸기 성공 = 임시 파일 없음 */ } }
 }
-module.exports = { writeFileSyncRetry, renameSyncRetry, writeFileAtomic, RETRY };
+/** 개선안 20261215023414_SELF: 반영 전 사본, 되돌리기의 복사도 UNKNOWN copyfile 로 1번에 실패함(12-14 13:32 workbench.js 복원 실패). 같은 방식으로 다시 시도.
+ *  fs.copyFileSync 를 부를 때마다 찾으므로 시험에서 바꿔 끼운 함수도 탐 */
+function copyFileSyncRetry(from, to, tries = 6, gapMs = 250) {
+  const t0 = Date.now();
+  for (let i = 1; ; i++) {
+    try { return fs.copyFileSync(from, to); }
+    catch (e) { if (i >= tries || !RETRY.has(e && e.code)) throw mark(e, i, t0); sleep(gapMs); }
+  }
+}
+module.exports = { writeFileSyncRetry, renameSyncRetry, writeFileAtomic, copyFileSyncRetry, RETRY };

@@ -22,7 +22,8 @@ const screenCsv = (screen, table, opts) => {
 };
 // genOutDir 만 바꾼 harness.json 사본(Doc/gen 을 지우거나 덮지 않게 함)
 const tempHarness = outDir => {
-  const cfg = readJson(harnessFile());
+  // 2026-12-16 VMO 20261213154425_SELF: 경로 키 상대 값을 절대 경로로 풀어 사본에 씀(사본 위치와 상관없이 같은 폴더)
+  const cfg = (h => { try { return require(path.join(ROOT, 'tools', 'VibeManager', 'vibe-ctx')).absHarnessPaths(h, ROOT); } catch (_) { return h; } })(readJson(harnessFile()));
   cfg.genOutDir = outDir;
   const f = path.join(outDir, '_harness.pack.json');
   fs.mkdirSync(outDir, { recursive: true });

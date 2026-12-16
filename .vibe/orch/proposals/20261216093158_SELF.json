@@ -1,0 +1,36 @@
+{
+  "id": "20261216093158_SELF",
+  "at": "2026-12-16T09:31:58+09:00",
+  "ms": 1797381118124,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_orch_batch_yield.js 의 고정 n초 대기 n곳 n n줄 을 조치가 끝날 때까지 기다리는 조건 대기로 변경 rn",
+  "title": "t_orch_batch_yield.js 의 고정 0.3초 대기 2곳(125, 150줄)을 조치가 끝날 때까지 기다리는 조건 대기로 변경",
+  "evidence": "원래 안 20261214145319_INC. 사건 20261214_144219_R12_ALL_3, .vibe/orch/selfcheck/flaky_tests.jsonl 2026-12-14T13:36:44 실패 상태값 busy true, queued 1. t_orch_batch_yield.js:125 'agent.kick(); await new Promise(r => setTimeout(r, 300))' 뒤 단언 'R12 대기열에서 꺼냄', :150 'agent.release(tok); await ... 300' 뒤 단언 '자리 놓은 뒤 대기열 0건'. 2026-12-16 09:17:56 반영 전 측정(%TEMP%/byield_diag/measure.js, child_process 종료 알림 SLOW_MS 지연): 0ms FAIL 0, 400ms FAIL 3, 1500ms FAIL 3. 같은 편집 반영 뒤 09:18:27 세 조건 모두 PASS 64 FAIL 0. 첫 반영은 안의 기대값(PASS 61, FAIL 4)이 지금 값과 달라 검증 실패 처리됨 (반영 실패한 20261214145319_INC 를 고친 안 · 원인 안 자체 문제(검증 기대값이 틀림). 반영 결과 verify_items v2 기대 'PASS 61'인데 반영 전, 반영 뒤 실측 PASS 64(2026-12-16 09:18:46, %TEMP%/byield_diag/post_plain.txt). v3 기대 '지금 FAIL 4건, 3건'인데 반영 전 실측 SLOW_MS 400 FAIL 3, 1500 FAIL 3(09:17:56). 반영 세션이 기대값을 바로잡았으나 '기대값 바로잡음 인정 안 됨'으로 v2, v3 실패 처리, 09:20:12 대상 파일 되돌림(history). 편집 자체는 반영 뒤 SLOW_MS 0, 400, 1500 모두 PASS 64 FAIL 0(09:18:27)으로 동작함. 대상 줄도 112, 137 → 지금 tools/VibeManager/test/t_orch_batch_yield.js:125(kick 뒤), :150(release 뒤)로 바뀜.)",
+  "targets": [
+    "tools/VibeManager/test/t_orch_batch_yield.js"
+  ],
+  "before_after": "변경 전: 125줄 kick 뒤, 150줄 release 뒤 300ms 고정 대기 후 단언. 변경 후: 파일 앞에 waitFor(fn, ms = 20000)(20ms 간격 확인)를 두고 두 곳을 await waitFor(() => agent.status().queued === 0 && !agent.status().busy) 로 바꿈. 단언과 기대값은 그대로 둠. 20초 안에 끝나지 않으면 종전처럼 실패함. 138줄(반영 중 R6, R9 처리 대기)과 84, 87줄 대기는 그대로 둠",
+  "verify": "1) node --check tools/VibeManager/test/t_orch_batch_yield.js = 통과. 2) node tools/VibeManager/test/t_orch_batch_yield.js = 반영 전 PASS 64 FAIL 0(2026-12-16 09:18:46 잰 값) → 반영 뒤 기대 PASS 64 FAIL 0(단언 수 변동 없음). 3) node %TEMP%/byield_diag/measure.js pre|post(저장소 루트에서 실행, SLOW_MS 0, 400, 1500 으로 -r slow.js 실행) = 반영 전 FAIL 0, 3, 3(09:17:56 잰 값) → 반영 뒤 기대 FAIL 0, 0, 0. 이번 진단 세션에서는 실행 승인이 막혀 다시 재지 못함",
+  "rollback": "tools/VibeManager/test/t_orch_batch_yield.js 를 VMO 백업에서 되돌림(시험 파일 1개만 바뀜)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 09:31:58",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261214145319_INC 에서): 개선안 20261214145319_INC verify 기대값을 지금 값으로 맞춤"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "detector",
+  "changeKind": "defect",
+  "repairOf": "20261214145319_INC",
+  "repairRoot": "20261214145319_INC",
+  "repairDepth": 1
+}

@@ -25,13 +25,27 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16 09:28:08",
+      "by": "VMO",
+      "what": "앞 차례 20261214181911_SELF 가 시간 초과 보류라 같이 보류. BATCH JOB 마무리 뒤 따로 보완(목록 .vibe/orch/batch_slow.md)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261203201717_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797242772978,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "시간 초과 보류(앞 차례 20261214181911_SELF 보류, 따로 보완)",
+  "park": {
+    "group": "slow-dep",
+    "at": "2026-12-16 09:28:08",
+    "by": "VMO(시간 초과 보류)",
+    "from": "앞 차례 보류",
+    "sec": 0,
+    "dep": "20261214181911_SELF"
+  },
+  "autoWaitMs": 1802564888622,
+  "autoTried": false
 }

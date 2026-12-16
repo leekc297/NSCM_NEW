@@ -1,0 +1,114 @@
+{
+ "proposal": {
+  "id": "20261216091010_SELF",
+  "title": "ctx_core_root.diff 와 harness.diff 옛 절 3개를 지금 소스에 맞게 다시 만듦(검증 기대값 바로잡음)",
+  "evidence": "2026-12-13 19:43:27 git apply --check: ctx_core_root.diff 3개 파일(vibe-ctx.js, vibe_ctx.py, t_vibe_ctx.js), harness.diff 3개 파일(align_check.py, ledger_diff.py, meta_live_check.py) 적용 실패. 원인은 diff 생성 뒤 원문 줄 끝 변경(CRLF/LF)과 문맥 줄 이동임. 2026-12-16 09:0x 첫 반영(20261213195720_SELF)에서 C:/Users/LG/AppData/Local/Temp/p9chk/regen.py 로 6개 파일 절을 다시 만듦. ctx_core_root.diff rc 0 failfiles 0, harness.diff failfiles 28 → 25 확인함. 기대값을 'rc 0, 0' 으로 잡아 불합격 처리됨. harness.diff 의 나머지 25개 파일은 이 안 범위 밖임. (반영 실패한 20261213195720_SELF 를 고친 안 · 원인 검증 기대값 오류. 안의 verify 는 'ctx_core_root.diff, harness.diff rc 0, 0' 이었지만, 반영 전 harness.diff 는 실패 파일이 28개임(repair_20261213195720_SELF.json result.verify_result, 2026-12-16 09:0x chk.py 'harness.diff rc 1 failfiles 28'). 안의 범위는 그중 3개(align_check.py, ledger_diff.py, meta_live_check.py)뿐임. 반영 결과 ctx_core_root.diff rc 0 failfiles 0, repo-worktree rc 0, harness.diff rc 1 failfiles 25로 맡은 6개 파일 절은 성공함. syn.py 의 apply ctx rc 0, apply harness(3 files) rc 0, node --check, py_compile 도 0임. 실패 사유는 범위 밖 25개 파일임(history 09:00:40, 편집 되돌림).)",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+   "Doc/vm_multi_project/p9/patches/harness.diff"
+  ],
+  "before_after": "6개 파일 절의 앞뒤 줄을 지금 원문 기준(줄 끝, 문맥)으로 다시 만듦. 바꾸는 내용(coreRootOf, packsDirOf 의 CORE 분기, 루트 식 치환)은 그대로 둠. vibe-ctx.js module.exports 줄은 지금 줄에 coreRoot, coreRootOf, CORE_DEFAULT_ROOT 만 더하고 readHarnessOf 는 유지함. 두 diff 의 다른 절은 바이트 그대로 둠",
+  "verify": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py 결과임. 반영 전 ctx_core_root.diff rc 1 failfiles 3, harness.diff rc 1 failfiles 28(2026-12-16 09:0x 측정, 이번 진단 때는 다시 재지 못함) → 반영 뒤 기대 ctx_core_root.diff rc 0 failfiles 0, harness.diff failfiles 25(align_check.py, ledger_diff.py, meta_live_check.py 3개가 목록에서 빠짐). harness.diff 전체 rc 는 범위 밖 25개 파일 때문에 1로 남고 판정에 쓰지 않음. python C:/Users/LG/AppData/Local/Temp/p9chk/syn.py 결과도 봄: apply ctx rc 0, apply harness(3 files) rc 0",
+  "sig": "ctx_core_root.diff 와 harness.diff 옛 절 n개를 지금 소스에 맞게 다시 만듦 rn",
+  "check": "FU",
+  "selfKey": "FU|20261209125653_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python chk.py 실행(13:42). ctx_core_root.diff rc 0 failfiles 0, repo-worktree rc 0 failfiles 0. harness.diff rc 1 failfiles 3(gen_param_map.py, judge.py, llm_review.py)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "harness.diff failfiles 3(gen_param_map.py, judge.py, llm_review.py), 대상 3개 파일은 실패 목록에 없음",
+    "note": "기대값 바로잡음 인정 안 됨. 반영 전 ctx rc 1 failfiles 3, harness rc 1 failfiles 3 → 반영 뒤 ctx rc 0 failfiles 0, harness failfiles 3(align_check.py, ledger_diff.py, meta_live_check.py 없음). harness.diff 는 10:49 재생성본에서 이미 대상 3개 절이 적용되던 상태"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "harness.diff 전체 rc 1 은 범위 밖 3개 파일 때문이며 판정에 쓰지 않음"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "python syn.py: 반영 전 apply ctx rc 1(vibe-ctx.js:235 등 3개 파일 실패), apply harness(3 files) rc 0 → 반영 뒤 apply ctx rc 0, apply harness(3 files) rc 0, node --check 2건 0, py_compile 4건 0, coreRootOf count 6, exports 줄에 coreRoot, coreRootOf, CORE_DEFAULT_ROOT 들어가고 readHarnessOf 유지"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/ctx_core_root.diff"
+  ],
+  "verify_result": "2026-12-16 13:42:09. 반영 전 chk.py: ctx rc 1 failfiles 3, harness rc 1 failfiles 3 → 반영 뒤 ctx rc 0 failfiles 0, harness rc 1 failfiles 3(범위 밖 gen_param_map.py, judge.py, llm_review.py). syn.py 반영 뒤 apply ctx rc 0, apply harness(3 files) rc 0, 구문 검사 6건 0. harness.diff 는 bak_20261216_self1337 과 cmp 동일하고 수정하지 않음",
+  "obsolete": null,
+  "note": "ctx_core_root.diff 3개 파일 절을 regen.py 로 다시 만듦(vibe-ctx.js 6절은 hunk6 exports-merge, 나머지는 fuzz0~2). 원문 줄 끝 CRLF 를 보존하려고 Edit, Write 대신 스크립트로 씀. 바뀐 줄 21 추가, 21 삭제. harness.diff 대상 3개 절은 12-16 10:49 재생성본에 이미 들어 있어 손대지 않음",
+  "followups": [
+   {
+    "title": "검증 기대값 차이 기록: harness.diff 반영 전 실패 파일이 28개가 아니라 3개임",
+    "evidence": "13:4x chk.py 반영 전 harness.diff rc 1 failfiles 3(gen_param_map.py, judge.py, llm_review.py). 안의 기대값은 09:0x 측정 28개 기준의 25개",
+    "targets": [],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "기대값 harness failfiles 25 → 3",
+    "verify": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py, 지금 잰 값 harness failfiles 3",
+    "rollback": "없음",
+    "impact": "fix"
+   },
+   {
+    "title": "harness.diff 의 gen_param_map.py, judge.py, llm_review.py 절이 지금 원문에 적용되지 않음",
+    "evidence": "chk.py 13:42 'error: tools/Harness/verify/gen_param_map.py: patch does not apply' 외 2건",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/harness.diff"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "3개 파일 절을 지금 원문 기준으로 다시 만들고 바꾸는 내용은 그대로 둠",
+    "verify": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py, 지금 harness.diff rc 1 failfiles 3 → 기대 rc 0 failfiles 0",
+    "rollback": "harness.diff 를 .bak 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "13:37:30 VMO 자동(게이트 통과 조건): 승인",
+  "13:40:55 VMO: 반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9974, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/make_docs.py, tools/Docs/manual_capture.js), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1337",
+  "13:41:16 VMO: 반영 시작",
+  "13:42:39 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:42:39 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 13:42:09. 반영 전 chk.py: ctx rc 1 failfiles 3, harness rc 1 failfiles 3 → 반영 뒤 ctx rc 0 failfiles 0, harness rc 1 failfiles 3(범위 밖 gen_param_map.py, judge.py, llm_review.py). syn.py 반영 뒤 apply ctx rc 0, apply harness(3 files) rc 0, 구문 검사 6건 0. harness.diff 는 bak_2026 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261213195720_SELF",
+ "heldFollowups": [
+  {
+   "title": "검증 기대값 차이 기록: harness.diff 반영 전 실패 파일이 28개가 아니라 3개임",
+   "evidence": "13:4x chk.py 반영 전 harness.diff rc 1 failfiles 3(gen_param_map.py, judge.py, llm_review.py). 안의 기대값은 09:0x 측정 28개 기준의 25개",
+   "targets": []
+  },
+  {
+   "title": "harness.diff 의 gen_param_map.py, judge.py, llm_review.py 절이 지금 원문에 적용되지 않음",
+   "evidence": "chk.py 13:42 'error: tools/Harness/verify/gen_param_map.py: patch does not apply' 외 2건",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/harness.diff"
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "id": "20261216091011_SELF",
+   "title": "harness.diff 의 나머지 25개 파일 절을 지금 원문 기준으로 다시 만듦(기대값 바로잡음 1건 포함)",
+   "before_after": "25개 파일 절을 지금 원문 기준(줄 끝, 문맥)으로 다시 만듦. 바꾸는 내용은 그대로 둠. 재생성 스크립트 C:/Users/LG/AppData/Local/Temp/p9chk/regen.py <diff> <파일>... 를 그대로 쓸 수 있음",
+   "verify": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py: 지금 harness.diff rc 1 failfiles 25 → 기대 rc 0 failfiles 0",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/harness.diff"
+   ]
+  }
+ ],
+ "openFixes": [],
+ "blockers": []
+}

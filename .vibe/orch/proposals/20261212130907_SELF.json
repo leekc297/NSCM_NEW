@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:09:07+09:00",
   "ms": 1797048547303,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/sp_branch_check.py|시험파일의문구와msg코드가n줄의화면코드대조문구에들어가asis문구",
   "title": "사용자 지시 R561 같은 문제: tools/Harness/verify/sp_branch_check.py:164 시험 파일의 문구와 MSG 코드가 177~178 줄의 '화면 코드' 대조 문구에 들어가 AS-IS 문구가 FOUND 로 판정됨. 175 줄도 같음",
   "evidence": "규칙 R561 \"TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌\" (원래 지시 2026-12-09 00:47 \"planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요\") · tools/Harness/verify/sp_branch_check.py:164 if f.endswith(('.ts', '.tsx')): fe_txt += open(os.path.join(dp, f), encoding='utf-8', errors='replace').read() + '\\n'",
@@ -18,7 +18,48 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:53:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:54:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0554"
+    },
+    {
+      "at": "2026-12-16T05:54:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:55:22+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/sp_branch_check.py, tools/harness/verify/sp_branch_check.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전(2026-12-16 05:54:14): python -m py_compile 통과, --selftest 3/3. 반영 뒤(05:54:32): py_compile OK_compile, --selftest 'OK 시험 파일 제외(R561)' 포함 4/4. v1 node tools/VibeManager/test/run_all.js 는 묶음 끝 VMO 게이트가 실행하므로 미실행(blocked) · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-54-06_20261212130907SELF_claude_orch.log",
+      "sec": 72,
+      "costUsd": 0.5480236,
+      "files": [
+        "tools/Harness/verify/impl_engine.py",
+        "tools/Harness/verify/sp_branch_check.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "TO-BE 소스 추출기와 화면 목록 생성기는 시험 파일(*.test.*, *.spec.*, __tests__)을 화면, 소스 대상에서 뺌 규칙을 tools/Harness/verify/sp_branch_check.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +69,49 @@
   "check": "S13",
   "selfKey": "S13|R561|tools/Harness/verify/sp_branch_check.py",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368036072,
+  "autoFp": "d5d13e3bb5",
+  "applyStartMs": 1797368046194,
+  "aiEndMs": 1797368118356,
+  "verifyJudge": {
+    "at": "2026-12-16T05:55:22+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0554",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368881419,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Harness/verify/sp_branch_check.py"
+    ],
+    "verify_result": "반영 전(2026-12-16 05:54:14): python -m py_compile 통과, --selftest 3/3. 반영 뒤(05:54:32): py_compile OK_compile, --selftest 'OK 시험 파일 제외(R561)' 포함 4/4. v1 node tools/VibeManager/test/run_all.js 는 묶음 끝 VMO 게이트가 실행하므로 미실행(blocked)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 같은 묶음의 다른 안 편집이 섞여 묶음 끝 VMO 게이트가 1회 실행함. 대신 py_compile 와 --selftest 4/4 통과"
+      }
+    ],
+    "obsolete": null,
+    "note": "164, 175줄 대상 os.walk 에서 __tests__, node_modules 폴더를 빼고 is_screen_src 로 *.test.*, *.spec.* 파일을 뺌. 메뉴 ID 검색(현재 185줄)은 시험 파일을 뺀 txt 로 함. 웹뷰 파일 아님",
+    "followups": []
+  },
+  "snap": "prop_20261212130907_SELF"
 }

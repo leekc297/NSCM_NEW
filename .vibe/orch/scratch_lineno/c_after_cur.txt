@@ -1,0 +1,11 @@
+count 0
+CH SCP0016 analysis | SetSpreadColumn 호출 조건: 조회 결과 Rows.Count > 0, Bucket 변경과 Sum 변경 때 siMain != null, 근거: 901, 1202 => SetSpreadColumn 호출 조건: 조회 결과 Rows.Count > 0, Bucket 변경과 Sum 변경 때 siMain != null
+CH SCP0018 analysis | NotISO 날짜 컬럼 DAY_CODE "SAT" 파랑, "SUN" 빨강 글자색, 근거: 427 => NotISO 날짜 컬럼 DAY_CODE "SAT" 파랑, "SUN" 빨강 글자색
+CH SCP0055 analysis | dtBase 보다 이전 월은 컬럼 1개, 헤더 2행 'Result', 근거: 200, 203 => dtBase 보다 이전 월은 컬럼 1개, 헤더 2행 'Result'
+CH SCP0055 analysis | dtBase 보다 이후 월은 컬럼 1개, 헤더 2행 'Plan', 근거: 209, 212 => dtBase 보다 이후 월은 컬럼 1개, 헤더 2행 'Plan'
+CH SCP0055 analysis | 월 컬럼 헤더 1행 형식 yy/MM, 필드명 형식 yyMM, 폭 70, 근거: 200, 209, 218, 225 => 월 컬럼 헤더 1행 형식 yy/MM, 필드명 형식 yyMM, 폭 70
+CH SCP0105 analysis | ChangeColumnNameToCodeName 이 DataTable 컬럼명을 CODE, NAME 으로 바꿈, 근거: 896, 901 => ChangeColumnNameToCodeName 이 DataTable 컬럼명을 CODE, NAME 으로 바꿈
+CH SSP0026 analysis | chkPastPeriod가 해제되어 있고, SUM 헤더 컬럼이 아니며, date > colDate이면 컬럼의 Visible을 chkPastPeriod.Checked로 둡니다. Designer에서는 chkPastPeriod가 Checked=true, Visible=false입니다, 근거: => chkPastPeriod가 해제되어 있고, SUM 헤더 컬럼이 아니며, date > colDate이면 컬럼의 Visible을 chkPastPeriod.Checked로 둡니다. Designer에서는 chkPastPeriod가 Checked=true, Visible=false입니다
+CH SSP0026 analysis | COLUMN_NAME에 B_가 들어 있으면 컬럼을 숨깁니다, 근거: 531 => COLUMN_NAME에 B_가 들어 있으면 컬럼을 숨깁니다
+CH SSP0026 analysis | DAY_CODE가 SAT이면 파랑, SUN이면 빨강 글자색입니다, 근거: 542 => DAY_CODE가 SAT이면 파랑, SUN이면 빨강 글자색입니다
+changed 9 dropped ['1202', '200', '203', '209', '212', '218', '225', '2960', '427', '531', '542', '896', '901'] 16

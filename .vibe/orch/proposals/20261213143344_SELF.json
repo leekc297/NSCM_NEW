@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:33:44+09:00",
   "ms": 1797140024558,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "python vibe_ctx.py resolve 의 agentmodel 고정 기본값을 js 와 같이 목록 최상위 opus 로 바꿈 rn",
   "title": "Python vibe_ctx.py resolve 의 agentModel 고정 기본값을 JS 와 같이 목록 최상위 Opus 로 바꿈(R492)",
   "evidence": "tools/Harness/vibe_ctx.py:460 은 get('agentModel') or 'claude-opus-5-5'. vibe-ctx.js resolve 는 설정이 비면 model-list.js defaultModel 로 modelList 의 최상위 Opus 를 씀(t_vibe_ctx.js C9). 2026-12-13 실행: agentModel '' 와 modelList [claude-opus-9-1] 을 주면 Python = claude-opus-5-5. tools 아래 *.py 에서 agentModel 을 읽는 다른 줄은 Grep 0건. 관련 안 20261212020226_SELF 는 extension.js, 20261212174359_SELF 는 package.json 기본값만 대상임",
@@ -19,12 +19,141 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:52:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:52:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0552"
+    },
+    {
+      "at": "2026-12-16T05:52:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:56:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(5.9초) · 57.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:56:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-16 05:54 반영 전 python resolve agentModel 3사례 [claude-opus-5-5, claude-opus-5-5, sonnet] → 반영 뒤 [claude-opus-9-1, opus, sonnet]. python -m py_compile vibe_ctx.py 통과, node --check t_vibe_ctx.js 통과. node tools/VibeManager/test/t_vibe_ctx.js 출력 'PASS C9 JS·Python agentModel 3사례 차이 0', 'ALL PASS   · 변경 35개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-52-20_20261213143344SELF_claude_orch.log",
+      "sec": 191,
+      "costUsd": 0.9504778,
+      "files": [
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/golden.py",
+        "tools/E2E/run-e2e.cmd",
+        "tools/Harness/actions-checklist.js",
+        "tools/Harness/check-pkg.js",
+        "tools/Harness/check.js",
+        "tools/Harness/gap.js",
+        "tools/Harness/gen-pkg.js",
+        "tools/Harness/gen-register-sql.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/harness_pipeline.cmd",
+        "tools/Harness/harness_pkg.cmd",
+        "tools/Harness/harness_repair.cmd",
+        "tools/Harness/hooks/harness-stop-gate.ps1",
+        "tools/Harness/lib/dyncol.js",
+        "tools/Harness/mine-examples.js",
+        "tools/Harness/pipeline.js",
+        "tools/Harness/repair-loop.js",
+        "tools/Harness/snapshot.js",
+        "tools/Harness/suggest-rules.js",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/impl_engine.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/Harness/verify/sp_branch_check.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/Harness/vibe_ctx.py",
+        "tools/Recon/recon.js",
+        "tools/TobeFacts/src/fe.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204203205_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367934386,
+  "autoFp": "d5d13e3bb5",
+  "applyStartMs": 1797367940590,
+  "aiEndMs": 1797368131836,
+  "verifyJudge": {
+    "at": "2026-12-16T05:55:35+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(5.9초) · 57.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0552",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368193043,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_vibe_ctx.js C9 에 JS·Python 대조를 추가해 실행. 출력 'PASS C9 JS·Python agentModel 3사례 차이 0', 'ALL PASS  71'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 python vmo_am_probe.py 출력 [\"claude-opus-5-5\", \"claude-opus-5-5\", \"sonnet\"]. 첫 사례 Python claude-opus-5-5, JS claude-opus-9-1 로 차이 재현. 반영 뒤 첫 사례 claude-opus-9-1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "나머지 2사례 반영 전 측정: 빈 값 + 빈 목록 = claude-opus-5-5(JS opus 와 다름), sonnet = sonnet. 반영 뒤 opus, sonnet"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 뒤 probe 출력 [\"claude-opus-9-1\", \"opus\", \"sonnet\"] (2026-12-16 05:54:37), JS C9 값과 3사례 차이 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-16 05:54 반영 전 python resolve agentModel 3사례 [claude-opus-5-5, claude-opus-5-5, sonnet] → 반영 뒤 [claude-opus-9-1, opus, sonnet]. python -m py_compile vibe_ctx.py 통과, node --check t_vibe_ctx.js 통과. node tools/VibeManager/test/t_vibe_ctx.js 출력 'PASS C9 JS·Python agentModel 3사례 차이 0', 'ALL PASS  71' (2026-12-15T20:54:55Z). run_all.js 전체 시험은 지시대로 미실행이며 VMO 게이트가 실행함",
+    "obsolete": null,
+    "note": "vibe_ctx.py 에 default_model(claude_model_set, model_list)을 추가함. model-list.js defaultModel/top/rankOf 와 같은 규칙: 설정 trim 값, 비면 claude- 로 시작하고 등급 opus 인 항목 중 버전 높은 순(짧은 쪽 0 채움), 출시일 최근 순, 앞 항목 순, 없으면 'opus'. resolve 540행 agentModel 이 이 함수를 씀. 앞선 반영 20261213154423_SELF, 20261205164437_SELF 는 agentModel 줄을 바꾸지 않았음(반영 전 505행 'claude-opus-5-5' 확인). 고치기 직전 대상 줄을 다시 읽음."
+  },
+  "snap": "prop_20261213143344_SELF",
+  "earlyClosed": "2026-12-16T05:56:33+09:00"
 }

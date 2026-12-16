@@ -36,6 +36,8 @@ SET TRIMSPOOL ON
 SET SQLBLANKLINES ON
 ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
 """
+# 클라우드 SPOOL 저장 폴더(R596). 클라우드에 이미 있는 작업 폴더라 HOST mkdir 없이 열림. 없는 하위 폴더는 SP2-0556 으로 실패해(2026-12-14 회신) 쓰지 않음
+SPD = 'C:\\TRANFILE\\RECEIVE\\'
 
 
 def w(f, s):
@@ -55,7 +57,7 @@ def prepare():
     setup = open(os.path.join(vt.OUT, '00_SETUP.sql'), encoding='utf8').read()
     setup = setup[setup.index('ALTER SESSION SET CURRENT_SCHEMA'):]
     setup = setup[setup.index('\n') + 1:]
-    s = '-- 1. 시험 엔진 설치, 케이스 목록 저장, 실행 전 점검, 문자와 메일 차단. 점검에 걸리면 사유를 보이고 멈춤(차단하지 않음)\n' + H + 'SPOOL SSP_VT_01_PREPARE.log\n' + setup
+    s = '-- 1. 시험 엔진 설치, 케이스 목록 저장, 실행 전 점검, 문자와 메일 차단. 점검에 걸리면 사유를 보이고 멈춤(차단하지 않음)\n' + H + 'SPOOL ' + SPD + 'SSP_VT_01_PREPARE.log\n' + setup
     s += """
 BEGIN
   EXECUTE IMMEDIATE 'CREATE TABLE ZZ_SSPVT_CASE (CASE_ID VARCHAR2(20) PRIMARY KEY, SORT_NO NUMBER, KIND_NO NUMBER, KIND VARCHAR2(10), GRP VARCHAR2(60), SP_NAME VARCHAR2(128), TITLE VARCHAR2(600), LINE_REF VARCHAR2(300), COND VARCHAR2(1000), FORCE_TXT VARCHAR2(1000), EXPECT VARCHAR2(1000), WHEN_TXT VARCHAR2(200), SLOT VARCHAR2(10), INHOUSE VARCHAR2(300))';
@@ -140,7 +142,7 @@ SPOOL OFF
 
 
 def runfile(f, head, cs, cond):
-    s = f"-- {head}. 케이스 {len(cs)}건을 차례로 실행하고 건마다 바로 되돌림. 오류가 나도 다음 케이스로 넘어감. 오늘 PASS 한 케이스는 다시 실행하지 않음(멈췄으면 이 파일을 다시 실행)\n" + H + f'SPOOL SSP_VT_{f[:-4]}.log\n' + GUARD
+    s = f"-- {head}. 케이스 {len(cs)}건을 차례로 실행하고 건마다 바로 되돌림. 오류가 나도 다음 케이스로 넘어감. 오늘 PASS 한 케이스는 다시 실행하지 않음(멈췄으면 이 파일을 다시 실행)\n" + H + f'SPOOL {SPD}SSP_VT_{f[:-4]}.log\n' + GUARD
     for i, x in enumerate(cs):
         b = vt.block(x); assert b.startswith('BEGIN\n')
         b = f"BEGIN\n  IF ZZ_SSPVT.F_DONE('{x['id']}') THEN DBMS_OUTPUT.PUT_LINE('[오늘 PASS, 건너뜀] {x['id']}'); RETURN; END IF;\n" + b[6:]
@@ -149,10 +151,10 @@ def runfile(f, head, cs, cond):
 
 
 # ---------------------------------------------------------------- 증빙
-HTML = r"""-- 증빙 HTML(%(KN)s). 화면 출력이 SSP_VT_EVIDENCE_%(K)s_%(E)s.html 로 저장됨. 브라우저에서 열어 PDF 로 저장
+HTML = r"""-- 증빙 HTML(%(KN)s). 화면 출력이 C:\TRANFILE\RECEIVE\SSP_VT_EVIDENCE_%(K)s_%(E)s.html 로 저장됨. 브라우저에서 열어 PDF 로 저장
 """ + H.replace('SET LINESIZE 250', 'SET LINESIZE 32767').replace('SET PAGESIZE 300', 'SET PAGESIZE 0') + r"""
 SET TERMOUT OFF
-SPOOL SSP_VT_EVIDENCE_%(K)s_%(E)s.html
+SPOOL C:\TRANFILE\RECEIVE\SSP_VT_EVIDENCE_%(K)s_%(E)s.html
 DECLARE
   V VARCHAR2(32767); N NUMBER := 0; DB VARCHAR2(100);
   PROCEDURE W(P VARCHAR2) IS BEGIN DBMS_OUTPUT.PUT_LINE(P); END;

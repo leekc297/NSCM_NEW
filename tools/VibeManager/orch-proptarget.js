@@ -98,10 +98,11 @@ function newFileTarget(pr, n, ts, root) {
 // 2026-12-03 사용자 지시 '사람 승인이 필요한 부분도 권장안으로 처리': 저장소 밖 대상(%TEMP%/…, C:/…)은 환경변수를 풀어 실제 경로로 있는지 봄(종전 = 저장소 기준으로 붙여 늘 '없음', 20261202155729_SELF)
 const envAbs = t => { const s = String(t || '').replace(/\s*\(.*$/, '').trim().replace(/%([A-Za-z_]\w*)%/g, (m, k) => process.env[k] || process.env[k.toUpperCase()] || m); return /^[A-Za-z]:[\\/]/.test(s) ? s : ''; };
 /** 저장소에 없고 새 파일로 볼 근거도 없는 대상(정리된 경로). .vibe 아래와 빈칸 있는 이름(DB 객체 등)은 보지 않음 */
+// 개선안 20261213054324_SELF(R566): 저장소 밖 대상도 새 파일 표시(newFiles, 끝 '(신규)')를 파일 유무보다 먼저 봄. fields() 가 절대 경로 newFiles 를 버리므로 '(신규)' 표시로도 통과. 표시 없는 없는 파일은 종전대로 실패
 function missing(pr, root) {
   const ts = targets(pr); const nf = newFiles(pr); const base = t => t.split('/').pop().toLowerCase();
   const newMark = t => /신규|새 파일|new\b/i.test(t) || (() => { const b = base(norm(t)); const ba = String(pr.before_after || '').toLowerCase(); if (!b) return false; let i = ba.indexOf(b); while (i >= 0) { if (/신규|새로 만듦|새 파일/.test(ba.slice(i + b.length, i + b.length + 24))) return true; i = ba.indexOf(b, i + 1); } return false; })();
-  return ((pr && pr.targets) || []).map(String).filter(t => { const ab = envAbs(t); if (ab) { try { return !fs.existsSync(ab); } catch { return true; } } const n = norm(t); if (!n || /^\.vibe\//.test(n) || has(nf, n) || newMark(t) || /\s/.test(n)) return false; try { return !fs.existsSync(path.join(root, n)) && !newFileTarget(pr, n, ts, root); } catch { return false; } }).map(norm);
+  return ((pr && pr.targets) || []).map(String).filter(t => { const ab = envAbs(t); if (ab) { if (has(nf, norm(t)) || newMark(t)) return false; try { return !fs.existsSync(ab); } catch { return true; } } const n = norm(t); if (!n || /^\.vibe\//.test(n) || has(nf, n) || newMark(t) || /\s/.test(n)) return false; try { return !fs.existsSync(path.join(root, n)) && !newFileTarget(pr, n, ts, root); } catch { return false; } }).map(norm);
 }
 /** 등록할 때 저장할 칸. newFiles = 저장소에 없고 상위 폴더가 있는 것만, deletes = targets 에 있는 것만. 0건이면 칸을 두지 않음 */
 function fields(o, root) {

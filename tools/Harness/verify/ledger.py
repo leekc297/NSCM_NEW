@@ -31,7 +31,7 @@ def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
 # 기대값 원천과 TO-BE RULE 원천(개선안 20261205161948_SELF) = 맥락 해석기 vibe_ctx.resolve() 의 project.expectDir, project.tobeRules
-#   전환(NSCM) = Doc/asisfacts, tools/Harness/rules 그대로. 신규(greenfield, generative) = 요구 원장 폴더(project.json paths.spec)
+#   전환(NSCM) = Doc/asisfacts, tools/Harness/rules 그대로. 신규(greenfield, generative) = 요구 원장 폴더 <paths.doc>/spec(g6_spec.js 출력, 개선안 20261213091430_SELF)
 #   자기 시험 등이 ROOT 를 바꾸면 그 ROOT 기준 종전 경로
 _XCTX = {}
 
@@ -396,7 +396,7 @@ def main():
     #   (D2 = D1 동적 컬럼 COND 로 · B5 = B4 필터 원천 대조로 · A9 = 동적 헤더 검사 — 각각 기존 행이 맡는다)
     add('RULE_SCREEN', 'H11', f'{mid} 화면', area='화면', expected='조회·저장 요청 중 로딩 표시(progressbar/스피너)가 보이고 완료 후 사라짐 · 서버 호출 중 무반응 0', method='E2E')
     # P7(b) 2026-11-06: 필수 조건 알림을 검사기가 자동으로 채워 넘긴 사실을 기록 — 'Ver. ALL 인데 선택 요구' 같은 기본값 결함을 자동 채움이 우회해 PASS 로 만들지 않게(SCP0016)
-    add('RULE_SCREEN', 'G6', f'{mid} 필수 조건 자동 채움(검사기 우회 기록)', area='조회조건', expected='필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0 — 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정)', method='E2E')
+    add('RULE_SCREEN', 'G6', f'{mid} 필수 조건 자동 채움(검사기 우회 기록)', area='조회조건', expected='필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0 — 1회 이상이면 그 조건의 기본값·ALL 처리를 사람이 판정', method='E2E')
     plan_p = P('Doc', 'e2e', 'specs', f'{mid}.plan.json')
     try:
         plan = json.load(open(plan_p, encoding='utf-8')) if os.path.exists(plan_p) else {}
@@ -439,7 +439,7 @@ def main():
             add('SEARCH', 'G10', f"조회조건 {f.get('label') or f.get('asis')}", area='조회조건', expected='입력칸에서 Enter(한글 조합 중 제외) → 연결 팝업 열림(아이콘 클릭과 같음)', asis_ref=f"AS-IS {f.get('asis')} 팝업 연결 입력칸 · plan.json fields", method='E2E', note=json.dumps({'labels': f.get('labels') or [f.get('label')]}, ensure_ascii=False))
     for b in plan.get('buttons') or []:
         if b.get('kind') == 'subtitle-custom' and b.get('tobe'):
-            add('RULE_SCREEN', 'M2', f"{mid} 버튼 {b.get('label') or b.get('tobe')}", area='버튼', expected='클릭 시 요청(call-proc)·팝업·다운로드·메시지 중 하나가 5초 안에 발생 — 무반응 0', asis_ref=f"AS-IS {b.get('asis')} · TO-BE {b.get('tobe')}", method='E2E', note=json.dumps({'tobe': b.get('tobe'), 'label': b.get('label')}, ensure_ascii=False))
+            add('RULE_SCREEN', 'M2', f"{mid} 버튼 {b.get('label') or b.get('tobe')}", area='버튼', expected='클릭 시 서버 호출·팝업·다운로드·메시지 중 하나가 5초 안에 발생 — 무반응 0', asis_ref=f"AS-IS {b.get('asis')} · TO-BE {b.get('tobe')}", method='E2E', note=json.dumps({'tobe': b.get('tobe'), 'label': b.get('label')}, ensure_ascii=False))
     # F9 주/월 입력 수량의 일자 배분 — Bucket 조회조건(Weekly/Daily 전환)과 저장이 있고 동적 컬럼 패밀리가 있는 화면만(AS-IS DefaultBucketDay 룩업 · GAP-7 · GAPPI-4)
     has_bucket = any(re.search(r'bucket', str(f.get('label') or '') + ' ' + ' '.join(f.get('labels') or []), re.I) for f in (plan.get('fields') or []))
     if has_bucket and plan.get('hasSave') and os.path.exists(os.path.join(sdir, 'dyn_columns.csv')):

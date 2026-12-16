@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","in_function","context","binding","header","width","visible","isReadOnly","dataType","format","other_props","via"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","177","leaf","leaf","bindingOf(b)","b.label","width","true","true","","","align allowMerging allowSorting allowDragging","object"

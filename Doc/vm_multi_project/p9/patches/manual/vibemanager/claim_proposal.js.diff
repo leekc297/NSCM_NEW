@@ -1,8 +1,8 @@
 diff --git a/tools/VibeManager/claim_proposal.js b/tools/VibeManager/claim_proposal.js
 --- a/tools/VibeManager/claim_proposal.js
 +++ b/tools/VibeManager/claim_proposal.js
-@@ -12,7 +12,7 @@
- //     자기 세션 편집은 뺌(CLAUDE_CODE_SESSION_ID 또는 --session <세션 id>). 시험 파일과 기록 문서 겹침은 종전대로 WARN 만 냄. 끄기 = harness.json orch.busyCheck false(종전 WARN 만 남음)
+@@ -15,7 +15,7 @@
+ //     park, autoWaitMs, batchWait 와 보류 문구(waitNote)를 같이 지우고, 재취합 요청 ids 와 미룬 목록(deferred)에서 빼고, order 에 넣고 이력 1줄을 남김. 손으로 JSON 을 고치지 않음
  const fs = require('fs'); const path = require('path');
  const argv0 = process.argv.slice(2); const ri = argv0.indexOf('--root'); const rootArg = ri >= 0 ? argv0.splice(ri, 2)[1] : '';
 -const root = rootArg ? path.resolve(rootArg) : path.resolve(__dirname, '..', '..'); const dir = path.join(root, '.vibe', 'orch', 'proposals');

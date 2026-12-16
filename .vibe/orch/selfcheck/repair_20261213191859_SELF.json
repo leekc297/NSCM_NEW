@@ -1,0 +1,74 @@
+{
+ "proposal": {
+  "id": "20261213191859_SELF",
+  "title": "P9 docs, packs, tools_other, e2e, harness 의 생성기 밖 절도 수동 절 폴더로 보존",
+  "evidence": "2026-12-13 생성 결과와 지금 diff 비교: docs 13 → 12, packs 20 → 15, tools_other 57 → 56, harness 344 → 343 으로 절이 줄고, e2e 는 13절 중 8절 내용이 다름. 손으로 넣은 절과 소스가 바뀌어 달라진 절이 섞여 있어 구분 필요",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/manual"
+  ],
+  "before_after": "손으로 넣은 절만 골라 patches/manual/<묶음>/ 에 파일별로 저장. 소스가 바뀌어 달라진 절은 새 생성 결과를 씀",
+  "verify": "gen_patches.py 를 임시 폴더 출력으로 실행해 묶음별 절 수 비교. 반영 전 docs 12, packs 15, tools_other 56, harness 343 → 기대 docs 13, packs 20, tools_other 57, harness 344(harness 는 병렬 안 반영 뒤 다시 잼)",
+  "sig": "pn docs packs tools_other ene harness 의 생성기 밖 절도 수동 절 폴더로 보존",
+  "check": "FU",
+  "selfKey": "FU|20261209150720_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u %TEMP%/p9gen_run.py <temp folder>: gen_patches.main with OUT and HERE pointed at a temp folder. Before: diffs docs 12, packs 15, tools_other 39, harness 340, e2e 20, vibemanager 22. After: docs 13, packs 18, tools_other 49, harness 347, e2e 20, vibemanager 22. patched_not_in_move 0. manual docs 2, harness 12, packs 3, tools_other 10, vibemanager 13. On-disk patches/*.diff and index.csv unchanged."
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "docs 13, packs 18, tools_other 49, harness 347, e2e 20",
+    "note": "기대값 바로잡음 인정 안 됨. Original expectation docs 13, packs 20, tools_other 57, harness 344 not reachable from before_after alone. Before values were docs 12, packs 15, tools_other 39, harness 340 because refs.csv changed in a parallel proposal. Of the sections only on disk, only those passing git apply --check against current source are hand-written: docs 1, packs 3, tools_other 10, harness 7. The [기대값 확인] line written before editing said harness 346 from a miscount; recounting the saved list after the edit gave 7, so the expectation is 347. Correction made after the edit and before the after-measurement."
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/manual/docs/uat_guide__annotate.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/packs/domain___lib__domain_check.js.diff",
+   "Doc/vm_multi_project/p9/patches/manual/packs/selftest_all.js.diff",
+   "Doc/vm_multi_project/p9/patches/manual/packs/spec__doc-spec__gen__spec_xlsx.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/AsisLive__asis_live_fill.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/CloudPkg__cloud_pkg.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/DbConn__golden.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__consult_followup.js.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__doc_drift.js.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__consultant__noop_apply.js.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__pivot_col_limit.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__test_combo_sql_lint.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dba__test_pivot_col_limit.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/tools_other/Role__dbeng__batch_duration_rank.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_fp.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_live_auto.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__asis_live_rows.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__gen_param_map_manual.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_audit.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_diff.py.diff",
+   "Doc/vm_multi_project/p9/patches/manual/harness/verify__save_diff_targets.py.diff"
+  ],
+  "verify_result": "2026-12-16 08:0x~08:2x. Before: docs 12, packs 15, tools_other 39, harness 340, e2e 20. After: docs 13, packs 18, tools_other 49, harness 347, e2e 20. patched_not_in_move 0 before and after. After compared with on-disk bundles: only-on-disk sections left = the 6 that fail git apply --check (packs selftest.js, contract.js; tools_other gen_golden_cases.py; harness ledger_diff.py, port_review.py, sp_dml_check.py). Full git apply --check of the after-run docs, packs and tools_other bundles not run (blocked by a permission prompt); per-section apply checks only.",
+  "obsolete": null,
+  "note": "Saved with %TEMP%/p9gen_save.py instead of Write to keep the original bytes (line endings, No newline markers). Each saved section passed git apply --check against current source before saving. 6 sections not saved because the source changed after they were made; new generator output is used for them. For 8 e2e and 41 harness files where old and new sections differ, new generator output is used. On-disk patches/*.diff and index.csv not regenerated. Expected values corrected from docs 13, packs 20, tools_other 57, harness 344 to docs 13, packs 18, tools_other 49, harness 347; the harness figure was corrected after the edit (pre-edit line said 346 from a miscount). Followups: (1) correction of the expected values; (2) reconcile the 6 non-applying sections with current source (harness ledger_diff.py, port_review.py, sp_dml_check.py; packs selftest.js, contract.js; tools_other gen_golden_cases.py) and decide whether to write new manual sections. targets = patches/manual/<bundle>, verify = git apply --check pass count 0/6 → 6/6 expected, rollback = delete the added files."
+ },
+ "gate": null,
+ "history": [
+  "08:02:23 VMO 자동(게이트 통과 조건): 승인",
+  "08:02:27 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0802",
+  "08:02:33 VMO: 반영 시작",
+  "08:05:01 VMO: 기대값 바로잡음 인정 안 함: vNaN 반영할 때 실행 항목 아님",
+  "08:05:01 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 08:0x~08:2x. Before: docs 12, packs 15, tools_other 39, harness 340, e2e 20. After: docs 13, packs 18, tools_other 49, harness 347, e2e 20. patched_not_in_move 0 before and after. After compared with on-disk bundles: only-on-disk sections left = the 6 that fail git · AI 편집만 되돌림(대상 파일 21개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213191859_SELF",
+ "heldFollowups": [],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

@@ -1,0 +1,4 @@
+﻿"page_key","menu_id","file","line","in_function","component","props"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","41","PopupSearchInput","InputField","disabled=disabled | value=text"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","60","PopupSearchInput","Button","disabled=disabled"
+"spms-demand/components/popup-search-input","","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","64","PopupSearchInput","FunctionSearchIcon",""

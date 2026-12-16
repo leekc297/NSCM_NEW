@@ -1,0 +1,25 @@
+diff --git a/tools/Role/consultant/noop_apply.js b/tools/Role/consultant/noop_apply.js
+--- a/tools/Role/consultant/noop_apply.js
++++ b/tools/Role/consultant/noop_apply.js
+@@ -90,10 +90,10 @@
+ }
+ 
+ function run(opt) {
+-  const root = opt.root;
++  const root = opt.root; const ctx = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const toolsDir = path.resolve(root) === path.resolve(ctx.projectRoot()) ? ctx.toolsRoot() : path.join(root, 'tools');
+   const recs = readJsonl(path.join(root, '.vibe/orch/history/cl_records.jsonl'));
+   const times = applyTimes(path.join(root, '.vibe/orch/events.jsonl'));
+-  const rb = rollbackLines(path.join(root, 'tools/VibeManager/CHANGELOG.md'));
++  const rb = rollbackLines(path.join(toolsDir, 'VibeManager/CHANGELOG.md'));
+   const propDir = path.join(root, '.vibe/orch/proposals');
+ 
+   // id 별 반영 기록과 되돌림 여부
+@@ -196,7 +196,7 @@
+   const a = process.argv.slice(2);
+   if (a.includes('--selftest')) process.exit(selftest());
+   const get = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+-  const root = path.resolve(get('--root') || path.join(__dirname, '..', '..', '..'));
++  const root = path.resolve(get('--root') || require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot());
+   const rows = run({ root, date: get('--date'), all: a.includes('--all') });
+   const txt = rows.map(r => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : '');
+   const out = get('--out');

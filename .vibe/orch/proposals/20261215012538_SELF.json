@@ -3,7 +3,7 @@
   "at": "2026-12-15T01:25:38+09:00",
   "ms": 1797265538685,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn bakkeep subdirs",
   "title": "백업 보관 규칙(bakKeep)이 tools/VibeManager/test 와 tools/Harness/verify 폴더의 7일 지난 백업도 옮기게 함",
   "evidence": "입력 checks 에 없는 항목임. 반복 수정 파일의 시험을 찾다가 발견함. tools/VibeManager/orch-selfcheck.js:571 BAK_DIRS = ['VibeManager', 'Harness'] 이고 590줄은 그 폴더의 1층 파일만 봄(하위 폴더로 내려가지 않음). 반면 orch-improve.js:1293 은 대상 파일 옆에 .bak_<태그> 를 만들어 시험 파일 백업이 test 폴더에 쌓임. 2026-12-15 파일 이름 검색(Glob) 실측: tools/VibeManager/test/*.bak_* 31,412개(그중 이름 날짜 12-01 ~ 12-07 이 7,785개), tools/VibeManager 1층 1,095개, tools/Harness/verify/*.bak_* 953개(그중 11월과 12-01 ~ 12-07 이 791개). test 폴더 크기 628MB(du -sm, 백업이 아닌 파일 포함). .vibe/orch/bak/moved.jsonl 에 from 이 tools/VibeManager/test/ 또는 tools/Harness/verify/ 인 줄 0건. 1층 이동은 동작 중임(마지막 줄 2026-12-15 00:07:31 tools/Harness/gen.js.bak_20261208_self2309). S10 은 하위 2단계까지 센 bakRepo 를 info 에만 적고 주의 항목으로 올리지 않아(618, 626줄) 자가진단에 나오지 않음. 반증 확인: tools/Harness 코드와 tools/VibeManager/test 의 t_*.js 를 Grep 했고, 두 폴더에 실제로 있는 백업 파일을 읽는 코드는 찾지 못함",
@@ -102,7 +102,55 @@
   "levelWhy": "정리 대상 폴더 목록에서 하위 폴더가 빠진 결함 1건. 같은 원인의 재발 기록은 찾지 못해 L3 조건에 해당하지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T16:29:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T16:32:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10057, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1629"
+    },
+    {
+      "at": "2026-12-16T16:32:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T16:35:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 85개 파일 통과, 시험 84개 통과(77.7초), 문장 규칙 위반 0 · 83.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T16:35:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 16:32:58 t_orch_bakkeep.js PASS 6줄 ALL PASS(moved 5) → 반영 뒤 16:33:32 PASS 10줄 ALL PASS(첫 호출 moved 9 left 0, 상한 2 호출 moved 2 left 5, 재호출 moved 5 left 0). node --check orch-selfcheck.js, t_orch_bakkeep.js 오류 없음. doc_style: orch-selfcheck.js 문장 510 위반 0(반영 전 0), t_orch_bakkeep.js 문장 10 위반 0. 전체 시험 · 변경 7개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-selfcheck.js.style.csv, tools/VibeManager/CHANGELOG.md, Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261216_1650_클라우드회신분석.md, _artifacts/_apply_corporate/SCP0027_PERF_20261216/selftest1209.py",
+      "log": ".vibe\\logs\\2026-12-16T16-32-42_20261215012538SELF_claude_orch.log",
+      "sec": 75,
+      "costUsd": 0.7240042,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_bakkeep.js",
+        "Doc/PERF_점검/UI/SCP0027/UI_속도점검_SCP0027_20261216_1650_클라우드회신분석.md",
+        "_artifacts/_apply_corporate/SCP0027_PERF_20261216/selftest1209.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:38:16+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 340/340개 파일 통과(PASS 10061, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-16T16:45:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T16:44:06+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -198,7 +246,62 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797266741517,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797406152999,
+  "autoFp": "f743349222",
+  "applyStartMs": 1797406362533,
+  "aiEndMs": 1797406438042,
+  "verifyJudge": {
+    "at": "2026-12-16T16:34:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 85개 파일 통과, 시험 84개 통과(77.7초), 문장 규칙 위반 0 · 83.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1629",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797406530337,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "2026-12-16 16:33:32 node tools/VibeManager/test/t_orch_bakkeep.js tools/VibeManager → ALL PASS, PASS 10줄. 반영 전 16:32:58 같은 명령 PASS 6줄 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "추가된 판정 줄 PASS: '하위 폴더 8일 넘은 백업 원본마다 최근 3개 남고 이동(test t.js 3개, verify v.py 3개)', '하위 폴더 7일 안 백업 남음(test u.js 2개)', '옮긴 목록 moved.jsonl 9행, 하위 폴더 자리 VibeManager/test, Harness/verify', '상한 o.max 2 = 2개 이동, left 가 남은 수(5)와 같음 {moved:2,left:5}', '다시 부르면 나머지 5개 이동, left 0 {moved:5,left:0}'. 판정 줄 6개 → 10개"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_bakkeep.js"
+    ],
+    "verify_result": "반영 전 16:32:58 t_orch_bakkeep.js PASS 6줄 ALL PASS(moved 5) → 반영 뒤 16:33:32 PASS 10줄 ALL PASS(첫 호출 moved 9 left 0, 상한 2 호출 moved 2 left 5, 재호출 moved 5 left 0). node --check orch-selfcheck.js, t_orch_bakkeep.js 오류 없음. doc_style: orch-selfcheck.js 문장 510 위반 0(반영 전 0), t_orch_bakkeep.js 문장 10 위반 0. 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "BAK_DIRS 에 'VibeManager/test', 'Harness/verify' 추가, 1회 이동 상한 maxN = o.max → orch.bakKeepMax → 1000, 결과 left 칸 추가(orch-selfcheck.js:859-891). targets 의 나머지 시험 파일 83개는 bakKeep 과 관계가 없어 고치지 않음. 기존 시험 기대값(이동 5 → 9, moved.jsonl 5행 → 9행)은 표본 추가에 맞춤",
+    "followups": []
+  },
+  "snap": "prop_20261215012538_SELF",
+  "earlyClosed": "2026-12-16T16:35:31+09:00",
+  "effectiveMs": 1797407046596,
+  "effectiveAt": "2026-12-16T16:44:06+09:00"
 }

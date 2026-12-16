@@ -20,7 +20,7 @@ let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = n
 
 const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, burstTests: 5, burstSameLoc: 3, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60, feCpuWatch: true, feCpuMin: 30 };
 const LG = () => { try { const l = require('./orch-ledger'); if (!l.ready() && root) l.init({ paths: () => ({ root, vibeDir: path.dirname(orchDir) }) }); return l; } catch (e) { return { note() { return ''; }, observing() { return false; } }; } }; // 2026-11-20 개입 장부
-const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음', R17: '시험 시간 초과 연쇄', R18: 'PC 메모리 부족' }; // R18 = orch-mem.js 가 올린다(2026-12-02) // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
+const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음', R17: '시험 시간 초과 연쇄', R18: 'PC 메모리 부족', R19: 'PC 멈춤' }; // R19 = orch-awake.js 가 올린다(2026-12-12) // R18 = orch-mem.js 가 올린다(2026-12-02) // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
 
 let root = '', orchDir = '', incDir = '', started = false, timer = null, serverSvc = null;
 let cfg = Object.assign({}, DEF);
@@ -56,7 +56,7 @@ const two = n => String(n).padStart(2, '0');
 const stamp = (ms) => { const d = new Date(ms || Date.now()); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return dflt; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-26 쓰기 일시 실패 재시도(fs-retry.js) */ return true; } catch (e) { errlog.note('orch-watch', 'writeJson', e); return false; } };
-function loadCfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(root), {}); cfg = Object.assign({}, DEF, (h && h.orch) || {}); return cfg; }
+function loadCfg() { const h = require('./vibe-ctx').readHarnessOf(root); cfg = Object.assign({}, DEF, (h && h.orch) || {}); return cfg; }
 
 // ── 사건 저장·조회 ──
 function list(limit) {
@@ -501,7 +501,7 @@ function timeoutBurstCheck(snap) {
 // 개선안 20261204105005_SELF: 프로젝트 값(공용 파일 받기 도구, 서버 포트)은 orch-dict.js pack(팩 계약 함수)에서 읽음. 못 읽으면 NSCM 값
 const packVal = (k, d) => { try { const v = require('./orch-dict').pack[k](root); return v === null || v === undefined || v === '' ? d : v; } catch (e) { errlog.note('orch-watch', `pack ${k}`, e); return d; } };
 async function feCompileError(screen) {
-  let feUrl = 'http://127.0.0.1:5173'; try { feUrl = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'E2E', 'e2e.config.json'), 'utf8').replace(/^\uFEFF/, '')).feUrl || feUrl; } catch { /* 설정 없음 = 기본 주소 */ }
+  let feUrl = `http://127.0.0.1:${packVal('fePort', 5173)}`; try { feUrl = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'E2E', 'e2e.config.json'), 'utf8').replace(/^\uFEFF/, '')).feUrl || feUrl; } catch { /* 설정 없음 = 기본 주소 */ }
   const dir = pageDirOf(root, screen); if (!dir) return null;
   const files = []; const walk = d => { let es = []; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch { return; } for (const e of es) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.tsx?$/.test(e.name) && !/\.(test|spec|d)\.tsx?$/.test(e.name)) files.push(f); } }; walk(dir);
   for (const f of files.slice(0, 60)) {
@@ -526,10 +526,12 @@ function pageDirOf(root, screen) {
 //   종료 코드 2(코어 90% 이상)가 5분 간격 두 번 이어지면 알림 1건, 같은 상태는 24시간에 1건. 서버는 건드리지 않음(R6 을 쓰면 VMW 작업이 멈춤)
 const fe = { busy: false, nextAt: 0, hits: 0, run: null };
 const FE_GAP_MS = 5 * 60000, FE_DAY_MS = 24 * 3600000;
+// 개선안 20261212163907_SELF: 상태를 본 팩 포트와 CPU 를 잰 포트를 맞춤(server_guard.py --storm-port)
+function feStormArgs(f) { return [f, '--storm', '--storm-port', String(packVal('fePort', 5173))]; }
 function feStormRun() {
   return new Promise(resolve => {
     const f = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(root)), 'verify', 'server_guard.py'); if (!fs.existsSync(f)) { resolve({ code: -1, out: '' }); return; }
-    require('./proc-registry').cp('orch-watch').execFile(process.env.VM_PYTHON || 'python', [f, '--storm'], { cwd: root, windowsHide: true, timeout: 60000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
+    require('./proc-registry').cp('orch-watch').execFile(process.env.VM_PYTHON || 'python', feStormArgs(f), { cwd: root, windowsHide: true, timeout: 60000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
       const code = !e ? 0 : (!e.killed && typeof e.code === 'number' ? e.code : -1); // 60초 초과, 실행 실패 = -1(측정 못 함)
       resolve({ code, out: String(so || '') });
     });
@@ -774,4 +776,4 @@ function health() { return { started, lastTickMs, initMs, tickSec: Math.max(5, c
 
 /** 2026-12-10 사용자 지시 '보류 시 1시간 이후에 다시 알림': 보류 시각이 지난 사람 확인 건의 snoozeUntil 을 지우고 기록을 남김 = 목록 갱신(listeners)으로 상단 줄에 다시 보임. 반환 = 깨운 건수 */
 function wakeSnoozed(nowMs) { const t = nowMs || Date.now(); let n = 0; for (const x of list(200)) { if (x.status !== 'need-user' || !x.snoozeUntil || Number(x.snoozeUntil) > t) continue; try { const f = handledF(); if (f) writeJson(f, handledList(t).filter(h => !(h.kind === 'snooze' && h.id === x.id))); } catch (ex) { errlog.note('orch-watch', 'wakeSnoozed handled', ex); } /* 보류 처리 기록도 같이 지움 = 유사 건도 다시 보임 */ update(x.id, { snoozeUntil: 0, shownAt: '' }, { by: 'VMO', what: '보류 1시간 지남. 확인 필요 줄에 다시 알림' }); n++; } return n; }
-module.exports = { simKey, noteHandled, handledList, handledOf, wakeSnoozed, _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };
+module.exports = { simKey, noteHandled, handledList, handledOf, wakeSnoozed, _fe: fe, _feCpuCheck: feCpuCheck, _feStormArgs: feStormArgs, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };

@@ -1,0 +1,30 @@
+{
+  "id": "20261216080805_SELF",
+  "at": "2026-12-16T08:08:05+09:00",
+  "ms": 1797376085844,
+  "source": "self",
+  "status": "pending",
+  "sig": "toolhealth_scan.py 다른 루트 영역 읽기가 kinds 를 거르지 않음",
+  "title": "toolhealth_scan.py 다른 루트 영역 읽기가 kinds 를 거르지 않음",
+  "evidence": "tools/Harness/verify/toolhealth_scan.py:44-50 areas_of(root) 에서 root 가 ROOT 가 아니면 csv.DictReader 로 모든 행을 읽음. 같은 루트면 sw.load_areas() 로 kinds 거름",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "다른 루트 영역 표 전 행 사용 → 그 루트 vibe/project.json kind 로 session_work_scan.kinds_ok 를 적용해 맞지 않는 행 제외",
+  "verify": "python tools/Harness/verify/toolhealth_scan.py --selftest(지금 ALL PASS). 다른 루트 greenfield 맥락 AS-IS 영역 수 반영 전 미측정 → 기대 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205192401_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797377293103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

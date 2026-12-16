@@ -65,5 +65,13 @@ const lastJob = pn => { const m = pn.posts.filter(x => x.type === 'job').pop(); 
   const memNeedOf = c => (mn ? new Function('CFG', mn + '; return memNeed();')(c) : NaN);
   chk('안내 기준 = max(memMin, memReserve) + workerMem', memNeedOf({ memMin: 3072, memReserve: 6144, workerMem: 1721 }) === 7865 && memNeedOf({ memMin: 9000, memReserve: 6144, workerMem: 1000 }) === 10000, String(memNeedOf({ memMin: 3072, memReserve: 6144, workerMem: 1721 })));
   chk('parInfo 안내가 memNeed() 사용(3072 고정 아님)', /여유 메모리 ≥ '\+memNeed\(\)\+'MB/.test(src) && !/여유 메모리 ≥ '\+CFG\.memMin\+'MB/.test(src));
+  // 2026-12-16 개선안 20261213170856_SELF(R586): 화면 카드 경과, 대기 시간 = 머리 줄 상태 글자 바로 뒤, 아래 meta 줄에는 없음
+  const top = (/<span class="st">'\+esc\(vdSt\(s\)\)\+'<\/span>'[^\n]*?<div class="ring/.exec(src) || [''])[0];
+  chk('R586 카드 머리 줄 상태 뒤 경과(el data-t0, 시작 시각 title)', /<span class="tm" title="'\+\(KO\?'시작 '/.test(top) && top.includes('<span class="el" data-t0="\'+esc(s.startedAt)'));
+  chk('R586 카드 머리 줄 상태 뒤 대기 시간', top.includes(":waitTxt(s)?'<span class=\"tm\""));
+  const meta = (/'<div class="meta">'[^\n]*/.exec(src) || [''])[0];
+  chk('R586 meta 줄에 경과, 대기 없음', meta && !meta.includes('elTxt(') && !meta.includes('waitTxt('), meta.slice(0, 80));
+  chk('R586 시간 칸 줄바꿈 없음(.tm nowrap)', /\.card \.tm\{[^}]*white-space:nowrap/.test(src));
+  chk("R573 hold 이름 = '확인 필요'(SK, FK)", /hold:'확인 필요'/.test(src) && /hold:\['\?','확인 필요'/.test(src) && !/hold:'사람 확인 필요'|hold:\['\?','사람 확인 필요'/.test(src));
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

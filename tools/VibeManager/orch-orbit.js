@@ -140,7 +140,7 @@ body.jv .jvdock>section{opacity:.45;transition:opacity .25s}body.jv .jvdock:hove
 body.jv .jvdock .jvdx{opacity:.5}body.jv .jvdock:hover .jvdx{opacity:1}
 body.jv .jvdock section :is(table,thead,tbody,tr,th,td,details,summary,button,select,textarea,.nr,.vs-p,.vs-pi,.bj-par,.el){background-color:transparent!important;box-shadow:none!important}
 body.jv .jvdock section, body.jv .jvdock section *{border-color:color-mix(in srgb,var(--vscode-editor-foreground,#808080) 8%,transparent)!important;text-shadow:none!important}
-body.jv #jvDockBj{scrollbar-width:none}body.jv #jvDockBj::-webkit-scrollbar{display:none}
+body.jv #jvDockBj{scrollbar-width:none}body.jv #jvDockBj::-webkit-scrollbar{display:none}body.jv #jvDockBj .bj-loop{pointer-events:none;user-select:none}
 body.jv .jvdock{border-color:color-mix(in srgb,var(--vscode-editor-foreground,#808080) 5%,transparent)!important;
   background:linear-gradient(160deg,color-mix(in srgb,var(--vscode-editor-foreground,#808080) 7%,transparent),color-mix(in srgb,var(--vscode-editor-foreground,#808080) 2%,transparent) 55%,color-mix(in srgb,var(--vscode-editor-background,#808080) 25%,transparent))!important;
   -webkit-backdrop-filter:blur(16px) saturate(120%)!important;backdrop-filter:blur(16px) saturate(120%)!important;
@@ -155,13 +155,12 @@ body.jv #jvDockBj .bj-top{position:sticky;top:0;z-index:1;margin:0 -10px 6px;pad
 body.jv #jvDockBj .bj-top .bj-pct{color:var(--acc,#3794ff)}
 /* 2026-12-04 사용자 지시 'ORBIT 모드 BATCH JOB 목록 열 너비 배분': 좁은 칸(약 420px)에서 고정 너비 5열 합 412px 이 항목 열을 한 글자 폭으로 눌렀음. 좁은 열은 줄이고 상태는 줄바꿈, 남는 폭은 항목 열 */
 body.jv #jvDockBj .bj-t{table-layout:fixed}
-body.jv #jvDockBj .bj-t th:nth-child(1){width:18px}
-body.jv #jvDockBj .bj-t th:nth-child(3){width:34px}
+/* 2026-12-13 20261213124847_SELF: 1, 3, 5, 6열 너비(18, 34, 40, 46px)는 orchestra.js .bj-t 기본값과 같아 지움. 상태 열만 78px 로 줄임 */
 body.jv #jvDockBj .bj-t th:nth-child(4){width:78px}
-body.jv #jvDockBj .bj-t th:nth-child(5){width:40px}
-body.jv #jvDockBj .bj-t th:nth-child(6){width:46px}
 body.jv #jvDockBj .bj-t th,body.jv #jvDockBj .bj-t td{padding:3px 3px}
 body.jv #jvDockBj .bj-t td:nth-child(4),body.jv #jvDockBj .bj-t th{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+/* 시작 '12-12 10:25', 걸린 시간 '1시간 23분' 이 nowrap 으로 칸을 10px 넘었음. 두 열 줄바꿈 허용 */
+body.jv #jvDockBj .bj-t td:nth-child(5),body.jv #jvDockBj .bj-t td:nth-child(6){white-space:normal;overflow-wrap:anywhere}
 body.jv #jvDockBj .bj-t td:nth-child(2){overflow-wrap:anywhere}
 /* 2026-12-04 사용자 지시 'ORBIT 오른쪽 위 블랙홀, 끝난 실행 = 운석 → 별똥별처럼 흘러 블랙홀에 흡수'(V멍). 블랙홀 = 무대 안 오른쪽 위(칸 뒤), 운석 = 화면 전체 위층(누름 통과) */
 #jvBH,#jvMet{display:none;pointer-events:none}
@@ -303,7 +302,7 @@ function markup(T) {
 }
 
 // 웹뷰 안에서 도는 코드. orchestra.js 스크립트의 $, KO, vscode, show, cur, st00, aiWk, esc 를 씀
-/* global JV_OBJS, JV_ALPHA, jvParse, $, KO, vscode, show, cur, st00, aiWk, esc */
+/* global JV_OBJS, JV_ALPHA, JV_MOTION, jvParse, $, KO, vscode, show, cur, st00, aiWk, esc */
 function client() {
   const O = JV_OBJS;
   const stage = $('jvStage'), sky = $('jvSky'), lines = $('jvLines'), core = $('jvCore'), band = $('jvBand');
@@ -363,7 +362,7 @@ function client() {
     //   글자 배율 fz = 휠 거리(dist) × (지금 바깥 반지름 S ÷ 오른쪽 칸 없을 때 S). 핵(scale)과 객체(transform scale)에 곱함. 0.45~2 사이로 자름(읽을 수 있는 크기)
     const L0f = Math.min(dockRes, Math.max(0, Math.max(240, w) - 480)), Wbf = Math.max(240, w) - L0f; const Sf = Math.max(70, Math.min((Wbf - 260) / 2.2, h * 0.4, Wbf * 0.36));
     let cx = L0 + Wb / 2 - (open ? 0 : Math.min(90, Wb * 0.06)), cy = h / 2, R = gm === 'obj' ? S : S / RING_R, R2 = gm === 'obj' ? S * 0.3 : Math.max(S, Math.min(S * RING_GROW, (Wb - 200) / 2, h / 2 - 40));
-    { const now = performance.now(), tg = { cx: cx, cy: cy, R: R, R2: R2, fz: S / Sf }; const a = !gC || reduce ? 1 : Math.min(1, Math.max(0, now - (gT || now)) / 140); gT = now; if (!gC) gC = Object.assign({}, tg); gMove = false;
+    { const now = performance.now(), tg = { cx: cx, cy: cy, R: R, R2: R2, fz: S / Sf }; const a = !gC || (reduce && !JV_MOTION.layoutAnim) ? 1 : Math.min(1, Math.max(0, now - (gT || now)) / 140); gT = now; if (!gC) gC = Object.assign({}, tg); gMove = false;
       Object.keys(tg).forEach(function (k) { gC[k] += (tg[k] - gC[k]) * a; if (Math.abs(tg[k] - gC[k]) > 0.5) gMove = true; else gC[k] = tg[k]; });
       cx = gC.cx; cy = gC.cy; R = gC.R; R2 = gC.R2; fz = gC.fz; }
     { const pz = panXY(w, h); cx = pz.x + cx * dist; cy = pz.y + cy * dist; R *= dist; R2 *= dist; }
@@ -395,11 +394,11 @@ function client() {
     // 2026-12-08 사용자 'Pulse 의 회전이 보이지 않습니다': 마우스 올림 멈춤(skyHold, ringHold)은 pointerout 을 못 받으면(단추가 숨거나 옮겨짐, 창 밖으로 바로 나감) 남아서 회전이 멈춘 채로 있었음. 마우스가 실제로 단추 위에 없으면 풂
     if (skyHold && !sky.querySelector('.jv-n:hover')) skyHold = false; if (ringHold && !ring.querySelector('.jv-m:hover')) ringHold = false;
     if (tgY != null) {
-      const dy = angDiff(rotY, tgY), dx = tgX - rotX; const a = reduce ? 1 : Math.min(1, dt / 160);
+      const dy = angDiff(rotY, tgY), dx = tgX - rotX; const a = reduce && !JV_MOTION.focusAnim ? 1 : Math.min(1, dt / 160);
       rotY += dy * a; rotX += dx * a; if (Math.abs(dy) < 0.002 && Math.abs(dx) < 0.002) { rotY = tgY; rotX = tgX; tgY = tgX = null; } else more = true;
-    } else if (!drag && !sels.length) { if (t > idleAt && !skyHold) rotY += dt * 0.00012; more = true; } // 2026-12-02 수정: 선택 해제 뒤 대기(idleAt) 중에도 루프를 이어야 회전이 다시 시작됨
+    } else if (!drag && !sels.length) { if (t > idleAt && !skyHold && (!reduce || JV_MOTION.spin)) rotY += dt * 0.00012; more = true; } // 2026-12-02 수정: 선택 해제 뒤 대기(idleAt) 중에도 루프를 이어야 회전이 다시 시작됨
     // 2026-12-08 15:1x 사용자 '회전 원인을 확실하게': 실제 창 기록(pulse_diag.json) = 움직임 줄이기 켜짐(reduce true, body vscode-reduce-motion), 막는 조건 0개. 자동 회전은 움직임 줄이기와 관계없이 돎(한 바퀴 52초). 확대 고리, 운석 같은 효과는 그대로 끔
-    if (MN && !ringHold && armed < 0 && !drag && !sels.length && t > idleAt) { ringA -= dt * 0.0002; more = true; } // 궤도 = 구와 반대 방향
+    if (MN && (!reduce || JV_MOTION.ring) && !ringHold && armed < 0 && !drag && !sels.length && t > idleAt) { ringA -= dt * 0.0002; more = true; } // 궤도 = 구와 반대 방향
     // 2026-12-07 사용자 '마우스를 클릭하거나 회전을 멈추는 상황이 되면 캐릭터가 돌아다니는 것도 멈추도록': 구 회전이 멈추는 조건(끌기, 고른 칸, 마우스 올림, 고른 메뉴, 고른 객체로 돌아가는 중, 선택 해제 뒤 대기)을 점프 로봇(hopClient)에 알림
     window.jvHold = !!(drag || sels.length || skyHold || ringHold || armed >= 0 || tgY != null || t <= idleAt);
     layout(); if (more || drag || gMove) loop();
@@ -518,7 +517,7 @@ function client() {
   }
   // FLIP: r0(이전 자리)에서 지금 자리로 크기와 위치를 옮기며 보임
   function zFlip(el, r0, op, ms) {
-    if (reduce || !r0 || !r0.width) return; const r1 = el.getBoundingClientRect(); if (!r1.width) return;
+    if ((reduce && !JV_MOTION.zoomAnim) || !r0 || !r0.width) return; const r1 = el.getBoundingClientRect(); if (!r1.width) return;
     const s = Math.max(0.04, r0.width / r1.width); ms = ms || 520;
     el.style.transition = 'none';
     // 크기가 거의 같으면(이미 넓은 영역) 움직임이 안 보이므로 가운데 기준 0.9배(들어감) 또는 1.06배(나옴)에서 시작
@@ -529,7 +528,7 @@ function client() {
     el.style.transition = 'transform ' + ms + 'ms cubic-bezier(.22,.8,.2,1), opacity ' + Math.round(ms * 0.8) + 'ms ease-out'; el.style.transform = ''; el.style.opacity = '';
     clearTimeout(el._zt); el._zt = setTimeout(function () { el.style.transition = el.style.transformOrigin = ''; }, ms + 40);
   }
-  function zRing(x, y, out) { if (reduce || x == null) return; const r = document.createElement('div'); r.className = 'jvzr' + (out ? ' out' : ''); r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 700); }
+  function zRing(x, y, out) { if ((reduce && !JV_MOTION.zoomRing) || x == null) return; const r = document.createElement('div'); r.className = 'jvzr' + (out ? ' out' : ''); r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 700); }
   function zCtr(r) { return r ? [r.left + r.width / 2, r.top + r.height / 2] : [null, null]; }
   function zOpen(i) {
     if (i < 0 || i >= N) return;
@@ -565,7 +564,7 @@ function client() {
     zPath = w ? [w] : []; zApply(); zPath = []; zI = -1; zMark(); zBar();
     document.body.classList.remove('jvzoom');
     const fin = function () { if (w) { w.classList.remove('jvzw', 'jvzin'); w.style.transform = w.style.opacity = w.style.transition = w.style.transformOrigin = ''; } if (slots[i] === s) rmSlot(i); };
-    if (now || reduce || !w || !zFrom) { fin(); return; }
+    if (now || (reduce && !JV_MOTION.zoomAnim) || !w || !zFrom) { fin(); return; }
     const r1 = w.getBoundingClientRect(); const sc = Math.max(0.04, zFrom.width / (r1.width || 1));
     w.style.transformOrigin = '0 0'; w.style.transition = 'transform .46s cubic-bezier(.5,0,.75,0), opacity .42s ease-in';
     w.style.transform = 'translate(' + (zFrom.left - r1.left).toFixed(1) + 'px,' + (zFrom.top - r1.top).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')'; w.style.opacity = '0';
@@ -756,7 +755,8 @@ function client() {
   //   그 객체를 골라 오른쪽 칸으로 옮기면 고정 칸은 비어 숨고(:empty), 칸을 빼면 고정 칸으로 돌아옴
   const DOCKS = [{ k: 'run', id: 'bRun', box: 'jvDockRun' }, { k: 'bj', id: 'bjBody', box: 'jvDockBj' }]; const docked = [];
   function dockAll() { if (docked.length) return; DOCKS.forEach(function (d) { const e = $(d.id); const b = e && e.closest('section'); const box = $(d.box); if (!b || !box || box.contains(b)) return;
-    const mark = document.createComment('jvdock:' + d.id); b.parentNode.insertBefore(mark, b); box.appendChild(b); docked.push({ el: b, mark: mark }); if (dockRO) dockRO.observe(b); }); }
+    const mark = document.createComment('jvdock:' + d.id); b.parentNode.insertBefore(mark, b); box.appendChild(b); docked.push({ el: b, mark: mark }); if (dockRO) dockRO.observe(b);
+    if (d.k === 'bj' && typeof MutationObserver === 'function') { if (bjMO) bjMO.disconnect(); bjMO = new MutationObserver(function () { bjDirty = true; dockLater(); }); bjMO.observe(b, { childList: true, subtree: true, characterData: true }); bjDirty = true; } }); }
   // 2026-12-02 사용자 지시: 고정 칸 2개도 휠(구 거리)과 같이 커지고 작아짐. 기본 배율 0.8(거리 1), 0.55~1.2
   //   지금 실행 중 = 위, 내용 높이대로 다 보임(스크롤 없음)
   //   BATCH JOB = 아래(힌트 줄 위)에 붙임, 보이는 높이 = 화면 높이 30% 이하(내용이 적으면 내용만큼), 막대 없이 자동 스크롤(bjAuto)
@@ -783,29 +783,46 @@ function client() {
     [run, bj].forEach(function (b) { b.style.transform = 'scale(' + sc.toFixed(3) + ')'; b.style.width = (vw / sc).toFixed(0) + 'px'; b.dataset.sc = sc.toFixed(2); });
     const vis = function (b) { return getComputedStyle(b).display !== 'none'; };
     const rOn = vis(run), bOn = vis(bj);
-    const rNat = rOn ? run.scrollHeight * sc : 0, bNat = bOn ? bj.scrollHeight * sc : 0;
+    const rNat = rOn ? run.scrollHeight * sc : 0, bNat = bOn ? (bj.scrollHeight - bjPer(bj)) * sc : 0; // R554 이어 흐름 사본(.bj-loop) 높이는 뺌
     const rVis = rOn ? rNat : 0;
     run.style.maxHeight = 'none';
     const bTop = bandPlace(T, rOn ? run : null); const room = B - (bTop ? bTop + DOCK_GAP : (rOn ? T + rVis + DOCK_GAP : T));
     bj.style.top = 'auto'; bj.style.bottom = JV_BOT + 'px';
     bj.style.maxHeight = (Math.max(40, Math.min(bNat, H * BJ_PCT, room)) / sc).toFixed(0) + 'px';
+    bjLoopSync(bjDirty); bjDirty = false;
   }
-  // 2026-12-02 사용자 지시: BATCH JOB 자동 스크롤. 위 → 아래 천천히(초당 27px), 끝에서 2초 머문 뒤 처음으로 옮겨 다시 아래로.
-  //   마우스를 올리면 멈춤, 휠로 직접 움직이면 그 자리에서 3초 뒤 이어감. 움직임 줄이기 설정이면 자동 스크롤 안 함
-  const BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0, bjWait = 0, bjHover = false, bjT0 = 0, bjRaf = 0;
+  // 2026-12-02 사용자 지시: BATCH JOB 자동 스크롤. 위 → 아래 천천히(초당 BJ_SPEED px). 마우스를 올리면 멈춤, 휠로 직접 움직이면 그 자리에서 3초 뒤 이어감. 움직임 줄이기 설정이면 자동 스크롤 안 함
+  //   R554(2026-12-12): 끝에서 2초 멈춘 뒤 맨 위로 튀던 동작을 바꿈. 목록이 넘치면 끝에 표 사본(.bj-loop, aria-hidden, inert, id 없음, 누름 막음)을 붙이고
+  //   원본 높이(bjPer)만큼 올라가면 그 높이를 빼서 끊김 없이 이어 흐름. 사본은 목록을 다시 그릴 때마다 새로 만듦(bjLoopSync). 넘치지 않으면 사본 없음
+  const BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0, bjWait = 0, bjHover = false, bjT0 = 0, bjRaf = 0, bjMO = null, bjDirty = true;
+  function bjLoopEl(bj) { const l = bj && bj.lastElementChild; return l && l.classList && l.classList.contains('bj-loop') ? l : null; }
+  function bjSec(bj) { return bj ? Array.prototype.find.call(bj.children, function (c) { return c.tagName === 'SECTION'; }) || null : null; }
+  function bjPer(bj) { const l = bjLoopEl(bj), s = bjSec(bj), c = l && l.firstElementChild; return c && s ? Math.max(0, c.offsetTop - s.offsetTop) : 0; }
+  function bjLoopSync(force) {
+    const bj = $('jvDockBj'); if (!bj) return; const old = bjLoopEl(bj), sec = bjSec(bj), per = bjPer(bj);
+    const need = !!(on && sec && !(reduce && !JV_MOTION.bjScroll) && getComputedStyle(bj).display !== 'none' && (bj.scrollHeight - per) > bj.clientHeight + 1);
+    if (need && old && !force) return; const st = bj.scrollTop;
+    if (old) old.remove();
+    if (!need) { if (old) { bjPos = Math.min(bjPos, Math.max(0, bj.scrollHeight - bj.clientHeight)); bj.scrollTop = bjPos; } return; }
+    const w = document.createElement('div'); w.className = 'bj-loop'; w.setAttribute('aria-hidden', 'true'); w.setAttribute('inert', '');
+    const c = sec.cloneNode(true); c.removeAttribute('id'); Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
+    w.appendChild(c); bj.appendChild(w); bj.scrollTop = st;
+  }
   function bjAuto(t) {
-    bjRaf = 0; const bj = $('jvDockBj'); if (!on || reduce || !bj || document.visibilityState === 'hidden' || getComputedStyle(bj).display === 'none') { bjT0 = 0; return; }
-    const dt = bjT0 ? Math.min(100, t - bjT0) : 0; bjT0 = t; const max = bj.scrollHeight - bj.clientHeight;
+    bjRaf = 0; const bj = $('jvDockBj'); if (!on || (reduce && !JV_MOTION.bjScroll) || !bj || document.visibilityState === 'hidden' || getComputedStyle(bj).display === 'none') { bjT0 = 0; return; }
+    const dt = bjT0 ? Math.min(100, t - bjT0) : 0; bjT0 = t; const max = bj.scrollHeight - bj.clientHeight; const per = bjPer(bj);
+    if (per > 1 && bj.scrollTop >= per) { bj.scrollTop -= per; bjPos = Math.max(0, bjPos - per); } // 휠로 사본까지 내려간 자리도 원본 자리로 옮김(보이는 내용 같음)
     // 2026-12-02 사용자 지시: 멈춘 뒤 포커스가 벗어나면 다시 흐름. 들어올 때 세운 표시만 보면 나가는 신호(pointerleave)를 놓쳤을 때 계속 멈춰 있음 → 매 프레임 실제 :hover 로 판단
     const hv = bj.matches(':hover') && document.hasFocus(); if (bjHover && !hv) bjPos = bj.scrollTop; bjHover = hv;
     if (max <= 1) { bjPos = 0; if (bj.scrollTop) bj.scrollTop = 0; }
     else if (!bjHover && !window.jvHold && t >= bjWait) { // R488 은하 회전이 멈추면 자동 스크롤도 멈춤
-      if (bjPos >= max - 0.5) { if (!bj.dataset.end) { bj.dataset.end = '1'; bjWait = t + BJ_HOLD; } else { delete bj.dataset.end; bjPos = 0; bj.scrollTop = 0; } }
+      if (per > 1) { bjPos += BJ_SPEED * dt / 1000; if (bjPos >= per) bjPos -= per; bj.scrollTop = bjPos; }
+      else if (bjPos >= max - 0.5) { if (!bj.dataset.end) { bj.dataset.end = '1'; bjWait = t + BJ_HOLD; } else { delete bj.dataset.end; bjPos = 0; bj.scrollTop = 0; } }
       else { bjPos = Math.min(max, bjPos + BJ_SPEED * dt / 1000); bj.scrollTop = bjPos; }
     }
     bjRaf = requestAnimationFrame(bjAuto);
   }
-  function bjAutoStart() { if (!bjRaf && !reduce) { bjT0 = 0; bjRaf = requestAnimationFrame(bjAuto); } }
+  function bjAutoStart() { if (!bjRaf && !(reduce && !JV_MOTION.bjScroll)) { bjT0 = 0; bjRaf = requestAnimationFrame(bjAuto); } }
   (function () { const bj = $('jvDockBj'); if (!bj) return;
     bj.addEventListener('pointerleave', function () { bjHover = false; bjPos = bj.scrollTop; });
     bj.addEventListener('wheel', function () { setTimeout(function () { bjPos = bj.scrollTop; delete bj.dataset.end; bjWait = performance.now() + 3000; }, 0); }, { passive: true }); })();
@@ -839,7 +856,7 @@ function client() {
   Array.prototype.forEach.call(document.querySelectorAll('.jvdx'), function (x) { x.onclick = function (e) { e.stopPropagation(); dockOffK(x.dataset.k); }; });
   window.jvDock = { off: dockOffK, on: dockOn, list: function () { return dockOff.slice(); }, tight: function () { return dockTight; }, fit: dockFit };
   window.jvDockScale = dockScale;
-  function undockAll() { if (dockRO) dockRO.disconnect(); docked.splice(0).forEach(function (m) { if (m.mark.parentNode) { m.mark.parentNode.insertBefore(m.el, m.mark); m.mark.parentNode.removeChild(m.mark); } }); }
+  function undockAll() { if (dockRO) dockRO.disconnect(); if (bjMO) { bjMO.disconnect(); bjMO = null; } const bjL = bjLoopEl($('jvDockBj')); if (bjL) bjL.remove(); bjDirty = true; docked.splice(0).forEach(function (m) { if (m.mark.parentNode) { m.mark.parentNode.insertBefore(m.el, m.mark); m.mark.parentNode.removeChild(m.mark); } }); }
 
   const bandMark = document.createComment('jv:band'); band.parentNode.insertBefore(bandMark, band);
   // 2026-12-08 사용자 지시: PULSE 모드 부하 띠 = 원래 자리에 두고 왼쪽 가운데 세로 고정(class jvl). 보기 방식 라디오(jvView) = 상단 오른쪽(Normal 단추 왼쪽, 빈칸 .sp 뒤). 일반 모드 = 둘 다 원래 자리
@@ -950,7 +967,7 @@ function bhClient() {
     return m;
   }
   function spawn(r) {
-    if (reduce || !r || !(r.w > 0) || mets.length >= 12) return false;
+    if ((reduce && !JV_MOTION.meteor) || !r || !(r.w > 0) || mets.length >= 12) return false;
     const vw = window.innerWidth, vh = window.innerHeight; if (r.x > vw || r.y > vh || r.x + r.w < 0 || r.y + r.h < 0) return false;
     mets.push({ r: r, t: 0, ph: 0, x: r.x + r.w / 2, y: r.y + r.h / 2, tr: [], dur: 12000 + Math.random() * 4000, lift: 70 + Math.random() * 90, sp: [], rnd: wild() });
     bhWake(); return true;
@@ -1044,10 +1061,10 @@ function bhClient() {
     drawMets();
     if (document.visibilityState !== 'hidden') raf = requestAnimationFrame(bhTick);
   }
-  function bhWake() { if (run && !raf && !reduce) { last = 0; raf = requestAnimationFrame(bhTick); } }
+  function bhWake() { if (run && !raf && !(reduce && !JV_MOTION.blackhole)) { last = 0; raf = requestAnimationFrame(bhTick); } }
   function start() {
     run = true; light = /vscode-light|vscode-high-contrast-light/.test(document.body.className); fit(); watch(); prev = cards(); snapAt = performance.now();
-    if (reduce) { drawHole(0); return; } bhWake();
+    if (reduce && !JV_MOTION.blackhole) { drawHole(0); return; } bhWake();
   }
   function stop() { run = false; if (raf) cancelAnimationFrame(raf); raf = 0; mets.length = 0; if (mo) mo.disconnect(); try { mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mc.width, mc.height); } catch (e) { } }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'hidden') bhWake(); });
@@ -1100,7 +1117,7 @@ function hopClient() {
   //   place 의 d = 깊이(0 뒤 ~ 1 앞). 크기 16px × 배율 × (0.62 + 0.38d), 불투명도 0.32 + 0.68d(객체 불투명도 식과 같음). d 를 안 주면(태어남) 크기 그대로, 불투명도는 부른 쪽이 정함
   function place(x, y, sx, sy, rot, d) { const z = zf(), w = 16 * z * (d == null ? 1 : 0.62 + 0.38 * d); if (d != null) el.style.opacity = (0.32 + 0.68 * d).toFixed(3); if (el.dataset.w !== w.toFixed(1)) { el.dataset.w = w.toFixed(1); el.style.width = el.style.height = w.toFixed(1) + 'px'; bub.style.fontSize = (11 * z).toFixed(1) + 'px'; } el.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - w).toFixed(1) + 'px)'; const s = el.firstChild; if (s) s.style.transform = 'scale(' + (sx * face).toFixed(3) + ',' + sy.toFixed(3) + ') rotate(' + (rot || 0).toFixed(1) + 'deg)'; }
   function showBub(n, x, y) { const t = label(n); /* 2026-12-07 사용자 'Enter 글자는 빼는 게 좋겠음' */ if (bub.textContent !== t) bub.textContent = t; bub.style.opacity = '1'; bub.style.transform = 'translate(' + (x - bub.offsetWidth / 2).toFixed(1) + 'px,' + (y - (Number(el.dataset.w) || 16 * zf()) - 22).toFixed(1) + 'px)'; }
-  function dust(x, y) { if (reduce) return; for (let i = 0; i < 6; i++) { const d = document.createElement('i'); d.className = 'jvHopDust'; stage.appendChild(d); const vx = (5 + Math.random() * 4) * (i % 2 ? 1 : -1); const a = d.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 0.9 }, { transform: 'translate(' + (x + vx) + 'px,' + (y - 3 - Math.random() * 3) + 'px) scale(.3)', opacity: 0 }], { duration: 560, easing: 'ease-out' }); a.onfinish = function () { d.remove(); }; } }
+  function dust(x, y) { if (reduce && !JV_MOTION.dust) return; for (let i = 0; i < 6; i++) { const d = document.createElement('i'); d.className = 'jvHopDust'; stage.appendChild(d); const vx = (5 + Math.random() * 4) * (i % 2 ? 1 : -1); const a = d.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 0.9 }, { transform: 'translate(' + (x + vx) + 'px,' + (y - 3 - Math.random() * 3) + 'px) scale(.3)', opacity: 0 }], { duration: 560, easing: 'ease-out' }); a.onfinish = function () { d.remove(); }; } }
   // 2026-12-07 사용자 '캐릭터가 5분 정도 돌아다닌 후에는 블랙홀로 천천히 유영, 블랙홀로 들어간 다음에는 핵에서 다시 태어남'
   //   life = 점프해 다닌 시간(창이 보이고 확대가 아닐 때만 셈). 300초가 되면 객체에 앉아 있다가 st 'drift': 그 자리에서 블랙홀(#jvBH) 가운데로
   //   블랙홀 가까이에서 0.8바퀴 도는 나선을 그리며(무대 안으로 자름) 16초 동안 천천히 떠감. 위아래로 흔들리고, 가까워질수록 작아지고 빨리 돌며 끝 15% 에서 사라짐.
@@ -1157,7 +1174,7 @@ function hopClient() {
   }
   // 2026-12-09 사용자 'PULSE MODE 에서 외계인을 살렸는데, 보이지 않습니다': 실제 창 기록(pulse_diag.json 12-09 15:02) = 움직임 줄이기 켜짐(reduce true, Windows 애니메이션 표시 끔).
   //   종전 = 움직임 줄이기면 로봇을 숨기고(display none) 끝냄 → 설정 orbitAlien 을 켜도 안 보임. 설정에서 켠 것 = 사용자가 보겠다고 고른 것이라 움직임 줄이기와 관계없이 보임(12-08 자동 회전과 같은 기준). 착지 먼지만 끔
-  function hopStart() { el.style.display = ''; bub.style.display = ''; if (!run) { run = true; cur = nxt = null; st = 'born'; t0 = -1; life = 0; lastT = 0; el.style.opacity = '0'; raf = requestAnimationFrame(hopTick); } }
+  function hopStart() { if (reduce && !JV_MOTION.robot) return; el.style.display = ''; bub.style.display = ''; if (!run) { run = true; cur = nxt = null; st = 'born'; t0 = -1; life = 0; lastT = 0; el.style.opacity = '0'; raf = requestAnimationFrame(hopTick); } }
   // 2026-12-07 사용자 '설정에서 외계인을 사용안함으로 변경했을 때, 잔상이 그대로 남아 있습니다': 종전 멈춤 = 움직임만 멈추고 로봇이 마지막 자리에 남음.
   //   멈추면 로봇 숨김(opacity 0, 그림 지움), 말풍선 숨김, 남은 먼지 지움. 다시 켜면 hopStart 가 태어남(born)부터 그림
   function hopStop() { run = false; if (raf) cancelAnimationFrame(raf); raf = 0; cur = nxt = null; bub.style.opacity = '0'; el.style.opacity = '0'; el.innerHTML = ''; el.dataset.pose = ''; stage.querySelectorAll('.jvHopDust').forEach(function (d) { try { d.getAnimations().forEach(function (a) { a.cancel(); }); } catch (e) { } d.remove(); }); }
@@ -1178,9 +1195,13 @@ function hopClient() {
 }
 
 // cfg = { alien(캐릭터 표시), galaxy(처음 은하) } · VM 설정 orbitAlien, orbitGalaxy(orchestra.js 가 넘김)
+// 개선안 20261212072622_VISION: 움직임 줄이기(prefers-reduced-motion) 켜짐일 때 효과별로 움직일지 정하는 표 1개. true = 움직임 줄이기와 관계없이 움직임
+//   근거 = 실제 창 기록(.vibe/orch/pulse_diag.jsonl) reduce true 가 2026-12-08 부터 계속, 사용자 지적 U96~U98(회전 안 보임), 12-09 외계인 안 보임
+//   spin = 구 자동 회전, ring = 궤도 회전, robot = 점프 로봇. 나머지 효과는 움직임 줄이기면 끔. 효과를 더하면 이 표에 키를 더하고 웹뷰에서 JV_MOTION.<키> 로 봄
+const MOTION_POLICY = { spin: true, ring: true, robot: true, bjScroll: false, blackhole: false, meteor: false, dust: false, zoomRing: false, zoomAnim: false, focusAnim: false, layoutAnim: false };
 function script(cfg) {
   const c = { alien: !!(cfg && cfg.alien), galaxy: cfg && ['both', 'obj', 'menu'].includes(cfg.galaxy) ? cfg.galaxy : 'both' };
-  return 'window.JV_CFG = ' + JSON.stringify(c) + ';\nwindow.addEventListener(\'message\', function (e) { const m = e.data || {}; if (m.type !== \'orbitCfg\' || !m.cfg) return; const g0 = (window.JV_CFG || {}).galaxy; window.JV_CFG = Object.assign({}, window.JV_CFG, m.cfg); if (m.cfg.galaxy && m.cfg.galaxy !== g0 && window.jvSetGm) window.jvSetGm(m.cfg.galaxy); if (window.jvHop && document.body.classList.contains(\'jv\')) { if (window.JV_CFG.alien) window.jvHop.start(); else window.jvHop.stop(); } });\nconst JV_OBJS = ' + JSON.stringify(OBJS) + ';\nconst JV_ALPHA = ' + ALPHA_DEF + ';\nconst VOICE_WORDS = ' + JSON.stringify(VOICE_WORDS) + ';\nconst jvParse = ' + parseCmd.toString() + ';\n(' + bhClient.toString() + ')();\n(' + hopClient.toString() + ')();\n(' + client.toString() + ')();\n';
+  return 'window.JV_CFG = ' + JSON.stringify(c) + ';\nwindow.addEventListener(\'message\', function (e) { const m = e.data || {}; if (m.type !== \'orbitCfg\' || !m.cfg) return; const g0 = (window.JV_CFG || {}).galaxy; window.JV_CFG = Object.assign({}, window.JV_CFG, m.cfg); if (m.cfg.galaxy && m.cfg.galaxy !== g0 && window.jvSetGm) window.jvSetGm(m.cfg.galaxy); if (window.jvHop && document.body.classList.contains(\'jv\')) { if (window.JV_CFG.alien) window.jvHop.start(); else window.jvHop.stop(); } });\nconst JV_MOTION = ' + JSON.stringify(MOTION_POLICY) + ';\nconst JV_OBJS = ' + JSON.stringify(OBJS) + ';\nconst JV_ALPHA = ' + ALPHA_DEF + ';\nconst VOICE_WORDS = ' + JSON.stringify(VOICE_WORDS) + ';\nconst jvParse = ' + parseCmd.toString() + ';\n(' + bhClient.toString() + ')();\n(' + hopClient.toString() + ')();\n(' + client.toString() + ')();\n';
 }
 
-module.exports = { OBJS, VOICE_WORDS, ALPHA_DEF, parseCmd, css, button, markup, script, client, bhClient, hopClient };
+module.exports = { MOTION_POLICY, OBJS, VOICE_WORDS, ALPHA_DEF, parseCmd, css, button, markup, script, client, bhClient, hopClient };

@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:04:39+09:00",
   "ms": 1797120279085,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "springbootn mybatis pack.json 의 gengate.check 검사기 없음 기록 갱신",
   "title": "springboot35-mybatis pack.json 의 genGate.check '검사기 없음' 기록 갱신",
   "evidence": "tools/packs/tobe-be/springboot35-mybatis/pack.json 11줄 contracts.genGate.check = null, reason '검사기가 tools 에 없음'. 개선안 20261204095423_SELF 로 check 가 구현됐으나 selftest_all.js 출력은 unverified ['genGate.scaffold,check'] 그대로임(2026-12-13 09:03)",
@@ -18,12 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:57:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:57:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0557"
+    },
+    {
+      "at": "2026-12-16T05:57:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:58:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:58:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 05:57:48. JSON 파싱 'json ok'. selftest_all.js --only springboot35-mybatis: 반영 전 \"unverified\":[\"genGate.scaffold,check\"] → 반영 뒤 \"unverified\":[\"genGate.scaffold\"], ALL PASS 팩 1/1. 팩 selftest.js '합계 11/11 통과'. run_all.js 는 묶음 끝 VMO 게이트 몫이라 실행하지 않음 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-57-13_20261213090439SELF_claude_orch.log",
+      "sec": 53,
+      "costUsd": 0.6431688000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/tobe-be/springboot35-mybatis/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204095423_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368227455,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797368233955,
+  "aiEndMs": 1797368287077,
+  "verifyJudge": {
+    "at": "2026-12-16T05:58:10+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0557",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368290407,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/selftest_all.js --only springboot35-mybatis 실행. unverified 반영 전 [\"genGate.scaffold,check\"] → 반영 뒤 [\"genGate.scaffold\"]. ALL PASS 팩 1/1 · 미검증 계약 1팩"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령 출력의 값 'genGate.scaffold,check' → 'genGate.scaffold', 기대값과 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-be/springboot35-mybatis/pack.json"
+    ],
+    "verify_result": "2026-12-16 05:57:48. JSON 파싱 'json ok'. selftest_all.js --only springboot35-mybatis: 반영 전 \"unverified\":[\"genGate.scaffold,check\"] → 반영 뒤 \"unverified\":[\"genGate.scaffold\"], ALL PASS 팩 1/1. 팩 selftest.js '합계 11/11 통과'. run_all.js 는 묶음 끝 VMO 게이트 몫이라 실행하지 않음",
+    "obsolete": null,
+    "note": "contracts.genGate.check = null 을 'contract.js genGate.check(files, opts)' 로 바꿈. 형식은 powerbuilder pack.json 24줄과 같음. 구현 근거 contract.js 83~99줄. reason 에는 BE 생성기 없음과 검사기 출처(forbidden_scan.py, 20261204095423_SELF)만 남김. scaffold 는 null 유지. selftest_all.js 116줄은 null 인 키만 미검증으로 셈. 20261204101618_SELF 는 키 이름만 바꿨고 genGate.check 는 null 이었음",
+    "followups": []
+  },
+  "snap": "prop_20261213090439_SELF",
+  "earlyClosed": "2026-12-16T05:58:10+09:00"
 }

@@ -4,7 +4,7 @@
 //   입력 = <루트>/vibe/gen/model.json(G3 통과, 팩 경로, 등급) + vibe/gen/db/db_design.json(G4 통과) + vibe/gen/api_contract.json, api.csv(G5 통과)
 //          + G2 범위(vibe/gen/scope.csv, 없으면 G2 규칙 계산) + 팩 ui_patterns/<패턴>.json, rules/state_transitions.csv, rules/validations.csv
 //          + vibe/gen/auth/seed_auth.json(있으면 권한 그룹)
-//   출력 = <루트>/<paths.doc 또는 Doc>/spec/ 요구 원장 8종(screens, controls, grid_columns, actions, validations, data, rules, sources .csv)
+//   출력 = <루트>/<paths.specLedger, 없으면 paths.doc 또는 Doc 아래 spec>/ 요구 원장 8종(screens, controls, grid_columns, actions, validations, data, rules, sources .csv)
 //          + vibe/gen/spec_pack.json(건수, 형식 검사 결과)
 //   행 = 전부 row_status 초안, source_id = 생성 근거 파일의 sources.csv 행. 칸 이름이 DB 설계에서 풀리지 않은 행은 미해결 + raw 에 원문
 //   형식 검사(게이트) = 8종 파일마다 계약 열 누락 0, 필수 칸 빈 값 0(source_id 빈 값은 원천 없는 행으로 따로 셈, 미해결 행은 raw 로 봄), 허용 값 밖 0,
@@ -238,8 +238,10 @@ function run(root, opts) {
   if (project.kind && project.kind !== 'generative') throw new Error(`프로젝트 종류 ${project.kind}: generative 아님`);
   const g = (project.generative && typeof project.generative === 'object') ? project.generative : project;
   const docDir = (project.paths && project.paths.doc) || 'Doc';
-  const specRel = path.join(docDir, 'spec').replace(/\\/g, '/');
-  const specAbs = path.join(r, specRel);
+  // 요구 원장 폴더 = paths.specLedger, 없으면 <doc>/spec(개선안 20261213105925_SELF, 맥락 해석기 expectDir 와 같은 폴더)
+  const ledger = project.paths && project.paths.specLedger;
+  const specRel = (ledger ? path.normalize(ledger) : path.join(docDir, 'spec')).replace(/\\/g, '/');
+  const specAbs = path.isAbsolute(specRel) ? specRel : path.join(r, specRel);
   const at = o.at || new Date().toISOString();
   const base = { step: 'G6', id: project.id || '', at, approvalPoint: APPROVAL, specDir: specRel, files: FILES.map(f => `${specRel}/${f}`).concat([OUT_JSON]) };
   const outJson = path.join(r, OUT_JSON);

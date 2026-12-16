@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -70,6 +70,12 @@
       "by": "VMO",
       "grade": "A",
       "what": "열린 일 장부: 마지막 기록 뒤 0분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 1건 등록"
+    },
+    {
+      "at": "2026-12-15T23:50:20+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "waitWhy": "",

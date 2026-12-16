@@ -1,0 +1,253 @@
+diff --git a/tools/packs/asis-db/mssql/contract.py b/tools/packs/asis-db/mssql/contract.py
+--- a/tools/packs/asis-db/mssql/contract.py
++++ b/tools/packs/asis-db/mssql/contract.py
+@@ -15,7 +15,7 @@
+ import sys
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-_DBCONN_DIR = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'DbConn'))
++_DBCONN_DIR = os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'tools', 'Harness')), 'DbConn')
+ if _DBCONN_DIR not in sys.path:
+     sys.path.append(_DBCONN_DIR)
+ import dbconn  # noqa: E402
+@@ -91,13 +91,13 @@
+ 
+ def _asislive_root():
+     try:
+-        harness = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'Harness'))
++        harness = os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'tools', 'Harness')), 'Harness')
+         if harness not in sys.path:
+             sys.path.append(harness)
+         import vibe_ctx
+         return os.path.join(vibe_ctx.project_root(), 'Doc', 'asislive')
+     except Exception:
+-        return os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'Doc', 'asislive'))
++        return os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'tools', 'Harness')), 'Doc', 'asislive')
+ 
+ 
+ def execLog(conn, screen, from_=None, to=None, root=None):
+diff --git a/tools/packs/asis-lang/csharp-winforms/contract.py b/tools/packs/asis-lang/csharp-winforms/contract.py
+--- a/tools/packs/asis-lang/csharp-winforms/contract.py
++++ b/tools/packs/asis-lang/csharp-winforms/contract.py
+@@ -18,7 +18,7 @@
+ 
+ 
+ def _vibe_ctx():
+-    tools = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
++    tools = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'tools', 'Harness'))
+     hd = os.path.join(tools, 'Harness')
+     if hd not in sys.path:
+         sys.path.append(hd)
+diff --git a/tools/packs/asis-lang/powerbuilder/contract.js b/tools/packs/asis-lang/powerbuilder/contract.js
+--- a/tools/packs/asis-lang/powerbuilder/contract.js
++++ b/tools/packs/asis-lang/powerbuilder/contract.js
+@@ -136,7 +136,7 @@
+       assert.strictEqual(PACK.contracts.asisLive.when_missing, '미검증');
+     });
+     t('members 파일 존재', () => {
+-      const root = path.resolve(PACK_DIR, '..', '..', '..', '..');
++      const root = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+       const miss = PACK.members.map(m => m.file).filter(f => !fs.existsSync(path.join(root, f)));
+       assert.deepStrictEqual(miss, []);
+     });
+diff --git a/tools/packs/asis-lang/powerbuilder/parser/srd.js b/tools/packs/asis-lang/powerbuilder/parser/srd.js
+--- a/tools/packs/asis-lang/powerbuilder/parser/srd.js
++++ b/tools/packs/asis-lang/powerbuilder/parser/srd.js
+@@ -291,7 +291,7 @@
+   // 표본
+   const si = argv.indexOf('--src');
+   const src = si >= 0 ? argv[si + 1] : 'C:/Projects/SAMWON_PartnerERP/asis_source';
+-  const repo = path.resolve(__dirname, '..', '..', '..', '..', '..');
++  const repo = require(path.join(__dirname, '..', '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+   const gapFile = path.join(repo, 'Doc', 'vm_multi_project', 'p0', 'pb_gap.md');
+   let blocked = '';
+   if (!fs.existsSync(src)) blocked = `표본 폴더 없음: ${src}`;
+diff --git a/tools/packs/dev-mode/db-first/contract.js b/tools/packs/dev-mode/db-first/contract.js
+--- a/tools/packs/dev-mode/db-first/contract.js
++++ b/tools/packs/dev-mode/db-first/contract.js
+@@ -5,7 +5,7 @@
+ const fs = require('fs');
+ const path = require('path');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+ const pack = () => readJson(path.join(__dirname, 'pack.json'));
+ 
+diff --git a/tools/packs/dev-mode/db-first/contract.py b/tools/packs/dev-mode/db-first/contract.py
+--- a/tools/packs/dev-mode/db-first/contract.py
++++ b/tools/packs/dev-mode/db-first/contract.py
+@@ -7,7 +7,7 @@
+ import sys
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'tools', 'Harness'))
+ 
+ 
+ def _read_json(path):
+diff --git a/tools/packs/dev-mode/sp-first/contract.js b/tools/packs/dev-mode/sp-first/contract.js
+--- a/tools/packs/dev-mode/sp-first/contract.js
++++ b/tools/packs/dev-mode/sp-first/contract.js
+@@ -7,7 +7,7 @@
+ const fs = require('fs');
+ const path = require('path');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const readText = f => fs.readFileSync(f, 'utf8').replace(/^﻿/, '');
+ const readJson = f => JSON.parse(readText(f));
+ const pack = () => readJson(path.join(__dirname, 'pack.json'));
+diff --git a/tools/packs/spec/doc-spec/gen/spec_project.py b/tools/packs/spec/doc-spec/gen/spec_project.py
+--- a/tools/packs/spec/doc-spec/gen/spec_project.py
++++ b/tools/packs/spec/doc-spec/gen/spec_project.py
+@@ -49,7 +49,7 @@
+     sys.path.insert(0, HERE)
+ sys.dont_write_bytecode = True  # gen 폴더에 __pycache__ 를 남기지 않음
+ 
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'Harness'))
+ FACTPACK = os.path.join(ROOT, 'Doc', 'vm_multi_project', 'p0', 'factpack_v1.json')
+ LEDGER_FILES = ['screens.csv', 'controls.csv', 'grid_columns.csv', 'actions.csv',
+                 'validations.csv', 'data.csv', 'rules.csv']
+diff --git a/tools/packs/tobe-be/springboot35-mybatis/contract.js b/tools/packs/tobe-be/springboot35-mybatis/contract.js
+--- a/tools/packs/tobe-be/springboot35-mybatis/contract.js
++++ b/tools/packs/tobe-be/springboot35-mybatis/contract.js
+@@ -10,7 +10,7 @@
+ const { spawnSync } = require('child_process');
+ 
+ const PACK_DIR = __dirname;
+-const ROOT = path.resolve(PACK_DIR, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const PACK = JSON.parse(fs.readFileSync(path.join(PACK_DIR, 'pack.json'), 'utf8'));
+ 
+ function rel(p) { return path.join(ROOT, p); }
+diff --git a/tools/packs/tobe-db/mssql/contract.js b/tools/packs/tobe-db/mssql/contract.js
+--- a/tools/packs/tobe-db/mssql/contract.js
++++ b/tools/packs/tobe-db/mssql/contract.js
+@@ -5,7 +5,7 @@
+ // 다른 DB 쌍은 이 팩 범위 밖이라 null(미검증, contract_v1.json missing_rule)
+ const path = require('path');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const SELF_DB = 'mssql';
+ 
+ const norm = db => String(db === undefined || db === null ? '' : db).trim().toLowerCase();
+diff --git a/tools/packs/tobe-db/oracle19c/contract.py b/tools/packs/tobe-db/oracle19c/contract.py
+--- a/tools/packs/tobe-db/oracle19c/contract.py
++++ b/tools/packs/tobe-db/oracle19c/contract.py
+@@ -8,7 +8,7 @@
+ import re
+ 
+ PACK_DIR = os.path.dirname(os.path.abspath(__file__))
+-REPO_ROOT = os.path.abspath(os.path.join(PACK_DIR, "..", "..", "..", ".."))
++REPO_ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', 'tools', 'Harness'))
+ 
+ RULE_SOURCES = [
+     "tools/Harness/rules/norm_rules.csv",
+diff --git a/tools/packs/tobe-fe/react18-nscm/contract.js b/tools/packs/tobe-fe/react18-nscm/contract.js
+--- a/tools/packs/tobe-fe/react18-nscm/contract.js
++++ b/tools/packs/tobe-fe/react18-nscm/contract.js
+@@ -7,7 +7,7 @@
+ const path = require('path');
+ const { spawnSync } = require('child_process');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const TF_DIR = path.join(ROOT, 'tools', 'TobeFacts');
+ const H_DIR = path.join(ROOT, 'tools', 'Harness');
+ const { readCsv } = require(path.join(TF_DIR, 'src', 'util'));
+diff --git a/tools/packs/tobe-fe/react18-nscm/selftest.js b/tools/packs/tobe-fe/react18-nscm/selftest.js
+--- a/tools/packs/tobe-fe/react18-nscm/selftest.js
++++ b/tools/packs/tobe-fe/react18-nscm/selftest.js
+@@ -9,7 +9,7 @@
+ const path = require('path');
+ const crypto = require('crypto');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const SCREEN = 'SCP0005';
+ const results = [];
+ const T = (name, ok, detail) => { results.push({ name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' | ' + detail : ''}`); };
+diff --git a/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js b/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
+--- a/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
++++ b/tools/packs/tobe-fe/react19-vite-tailwind/selftest.js
+@@ -15,7 +15,7 @@
+ const path = require('path');
+ const crypto = require('crypto');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const SAMPLE = 'CM_BOARD_010';
+ const results = [];
+ const T = (name, ok, detail) => { results.push({ name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' | ' + detail : ''}`); };
+diff --git a/tools/packs/tobe-grid/tanstack-table-v8/selftest.js b/tools/packs/tobe-grid/tanstack-table-v8/selftest.js
+--- a/tools/packs/tobe-grid/tanstack-table-v8/selftest.js
++++ b/tools/packs/tobe-grid/tanstack-table-v8/selftest.js
+@@ -11,7 +11,7 @@
+ const path = require('path');
+ const { pathToFileURL } = require('url');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const results = [];
+ const T = (name, ok, detail) => { results.push({ name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' | ' + detail : ''}`); };
+ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+diff --git a/tools/packs/tobe-grid/wijmo-flexgrid/contract.js b/tools/packs/tobe-grid/wijmo-flexgrid/contract.js
+--- a/tools/packs/tobe-grid/wijmo-flexgrid/contract.js
++++ b/tools/packs/tobe-grid/wijmo-flexgrid/contract.js
+@@ -5,7 +5,7 @@
+ // kind: export = 모듈 export 함수, method = Nscm 클래스 메서드, member = export const probe 객체 멤버
+ const path = require('path');
+ 
+-const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const LIB = 'tools/E2E/lib';
+ 
+ const at = (file, name, kind) => ({ file: `${LIB}/${file}`, name, kind });
+diff --git a/tools/packs/domain/_lib/domain_check.js b/tools/packs/domain/_lib/domain_check.js
+--- a/tools/packs/domain/_lib/domain_check.js
++++ b/tools/packs/domain/_lib/domain_check.js
+@@ -19,7 +19,7 @@
+ 
+ const LIB = __dirname;
+ const DOMAIN = path.resolve(LIB, '..');
+-const ROOT = path.resolve(LIB, '..', '..', '..', '..');
++const ROOT = require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const CONTRACT = path.join(ROOT, 'tools', 'packs', 'domainpack_v1.json');
+ const COMPONENTS = path.join(ROOT, 'tools', 'catalog', 'components.json');
+ const BUSINESS = path.join(ROOT, 'tools', 'catalog', 'business_needs.json');
+@@ -342,7 +342,7 @@
+       ['화면 ID DMF0082', '참고 DMF0082 화면'],
+       ['화면 ID GSCM_MAIN', 'GSCM_MAIN'],
+       ['사내 서버 주소', 'host 59.19.252.148:2521'],
+-      ['경로 C:\\Projects\\NSCM', 'C:\\Projects\\NSCM\\Doc']
++      ['경로 C:\\Projects\\NSCM', path.join(require(path.join(__dirname, '..', '..', '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'Doc')]
+     ];
+     fcases.forEach(([label, text], i) => {
+       const d = make(`domain-mesf${i}`, { 'rules/sample.md': `# 표본\n${text}\n` });
+diff --git a/tools/packs/selftest_all.js b/tools/packs/selftest_all.js
+--- a/tools/packs/selftest_all.js
++++ b/tools/packs/selftest_all.js
+@@ -21,7 +21,7 @@
+ const cp = require('child_process');
+ 
+ const PACKS = __dirname;
+-const ROOT = path.resolve(PACKS, '..', '..');
++const ROOT = require(path.join(__dirname, '..', 'tools', 'VibeManager', 'vibe-ctx.js')).projectRoot();
+ const TIMEOUT = 180000;
+ const REQ_KEYS = ['name', 'axis', 'provides', 'skills', 'requires', 'members', 'selftest'];
+ const HARD_KEYS = ['name', 'axis', 'provides', 'selftest'];
+diff --git a/tools/packs/spec/doc-spec/gen/spec_xlsx.py b/tools/packs/spec/doc-spec/gen/spec_xlsx.py
+--- a/tools/packs/spec/doc-spec/gen/spec_xlsx.py
++++ b/tools/packs/spec/doc-spec/gen/spec_xlsx.py
+@@ -36,7 +36,7 @@
+ import tempfile
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'Harness'))
+ SPECPACK = os.path.join(ROOT, 'tools', 'packs', 'specpack_v1.json')
+ 
+ DOC_KIND = {

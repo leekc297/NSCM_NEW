@@ -88,6 +88,15 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     chk('훑기 결과 파일 6개, .cs 3개, 추천 csharp-winforms', s.scan && s.scan.files === 6 && s.scan.exts.find(e => e.ext === '.cs').count === 3 && s.scan.recommend === 'csharp-winforms', JSON.stringify(s.scan && { files: s.scan.files, rec: s.scan.recommend, err: s.scan.errors }));
     const lp = (await send({ type: 'wiz:popup', field: 'asisLang' }))[0];
     chk('언어·UI POPUP 첫 줄 = 훑기 추천 팩', lp.options[0].value === 'csharp-winforms' && /훑기 추천/.test(lp.options[0].note), lp.options[0].note);
+    // 2026-12-16 개선안 20261214161436_SELF: 추천 팩 없는 폴더(.vb) = recommend visual-basic-net, exists false, 웹뷰 '팩 없음' 경고 줄
+    {
+      const vbDir = path.join(tmp, 'asis_vb'); fs.mkdirSync(vbDir);
+      ['a.vb', 'b.vb', 'p.vbproj'].forEach(f => fs.writeFileSync(path.join(vbDir, f), 'x'));
+      const vbScan = require(path.join(dir, 'vm-wizard-model.js')).scanAsis(vbDir, { packsDir: emptyPacks });
+      const vp = (vbScan.packs || []).find(p => p.name === 'visual-basic-net');
+      chk('추천 팩 없는 폴더 훑기 = recommend visual-basic-net, exists false, 상태 팩 없음, 웹뷰 경고 문구', vbScan.recommend === 'visual-basic-net' && vp && vp.exists === false && vp.status === '팩 없음' &&
+        src.includes("errs(b,s.scan.packs.filter(p=>p.name===s.scan.recommend&&!p.exists).map(p=>'팩 없음: 추천 팩 '+p.label+'('+p.name+') 폴더가 tools/packs/asis-lang 에 없음'))"), JSON.stringify({ rec: vbScan.recommend, exists: vp && vp.exists, status: vp && vp.status }));
+    }
     await set('asisLang', 'csharp-winforms'); await set('asisDb', 'mssql');
     s = (await send({ type: 'wiz:next' }))[0];
     chk('3번 → 4번, 하위 0 필요 기능 화면(칸 = TO-BE 소스 폴더)', s.cur === 4 && s.tobe && s.tobe.sub === 0 && s.tobe.subs.length === 6 && s.fields.map(f => f.key).join() === 'tobeSrc', s.tobe && s.fields.map(f => f.key).join());
@@ -259,10 +268,23 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     const sk5 = JSON.parse(fs.readFileSync(path.join(root5, 'vibe', 'tobe_stack.json'), 'utf8').replace(/^﻿/, ''));
     chk('생성 = project.json tobe fe 출처 직접 입력, 구성 원장 같은 값, project.json 같음', v5.created.ok && v5.created.tobe.ok && v5.created.tobe.projectJson === 'tobe 넣음' && pj5.tobe.axes.fe.srcText === '직접 입력' && pj5.kind === 'greenfield'
       && sk5.items.find(x => x.key === 'fe').src === '직접 입력' && v5.created.tobe.same.includes('vibe/project.json') && v5.created.tobe.rules > 0, JSON.stringify({ t: v5.created.tobe, fe: pj5.tobe && pj5.tobe.axes.fe }));
+    // 개선안 20261213182247_SELF: 확정한 사람 = OS 로그인 이름. 결정 목록 마지막 줄 '미기재' 0줄, 구성 원장 by 채움
+    const who5 = (() => { try { return os.userInfo().username || ''; } catch { return ''; } })();
+    const dec5 = fs.readFileSync(path.join(root5, 'Doc', 'tobe_decisions.md'), 'utf8').split(/\r?\n/).filter(l => /^\| \d/.test(l));
+    const last5 = dec5[dec5.length - 1] || ''; const by5 = (last5.split('|')[3] || '').trim();
+    chk('생성 = 결정 목록 마지막 줄 확정한 사람 = OS 로그인 이름, 미기재 0줄, tobe_stack.json by 같음', !!who5 && by5 === who5 && dec5.filter(l => l.includes('미기재')).length === 0 && sk5.by === who5, JSON.stringify({ last5, by: sk5.by }));
     c5.state.cur = 7; v5 = await g5({ type: 'wiz:goto', n: 8 });
     chk('생성 뒤 8번 계획 = tobe 같음', pjRow(v5).action === 'skip' && pjRow(v5).diff === 'tobe 같음', pjRow(v5).diff);
     c5.state.tobe.result.axes.fe.value = 'other-fe'; c5.state.cur = 7; v5 = await g5({ type: 'wiz:goto', n: 8 });
     chk('확정 값이 바뀐 뒤 8번 계획 = tobe 다른 항목 FE', /줄부터 다름.*, tobe 다른 항목 FE$/.test(pjRow(v5).diff), pjRow(v5).diff);
+    // 2026-12-16 개선안 20261213150846_SELF: tobe 없는 project.json 이 있는 루트에서 확정 → 생성 = commit 이 tobe 를 더하고 결과 문구 '있는 파일에 tobe 더함'
+    const root6 = path.join(tmp, 'PRJ6'); fs.mkdirSync(path.join(root6, 'vibe'), { recursive: true });
+    fs.writeFileSync(path.join(root6, 'vibe', 'project.json'), JSON.stringify({ id: 'WIZ5', name: '시험6' }, null, 2));
+    await g5({ type: 'wiz:set', field: 'root', value: root6 });
+    c5.state.cur = 7; c5.state.visited = [1, 2, 4, 5, 6, 7, 8]; await g5({ type: 'wiz:goto', n: 8 });
+    v5 = await g5({ type: 'wiz:create' });
+    const pj6 = JSON.parse(fs.readFileSync(path.join(root6, 'vibe', 'project.json'), 'utf8').replace(/^﻿/, ''));
+    chk('tobe 없는 project.json 루트 생성 = 결과 문구 있는 파일에 tobe 더함, 파일에 tobe 들어감', v5.created && v5.created.tobe && v5.created.tobe.ok && v5.created.tobe.projectJson === '있는 파일에 tobe 더함' && !!pj6.tobe && pj6.name === '시험6', JSON.stringify({ t: v5.created && v5.created.tobe, keys: Object.keys(pj6) }));
 
     // 2026-12-05 개선안 20261205162007_SELF: 설계 문서 신규 4-0 필요 기능 = 요구 원장 screens.csv 화면 패턴별 화면 수
     //   화면 6개(조회 그리드 3, 마스터-디테일 1, 간트 1, 빈 패턴 1, 칸반 1) → 필수 기준 2개(6 x 20% 올림)
@@ -309,8 +331,23 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
     await c6.handle({ type: 'wiz:tobeAnalyze' });
     const a6 = out6[out6.length - 1];
     chk('TO-BE 소스 분석 = 진행 표시 뒤 값 FE react 18, 그리드 tanstack table', /분석 중/.test(out6[out6.length - 2].busy) && a6.tobe.analysis.ok && a6.tobe.analysis.values.fe === 'react 18' && /^tanstack table/.test(a6.tobe.analysis.values.grid),JSON.stringify(a6.tobe.analysis));
-    await c6.handle({ type: 'wiz:tobeSub', sub: 2 });
-    const i6 = out6[out6.length - 1].tobe.items;
+    // 2026-12-16 개선안 20261216123739_SELF: 분석 값(toFixed)을 제안 fixed 로 넘김. 대응표에 ibsheet8, realgrid2 추가
+    //   업무 분야 SCM 필수 기능(행 그룹·소계 등)은 tanstack-table-v8 후보가 못 채워 안 0개 = '만든 안 0개' 이동 단추 표시
+    await c6.handle({ type: 'wiz:tobeSub', sub: 1 });
+    const v6 = out6[out6.length - 1].tobe; const p6 = c6.state.tobe.prop || { plans: [], excluded: [] };
+    chk('분석 결과에 toFixed 값 저장(fe.grid)', /^tanstack table/.test((c6.state.tobe.analysis.fixed || {})['fe.grid'] || ''), JSON.stringify(c6.state.tobe.analysis.fixed));
+    chk('분석 값과 달라 뺀 후보가 제외 목록에 있음(grid=ibsheet8, realgrid2 소스 분석 값과 다름)', ['ibsheet8', 'realgrid2'].every(g => p6.excluded.some(x => /소스 분석 값과 다름/.test(x.why) && x.why.includes(`grid=${g}(`))), String(p6.excluded.length));
+    chk('tanstack table 8 분석 뒤 안 그리드 전부 tanstack-table-v8(SCM, 종전 ibsheet8, ibsheet8, realgrid2)', p6.plans.every(p => p.items.grid === 'tanstack-table-v8'), JSON.stringify(p6.plans.map(p => p.items.grid)));
+    chk('SCM 필수 기능 + tanstack 분석 = 안 0개, planCount 0 전달, 웹뷰에 만든 안 0개 이동 단추', v6.planCount === 0 && /만든 안 0개/.test(fakePanel.webview.html) && /항목별 조정으로 이동/.test(fakePanel.webview.html), JSON.stringify({ planCount: v6.planCount, noPack: v6.noPack }));
+    const out6b = []; const c6b = wp.createController({ post: m => out6b.push(m), run: run6 }); c6b.state.cur = 4;
+    await c6b.handle({ type: 'wiz:set', field: 'tobeSrc', value: tsrc });
+    await c6b.handle({ type: 'wiz:tobeAnalyze' });
+    await c6b.handle({ type: 'wiz:tobeSub', sub: 2 });
+    const i6 = out6b[out6b.length - 1].tobe.items;
+    const p6b = c6b.state.tobe.prop || { plans: [], excluded: [] };
+    chk('tanstack table 8 분석 뒤 만든 안 전부 fe react18-nscm', p6b.plans.length > 0 && p6b.plans.every(p => p.items.fe === 'react18-nscm'), JSON.stringify(p6b.plans.map(p => p.items.fe)));
+    const gridView = require(path.join(dir, 'vm-tobe-analyze.js')).PACK_VIEW.grid;
+    chk('업무 분야 없음 + tanstack 분석 = 안 그리드 중 대응표 팩은 전부 tanstack-table-v8', p6b.plans.length > 0 && p6b.plans.every(p => !(p.items.grid in gridView) || p.items.grid === 'tanstack-table-v8'), JSON.stringify(p6b.plans.map(p => p.items.grid)));
     chk('안을 만든 뒤에도 분석 값 우선(출처 분석), 라디오 후보 첫 줄 = 분석', i6.find(x => x.key === 'fe').value === 'react 18' && i6.find(x => x.key === 'fe').srcText === '분석' && i6.find(x => x.key === 'fe').options[0].from[0] === '분석' && i6.find(x => x.key === 'be').srcText === '제안 선택', JSON.stringify(i6.map(x => `${x.key}=${x.value}(${x.srcText})`)));
 
     // 2026-12-04 개선안 20261204194551_SELF: 7번 스킬 표, 후보 보기, 설치 승인. 같은 표를 환경설정에서 봄

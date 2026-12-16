@@ -3,7 +3,7 @@
   "at": "2026-12-14T14:50:59+09:00",
   "ms": 1797227459507,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "시험 실행기가 메모리 부족으로 n개씩 돌기 시작하면 메모리가 회복돼도 끝까지 n개로 도는 결함 기존 안과 같음",
   "title": "시험 실행기가 메모리 부족으로 1개씩 돌기 시작하면 메모리가 회복돼도 끝까지 1개로 도는 결함(기존 안과 같음)",
   "evidence": "사건 20261214_144219_R12_ALL_2. events.jsonl 13:23:07 S1,S2 459초(stale), 13:26:54 206초(restaleNo 1, waitSec 20.9). 1회차 %TEMP% 폴더 생성 순서 = 시험 이름순(afterres 13:15:36, skippost 13:17:41, failno 13:17:56, jobverdict 13:20:41, rpr 13:22:47, selfapply 13:22:51). 2회차는 13:23:35~36 에 여러 시험이 같이 시작. 12:51 게이트(907초)도 같은 이름순(afterres 12:51:54, skippost 12:54:00, jobverdict 12:56:59, rpr 12:59:06). mem.jsonl freeMB 13:12:25 3640, 13:17:25 3718",
@@ -19,10 +19,101 @@
   "levelWhy": "같은 원인(동시 개수 1 고정)으로 게이트가 길어진 사례 2건: 12:51 회차 907초, 13:15 회차 459초. 올림 조건 '같은 원인 사례 2건 이상'",
   "incident": "20261214_144219_R12_ALL_2",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:57:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0757"
+    },
+    {
+      "at": "2026-12-16T07:58:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T07:59:48+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 같은 내용의 안 20261214144845_INC 가 먼저 반영해 대상 파일에 변경이 이미 있음(run_all.js:15 주석, :157 raise(), :155 PROG 줄, t_run_all_par.js:58-78 시험 (마)). 파일 수정 없음. 전체 시험 run_all.js 는 지시대로 실행하지 않았고 VMO 게이트가 돌림). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-16T08:00:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(32.8초) · 33초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T08:00:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 07:59 KST. node --check run_all.js, t_run_all_par.js 통과. node tools/VibeManager/test/t_run_all_par.js tools/VibeManager → ALL PASS(23/23). 동시 개수 반영 전 미측정(이미 반영됨, 소스 기준 1 고정) → 반영 뒤 parMax 4, parUp 1→4 · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T07-58-40_20261214145059INC_claude_orch.log",
+      "sec": 65,
+      "costUsd": 0.583025,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "kind": "detector",
   "changeKind": "defect",
-  "autoWaitMs": 1797228679483,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375450354,
+  "autoFp": "473f481927",
+  "testsChecked": true,
+  "applyStartMs": 1797375520603,
+  "aiEndMs": 1797375585458,
+  "verifyJudge": {
+    "at": "2026-12-16T07:59:48+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(32.8초) · 33초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375621572,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "20261214144845_INC 의 verify(t_run_all_par.js (마) 회복 시험)와 같음. node tools/VibeManager/test/t_run_all_par.js tools/VibeManager → 23개 PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령에서 '(마) 1587MB 시작 = par 1' PASS, '(마) 3533MB 회복 = parMax 4, parUp 1건(1 → 4)' PASS, 출력 {\"parMax\":4,\"parUp\":[{\"sec\":1,\"from\":1,\"to\":4,\"why\":\"남은 메모리 3533MB < 4096MB\"}]}. 반영 전 값은 변경이 이미 들어가 있어 재지 못함(반영 전 소스 기준 1 고정) → 반영 뒤 4"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-16 07:59 KST. node --check run_all.js, t_run_all_par.js 통과. node tools/VibeManager/test/t_run_all_par.js tools/VibeManager → ALL PASS(23/23). 동시 개수 반영 전 미측정(이미 반영됨, 소스 기준 1 고정) → 반영 뒤 parMax 4, parUp 1→4",
+    "obsolete": null,
+    "note": "같은 내용의 안 20261214144845_INC 가 먼저 반영해 대상 파일에 변경이 이미 있음(run_all.js:15 주석, :157 raise(), :155 PROG 줄, t_run_all_par.js:58-78 시험 (마)). 파일 수정 없음. 전체 시험 run_all.js 는 지시대로 실행하지 않았고 VMO 게이트가 돌림"
+  },
+  "snap": "prop_20261214145059_INC",
+  "earlyClosed": "2026-12-16T08:00:21+09:00"
 }

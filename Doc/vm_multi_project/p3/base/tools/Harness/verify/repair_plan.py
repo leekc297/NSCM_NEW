@@ -61,6 +61,11 @@ def main(mid, all_rows=False):
 
 
 if __name__ == '__main__':
+    # 2026-12-16 개선안 20261216044348_SELF: 모르는 '-' 인자('--al', '-h' 등)면 repair_plan.md 를 쓰기 전에 사용법만 찍고 끝낸다. --help, -h 는 rc 0, 그 밖 rc 2
+    a = sys.argv
+    bad = [x for x in a[1:] if x.startswith('-') and x not in ('--all',)]
+    if bad:
+        print(__doc__); sys.exit(0 if all(x in ('--help', '-h') for x in bad) else 2)
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(1)
     sys.exit(main(sys.argv[1], '--all' in sys.argv))

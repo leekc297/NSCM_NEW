@@ -1,0 +1,36 @@
+{
+  "id": "20261216114403_SELF",
+  "at": "2026-12-16T11:44:03+09:00",
+  "ms": 1797389043182,
+  "source": "self",
+  "status": "pending",
+  "sig": "sn 재발 판정 fail n 구문 오류 사건 종전 판정 시험 rn",
+  "title": "S8 재발 판정: 실패 항목 키가 없는 FAIL 0 구문 오류 사건은 종전 판정(null)으로 넘기는지 시험 1건 추가",
+  "evidence": "orch-selfcheck.js:716 failKeys 는 'FAIL 0' 처럼 숫자만 있는 줄을 건너뜀. orch-selfcheck.js:725 는 근거 키가 0개면 null 을 돌려줌. t_orch_selfcheck.js:381-398 에는 시험 ①~④(실제 사건 쌍 diff, flaky none/same, t_proc_registry.js same)만 있고 FAIL 0 구문 오류 시험은 없음. 이전 반영(20261213080806_INC v1, 12-16 11:37)에서 이 시험 1건으로 PASS 109 → 110 을 확인함. 기대값이 틀려 되돌려짐 (반영 실패한 20261213080806_INC 를 고친 안 · 원인 검증 기대값 오류와 범위 과다. 핵심 변경(failKeys, sameCauseAfter)은 20261216021337_SELF 가 orch-selfcheck.js:716-732 와 t_orch_selfcheck.js:381-398(시험 ①~④)에 이미 반영함. 반영 세션은 남은 시험 1건(FAIL 0 구문 오류 사건 = 종전 판정 null)만 넣어 12-16 11:37~11:40에 PASS 109 → 110, FAIL 0 을 확인함. 안의 v1 기대값 'PASS 74 → 77, 새 시험 3건'과 맞지 않아 VMO 가 '기대값 바로잡음 인정 안 됨'으로 실패 처리하고 대상 파일 94개를 되돌림(history 11:39:03). 대상 94개 중 실제로 고칠 파일은 t_orch_selfcheck.js 1개임)",
+  "targets": [
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: t_orch_selfcheck.js 12-16 묶음에 시험 ①~④만 있음. 후: 398행 '12-16 ④' 시험 바로 뒤, 같은 블록 닫는 괄호 안에 ⑤를 더함. 사건 2건 detail 'exit 1 · PASS 0 · FAIL 0 · SyntaxError: Unexpected token / SOME FAIL' 로 sc.sameCauseAfter({ id:'p5', incident:'i1', title:'구문 오류' }, { inc:{ detail:d2 }, src:{ id:'i1', detail:d1 } }, 0) 를 부르고 결과가 null 인지 chk('12-16 ⑤ FAIL 0 구문 오류 사건 2건 = 실패 항목 키 없음, 종전 판정(null)', r5 === null, r5) 로 확인함. orch-selfcheck.js 는 고치지 않음(failKeys 가 이미 있어 새로 정의하면 기존 함수를 덮어씀)",
+  "verify": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager · 반영 전 PASS 109, FAIL 0(12-16 11:37 반영 세션 실측, 이번 진단에서는 미측정) → 반영 뒤 기대 PASS 1건 늘어남, FAIL 0 유지. 새 줄 'PASS 12-16 ⑤ FAIL 0 구문 오류 사건 2건' 이 출력에 있어야 함",
+  "rollback": "t_orch_selfcheck.js 에 더한 ⑤ 시험 줄을 지움(백업 태그 사본으로 되돌림)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 11:44:03",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261213080806_INC 에서): 개선안 20261213080806_INC 의 v1 기대값(PASS 77, 새 시험 3건)이 반영 시점 기준과 다름"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "detector",
+  "changeKind": "defect",
+  "repairOf": "20261213080806_INC",
+  "repairRoot": "20261213080806_INC",
+  "repairDepth": 1
+}

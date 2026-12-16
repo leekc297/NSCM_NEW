@@ -46,7 +46,9 @@ LOG_ROWS = 500000      # SCM_COM_SQL_LOG 는 PK(LOG_SEQ) 범위로만 읽음(A-1
 QUERY_RX = re.compile(r'(검증|점검|진단|확인|조회|클라우드).{0,24}(쿼리|QUERY|SQL(?!\s*(ERROR|에러|오류)))|(쿼리|QUERY)\s*(를|을)?\s*(다시\s*)?(제공|제시|작성|생성|만들|주세요)', re.I | re.S)
 NOT_RX = re.compile(r'CheckList|체크\s*리스트|미검증|매뉴얼|화면\s*설계서|분석서|이관\s*(목록|폴더|패키지\s*(만들|생성|제공))|^화면 \w+ 의 ', re.I)
 GUARD = '이상'
-HEAD_VER = 'H2'        # 파일 머리 판. 머리(SET, SPOOL)를 바꾸면 올림. 본문 지문에 들어가 옛 머리 파일을 다시 쓰지 않음
+HEAD_VER = 'H3'        # 파일 머리 판. 머리(SET, SPOOL)를 바꾸면 올림. 본문 지문에 들어가 옛 머리 파일을 다시 쓰지 않음
+# 클라우드 SPOOL 고정 폴더(사용자 지시 R596). 클라우드 PC 에 이미 있는 작업 폴더라 SQL Developer F5 작업 폴더와 상관없이 같은 곳에 저장. 하위 폴더는 만들지 못해 쓰지 않음
+CLOUD_SPOOL_DIR = 'C:\\TRANFILE\\RECEIVE\\'
 
 
 class InputError(Exception):
@@ -951,7 +953,7 @@ def write_if_changed(path, body, head, spool=''):
         path = path[:-4] + now('_%H%M') + '.sql'
     pre = 'SET DEFINE OFF\nSET SERVEROUTPUT ON SIZE UNLIMITED\n'
     if spool is not None:
-        pre += 'SET ECHO OFF\nSET FEEDBACK OFF\nSET LINESIZE 32767\nSET TRIMSPOOL ON\nSPOOL %s\n' % ('%s.log %s' % (os.path.basename(path)[:-4], spool)).strip()
+        pre += 'SET ECHO OFF\nSET FEEDBACK OFF\nSET LINESIZE 32767\nSET TRIMSPOOL ON\nSPOOL %s\n' % ('%s%s.log %s' % (CLOUD_SPOOL_DIR, os.path.basename(path)[:-4], spool)).strip()
     tail = '' if spool is None else '\nSPOOL OFF\n'
     io.open(path, 'w', encoding='utf-8', newline='\n').write(head.rstrip() + '\n-- 본문 지문 ' + h + '\n' + pre + '\n' + body.rstrip('\n') + '\n' + tail)
     return path, True, h
@@ -1667,7 +1669,7 @@ def selftest():
         p1, fresh, _ = write_if_changed(os.path.join(td, 'CLOUD_VQ_REPRO_SSP0001_20260102.sql'), q, '-- x', 'APPEND')
         tx = read_text(p1)
         ck('옛 머리 파일 다시 쓰지 않음', fresh and p1 != p0)
-        ck('SPOOL 머리, 끝', '\nSPOOL CLOUD_VQ_REPRO_SSP0001_20260102.log APPEND\n' in tx and tx.endswith('\nSPOOL OFF\n'))
+        ck('SPOOL 머리, 끝', '\nSPOOL C:\\TRANFILE\\RECEIVE\\CLOUD_VQ_REPRO_SSP0001_20260102.log APPEND\n' in tx and tx.endswith('\nSPOOL OFF\n'))
         ck('SPOOL 은 사내 실행에서 무시', len(run_sql.split_script(tx, {})) == 4)
         ck('같은 판은 다시 씀', write_if_changed(os.path.join(td, 'CLOUD_VQ_REPRO_SSP0001_20260103.sql'), q, '-- x', 'APPEND')[:2] == (p1, False))
         ck('일괄 실행 파일에 SPOOL 없음', 'SPOOL' not in read_text(write_if_changed(os.path.join(td, 'CLOUD_VQ_RUN_SSP0001_20260102.sql'), '@@a.sql\n', '-- x', None)[0]))

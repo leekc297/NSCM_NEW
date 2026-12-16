@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import re, os, sys
 B=r'C:/Projects/NSCM/_artifacts/_apply_corporate/SCP0049_PERF_20261215_6/s14/'
-P=r'C:/Projects/NSCM/_artifacts/_deploy_packages/SCP0049_CLOUD_DB_MOD_20261215_1840/A_DB/'
+P=r'C:/Projects/NSCM/_artifacts/_deploy_packages/SCP0049_CLOUD_DB_MOD_20261215_1830/A_DB/'
 os.makedirs(P,exist_ok=True)
 PAIRS=[(open(B+'old%d.txt'%i,encoding='utf-8').read(),open(B+'new%d.txt'%i,encoding='utf-8').read()) for i in (1,2)]
 MK='[E20261215-SCP0049LOC3]'
@@ -14,8 +14,8 @@ def script(kind):
     pr = PAIRS if kind=='apply' else [(n,o) for o,n in PAIRS]
     expect_from,expect_to,tag = (0,2,'APPLY') if kind=='apply' else (2,0,'ROLLBACK')
     dlen = sum(len(n)-len(o) for o,n in pr)
-    head = ('-- 45_PKG_SCP0049_LOC3 (2026-12-15 18:40 · 수율 월별 해시 방향, 결과 조회 담당자 연결 범위)\n' if kind=='apply'
-            else '-- 97_ROLLBACK_LOC3 (2026-12-15 18:40 · 45_PKG_SCP0049_LOC3 되돌리기)\n')
+    head = ('-- 45_PKG_SCP0049_LOC3 (2026-12-15 18:30 · 수율 월별 해시 방향, 결과 조회 담당자 연결 범위)\n' if kind=='apply'
+            else '-- 97_ROLLBACK_LOC3 (2026-12-15 18:30 · 45_PKG_SCP0049_LOC3 되돌리기)\n')
     head += '-- SOURCE-FRESH: SCM_MGR 화면 SCP0049 PACKAGE BODY PKG_SCP0049 (DB=ZIOUI1 SERVER_HOST=localhost LAST_DDL=%s) FETCHED=%s\n'%(LDL,FET)
     if kind=='apply':
         head += """/* 대상 : P_GET_CAPA 2곳(사내 로컬 3초 목표 보완)

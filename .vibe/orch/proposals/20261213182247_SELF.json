@@ -3,7 +3,7 @@
   "at": "2026-12-13T18:22:47+09:00",
   "ms": 1797153767730,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "마법사 to be 확정 때 확정한 사람을 commit 에 넘김",
   "title": "마법사 TO-BE 확정 때 확정한 사람을 commit 에 넘김",
   "evidence": "tools/VibeManager/vm-wizard-panel.js:443 tp.commit 호출 인자에 by 가 없음. 결정 목록 줄은 '미기재', vibe/tobe_stack.json by 는 빈 값이 됨",
@@ -21,7 +21,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:56:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:57:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9897, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1157"
+    },
+    {
+      "at": "2026-12-16T11:57:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T11:58:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(0.9초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T11:58:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 11:58:14. node --check vm-wizard-panel.js, t_wizard_panel.js 통과(SYNTAX_OK). t_wizard_panel.js 반영 전 PASS 106 ALL PASS → 반영 뒤 PASS 107 ALL PASS. 추가 검사 'PASS 생성 = 결정 목록 마지막 줄 확정한 사람 = OS 로그인 이름, 미기재 0줄, tobe_stack.json by 같음 {\"last5\":\"| 2026-12-16T02:58:13.101Z | ... | LG |\",\"by\":\"LG\"}'. '미기 · 변경 7개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p12/scale_compare.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T11-57-17_20261213182247SELF_claude_orch.log",
+      "sec": 77,
+      "costUsd": 0.7423323999999999,
+      "files": [
+        "Doc/vm_multi_project/p12/scale_compare.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:03:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 0"
+    },
+    {
+      "at": "2026-12-16T12:42:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T12:42:01+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204203948_SELF",
@@ -31,7 +79,67 @@
     "tools/VibeManager/test/t_dblscroll_orbit.js",
     "tools/VibeManager/test/t_wizard_model.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797389819261,
+  "autoFp": "8f8fbc998c",
+  "applyStartMs": 1797389837528,
+  "aiEndMs": 1797389914199,
+  "verifyJudge": {
+    "at": "2026-12-16T11:58:38+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(0.9초), 문장 규칙 위반 0 · 1.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1157",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1797389919838,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_wizard_panel.js 에 결정 목록 마지막 줄 확정한 사람 칸 검사 추가 뒤 node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager 실행: PASS 107, ALL PASS(반영 전 PASS 106, ALL PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "새 검사 출력: 마지막 줄 '| 2026-12-16T02:58:13.101Z | NSCM+wijmo-chart+bryntum-gantt+flowable+wijmo-input | LG |', '미기재' 0줄, tobe_stack.json by 'LG'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 값은 코드로만 확인: by 없음 → vm-tobe-propose.js:542 by='' → :523 '미기재'. 반영 뒤 측정값은 '미기재' 0줄"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "2026-12-16 11:58:14. node --check vm-wizard-panel.js, t_wizard_panel.js 통과(SYNTAX_OK). t_wizard_panel.js 반영 전 PASS 106 ALL PASS → 반영 뒤 PASS 107 ALL PASS. 추가 검사 'PASS 생성 = 결정 목록 마지막 줄 확정한 사람 = OS 로그인 이름, 미기재 0줄, tobe_stack.json by 같음 {\"last5\":\"| 2026-12-16T02:58:13.101Z | ... | LG |\",\"by\":\"LG\"}'. '미기재' 줄 수 반영 전 미측정(코드로만 확인, vm-tobe-propose.js:523, 542에서 '미기재') → 반영 뒤 0줄. t_dblscroll_orbit.js ALL PASS, t_wizard_model.js ALL PASS. doc_style.py vm-wizard-panel.js 위반 0 → 0. run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "createController 에 committer 옵션을 더함(기본 OS 로그인 이름, vm-wizard-panel.js:201). tp.commit 인자에 by: committer() 추가(:449). t_dblscroll_orbit.js, t_wizard_model.js 는 commit 인자를 보지 않아 고치지 않음(t_dblscroll_orbit.js:29 tiptheme 문자열 검사만, t_wizard_model.js:200 모듈 불러오기만). 앞선 반영 3건(20261204225233, 20261204214444, 20261209011614)에는 by 전달이 없었음",
+    "followups": []
+  },
+  "snap": "prop_20261213182247_SELF",
+  "earlyClosed": "2026-12-16T11:58:39+09:00",
+  "effectiveMs": 1797392521942,
+  "effectiveAt": "2026-12-16T12:42:01+09:00"
 }

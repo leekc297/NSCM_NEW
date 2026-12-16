@@ -160,6 +160,21 @@ W('.vibe/orch/ladder.json', { day: '', dayRuns: 0, bundles: { 'L4|useraxis|vmoCa
     const after = L.readPlans().plans['20261126001528_VISION'];
     chk('원장 없는 planned 안 = tick 뒤 plans.json 에 원장 생김 · 상태 그대로', !before && !!after && after.steps.length > 0 && store['20261126001528_VISION'].status === 'planned' && (tr.replanned || []).includes('20261126001528_VISION'), JSON.stringify({ before, steps: after && after.steps.length, rp: tr.replanned }));
     delete store['20261126001528_VISION']; }
+  // 개선안 20261214220626_SELF: '- 단계: 1) … 2) …' 한 줄 형식(concept_20261210, concept_20261211_L4_struct_usercheck_U3.md 전환 절 원문)
+  { const D10 = ['## 전환', '- 단계: 1) 점유 장부와 apply.start, apply.cut 기록만 추가(판정은 종전). 2) U3 slotIdle 를 warn 으로 같이 돌려 stuckProp 과 하루 대조. 3) slotIdle 를 fail 로, stuckProp 제거. 4) U43 처리 속도 줄 추가.',
+      '- 확인: 단계 1 뒤 events.jsonl 에 apply.start 가 claude.start(source orch, \'개선안 반영\')와 같은 수로 남는지. node tools/VibeManager/test/t_orch_usercheck.js 통과.'].join('\n');
+    const D11 = ['## 전환', '- 단계: 1) stateOf 확장, 4곳이 같은 결과를 내는지 대조 시험만 추가(판정 종전). 2) 4곳 호출을 stateOf 로 교체. 3) AI 자리 점유 장부와 apply.start, apply.cut 기록. 4) U3 slotIdle 를 warn 으로 같이 돌려 stuckProp 과 하루 대조. 5) slotIdle 를 fail 로, stuckProp 제거, U43 처리 속도 줄 추가.',
+      "- 확인: 단계 1 에 지금 개선안 전체를 넣어 'pend0 집합 = stateOf ready 집합' 차이 0건. node tools/VibeManager/test/run_all.js 통과."].join('\n');
+    const s10 = L.parseSteps(D10), s11 = L.parseSteps(D11);
+    chk('한 줄 단계 형식: 12-10 U3 문서 4개, 12-11 U3 문서 5개(종전 0개, 0개)', s10.length === 4 && s11.length === 5 && s10.map(x => x.n).join() === '1,2,3,4' && s11[4].change.startsWith('slotIdle 를 fail 로'), JSON.stringify([s10.length, s11.length]));
+    chk('한 줄 단계 형식: 확인 = 같은 절 \'- 확인:\' 줄', s10.every(x => x.check.startsWith('단계 1 뒤 events.jsonl')), s10[0].check.slice(0, 30));
+    chk('단계 N: 줄이 있으면 종전대로 읽음(한 줄 형식은 보지 않음)', L.parseSteps('- 단계 1: a. 확인 = b\n- 단계: 1) x 2) y').length === 1);
+    put({ id: 'NOSTEP_L4', source: 'vision', status: 'pending', level: 'L4', impact: 'core', title: '개념 재정립: 단계 없음 시험', targets: ['tools/VibeManager/zz_nostep.js'], evidence: '진단 사다리 묶음 L4|useraxis|zzNoStep · 문서 .vibe/orch/vision/concept_zz_nostep.md', history: [] });
+    W('.vibe/orch/vision/concept_zz_nostep.md', '# 개념 재정립\n## 전환\n- 바뀌는 것: x');
+    const r1 = L.planFromProposal('NOSTEP_L4', { by: '시험' }); L.planFromProposal('NOSTEP_L4', { by: '시험' });
+    const hs = (store.NOSTEP_L4.history || []).filter(h => String(h.what).startsWith('단계 줄 없음, 한 번에 반영'));
+    chk("단계를 못 읽은 L4 안 = null 반환, 이력 '단계 줄 없음, 한 번에 반영' 1건(두 번 불러도 1건)", r1 === null && hs.length === 1, JSON.stringify(hs));
+    delete store.NOSTEP_L4; }
   try { A.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

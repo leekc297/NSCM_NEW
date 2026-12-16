@@ -1,0 +1,4 @@
+﻿"page_key","file","line","kind","name","value"
+"spms-demand/components/popup-search-input","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","20","object","rowStyle.display","flex"
+"spms-demand/components/popup-search-input","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","21","object","rowStyle.alignItems","stretch"
+"spms-demand/components/popup-search-input","features/spms-demand/src/components/popup-search-input/PopupSearchInput.tsx","23","object","rowStyle.width","100%"

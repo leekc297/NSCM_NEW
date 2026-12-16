@@ -16,7 +16,7 @@ const fake = (name, exp) => { const f = path.join(dir, `${name}.js`); const m = 
 fake('orch-improve', { get: readP, save: writeP, VERIFY_RULE: 'v', reject: (id, why, by) => { const p = readP(id); p.status = 'rejected'; p.reason = why; p.by = by; writeP(p); rejected.push(id); return { ok: true }; } });
 const sc = require(path.join(dir, 'orch-selfcheck')); sc.init({ paths: () => ({ root, vibeDir }), vmDir: path.join(root, 'tools', 'VibeManager'), timer: false, incidents: false });
 const pr = sc.repairPrompt('x.json');
-chk('① 기본 = 지시문에 reject 는 할 일 없는 안만, stop 고르지 않음, 저장소 밖 파일도 처리', /- reject: 할 일이 없는 안만/.test(pr) && /stop 은 고르지 않는다/.test(pr) && /"decision": "revise\|retry\|blocked\|reject"/.test(pr) && /저장소 밖 파일\(%TEMP%\/…, 절대 경로\)/.test(pr) && /처리할 수 있는 것은 최대한 처리/.test(pr) && !/- stop: /.test(pr));
+chk('① 기본 = 지시문에 reject 는 할 일 없는 안만, stop 고르지 않음, 저장소 밖 파일도 처리', /- reject: 할 일이 없는 안만/.test(pr) && /stop 은 고르지 않는다/.test(pr) && /"decision": "revise\|retry\|blocked\|reject"/.test(pr) && /저장소 밖 파일\(%TEMP%\/…, 절대 경로\)/.test(pr) && /처리할 수 있는 부분은 전부 처리/.test(pr) && !/- stop: /.test(pr));
 writeP({ id: '20261203000001_SELF', title: 'STOP 해제', status: 'apply-failed', repair: { decision: 'stop', reason: '사람이 지워야 함' }, needsUser: true, history: [] });
 writeP({ id: '20261203000002_SELF', title: '다시 시도', status: 'apply-failed', repair: { decision: 'retry' }, history: [] });
 writeP({ id: '20261203000003_SELF', title: '세션 보류', status: 'apply-failed', repair: { decision: 'stop' }, userHold: true, history: [] });

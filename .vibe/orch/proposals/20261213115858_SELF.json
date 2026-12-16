@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:58:58+09:00",
   "ms": 1797130738294,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "요구 원장 판 문장의 조사 어긋남 n곳",
   "title": "요구 원장 판 문장의 조사 어긋남 8곳",
   "evidence": "_build_spec_draft.py convert 가 AS-IS 낱말만 '요구 원장'으로 바꿔 '요구 원장 가', '요구 원장 는'이 남음. 예: line_map.csv CR-073 requirement, edit_meta_rule.csv 2줄",
@@ -19,12 +19,144 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:57:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0757"
+    },
+    {
+      "at": "2026-12-16T07:58:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:01:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:01:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 08:01:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261216080109_SELF, 20261216080110_SELF"
+    },
+    {
+      "at": "2026-12-16T08:01:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 08:00:37. py_compile _build_spec_draft.py → COMPILE_OK. _build_spec_draft.py --text → '교체 문장 86행, 문장 없음(신규 대상 아님) 19행, 오류 1건', '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함', 종료코드 1(Q057 은 이번 변경과 무관함, note 참고). 건수 spec_text.json 8 → 0, line_map.csv 8 → 0. 표본 convert: 'AS-IS 가 막던 것' →  · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p3/spec_draft/spec_text.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T07-58-38_20261213115858SELF_claude_orch.log",
+      "sec": 147,
+      "costUsd": 1.2763122,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205170229_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375450358,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797375518712,
+  "aiEndMs": 1797375665385,
+  "verifyJudge": {
+    "at": "2026-12-16T08:01:09+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797375669081,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python cnt_spec.py spec_text.json 으로 text 값에서 정규식 '요구 원장 (가|는|를|와)(?= )' 건수: 반영 전 'texts 87 count 8' → 반영 뒤 'texts 86 count 0'. line_map.csv 도 8 → 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 0, 반영 뒤 0 (2026-12-16 08:00:37). before_after 변경만으로 나오는 값임: 8건은 모두 convert 의 GENERIC 치환 뒤 남은 조사이고, 대응표 8줄을 고친 뒤 --text 로 다시 만듦"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+      "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+      "Doc/vm_multi_project/p3/spec_draft/spec_text.json"
+    ],
+    "verify_result": "2026-12-16 08:00:37. py_compile _build_spec_draft.py → COMPILE_OK. _build_spec_draft.py --text → '교체 문장 86행, 문장 없음(신규 대상 아님) 19행, 오류 1건', '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함', 종료코드 1(Q057 은 이번 변경과 무관함, note 참고). 건수 spec_text.json 8 → 0, line_map.csv 8 → 0. 표본 convert: 'AS-IS 가 막던 것' → '요구 원장이 막던 것', 'As-Is 와 다름' → '요구 원장과 다름', 'AS-IS 는 선택' → '요구 원장은 선택', 'AS-IS 를 읽음' → '요구 원장을 읽음', 'AS-IS 가격표' → '요구 원장 가격표'(뒤에 한글이 이어지면 바꾸지 않음)",
+    "obsolete": null,
+    "note": "convert 에서 GENERIC 치환 뒤 JOSA_FIX 정규식 '요구 원장 (가|는|를|와)(?![가-힣])' → 이/은/을/과 처리를 넣음. line_map.csv 의 8줄(H101, H112, CR-073, CR-088, CR-102, HR016, HR034, UR-R336)은 Edit 로 고침. spec_text.json 은 대상 밖 생성물이지만 검증 대상이라 생성기 --text 로 다시 만듦. --text 는 line_map.csv 의 행 키, 교체 결과 열도 다시 씀. 재생성 때 quick.json Q057 행 키를 찾지 못해 교체 문장 행이 87 → 86 이 됨. 원인은 Q057 제목 '📂 산출물 폴더 (Doc/asisfacts)' 가 빠른 메뉴 계층 파일 4개와 tpl_draft/rows/quick.json 에 없는 것이고, 이번 변경과 무관함. 반영 전 Q057 교체 문장 원문은 사본 복사와 git 조회가 권한 확인에서 막혀 확인하지 못함(미확인). 전체 시험은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "교체 문장 재생성 때 quick.json Q057 행 키를 찾지 못해 교체 문장 1행이 빠짐",
+        "evidence": "_build_spec_draft.py --text 출력 '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함'. 색인 제목 '📂 산출물 폴더 (Doc/asisfacts)' 가 Doc/vm_multi_project/p3/layers/quick/rows_*.json 4개와 tpl_draft/rows/quick.json 에 없음. 일부 계층 파일 수정 시각 2026-12-14 전후",
+        "targets": [
+          "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+          "Doc/vm_multi_project/p3/spec_draft_index.csv",
+          "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "Q057 색인 행이 지금 quick.json 메뉴 행과 맞도록 계층 행이나 색인을 다시 맞춤 → spec_text.json 교체 문장 86행 → 87행",
+        "verify": "python Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py --text 출력의 '오류' 건수. 지금 1(2026-12-16 08:00), 기대 0",
+        "rollback": "바꾼 계층 파일, 색인을 .bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "판 파일(.spec.md)에 남은 '요구 원장 가/는/를/와' 다시 생성",
+        "evidence": "이번 반영은 --text 만 돌려 spec_draft/<원본 경로>.spec.md 판 파일을 다시 만들지 않음. 판 파일은 main() 이 convert 로 만들고, 같은 조사 어긋남이 남았는지는 미확인",
+        "targets": [
+          "Doc/vm_multi_project/p3/spec_draft/Doc",
+          "Doc/vm_multi_project/p3/spec_draft/tools"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "판 파일의 '요구 원장 가/는/를/와' → '요구 원장이/은/을/과'",
+        "verify": "spec_draft 아래 *.spec.md 에서 정규식 '요구 원장 (가|는|를|와)(?= )' 건수. 반영 전 미측정, 기대 0",
+        "rollback": "판 파일을 다시 만들기 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213115858_SELF",
+  "earlyClosed": "2026-12-16T08:01:09+09:00"
 }

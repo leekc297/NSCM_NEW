@@ -127,6 +127,11 @@
         "tools/VibeManager/orch-improve.js",
         "tools/VibeManager/test/t_orch_selfapply.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "recurSig": {
@@ -141,9 +146,7 @@
   },
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797246932520,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "auto": true,
   "gated": true,
   "autoTried": true,
@@ -270,5 +273,7 @@
     "note": "AI 멈춤 이력에는 실행 로그와 초가 없어 meta 를 붙이지 않음. t_orch_selfapply.js 외 시험 파일은 before_after 에 변경 내용이 없어 고치지 않음. 전체 시험(run_all.js)은 VMO 게이트가 실행하므로 돌리지 않음. 추가 사례를 고치기 전 코드로 돌려 실패하는지는 확인하지 않음",
     "followups": []
   },
-  "snap": "prop_20261214193913_INC"
+  "snap": "prop_20261214193913_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

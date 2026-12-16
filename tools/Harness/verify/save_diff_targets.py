@@ -22,7 +22,9 @@ if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
     import os as _o, sys as _s
     try:
         _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
-        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+        _ids = [a for a in _s.argv[1:] if not a.startswith('-')]  # 화면ID 인자(개선안 20261213150445_SELF). 전부 신규 화면이면 대상 아님
+        _p = _vc._lite_pick(); _sts = [_vc.stage_applies(_p, 2, i) for i in _ids] or [_vc.stage_applies(_p, 2)]
+        _st = next((x for x in _sts if x.get('applies', True)), _sts[0])
     except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
         _st = {'applies': True, 'reason': ''}
     if not _st['applies']:
@@ -291,4 +293,9 @@ def main():
 
 
 if __name__ == '__main__':
+    # 2026-12-16 개선안 20261216044348_SELF: --selftest 밖 '-' 인자('-h', '--help' 등)면 _save_diff_targets.csv/.md 를 쓰거나 DB 를 읽기 전에 사용법만 찍고 끝낸다
+    a = sys.argv
+    bad = [x for x in a[1:] if x.startswith('-') and x not in ('--selftest',)]
+    if bad:
+        print(__doc__); sys.exit(0 if all(x in ('--help', '-h') for x in bad) else 2)
     sys.exit(main())

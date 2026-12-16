@@ -1,72 +1,85 @@
 {
- "at": "2026-12-15 03:49:54",
- "scanAt": "2026-12-15 03:49:45",
+ "at": "2026-12-16 04:43:49",
+ "scanAt": "2026-12-16 04:38:48",
  "days": 7,
- "sessions": 12,
+ "sessions": 5,
  "items": [
   {
    "key": "S16|W|G|VM",
    "kind": "G",
-   "what": "세션 작업 놓친 것 점검 VM·VMO 코드 세션 2개 · 편집 360회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
+   "what": "세션 작업 놓친 것 점검 VM·VMO 코드 세션 3개 · 편집 19회 · 파일 8개 · 맡은 점검 VMO 자가진단 S1~S15",
    "area": {
     "area": "VM",
     "name": "VM·VMO 코드",
     "status": "covered",
     "detector": "VMO 자가진단 S1~S15",
     "note": "",
-    "edits": 360,
-    "cmd_edits": 144,
-    "old_edits": 900,
+    "edits": 19,
+    "cmd_edits": 12,
+    "old_edits": 1256,
     "vmo_edits": 0,
     "pre_edits": 0,
-    "last_edit": "2026-12-14 13:23:15",
+    "last_edit": "2026-12-15 17:16:39",
     "sessions": [
      {
-      "id": "13282a52-8389-4805-ac55-363379705cab",
+      "id": "0af975be-1a48-4038-8fc6-fd8238bd28a7",
       "entry": "claude-desktop",
-      "title": "VM 기능개선3",
-      "start": "2026-12-07 20:03",
-      "end": "2026-12-10 13:39",
+      "title": "VM 기능개선",
+      "start": "2026-11-10 17:07",
+      "end": "2026-12-15 17:17",
       "asks": [
        {
-        "at": "2026-12-08 23:36",
-        "text": "t_orch_batch_yield 전체 실행 실패 원인 확인해주세요"
+        "at": "2026-12-07 18:43",
+        "text": "현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요."
        },
        {
-        "at": "2026-12-08 23:39",
-        "text": "네, 시험에 대기 넣어서 고쳐주세요"
+        "at": "2026-12-14 11:30",
+        "text": "vibemate 가 성인용품으로 이름이 있다고 회신 받았습니다. 다른 이름으로 추천해주세요. V 로 시작하는 이름이면 좋겠습니다. 가능하면 VM 을 약어로 사용할 수 있는 이름이면 좋겠습니다."
        },
        {
-        "at": "2026-12-08 23:41",
-        "text": "t_packs 실패 원인 확인해주세요"
+        "at": "2026-12-14 11:35",
+        "text": "Vimaestro"
        },
        {
-        "at": "2026-12-08 23:47",
-        "text": "네, 다시 추출하고 t_packs 다시 돌려주세요"
+        "at": "2026-12-15 16:11",
+        "text": "VMA 작업 진행중인가요?"
        },
        {
-        "at": "2026-12-09 00:47",
-        "text": "planHorizon.test.ts 가 화면으로 잡히지 않게 추출기 고쳐주세요"
+        "at": "2026-12-15 16:27",
+        "text": "vma scp0049, scp0098 속도개선 세션의 작업 진행중인가요?"
        },
        {
-        "at": "2026-12-09 00:53",
-        "text": "옛 화면 폴더 4개도 지워주세요"
+        "at": "2026-12-15 17:01",
+        "text": "vma 에서 프롬프트 입력 후 실제 실행 될 때까지 대기 메세지와 대기시간이 보여야 하는데 보이지 않습니다."
        }
       ],
       "cmds": [
-       "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_task_pick_edge.js','utf8'); const a=\\\"await pg.hover('.tpick [data-r=\\\\\\\"rw\\\\\\\"]'); await pg.hover",
-       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_task_pick_edge.js 2>&1 | grep -c ^PASS; S=/c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad; cat > $S/cl_head10.md <<'EOF' ## (판 번호 없음,",
-       "cd /c/Projects/NSCM/tools/VibeManager; sed -n 72,90p test/t_orch_batch_yield.js | cut -c1-300; for i in 1 2 3; do node test/t_orch_batch_yield.js 2>&1 | grep -E \"^FAIL|ALL|SOME\"; done",
-       "cd /c/Projects/NSCM/tools/VibeManager; for i in $(seq 1 8); do (node test/t_orch_batch_yield.js > /tmp/by_$i.txt 2>&1; echo \"$i $(grep -cE '^FAIL' /tmp/by_$i.txt)\") & done; wait; grep -h \"^FAIL\" /tmp/",
-       "cd /c/Projects/NSCM/tools/VibeManager; node -e \" const fs=require('fs');let s=fs.readFileSync('test/t_orch_batch_yield.js','utf8');const a='const n0 = hist().length; await sc.tick();';if(s.split(a).le",
-       "cd /c/Projects/NSCM/tools/VibeManager; date +%H:%M:%S; node test/t_packs.js 2>&1 | grep -E \"^FAIL|ALL|SOME\" | cut -c1-300; date +%H:%M:%S",
-       "cd /c/Projects/NSCM; ls -la --time-style=+%m-%d_%H:%M tools/packs/domain/ tools/packs/domain/*/ 2>&1 | head -30; cd tools/VibeManager; node test/t_packs.js 2>&1 | grep -E \"^FAIL\" | head -1 | cut -c1-9",
-       "cd /c/Projects/NSCM; grep -rln \"classify\\|TobeFacts/src/fe\" tools --include=*.js --include=*.py 2>/dev/null | grep -v node_modules | grep -iv \"\\.bak\" | head; cd tools/VibeManager; node test/t_packs.js",
-       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_packs.js > /c/Users/LG/AppData/Local/Temp/claude/s/792794288525/scratchpad/tpacks.txt 2>&1; echo exit $?; grep -E \"FAIL|ALL|SOME\" /c/Users/LG/AppData",
-       "cd /c/Projects/NSCM; rm -rf Doc/tobefacts/screens/{DMD0001,DMF0005_01,DMF0021_01,DMF0035_01}; node -e \" const fs=require('fs');const {readCsv}=require('./tools/TobeFacts/src/util');const idx=readCsv('"
+       "cd /c/Projects/NSCM/tools/VibeManager; node --check workbench.js && node test/t_webview_syntax.js 2>&1 | tail -1; node test/t_vm_freeze_ui.js 2>&1 | tail -1",
+       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_vm_freeze_ui.js 2>&1 | grep -vE \"^PASS [^1]\" | tail -30",
+       "cd /c/Projects/NSCM/tools/VibeManager; export S=\"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad\"; node - <<'E' const fs=require('fs');const f='w",
+       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_webview_syntax.js | grep FAIL | cut -c1-400; grep -n \"R303\" test/t_webview_syntax.js | head -3 | cut -c1-600",
+       "cd /c/Projects/NSCM/tools/VibeManager; node - <<'E' const fs=require('fs');const f='workbench.js';let t=fs.readFileSync(f,'utf8'); const R=(a,b)=>{const n=t.split(a).length-1;if(n!==1)throw new Error(",
+       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_webview_syntax.js | grep FAIL | cut -c1-300; sed -n 253,256p test/t_webview_syntax.js | cut -c1-500",
+       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_webview_syntax.js | grep -E \"FAIL|12-15|ALL\" | cut -c1-300",
+       "cd /c/Projects/NSCM/tools/VibeManager; S=\"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/0af975be-1a48-4038-8fc6-fd8238bd28a7/scratchpad\"; date '+%T'; timeout 590 node test/run_all.js > \"$S/fu",
+       "cd /c/Projects/NSCM/tools/VibeManager; node test/t_backup_push.js 2>&1 | grep -E \"FAIL|ALL\" | cut -c1-400; git log -1 --format=%cd -- test/t_backup_push.js | cat; ls -l --time-style=+%m-%d_%T test/t_b",
+       "cd /c/Projects/NSCM/tools/VibeManager; grep -c \"pendAiText\\|PEND_AI_KEEP\\|pqWait\\|at: Date.now() }; // 2026-12-15\\|#pq .pqw\" workbench.js; for k in \"function pendAi(\" \"const PEND_AI_KEEP\" \"function pq"
       ],
-      "trows": {},
-      "trows_total": 0
+      "trows": {
+       "T650": "SCP0005 TRACE H2 T-1ed30566 LT_SUM 해당없음 '현재 그리드에 없음'(같은 실행 D1·C3 는 LT_SUM 측정 PASS)",
+       "T653": "run_verify 진행 표시 '[WARN] 단계 7 세부 실행 48 ≠ 예정 42' · '단계 8 0 ≠ 1'(SCP0005 3회 실행 모두)",
+       "T654": "DMF0005 등 G5 팝업 셀 33행 '팝업 셀 X 이 현재 그리드에 없음' 해당없음(USER_ID_82·PRJ_OWNR_ID 등 Division 한정 컬럼)",
+       "T656": "T655 와 같은 잘림이 남은 곳: mapping_trace.py 11곳(팝업 트리거 칸 trigger_cols·RX_ECOL·RX_ICOL·값 대입 칸 등)이 DM·SCM 원문의 NewDomExp·BizType 을 'N'·'B' 칸으로 만듦(DMF0003 등 11-04 추적표에 한 글자 칸 COL:N·COL:I 다수) · ledger.py 742 표 칸 대입 · _trace H8 bindi",
+       "T657": "미검증 W7 문구 누적: judge.py 가 지난 판의 W7 행을 NOT_RUN 으로 되돌린 뒤 남은 증거 뒤에 '[미검증] 검사기(…)가 이 대상을 실행하지 못함' 을 다시 붙여 판정마다 1개씩 쌓임(원장 20화면 1,028행 · SSP0015 등 2~4회 반복 · 증거가 '",
+       "T659": "재지 못한 행을 해당없음으로 분류: _trace.spec 5곳(E4 '위반 입력 자동 생성 불가' 602행 · 팝업 트리거 셀 못 찾음 22행 · Insert 기본값 식 해석 불가 17행 · 표시 조건 분기 미해석 15행 · 사이트 유형 미등록 0행)이 'NA' — 11-11 결정(T248 재지 못한 행 = 미검증) 위반 · E4 위반 입력 생성기가 그리드 칸 직접 읽기·원문 대입 변수(sD",
+       "T660": "T659 와 같은 '재지 못한 행 = 해당없음' 잔여: mapping_trace 진입점·규칙 집계가 NOPATH(검사 경로 없음)를 NA 로 둠(정렬상 NOPATH 가 NOT_RUN 앞이라 미실행이 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남 · 현재 원장 246행) · judge 탭 전용 조회조건 '탭 전환 검사 미구현' 39행 · authcrud 실행 예외 J2 1행 ·",
+       "T661": "다중 시트 그리드 프로브가 탭을 바꾼 뒤에도 첫 보이는 그리드(메인)를 잼: SSP0015·SSP0021·SSP0023·SSP0060 D1 '[조건 평가 불가] COL(ERP_STATUS) 없음' 159행 = 상세 시트(Shipment Confirm Detail 등, TO-BE 메인 기간 칸 더블클릭 드릴로 채움) 잠금 규칙을 메인 행 값으로 계산(TO-BE 상세 조회 P_SSP0015_GE",
+       "T663": "T662 생성기가 더블클릭 문장 안 시트 전환만 읽어 다른 경로로 열리는 상세 시트 진입 사실 없음(SSP0015 Hold stock Detail·W/H stock Detail·Shipment Request Detail·WH In Plan Detail·Shipment Result 등) · 하위 시트 선택이 앞서야 하는 드릴(DMF0004 siSub.ActiveSheet 조건) · 드릴의 드릴",
+       "T664": "편집 모드 경로에 조건 없는 전 칸 잠금이 있는데 SwitchLock 이 없다는 이유로 기존행 기대 UNKNOWN('EditButton SwitchLock 없음(편집 모드 모델 아님)' · SSP0015 siMain 104칸 — EditButton:1788 LockRange2(0,0,RowCount-1,ColCount-1,true) 뒤 WH_IN 행만 해제)",
+       "T665": "칸 인자가 루프 변수·시작 변수인 잠금 문장 66건(DMF0003·DMF0042·DMF0044·DMF0082·SCP0104·SSP0021·SSP0023)이 UNRESOLVED → 화면 전체 기존행·신규행 기본값 UNKNOWN(루프 밖 고정 칸까지) · 변수 대입 'GetColumnIndex(C) + 1' 의 +1 을 버려 C 칸까지 잠금·해제 대상(SSP0015 EditButton:1826",
+       "T682": "① 화면 자체 Insert()(DMF0082 cs:9292, 신규 행 해제 :9403 주석 처리)를 프레임워크 Insert 처럼 신규 행 전체 해제로 봄 ② 'GetColumnIndex(C) ± n' 식 끝점을 C 로 읽음(T665 ± 처리가 정규식 조건 때문에 실행된 적 없음 · DMF0082 :9253 MEASURE + 1 → MEASURE 잠금 · SSP0015 EditButton:19"
+      },
+      "trows_total": 13
      },
      {
       "id": "2ae3fef0-03ce-4910-929d-9ac2263252c0",
@@ -86,29 +99,49 @@
       ],
       "trows": {},
       "trows_total": 0
+     },
+     {
+      "id": "a30c9ee1-a110-45b8-b9c6-c7bc2be909f5",
+      "entry": "claude-desktop",
+      "title": "VM 생성엔진·검사엔진 전체 오류 점검·보완",
+      "start": "2026-12-15 11:17",
+      "end": "2026-12-15 13:36",
+      "asks": [
+       {
+        "at": "2026-12-15 11:17",
+        "text": "메모리 여유가 있는데 vma scp0049 속도개선 작업이 진행이 되고 있지 않습니다."
+       },
+       {
+        "at": "2026-12-15 11:24",
+        "text": "1GB 제한"
+       },
+       {
+        "at": "2026-12-15 13:27",
+        "text": "source down & merge 실패 사유 확인해서 보완해주세요."
+       }
+      ],
+      "cmds": [
+       "cd /c/Projects/NSCM/tools/VibeManager && cat > \"C:/Users/LG/AppData/Local/Temp/claude/s/471678698492/scratchpad/patch_test.js\" <<'EOF' const fs = require('fs'); const f = process.argv[2]; let s = fs.r",
+       "cat > \"C:/Users/LG/AppData/Local/Temp/claude/s/471678698492/scratchpad/patch2.js\" <<'EOF' const fs = require('fs'); let s = fs.readFileSync('workbench.js', 'utf8'); const o1 = \" let L = null; try { L ",
+       "cd /c/Projects/NSCM/tools/VibeManager && cat \"C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/a30c9ee1-a110-45b8-b9c6-c7bc2be909f5/tasks/b4d52l40q.output\" | tail -8 | cut -c1-300; python - <<'E"
+      ],
+      "trows": {},
+      "trows_total": 0
      }
     ],
     "files": {
-     "tools/VibeManager/orch-roles.js": 53,
-     "tools/VibeManager/orchestra.js": 42,
-     "tools/VibeManager/CHANGELOG.md": 38,
-     "tools/VibeManager/orch-orbit.js": 28,
-     "tools/VibeManager/test/t_orch_roles.js": 21,
-     "tools/VibeManager/test/t_orch_orbit.js": 19,
-     "tools/VibeManager/test/t_webview_syntax.js": 16,
-     "tools/VibeManager/workbench.js": 13,
-     "tools/VibeManager/orch-dict.js": 11,
-     "tools/VibeManager/test/t_longsess.js": 9,
-     "tools/VibeManager/test/t_orbit_ask.js": 9,
-     "tools/VibeManager/orch-consult.js": 9,
-     "tools/VibeManager/orch-agent.js": 8,
-     "tools/VibeManager/orch-mem.js": 7,
-     "tools/VibeManager/orch-longsess.js": 6
+     "tools/VibeManager/workbench.js": 8,
+     "tools/VibeManager/CHANGELOG.md": 4,
+     "tools/VibeManager/test/t_vm_freeze_ui.js": 2,
+     "tools/VibeManager/test/t_webview_syntax.js": 1,
+     "tools/VibeManager/orch-afterwork.js": 1,
+     "tools/VibeManager/orch-consult.js": 1,
+     "tools/VibeManager/test/t_orch_consult_roles.js": 1,
+     "tools/VibeManager/test/t_copilot_lm.js": 1
     },
     "days": [
-     "2026-12-07",
-     "2026-12-08",
-     "2026-12-14"
+     "2026-12-14",
+     "2026-12-15"
     ],
     "repeat": true
    },

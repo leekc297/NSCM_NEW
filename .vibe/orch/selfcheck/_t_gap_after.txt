@@ -1,0 +1,11 @@
+PASS 기록 없음, 사건 없음 = 60분 
+PASS 실패 수 그대로(5 → 5), 새 사건 0 = 60분 
+PASS 실패 5 → 6 = 10분 
+PASS 새 사건 1건 = 10분 
+PASS 실패 줄어듦, 새 사건 0 = 60분 
+PASS 최근 열린 사건 = 10분 
+PASS 자동 반영 순서 대기 사건은 뺌 = 60분 
+PASS 해결된 사건 = 60분 
+PASS selfIdleMin 10 = 종전 10분 
+PASS 기본값 selfIdleMin 60 
+ALL PASS

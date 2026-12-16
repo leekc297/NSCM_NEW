@@ -141,7 +141,7 @@
       "gen": {
         "S": {
           "keyColumns": [
-            "COMP_CD"
+            "COMPANY_CD"
           ],
           "tables": [
             "TB_COMPANY"
@@ -151,7 +151,7 @@
         "M": {
           "inherits": "S",
           "keyColumns": [
-            "COMP_CD",
+            "COMPANY_CD",
             "PLANT_CD"
           ],
           "tables": [
@@ -163,7 +163,7 @@
         "L": {
           "inherits": "M",
           "keyColumns": [
-            "COMP_CD",
+            "COMPANY_CD",
             "PLANT_CD"
           ],
           "tables": [
@@ -178,7 +178,7 @@
           "keyColumns": [
             "TENANT_ID",
             "GROUP_CD",
-            "COMP_CD",
+            "COMPANY_CD",
             "PLANT_CD"
           ],
           "tables": [
@@ -393,8 +393,8 @@
         "E": {
           "inherits": "L",
           "tables": [
-            "TB_CURRENCY",
-            "TB_EXCH_RATE",
+            "SYS_CURRENCY",
+            "SYS_EXCH_RATE",
             "TB_TIMEZONE"
           ],
           "columns": [
@@ -420,21 +420,21 @@
       "gen": {
         "S": {
           "tables": [
-            "TB_CODE"
+            "SYS_CODE"
           ],
           "numbering": "시퀀스"
         },
         "M": {
           "tables": [
-            "TB_CODE_GRP",
-            "TB_CODE"
+            "SYS_CODE_GRP",
+            "SYS_CODE"
           ],
           "numbering": "접두어 + 일자 + 시퀀스"
         },
         "L": {
           "inherits": "M",
           "tables": [
-            "TB_NUM_RULE",
+            "SYS_NUM_RULE",
             "TB_NUM_SEQ"
           ],
           "numbering": "문서 유형별 번호 규칙 표 + 채번 함수"
@@ -442,9 +442,9 @@
         "E": {
           "inherits": "L",
           "columns": [
-            "COMP_CD"
+            "COMPANY_CD"
           ],
-          "numbering": "법인별 번호 규칙(TB_NUM_RULE 키에 COMP_CD)"
+          "numbering": "법인별 번호 규칙(SYS_NUM_RULE 키에 COMPANY_CD)"
         }
       }
     },

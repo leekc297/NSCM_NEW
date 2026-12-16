@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/_misc","","features/spms-demand/src/lib/grid.ts","413","jsx","사용: const press = useCellButtonPress(); <Button {...press(`${rowKey}:approve`, () => ...)} />"

@@ -3,6 +3,7 @@
 //   ② push 전 검사(prePushCheck): 임시 git 저장소의 미push 커밋 표본으로 .gitignore 제외 경로, 상한 넘는 파일 = 멈춤, 경고 구간 = 경고만, 원격 기준 없음 = 건너뜀
 //   임시 저장소만 씀(프로젝트 저장소 git 명령 없음). 상한은 시험용으로 작게 줌(실제 100MB, 50MB)
 //   사용: node test/t_backup_push.js <VibeManager 폴더>
+//   2026-12-15 개선안 20261215230914_INC: credArg 뒤에 -c credential.https://github.com.helper=manager 덧붙임(workbench.js vmBackupTarget) 반영
 'use strict';
 const path = require('path'); const fs = require('fs'); const os = require('os'); const cp = require('child_process');
 const Module = require('module'); const stub = new Proxy(function () { }, { get: (t, k) => (k === 'then' ? undefined : stub), apply: () => stub, construct: () => stub });
@@ -20,7 +21,7 @@ chk('② 3/3 push 앞에서 prePushCheck 를 부르고 멈춤(break)', /const pc
 // ③ 개선안 20261202133233_SELF(R341): VM 백업 계정, 원격은 VM_BACKUP 한 곳. credUser 없어도 leekc297, URL 명시, 어긋나면 멈춤
 const VB = wb._VM_BACKUP; const vt = wb._vmBackupTarget;
 chk('③ VM_BACKUP = leekc297, NSCM_NEW URL', VB.user === 'leekc297' && VB.url === 'https://github.com/leekc297/NSCM_NEW.git', JSON.stringify(VB));
-let t = vt({}); chk('③ credUser 없음 = VM 계정으로 credential 지정', !t.err && t.credArg === '-c credential.https://github.com.username=leekc297 ' && t.url === VB.url, JSON.stringify(t));
+let t = vt({}); chk('③ credUser 없음 = VM 계정으로 credential 지정', !t.err && t.credArg === '-c credential.https://github.com.username=leekc297 -c credential.https://github.com.helper=manager ' && t.url === VB.url, JSON.stringify(t));
 t = vt({ credUser: 'leekc297' }); chk('③ credUser leekc297 = 통과', !t.err, JSON.stringify(t));
 t = vt({ credUser: 'gyucheollee297' }); chk('③ credUser 다른 계정 = 멈춤', !!t.err && !t.credArg, JSON.stringify(t));
 t = vt({}, { user: '', url: VB.url }); chk('③ 계정 빈 값 = 멈춤', !!t.err && !t.credArg, JSON.stringify(t));

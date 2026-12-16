@@ -1,0 +1,77 @@
+{
+ "proposal": {
+  "id": "20261212174359_SELF",
+  "title": "package.json vibeManager.agentModel 기본값 claude-opus-5-5 를 빈 값으로 바꿔 목록의 최상위 Opus 가 쓰이게 함",
+  "evidence": "tools/VibeManager/package.json:539 \"default\": \"claude-opus-5-5\". ~/.vibe-manager/user-settings.json 에 agentModel 없음인데 vm-settings.get('agentModel') = claude-opus-5-5. 목록에 claude-opus-9-1 을 넣고 잰 vibe-ctx agentModel = claude-opus-5-5(2026-12-12 17:42)",
+  "targets": [
+   "tools/VibeManager/package.json"
+  ],
+  "before_after": "default \"claude-opus-5-5\" → \"\". description 에 '비우면 모델 목록의 최상위 Opus' 를 적음. extension.js:110 고정값은 20261212020226_SELF 가 처리",
+  "verify": "node -e \"console.log(JSON.stringify(require('./tools/VibeManager/vm-settings').get('agentModel')))\" 지금 \"claude-opus-5-5\" → 기대 \"\". node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 지금 ALL PASS 58 → 기대 ALL PASS 58",
+  "sig": "package.json vibemanager.agentmodel 기본값 claude opus n n 를 빈 값으로 바꿔 목록의 최상위 opus 가 쓰이게 함",
+  "check": "FU",
+  "selfKey": "FU|20261212020224_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node -e \"...vm-settings').get('agentModel')\" 반영 전 \"claude-opus-5-5\" → 반영 뒤 \"\""
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "ALL PASS 71",
+    "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 반영 전 'ALL PASS 71'(vctx_pre.txt:73) → 반영 뒤 'ALL PASS 71'(vctx_post.txt:73). C9 4줄 PASS, 'C9 설정 비움 = 목록 최상위 Opus claude-opus-9-1'"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/package.json"
+  ],
+  "verify_result": "2026-12-16 09:52~09:54. v1 \"claude-opus-5-5\" → \"\". v2 ALL PASS 71 → ALL PASS 71. require('./tools/VibeManager/package.json') 'package.json JSON OK 2026. 12. 16. 오전 9:54:22'. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트 몫이라 미실행",
+  "obsolete": null,
+  "note": "package.json:539 default \"claude-opus-5-5\" → \"\", 540 description 에 '비우면 모델 목록의 최상위 Opus 를 씀' 추가. extension.js:110 고정값은 20261212020226_SELF 담당이라 손대지 않음. v2 기대값 58 → 71 바로잡음(반영 전 실측 71)",
+  "followups": [
+   {
+    "title": "개선안 20261212174359_SELF 의 t_vibe_ctx.js 기대 건수 58 이 현재 시험 수 71 과 다름",
+    "evidence": "반영 전 실행 결과 C:/Users/LG/AppData/Local/Temp/vctx_pre.txt:73 'ALL PASS  71'. 개선안 verify 에는 'ALL PASS 58'",
+    "targets": [
+     ".vibe/orch/proposals/20261212174359_SELF.json"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "verify 기대값 'ALL PASS 58' → 'ALL PASS 71'. 개선안 작성 뒤 t_vibe_ctx.js 항목 13건 추가로 생긴 차이",
+    "verify": "node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 지금 ALL PASS 71. 기록 수정만이라 결과값 변화 없음",
+    "rollback": "verify 문구를 58 로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "09:52:50 VMO 자동(게이트 통과 조건): 승인",
+  "09:53:22 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0953",
+  "09:53:31 VMO: 반영 시작",
+  "09:54:40 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:54:40 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 09:52~09:54. v1 \"claude-opus-5-5\" → \"\". v2 ALL PASS 71 → ALL PASS 71. require('./tools/VibeManager/package.json') 'package.json JSON OK 2026. 12. 16. 오전 9:54:22'. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트 몫이라 미실행 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261212174359_SELF",
+ "heldFollowups": [
+  {
+   "title": "개선안 20261212174359_SELF 의 t_vibe_ctx.js 기대 건수 58 이 현재 시험 수 71 과 다름",
+   "evidence": "반영 전 실행 결과 C:/Users/LG/AppData/Local/Temp/vctx_pre.txt:73 'ALL PASS  71'. 개선안 verify 에는 'ALL PASS 58'",
+   "targets": [
+    ".vibe/orch/proposals/20261212174359_SELF.json"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

@@ -29,6 +29,10 @@ HARNESS_DIR = os.path.dirname(HARNESS_JSON)
 sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))  # asis_variant
 from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 H = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))
+try:  # 2026-12-16 VMO 20261213154425_SELF: 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로
+    H = _vc.abs_harness_paths(H, _vc.project_root())
+except (NameError, AttributeError):
+    pass
 ASIS, TOBE = H['asisOutDir'], H['tobeOutDir']
 OUT_DIR = os.path.join(os.path.dirname(H['genOutDir']), 'golden')
 DEFAULTS = {k.lower(): v for k, v in json.load(open(os.path.join(HERE, 'param_defaults.json'), encoding='utf-8-sig')).items() if not k.startswith('_')}

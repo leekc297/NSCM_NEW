@@ -21,7 +21,7 @@ const file = () => path.join(orchDir(), 'interventions.jsonl');
 const modeFile = () => path.join(orchDir(), 'rule_mode.json');
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
-function cfg() { let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); } catch { h = {}; } return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { let h = {}; try { h = require('./vibe-ctx').readHarnessOf(P()); } catch { h = {}; } return Object.assign({}, DEF, (h && h.orch) || {}); }
 const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ledger', `require ${n}`, e); return null; } };
 const watchM = () => D.watch || mod('orch-watch'); const stateM = () => D.state || mod('orch-state');
 
@@ -34,7 +34,7 @@ function writeAll(rows) { const keep = Date.now() - cfg().ledgerKeepDays * 86400
  *  harness.json orch.rerunAfterFix = 'none'(기본 · 보완까지만) | 'rerun'(보완 뒤 작업 재개 또는 재실행). VM 환경설정 🔁 VMO 보완 뒤 재수행 이 바꾼다. 부를 때마다 읽는다 */
 // 2026-11-20 17:2x 사용자 변경: '재수행을 초기값으로 · 보완 후 재수행했는데 다시 오류가 발생하면 2번까지는 재수행 · 3번째에도 오류면 이 작업은 재수행 하지 않음'
 //   기본 = 재수행(값이 'none' 일 때만 수행 없음). 한도 = orch.rerunMax(기본 2) · 작업·화면마다 VMO 가 다시 돌린 횟수(job-runner s.healed)
-function hcfg(root) { try { const r = root || (getPaths && getPaths().root); if (!r) return {}; const h = readJson(require('./vibe-ctx').harnessFileOf(r), {}); return (h && h.orch) || {}; } catch { return {}; } }
+function hcfg(root) { try { const r = root || (getPaths && getPaths().root); if (!r) return {}; const h = require('./vibe-ctx').readHarnessOf(r); return (h && h.orch) || {}; } catch { return {}; } }
 function rerunAllowed(root) { return hcfg(root).rerunAfterFix !== 'none'; }
 function rerunMax(root) { const v = Number(hcfg(root).rerunMax); return Number.isFinite(v) && v >= 0 ? v : 2; }
 const RERUN_NOTE = '재수행 설정 = 수행 없음 · VM 환경설정 🔁 VMO 보완 뒤 재수행';
@@ -67,6 +67,9 @@ function requestStop(row, x) {
   const end = run.find(e => e.type === 'chain.end' && e.stopped === true);
   return end ? { v: 'ok', why: `${us.runId} 이 요청 중지(${nowLocal(us.ms).slice(11, 19)})로 끝남(${nowLocal(end.ms).slice(11, 19)})` } : null;
 }
+const UNDONE_ST = ['pending', 'approved', 'applying']; const UNDONE_WHY = '게이트가 되돌려 다시 반영 대기';
+/** 게이트 되돌림 줄인가. 새 줄(판정 n/a, 사유 UNDONE_WHY)과 옛 줄(판정 noeffect, 사유 '개선안 상태 pending|approved|applying' 로 끝남) 둘 다. 장부 줄은 고치지 않음 */
+function isUndone(r) { if (!r || r.kind !== 'apply' || !r.check) return false; const v = r.check.verdict; const w = String(r.check.why || ''); return (v === 'n/a' && w.startsWith(UNDONE_WHY)) || (v === 'noeffect' && /개선안 상태 (pending|approved|applying)$/.test(w)); }
 const CHECKERS = {
   stop(row, x) {
     if (isRequestStop(row)) return requestStop(row, x);
@@ -99,6 +102,8 @@ const CHECKERS = {
   },
   apply(row, x) {
     const imp = D.improve || mod('orch-improve'); const pr = imp && imp.get ? imp.get((row.premise || {}).proposal) : null; if (!pr) return { v: 'unknown', why: '개선안 기록 없음' };
+    // 2026-12-16 개선안 20261214234823_SELF: 묶음 끝 게이트가 되돌려 다시 반영을 기다리는 안(reverted 표시 없음, pending, approved, applying)은 효과 없음으로 세지 않음
+    if (!pr.reverted && UNDONE_ST.includes(pr.status)) return { v: 'n/a', why: `${UNDONE_WHY}(${pr.status})` };
     if (pr.reverted || pr.status !== 'applied') return { v: 'noeffect', why: `개선안 상태 ${pr.status}${pr.reverted ? '(되돌림)' : ''}` };
     return x.now - row.ms > 30 * 60000 ? { v: 'ok', why: '반영 뒤 30분 동안 되돌림 없음' } : null;
   },
@@ -196,19 +201,21 @@ function tick(now0) {
   return res;
 }
 
-/** 최근 days 일 규칙별 집계. { days, total, byRule: { rule: { n, ok, false, noeffect, unknown, pending, na, react } }, falses: [...], overdue, observe: { rule: {...} } } */
+/** 최근 days 일 규칙별 집계. { days, total, byRule: { rule: { n, ok, false, noeffect, unknown, pending, na, react, undone } }, falses: [...], noeffects: [...], undone, overdue, observe: { rule: {...} } } */
 function stats(days) {
   const c = ready() ? cfg() : DEF; const since = Date.now() - (days || c.interventionDays) * 86400000; const rows = ready() ? readAll().filter(r => (r.ms || 0) >= since) : [];
-  const byRule = {}; const falses = []; let overdue = 0; const now = Date.now();
+  const byRule = {}; const falses = []; const noeffects = []; let overdue = 0; let undone = 0; const now = Date.now();
   for (const r of rows) {
-    const k = r.rule || r.kind; const b = byRule[k] || (byRule[k] = { n: 0, ok: 0, false: 0, noeffect: 0, unknown: 0, pending: 0, na: 0, react: 0 }); b.n++;
-    const v = (r.check && r.check.verdict) || ''; if (v === 'n/a') b.na++; else if (!v) { b.pending++; if ((r.check.dueMs || 0) + c.checkGiveUpMin * 60000 < now) overdue++; } else b[v] = (b[v] || 0) + 1;
+    const k = r.rule || r.kind; const b = byRule[k] || (byRule[k] = { n: 0, ok: 0, false: 0, noeffect: 0, unknown: 0, pending: 0, na: 0, react: 0, undone: 0 }); b.n++;
+    const v = (r.check && r.check.verdict) || '';
+    if (isUndone(r)) { b.na++; b.undone++; undone++; } else if (v === 'n/a') b.na++; else if (!v) { b.pending++; if ((r.check.dueMs || 0) + c.checkGiveUpMin * 60000 < now) overdue++; } else b[v] = (b[v] || 0) + 1;
+    if (v === 'noeffect' && !isUndone(r)) noeffects.push({ id: r.id, at: r.at, rule: k, screen: r.screen, why: r.check.why });
     if (r.react) b.react++;
     if (v === 'false') falses.push({ id: r.id, at: r.at, rule: r.rule, kind: r.kind, screen: r.screen, inc: r.inc, why: r.check.why });
   }
-  return { days: days || c.interventionDays, total: rows.length, byRule, falses, overdue, observe: ready() ? Object.assign({}, modes()) : {} };
+  return { days: days || c.interventionDays, total: rows.length, byRule, falses, noeffects, undone, overdue, observe: ready() ? Object.assign({}, modes()) : {} };
 }
 /** 사건 ID → 그 사건의 개입 목록(화면 표시용) */
 function byInc(inc) { return readAll().filter(r => r.inc === inc); }
 
-module.exports = { rerunAllowed, rerunMax, RERUN_NOTE, init, ready, note, verdict, tick, stats, byInc, observing, release, setMode, onFalse, readAll, CHECKERS, KIND_KO, VERDICT_KO, DEF };
+module.exports = { rerunAllowed, rerunMax, RERUN_NOTE, init, ready, note, verdict, tick, stats, byInc, observing, release, setMode, onFalse, readAll, CHECKERS, isUndone, KIND_KO, VERDICT_KO, DEF };

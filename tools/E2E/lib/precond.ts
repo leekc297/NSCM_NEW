@@ -36,5 +36,5 @@ export async function measurable(nscm: Nscm, opt: { rows?: boolean; binding?: st
     headerRows = (await p.evaluate(`(() => { const c = ${probe.CTL_SRC}; return c ? c.columnHeaders.rows.length : -1; })()`).catch(() => -1)) as number;
     if (headerRows < opt.headerRows) why.push(`헤더 ${headerRows}행 < 기대 ${opt.headerRows}행(동적 컬럼·헤더 반영 전)`);
   }
-  return { ok: !why.length, why: why.length ? `[측정 전제 미충족] ${why.join(' · ')} — 화면 결함이 아니라 측정 실패(ERROR)` : '', rows, calls, headerRows };
+  return { ok: !why.length, why: why.length ? `[측정 전제 미충족] ${why.join(' · ')} — 측정 실패(ERROR)` : '', rows, calls, headerRows };
 }

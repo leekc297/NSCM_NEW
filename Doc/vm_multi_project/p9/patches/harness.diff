@@ -1823,20 +1823,6 @@ diff --git a/tools/Harness/_verify_next/sort_check.py b/tools/Harness/_verify_ne
  sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
  csv.field_size_limit(10 ** 8)
  rdcsv = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []
-diff --git a/tools/Harness/_verify_next/sort_ci_check.py b/tools/Harness/_verify_next/sort_ci_check.py
---- a/tools/Harness/_verify_next/sort_ci_check.py
-+++ b/tools/Harness/_verify_next/sort_ci_check.py
-@@ -10,8 +10,8 @@
- """
- import csv, os, re, sys
- 
--HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
--sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
-+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..'))
-+sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
- csv.field_size_limit(10 ** 8)
- COLS = ['proc', 'result', 'why', 'order_by']
- TEXT = {'VARCHAR2', 'NVARCHAR2', 'CHAR', 'NCHAR', 'CLOB'}
 diff --git a/tools/Harness/_verify_next/source_snap.py b/tools/Harness/_verify_next/source_snap.py
 --- a/tools/Harness/_verify_next/source_snap.py
 +++ b/tools/Harness/_verify_next/source_snap.py
@@ -2131,18 +2117,6 @@ diff --git a/tools/Harness/install.js b/tools/Harness/install.js
  const ps = f => `powershell -NoProfile -ExecutionPolicy Bypass -File ${H}/${f}`;
  const want = {
    PostToolUse: { matcher: 'Write|Edit|MultiEdit', hook: { type: 'command', command: ps('check-asis-harness.ps1'), timeout: 30 } },
-diff --git a/tools/Harness/lib/valref.js b/tools/Harness/lib/valref.js
---- a/tools/Harness/lib/valref.js
-+++ b/tools/Harness/lib/valref.js
-@@ -8,7 +8,7 @@
- //   STAMP 는 폴더 안 최신 파일을 자동 선택(재생성 시 코드 수정 불필요). SCP/SSP 외 화면은 null.
- const fs = require('fs'); const path = require('path');
- 
--const refDir = cfg => cfg.validationRefDir || path.join(path.dirname(cfg.analysisRoot || 'C:\\Projects\\NSCM\\Doc\\_analysis'), '화면분석서');
-+const refDir = cfg => cfg.validationRefDir || path.join(path.dirname(cfg.analysisRoot || path.join(require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'Doc', '_analysis')), '화면분석서');
- const projRoot = cfg => path.dirname(path.dirname(refDir(cfg)));
- const relp = (cfg, f) => path.relative(projRoot(cfg), f).replace(/\\/g, '/');
- 
 diff --git a/tools/Harness/plan_release.js b/tools/Harness/plan_release.js
 --- a/tools/Harness/plan_release.js
 +++ b/tools/Harness/plan_release.js
@@ -2155,18 +2129,18 @@ diff --git a/tools/Harness/plan_release.js b/tools/Harness/plan_release.js
  const HARNESS_REL = CTX ? path.relative(CTX.root, CTX.harness).split(path.sep).join('/') : 'tools/Harness/harness.json';
  
  /** root 의 계획을 planRelease 로 정리. 반환 { r, errs }. planRelease 가 삼키는 오류는 errlog 구독으로 받음 */
-diff --git a/tools/Harness/refs/build_search_cond.py b/tools/Harness/refs/build_search_cond.py
---- a/tools/Harness/refs/build_search_cond.py
-+++ b/tools/Harness/refs/build_search_cond.py
-@@ -24,7 +24,7 @@
-     ROOT = _vc.project_root()
-     TOOLS = _vc.tools_root()
- except Exception:
--    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-+    raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
-     TOOLS = os.path.join(ROOT, 'tools')
- ap = argparse.ArgumentParser()
- ap.add_argument('--scp', default=r'C:\TRANFILE\RECEIVE\SCP_화면별 조회조건 정리_260731_v0.5.xlsx')
+diff --git a/tools/Harness/test/t_gen_check_smoke.js b/tools/Harness/test/t_gen_check_smoke.js
+--- a/tools/Harness/test/t_gen_check_smoke.js
++++ b/tools/Harness/test/t_gen_check_smoke.js
+@@ -9,7 +9,7 @@
+ //   기대 BLOCK(KNOWN_BLOCK): 2026-11-26 16:5x 실측 DMF0005 = MS1 1건(AS-IS 메시지 ID MSG00097 그대로 사용). 생성기나 AS-IS 자료가 바뀌어 달라지면 실측 뒤 고친다.
+ const fs = require('fs'); const path = require('path'); const os = require('os'); const cp = require('child_process'); const crypto = require('crypto');
+ // 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+-const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(path.resolve(__dirname, '..'), 'harness.json'); } })();
++const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')).projectRoot(), 'tools', 'Harness', 'harness.json'); } })();
+ const HERE = path.resolve(__dirname, '..'); const ROOT = path.resolve(HERE, '..', '..');
+ const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
+ const KNOWN_BLOCK = { DMF0005: { MS1: 1 } };
 diff --git a/tools/Harness/verify/_tmp_new_sort.py b/tools/Harness/verify/_tmp_new_sort.py
 --- a/tools/Harness/verify/_tmp_new_sort.py
 +++ b/tools/Harness/verify/_tmp_new_sort.py
@@ -2222,7 +2196,7 @@ diff --git a/tools/Harness/verify/align_check.py b/tools/Harness/verify/align_ch
 --- a/tools/Harness/verify/align_check.py
 +++ b/tools/Harness/verify/align_check.py
 @@ -16,7 +16,7 @@
- import csv, os, re, sys, glob
+ import csv, os, re, sys, glob, time
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
@@ -2256,18 +2230,6 @@ diff --git a/tools/Harness/verify/applicability.py b/tools/Harness/verify/applic
  P = lambda *a: os.path.join(ROOT, *a)
  TABLE = P('tools', 'Harness', 'rules', 'rule_applicability.csv')
  SOURCES = ('GENERAL', 'DEFECT', 'CONFIRMED', 'RULE_SCREEN')
-diff --git a/tools/Harness/verify/asis_fp.py b/tools/Harness/verify/asis_fp.py
---- a/tools/Harness/verify/asis_fp.py
-+++ b/tools/Harness/verify/asis_fp.py
-@@ -29,7 +29,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- csv.field_size_limit(10 ** 8)
- FIELDS = ('row_id', 'rule_id', 'target', 'condition', 'expected')
- # 2026-11-26 측정 결과로 만들어지는 행은 지문에서 뺌(SCP0005 J20261125_210634: 실행 3회 모두 '원장이 바뀜' → AS-IS 실측 7.5~8.4분 매번 다시)
 diff --git a/tools/Harness/verify/asis_layout.py b/tools/Harness/verify/asis_layout.py
 --- a/tools/Harness/verify/asis_layout.py
 +++ b/tools/Harness/verify/asis_layout.py
@@ -2292,27 +2254,6 @@ diff --git a/tools/Harness/verify/asis_live.py b/tools/Harness/verify/asis_live.
  sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
  from facts_combosrc import strip_comments  # noqa: E402
  from asis_variant import is_cur  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
-diff --git a/tools/Harness/verify/asis_live_auto.py b/tools/Harness/verify/asis_live_auto.py
---- a/tools/Harness/verify/asis_live_auto.py
-+++ b/tools/Harness/verify/asis_live_auto.py
-@@ -31,7 +31,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- P = lambda *a: os.path.join(ROOT, *a)
- PORT = 8086; BASE_URL = 'http://localhost:8086/'
- RC_RUN_FAIL, RC_TIMEOUT = 6, 7
-@@ -106,7 +106,7 @@
-     uid = reg_user()
-     if uid is None: return ''
-     try:
--        sys.path.insert(0, P('tools', 'DbConn')); import dbconn
-+        sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn')); import dbconn
-         c = dbconn.connect('asis'); c.timeout = limit; cur = c.cursor()
-         cur.execute("SELECT GroupID FROM dbo.TB_FX_UserGroupInfo WITH(NOLOCK) WHERE UserID=? AND UseYN='Y'", uid); gs = [r[0] for r in cur.fetchall()]
-         if not gs: c.close(); return ''
 diff --git a/tools/Harness/verify/asis_live_doc.py b/tools/Harness/verify/asis_live_doc.py
 --- a/tools/Harness/verify/asis_live_doc.py
 +++ b/tools/Harness/verify/asis_live_doc.py
@@ -2337,27 +2278,6 @@ diff --git a/tools/Harness/verify/asis_live_ingest.py b/tools/Harness/verify/asi
  P = lambda *a: os.path.join(ROOT, *a)
  csv.field_size_limit(10 ** 8)
  for _s in (sys.stdout, sys.stderr):
-diff --git a/tools/Harness/verify/asis_live_rows.py b/tools/Harness/verify/asis_live_rows.py
---- a/tools/Harness/verify/asis_live_rows.py
-+++ b/tools/Harness/verify/asis_live_rows.py
-@@ -39,7 +39,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- P = lambda *a: os.path.join(ROOT, *a)
- for _s in (sys.stdout, sys.stderr):
-     try: _s.reconfigure(encoding='utf-8', errors='replace')
-@@ -175,7 +175,7 @@
-         print(f"[asis_live_rows] {mid}: {rec['verdict'] or '판정 안 함'} — {rec['detail'] or rec['note']}")
-         return rc
-     if not os.path.exists(P('Doc', 'asislive', mid, 'latest.json')): rec['note'] = 'AS-IS 실구동 기록 없음(미측정)'; return save(3)
--    sys.path.insert(0, P('tools', 'AsisLive'))
-+    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'AsisLive'))
-     try:
-         import asis_live_cond as C
-         s = C.one(mid, False)
 diff --git a/tools/Harness/verify/asis_sem.py b/tools/Harness/verify/asis_sem.py
 --- a/tools/Harness/verify/asis_sem.py
 +++ b/tools/Harness/verify/asis_sem.py
@@ -2418,9 +2338,9 @@ diff --git a/tools/Harness/verify/backlog_types.py b/tools/Harness/verify/backlo
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 +except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- VD = os.path.join(ROOT, 'Doc', 'verify')
- 
- # (유형 id, 이름, 사유 정규식, 고칠 것)
+ # 개선안 20261205192502_SELF: 신규 프로젝트(AS-IS 단계 2 대상 아님)에서 원천 파일이 없으면 main 에서 대상 아님
+ try:
+     from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
 diff --git a/tools/Harness/verify/bg_style_check.py b/tools/Harness/verify/bg_style_check.py
 --- a/tools/Harness/verify/bg_style_check.py
 +++ b/tools/Harness/verify/bg_style_check.py
@@ -2542,7 +2462,7 @@ diff --git a/tools/Harness/verify/combo_oracle.py b/tools/Harness/verify/combo_o
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, load_harness as _vc_harness; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
 -sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json'), encoding='utf-8-sig'))
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
 +sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
  sys.path.insert(0, os.path.dirname(__file__))
  from dbconn import connect  # noqa: E402
@@ -2579,7 +2499,7 @@ diff --git a/tools/Harness/verify/criteria_build.py b/tools/Harness/verify/crite
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, load_harness as _vc_harness; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json'), encoding='utf-8-sig'))
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
  sys.path.insert(0, HERE)
  csv.field_size_limit(10 ** 8)
  
@@ -2671,7 +2591,7 @@ diff --git a/tools/Harness/verify/dedup_general.py b/tools/Harness/verify/dedup_
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, load_harness as _vc_harness; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json'), encoding='utf-8-sig'))
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
  sys.path.insert(0, HERE)
  csv.field_size_limit(10 ** 8)
  OUT = os.path.join(ROOT, 'Doc', 'verify', '_dedup')
@@ -2707,7 +2627,7 @@ diff --git a/tools/Harness/verify/dedup_screen.py b/tools/Harness/verify/dedup_s
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, load_harness as _vc_harness; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json'), encoding='utf-8-sig'))
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
  sys.path.insert(0, HERE)
  csv.field_size_limit(10 ** 8)
  COLS = ['rule_id', 'group_id', 'row_id', 'rep_row_id', 'source', 'target', 'size', 'why', 'judged_by', 'judged_at']
@@ -2823,9 +2743,9 @@ diff --git a/tools/Harness/verify/doc_proof.py b/tools/Harness/verify/doc_proof.
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 +except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- V = os.path.join(ROOT, 'Doc', 'verify')
- TARGET = {'DEFECT', '', 'REQ', 'OPEN'}
- RX = re.compile(r'^(E2E|STATIC|META|SYN|DB|W1 |sort)')
+ # 개선안 20261205192502_SELF: 신규 프로젝트(AS-IS 단계 2 대상 아님)는 3개 문서(defects_classified.csv)가 없음 → main 에서 대상 아님
+ try:
+     from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
 diff --git a/tools/Harness/verify/dup_audit.py b/tools/Harness/verify/dup_audit.py
 --- a/tools/Harness/verify/dup_audit.py
 +++ b/tools/Harness/verify/dup_audit.py
@@ -2870,7 +2790,7 @@ diff --git a/tools/Harness/verify/e2e_shard.py b/tools/Harness/verify/e2e_shard.
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  csv.field_size_limit(10 ** 8)
  TEST_LINE = re.compile(r'^\s+(ok|x|✘|-|✓)\s+(\d+)\s+(.*)$')
@@ -2906,7 +2826,7 @@ diff --git a/tools/Harness/verify/eg_chain.py b/tools/Harness/verify/eg_chain.py
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  E2E = os.path.join(ROOT, 'tools', 'E2E')
  AUTH_TIMEOUT_S = 3600  # 2026-11-30: DMF0042 11-26 권한 검사기 9개 시험이 시간 제한 2400초 중 2300초대에 끝남(결과 파일 22:25:40) → 여유를 둠. 넘으면 남은 시험은 기록 없음 = 다시 돌림
@@ -3187,15 +3107,6 @@ diff --git a/tools/Harness/verify/facts_lockrules.py b/tools/Harness/verify/fact
  RX_DEFCOL = re.compile(r'\bDef\w+\.([A-Za-z_][A-Za-z0-9_]*)')  # 2026-11-12 T265: 이름 전체(종전 [A-Z0-9_]+ 는 EditFlag 를 E 로 잘랐다) — 값은 Resolver.defcol() 로
  RX_TABLE_FAMILY = re.compile(r'Data\.Common\(\s*Data\.Type\.(\w+)')
  RX_GROUP_SRC = re.compile(r'NowGroupID|GroupID"\]|UserGroup', re.I)
-@@ -3138,7 +3138,7 @@
-     if lookup_types:
-         lk = {}
-         try:
--            sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
-+            sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
-             from dbconn import connect
-             with connect('tobe') as cx:
-                 cur = cx.cursor()
 diff --git a/tools/Harness/verify/facts_popup.py b/tools/Harness/verify/facts_popup.py
 --- a/tools/Harness/verify/facts_popup.py
 +++ b/tools/Harness/verify/facts_popup.py
@@ -3293,7 +3204,7 @@ diff --git a/tools/Harness/verify/fe_gate_scan.py b/tools/Harness/verify/fe_gate
      sys.path.append(os.path.dirname(HERE)); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hf; ROOT = _vc_root(); HJ = _vc_hf()
  except Exception:
 -    ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); HJ = os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); HJ = os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++    ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); HJ = os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  sys.path.insert(0, HERE)
  from scan_io import write_json
  OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_FE.json')
@@ -3390,22 +3301,11 @@ diff --git a/tools/Harness/verify/gen_param_map.py b/tools/Harness/verify/gen_pa
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
- P = lambda *a: os.path.join(ROOT, *a)
-diff --git a/tools/Harness/verify/gen_param_map_manual.py b/tools/Harness/verify/gen_param_map_manual.py
---- a/tools/Harness/verify/gen_param_map_manual.py
-+++ b/tools/Harness/verify/gen_param_map_manual.py
-@@ -26,7 +26,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
- except Exception: pass
- P = lambda *a: os.path.join(ROOT, *a)
+\ No newline at end of file
+ 
 diff --git a/tools/Harness/verify/grid_absent_guard.py b/tools/Harness/verify/grid_absent_guard.py
 --- a/tools/Harness/verify/grid_absent_guard.py
 +++ b/tools/Harness/verify/grid_absent_guard.py
@@ -3467,7 +3367,7 @@ diff --git a/tools/Harness/verify/impl_engine.py b/tools/Harness/verify/impl_eng
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
  HERE = os.path.dirname(os.path.abspath(__file__))
@@ -3498,29 +3398,16 @@ diff --git a/tools/Harness/verify/incident_ctx.py b/tools/Harness/verify/inciden
 diff --git a/tools/Harness/verify/judge.py b/tools/Harness/verify/judge.py
 --- a/tools/Harness/verify/judge.py
 +++ b/tools/Harness/verify/judge.py
-@@ -23,11 +23,11 @@
+@@ -23,7 +23,7 @@
  
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
- P = lambda *a: os.path.join(ROOT, *a)
--sys.path.insert(0, P('tools', 'DbConn'))
-+sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
- # 기대값 원천과 프로젝트 종류 단계 분기(개선안 20261205161950_SELF, 플랜 3.8.2 단계 차이 표, 3.8절 580줄 원천 없는 행 수)
- #   전환(NSCM) = <ROOT>/Doc/asisfacts(종전 글자 그대로, 판정 코드 경로 변경 없음)
- #   신규(greenfield, generative) = 맥락 해석기 project.expectDir(요구 원장). AS-IS 실측(단계 2), 차등 검증 행 = stageApplies 근거로 대상 아님(NA)
-@@ -2505,7 +2505,7 @@
-         # 2026-10-28: 정합검증서 → CheckList. 사용자 의견은 CheckList 폴더, 옛 폴더, old, 이전 위치(Doc/화면분석서)의 전 버전에서 누적
-         # 개선안 20261124012047_SELF_3(R83): 폴더 = harness.json paths.checklistDir + legacyChecklistDirs(make_verify_docs 와 같은 값)
-         # 개선안 20261205194530_SELF: 신규 프로젝트는 루트에 tools/Docs 가 없음 → 저장소(이 파일 기준) tools/Docs 도 찾음. 프로젝트 쪽이 있으면 먼저
--        for _dd in (os.path.normpath(os.path.join(HERE, '..', '..', 'Docs')), P('tools', 'Docs')):
-+        for _dd in (os.path.normpath(os.path.join(HERE, '..', '..', 'Docs')), os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Docs')):
-             if os.path.isdir(_dd) and _dd not in sys.path:
-                 sys.path.insert(0, _dd)
-         import doc_archive
+\ No newline at end of file
+ 
 diff --git a/tools/Harness/verify/keyset_guard.py b/tools/Harness/verify/keyset_guard.py
 --- a/tools/Harness/verify/keyset_guard.py
 +++ b/tools/Harness/verify/keyset_guard.py
@@ -3543,22 +3430,10 @@ diff --git a/tools/Harness/verify/ledger.py b/tools/Harness/verify/ledger.py
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
  HERE = os.path.dirname(os.path.abspath(__file__))
-diff --git a/tools/Harness/verify/ledger_diff.py b/tools/Harness/verify/ledger_diff.py
---- a/tools/Harness/verify/ledger_diff.py
-+++ b/tools/Harness/verify/ledger_diff.py
-@@ -15,7 +15,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- csv.field_size_limit(10 ** 8)
- KEEP = ('verify_ledger.csv', '_test_timing.jsonl', 'llm_usage.csv', 'llm_review.csv', 'run_verify.result.json', 'unverified_triage.json')
- 
 diff --git a/tools/Harness/verify/ledger_guard.py b/tools/Harness/verify/ledger_guard.py
 --- a/tools/Harness/verify/ledger_guard.py
 +++ b/tools/Harness/verify/ledger_guard.py
@@ -3581,7 +3456,7 @@ diff --git a/tools/Harness/verify/llm_call.py b/tools/Harness/verify/llm_call.py
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
  sys.path.insert(0, HERE)
@@ -3620,10 +3495,11 @@ diff --git a/tools/Harness/verify/llm_review.py b/tools/Harness/verify/llm_revie
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
- sys.path.insert(0, HERE)
+\ No newline at end of file
+ 
 diff --git a/tools/Harness/verify/lockfacts_scan.py b/tools/Harness/verify/lockfacts_scan.py
 --- a/tools/Harness/verify/lockfacts_scan.py
 +++ b/tools/Harness/verify/lockfacts_scan.py
@@ -3674,7 +3550,7 @@ diff --git a/tools/Harness/verify/make_ui_test_sheet.py b/tools/Harness/verify/m
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
  P = lambda *a: os.path.join(ROOT, *a)
@@ -3695,7 +3571,7 @@ diff --git a/tools/Harness/verify/make_verify_docs.py b/tools/Harness/verify/mak
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
  P = lambda *a: os.path.join(ROOT, *a)
@@ -3814,7 +3690,7 @@ diff --git a/tools/Harness/verify/meta_live_check.py b/tools/Harness/verify/meta
 +sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
  csv.field_size_limit(10 ** 8)
  COLS = ['check', 'target', 'result', 'detail']
- 
+ _SCR_IDX = {}
 diff --git a/tools/Harness/verify/new_screen_precheck.py b/tools/Harness/verify/new_screen_precheck.py
 --- a/tools/Harness/verify/new_screen_precheck.py
 +++ b/tools/Harness/verify/new_screen_precheck.py
@@ -3948,18 +3824,6 @@ diff --git a/tools/Harness/verify/popup_data_check.py b/tools/Harness/verify/pop
  from popup_args_check import asis_popups, page_dir, fe_sources, balanced, split_top, classify, concept, read_csv, popup_params, _POP_IDX  # noqa: E402
  
  FIELDS = ['menu_id', 'kind', 'asis_ref', 'asis_popup', 'asis_sheet', 'asis_div_param', 'tobe_ref', 'endpoint', 'proc', 'sheet',
-diff --git a/tools/Harness/verify/port_review.py b/tools/Harness/verify/port_review.py
---- a/tools/Harness/verify/port_review.py
-+++ b/tools/Harness/verify/port_review.py
-@@ -35,7 +35,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- sys.path.insert(0, HERE)
- csv.field_size_limit(10 ** 8)
- PLAN_COLS = ['crit_id', 'elem_key', 'rule_id', 'check', 'expected', 'src_asis', 'src_live', 'src_rule', 'status', 'impl_where', 'impl_note']
 diff --git a/tools/Harness/verify/precision.py b/tools/Harness/verify/precision.py
 --- a/tools/Harness/verify/precision.py
 +++ b/tools/Harness/verify/precision.py
@@ -4025,7 +3889,7 @@ diff --git a/tools/Harness/verify/regress.py b/tools/Harness/verify/regress.py
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
  VERD = os.path.join(ROOT, 'Doc', 'verify', '_user_verdicts.csv')
@@ -4139,58 +4003,10 @@ diff --git a/tools/Harness/verify/run_verify.py b/tools/Harness/verify/run_verif
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
  HERE = os.path.dirname(os.path.abspath(__file__))
-diff --git a/tools/Harness/verify/save_audit.py b/tools/Harness/verify/save_audit.py
---- a/tools/Harness/verify/save_audit.py
-+++ b/tools/Harness/verify/save_audit.py
-@@ -34,7 +34,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- AUDIT = ('CREATED_BY', 'CREATION_DATE', 'LAST_UPDATED_BY', 'LAST_UPDATE_DATE')
- 
- 
-diff --git a/tools/Harness/verify/save_diff.py b/tools/Harness/verify/save_diff.py
---- a/tools/Harness/verify/save_diff.py
-+++ b/tools/Harness/verify/save_diff.py
-@@ -45,9 +45,9 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- sys.path.insert(0, HERE)
--sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
-+sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
- try:
-     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
- except Exception:
-diff --git a/tools/Harness/verify/save_diff_targets.py b/tools/Harness/verify/save_diff_targets.py
---- a/tools/Harness/verify/save_diff_targets.py
-+++ b/tools/Harness/verify/save_diff_targets.py
-@@ -36,7 +36,7 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- MODULES = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules')
- try:
-     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-@@ -156,7 +156,7 @@
- 
- def live_source_reader():
-     """사내 ALL_SOURCE 를 읽는 source_of — 접속은 한 번, 결과는 캐시"""
--    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
-+    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
-     import dbconn
-     cx = dbconn.connect('tobe')
-     cache = {}
 diff --git a/tools/Harness/verify/save_residue.py b/tools/Harness/verify/save_residue.py
 --- a/tools/Harness/verify/save_residue.py
 +++ b/tools/Harness/verify/save_residue.py
@@ -4404,21 +4220,6 @@ diff --git a/tools/Harness/verify/sp_branch_check.py b/tools/Harness/verify/sp_b
  from facts_sortrules import strip_comments  # noqa: E402  # SQL 주석(--·/* */) 제거 — facts_combosrc 판은 // 만 지운다(T37)
  from sort_check import proc_body  # noqa: E402
  
-diff --git a/tools/Harness/verify/sp_dml_check.py b/tools/Harness/verify/sp_dml_check.py
---- a/tools/Harness/verify/sp_dml_check.py
-+++ b/tools/Harness/verify/sp_dml_check.py
-@@ -27,9 +27,9 @@
- HERE = os.path.dirname(os.path.abspath(__file__))
- try:
-     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
--except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-+except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
- DOC = os.path.join(ROOT, 'Doc')
--sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
-+sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn')); sys.path.insert(0, HERE)
- from facts_sortrules import strip_comments  # noqa: E402  # SQL 주석(--·/* */) 제거 — facts_combosrc 판은 // 만 지운다(T37)
- from sort_check import proc_body  # noqa: E402
- from sp_branch_check import asis_src, rd, RX_EXEC, RX_CALL  # noqa: E402
 diff --git a/tools/Harness/verify/sqllog_calls.py b/tools/Harness/verify/sqllog_calls.py
 --- a/tools/Harness/verify/sqllog_calls.py
 +++ b/tools/Harness/verify/sqllog_calls.py
@@ -4564,7 +4365,7 @@ diff --git a/tools/Harness/verify/unverified_resolve.py b/tools/Harness/verify/u
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
  csv.field_size_limit(10 ** 8)
@@ -4588,7 +4389,7 @@ diff --git a/tools/Harness/verify/verify_if_stale.py b/tools/Harness/verify/veri
  try:
      import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
 -except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
-+except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'Harness', 'harness.json')
++except Exception: ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
  _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
  def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
  sys.path.insert(0, HERE)
@@ -4695,3 +4496,117 @@ diff --git a/tools/Harness/verify/spec_scan.py b/tools/Harness/verify/spec_scan.
  IGN = os.path.join(TOOLS, 'Harness', 'rules', 'spec_scan_ignore.csv')
  OUT_DEF = os.path.join(REPO, '.vibe', 'orch', 'selfcheck', 'spec_scan.json')
  NEW_KINDS = ('greenfield', 'generative')  # vibe_ctx.NEW_KINDS 와 같은 값
+diff --git a/tools/Harness/verify/asis_fp.py b/tools/Harness/verify/asis_fp.py
+--- a/tools/Harness/verify/asis_fp.py
++++ b/tools/Harness/verify/asis_fp.py
+@@ -29,7 +29,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ csv.field_size_limit(10 ** 8)
+ FIELDS = ('row_id', 'rule_id', 'target', 'condition', 'expected')
+ # 2026-11-26 측정 결과로 만들어지는 행은 지문에서 뺌(SCP0005 J20261125_210634: 실행 3회 모두 '원장이 바뀜' → AS-IS 실측 7.5~8.4분 매번 다시)
+diff --git a/tools/Harness/verify/asis_live_auto.py b/tools/Harness/verify/asis_live_auto.py
+--- a/tools/Harness/verify/asis_live_auto.py
++++ b/tools/Harness/verify/asis_live_auto.py
+@@ -31,7 +31,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ P = lambda *a: os.path.join(ROOT, *a)
+ PORT = 8086; BASE_URL = 'http://localhost:8086/'
+ RC_RUN_FAIL, RC_TIMEOUT = 6, 7
+@@ -106,7 +106,7 @@
+     uid = reg_user()
+     if uid is None: return ''
+     try:
+-        sys.path.insert(0, P('tools', 'DbConn')); import dbconn
++        sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn')); import dbconn
+         c = dbconn.connect('asis'); c.timeout = limit; cur = c.cursor()
+         cur.execute("SELECT GroupID FROM dbo.TB_FX_UserGroupInfo WITH(NOLOCK) WHERE UserID=? AND UseYN='Y'", uid); gs = [r[0] for r in cur.fetchall()]
+         if not gs: c.close(); return ''
+diff --git a/tools/Harness/verify/asis_live_rows.py b/tools/Harness/verify/asis_live_rows.py
+--- a/tools/Harness/verify/asis_live_rows.py
++++ b/tools/Harness/verify/asis_live_rows.py
+@@ -39,7 +39,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ P = lambda *a: os.path.join(ROOT, *a)
+ for _s in (sys.stdout, sys.stderr):
+     try: _s.reconfigure(encoding='utf-8', errors='replace')
+@@ -175,7 +175,7 @@
+         print(f"[asis_live_rows] {mid}: {rec['verdict'] or '판정 안 함'} — {rec['detail'] or rec['note']}")
+         return rc
+     if not os.path.exists(P('Doc', 'asislive', mid, 'latest.json')): rec['note'] = 'AS-IS 실구동 기록 없음(미측정)'; return save(3)
+-    sys.path.insert(0, P('tools', 'AsisLive'))
++    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'AsisLive'))
+     try:
+         import asis_live_cond as C
+         s = C.one(mid, False)
+diff --git a/tools/Harness/verify/gen_param_map_manual.py b/tools/Harness/verify/gen_param_map_manual.py
+--- a/tools/Harness/verify/gen_param_map_manual.py
++++ b/tools/Harness/verify/gen_param_map_manual.py
+@@ -26,7 +26,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+ except Exception: pass
+ P = lambda *a: os.path.join(ROOT, *a)
+diff --git a/tools/Harness/verify/save_audit.py b/tools/Harness/verify/save_audit.py
+--- a/tools/Harness/verify/save_audit.py
++++ b/tools/Harness/verify/save_audit.py
+@@ -34,7 +34,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ AUDIT = ('CREATED_BY', 'CREATION_DATE', 'LAST_UPDATED_BY', 'LAST_UPDATE_DATE')
+ 
+ 
+diff --git a/tools/Harness/verify/save_diff.py b/tools/Harness/verify/save_diff.py
+--- a/tools/Harness/verify/save_diff.py
++++ b/tools/Harness/verify/save_diff.py
+@@ -45,9 +45,9 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ sys.path.insert(0, HERE)
+-sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
++sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
+ try:
+     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+ except Exception:
+diff --git a/tools/Harness/verify/save_diff_targets.py b/tools/Harness/verify/save_diff_targets.py
+--- a/tools/Harness/verify/save_diff_targets.py
++++ b/tools/Harness/verify/save_diff_targets.py
+@@ -36,7 +36,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ try:
+     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+-except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
++except Exception: raise RuntimeError('vibe_ctx project_root() 실패: VibeCore 이동 뒤 __file__ 기준 대체값은 프로젝트 루트가 아님(P9 20261209103403_SELF)')
+ MODULES = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules')
+ try:
+     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+@@ -156,7 +156,7 @@
+ 
+ def live_source_reader():
+     """사내 ALL_SOURCE 를 읽는 source_of — 접속은 한 번, 결과는 캐시"""
+-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
++    sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..')), 'DbConn'))
+     import dbconn
+     cx = dbconn.connect('tobe')
+     cache = {}

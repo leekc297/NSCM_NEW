@@ -1,0 +1,104 @@
+PASS 자료 없음 = 카드 없음 
+PASS 진행 중 없음 = 카드 없음 
+PASS 진행 16/39, 지금 항목, 점검 단계 = Script 453
+PASS 2026-12-10 상태 칩 뒤 항목, 진행 시간은 줄 오른쪽 끝 <div class="a-card jb" data-bjrun="1" data-bjph="run" data-bjdone="16" data-bjtot="39"><div class="a-l1"><b>BATCH JOB</b><b>옮기기</b><span class="chip">VMO</span></div><div class="a-bar"><i style="width:41%"></i></div><div class="a-l3 a-bjin">이 요청 안 16/39 완료</div><div class="a-l3 a-l3r"><span class="a-l3t">[script] <span class="a-st chk">점검 중</span> 17번 확인 목록 · 반영 전 점검</span><span class="a-sp">80초째</span></div><div class="a-l3">다음 18번 다음 안</div></div>
+PASS 2026-12-10 AI 가 고치는 중 = AI Agent 뒤 실행 중 칩 <div class="a-card jb" data-bjrun="1" data-bjph="run" data-bjdone="16" data-bjtot="39"><div class="a-l1"><b>BATCH JOB</b><b>옮기기</b><span class="chip">VMO</span></div><div class="a-bar"><i style="width:41%"></i></div><div class="a-l3 a-bjin">이 요청 안 16/39 완료</div><div class="a-l3 a-l3r"><span class="a-l3t">[claude] <span class="a-st run">실행 중</span> 70번 S8 재발 판정 · AI 가 고치는 중</span><span class="a-sp">267초째</span></div><div class="a-l3">다음 18번 다음 안</div></div>
+PASS 2026-12-10 게이트 대기 = 대기 칩 <div class="a-card jb" data-bjrun="1" data-bjph="run" data-bjdone="16" data-bjtot="39"><div class="a-l1"><b>BATCH JOB</b><b>옮기기</b><span class="chip">VMO</span></div><div class="a-bar"><i style="width:41%"></i></div><div class="a-l3 a-bjin">이 요청 안 16/39 완료</div><div class="a-l3 a-l3r"><span class="a-l3t">[claude] <span class="a-st wait">대기</span> 70번 S8 · AI 끝, 게이트 대기</span><span class="a-sp">30초째</span></div><div class="a-l3">다음 18번 다음 안</div></div>
+PASS 병렬 2건 = 2줄, AI 
+PASS 사이 구간 = 다음 항목, 대기 사유, AI 다른 일 
+PASS 멈춤 표시 
+PASS 목록을 그릴 때 부름, 5초 자료가 오면 다시 그림 
+PASS R311 실행 항목 = 시작 시각 칸 
+PASS R311 다시 세운 안 = 이번 시작 기준 
+PASS R311 시작 시각 없음 = 종전 sec 
+PASS R311 실행 항목 없음 = BATCH JOB 시작 기준 경과 
+PASS R311 t0 우선, 없으면 at - sec, 반올림 흔들림은 앞 값 
+PASS R311 1초 갱신 83초
+PASS R311 대기 목록 1초 갱신 function elTick(){ document.querySelectorAll('#bRun .el,#bjBody .el,#bWait .el').forEach(function(e){ const t=aDur((Date
+PASS R311 1초 타이머와 카드 6곳 
+PASS R311 화면 1개, 4/7 단계 = 57% 57
+PASS R311 끝난 화면 + 실행 중 2개 = 60% 
+PASS R311 실행 중 상한 99% 
+PASS R311 다 끝남 100%, 화면 0개 0%, 체인 없음 = 끝난 화면 비율 
+PASS R311 카드 막대가 이 값을 씀 
+PASS R311 처음 그림, 실행 행이 아래 = 1980 1980
+PASS R311 서명 같음, 보던 위치 유지 = 500 500
+PASS R311 단계 바뀜, 실행 행으로 = 1980 1980
+PASS R311 바뀌었지만 보이는 행 = 1900 1900
+PASS R311 머리줄에 가린 행 = 1980 1980
+PASS R311 실행 행 없음 = 700 700
+PASS R311 다른 BATCH JOB, 앞 위치 버림 = 0 0
+PASS R311 접었다 펼침 = 1980 1980
+PASS R311 목록을 다시 그릴 때 부름 
+PASS R312 실행 없음 = 숨김 
+PASS R312 AI 없는 점검 구간 = 완료 수, 지금 항목 실행 중 BATCH JOB 16/39 17번 반영 전 점검
+PASS R312 칩 = BATCH JOB 16/39 
+PASS R312 대기 구간 = 대기 사유 실행 중 BATCH JOB 16/39 순차 진행 · 다음 18번 부하 대기
+PASS R312 멈춤 실행 중 BATCH JOB 16/39 멈춤
+PASS R312 VMW 체인은 VMW 수에만 실행 중 x, VMW 화면 1, VMU 체인 1, BATCH JOB 16/39 순차 진행
+PASS R312 AI 실행 중이면 칩 = AI 수 AI Agent 1 실행 중
+PASS 12-07 VMO 상단 실행 중 글(#cbusy) = 모든 경우 숨김 
+PASS R312 5초 자료가 오면 다시 그림 
+PASS SELF_2 실행 없음 = 카드 없음 
+PASS SELF_2 자가진단 = 점검 이름, 시작 시각 <div class="a-card sc" data-etcrun="self"><div class="a-l1"><b>자가진단</b><span>S2 시험</span><span class="chip">VMO</span><span class="a-sp">경과 T1000000</span></div><div class="a-l3">[script] 점검 중</div></div>
+PASS SELF_2 다음 점검 이름, 시작 시각 유지 
+PASS SELF_2 상태 없는 다시 그림 = 그대로 
+PASS SELF_2 점검 중 다른 알림 = 그대로 
+PASS SELF_2 끝 알림(running 아직 참) = 카드 없음 
+PASS SELF_2 이어서 시작한 점검 = 카드 
+PASS SELF_2 멈춤 = 카드 없음 
+PASS SELF_2 도중에 창을 엶 = 경과 없음 <div class="a-card sc" data-etcrun="self"><div class="a-l1"><b>자가진단</b><span>S2 시험</span><span class="chip">VMO</span><span class="a-sp"></span></div><div class="a-l3">[script] 점검 중</div></div>
+PASS 20261202035714_SELF 도중에 창을 엶 + runSince = 경과 <div class="a-card sc" data-etcrun="self"><div class="a-l1"><b>자가진단</b><span>S2 시험</span><span class="chip">VMO</span><span class="a-sp">경과 T1796155200000</span></div><div class="a-l3">[script] 점검 중</div></div>
+PASS 20261202035714_SELF applyIds = 그 안만 게이트 카드 <div class="a-card sc" data-etcrun="apply"><div class="a-l1"><b>개선안 반영</b><span>나 안</span><span class="chip">VMO</span><span class="a-sp">경과 T9</span></div><div class="a-l3">[script] 반영 게이트 · P2</div></div>
+PASS 20261202035714_SELF status 에 runSince, applyIds 
+PASS 20261202035714_SELF run 시작 때 기록, 끝나면 비움 
+PASS 20261202035714_SELF 반영 시작 때 id 기록, 끝나면 비움 
+FAIL 20261202053230_SELF 반영 끝 알림 = applying 비운 뒤 {"n":3,"deferred":true}
+PASS SELF_2 반영 게이트 = 안 제목, id <div class="a-card sc" data-etcrun="apply"><div class="a-l1"><b>개선안 반영</b><span>가 안</span><span class="chip">VMO</span><span class="a-sp">경과 T7</span></div><div class="a-l3">[script] 반영 전 게이트 · P1</div></div>
+PASS SELF_2 같은 AI 카드 = 겹치지 않음 
+PASS SELF_2 BATCH JOB 실행 항목 있음 = 게이트 카드 없음 
+PASS SELF_2 BATCH JOB 실행 항목 없음 = 게이트 카드 
+PASS SELF_2 반영 중인 안 없음 = 카드 없음 
+PASS SELF_2 컨설팅 대기 = 사유, 주제 <div class="a-card sc" data-etcrun="consult"><div class="a-l1"><b>컨설팅</b><span>속도</span><span class="chip">VMO</span><span class="a-sp">경과 T1796155200000</span></div><div class="a-l3">[script] 대기 중 · 에이전트가 다른 일 중</div></div>
+PASS SELF_2 컨설팅 AI 카드 = 겹치지 않음 
+PASS SELF_2 알림이 2분 끊김 = 카드 없음 
+PASS SELF_2 큰 그림 점검 카드 
+PASS SELF_2 큰 그림 점검 끝 알림 = 카드 없음 
+PASS R546 자가진단 카드 있음 
+PASS R546 자가진단 2분 무알림 = 다시 묻고 카드 유지 orch:selfGet
+PASS R546 자가진단 30초 뒤 = 다시 묻지 않음, 카드 유지 
+PASS R546 자가진단 실행 중 답이 옴 = 카드 유지 
+PASS R546 자가진단 물은 뒤 1분 무응답 = 카드 없음, 1분마다 다시 물음 3
+PASS R546 자가진단 다시 물어도 답 없으면 카드 없음 유지 
+PASS R546 자가진단 늦은 답 = 카드 다시 보임 
+PASS R546 개선안 반영 카드 있음 
+PASS R546 개선안 반영 2분 무알림 = 다시 묻고 카드 유지 orch:selfGet
+PASS R546 개선안 반영 30초 뒤 = 다시 묻지 않음, 카드 유지 
+PASS R546 개선안 반영 실행 중 답이 옴 = 카드 유지 
+PASS R546 개선안 반영 물은 뒤 1분 무응답 = 카드 없음, 1분마다 다시 물음 3
+PASS R546 개선안 반영 다시 물어도 답 없으면 카드 없음 유지 
+PASS R546 개선안 반영 늦은 답 = 카드 다시 보임 
+PASS R546 카드 4종 = rtAlive, 따로 잰 시간 조건 없음 
+PASS SELF_2 paintSelf, paintVision 끝에서 다시 그림 
+PASS SELF_2 목록을 그릴 때 부름 
+PASS R354 호출 쪽 사유 우선 
+PASS R354 BATCH JOB 꺼짐 
+PASS R354 AI 다른 일 
+PASS R354 사유 없음 = 미확인 
+PASS R354 대기 줄 = 시작 조건 충족이고 진행 중 없음일 때만 
+PASS R319 누르면 잠금, 접수하는 중, 요청 1건 {"d":true,"t":"접수하는 중","n":1}
+PASS R319 잠긴 동안 두 번째 누름 = 요청 안 보냄 1
+PASS R319 15초 자동 해제 예약 
+PASS R319 15초 뒤 풂, 글자 되돌림 
+PASS R319 응답으로 풂 = 예약 취소 
+PASS R319 paintBatch 가 started 값이 있으면 풂 
+PASS R373 요청 이름(proj.title) = BATCH JOB 뒤, 진행 앞, HTML 아닌 글자 BATCH JOB 보완 요청 <A> 3/9 4번 AI 가 고치는 중
+PASS R373 proj 없음 = st.title BATCH JOB 속도 묶음 3/9 4번 AI 가 고치는 중
+PASS R373 title 없음 = topic BATCH JOB 보완 3/9 4번 AI 가 고치는 중
+PASS R373 이름 없음 = 종전 글 BATCH JOB 3/9 4번 AI 가 고치는 중
+PASS R373 60자 자르기 전에 이름이 앞 
+PASS R374 이름 칸 = 요청 이름 + 전체 2/5 (40%) <div class="a-l1"><b>BATCH JOB</b><span><b>보완 요청 &lt;A></b> <b class="bj-pct" title="보완 요청 5건 중 끝 2건">전체 2/5 (40%)</b></span><span class="chip">VMO</span></div>
+PASS R374 이름 줄에 요청 안 3/9 없음 <div class="a-l1"><b>BATCH JOB</b><span><b>보완 요청 &lt;A></b> <b class="bj-pct" title="보완 요청 5건 중 끝 2건">전체 2/5 (40%)</b></span><span class="chip">VMO</span></div>
+PASS R374 요청 안 3/9 = 막대 바로 아래 줄 <div class="a-card jb" data-bjrun="1" data-bjph="run" data-bjdone="3" data-bjtot="9"><div class="a-l1"><b>BATCH JOB</b><span><b>보완 요청 &lt;A></b> <b class="bj-pct" title="보완 요청 5건 중 끝 2건">전체 2/5 (40%)</b></span><span class="chip">VMO</span></div><div class="a-bar"><i style="width:33%"></i></div><div class="a-l3 a-bjin">이 요청 안 3/9 완료</div><div class="a-l3 a-l3r"><span class="a-l3t">[claude] <span class="a-st run">실행 중</span> 4번 x · AI 가 고치는 중</span><span class="a-sp">5초째</span></div></div>
+PASS R374 proj 없음 = st.title, 요청 안 진행률은 아래 줄 <div class="a-l1"><b>BATCH JOB</b><b>종전 이름</b><span class="chip">VMO</span></div>
+SOME FAIL

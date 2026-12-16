@@ -9,14 +9,14 @@
 |---|---|---|
 | features/master/src/components/itemByDivisionModal/item-by-division-modal.constants.ts | constants | 94 |
 | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.module.scss | style | 20 |
-| features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | page | 675 |
+| features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | page | 684 |
 | features/master/src/components/itemByDivisionModal/itemByDivisionModalStore.ts | store | 51 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
 | (useTabComboQueries) | hook | 2 | Y | ItemByDivisionModal.tsx:177 ItemByDivisionModal.tsx:208 |
-| COM0008/{?sheetName}//call-proc | hook | 1 | N | ItemByDivisionModal.tsx:264 |
+| COM0008/{?sheetName}//call-proc | hook | 1 | N | ItemByDivisionModal.tsx:273 |
 | /admin/menu/COM0008/column | http | 1 | Y | itemByDivisionModalStore.ts:31 |
 
 ## 3. procedures.d.ts 등재 시트
@@ -25,12 +25,12 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| SearchArea | onSearch | handleSearch | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 471 |
-| InputField | onChange | <arrow> setItemId | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 596 |
-| InputField | onKeyDown | <arrow> handleSearch | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 597 |
-| CustomDropdown | onChange | <arrow> setSelectedItemType | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 614 |
-| Button | onClick | modalClose | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 658 |
-| Button | onClick | handleSubmit | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 667 |
+| SearchArea | onSearch | handleSearch | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 480 |
+| InputField | onChange | <arrow> setItemId | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 605 |
+| InputField | onKeyDown | <arrow> handleSearch | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 606 |
+| CustomDropdown | onChange | <arrow> setSelectedItemType | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 623 |
+| Button | onClick | modalClose | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 667 |
+| Button | onClick | handleSubmit | jsx | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 676 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -50,7 +50,7 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| columns | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER | entry.colLblNm | entry.colWth | true |  |  | meta-map | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 317 |
+| columns | DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER | entry.colLblNm | entry.colWth | true |  |  | meta-map | features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx | 326 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -67,8 +67,8 @@
 | LBL00068 | 1 |
 
 ## 8. 주석 속 As-is 참조
-- 화면ID: COM0008(8), SCP0048(3), DMF0020(3), DMF0003(3), DMF0005(2), DMF0008(2), DMF0010(1), DMF0006(1), COM0013(1), DMF0021(1), DMF0042(1), DMF0072(1), DMF0082(1)
-- SP/PKG: P_MENU_ID(1), P_ITEM_TYPE(1)
+- 화면ID: COM0008(8), DMF0005(3), SCP0048(3), DMF0020(3), DMF0003(3), DMF0008(2), DMF0010(1), DMF0006(1), COM0013(1), DMF0021(1), DMF0042(1), DMF0072(1), DMF0082(1)
+- SP/PKG: P_ITEM_TYPE(3), P_MENU_ID(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 (없음)
 

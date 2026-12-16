@@ -1,0 +1,712 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 3개 전부 원문 등장: `SCP.SCP0101_GET_INVENTORY_TREND`, `SCP.SCP0084_GET_MONTH_RANGE`, `SCP.PR_SCM_SYS_LOG_BATCH`
+2. business_analysis.md 에 SP 3개 전부 등장: `SCP0101_GET_INVENTORY_TREND`, `SCP0084_GET_MONTH_RANGE`, `PR_SCM_SYS_LOG_BATCH`
+3. screen_design.md 에 컨트롤 11개 전부 등장: `usrConditionPanel1`, `usrLayoutControl2`, `monthPicker`, `cboDivision`, `clbPlant`, `btnColumn`, `txtItem_Id`, `btnItem_Id`, `chkDetail`, `spdMain`, `spdMain_Sheet`
+4. screen_design.md 에 시트 1개 전부 등장: `Inventory Trend`
+5. screen_design.md 에 이벤트 핸들러 6개와 엔드포인트 전부 등장: `Form_Load`, `CboDivision_SelectedIndexChanged`, `BtnColumn_Click`, `BtnItem_Id_Click`, `MonthPicker_ValueChanged`, `ChkDetail_CheckedChanged`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0101-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0101 Inventory Trend AS-IS 분석서
+
+## 1. 화면 개요
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0101 |
+| 클래스 | SCP0101_InventoryTrend |
+| 도메인 | SCP, Report 폴더 |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.csproj |
+| Form Text | "SCP0101_InventoryTrend" (designer.cs:568) |
+| 화면 유형 | 조회 전용임. 저장 엔드포인트 0건 |
+| Grid | spdMain 1개, 시트 Inventory Trend 1개 |
+| 엔드포인트 | 3건, 3건 MATCH |
+| 주석 처리된 호출 | 0건 |
+
+### 1-1. 파일 구성
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs | 1023 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs | 622 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\Properties\AssemblyInfo.cs | 37 |
+| shared | 없음 | - |
+| legacy | 없음 | - |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 호출 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| event:this.Load | Form_Load → InitControls → GetMonthRange | 634 | `SCP.SCP0084_GET_MONTH_RANGE` | MATCH | SCP0084_GET_MONTH_RANGE |
+| button:FindButton | FindButton → Find_Data | 301 | `SCP.SCP0101_GET_INVENTORY_TREND` | MATCH | SCP0101_GET_INVENTORY_TREND |
+| button:ExcelButton | ExcelButton → ExportExcelData → SCM_SYS_LOG_BATCH | 659 | `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH | PR_SCM_SYS_LOG_BATCH |
+
+- GetMonthRange 결과를 SetMonthRange 가 읽음. MAX_YYYYMM(645, 647줄), MIN_YYYYMM(646줄) 사용함
+- Find_Data 287, 288줄에서 GetCheckedListValue 2회 호출함. CODE 값을 읽음. 대상 컨트롤 2개는 확인 필요
+- SetChangedControl 163줄에서 GetCheckedListValue 1회 호출함
+
+## 3. 엔드포인트 전체
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 물리 객체 | 임시 테이블 |
+|---|---|---:|---|---|---:|
+| `SCP.SCP0101_GET_INVENTORY_TREND` | MATCH | 1 | SCP0101_GET_INVENTORY_TREND | SELECT: SCP_ANL_LONG_TERM_STOCK, SCP_MST_ITEM_CELL_CF, SCM_MODEL_COMP_TEMP_SN, SCM_ITEM_M_SN, SCM_MST_ITEM_CLASS_SN, SCP_MST_FINAL_ITEM, SCM_MST_ITEM_SN, W_PLANT, W_EXTRA_SPEC, SCM_MST_ITEM_CLASS_M, W_SI, SCM_PLANT_M_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCP_ANL_MONTH_END_STOCK_R / INSERT: SCM_SYS_LOG_BATCH / EXEC: PR_SCM_SYS_LOG_BATCH / REF: STRING_SPLIT | 14 |
+| `SCP.SCP0084_GET_MONTH_RANGE` | MATCH | 1 | SCP0084_GET_MONTH_RANGE | SELECT: SCP_ANL_LONG_TERM_STOCK | 0 |
+| `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH | 1 | PR_SCM_SYS_LOG_BATCH | INSERT: SCM_SYS_LOG_BATCH | 0 |
+
+- SCP0101_GET_INVENTORY_TREND 임시 테이블 14개 목록은 oracle_migration.md 2장에 적음
+- W_PLANT, W_EXTRA_SPEC, W_SI 는 # 접두어 없이 SELECT 대상으로 추출됨. 물리 테이블인지 WITH 절 이름인지 확인 필요
+
+## 4. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 등록 위치 | Fact Pack 에 있는 동작 |
+|---|---|---|---|---|
+| this | Load | `Form_Load` | .ctor:125 | InitControls → GetMonthRange 호출 |
+| cboDivision | SelectedIndexChanged | `CboDivision_SelectedIndexChanged` | InitEvent:204 | 본문 확인 필요 |
+| this.btnColumn | Click | `BtnColumn_Click` | InitEvent:205 | 본문 확인 필요 |
+| this.btnItem_Id | Click | `BtnItem_Id_Click` | InitEvent:206 | 987줄에서 txtItem_Id.Text = sItemId 설정. sItemId 출처 확인 필요 |
+| monthPicker | ValueChanged | `MonthPicker_ValueChanged` | InitEvent:207 | 본문 확인 필요 |
+| chkDetail | CheckedChanged | `ChkDetail_CheckedChanged` | InitEvent:208 | SetLayout 이 chkDetail.Checked 값으로 컬럼 22개 표시 여부를 정함. 핸들러 안 SetLayout 호출 여부 확인 필요 |
+
+- chkDetail 은 designer.cs:366 에서 Visible = false 임
+
+## 5. Grid 구성 방식
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+| 단계 | 메서드:줄 | 내용 |
+|---|---|---|
+| 시트 생성 | CreateSpread:170 | AddSheet(spdMain, Inventory Trend, Inventory Trend, 2, 1, 30). 인자 2, 1, 30 의미 확인 필요 |
+| 시트 정보 | CreateSpread:171, 173 | GetSheetInfo, ChangeSheet |
+| 활성 시트 | InitSpread:182, 183 | ChangeSheet(0), ChangeActiveSheet(Inventory Trend) |
+| 메타 컬럼 생성 | SetSpreadInit:190 | SpreadInfo.SetSheetHeaderColumn(spdInfo, 2). 컬럼 헤더 2행 |
+| 헤더 라벨 변경 | SetSpreadHeader:365~394 | 월 라벨, 색상, 글꼴 변경 |
+| 표시 여부 변경 | SetLayout:425~448 | chkDetail.Checked 값으로 22개 컬럼 표시 전환 |
+| 엑셀 출력 | ExportExcelData:800~858 | 새 시트에 셀 Text 복사, Formula 비움, 헤더 스타일 지정 |
+| Footer 복사 | SetColumnFooterData:946 | ColumnFooter 0행 Text 를 셀로 복사 |
+
+### 5-1. 메타 기준
+- SCM_MST_SHEET_COLUMNS 47행 (PROGRAM_ID SCP0101, 시트 Inventory Trend)
+- 표시 41개, 숨김 6개 (AMOUNT_KRW, AMOUNT_XLS, CHK_QTY, LONG_TERM_STOCK_AMOUNT_XLS, UNIT_PRICE_KRW_XLS, UNIT_PRICE_XLS)
+- 메타 표시 41개 중 필수 20개, 기본 21개. 선택 0개
+
+### 5-2. 코드 변경
+| 줄 | 컬럼 | 변경 |
+|---:|---|---|
+| 365, 368, 371, 374, 377 | QTY_MONTH1~5 | 헤더 1행 Text = month1~month5 |
+| 380~382 | QTY_MONTH_FOCUS | 헤더 1행 Text = monthFocus, ForeColor = colorFocus, Font = fontFocus |
+| 385, 386 | LONG_TERM_STOCK_AMOUNT | 헤더 0행 "Amount KRW", 1행 monthFocus |
+| 394 | INV_STATUS_AVAILABLE, INV_STATUS_HOLDING, INV_STATUS_QT, INV_STATUS_BLOCKED | 헤더 0행 string.Format("{0} {1}", monthFocus, "Inventory Status") |
+| 425~448 | 22개 | VisibleColumns(인덱스, chkDetail.Checked) |
+
+- SetLayout 439줄은 INV_STATUS_HOLD 를 찾음. 메타 컬럼명은 INV_STATUS_HOLDING 임. GetColumnIndex("INV_STATUS_HOLD") 반환값 확인 필요
+
+### 5-3. 최종 Grid 와 division별 차이
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Inventory Trend | META+코드연결 | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) |
+
+- 42 = 메타 표시 41 + 코드 전용 INV_STATUS_HOLD 1
+- ?22 = chkDetail 값에 따라 표시가 바뀌는 컬럼 수
+- division 14개 컬럼 구성 차이 없음. 메타에 DIVISION_ID 별 행 없음
+- 코드 분기에 division 비교 0건
+
+## 6. 확인 필요 항목
+| No | 항목 | 근거 |
+|---:|---|---|
+| 1 | CboDivision_SelectedIndexChanged, BtnColumn_Click, MonthPicker_ValueChanged, ChkDetail_CheckedChanged 본문 | Fact Pack 에 본문 없음 |
+| 2 | Find_Data 287, 288줄 GetCheckedListValue 대상 컨트롤 | 호출 위치만 추출됨 |
+| 3 | SCP0101_GET_INVENTORY_TREND 입력 파라미터 목록 | Fact Pack 에 없음 |
+| 4 | month1~5, monthFocus 계산식과 monthPicker 연관 | SetSpreadHeader 변수만 추출됨 |
+| 5 | INV_STATUS_HOLD 와 INV_STATUS_HOLDING 이름 차이 | SetLayout:439, 메타 |
+| 6 | chkDetail Visible = false 상태에서 SetLayout 결과 | designer.cs:366 |
+| 7 | _XLS 컬럼 4개와 AMOUNT_KRW 숨김 컬럼의 엑셀 출력 사용 여부 | 메타 숨김, ExportExcelData 는 Visible 컬럼 기준 분기 |
+| 8 | ColumnFooter 내용(합계 여부, 대상 컬럼) | SetColumnFooterData:946 |
+| 9 | EditButton:227 동작과 버튼 노출 여부 | GetSheetInfo 호출만 추출됨 |
+| 10 | W_PLANT, W_EXTRA_SPEC, W_SI 객체 종류 | SP 참조 추출 결과 |
+| 11 | TB_FX_GroupMenuAuth 4행 권한 값 | 행 수만 있음 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0101 Web 컴포넌트 매핑
+
+## 1. 컨트롤 매핑
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 컴포넌트 후보 |
+|---|---|---|---|---|
+| usrConditionPanel1 | UsrConditionPanel | - | 1525x64, Dock Top, HidePanel | 조회조건 패널 (접기 가능) |
+| monthPicker | UsrMonthPicker | "Month" (layoutControlItem1) | 111x21 | 월 선택 InputDate (selectionMode Month) |
+| cboDivision | UsrCheckedList2 | "Division" (layoutDivision1) | 165x21 | 다중 선택 MultiSelect |
+| clbPlant | UsrCheckedList2 | "Plant" (layoutPlant1) | 167x21 | 다중 선택 MultiSelect |
+| btnColumn | UsrButton | Text 확인 필요 | 30x25 | 아이콘 버튼. 동작 확인 필요 |
+| txtItem_Id | UsrMultiLineEditor | "Material" (lblItemId) | 166x21 | 여러 줄 입력 |
+| btnItem_Id | UsrButton | Text 확인 필요 | 39x25 | txtItem_Id 값 입력 버튼 (987줄) |
+| chkDetail | UsrCheckBox | "Detail" | 85x25, Visible false | Checkbox. 숨김 유지 여부 확인 필요 |
+| spdMain / spdMain_Sheet | FpSpread / SheetView | - | 1525x527, Dock Fill | Wijmo FlexGrid 1개 |
+
+- usrLayoutControl2, layoutControlGroup2, LayoutControlItem 7개, EmptySpaceItem 3개는 배치용임
+- layoutBtnColumn, layoutControlItem4, layoutDetail 의 Text 는 props.csv 에 없음
+
+## 2. 화면 배치
+- SplitContainer 없음. 상하 배치임
+- 조건 영역 높이 64, Grid 높이 527 (designer 기준). 비율 64:527, 약 11:89
+- 조건 영역 LayoutControlItem 7개와 emptySpaceItem2 너비 합 1505. emptySpaceItem1 너비 1505와 같아서 높이 29 한 줄 배치임
+
+| 항목 | 컨트롤 | 너비 |
+|---|---|---:|
+| layoutControlItem1 | monthPicker | 153 |
+| layoutDivision1 | cboDivision | 213 |
+| layoutPlant1 | clbPlant | 203 |
+| layoutBtnColumn | btnColumn | 34 |
+| lblItemId | txtItem_Id | 216 |
+| layoutControlItem4 | btnItem_Id | 43 |
+| layoutDetail | chkDetail | 89 |
+| emptySpaceItem2 | - | 554 |
+
+- 좌우 순서는 Fact Pack 에 Location 값이 없어서 확인 필요
+- emptySpaceItem1 1505x15, emptySpaceItem6 90x10 위치 확인 필요
+
+## 3. 시트별 Grid 컬럼: Inventory Trend
+- 메타 SCM_MST_SHEET_COLUMNS 47행, 코드 전용 1개, 합계 48행
+- 헤더 2행 (SetSheetHeaderColumn 인자 2)
+- division 14개 (40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 표시 결과 같음. 42 (?22)
+
+### 3-1. 항상 표시 (메타 필수, 코드 변경 없음) 20개
+| 컬럼 | 라벨 | 코드 헤더 변경 |
+|---|---|---|
+| YYYYMM | CutOff YY.MM | 없음 |
+| DIVISION_ID | DIV | 없음 |
+| REPORT_TYPE | Report Type | 없음 |
+| PLANT_ID | Plant | 없음 |
+| PLANT_DESCRIPTION | Plant Site | 없음 |
+| ITEM_ID | Material | 없음 |
+| ITEM_TYPE | Item Type | 없음 |
+| ITEM_UOM | Unit | 없음 |
+| INVENTORY_TYPE | Inventory Type | 없음 |
+| INVENTORY_TYPE_DESC | Inv.Type Description | 없음 |
+| PROCESS_GROUP | Process Group | 없음 |
+| QTY_MONTH1 | MONTH1 | 헤더 1행 month1 |
+| QTY_MONTH2 | MONTH2 | 헤더 1행 month2 |
+| QTY_MONTH3 | MONTH3 | 헤더 1행 month3 |
+| QTY_MONTH4 | MONTH4 | 헤더 1행 month4 |
+| QTY_MONTH5 | MONTH5 | 헤더 1행 month5 |
+| QTY_MONTH_FOCUS | MONTH FOCUS | 헤더 1행 monthFocus, ForeColor colorFocus, Font fontFocus |
+| LONG_TERM_STOCK_AMOUNT | Month Amount | 헤더 0행 "Amount KRW", 1행 monthFocus |
+| INV_STATUS_AVAILABLE | Available | 헤더 0행 "{monthFocus} Inventory Status" |
+| INV_STATUS_HOLDING | Holding | 헤더 0행 "{monthFocus} Inventory Status" |
+
+- 표 순서는 Fact Pack 정렬 기준임. 메타 컬럼 순번 확인 필요
+
+### 3-2. chkDetail 값으로 표시 전환 22개
+| 컬럼 | 라벨 | 메타 구분 | SetLayout 줄 |
+|---|---|---|---:|
+| ITEM_NAME | Description | 기본 | 425 |
+| PROCESS_DETAIL | Material Group | 기본 | 426 |
+| GPLM_CELL_MODEL | GPLM Cell Model | 기본 | 427 |
+| MDM_NICK_NAME | MDM Project Nick name | 기본 | 428 |
+| SCP_EXTRA_SPEC | Extra Spec | 기본 | 429 |
+| GPLM_CELL_CONVERSION_FACTOR | GPLM Cell Conversion factor | 기본 | 430 |
+| LEVEL_1_NAME | MDM class_Lv1 | 기본 | 431 |
+| LEVEL_2_NAME | MDM class_Lv2 | 기본 | 432 |
+| LEVEL_3_NAME | MDM class_Lv3 | 기본 | 433 |
+| LEVEL_4_NAME | MDM class_Lv4 | 기본 | 434 |
+| VALUATION_CLASS | Valuation class | 기본 | 435 |
+| UNIT_PRICE_KRW | Unit Price(KRW) | 기본 | 436 |
+| INV_STATUS_QT | QT | 필수 | 438 |
+| INV_STATUS_HOLD | 메타 없음 | 코드 전용 | 439 |
+| INV_STATUS_BLOCKED | Blocked | 필수 | 440 |
+| CURRENCY | Currency | 기본 | 442 |
+| AMOUNT | Amount | 기본 | 443 |
+| UNIT_PRICE | Unit Price | 기본 | 444 |
+| EX_TO_BAMT | Exchange Rate | 기본 | 445 |
+| CELL_TYPE_GR | Cell Type Gr | 기본 | 446 |
+| CELL_GROUP | CELL GROUP | 기본 | 447 |
+| PACK_GROUP | PACK GROUP | 기본 | 448 |
+
+- INV_STATUS_QT, INV_STATUS_BLOCKED 는 헤더 0행 "{monthFocus} Inventory Status" 변경도 받음
+- INV_STATUS_HOLD 는 메타 INV_STATUS_HOLDING 과 이름이 다름. 실제 대상 컬럼 확인 필요
+- chkDetail 이 Visible false 라서 초기 Checked 값이 그대로 적용됨. 초기값 확인 필요
+
+### 3-3. 메타 숨김 6개
+| 컬럼 | 라벨 |
+|---|---|
+| AMOUNT_KRW | AMOUNT KRW |
+| AMOUNT_XLS | Amount |
+| CHK_QTY | CHK_QTY |
+| LONG_TERM_STOCK_AMOUNT_XLS | Amount(KRW) |
+| UNIT_PRICE_KRW_XLS | Unit Price(KRW) |
+| UNIT_PRICE_XLS | Unit Price |
+
+### 3-4. 헤더 스타일
+- HorizontalAlignment General, VerticalAlignment General, NoteIndicatorColor Red, Parent "ColumnHeaderDefaultEnhanced" (designer.cs:525~528)
+- ColumnFooter 사용함 (SetColumnFooterData:946). Footer 대상 컬럼 확인 필요
+
+## 4. 시트 연결 규칙
+| 시트 | 연결 규칙 | 근거 |
+|---|---|---|
+| Inventory Trend | META+코드연결 | AddSheet(CreateSpread:170) → ChangeActiveSheet(InitSpread:183) → SetSheetHeaderColumn(SetSpreadInit:190) |
+
+- 시트 1개. 시트 사이 연결 없음
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0101 TO-BE 설계 기초
+
+## 1. 조회조건
+| 라벨 원문 | AS-IS 컨트롤 | 유형 | TO-BE 컴포넌트 | 초기값, 제약 |
+|---|---|---|---|---|
+| Month | monthPicker | UsrMonthPicker | 월 선택 | SCP0084_GET_MONTH_RANGE 결과 MAX_YYYYMM, MIN_YYYYMM 로 범위, 기본값 지정. 645~647줄. 값 배정 방식 확인 필요 |
+| Division | cboDivision | UsrCheckedList2 | 다중 선택 | 콤보 데이터 출처 확인 필요 |
+| Plant | clbPlant | UsrCheckedList2 | 다중 선택 | Division 변경 연동 여부 확인 필요 |
+| Material | txtItem_Id | UsrMultiLineEditor | 여러 줄 입력 | btnItem_Id 로 값 입력 (987줄) |
+| Detail | chkDetail | UsrCheckBox | Checkbox | AS-IS Visible false. 컬럼 22개 표시 전환 |
+
+## 2. 액션별 호출 API 후보
+| 액션 | AS-IS 경로 | SP | API 후보 |
+|---|---|---|---|
+| 화면 진입 | Form_Load → InitControls → GetMonthRange | SCP0084_GET_MONTH_RANGE | 조회월 범위 조회 GET 1건 |
+| 조회 | FindButton → Find_Data | SCP0101_GET_INVENTORY_TREND | 재고 추이 조회 1건 |
+| 엑셀 | ExcelButton → ExportExcelData → SCM_SYS_LOG_BATCH | PR_SCM_SYS_LOG_BATCH | 엑셀 출력 로그 기록 1건. 파일 생성은 FE Grid 출력 |
+| Division 변경 | CboDivision_SelectedIndexChanged | 확인 필요 | 확인 필요 |
+| Month 변경 | MonthPicker_ValueChanged | 확인 필요 | 확인 필요 |
+| Detail 변경 | ChkDetail_CheckedChanged | 없음 | FE 컬럼 표시 전환 |
+| btnColumn 클릭 | BtnColumn_Click | 확인 필요 | 확인 필요 |
+| btnItem_Id 클릭 | BtnItem_Id_Click | 확인 필요 | Material 값 입력 팝업 후보, 미확인 |
+
+- 저장, 삭제 API 0건
+
+## 3. Grid 변형 요약
+- 시트 Inventory Trend 1개, 헤더 2행
+- division 14개 변형 없음. 42 (?22)
+- 항상 표시 20개, Detail 전환 22개, 메타 숨김 6개
+- 헤더 라벨 동적 변경: QTY_MONTH1~5, QTY_MONTH_FOCUS, LONG_TERM_STOCK_AMOUNT, INV_STATUS_AVAILABLE, INV_STATUS_HOLDING, INV_STATUS_QT, INV_STATUS_BLOCKED
+- QTY_MONTH_FOCUS 헤더 글자색, 글꼴 강조함
+- ColumnFooter 있음. 엑셀 출력 때 Footer Text 를 행으로 복사함
+- 엑셀 출력 때 Formula 를 비우고 값만 남김
+
+## 4. 권한 (C/R/U/D) 관련 사실
+| 항목 | 사실 |
+|---|---|
+| TB_FX_GroupMenuAuth | 4행. 권한 값 확인 필요 |
+| TB_FX_MenuItemInfo | 1행 |
+| TB_FX_ProgramInfo | 1행 |
+| SCM_MST_TITLESET_USER | 84행 |
+| SCM_ADM_DB_SCRIPT_BACKUP | 107행 |
+| 호출 기준 | R 조회 2건 (SCP0084_GET_MONTH_RANGE, SCP0101_GET_INVENTORY_TREND), 로그 INSERT 1건 (PR_SCM_SYS_LOG_BATCH). C/U/D 업무 저장 0건 |
+
+## 5. 미확정 사항
+| No | 항목 |
+|---:|---|
+| 1 | SCP0101_GET_INVENTORY_TREND 입력 파라미터와 STRING_SPLIT 대상 |
+| 2 | month1~5, monthFocus 계산 규칙 |
+| 3 | INV_STATUS_HOLD 와 INV_STATUS_HOLDING 대상 컬럼 |
+| 4 | chkDetail 숨김 유지 여부와 초기 Checked 값 |
+| 5 | btnColumn, btnItem_Id 버튼 Text 와 동작 |
+| 6 | Division, Plant 콤보 데이터 출처와 연동 |
+| 7 | ColumnFooter 대상 컬럼과 계산 방식 |
+| 8 | _XLS 컬럼 4개, AMOUNT_KRW 의 엑셀 출력 사용 여부 |
+| 9 | EditButton:227 노출 여부 |
+| 10 | TB_FX_GroupMenuAuth 4행 권한 값 |
+| 11 | 조건 영역 컨트롤 좌우 순서 |
+
+
+# Fact Pack — SCP0101
+# SCP0101 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.csproj | 1023 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.csproj | 622 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:ExcelButton | ExcelButton > ExportExcelData > SCM_SYS_LOG_BATCH | 659 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
+| button:FindButton | FindButton > Find_Data | 301 | SCP.SCP0101_GET_INVENTORY_TREND | MATCH | SP SCP0101_GET_INVENTORY_TREND |
+| event:this.Load | Form_Load > InitControls > GetMonthRange | 634 | SCP.SCP0084_GET_MONTH_RANGE | MATCH | SP SCP0084_GET_MONTH_RANGE |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 1 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0084_GET_MONTH_RANGE | MATCH | 1 | SP SCP0084_GET_MONTH_RANGE | EXEC:SCP0084_GET_MONTH_RANGE, SELECT:SCP_ANL_LONG_TERM_STOCK |  |
+| SCP.SCP0101_GET_INVENTORY_TREND | MATCH | 1 | SP SCP0101_GET_INVENTORY_TREND | EXEC:SCP0101_GET_INVENTORY_TREND, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_FOCUS, SELECT:SCP_ANL_LONG_TERM_STOCK, REF:STRING_SPLIT, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_FOCUS, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOC_MONTH_SUM, INSERT:#W_CELL_CF, SELECT:SCP_MST_ITEM_CELL_CF, INSERT:#W_CELL_CF_BOM, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN, INSERT:#SCP_MST_FINAL_ITEM, SELECT:SCP_MST_FINAL_ITEM, INSERT:#TMP_ITEM_CLASS, SELECT:SCM_MST_ITEM_SN, INSERT:#TMP_LONG_TERM_STOCK_FINISH, SELECT:#TMP_SCP_ANL_LONG_TERM_STOC_MONTH_SUM, SELECT:#SCP_MST_FINAL_ITEM, SELECT:#W_CELL_CF_BOM, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK, SELECT:W_PLANT, SELECT:W_EXTRA_SPEC, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:#W_CELL_CF, SELECT:W_SI, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TMP_ITEM_CLASS, CREATE:#TMP_MONTH_END_STOCK, INSERT:#TMP_MONTH_END_STOCK, SELECT:SCP_ANL_MONTH_END_STOCK_R, INSERT:#TMP_MONTH_END_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_JOIN, SELECT:#TMP_LONG_TERM_STOCK_FINISH, INSERT:#TMP_MONTH_END_STOCK_JOIN, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_JOIN, SELECT:#TMP_MONTH_END_STOCK, INSERT:#TMP_MONTH_END_STOCK_FINISH, SELECT:#TMP_MONTH_END_STOCK_MONTH, SELECT:#TMP_MONTH_END_STOCK_JOIN, SELECT:#TMP_MONTH_END_STOCK_FINISH, INSERT:SCM_SYS_LOG_BATCH |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| SetMonthRange | dtMonthRange.Rows[0] | MAX_YYYYMM, MIN_YYYYMM |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | SetChangedControl:163, Find_Data:287, Find_Data:288 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumn | SetSpreadInit:190 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:125 |
+| cboDivision | SelectedIndexChanged | CboDivision_SelectedIndexChanged | InitEvent:204 |
+| this.btnColumn | Click | BtnColumn_Click | InitEvent:205 |
+| this.btnItem_Id | Click | BtnItem_Id_Click | InitEvent:206 |
+| monthPicker | ValueChanged | MonthPicker_ValueChanged | InitEvent:207 |
+| chkDetail | CheckedChanged | ChkDetail_CheckedChanged | InitEvent:208 |
+
+## 6. 컨트롤 (22개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 7 | layoutDivision1, layoutControlItem1, layoutPlant1, layoutBtnColumn, lblItemId, layoutControlItem4, layoutDetail |
+| EmptySpaceItem | 3 | emptySpaceItem2, emptySpaceItem1, emptySpaceItem6 |
+| UsrCheckedList2 | 2 | cboDivision, clbPlant |
+| UsrButton | 2 | btnColumn, btnItem_Id |
+| UsrConditionPanel | 1 | usrConditionPanel1 |
+| UsrLayoutControl | 1 | usrLayoutControl2 |
+| UsrMonthPicker | 1 | monthPicker |
+| UsrMultiLineEditor | 1 | txtItem_Id |
+| UsrCheckBox | 1 | chkDetail |
+| LayoutControlGroup | 1 | layoutControlGroup2 |
+| FpSpread | 1 | spdMain |
+| SheetView | 1 | spdMain_Sheet |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 107 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 47 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.SCM_MST_TITLESET_USER | 84 | dbmeta_dbo_SCM_MST_TITLESET_USER.csv |
+| dbo.TB_FX_GroupMenuAuth | 4 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0101 | Inventory Trend | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 | 41/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Inventory Trend
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@SetSpreadInit:190
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| SetSpreadHeader |  | 365 | 표시/라벨 변경 | set:Text | Text = {?month1} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH1" |
+| SetSpreadHeader |  | 368 | 표시/라벨 변경 | set:Text | Text = {?month2} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH2" |
+| SetSpreadHeader |  | 371 | 표시/라벨 변경 | set:Text | Text = {?month3} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH3" |
+| SetSpreadHeader |  | 374 | 표시/라벨 변경 | set:Text | Text = {?month4} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH4" |
+| SetSpreadHeader |  | 377 | 표시/라벨 변경 | set:Text | Text = {?month5} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH5" |
+| SetSpreadHeader |  | 380 | 표시/라벨 변경 | set:Text | Text = {?monthFocus} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH_FOCUS" |
+| SetSpreadHeader |  | 381 | 표시/라벨 변경 | set:ForeColor | ForeColor = {?colorFocus} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH_FOCUS" |
+| SetSpreadHeader |  | 382 | 표시/라벨 변경 | set:Font | Font = {?fontFocus} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "QTY_MONTH_FOCUS" |
+| SetSpreadHeader |  | 385 | 표시/라벨 변경 | set:Text | Text = Amount KRW |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "LONG_TERM_STOCK_AMOUNT" |
+| SetSpreadHeader |  | 386 | 표시/라벨 변경 | set:Text | Text = {?monthFocus} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "LONG_TERM_STOCK_AMOUNT" |
+| SetSpreadHeader |  | 394 | 표시/라벨 변경 | set:Text | Text = {?string.Format("{0} {1}", monthFocus, "Inventory Status")} |  | for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case "INV_STATUS_AVAILABLE"/"INV_STATUS_HOLDING"/"INV_STATUS_QT"/"INV_STATUS_BLOCKED" |
+| SetLayout |  | 425 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("ITEM_NAME")} | ITEM_NAME |  |
+| SetLayout |  | 426 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("PROCESS_DETAIL")} | PROCESS_DETAIL |  |
+| SetLayout |  | 427 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("GPLM_CELL_MODEL")} | GPLM_CELL_MODEL |  |
+| SetLayout |  | 428 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("MDM_NICK_NAME")} | MDM_NICK_NAME |  |
+| SetLayout |  | 429 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("SCP_EXTRA_SPEC")} | SCP_EXTRA_SPEC |  |
+| SetLayout |  | 430 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("GPLM_CELL_CONVERSION_FACTOR")} | GPLM_CELL_CONVERSION_FACTOR |  |
+| SetLayout |  | 431 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("LEVEL_1_NAME")} | LEVEL_1_NAME |  |
+| SetLayout |  | 432 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("LEVEL_2_NAME")} | LEVEL_2_NAME |  |
+| SetLayout |  | 433 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("LEVEL_3_NAME")} | LEVEL_3_NAME |  |
+| SetLayout |  | 434 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("LEVEL_4_NAME")} | LEVEL_4_NAME |  |
+| SetLayout |  | 435 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("VALUATION_CLASS")} | VALUATION_CLASS |  |
+| SetLayout |  | 436 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("UNIT_PRICE_KRW")} | UNIT_PRICE_KRW |  |
+| SetLayout |  | 438 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("INV_STATUS_QT")} | INV_STATUS_QT |  |
+| SetLayout |  | 439 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("INV_STATUS_HOLD")} | INV_STATUS_HOLD |  |
+| SetLayout |  | 440 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("INV_STATUS_BLOCKED")} | INV_STATUS_BLOCKED |  |
+| SetLayout |  | 442 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("CURRENCY")} | CURRENCY |  |
+| SetLayout |  | 443 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("AMOUNT")} | AMOUNT |  |
+| SetLayout |  | 444 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("UNIT_PRICE")} | UNIT_PRICE |  |
+| SetLayout |  | 445 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("EX_TO_BAMT")} | EX_TO_BAMT |  |
+| SetLayout |  | 446 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("CELL_TYPE_GR")} | CELL_TYPE_GR |  |
+| SetLayout |  | 447 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("CELL_GROUP")} | CELL_GROUP |  |
+| SetLayout |  | 448 | 표시/라벨 변경 | VisibleColumns | {?siMain.GetColumnIndex("PACK_GROUP")} | PACK_GROUP |  |
+| ExportExcelData |  | 816 | 표시/라벨 변경 | set:Formula | Formula =  |  | for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ else!(newSheet.Columns[i].Visible == false) ⟫ if(newSheet.Columns[i].CellType != null) ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == "FarPoint.Win.Spread.CellType.ComboBoxCellType") ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == "FarPoint.Win.Spread.CellType.MultiColumnComboBoxCellType") ⟫ if(newSheet.Columns[i].Formula != string.Empty) |
+| ExportExcelData |  | 858 | 표시/라벨 변경 | set:DefaultStyle | DefaultStyle = {?siNewColHeader} |  |  |
+| InitializeComponent |  | 525 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 526 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 527 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 528 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Inventory Trend | META+코드연결 | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) | 42 (?22) |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (3 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","Find_Data","301","ctor","fox","SCP.SCP0101_GET_INVENTORY_TREND","SCP.SCP0101_GET_INVENTORY_TREND","MATCH","SP SCP0101_GET_INVENTORY_TREND","EXEC:SCP0101_GET_INVENTORY_TREND, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_FOCUS, SELECT:SCP_ANL_LONG_TERM_STOCK, REF:STRING_SPLIT, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_FOCUS, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOC_MONTH_SUM, INSERT:#W_CELL_CF, SELECT:SCP_MST_ITEM_CELL_CF, INSERT:#W_CELL_CF_BOM, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN, INSERT:#SCP_MST_FINAL_ITEM, SELECT:SCP_MST_FINAL_ITEM, INSERT:#TMP_ITEM_CLASS, SELECT:SCM_MST_ITEM_SN, INSERT:#TMP_LONG_TERM_STOCK_FINISH, SELECT:#TMP_SCP_ANL_LONG_TERM_STOC_MONTH_SUM, SELECT:#SCP_MST_FINAL_ITEM, SELECT:#W_CELL_CF_BOM, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK, SELECT:W_PLANT, SELECT:W_EXTRA_SPEC, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:#W_CELL_CF, SELECT:W_SI, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TMP_ITEM_CLASS, CREATE:#TMP_MONTH_END_STOCK, INSERT:#TMP_MONTH_END_STOCK, SELECT:SCP_ANL_MONTH_END_STOCK_R, INSERT:#TMP_MONTH_END_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_JOIN, SELECT:#TMP_LONG_TERM_STOCK_FINISH, INSERT:#TMP_MONTH_END_STOCK_JOIN, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_JOIN, SELECT:#TMP_MONTH_END_STOCK, INSERT:#TMP_MONTH_END_STOCK_FINISH, SELECT:#TMP_MONTH_END_STOCK_MONTH, SELECT:#TMP_MONTH_END_STOCK_JOIN, SELECT:#TMP_MONTH_END_STOCK_FINISH, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","GetMonthRange","634","ctor","fox","SCP.SCP0084_GET_MONTH_RANGE","SCP.SCP0084_GET_MONTH_RANGE","MATCH","SP SCP0084_GET_MONTH_RANGE","EXEC:SCP0084_GET_MONTH_RANGE, SELECT:SCP_ANL_LONG_TERM_STOCK","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SCM_SYS_LOG_BATCH","659","ctor","fox","SCP.PR_SCM_SYS_LOG_BATCH","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH","",""
+```
+
+### FILE flow.csv (3 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","event","this.Load","Form_Load > InitControls > GetMonthRange","GetMonthRange","634","SCP.SCP0084_GET_MONTH_RANGE","MATCH","SP SCP0084_GET_MONTH_RANGE","EXEC:SCP0084_GET_MONTH_RANGE, SELECT:SCP_ANL_LONG_TERM_STOCK"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","button","FindButton","FindButton > Find_Data","Find_Data","301","SCP.SCP0101_GET_INVENTORY_TREND","MATCH","SP SCP0101_GET_INVENTORY_TREND","EXEC:SCP0101_GET_INVENTORY_TREND, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_FOCUS, SELECT:SCP_ANL_LONG_TERM_STOCK, REF:STRING_SPLIT, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_FOCUS, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOC_MONTH_SUM, INSERT:#W_CELL_CF, SELECT:SCP_MST_ITEM_CELL_CF, INSERT:#W_CELL_CF_BOM, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN, INSERT:#SCP_MST_FINAL_ITEM, SELECT:SCP_MST_FINAL_ITEM, INSERT:#TMP_ITEM_CLASS, SELECT:SCM_MST_ITEM_SN, INSERT:#TMP_LONG_TERM_STOCK_FINISH, SELECT:#TMP_SCP_ANL_LONG_TERM_STOC_MONTH_SUM, SELECT:#SCP_MST_FINAL_ITEM, SELECT:#W_CELL_CF_BOM, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK, SELECT:W_PLANT, SELECT:W_EXTRA_SPEC, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:#W_CELL_CF, SELECT:W_SI, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TMP_ITEM_CLASS, CREATE:#TMP_MONTH_END_STOCK, INSERT:#TMP_MONTH_END_STOCK, SELECT:SCP_ANL_MONTH_END_STOCK_R, INSERT:#TMP_MONTH_END_STOCK_MONTH, INSERT:#TMP_SCP_ANL_LONG_TERM_STOCK_JOIN, SELECT:#TMP_LONG_TERM_STOCK_FINISH, INSERT:#TMP_MONTH_END_STOCK_JOIN, SELECT:#TMP_SCP_ANL_LONG_TERM_STOCK_JOIN, SELECT:#TMP_MONTH_END_STOCK, INSERT:#TMP_MONTH_END_STOCK_FINISH, SELECT:#TMP_MONTH_END_STOCK_MONTH, SELECT:#TMP_MONTH_END_STOCK_JOIN, SELECT:#TMP_MONTH_END_STOCK_FINISH, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","button","ExcelButton","ExcelButton > ExportExcelData > SCM_SYS_LOG_BATCH","SCM_SYS_LOG_BATCH","659","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH"
+```
+
+### FILE events.csv (6 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend",".ctor","125","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitEvent","204","cboDivision","SelectedIndexChanged","CboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitEvent","205","this.btnColumn","Click","BtnColumn_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitEvent","206","this.btnItem_Id","Click","BtnItem_Id_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitEvent","207","monthPicker","ValueChanged","MonthPicker_ValueChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitEvent","208","chkDetail","CheckedChanged","ChkDetail_CheckedChanged","+="
+```
+
+### FILE controls.csv (22 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","monthPicker","GSCM.Windows.Forms.Controls.UsrMonthPicker","usrLayoutControl2","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","cboDivision","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","btnColumn","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","txtItem_Id","GSCM.Windows.Forms.Controls.UsrMultiLineEditor","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","btnItem_Id","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","chkDetail","GSCM.Windows.Forms.Controls.UsrCheckBox","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutDivision1","DevExpress.XtraLayout.LayoutControlItem","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutPlant1","DevExpress.XtraLayout.LayoutControlItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutBtnColumn","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","lblItemId","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","layoutDetail","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","spdMain","FarPoint.Win.Spread.FpSpread","this","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","spdMain_Sheet","FarPoint.Win.Spread.SheetView","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","54"
+```
+
+### FILE props.csv (53 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","365","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","month1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","368","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","month2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","371","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","month3"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","374","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","month4"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","377","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","month5"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","380","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","monthFocus"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","385","siMain.ActiveSheet.ColumnHeader.Cells[0, iCol]","Text","""Amount KRW"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","386","siMain.ActiveSheet.ColumnHeader.Cells[1, iCol]","Text","monthFocus"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","394","siMain.ActiveSheet.ColumnHeader.Cells[0, iCol]","Text","string.Format(""{0} {1}"", monthFocus, ""Inventory Status"")"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","ExportExcelData","800","newSheet.Cells[idx.Index, i]","Text","sText"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","ExportExcelData","810","newSheet.Cells[idx.Index, i]","Text","sText"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetColumnFooterData","946","sv.Cells[newIdx, col]","Text","sv.ColumnFooter.Cells[0, col].Text"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","BtnItem_Id_Click","987","txtItem_Id","Text","sItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","78","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","81","usrConditionPanel1","Size","new System.Drawing.Size(1525, 64)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","83","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","95","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","100","usrLayoutControl2","Size","new System.Drawing.Size(1525, 64)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","102","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","135","monthPicker","Size","new System.Drawing.Size(111, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","175","cboDivision","Size","new System.Drawing.Size(165, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","217","clbPlant","Size","new System.Drawing.Size(167, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","256","btnColumn","Size","new System.Drawing.Size(30, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","293","txtItem_Id","Size","new System.Drawing.Size(166, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","326","btnItem_Id","Size","new System.Drawing.Size(39, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","361","chkDetail","Size","new System.Drawing.Size(85, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","364","chkDetail","Text","""Detail"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","366","chkDetail","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","384","layoutControlGroup2","Size","new System.Drawing.Size(1525, 64)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","389","layoutDivision1","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","395","layoutDivision1","Size","new System.Drawing.Size(213, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","397","layoutDivision1","Text","""Division"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","404","layoutControlItem1","Control","this.monthPicker"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","410","layoutControlItem1","Size","new System.Drawing.Size(153, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","412","layoutControlItem1","Text","""Month"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","417","layoutPlant1","Control","this.clbPlant"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","423","layoutPlant1","Size","new System.Drawing.Size(203, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","425","layoutPlant1","Text","""Plant"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","432","layoutBtnColumn","Control","this.btnColumn"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","438","layoutBtnColumn","Size","new System.Drawing.Size(34, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","448","emptySpaceItem2","Size","new System.Drawing.Size(554, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","453","lblItemId","Control","this.txtItem_Id"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","459","lblItemId","Size","new System.Drawing.Size(216, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","461","lblItemId","Text","""Material"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","468","layoutControlItem4","Control","this.btnItem_Id"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","474","layoutControlItem4","Size","new System.Drawing.Size(43, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","484","emptySpaceItem1","Size","new System.Drawing.Size(1505, 15)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","489","layoutDetail","Control","this.chkDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","495","layoutDetail","Size","new System.Drawing.Size(89, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","503","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","508","spdMain","Size","new System.Drawing.Size(1525, 527)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","556","emptySpaceItem6","Size","new System.Drawing.Size(90, 10)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","568","this","Text","""SCP0101_InventoryTrend"""
+```
+
+### FILE grid_effective.csv (48 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Inventory Trend","META+코드연결","INV_STATUS_HOLD","","CODE_ONLY_CHANGE","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김","→표시?숨김"
+"Inventory Trend","META+코드연결","AMOUNT","Amount","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","AMOUNT_KRW","AMOUNT KRW","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Inventory Trend","META+코드연결","AMOUNT_XLS","Amount","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Inventory Trend","META+코드연결","CELL_GROUP","CELL GROUP","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","CELL_TYPE_GR","Cell Type Gr","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","CHK_QTY","CHK_QTY","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Inventory Trend","META+코드연결","CURRENCY","Currency","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","DIVISION_ID","DIV","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","EX_TO_BAMT","Exchange Rate","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","GPLM_CELL_CONVERSION_FACTOR","GPLM Cell Conversion factor","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","GPLM_CELL_MODEL","GPLM Cell Model","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","INV_STATUS_AVAILABLE","Available","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","INV_STATUS_BLOCKED","Blocked","META","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김"
+"Inventory Trend","META+코드연결","INV_STATUS_HOLDING","Holding","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","INV_STATUS_QT","QT","META","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김","필수 →표시?숨김"
+"Inventory Trend","META+코드연결","INVENTORY_TYPE","Inventory Type","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","INVENTORY_TYPE_DESC","Inv.Type Description","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","ITEM_ID","Material","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","ITEM_NAME","Description","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","ITEM_TYPE","Item Type","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","ITEM_UOM","Unit","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","LEVEL_1_NAME","MDM class_Lv1","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","LEVEL_2_NAME","MDM class_Lv2","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","LEVEL_3_NAME","MDM class_Lv3","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","LEVEL_4_NAME","MDM class_Lv4","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","LONG_TERM_STOCK_AMOUNT","Month Amount","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","LONG_TERM_STOCK_AMOUNT_XLS","Amount(KRW)","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Inventory Trend","META+코드연결","MDM_NICK_NAME","MDM Project Nick name","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","PACK_GROUP","PACK GROUP","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","PLANT_DESCRIPTION","Plant Site","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","PLANT_ID","Plant","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","PROCESS_DETAIL","Material Group","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","PROCESS_GROUP","Process Group","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","QTY_MONTH_FOCUS","MONTH FOCUS","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","QTY_MONTH1","MONTH1","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","QTY_MONTH2","MONTH2","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","QTY_MONTH3","MONTH3","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","QTY_MONTH4","MONTH4","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","QTY_MONTH5","MONTH5","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","REPORT_TYPE","Report Type","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"Inventory Trend","META+코드연결","SCP_EXTRA_SPEC","Extra Spec","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","UNIT_PRICE","Unit Price","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","UNIT_PRICE_KRW","Unit Price(KRW)","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","UNIT_PRICE_KRW_XLS","Unit Price(KRW)","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Inventory Trend","META+코드연결","UNIT_PRICE_XLS","Unit Price","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Inventory Trend","META+코드연결","VALUATION_CLASS","Valuation class","META","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김","기본 →표시?숨김"
+"Inventory Trend","META+코드연결","YYYYMM","CutOff YY.MM","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+```
+
+### FILE grid_code.csv (46 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","CreateSpread","170","Inventory Trend","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Inventory Trend ¦ Inventory Trend ¦ 2 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 2 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","CreateSpread","171","Inventory Trend","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","CreateSpread","173","Inventory Trend","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitSpread","182","0","SHEET","ChangeSheet","EXPR","","","","0","","","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","InitSpread","183","Inventory Trend","SHEET","ChangeActiveSheet","HARDCODED","","","","Inventory Trend","sSheetName","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadInit","190","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spdInfo} ¦ 2","siObj,iColumnHeaderRowCount","","spdInfo ¦ 2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","EditButton","227","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?fps.ActiveSheetIndex}","","","spdMain.Name ¦ fps.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","365","","OVERRIDE","set:Text","EXPR","","","","{?month1}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH1""","month1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","368","","OVERRIDE","set:Text","EXPR","","","","{?month2}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH2""","month2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","371","","OVERRIDE","set:Text","EXPR","","","","{?month3}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH3""","month3"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","374","","OVERRIDE","set:Text","EXPR","","","","{?month4}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH4""","month4"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","377","","OVERRIDE","set:Text","EXPR","","","","{?month5}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH5""","month5"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","380","","OVERRIDE","set:Text","EXPR","","","","{?monthFocus}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH_FOCUS""","monthFocus"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","381","","OVERRIDE","set:ForeColor","EXPR","","","","{?colorFocus}","ForeColor","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH_FOCUS""","colorFocus"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","382","","OVERRIDE","set:Font","EXPR","","","","{?fontFocus}","Font","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""QTY_MONTH_FOCUS""","fontFocus"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","385","","OVERRIDE","set:Text","HARDCODED","","","","Amount KRW","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""LONG_TERM_STOCK_AMOUNT""","""Amount KRW"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","386","","OVERRIDE","set:Text","EXPR","","","","{?monthFocus}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""LONG_TERM_STOCK_AMOUNT""","monthFocus"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetSpreadHeader","394","","OVERRIDE","set:Text","EXPR","","","","{?string.Format(""{0} {1}"", monthFocus, ""Inventory Status"")}","Text","for(iCol <= siMain.GetMaxColumnIndex()) ⟫ switch(colName)case ""INV_STATUS_AVAILABLE""/""INV_STATUS_HOLDING""/""INV_STATUS_QT""/""INV_STATUS_BLOCKED""","string.Format(""{0} {1}"", monthFocus, ""Inventory Status"")"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","425","","OVERRIDE","VisibleColumns","EXPR","","","ITEM_NAME","{?siMain.GetColumnIndex(""ITEM_NAME"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""ITEM_NAME"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","426","","OVERRIDE","VisibleColumns","EXPR","","","PROCESS_DETAIL","{?siMain.GetColumnIndex(""PROCESS_DETAIL"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""PROCESS_DETAIL"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","427","","OVERRIDE","VisibleColumns","EXPR","","","GPLM_CELL_MODEL","{?siMain.GetColumnIndex(""GPLM_CELL_MODEL"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""GPLM_CELL_MODEL"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","428","","OVERRIDE","VisibleColumns","EXPR","","","MDM_NICK_NAME","{?siMain.GetColumnIndex(""MDM_NICK_NAME"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""MDM_NICK_NAME"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","429","","OVERRIDE","VisibleColumns","EXPR","","","SCP_EXTRA_SPEC","{?siMain.GetColumnIndex(""SCP_EXTRA_SPEC"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""SCP_EXTRA_SPEC"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","430","","OVERRIDE","VisibleColumns","EXPR","","","GPLM_CELL_CONVERSION_FACTOR","{?siMain.GetColumnIndex(""GPLM_CELL_CONVERSION_FACTOR"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""GPLM_CELL_CONVERSION_FACTOR"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","431","","OVERRIDE","VisibleColumns","EXPR","","","LEVEL_1_NAME","{?siMain.GetColumnIndex(""LEVEL_1_NAME"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""LEVEL_1_NAME"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","432","","OVERRIDE","VisibleColumns","EXPR","","","LEVEL_2_NAME","{?siMain.GetColumnIndex(""LEVEL_2_NAME"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""LEVEL_2_NAME"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","433","","OVERRIDE","VisibleColumns","EXPR","","","LEVEL_3_NAME","{?siMain.GetColumnIndex(""LEVEL_3_NAME"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""LEVEL_3_NAME"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","434","","OVERRIDE","VisibleColumns","EXPR","","","LEVEL_4_NAME","{?siMain.GetColumnIndex(""LEVEL_4_NAME"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""LEVEL_4_NAME"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","435","","OVERRIDE","VisibleColumns","EXPR","","","VALUATION_CLASS","{?siMain.GetColumnIndex(""VALUATION_CLASS"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""VALUATION_CLASS"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","436","","OVERRIDE","VisibleColumns","EXPR","","","UNIT_PRICE_KRW","{?siMain.GetColumnIndex(""UNIT_PRICE_KRW"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""UNIT_PRICE_KRW"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","438","","OVERRIDE","VisibleColumns","EXPR","","","INV_STATUS_QT","{?siMain.GetColumnIndex(""INV_STATUS_QT"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""INV_STATUS_QT"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","439","","OVERRIDE","VisibleColumns","EXPR","","","INV_STATUS_HOLD","{?siMain.GetColumnIndex(""INV_STATUS_HOLD"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""INV_STATUS_HOLD"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","440","","OVERRIDE","VisibleColumns","EXPR","","","INV_STATUS_BLOCKED","{?siMain.GetColumnIndex(""INV_STATUS_BLOCKED"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""INV_STATUS_BLOCKED"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","442","","OVERRIDE","VisibleColumns","EXPR","","","CURRENCY","{?siMain.GetColumnIndex(""CURRENCY"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""CURRENCY"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","443","","OVERRIDE","VisibleColumns","EXPR","","","AMOUNT","{?siMain.GetColumnIndex(""AMOUNT"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""AMOUNT"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","444","","OVERRIDE","VisibleColumns","EXPR","","","UNIT_PRICE","{?siMain.GetColumnIndex(""UNIT_PRICE"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""UNIT_PRICE"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","445","","OVERRIDE","VisibleColumns","EXPR","","","EX_TO_BAMT","{?siMain.GetColumnIndex(""EX_TO_BAMT"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""EX_TO_BAMT"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","446","","OVERRIDE","VisibleColumns","EXPR","","","CELL_TYPE_GR","{?siMain.GetColumnIndex(""CELL_TYPE_GR"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""CELL_TYPE_GR"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","447","","OVERRIDE","VisibleColumns","EXPR","","","CELL_GROUP","{?siMain.GetColumnIndex(""CELL_GROUP"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""CELL_GROUP"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetLayout","448","","OVERRIDE","VisibleColumns","EXPR","","","PACK_GROUP","{?siMain.GetColumnIndex(""PACK_GROUP"")} ¦ {?chkDetail.Checked}","iIndex,bVisible","","siMain.GetColumnIndex(""PACK_GROUP"") ¦ isDetail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","ExportExcelData","816","","OVERRIDE","set:Formula","EXPR","","","","","Formula","for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ else!(newSheet.Columns[i].Visible == false) ⟫ if(newSheet.Columns[i].CellType != null) ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == ""FarPoint.Win.Spread.CellType.ComboBoxCellType"") ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == ""FarPoint.Win.Spread.CellType.MultiColumnComboBoxCellType"") ⟫ if(newSheet.Columns[i].Formula != string.Empty)",""""""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","ExportExcelData","858","","OVERRIDE","set:DefaultStyle","EXPR","","","","{?siNewColHeader}","DefaultStyle","","siNewColHeader"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","525","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","526","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","527","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.designer.cs","SCP0101_InventoryTrend","InitializeComponent","528","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (3 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetMonthRange","645","dtMonthRange.Rows[0]","MAX_YYYYMM","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetMonthRange","646","dtMonthRange.Rows[0]","MIN_YYYYMM","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0101_InventoryTrend\SCP0101_InventoryTrend.cs","SCP0101_InventoryTrend","SetMonthRange","647","dtMonthRange.Rows[0]","MAX_YYYYMM","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

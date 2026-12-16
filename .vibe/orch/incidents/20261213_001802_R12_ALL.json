@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -66,6 +66,18 @@
       "by": "VMO",
       "grade": "A",
       "what": "열린 일 장부: 마지막 기록 뒤 0분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 1건 등록"
+    },
+    {
+      "at": "2026-12-15T23:50:30+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1215분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(3번째). need-user 계약(개선안 20261213024703_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-16T03:12:43+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "waitWhy": "",

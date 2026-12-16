@@ -1,0 +1,149 @@
+{
+  "id": "20261216100830_SELF",
+  "at": "2026-12-16T10:08:30+09:00",
+  "ms": 1797383310519,
+  "source": "self",
+  "status": "applied",
+  "sig": "package.json vibemanager.agentmodel 기본값 claude opus n n 를 빈 값으로 바꿔 목록의 최상위 opus 가 쓰이게 함 rn",
+  "title": "package.json vibeManager.agentModel 기본값 claude-opus-5-5 를 빈 값으로 바꿔 목록의 최상위 Opus 가 쓰이게 함",
+  "evidence": "tools/VibeManager/package.json:539 \"default\": \"claude-opus-5-5\"(2026-12-16 Grep). ~/.vibe-manager/user-settings.json 에 agentModel 없음인데 vm-settings.get('agentModel') = claude-opus-5-5(2026-12-12 17:42). 이전 반영(2026-12-16 09:52~09:54)에서 편집 뒤 get('agentModel') = \"\", t_vibe_ctx.js C9 'C9 설정 비움 = 목록 최상위 Opus claude-opus-9-1' PASS. 실패 원인은 기대값 58 이 낡은 것뿐임(실측 71, %TEMP%/vctx_pre.txt:73) (반영 실패한 20261212174359_SELF 를 고친 안 · 원인 검증 기대값이 낡음. 개선안 verify 2번 기대 'ALL PASS 58' 인데 2026-12-16 09:52 반영 전 실측 'ALL PASS  71'(%TEMP%/vctx_pre.txt:73), 반영 뒤 'ALL PASS  71'(vctx_post.txt:73). 개선안 작성(2026-12-12 17:43) 뒤 tools/VibeManager/test/t_vibe_ctx.js 시험이 13건 늘었고 지금 71건임. 반영 세션이 기대값을 71 로 바로잡았으나 VMO 가 인정하지 않아 09:54:40 v2 실패로 판정하고 편집을 되돌림. 편집 자체는 맞음: v1 '\"claude-opus-5-5\" → \"\"' 통과, C9 4줄(vctx_pre/post.txt:33~36) PASS. 지금 package.json:539 는 \"claude-opus-5-5\" 로 되돌아가 있음)",
+  "targets": [
+    "tools/VibeManager/package.json"
+  ],
+  "before_after": "package.json:539 default \"claude-opus-5-5\" → \"\". 540 description 에 '비우면 모델 목록의 최상위 Opus 를 씀' 추가. 496 모델 목록 항목 id 는 그대로 둠. extension.js:110 고정값은 20261212020226_SELF 담당이라 손대지 않음",
+  "verify": "1) node -e \"console.log(JSON.stringify(require('./tools/VibeManager/vm-settings').get('agentModel')))\" 반영 전 \"claude-opus-5-5\"(2026-12-16 09:52 실측) → 반영 뒤 기대 \"\". 2) node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 반영 전 'ALL PASS  71'(2026-12-16 09:52 %TEMP%/vctx_pre.txt:73) → 반영 뒤 기대 'ALL PASS  71', C9 4줄 PASS 유지. 이 편집은 시험 수를 바꾸지 않음. 반영 직전에 다시 재서 그 값을 기준으로 함",
+  "rollback": "package.json:539 default 를 \"claude-opus-5-5\" 로, 540 description 을 종전 문구로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 10:08:30",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261212174359_SELF 에서): 개선안 20261212174359_SELF 의 t_vibe_ctx.js 기대 건수 58 이 현재 시험 수 71 과 다름"
+    },
+    {
+      "at": "2026-12-16T13:37:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T13:40:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9974, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/make_docs.py, tools/Docs/manual_capture.js), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1337"
+    },
+    {
+      "at": "2026-12-16T13:41:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T13:42:37+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T13:47:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9975, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T13:47:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 13:42:00 반영 전 agentModel \"claude-opus-5-5\", t_vibe_ctx ALL PASS 71 → 13:42:10 반영 뒤 package.json JSON.parse ok, agentModel \"\", t_vibe_ctx ALL PASS 71, C9 4줄 PASS. run_all.js 와 S4 는 VMO 게이트 몫이라 미실행 · 변경 27개 파일 · 대상 목록 밖 변경 17개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/Docs/make_docs.py, tools/VibeManager/CHANGELOG.md, Doc/_doc_inputs_logs/recap_20261216/SCM0014.png, Doc/_doc_inputs_logs/recap_20261216/SCM0014.ui.json",
+      "log": ".vibe\\logs\\2026-12-16T13-41-19_20261216100830SELF_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.5614159999999999,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "Doc/_doc_inputs_logs/recap_20261216/SCM0014.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCM0014.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0001.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0001.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0002.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0002.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0006.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0006.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0007.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0007.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0009.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0009.ui.json",
+        "Doc/_doc_style/_cmp_now.bak.style.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261212020224_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261212174359_SELF",
+  "repairRoot": "20261212174359_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797395842417,
+  "autoFp": "3126c9e8a5",
+  "applyStartMs": 1797396079855,
+  "aiEndMs": 1797396146132,
+  "verifyJudge": {
+    "at": "2026-12-16T13:42:37+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9975, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self1337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797396478037,
+  "synced": [
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e get('agentModel'): 반영 전 \"claude-opus-5-5\"(13:42:00) → 반영 뒤 \"\"(13:42:10)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager: 반영 전 73:'ALL PASS  71', C9 33~36줄 PASS → 반영 뒤 73:'ALL PASS  71', C9 33~36줄 PASS(33: 설정 비움 = 목록 최상위 Opus claude-opus-9-1)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/package.json"
+    ],
+    "verify_result": "2026-12-16 13:42:00 반영 전 agentModel \"claude-opus-5-5\", t_vibe_ctx ALL PASS 71 → 13:42:10 반영 뒤 package.json JSON.parse ok, agentModel \"\", t_vibe_ctx ALL PASS 71, C9 4줄 PASS. run_all.js 와 S4 는 VMO 게이트 몫이라 미실행",
+    "obsolete": null,
+    "note": "package.json:539 default \"claude-opus-5-5\" → \"\", 540 description 에 '비우면 모델 목록의 최상위 Opus 를 씀' 추가. 496 모델 목록과 extension.js:110 은 손대지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261216100830_SELF"
+}

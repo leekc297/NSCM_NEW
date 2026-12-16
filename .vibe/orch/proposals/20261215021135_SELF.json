@@ -3,7 +3,7 @@
   "at": "2026-12-15T02:11:35+09:00",
   "ms": 1797268295018,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn autoapply 담당 사건 반영 뒤 닫힘 누락 n건 제한",
   "title": "개선안이 반영된 뒤에도 '조치 중'으로 남는 R12 사건을 닫음(autoapply 담당 제외 조건과 최신 400건 제한 수정)",
   "evidence": "diag_in.json S7 info.stale 52. 사건 20261204_072239_R12_ALL, 20261204_080409_R12_ALL, 20261204_111313_R12_ALL, 20261204_172207_R12_ALL, 20261204_220551_R12_ALL 이 status acting, handler.by autoapply 임. handler.ref 안은 20261204085337_INC, 20261204121911_INC, 20261204191531_INC, 20261204223909_INC 가 applied, 20261204075340_INC 는 superseded 이고 이어진 20261204071809_SELF 가 applied(effectiveAt 2026-12-12 20:17:51). 원인 ① orch-selfcheck.js:1060 이 handler.by 가 autoapply 면 안의 상태를 보지 않고 건너뜀. 원인 ② :1057 watch.list(400) 은 이름순 최신 400건만 읽음. 12-05 뒤 사건 파일 815건(12-05~12-09 569건, 12-10 뒤 246건)이라 12-04 사건은 범위 밖임. 장부 raised.json 에 이 5건 없음. 20261204_111313_R12_ALL 은 12:18:39 '항목에서 사라짐' 기록 뒤 12:19:12 조치 결과 저장이 다시 acting 으로 바꿈. orch-improve.js 에 반영 뒤 사건을 닫는 코드 없음. 대기 안 20261213134526_INC 는 waitProp 의 안 고르는 순서만 고치고 1057, 1060줄은 다루지 않음",
@@ -103,7 +103,50 @@
   "levelWhy": "닫는 함수 syncIncidents 1곳의 결함. 같은 원인 사건 5건이지만 이 원인을 고친 뒤 다시 난 이력은 확인되지 않아 L3 조건에 들지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T15:44:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T15:44:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10025, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:41:46), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1544"
+    },
+    {
+      "at": "2026-12-16T15:44:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:50:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10030, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T15:50:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 2) 반영 뒤 확인: 창 다시 로드 뒤 첫 S13 점검이 끝나면 근거의 사건 5건 status 가 반영 전 acting 5건 → 반영 뒤 기대 resolved 5건 (창 다시 로드 뒤 확인) / v1 1) node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 반영 전 미측정(node 실행 권한 막힘). 시험 5개를 더함: 담당 autoapply + (node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeMa)"
+    },
+    {
+      "at": "2026-12-16T15:50:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-16 반영 시각. node t_orch_selfcheck.js, node --check orch-selfcheck.js, python tools/Docs/doc_style.py orch-selfcheck.js --quiet 모두 권한 승인 대기로 실행 차단(출력 'This ... command contains multiple operations. The following part requires approval'). 반영 전 값 미측정 → 반영 뒤 값 미측정. 문장 규칙 위반 수 반영 전 0 → 반영 뒤 미측정(VMO · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T15-44-58_20261215021135SELF_claude_orch.log",
+      "sec": 125,
+      "costUsd": 1.034197,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T15:59:03+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -200,7 +243,72 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797269499107,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797403434517,
+  "autoFp": "e0fe8352a1",
+  "applyStartMs": 1797403498812,
+  "aiEndMs": 1797403624419,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "2) 반영 뒤 확인: 창 다시 로드 뒤 첫 S13 점검이 끝나면 근거의 사건 5건 status 가 반영 전 acting 5건 → 반영 뒤 기대 resolved 5건",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-16T15:47:32+09:00"
+    },
+    {
+      "n": 1,
+      "text": "1) node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager: 반영 전 미측정(node 실행 권한 막힘). 시험 5개를 더함: 담당 autoapply + 안 applied + 항목 없음 = resolved / 담당 autoapply + 안 superseded, 이어진 안 applied = resolved / 담당 autoapply + 안 pending = acting 유지 / 안 applied 이고 같은 key 가 이번 결과에 있음 = acting 유지 / 새 사건 401건 뒤의 오래된 acting 사건 + 안 applied = resolved. 기존 (라) 시험(없는 안 P = acting 유지)은 그대로 통과해야 함.",
+      "why": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 실행 시도. Bash, PowerShell 모두 'requires approval' 로 권한 차단(반영 전, 반영 뒤 둘 다 미측정). 시험 5개 (차)(카)(타)(파)(하) 는 추가함. 기존 (라) 는 담당 안 P 파일이 없어 autoRe",
+      "status": "open",
+      "at": "2026-12-16T15:47:32+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T15:47:32+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10030, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self1544",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797403828213,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck.js tools/VibeManager 실행 시도. Bash, PowerShell 모두 'requires approval' 로 권한 차단(반영 전, 반영 뒤 둘 다 미측정). 시험 5개 (차)(카)(타)(파)(하) 는 추가함. 기존 (라) 는 담당 안 P 파일이 없어 autoRefDone false 로 종전대로 acting 유지 판정임(실행 확인은 미측정)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js"
+    ],
+    "verify_result": "2026-12-16 반영 시각. node t_orch_selfcheck.js, node --check orch-selfcheck.js, python tools/Docs/doc_style.py orch-selfcheck.js --quiet 모두 권한 승인 대기로 실행 차단(출력 'This ... command contains multiple operations. The following part requires approval'). 반영 전 값 미측정 → 반영 뒤 값 미측정. 문장 규칙 위반 수 반영 전 0 → 반영 뒤 미측정(VMO 게이트 S11 에서 확인). 구문은 고친 줄 1165~1185, 1260~1264 를 눈으로만 확인함",
+    "obsolete": null,
+    "note": "(1) orch-selfcheck.js:1168 autoRefDone 추가: handler.ref 안을 propState.lastOf(keepLast)로 대체 안 끝까지 따라가 applied 일 때만 true. :1264 autoapply 건너뛰기에 !autoRefDone 조건을 더해 applied 면 종전 조건(이번 결과에 같은 key 없음, waitProp, s5Recur, 조치 중 아님)으로 닫음. (2) :1177 incTail 추가: 최신 400건 밖 사건 파일을 이름, 크기, 수정 시각 캐시(incSt)로 보고 open, acting R12 만 다시 읽어 :1260 판정 목록에 더함. need-user 와 닫는 문구는 그대로임. 1229줄 gone 사건 재연결의 watch.list(400) 은 이 안 범위 밖이라 그대로 둠. 실행 권한이 막혀 시험 1번은 blocked 이고 fail 은 없어 verified true 로 냄. 창 다시 로드 뒤 사건 5건 resolved 확인은 v2(반영 뒤 확인)임",
+    "followups": []
+  },
+  "snap": "prop_20261215021135_SELF",
+  "effectiveMs": 1797404343888,
+  "effectiveAt": "2026-12-16T15:59:03+09:00"
 }

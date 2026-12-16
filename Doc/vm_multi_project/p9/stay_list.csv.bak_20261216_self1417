@@ -1,0 +1,315 @@
+﻿순번,경로,남는 사유 종류,사유,분류,근거 원장(원장:줄),크기(byte)
+1,tools/Harness/rules/tobe_rule_registry.csv,섞인 파일 원문,"P0 분류표 BASE/BASE-TPL/PACK/PROJECT 섞임. 원문은 NSCM 에 두고 PROJECT 행은 PROJECT 계층(p3/layers), CORE 쪽 행은 split_list",BASE|BASE-TPL|PACK|PROJECT,"asset_class:160,177,200,226,227 외 235줄;pack_members:989,990,991,992,993 외 37줄",193080
+2,tools/Harness/rules/_candidates.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:516,10099
+3,tools/Harness/rules/_candidates.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:517,5887
+4,tools/Harness/rules/_snapshot.json,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:518,352377
+5,tools/Harness/rules/allowed_gaps.mined.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:521,20955
+6,tools/Harness/rules/check_maturity.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:523,3387
+7,tools/Harness/rules/checker_scan_fixed.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:524,4611
+8,tools/Harness/rules/common_contract.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:527,3404
+9,tools/Harness/rules/confirmed_requirements.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:528,50349
+10,tools/Harness/rules/design_decisions.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:529,190197
+11,tools/Harness/rules/edit_meta_rule.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:531,426
+12,tools/Harness/rules/facts_scan_ignore.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:533,4355
+13,tools/Harness/rules/fix_recipes.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:534,7949
+14,tools/Harness/rules/form_scen_scope.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:536,5959
+15,tools/Harness/rules/key_map.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:539,283
+16,tools/Harness/rules/label_alias.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:540,666
+17,tools/Harness/rules/lbl_codes.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:541,17025
+18,tools/Harness/rules/lockfacts_scan_ignore.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:542,14487
+19,tools/Harness/rules/map_control.mined.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:545,8539
+20,tools/Harness/rules/map_domain.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:546,283
+21,tools/Harness/rules/map_event.mined.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:548,4772
+22,tools/Harness/rules/map_field.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:549,2909
+23,tools/Harness/rules/map_screen.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:550,2258
+24,tools/Harness/rules/pairs.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:552,6351
+25,tools/Harness/rules/param_map.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:553,359800
+26,tools/Harness/rules/search_cond.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:555,311532
+27,tools/Harness/rules/sp_pair.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:556,50833
+28,tools/Harness/rules/sp_replaced.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:557,409
+29,tools/Harness/rules/tobe_rule_kind.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:559,13194
+30,tools/Harness/rules/tobe_rules.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:561,4642
+31,tools/Harness/rules/ui_design_split.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:563,714
+32,tools/Harness/rules/vmw_screen_rules.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:566,1074
+33,tools/Harness/prompts/new_screen.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:567,13566
+34,tools/Harness/prompts/examples/INDEX.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:577,2523
+35,tools/Harness/prompts/examples/control-FpSpread.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:578,3691
+36,tools/Harness/prompts/examples/control-LayoutControlGroup.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:579,4324
+37,tools/Harness/prompts/examples/control-LayoutControlItem.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:580,3921
+38,tools/Harness/prompts/examples/control-RadioGroup.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:581,3695
+39,tools/Harness/prompts/examples/control-SheetView.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:582,5502
+40,tools/Harness/prompts/examples/control-SimpleButton.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:583,1704
+41,tools/Harness/prompts/examples/control-SplitContainer.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:584,2151
+42,tools/Harness/prompts/examples/control-TextBox.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:585,4203
+43,tools/Harness/prompts/examples/control-TextEdit.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:586,1329
+44,tools/Harness/prompts/examples/control-UsrButton.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:587,3867
+45,tools/Harness/prompts/examples/control-UsrCheckBox.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:588,4348
+46,tools/Harness/prompts/examples/control-UsrCheckedList.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:589,4131
+47,tools/Harness/prompts/examples/control-UsrCheckedList2.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:590,2924
+48,tools/Harness/prompts/examples/control-UsrCombo.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:591,4158
+49,tools/Harness/prompts/examples/control-UsrConditionPanel.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:592,5086
+50,tools/Harness/prompts/examples/control-UsrDateRangePicker.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:593,4272
+51,tools/Harness/prompts/examples/control-UsrDateRangePicker3.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:594,3901
+52,tools/Harness/prompts/examples/control-UsrLayoutControl.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:595,5970
+53,tools/Harness/prompts/examples/control-UsrMultiLineEditor.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:596,3733
+54,tools/Harness/prompts/examples/control-UsrRadio.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:597,1332
+55,tools/Harness/prompts/examples/event-ActiveSheetChanged.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:598,1856
+56,tools/Harness/prompts/examples/event-CellChanged.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:599,2497
+57,tools/Harness/prompts/examples/event-CellClick.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:600,4249
+58,tools/Harness/prompts/examples/event-CellDoubleClick.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:601,4638
+59,tools/Harness/prompts/examples/event-Change.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:602,1277
+60,tools/Harness/prompts/examples/event-Changed.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:603,4869
+61,tools/Harness/prompts/examples/event-CheckedChanged.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:604,4557
+62,tools/Harness/prompts/examples/event-Click.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:605,3867
+63,tools/Harness/prompts/examples/event-ClipboardPasted.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:606,5213
+64,tools/Harness/prompts/examples/event-ComboSelChange.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:607,5208
+65,tools/Harness/prompts/examples/event-EditChange.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:608,3928
+66,tools/Harness/prompts/examples/event-KeyDown.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:609,1844
+67,tools/Harness/prompts/examples/event-KeyPress.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:610,3373
+68,tools/Harness/prompts/examples/event-KeyUp.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:611,1500
+69,tools/Harness/prompts/examples/event-SelectedIndexChanged.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:612,4002
+70,tools/Harness/prompts/examples/event-SheetTabClick.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:613,3125
+71,tools/Harness/prompts/examples/event-TopChange.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:614,3093
+72,tools/Harness/prompts/examples/event-ValueChanged.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:615,1795
+73,.claude/hooks/README.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:616,7672
+74,.claude/hooks/attach-context.ps1,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:617;pack_members:2,3",12229
+75,.claude/hooks/attach-context.sh,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:618;pack_members:4,5",3318
+76,.claude/hooks/block-dev-commands.ps1,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:620,3408
+77,.claude/hooks/block-dev-commands.sh,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:621,2599
+78,.claude/hooks/check-db-fresh-source.ps1,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:622,3517
+79,.claude/hooks/check-meta-sql.ps1,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:627,8458
+80,.claude/hooks/check-notnull-insert.ps1,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:628,2854
+81,.claude/hooks/check-notnull-insert.sh,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:629,2517
+82,.claude/hooks/check-rules-read.ps1,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:631,3846
+83,.claude/hooks/check-ui-gates.ps1,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:632,11829
+84,.claude/rules/00-fe-screen.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:635,4844
+85,.claude/rules/01-be.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:636,1786
+86,.claude/rules/03-analysis-docs.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:638,6406
+87,tools/VibeManager/rules/00_ENV.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:639,4554
+88,tools/VibeManager/rules/20_RULES_SKIP.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:641,9080
+89,tools/VibeManager/rules/30_HOOK_DISPOSITION.csv,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:642,59527
+90,tools/VibeManager/rules/40_SEARCH_COND.md,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:643,228279
+91,tools/VibeManager/rules/env.json,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:645,1880
+92,tools/VibeManager/user_rules.json,섞인 파일 원문,"P0 분류표 BASE/BASE-TPL/PACK/PROJECT 섞임. 원문은 NSCM 에 두고 PROJECT 행은 PROJECT 계층(p3/layers), CORE 쪽 행은 split_list",BASE|BASE-TPL|PACK|PROJECT,"asset_class:702,727,728,979;pack_members:1062,1063,1064,1065,1066 외 21줄;inherit_format.md:98",485037
+93,tools/Harness/verify/align_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1030;pack_members:459,460",10290
+94,tools/Harness/verify/all_cols_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1031;pack_members:461,462",16548
+95,tools/Harness/verify/applicability.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1032,10727
+96,tools/Harness/verify/checker_defect_scan.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1048,66539
+97,tools/Harness/verify/combo_live_check.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1055,11797
+98,tools/Harness/verify/combo_oracle.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1056;pack_members:470,471,472",89074
+99,tools/Harness/verify/criteria_build.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1059;pack_members:475,476",44477
+100,tools/Harness/verify/db_orphan_sessions.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1060;pack_members:477,478",30151
+101,tools/Harness/verify/db_ref_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1061;pack_members:479,480",32542
+102,tools/Harness/verify/decisions.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1065,14905
+103,tools/Harness/verify/diagnose_layer.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1073,13645
+104,tools/Harness/verify/dict_sweep.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1074,4269
+105,tools/Harness/verify/diff_verify.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1076;pack_members:484,485,486",51248
+106,tools/Harness/verify/e2e_shard.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1082;pack_members:488,489",101906
+107,tools/Harness/verify/e2e_suite_ingest.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1084,21114
+108,tools/Harness/verify/eg_ingest.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1086,28866
+109,tools/Harness/verify/excel_stage_clean.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1094,4376
+110,tools/Harness/verify/facts_auth.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1098;pack_members:493,494",24608
+111,tools/Harness/verify/facts_auth_db.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1100,12615
+112,tools/Harness/verify/facts_cellrules.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1102;pack_members:497,498",24755
+113,tools/Harness/verify/facts_combosrc.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1103;pack_members:499,500",48471
+114,tools/Harness/verify/facts_dyncols.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1106,11453
+115,tools/Harness/verify/facts_gridcols.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1107;pack_members:503,504",10541
+116,tools/Harness/verify/facts_lockrules.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1108;pack_members:505,506",290024
+117,tools/Harness/verify/facts_popup_golden.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1111,8246
+118,tools/Harness/verify/facts_popup_meta.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1112,3898
+119,tools/Harness/verify/fe_gate.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1116,10146
+120,tools/Harness/verify/form_scen_gen.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1118;pack_members:515,516",104780
+121,tools/Harness/verify/gen_cleanup_spec.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1123,10650
+122,tools/Harness/verify/gen_expect.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1124;pack_members:518,519",84087
+123,tools/Harness/verify/i18n_lang_check.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1130,16707
+124,tools/Harness/verify/impl_engine.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1132;pack_members:522,523",16665
+125,tools/Harness/verify/judge.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1134;pack_members:524,525,526,527",392023
+126,tools/Harness/verify/ledger.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1139;pack_members:528,529",113991
+127,tools/Harness/verify/lookup_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1147;pack_members:533,534",9465
+128,tools/Harness/verify/make_verify_docs.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1150;pack_members:536,537",108339
+129,tools/Harness/verify/mapping_trace.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1151;pack_members:538,539,540",246012
+130,tools/Harness/verify/master_sweep.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1152;pack_members:541,542",23025
+131,tools/Harness/verify/measure_by_site_check.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1153,9037
+132,tools/Harness/verify/measure_sweep.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1154,7581
+133,tools/Harness/verify/menu_auth_sync.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1155,11948
+134,tools/Harness/verify/meta_live_check.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1156,17978
+135,tools/Harness/verify/new_screen_precheck.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1157;pack_members:547,548",13057
+136,tools/Harness/verify/pkg_gate.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1164,10232
+137,tools/Harness/verify/plain_detail.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1165,24899
+138,tools/Harness/verify/popup_data_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1167;pack_members:553,554,555",20509
+139,tools/Harness/verify/prereq.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1170;pack_members:557,558",43500
+140,tools/Harness/verify/repair_scope.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1177,14545
+141,tools/Harness/verify/run_verify.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1182;pack_members:565,566",226725
+142,tools/Harness/verify/snap_expect.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1201;pack_members:571,572",10388
+143,tools/Harness/verify/sort_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1204;pack_members:573,574,575",29591
+144,tools/Harness/verify/sort_ci_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1205;pack_members:576,577",39154
+145,tools/Harness/verify/source_snap.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1206,15171
+146,tools/Harness/verify/sqllog_calls.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1210;pack_members:579,580",24597
+147,tools/Harness/verify/syn_check.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1212,20837
+148,tools/Harness/verify/titleset_check.py,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1216;pack_members:585,586",10591
+149,tools/Harness/verify/verify_if_stale.py,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1223,10917
+150,tools/E2E/lib/crud.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1250;pack_members:184,185,186",66756
+151,tools/E2E/lib/formscen.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1265;pack_members:187,188",46088
+152,tools/E2E/lib/labelalias.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1273,4642
+153,tools/E2E/lib/langacct.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1275,10560
+154,tools/E2E/lib/langlock.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1277,8224
+155,tools/E2E/lib/mutate.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1288;pack_members:194,195",12457
+156,tools/E2E/lib/nscm.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1292;pack_members:196,197,198",114353
+157,tools/E2E/lib/pagereg.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1296,9535
+158,tools/E2E/lib/popk3run.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1301;pack_members:200,201",32531
+159,tools/E2E/lib/popupprobe.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1302;pack_members:202,203,204",51826
+160,tools/E2E/lib/probe.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1305;pack_members:205,206",56707
+161,tools/E2E/lib/rowlink.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1307,10589
+162,tools/E2E/lib/rowlink.u4.selftest.js,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1308,4361
+163,tools/E2E/lib/share5xx.selftest.js,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1322,3635
+164,tools/E2E/lib/share5xx.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1323,1892
+165,tools/E2E/lib/sheetid.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1324,5027
+166,tools/E2E/lib/smoke-extra.ts,PROJECT 분류; 섞인 파일 원문,"P0 분류표 PROJECT 1행, NSCM 고유 값; 이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦",PROJECT,"asset_class:1327;pack_members:212,213",138661
+167,tools/E2E/lib/writeguard.ts,PROJECT 분류,"P0 분류표 PROJECT 1행, NSCM 고유 값",PROJECT,asset_class:1334,6264
+168,tools/E2E/gen-e2e.js,섞인 파일 원문,"P0 분류표 BASE/PROJECT 섞임. 원문은 NSCM 에 두고 PROJECT 행은 PROJECT 계층(p3/layers), CORE 쪽 행은 split_list",BASE|PROJECT,"asset_class:1335,1337,1338;pack_members:179,180,181",77748
+169,tools/VibeManager/quick.json,섞인 파일 원문,"P0 분류표 BASE/BASE-TPL/PACK/PROJECT 섞임. 원문은 NSCM 에 두고 PROJECT 행은 PROJECT 계층(p3/layers), CORE 쪽 행은 split_list",BASE|BASE-TPL|PACK|PROJECT,"asset_class:1347,1348,1349,1350,1351 외 23줄;pack_members:1169,1170,1171,1172,1174 외 5줄",209648
+170,tools/Analysis/ssp_batch_vt/cases/SMS_cover.csv,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:24;disk:tools/Analysis,8496
+171,tools/Analysis/ssp_batch_vt/facts/columns.csv,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:30;disk:tools/Analysis,456230
+172,tools/Analysis/ssp_batch_vt/facts/keys.csv,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:58;disk:tools/Analysis,9764
+173,tools/Analysis/ssp_batch_vt/facts/tables.csv,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:200;disk:tools/Analysis,10141
+174,tools/AsisLive/asis_obs_rule_map.csv,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/AsisLive 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:600;disk:tools/AsisLive,27152
+175,tools/AsisLocal/sql/20261115_SSP0015_PLAN_VERSION_40.sql,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/AsisLocal 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:613;disk:tools/AsisLocal,2947
+176,tools/AsisLocal/sql/20261115_SSP0020_DELEGATE_TEST_ROWS.sql,PROJECT 분류; 프로젝트 전용 폴더,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID); tools/AsisLocal 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),PROJECT,new_assets_class:614;disk:tools/AsisLocal,1444
+177,tools/E2E/e2e.config.json,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:667,1027
+178,tools/E2E/scenarios.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:678,50848
+179,tools/Harness/_verify_next/_orig/guess_seed.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:744,11626
+180,tools/Harness/_verify_next/_orig/unverified_classes.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:789,5677
+181,tools/Harness/_verify_next/guess_seed.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:856,11626
+182,tools/Harness/_verify_next/unverified_classes.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:901,5677
+183,tools/Harness/verify/guess_seed.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:959,11626
+184,tools/Harness/verify/unverified_classes.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:969,7122
+185,tools/VibeManager/templates/project/values.nscm.json,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:1192,962
+186,tools/packs/domain/_lib/forbid_project_values.csv,PROJECT 분류,P9 새 자산 1차 분류 PROJECT(데이터 행 20% 이상 NSCM 값 또는 파일 이름에 화면 ID),PROJECT,new_assets_class:1472,1882
+187,tools/AsisLive/__pycache__/asis_live_batch.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,23770
+188,tools/AsisLive/__pycache__/asis_live_cell_facts.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,20490
+189,tools/AsisLive/__pycache__/asis_live_cond.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,28444
+190,tools/AsisLive/__pycache__/asis_live_datafind.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,60829
+191,tools/AsisLive/__pycache__/asis_live_excel.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,11789
+192,tools/AsisLive/__pycache__/asis_live_fill.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,27835
+193,tools/AsisLive/__pycache__/asis_live_msg_cover.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,25119
+194,tools/AsisLive/__pycache__/asis_live_overlap.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,11274
+195,tools/AsisLive/__pycache__/asis_live_proof_answers.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,62459
+196,tools/AsisLive/__pycache__/asis_live_proof_join.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,7740
+197,tools/AsisLive/__pycache__/asis_live_proof_targets.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,16677
+198,tools/AsisLive/__pycache__/asis_live_rule_map.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,15400
+199,tools/AsisLive/__pycache__/asis_live_run.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,80997
+200,tools/AsisLive/__pycache__/asis_live_save.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,144064
+201,tools/AsisLive/__pycache__/asis_live_save_cmp.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,13246
+202,tools/AsisLive/__pycache__/asis_live_save_draft.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,45096
+203,tools/AsisLive/__pycache__/asis_live_scen.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,20568
+204,tools/AsisLive/__pycache__/asis_live_scen_cmp.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,49644
+205,tools/AsisLive/__pycache__/asis_live_scen_cov.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,15065
+206,tools/AsisLive/__pycache__/asis_live_scen_event.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,34409
+207,tools/AsisLive/__pycache__/asis_live_scen_input.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,40192
+208,tools/AsisLive/__pycache__/asis_live_scen_loop.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,11868
+209,tools/AsisLive/__pycache__/asis_live_scen_matrix.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,17393
+210,tools/AsisLive/__pycache__/asis_live_scen_run.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,342156
+211,tools/AsisLive/__pycache__/asis_live_scen_spec.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,36993
+212,tools/AsisLive/__pycache__/asis_live_scen_src.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,41966
+213,tools/AsisLive/__pycache__/asis_live_scen_unreached.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,19430
+214,tools/AsisLive/__pycache__/asis_live_scen_values.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,40399
+215,tools/AsisLive/__pycache__/asis_live_screen.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,56646
+216,tools/AsisLive/__pycache__/asis_live_sheet_nav.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,31229
+217,tools/AsisLive/__pycache__/asis_view.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,46938
+218,tools/AsisLive/__pycache__/backfill_calls.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,5792
+219,tools/AsisLive/__pycache__/probe.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLive 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLive,8499
+220,tools/AsisLocal/__pycache__/audit_foxquery.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLocal 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLocal,8200
+221,tools/AsisLocal/__pycache__/force_asis_mssql.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLocal 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLocal,5761
+222,tools/AsisLocal/__pycache__/gen_foxquery_supplement.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLocal 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLocal,11732
+223,tools/AsisLocal/__pycache__/make_local_wsl.cpython-311.pyc,프로젝트 전용 폴더,tools/AsisLocal 전용 폴더. 실행 캐시(__pycache__),,disk:tools/AsisLocal,8708
+224,tools/Analysis/lookup_migrate/__pycache__/lookup_migrate.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,141539
+225,tools/Analysis/perf_check/__pycache__/perf_check.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,173677
+226,tools/Analysis/perf_check/__pycache__/perf_check.py.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,162297
+227,tools/Analysis/ssp_batch_vt/cases/__pycache__/CUTOFF.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,51327
+228,tools/Analysis/ssp_batch_vt/cases/__pycache__/P40.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,40707
+229,tools/Analysis/ssp_batch_vt/cases/__pycache__/PACKER.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,17528
+230,tools/Analysis/ssp_batch_vt/cases/__pycache__/RCV_SCS.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,25753
+231,tools/Analysis/ssp_batch_vt/facts/baseline.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,22
+232,tools/Analysis/ssp_batch_vt/facts/fix6_ALLESS.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,42806
+233,tools/Analysis/ssp_batch_vt/facts/fix6_CUTOFF.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,98758
+234,tools/Analysis/ssp_batch_vt/facts/fix6_ERP.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,31645
+235,tools/Analysis/ssp_batch_vt/facts/fix6_MAIL.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,73560
+236,tools/Analysis/ssp_batch_vt/facts/fix6_P40.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,44293
+237,tools/Analysis/ssp_batch_vt/facts/fix6_RCV_SCS.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,47381
+238,tools/Analysis/ssp_batch_vt/facts/fix6_SEND.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,81137
+239,tools/Analysis/ssp_batch_vt/facts/full_ALLESS.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,45985
+240,tools/Analysis/ssp_batch_vt/facts/full_baseline.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,20
+241,tools/Analysis/ssp_batch_vt/facts/full_block.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,148
+242,tools/Analysis/ssp_batch_vt/facts/full_CUTOFF.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,99260
+243,tools/Analysis/ssp_batch_vt/facts/full_DNM.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,62337
+244,tools/Analysis/ssp_batch_vt/facts/full_EE.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,8953
+245,tools/Analysis/ssp_batch_vt/facts/full_ERP.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,31965
+246,tools/Analysis/ssp_batch_vt/facts/full_KPI.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,38437
+247,tools/Analysis/ssp_batch_vt/facts/full_MAIL.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,67567
+248,tools/Analysis/ssp_batch_vt/facts/full_P40.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,52159
+249,tools/Analysis/ssp_batch_vt/facts/full_PACKER.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,12436
+250,tools/Analysis/ssp_batch_vt/facts/full_progress.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,257
+251,tools/Analysis/ssp_batch_vt/facts/full_RCV_MES.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,68602
+252,tools/Analysis/ssp_batch_vt/facts/full_RCV_SCS.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,48196
+253,tools/Analysis/ssp_batch_vt/facts/full_RCV_WMS.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,156778
+254,tools/Analysis/ssp_batch_vt/facts/full_SEND.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,81137
+255,tools/Analysis/ssp_batch_vt/facts/full_SMS.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,51918
+256,tools/Analysis/ssp_batch_vt/facts/full_SMS22.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,12796
+257,tools/Analysis/ssp_batch_vt/facts/full_unblock.log,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 프로젝트 전용 폴더 안 NSCM 산출물(이동 목록 밖),,disk:tools/Analysis,355
+258,tools/Analysis/ssp_batch_vt/__pycache__/baseline.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,6863
+259,tools/Analysis/ssp_batch_vt/__pycache__/dedup.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,5375
+260,tools/Analysis/ssp_batch_vt/__pycache__/evidence_xlsx.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,33926
+261,tools/Analysis/ssp_batch_vt/__pycache__/fix6_build.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,8560
+262,tools/Analysis/ssp_batch_vt/__pycache__/gen.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,47679
+263,tools/Analysis/ssp_batch_vt/__pycache__/vt.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,30707
+264,tools/Analysis/ssp_it_precheck/__pycache__/dbeaver.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,17487
+265,tools/Analysis/ssp_it_precheck/__pycache__/dbeaver_test.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,12414
+266,tools/Analysis/ssp_it_precheck/__pycache__/gen_cutoff_sql.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,25141
+267,tools/Analysis/ssp_it_precheck/__pycache__/gen_kpi_sql.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,14141
+268,tools/Analysis/ssp_it_precheck/__pycache__/gen_sql_files.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,68245
+269,tools/Analysis/ssp_it_precheck/__pycache__/lookup_merge_gen.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,13503
+270,tools/Analysis/ssp_it_precheck/__pycache__/scn_rows.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,33753
+271,tools/Analysis/ssp_it_precheck/__pycache__/vq_asis.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,12492
+272,tools/Analysis/ssp_it_precheck/__pycache__/vq_new.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,29503
+273,tools/Analysis/verify_query/__pycache__/verify_query.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,236785
+274,tools/Analysis/__pycache__/ssp_batch_flow.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,84829
+275,tools/Analysis/__pycache__/ssp_cards.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,6361
+276,tools/Analysis/__pycache__/ssp_flow.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,138322
+277,tools/Analysis/__pycache__/ssp_master.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,57684
+278,tools/Analysis/__pycache__/ssp_ref.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,171510
+279,tools/Analysis/__pycache__/ssp_ref_extract.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,35127
+280,tools/Analysis/__pycache__/ssp_shell.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,17677
+281,tools/Analysis/__pycache__/ssp_shipplan.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,62113
+282,tools/Analysis/__pycache__/ssp_svg.cpython-311.pyc,프로젝트 전용 폴더,tools/Analysis 전용 폴더. 실행 캐시(__pycache__),,disk:tools/Analysis,88369
+283,tools/CloudPkg/__pycache__/cloud_pkg.cpython-311.pyc,프로젝트 전용 폴더,tools/CloudPkg 전용 폴더. 실행 캐시(__pycache__),,disk:tools/CloudPkg,231392
+284,tools/CloudPkg/__pycache__/patchgen.cpython-311.pyc,프로젝트 전용 폴더,tools/CloudPkg 전용 폴더. 실행 캐시(__pycache__),,disk:tools/CloudPkg,19681
+285,tools/CommonSync/__pycache__/common_sync.cpython-311.pyc,프로젝트 전용 폴더,tools/CommonSync 전용 폴더. 실행 캐시(__pycache__),,disk:tools/CommonSync,170975
+286,tools/CommonSync/__pycache__/screen_sync.cpython-311.pyc,프로젝트 전용 폴더,tools/CommonSync 전용 폴더. 실행 캐시(__pycache__),,disk:tools/CommonSync,20043
+287,tools/CommonSync/__pycache__/test_fetch_lock.cpython-311.pyc,프로젝트 전용 폴더,tools/CommonSync 전용 폴더. 실행 캐시(__pycache__),,disk:tools/CommonSync,17028
+288,.claude/hooks/check-work-mode.ps1,섞인 파일 원문,이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦,,"pack_members:12,13",3162
+289,.claude/rules/02-db-sql.md,섞인 파일 원문,이동 목록 밖 섞인 파일. 원문은 NSCM 에 두고 CORE 쪽 틀은 split_list 방법으로 만듦,,"pack_members:1059,1060",3535
+290,Doc/vm_multi_project/p3/nscm_values.json,NSCM 값 파일,섞인 파일 자리표시(text) 값 파일 184개 이름. CORE 틀과 합칠 때 읽음,PROJECT,inherit_format.md:42,6318
+291,tools/AsisFacts/asisfacts.json,PROJECT 분류,new_assets_class 확정 PROJECT. AsisFacts 설정 파일. 값이 NSCM 경로와 GSCM 폴더. 도구 코드가 아닌 프로젝트 설정,PROJECT,new_assets_class:399,5235
+292,tools/DbConn/dbconn.json,PROJECT 분류,"new_assets_class 확정 PROJECT. 접속 이름, 스키마, .env 위치 설정. 값이 NSCM 접속 정보",PROJECT,new_assets_class:642,963
+293,tools/Docs/uat_guide/annotate.py,PROJECT 분류,new_assets_class 확정 PROJECT. SSP 사용자 교육 문서와 캡처 전용. 화면ID 와 제목이 NSCM 값,PROJECT,new_assets_class:655,3403
+294,tools/Docs/uat_guide/build_doc.js,PROJECT 분류,new_assets_class 확정 PROJECT. SSP 사용자 교육 문서와 캡처 전용. 화면ID 와 제목이 NSCM 값,PROJECT,new_assets_class:656,24199
+295,tools/Docs/uat_guide/build_short.js,PROJECT 분류,new_assets_class 확정 PROJECT. SSP 사용자 교육 문서와 캡처 전용. 화면ID 와 제목이 NSCM 값,PROJECT,new_assets_class:657,10788
+296,tools/Docs/uat_guide/capture.js,PROJECT 분류,new_assets_class 확정 PROJECT. SSP 사용자 교육 문서와 캡처 전용. 화면ID 와 제목이 NSCM 값,PROJECT,new_assets_class:658,5510
+297,tools/Docs/uat_guide/capture2.js,PROJECT 분류,new_assets_class 확정 PROJECT. SSP 사용자 교육 문서와 캡처 전용. 화면ID 와 제목이 NSCM 값,PROJECT,new_assets_class:659,3319
+298,tools/E2E/accounts.json,PROJECT 분류,"new_assets_class 확정 PROJECT. 시험 계정, 권한 명부. 플랜 4.1절 PROJECT 의 계정, Division 에 해당",PROJECT,new_assets_class:666,30634
+299,tools/E2E/users.json,PROJECT 분류,"new_assets_class 확정 PROJECT. 시험 계정, 권한 명부. 플랜 4.1절 PROJECT 의 계정, Division 에 해당",PROJECT,new_assets_class:681,9110
+300,tools/Harness/_verify_next/_orig/new_screen.md,PROJECT 분류,new_assets_class 확정 PROJECT. tools/Harness/prompts/new_screen.md 사본(줄 100% 같음). 사본과 원본이 갈리지 않게 P0 확정 값 HP001 을 따름,PROJECT,new_assets_class:756,12844
+301,tools/Harness/_verify_next/_orig/sort_ci_check.py,PROJECT 분류,new_assets_class 확정 PROJECT. tools/Harness/verify/sort_ci_check.py 사본(줄 96% 같음). 사본과 원본이 갈리지 않게 P0 확정 값 V180 을 따름,PROJECT,new_assets_class:780,14319
+302,tools/Harness/_verify_next/_patch/apply_all.sh,PROJECT 분류,new_assets_class 확정 PROJECT. NSCM 엔진 파일에 한 번 적용한 패치 스크립트. 종전 문장이 1번 있을 때만 적용,PROJECT,new_assets_class:794,2193
+303,tools/Harness/_verify_next/_patch/p_c_resolve.py,PROJECT 분류,new_assets_class 확정 PROJECT. NSCM 엔진 파일에 한 번 적용한 패치 스크립트. 종전 문장이 1번 있을 때만 적용,PROJECT,new_assets_class:801,11045
+304,tools/Harness/_verify_next/new_screen.md,PROJECT 분류,new_assets_class 확정 PROJECT. tools/Harness/prompts/new_screen.md 사본(줄 100% 같음). 사본과 원본이 갈리지 않게 P0 확정 값 HP001 을 따름,PROJECT,new_assets_class:868,13566
+305,tools/Harness/_verify_next/sort_ci_check.py,PROJECT 분류,new_assets_class 확정 PROJECT. tools/Harness/verify/sort_ci_check.py 사본(줄 96% 같음). 사본과 원본이 갈리지 않게 P0 확정 값 V180 을 따름,PROJECT,new_assets_class:892,14319
+306,tools/Harness/gate_baseline.tsv,PROJECT 분류,"new_assets_class 확정 PROJECT. nscm-fe 파일 2,198개의 기준선 해시 자료. 프로젝트마다 새로 만드는 자료",PROJECT,new_assets_class:906,257555
+307,tools/Harness/lib/valref.js,PROJECT 분류,"new_assets_class 확정 PROJECT. SCP, SSP VALIDATION 취합 문서만 읽는 참고자료 모듈",PROJECT,new_assets_class:935,4220
+308,tools/Harness/refs/build_search_cond.py,PROJECT 분류,"new_assets_class 확정 PROJECT. SCP, SSP 조회조건 xlsx 적재 도구. 결과 search_cond.csv 를 P0 가 PROJECT 로 확정",PROJECT,new_assets_class:948,26532
+309,tools/Harness/verify/cleanup_spec.json,PROJECT 분류,new_assets_class 확정 PROJECT. 화면별 저장 시험 정리 대상 표. 화면ID 와 표 이름이 NSCM 값,PROJECT,new_assets_class:957,35276
+310,tools/Recon/xlsx_to_csv.py,PROJECT 분류,new_assets_class 확정 PROJECT. NSCM 개발대상 xlsx 의 시트와 열을 읽는 변환기. 파일 이름이 NSCM 값,PROJECT,new_assets_class:973,6524
+311,tools/TobeFacts/db/export_tobe_meta.sql,PROJECT 분류,new_assets_class 확정 PROJECT. SCM_MGR 메타 표 추출 SQL. 플랜 4.1절 PROJECT 의 SCM_ADM 메타에 해당,PROJECT,new_assets_class:1049,3384
+312,tools/TobeFacts/tobefacts.json,PROJECT 분류,"new_assets_class 확정 PROJECT. TobeFacts 설정 파일. feRoot, beRoot 가 NSCM 경로",PROJECT,new_assets_class:1054,869
+313,tools/VibeManager/WORKLOG.md,PROJECT 분류,new_assets_class 확정 PROJECT. orch-history.js 가 NSCM 작업 기록에서 만든 정리본. 프로젝트마다 새로 생김. 머리와 낱말 일치 줄만 봄,PROJECT,new_assets_class:1059,1802335
+314,tools/VibeManager/routine_work.json,PROJECT 분류,new_assets_class 확정 PROJECT. 정형업무 목록. 사내 ZIOUI1 측정과 클라우드 이관 순서를 담은 NSCM 작업 글,PROJECT,new_assets_class:1171,13441

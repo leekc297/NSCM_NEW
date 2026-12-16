@@ -1,0 +1,103 @@
+{
+ "id": "SSP0025",
+ "uiName": "SSP Requestor PIC",
+ "menuPath": "SSP> Shipping Master> SSP Requestor PIC",
+ "captures": [
+  "captures/SSP0025.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0025/",
+  "Doc/asisfacts/screens/SSP0025/",
+  "Doc/gen/SSP0025/"
+ ],
+ "buttons": [
+  "main:DELETE",
+  "main:EDIT",
+  "main:EXCEL",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH",
+  "main:USER_CHECK",
+  "popup:SEARCH"
+ ],
+ "definition": "전극 자재의 Division, Plant Site, Material 별 출하요청 담당자(User ID)와 Part Leader, Team Leader 를 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "SSP Requestor PIC",
+   "keyPoint": "User ID, Part Leader, Team Leader 는 SSP Planner 권한이 있는 사용자만 저장됨. 기존 행은 Delete 로 지워지지 않으며 Active 를 N 으로 바꿔 저장함.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.543,
+     "y": 0.188
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.225
+    },
+    {
+     "no": 4,
+     "x": 0.62,
+     "y": 0.225
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 콤보에 나옴. Div 를 바꾸면 Plant Site 목록이 다시 채워짐",
+      "Plant Site: 고른 Div 의 Plant Site 목록. 복수 선택 가능",
+      "Material: 직접 입력하거나 돋보기를 눌러 Material 찾기 팝업에서 고름",
+      "Model/Nickname: 직접 입력하거나 돋보기를 눌러 팝업에서 고름. Model 과 Nick Name 을 같이 찾음"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): 편집 권한이 있을 때만 보임",
+      "Insert: 조회 전에 누르면 \"Edit mode is available after search.\" 메시지가 뜸. 새 행의 Active 는 Y 로 채워짐",
+      "Delete: 새로 추가한 행만 지움. 저장된 행은 지워지지 않음",
+      "Save: 바뀐 행이 없으면 \"No changes to save.\" 메시지가 뜸. 저장되면 \"{0} data saved.\" 메시지가 뜨고 다시 조회됨",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment Requestor PIC 그리드",
+     "lines": [
+      "필수 입력: Plant Site, Material, User ID, Active(제목 앞 빨간 점)",
+      "새 행: Div, Plant Site, Material 을 입력함. Div 를 고르기 전에 다른 칸을 고치면 \"Please select Division.\" 메시지가 뜸",
+      "Div 를 바꾸면 Plant Site Code, Plant Site, Material, Electrode Type, Model, Nick Name 이 비워짐",
+      "Plant Site: 콤보에서 고르면 Plant Site Code 가 채워짐",
+      "Material: 더블클릭하면 Item Popup 이 열리고, 고른 값으로 Electrode Type, Model, Nick Name 이 같이 채워짐",
+      "저장된 행: User ID, Part Leader, Team Leader, Active 만 고칠 수 있음",
+      "Created By, Creation Date, Last Updated By, Last Update Date: 저장 때 채워지며 입력 불가"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "User ID, Part Leader, Team Leader",
+     "lines": [
+      "직접 입력하거나 더블클릭해 사용자 찾기 팝업에서 고름. 고르면 User Name, Part Leader Name, Team Leader Name 이 채워짐",
+      "Save 때 입력한 사용자가 SSP Planner 권한이 없으면 \"This user does not have permission to the SSP Planner. User ID : {0}\" 메시지가 뜨고 저장되지 않음",
+      "필수 칸이 비어 있으면 \"{0} value is required.\" 메시지가 뜸"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plant Site, Material 단위로 SSP 출하요청 담당자와 Part Leader, Team Leader 를 지정하는 기준정보 화면임",
+  "위쪽 조회 조건, 버튼 줄, Shipment Requestor PIC 그리드 1개로 구성됨. Material 찾기 팝업과 사용자 찾기 팝업이 있음",
+  "Div 선택 → Search → Insert → Div, Plant Site, Material, User ID 입력 → Save 순서로 작업함. 편집 권한이 있으면 조회 뒤 바로 편집 가능함",
+  "등록한 담당자 정보(SSP_MST_MODEL_USER_EE)는 법인간 거래 PO 발행 요청 메일 배치(PR_SSP_MAIL_SEND_SHIP_PLAN_INTER_COM_PO)에서 읽음"
+ ]
+}

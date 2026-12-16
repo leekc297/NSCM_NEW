@@ -90,6 +90,11 @@
         "tools/VibeManager/orch-batch.js",
         "tools/VibeManager/test/t_batch_close_release.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "kind": "fix",
@@ -182,5 +187,7 @@
     "note": "targets 의 나머지 시험 파일은 고칠 내용이 없어 바꾸지 않음. 그중 t_orch_batch.js, t_orch_batch_stuck.js 만 실행했고 나머지와 run_all.js 는 실행하지 않음(VMO 게이트가 실행). 앞선 반영 20261214002819_SELF 에는 이번 변경이 들어 있지 않았음(반영 전 orch-batch.js:53 이 p.incident 빈 값이면 false). 실제 기록 확인용 스크립트 %TEMP%/stall_real_check.js 가 남아 있음",
     "followups": []
   },
-  "snap": "prop_20261215011818_INC"
+  "snap": "prop_20261215011818_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

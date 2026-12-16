@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:19:00+09:00",
   "ms": 1797139140610,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scale_profiles.json 조직 키 번호 다국어 통화 gen 이름과 gn_db.js 생성 이름 맞추기",
   "title": "scale_profiles.json 조직 키, 번호, 다국어·통화 gen 이름과 g4_db.js 생성 이름 맞추기",
   "evidence": "2026-12-13 측정(G4.build 공통 표와 gen 표 목록 대조). codeNumbering M: 프로필 TB_CODE_GRP, TB_CODE / 생성 SYS_CODE_GRP, SYS_CODE. codeNumbering L: 프로필 TB_NUM_RULE, TB_NUM_SEQ / 생성 SYS_NUM_RULE. localeCurrency E: 프로필 TB_CURRENCY, TB_EXCH_RATE / 생성 SYS_CURRENCY, SYS_EXCH_RATE. orgKey keyColumns: 프로필 COMP_CD / 생성 COMPANY_CD(g4_db.js ORG_COLS)",
@@ -19,12 +19,115 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:13:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:13:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0613"
+    },
+    {
+      "at": "2026-12-16T06:13:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:17:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(7.1초) · 49.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:17:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:15:48 node tools/VibeManager/test/t_gen_db.js tools/VibeManager. 반영 전 'SOME FAIL  PASS 121  FAIL 2'(⑫-2 표 16건, orgKey 4건) → 반영 뒤 'ALL PASS  PASS 123'(⑫-2 불일치 0건, 0건). node --check t_gen_db.js 통과. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 1회) · 변경 19개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-13-40_20261213141900SELF_claude_orch.log",
+      "sec": 180,
+      "costUsd": 0.8464254,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209015744_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797369207930,
+  "autoFp": "97023c428b",
+  "applyStartMs": 1797369220412,
+  "aiEndMs": 1797369400264,
+  "verifyJudge": {
+    "at": "2026-12-16T06:16:43+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(7.1초) · 49.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0613",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369455128,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_gen_db.js 에 ⑫-2 시험 2개 추가(표 5개 SYS_CODE_GRP, SYS_CODE, SYS_NUM_RULE, SYS_CURRENCY, SYS_EXCH_RATE 생성 이름이 프로필 gen 표에 있는지, 옛 이름 TB_*·COMP_CD 잔존, orgKey keyColumns = d.orgCols). node --check 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gen_db.js tools/VibeManager: 반영 전 FAIL ⑫-2 표 불일치 16건, FAIL ⑫-2 orgKey 불일치 4건(SOME FAIL PASS 121 FAIL 2) → 반영 뒤 PASS 불일치 0건, PASS 불일치 0건(ALL PASS PASS 123)"
+      }
+    ],
+    "changed_files": [
+      "tools/catalog/scale_profiles.json",
+      "tools/VibeManager/test/t_gen_db.js"
+    ],
+    "verify_result": "2026-12-16 06:15:48 node tools/VibeManager/test/t_gen_db.js tools/VibeManager. 반영 전 'SOME FAIL  PASS 121  FAIL 2'(⑫-2 표 16건, orgKey 4건) → 반영 뒤 'ALL PASS  PASS 123'(⑫-2 불일치 0건, 0건). node --check t_gen_db.js 통과. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 1회)",
+    "obsolete": null,
+    "note": "scale_profiles.json 바꾼 곳: TB_CODE_GRP 1곳, TB_CODE 2곳(S, M), TB_NUM_RULE 1곳, TB_CURRENCY 1곳, TB_EXCH_RATE 1곳, COMP_CD 5곳(orgKey S, M, L, E 와 codeNumbering E columns), codeNumbering E numbering 문구 1곳. TB_NUM_SEQ, TB_COMPANY, TB_PLANT, TB_MSG, TB_TIMEZONE 은 생성기에 짝이 되는 표가 없어 그대로 둠. 다른 js, py 에서 옛 이름을 쓰는 곳은 grep 결과 0건(scale_profiles.json 만 해당)."
+  },
+  "snap": "prop_20261213141900_SELF",
+  "earlyClosed": "2026-12-16T06:17:35+09:00"
 }

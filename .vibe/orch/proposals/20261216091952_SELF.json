@@ -1,0 +1,30 @@
+{
+  "id": "20261216091952_SELF",
+  "at": "2026-12-16T09:19:52+09:00",
+  "ms": 1797380392052,
+  "source": "self",
+  "status": "pending",
+  "sig": "종전 정규식에 버려진 사건 결과 n건의 규칙 조건이 저장 개선안에 빠졌는지 확인",
+  "title": "종전 정규식에 버려진 사건 결과 3건의 규칙 조건이 저장 개선안에 빠졌는지 확인",
+  "evidence": "%TEMP%/rs_scan_20261216.js 출력 old drop: 20261212_212917_R12_ALL_2 'R12|S13|U21|게이트 시험', 20261213_160222_R12_ALL 'R12|S5|orch-usercheck.vmoCadence | undefined is not a function', 20261214_193550_R12_ALL 'R12|S13|U21|실행 끊김'. 이 사건에서 나온 개선안의 recurSig.rules 저장값은 미확인",
+  "targets": [
+    ".vibe/orch/proposals"
+  ],
+  "before_after": "변경 전: 세 사건 결과의 규칙 조건이 개선안 등록 때 버려졌으면 recurSig.rules 가 비어 있음. 변경 후: 사건 원문대로 rules 를 채움",
+  "verify": "node %TEMP%/rs_scan_20261216.js C:/Projects/NSCM 로 세 사건의 개선안 id 를 찾고 recurSig.rules 를 대조함. 반영 전 미측정",
+  "rollback": "개선안 JSON 의 recurSig 를 백업 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261212213934_INC",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797382098872,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-13T18:53:34+09:00",
   "ms": 1797155614286,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "업무 분야 선택지 erp hr 이름이 필요 기능 상수 키와 달라 필요 기능 n개",
   "title": "업무 분야 선택지 ERP, HR 이름이 필요 기능 상수 키와 달라 필요 기능 0개",
   "evidence": "2026-12-13 실행: domainChoices 값 'ERP(영업·구매·재고·회계)', 'HR·급여' 로 needsFor(값, { scale: 'L' }) 를 부르면 0개. DOMAIN_NEEDS 키는 SCM,MES,WMS,ERP,HR,QMS,BI. vm-tobe-propose.js constNeeds 가 domain 을 대문자로만 바꿔 키와 비교함. CRM 도 0개이나 상수 키 자체가 없어 이 안의 대상 아님",
@@ -21,7 +21,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:39:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:40:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:39:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1039"
+    },
+    {
+      "at": "2026-12-16T10:40:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T10:41:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(0.7초), 문장 규칙 위반 0 · 1.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T10:41:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 10:40:59. node --check vm-tobe-propose.js SYNTAX_OK. needsFor scale L: 'ERP(영업·구매·재고·회계)' 0 → 5, 'HR·급여' 0 → 4, 'ERP' 5, 'HR' 4. t_tobe_propose.js ALL PASS(반영 전 ALL PASS), t_tobe_propose_spec.js ALL PASS, t_wizard_panel.js ALL PASS. doc_style.py vm-tobe-propose.js --quiet: 문장 102 위반 0(반영  · 변경 8개 파일 · 대상 목록 밖 변경 6개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, Doc/verify/_vq/runs.jsonl, Doc/vm_multi_project/p11/flow_test.json, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SCP0009/UI_속도점검_SCP0009_20261216_1039_검증.txt",
+      "log": ".vibe\\logs\\2026-12-16T10-40-10_20261213185334SELF_claude_orch.log",
+      "sec": 64,
+      "costUsd": 0.6304904,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "Doc/PERF_점검/UI/SCP0009/UI_속도점검_SCP0009_20261216_1039_검증.txt"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:42:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:42:02+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209011614_SELF",
@@ -31,7 +75,66 @@
     "tools/VibeManager/test/t_tobe_propose_spec.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797385185275,
+  "autoFp": "4f3e674739",
+  "applyStartMs": 1797385210593,
+  "aiEndMs": 1797385274306,
+  "verifyJudge": {
+    "at": "2026-12-16T10:41:17+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(0.7초), 문장 규칙 위반 0 · 1.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1039",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797385278841,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e needsFor('ERP(영업·구매·재고·회계)',{scale:'L'}).length = 5, needsFor('HR·급여',{scale:'L'}).length = 4 (반영 전 0, 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 0, 0 → 반영 뒤 5, 4. needsFor('ERP',{scale:'L'}).length 5, needsFor('HR',{scale:'L'}).length 4 와 같고 0 보다 큼. 시험에서 id 목록 비교도 일치(grid.masterDetail,approval,report,excel.io,multiCurrency / form,approval,masking,report)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tobe_propose.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS(선택지 시험 4건 PASS 추가)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-16 10:40:59. node --check vm-tobe-propose.js SYNTAX_OK. needsFor scale L: 'ERP(영업·구매·재고·회계)' 0 → 5, 'HR·급여' 0 → 4, 'ERP' 5, 'HR' 4. t_tobe_propose.js ALL PASS(반영 전 ALL PASS), t_tobe_propose_spec.js ALL PASS, t_wizard_panel.js ALL PASS. doc_style.py vm-tobe-propose.js --quiet: 문장 102 위반 0(반영 전 0). 전체 시험 run_all.js 는 묶음 지시대로 미실행",
+    "obsolete": null,
+    "note": "domainKey(domain) = 첫 '(' 또는 '·' 앞 이름 trim. constNeeds 는 대문자, readPackNeeds 는 소문자 폴더명으로 사용. t_tobe_propose_spec.js, t_wizard_panel.js 는 고칠 곳 없어 실행만 함. CRM 은 상수 키가 없어 이 안 범위 밖(evidence 대로)."
+  },
+  "snap": "prop_20261213185334_SELF",
+  "earlyClosed": "2026-12-16T10:41:18+09:00",
+  "effectiveMs": 1797385322007,
+  "effectiveAt": "2026-12-16T10:42:02+09:00"
 }

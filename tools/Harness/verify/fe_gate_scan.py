@@ -56,7 +56,14 @@ def ignores(root):
 
 def load_cfg(hj):
     with open(hj, encoding='utf-8-sig') as f:
-        return json.load(f)
+        h = json.load(f)
+    # 2026-12-16 VMO 20261213154425_SELF: 경로 키 상대 값을 프로젝트 루트(harness.json 이 HJ 면 ROOT, 아니면 tools/Harness 두 단계 위) 기준으로 풂
+    try:
+        from vibe_ctx import abs_harness_paths
+    except ImportError:
+        return h
+    root = ROOT if os.path.abspath(hj) == os.path.abspath(HJ) else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(hj))))
+    return abs_harness_paths(h, root)
 
 
 def read_baseline(bf):

@@ -7,9 +7,11 @@
 //     실행 판정 모듈(workbench, jobs, job-runner, orch-batch, orch-improve, orch-agent)은 가짜. 실제 감시, 서버, NSCM .vibe 에 쓰지 않음
 //   비교
 //     P1 paths 33키(project 제외) NSCM 출발 값 = 돌아온 값
-//     P2 메모 키 5종(vm-state-key.js KEYS) NSCM 값 전후 같음, 시험 프로젝트 값은 '<id>:<키>' 로 따로 저장
+//     P2 메모 키 6종(vm-state-key.js KEYS) NSCM 값 전후 같음, 시험 프로젝트 값은 '<id>:<키>' 로 따로 저장
 //     P3 NSCM .vibe 안 orch/batch.json, orch/batch_requests.json, jobs 목록, runs.log, runs_<yyyymmdd>.log(runs-log.js files()), orch/incidents 파일 sha256·수정 시각 전후 같음(읽기만)
-//     P4 이 프로세스가 NSCM 폴더 아래에 쓴 파일 0(fs 쓰기 함수 감싸 기록)
+//        달라진 파일은 이 프로세스 쓰기 기록에 있으면 FAIL, 없으면 'INFO 다른 프로세스가 바꾼 파일'. 전환 구간 자식 프로세스 0(2026-12-16 개선안 20261214145813_INC)
+//     P4 이 프로세스가 NSCM 폴더 아래에 쓴 파일 0(fs, fs.promises 쓰기 함수 감싸 기록)
+//     P7 판정 함수 표본 4건
 //     P5 시험 프로젝트 쪽에 생긴 파일 목록, 그중 NSCM 경로가 들어간 파일 0, 시험 프로젝트 상태의 경로 키 중 NSCM 루트를 가리키는 키 0
 //     P6 감시 시작 인자 = 시험 프로젝트 때 시험 .vibe, 돌아온 뒤 NSCM .vibe · orch-errlog 기록 0 · VIBE_PROJECT 시험 뒤 원래 값
 //   임시 폴더는 시험 끝에 지움
@@ -26,6 +28,15 @@ const NSCM = path.resolve(VM, '..', '..');
 const OUT = path.join(NSCM, 'Doc', 'vm_multi_project', 'p2', 'roundtrip.json');
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('PASS ' + m); } else { fails++; console.log('FAIL ' + m); } };
+
+// ── 자식 프로세스 기록(개선안 20261214145813_INC): 자식이 NSCM .vibe 에 쓰면 쓰기 기록에 안 남으므로 전환 구간에 띄우면 FAIL ──
+//   모듈이 require 때 함수를 떼어 가도 잡도록 모듈을 불러오기 전에 감싸고, trapActive 일 때만 기록
+const cp = require('child_process');
+const spawns = []; let trapActive = false;
+for (const n of ['spawn', 'spawnSync', 'exec', 'execSync', 'execFile', 'execFileSync', 'fork']) {
+  const o = cp[n]; if (typeof o !== 'function') continue;
+  cp[n] = function (...a) { if (trapActive) spawns.push({ fn: n, cmd: String(a[0]).slice(0, 80) }); return o.apply(this, a); };
+}
 
 let sw, ctxMod, keyMod, projMod, runsLog;
 try {
@@ -66,8 +77,27 @@ function trapOn() {
   }
   orig.openSync = fs.openSync;
   fs.openSync = function (p, flags, ...rest) { if (typeof flags === 'string' && /[wa+x]/.test(flags)) writes.push({ fn: 'openSync', path: String(p) }); return orig.openSync.call(this, p, flags, ...rest); };
+  // fs.promises 쓰기 함수도 기록(개선안 20261214145813_INC)
+  const fp = fs.promises;
+  for (const n of PWRAP) {
+    if (typeof fp[n] !== 'function') continue; origP[n] = fp[n];
+    fp[n] = function (p, ...rest) { const t = typeof p === 'string' ? p : (p && p.toString ? p.toString() : ''); if (n !== 'open' || (typeof rest[0] === 'string' && /[wa+x]/.test(rest[0]))) writes.push({ fn: 'promises.' + n, path: t }); if (/^(rename|copyFile)$/.test(n) && typeof rest[0] === 'string') writes.push({ fn: 'promises.' + n, path: rest[0] }); return origP[n].call(this, p, ...rest); };
+  }
+  trapActive = true;
 }
-function trapOff() { for (const n of Object.keys(orig)) fs[n] = orig[n]; }
+const PWRAP = ['writeFile', 'appendFile', 'mkdir', 'rename', 'unlink', 'rm', 'rmdir', 'copyFile', 'truncate', 'open'];
+const origP = {};
+function trapOff() { trapActive = false; for (const n of Object.keys(orig)) fs[n] = orig[n]; for (const n of Object.keys(origP)) fs.promises[n] = origP[n]; }
+
+// ── P3 판정(개선안 20261214145813_INC): 달라진 NSCM .vibe 파일을 이 프로세스 쓰기 기록과 대조 ──
+//   기록에 있으면 own(FAIL), 없으면 other(다른 프로세스가 바꾼 것 = INFO). 해시, 수정 시각, jobs 목록에 같은 함수를 씀
+function judgeChanged(changed, ws) {
+  const own = [], other = [];
+  for (const n of changed) { const abs = path.join(NSCM, n); (ws.some(w => under(w.path, abs)) ? own : other).push(n); }
+  return { own, other };
+}
+const top5 = a => a.slice(0, 5).join(', ') + (a.length > 5 ? ` 외 ${a.length - 5}개` : '');
+const infoLine = other => (other.length ? `INFO 다른 프로세스가 바꾼 파일 ${top5(other)}` : '');
 
 // ── 임시 HOME, 임시 빈 프로젝트 ──
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'vm_rt_'));
@@ -164,12 +194,18 @@ try {
   const names = [...new Set(Object.keys(s0.files).concat(Object.keys(s1.files)))].sort();
   const shaD = names.filter(n => !s0.files[n] || !s1.files[n] || s0.files[n].sha256 !== s1.files[n].sha256);
   const mtD = names.filter(n => !s0.files[n] || !s1.files[n] || s0.files[n].mtimeMs !== s1.files[n].mtimeMs);
-  for (const n of shaD) diff.push(`nscm.sha256 ${n}`);
-  for (const n of mtD.filter(x => !shaD.includes(x))) diff.push(`nscm.mtime ${n}`);
-  if (s0.jobsSha !== s1.jobsSha) diff.push(`nscm.jobs 목록 ${s0.jobs.length} → ${s1.jobs.length}`);
-  result.nscmVibe = { files: names.length, incidents: names.filter(n => n.includes('/incidents/')).length, jobs: s0.jobs.length, shaDiff: shaD, mtimeDiff: mtD, jobsSame: s0.jobsSha === s1.jobsSha, filesSha: Object.fromEntries(['.vibe/orch/batch.json', '.vibe/orch/batch_requests.json', '.vibe/runs.log'].map(n => [n, s1.files[n] ? s1.files[n].sha256 : '없음'])) };
-  ok(shaD.length === 0 && s0.jobsSha === s1.jobsSha, `P3 NSCM .vibe 파일 ${names.length}개(사건 ${result.nscmVibe.incidents}개, 실행 기록 ${names.filter(n => /\/runs[^/]*\.log$/.test(n)).length}개) sha256 같음, jobs 목록 ${s0.jobs.length}개 같음 (다른 파일 ${shaD.length})`);
-  ok(mtD.length === 0, `P3 NSCM .vibe 파일 ${names.length}개 수정 시각 같음 (다른 파일 ${mtD.length})`);
+  const jobsD = s0.jobs.filter(n => !s1.jobs.includes(n)).concat(s1.jobs.filter(n => !s0.jobs.includes(n))).map(n => `.vibe/jobs/${n}`);
+  const jSha = judgeChanged(shaD, writes), jMt = judgeChanged(mtD, writes), jJobs = judgeChanged(jobsD, writes);
+  for (const n of jSha.own) diff.push(`nscm.sha256 ${n}`);
+  for (const n of jMt.own.filter(x => !jSha.own.includes(x))) diff.push(`nscm.mtime ${n}`);
+  for (const n of jJobs.own) diff.push(`nscm.jobs ${n}`);
+  for (const s of spawns) diff.push(`spawn ${s.fn} ${s.cmd}`);
+  const otherAll = [...new Set(jSha.other.concat(jMt.other, jJobs.other))];
+  result.nscmVibe = { files: names.length, incidents: names.filter(n => n.includes('/incidents/')).length, jobs: s0.jobs.length, shaDiff: shaD, mtimeDiff: mtD, jobsSame: s0.jobsSha === s1.jobsSha, otherProcess: otherAll, spawns: spawns.length, filesSha: Object.fromEntries(['.vibe/orch/batch.json', '.vibe/orch/batch_requests.json', '.vibe/runs.log'].map(n => [n, s1.files[n] ? s1.files[n].sha256 : '없음'])) };
+  if (otherAll.length) console.log(infoLine(otherAll));
+  const ownShaJobs = jSha.own.concat(jJobs.own);
+  ok(ownShaJobs.length === 0 && spawns.length === 0, `P3 NSCM .vibe 파일 ${names.length}개(사건 ${result.nscmVibe.incidents}개, 실행 기록 ${names.filter(n => /\/runs[^/]*\.log$/.test(n)).length}개) sha256 같음, jobs 목록 ${s0.jobs.length}개 같음 (이 프로세스가 바꾼 파일 ${ownShaJobs.length}${ownShaJobs.length ? ': ' + top5(ownShaJobs) : ''}, 다른 프로세스 ${otherAll.length}, 전환 구간 자식 프로세스 ${spawns.length}${spawns.length ? ': ' + spawns.slice(0, 5).map(s => s.fn + ' ' + s.cmd).join(', ') : ''})`);
+  ok(jMt.own.length === 0, `P3 NSCM .vibe 파일 ${names.length}개 수정 시각 같음 (이 프로세스가 바꾼 파일 ${jMt.own.length}${jMt.own.length ? ': ' + top5(jMt.own) : ''}, 다른 프로세스 ${jMt.other.length})`);
 
   // P4
   const own = writes.filter(w => under(w.path, NSCM)).map(w => `${w.fn} ${w.path}`);
@@ -201,6 +237,22 @@ try {
   ok(!inits.some(x => x[0] === 'killAll'), 'P6 서버 프로세스 정리(killAll) 안 부름');
   result.errlog = notes;
   ok(notes.length === 0, `P6 orch-errlog 기록 ${notes.length}건${notes.length ? ': ' + notes.join(' / ') : ''}`);
+
+  // P7 판정 함수 표본(개선안 20261214145813_INC)
+  const BJ = '.vibe/orch/batch.json', bjAbs = path.join(NSCM, BJ);
+  const t1 = judgeChanged([BJ], []);
+  ok(t1.own.length === 0 && t1.other.length === 1 && infoLine(t1.other) === `INFO 다른 프로세스가 바꾼 파일 ${BJ}`, `P7 표본 쓰기 기록에 없는 batch.json 변경 = 실패 ${t1.own.length}, ${infoLine(t1.other)}`);
+  const t2 = judgeChanged([BJ], [{ fn: 'writeFileSync', path: bjAbs }]);
+  ok(t2.own.length === 1 && t2.own[0] === BJ && t2.other.length === 0, `P7 표본 쓰기 기록에 있는 batch.json 변경 = 실패 ${t2.own.length}(${top5(t2.own)})`);
+  const w0 = writes.length, sp0 = spawns.length;
+  trapOn();
+  fs.promises.writeFile(path.join(TMP, 'no_dir', 'p7.txt'), 'x').catch(() => { }); // 없는 폴더 = 실제로 쓰지 않음, 호출 기록만 확인
+  cp.spawnSync(process.execPath, ['-e', '0']);
+  trapOff();
+  const pw = writes.slice(w0).filter(w => w.fn === 'promises.writeFile');
+  ok(pw.length === 1, `P7 표본 fs.promises.writeFile 쓰기 기록 ${pw.length}건`);
+  const sp = spawns.slice(sp0); spawns.length = sp0;
+  ok(sp.length === 1, `P7 표본 전환 구간 자식 프로세스 실행 = 실패 ${sp.length}건(${sp.map(s => s.fn).join(', ')})`);
 } catch (e) { fails++; trapOff(); console.log('FAIL 예외 ' + (e && e.stack || e)); diff.push(`예외 ${e && e.message}`); }
 finally {
   if (ENV0 === undefined) delete process.env.VIBE_PROJECT; else process.env.VIBE_PROJECT = ENV0;

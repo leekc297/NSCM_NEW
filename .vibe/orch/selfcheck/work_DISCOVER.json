@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15 03:49:50",
+ "at": "2026-12-16 06:46:00",
  "days": 3,
  "totals": {
   "D1": 2,
-  "D7": 3
+  "D7": 4
  },
  "clusters": [
   {
@@ -55,69 +55,25 @@
    "key": "D1|CHANGELOG",
    "kind": "D1",
    "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 10,
-   "screens": [],
-   "refs": [
-    "tools/VibeManager/CHANGELOG.md:6",
-    "tools/VibeManager/CHANGELOG.md:14",
-    "tools/VibeManager/CHANGELOG.md:22",
-    "tools/VibeManager/CHANGELOG.md:30",
-    "tools/VibeManager/CHANGELOG.md:38",
-    "tools/VibeManager/CHANGELOG.md:53",
-    "tools/VibeManager/CHANGELOG.md:61",
-    "tools/VibeManager/CHANGELOG.md:69",
-    "tools/VibeManager/CHANGELOG.md:77",
-    "tools/VibeManager/CHANGELOG.md:85"
-   ],
-   "samples": [
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:6",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BATCH JOB 멈춤을 고치는 안 판정(stallFix)이 사건 칸이 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:14",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AI 주간 한도 조회를 별도 스레드(offthread.js)에서 실행해 ] 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 2건: 반영 뒤 확인: 창 다시 로드 뒤 24시간 동안 ai_usage_state.json fails 중 host_block.jsonl 멈춤 구간과 겹치는 ECONNRESET, ECONNABORTED 건수. / 지금 값 20건, 기대값 0건."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:22",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 열린 일 장부가 사건 자신의 개선안이 열려 있으면 담당 칸이 다른 안으로] 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 2) 실제 기록: 자기 개선안이 열린 사건 26건(00:42)의 worklist.json wait 가 '개선안 <id> 진행' 또는 '조치 중'이고, 반영 뒤 그 사건에 새 '열린 일 장부' 다시 넘김 기록 0건."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:30",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 새 감지기에 시험 운영 단계를 둠: 실제 기록으로 1번 판정받기 전에는 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:38",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 세션에 끊기는 시각을 알리고, 시간 제한으로 끊긴 반영의 편집을 보] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:53",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 뒤 게이트 합격 판정을 함수 1개로 모아 먼저 종료한 안, 묶음에 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:735f591e",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 735f591e VM 기능개선3",
    "count": 3,
    "screens": [],
    "refs": [
-    "세션 735f591e 2026-12-14 13:19",
-    "세션 735f591e 2026-12-14 13:21"
+    "tools/VibeManager/CHANGELOG.md:40",
+    "tools/VibeManager/CHANGELOG.md:44",
+    "tools/VibeManager/CHANGELOG.md:57"
    ],
    "samples": [
     {
-     "ref": "세션 735f591e 2026-12-14 13:19",
-     "text": "이전 판과의 대조 여부는 미확인 |"
+     "ref": "tools/VibeManager/CHANGELOG.md:40",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 전 사본, 되돌리기의 파일 복사를 일시 잠김 때 다시 시도하고, 사] 사용자(2026-12-16 06:25): 개선안 20261215023414_SELF 승인(VM 자가진단 S5 orch-improve.replayTake | UNKNOWN: unknown error, copyfile '<path>' -> '<path>'). 근거 = (1) .vibe/orch/vm_errors.jsonl 2026-12-14T13:32:23 orch-improve.restore "
     },
     {
-     "ref": "세션 735f591e 2026-12-14 13:19",
-     "text": "| J20261127_103949 작업 정리 | 미확인 |"
+     "ref": "tools/VibeManager/CHANGELOG.md:44",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 전 사본, 되돌리기의 파일 복사를 일시 잠김 때 다시 시도하고, 사] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "세션 735f591e 2026-12-14 13:21",
-     "text": "미확인:** 자가진단에서 오류가 사라졌는지는 창을 다시 로드한 뒤 `vm_errors.jsonl` 에 새 기록이 없는지로 확인합니다."
+     "ref": "tools/VibeManager/CHANGELOG.md:57",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tanstack-table-v8 화면 틀을 만들고 gen.js 허용 그리] 미확인: 반영 뒤 확인 1건: 그 안으로 flow.js --until G7 실행 시 genOk = 화면 수(반영 전 미측정)."
     }
    ]
   },
@@ -125,12 +81,13 @@
    "key": "D7|session:0af975be",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
-   "count": 3,
+   "count": 4,
    "screens": [],
    "refs": [
     "세션 0af975be 2026-12-14 11:33",
     "세션 0af975be 2026-12-14 11:52",
-    "세션 0af975be 2026-12-14 11:55"
+    "세션 0af975be 2026-12-14 11:55",
+    "세션 0af975be 2026-12-15 16:12"
    ],
    "samples": [
     {
@@ -144,6 +101,39 @@
     {
      "ref": "세션 0af975be 2026-12-14 11:55",
      "text": "Word, PPT, Excel 파일 안과 나머지 `Doc` 하위 폴더는 미확인입니다."
+    },
+    {
+     "ref": "세션 0af975be 2026-12-15 16:12",
+     "text": "측정이 계속 돌고 있는지 멈췄는지는 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:a30c9ee1",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 a30c9ee1 VM 생성엔진·검사엔진 전체 오류 점검·보완",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "세션 a30c9ee1 2026-12-15 11:25",
+    "세션 a30c9ee1 2026-12-15 13:32"
+   ],
+   "samples": [
+    {
+     "ref": "세션 a30c9ee1 2026-12-15 11:25",
+     "text": "상한 적용 미확인: 11:24:09 에 VS Code 창이 다시 로드된 뒤 분석 서버가 아직 뜨지 않았습니다(11:24:51 조회, 프로세스 0건)."
+    },
+    {
+     "ref": "세션 a30c9ee1 2026-12-15 11:25",
+     "text": "VMA 실화면에서 메모리 부족 상태로 글이 실행되는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 a30c9ee1 2026-12-15 13:32",
+     "text": "12-10 에 전역 설정을 바꾼 주체는 미확인입니다."
+    },
+    {
+     "ref": "세션 a30c9ee1 2026-12-15 13:32",
+     "text": "Source Upload 쪽 수정은 VS Code 창 다시 로드 뒤 적용되고, push 는 실행하지 않아 미확인입니다."
     }
    ]
   },
@@ -151,32 +141,46 @@
    "key": "D7|session:2ae3fef0",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 2ae3fef0 VM 기능개선 -  지정 2",
-   "count": 2,
+   "count": 1,
    "screens": [],
    "refs": [
-    "세션 2ae3fef0 2026-12-14 13:15",
     "세션 2ae3fef0 2026-12-14 13:23"
    ],
    "samples": [
-    {
-     "ref": "세션 2ae3fef0 2026-12-14 13:15",
-     "text": "| 실제 컨설팅에서 스킬 사용 (당시 미확인) | 11-30 ~ 12-02 보고서 4건에 `frontend-design` 사용 기록 있음."
-    },
     {
      "ref": "세션 2ae3fef0 2026-12-14 13:23",
      "text": "실제 자동 컨설팅은 아직 돌지 않아 실행 결과는 미확인이고, 커밋하지 않았습니다."
     }
    ]
+  },
+  {
+   "key": "D7|session:735f591e",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 735f591e VM 기능개선3",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "세션 735f591e 2026-12-14 13:19"
+   ],
+   "samples": [
+    {
+     "ref": "세션 735f591e 2026-12-14 13:19",
+     "text": "이전 판과의 대조 여부는 미확인 |"
+    }
+   ]
   }
  ],
- "cluster_count": 5,
+ "cluster_count": 6,
  "ignored": {
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
   "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
   "_ENGINE_MASTER.md:2005·2007 L1 20 → 4 → 0, work_LOCKFACTS.js": 1,
   "B20261130_104034.md:4 진행 39/39, 80행 마무리 12-01 01:25:43(사람 결정": 1,
-  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1
+  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
+  "세션 2ae3fef0 줄 126 같은 행에 11-30~12-02 보고서 4건 frontend-design 사": 1,
+  ".vibe/jobs 작업 폴더 17개에 J20261127_103949 없음(2026-12-16 04:4x 확": 1,
+  "vm_errors.jsonl 'undefined is not a function' 마지막 794행 12-14": 1
  },
  "ignore_zero": [
   {
@@ -242,5 +246,5 @@
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "6f0041258992d1b03acec9d928e688d169321f28"
+ "fingerprint": "5e00de85829c007813a824f83e8551972e7dfcd3"
 }

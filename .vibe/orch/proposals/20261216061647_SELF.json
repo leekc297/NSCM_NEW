@@ -1,0 +1,30 @@
+{
+  "id": "20261216061647_SELF",
+  "at": "2026-12-16T06:16:47+09:00",
+  "ms": 1797369407866,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 표본 grid_columns 라벨 정렬 순서 rules 열 actions 내용 호출 주소 머리글 별칭 누락",
+  "title": "p11 표본 grid_columns '라벨', '정렬 순서', rules '열', actions '내용', '호출 주소' 머리글 별칭 누락",
+  "evidence": "반영 뒤 %TEMP%/p11_after/_summary.json: '필수 열 없음: label' 35건, '열 '라벨' 값 표현 못 함(grid_columns.csv 행)' 70건, '열 '정렬 순서' 값 표현 못 함' 10건, rules '열' 16건, actions '내용' 26건, '호출 주소' 18건. 표본 TST0002 md 30줄 머리글 '라벨', '정렬 순서'",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+  ],
+  "before_after": "ALIASES grid_columns label 에 '라벨', data_sort 에 '정렬 순서', rules columns 에 '열', actions meaning 에 '내용', endpoint 에 '호출 주소' 추가",
+  "verify": "python -B -u tools/packs/spec/doc-spec/gen/spec_build.py --project . Doc/vm_multi_project/p11/sample_src --out <임시 폴더>: 지금 grid_columns 35행 미해결 35, '필수 열 없음: label' 35건 → grid_columns 미해결 0, label 없음 0건. spec_xlsx, spec_md, spec_crosscheck --selftest 통과",
+  "rollback": "추가한 별칭 5개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213111158_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797371526103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

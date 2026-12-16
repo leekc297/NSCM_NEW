@@ -1,0 +1,75 @@
+{
+ "id": "SCP0087",
+ "uiName": "MDM Class Master",
+ "menuPath": "SCP> Supply Master> MDM Class Master",
+ "captures": [
+  "captures/SCP0087.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0087/",
+  "Doc/asisfacts/screens/SCP0087/"
+ ],
+ "buttons": [
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "MDM 품목 Class(CLASS_ID)별 Item Type, Process Group, Process Detail 을 조회하고 수정하는 화면",
+ "pages": [
+  {
+   "title": "MDM Class Master",
+   "keyPoint": "",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.645,
+     "y": 0.195
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.222
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Class ID, Class Name: 입력한 글자가 들어간 행을 조회함. 비우면 전체 조회",
+      "Active: ALL, Y, N 중 선택. Use Flag 값으로 거름"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Save(F7): 수정한 행을 저장함. 성공하면 \"성공적으로 저장되었습니다.\", 실패하면 \"저장에 실패하였습니다.\" 메시지 표시",
+      "수정한 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Insert, Delete 버튼 없음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "MDM Class Master 그리드",
+     "lines": [
+      "입력 가능: Item Type, Process Group, Process Detail. 자유 입력이며 필수 칸 없음",
+      "Class ID, Class Name, Level, Level 1~4 Code, Name, ID, Use Flag: 입력 불가",
+      "Insert ID, Insert Time, Update ID, Update Time: 저장 때 채워지며 입력 불가",
+      "Level 1~4 제목은 2단 헤더로 묶여 보임"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "품목 Class 목록(SCM_MST_ITEM_CLASS_M)의 Class ID 별로 Item Type, Process Group, Process Detail 값을 지정하는 기준정보 화면임",
+  "위쪽 조회 조건, 버튼 줄, MDM Class Master 그리드로 구성됨. 행 추가, 삭제 기능 없음",
+  "Search(F5) → Item Type, Process Group, Process Detail 수정 → Save(F7) 순서로 작업함. 저장 뒤 다시 조회됨"
+ ]
+}

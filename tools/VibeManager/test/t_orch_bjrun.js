@@ -93,7 +93,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
     { const a = ss.slice(ss.indexOf('const fin = []; const flushEnd'), ss.indexOf('/** 창 로드 기록이 있는')); const lines = a.split('\n');
       const endLines = lines.filter(l => /notifier\(|say\('auto', \{ text: `자가 보완 (?:병렬 반영 끝|자동 반영 \$)/.test(l));
       const deferred = endLines.every(l => /fin\.push\(\(\) => /.test(l) || /\}\); \}\);\s*$/.test(l));
-      chk('20261202053230_SELF 반영 끝 알림 = applying 비운 뒤', a.length > 0 && endLines.length === 3 && deferred && (a.match(/fin\.push\(/g) || []).length === 2 && (a.match(/applying = false; applyIds = \[\]; flushEnd\(\);/g) || []).length === 2, JSON.stringify({ n: endLines.length, deferred })); } }
+      chk('20261202053230_SELF 반영 끝 알림 = applying 비운 뒤', a.length > 0 && endLines.length === 3 && deferred && (a.match(/fin\.push\(/g) || []).length === 2 && (a.match(/applying = false; applyIds = \[\]; (?:lastAutoApplyEndMs = Date\.now\(\); )?flushEnd\(\);/g) || []).length === 2, JSON.stringify({ n: endLines.length, deferred })); } }
   reset(); z.scSt = { applying: true }; z.props = [{ id: 'P1', title: '가 안', auto: true, status: 'approved', autoMs: 7 }, { id: 'P2', title: '나 안', auto: true, status: 'pending' }]; z.m = { status: z.scSt }; ev('scTrack(m)'); c = cards2();
   chk('SELF_2 반영 게이트 = 안 제목, id', c.length === 1 && /가 안/.test(c[0]) && /P1/.test(c[0]) && /게이트/.test(c[0]), c[0]);
   chk('SELF_2 같은 AI 카드 = 겹치지 않음', cards2([{ label: '개선안 반영 가 안' }]).length === 0 && cards2([{ label: '개선안 반영 다른 안' }]).length === 1);
@@ -157,4 +157,22 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   chk('R374 요청 안 3/9 = 막대 바로 아래 줄', /<div class="a-bar"><i[^>]*><\/i><\/div><div class="a-l3 a-bjin">이 요청 안 3\/9 완료<\/div>/.test(h1), h1.slice(0, 900));
   ctx.bjD.proj = null; const h2 = cards()[0]; const l2 = (h2.match(/<div class="a-l1">[\s\S]*?<\/div>/) || [''])[0];
   chk('R374 proj 없음 = st.title, 요청 안 진행률은 아래 줄', /<b>종전 이름<\/b>/.test(l2) && /이 요청 안 3\/9 완료/.test(h2), l2); }
+/* 개선안 20261213170854_SELF(사용자 지시 R586): 실행 카드 머리 줄 = 이름 바로 뒤 상태 칩(실행 중, 대기) + 경과 시간 */
+{ const i2 = src.indexOf('function aStChip('), j2 = src.indexOf('function aRun(', i2);
+  chk('R586 공용 칩 함수 있음', i2 > 0 && j2 > i2);
+  const ctx2 = { KO: true, esc: x => String(x == null ? '' : x).replace(/</g, '&lt;').replace(/"/g, '&quot;') }; vm.createContext(ctx2); vm.runInContext(src.slice(i2, j2), ctx2);
+  const ev2 = x => vm.runInContext(x, ctx2);
+  chk('R586 실행 중 칩', ev2('aStChip(aStRun())') === '<span class="a-st run">실행 중</span>');
+  const w = ev2('aStChip(aChainSt({screen:"SCP0028"},{waits:[{screen:"SCP0028",kind:"load",why:"부하 입장 대기"}]}))');
+  chk('R586 체인 대기 = 같은 화면 대기 사유', w === '<span class="a-st wait" title="부하 입장 대기">대기 · 부하 입장 대기</span>', w);
+  chk('R586 체인 다른 화면 대기 = 실행 중', ev2('aChainSt({screen:"SCP0028"},{waits:[{screen:"SSP0014",why:"잠금"}]})[0]') === 'run');
+  chk('R586 대기 사유 없으면 종류', ev2('aChainSt({screen:"A"},{waits:[{screen:"A",kind:"lock"}]})[1]') === '대기 · lock');
+  chk('R586 waits 없음 = 실행 중', ev2('aChainSt({screen:"A"},{})[0]') === 'run');
+  chk('R586 BATCH JOB 칩이 공용 함수를 씀', /const chip=aStChip;/.test(src));
+  const aRunSrc = src.slice(src.indexOf('function aRun(d){'), src.indexOf('for(const r of d.resume||[])'));
+  chk('R586 체인 카드 이름 뒤 칩, 경과', /<b>'\+esc\(c\.screen\|\|'-'\)\+'<\/b>'\+aStChip\(aChainSt\(c,d\)\)\+'<span class="a-sp">/.test(aRunSrc));
+  chk('R586 VMW 작업 running 0 = 대기', /<b>'\+'VMW'\+'<\/b>'\+aStChip\(\(j\.running\|\|0\)>0\?aStRun\(\):aStWait\(''\)\)\+'<span class="a-sp">/.test(aRunSrc));
+  chk('R586 AI 카드 이름 뒤 칩', /replace\('<\/b>',function\(m\)\{ return m\+aStChip\(aStRun\(\)\)\+'<span class="a-sp">/.test(aRunSrc));
+  chk('R586 스크립트 카드 이름 뒤 칩', /'<\/b>'\+aStChip\(aStRun\(\)\)\+'<span class="a-sp">'\+elT\(elAt\('p'/.test(aRunSrc));
+  chk('R586 etc card() 이름 뒤 칩', /<b>'\+nm\+'<\/b>'\+aStChip\(st\|\|aStRun\(\)\)\+'<span class="a-sp">/.test(src)); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

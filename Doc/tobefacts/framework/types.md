@@ -1,4 +1,4 @@
-# types (109)
+# types (110)
 
 사용 수 내림차순. **신규 화면은 여기 있는 것만 쓴다** — 없으면 사전(map_control.csv) 보완 제안이 먼저(룰 23).
 
@@ -14,17 +14,17 @@
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **RawFlexGridColumnConfig** | `@foundation/models` | 422 |  |  |
-| **PageProps** | `@foundation/models` | 154 |  |  |
-| **HotkeyConfig** | `@foundation/models` | 142 |  |  |
-| **ComboResponse** | `@foundation/models` | 117 |  |  |
-| **FlexGridColumnConfig** | `@foundation/models` | 84 |  |  |
+| **RawFlexGridColumnConfig** | `@foundation/models` | 465 |  |  |
+| **PageProps** | `@foundation/models` | 167 |  |  |
+| **HotkeyConfig** | `@foundation/models` | 149 |  |  |
+| **ComboResponse** | `@foundation/models` | 118 |  |  |
+| **FlexGridColumnConfig** | `@foundation/models` | 91 |  |  |
 | **ComboParam** | `@foundation/models` | 32 |  |  |
 | **LookupResponse** | `@foundation/models` | 7 |  |  |
+| **NumberInputRule** | `@foundation/utils` | 2 |  | 숫자 컬럼 입력 제한 규칙. 값이 없는 항목은 제한하지 않는다. |
+| **ApiResponse** | `@foundation/models` | 1 |  |  |
 | **Menu** | `@foundation/models` | 1 |  |  |
-| **NumberInputRule** | `@foundation/utils` | 1 |  | 숫자 컬럼 입력 제한 규칙. 값이 없는 항목은 제한하지 않는다. |
 | **SalesSite** | `@foundation/models` | 1 |  |  |
-| **ApiResponse** | `@foundation/models` | 0 |  |  |
 | **BizType** | `@foundation/models` | 0 |  |  |
 | **Bucket** | `@foundation/models` | 0 |  |  |
 | **ComboCascadeRule** | `@foundation/utils` | 0 |  | 화면이 코드로 든 cascade 표 1건 — 행 컬럼(rowKey) 값으로 콤보 응답 컬럼(comboKey)을 맞춘다. 두 이름은 다를 수 있다 (행 END_CUSTOMER40 <-> 콤보 END_CUSTOMER 등). |
@@ -83,12 +83,13 @@
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **ColumnLayoutRow** | `@shared/components` | 16 |  |  |
+| **ColumnLayoutRow** | `@shared/components` | 19 |  |  |
+| **ColumnWidthAutoSave** | `@shared/components` | 15 |  | 컬럼 폭 자동 저장 설정 — DataGrid `columnWidthAutoSave` prop. 헤더 경계 드래그로 바뀐 폭을 컬럼 설정 팝업(ColumnLayoutModal) OK 와 같은 개인화 저장소에 남긴다. 주의: menuId/sheetName |
+| **GridLayoutRow** | `@shared/components` | 4 |  | 그리드 적용용으로 파싱한 레이아웃 1행. |
 | **WeekOfMonth** | `@shared/lib` | 2 |  | 수량/금액 Bucket 배분 공통 유틸 — 화면 recalc(표시) 배분용 순수 함수. // // 룰1 (월 → 주): 월 수량 입력 시 주별 "월내 기여 일수" Rate 산출 후 주별 배분. // 끝자리(rounding 잔여)는 마지막 주차에 +/- |
 | **CascadeNode** | `@shared/components` | 1 |  | 계층 선택지 트리 노드 — value/label 과 선택 시 펼쳐질 하위(children). // children 이 없으면 잎(최종 선택)이다. |
 | **ColumnMetaRow** | `@shared/components` | 1 |  | admin 컬럼 메타 1행 중 컬럼 설정 팝업이 쓰는 부분 (`/admin/menu/{mnuId}/column` = GridColumn DTO). |
 | **DualListColumn** | `@shared/components` | 1 |  | 공용 Column Setting dual list (2026-06-20 신설 / 2026-07-01 디자인 개편 + 우측 D&D 순서이동): // AS-IS DM0002_TitleSetForm_Popup.cs 의 Base/User dual list 동 |
-| **GridLayoutRow** | `@shared/components` | 1 |  | 그리드 적용용으로 파싱한 레이아웃 1행. |
 | **SsoUserRow** | `@shared/components` | 1 |  | COM0010 ssoUser 응답 행 — multiCheckbox 모드의 setSelectedValues 가 그대로 넘긴다. |
 | **BaseTabState** | `@shared/stores` | 0 |  |  |
 | **CascadeDropdownProps** | `@shared/components` | 0 |  |  |

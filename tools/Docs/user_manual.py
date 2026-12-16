@@ -594,7 +594,9 @@ def cmd_prep(a):
                 if not s and code != sc['id']:
                     s, how = match_capture(cap, sc)
                 if s:
-                    part.append(((fi, s['no']), code, s, f'파일 {fi} {how}' if len(caps) > 1 else how, s['title'] or sc['name']))
+                    # 2026-12-16 사용자(SCP, SSP 캡처 폴더): png 파일 이름 = 화면ID 라 장표 제목이 ID 뿐이면 사내 메뉴 이름을 씀(uiName, 메뉴 경로가 ID 로 나오던 것)
+                    ttl = s['title'] if s['title'] and not re.fullmatch(r'[A-Z]{2,4}\d{4}(_\d{1,2})?', s['title']) else ''
+                    part.append(((fi, s['no']), code, s, f'파일 {fi} {how}' if len(caps) > 1 else how, ttl or sc['name']))
         for e in part:
             seen.add(e[1])
         entries += part
@@ -641,6 +643,11 @@ def cmd_prep(a):
         if code in moved and files:
             set_capture_id(moved[code], code)
     plan['order'] = [e[1] for e in entries]
+    # 2026-12-16 사용자: 이 매뉴얼에서만 뺄 화면 = _inputs.json menuExclude(예 SSP 의 DMF0045. 화면 범위 규칙 exclude 는 모든 모듈에서 빠지므로 쓰지 않음)
+    mex = {str(x).strip().upper() for x in (inp.get('menuExclude') or []) if str(x).strip()}
+    if mex:
+        plan['order'] = [c for c in plan['order'] if mid(c) not in mex]; plan['menuExclude'] = sorted(mex)
+        out(f'매뉴얼 제외 화면 {", ".join(sorted(mex))}(_inputs.json menuExclude)')
     plan['orderRule'] = '화면 장표 = 최신 UI 캡처 파일 화면 목록 순서, 계층도 = 사내 메뉴(SCM_ADM_MNU_M) 묶음과 SORT_ORD'
     for m in mods:  # 계층도 = 모듈 순서 → 사내 메뉴 묶음, SORT_ORD
         for g in menu_tree(m):
@@ -728,15 +735,51 @@ def texts_of(c):
     return [x for x in t if str(x).strip()]
 
 
+# 2026-12-16 사용자 지시(매뉴얼 문장을 직접 고친 뒤 '앞으로도 이렇게 변경되도록'): 매뉴얼 용어. 긴 것부터 바꿈.
+#   check = 예전 표현이 남으면 [FAIL], build = 내용 파일에 남아 있어도 장표에는 바꾼 표현으로 넣음
+WORD_MAP = [tuple(x) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'user_manual_words.json'), encoding='utf-8'))['words']]  # 사용자 지정 매뉴얼 용어 2026-12-16
+_WORD_RE = [(re.compile(re.escape(o) + r'(?![가-힣])'), n, o) for o, n in WORD_MAP]
+
+
+def fix_words(s):
+    """WORD_MAP 치환(문자열). 뒤에 한글이 붙으면 다른 낱말의 일부라 바꾸지 않음"""
+    if not isinstance(s, str):
+        return s
+    for rx, new, _ in _WORD_RE:
+        s = rx.sub(new, s)
+    return s
+
+
+def fix_words_obj(o):
+    """content json 전체(dict, list 안 문자열)에 fix_words 적용. 경로(captures, facts), 좌표는 문자열이 아니거나 해당 낱말이 없음"""
+    if isinstance(o, dict):
+        return {k: (v if k in ('captures', 'facts', 'id') else fix_words_obj(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [fix_words_obj(x) for x in o]
+    return fix_words(o)
+
+
+def word_hits(c):
+    hits = []
+    for s in texts_of(c):
+        for rx, new, old in _WORD_RE:
+            if rx.search(str(s)):
+                hits.append(f'매뉴얼 용어 «{old}» → {new}')
+    return list(dict.fromkeys(hits))
+
+
 def style_hits(c):
     """문장 규칙(tools/VibeManager/rules/50_DOC_STYLE.md) 위반 → ['종류 «걸린 표현»']"""
     try:
         sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style
     except Exception as e:
         return [f'문장 규칙 검사 실행 안 됨: {e}']
-    hits = []
+    hits = word_hits(c)
+    keep = [n for _, n in WORD_MAP]  # 사용자가 정한 매뉴얼 용어는 문장 규칙 추상어 검사에서 뺌
     for s in texts_of(c):
         for kind, frag, hint in doc_style.check_text(str(s)):
+            if frag and any(frag in k for k in keep):
+                continue
             hits.append(f'문장 규칙 {kind} «{frag}» → {hint}')
     return hits
 
@@ -1198,7 +1241,7 @@ def cmd_build(a):
     hier_pos = len(prs.slides)  # 계층도는 화면 장표를 만든 뒤 이 자리로 옮김
     if tm['section'] is not None:
         dup_slide(prs, tm['section'])
-    content = lambda sid: rj(os.path.join(d, 'content', f'{sid}.json'), {}) or {}
+    content = lambda sid: fix_words_obj(rj(os.path.join(d, 'content', f'{sid}.json'), {}) or {})  # 2026-12-16 매뉴얼 용어(WORD_MAP)
     lay = content('_LAYOUT')
     if tm['layout'] is not None and lay.get('captures'):
         render_layout(prs, tm['layout'], lay, d)
@@ -1251,6 +1294,15 @@ def cmd_build(a):
     nm = [g for g in plan['groups'] for sc in g['screens'] if sc['id'] not in first]
     if nm:
         problems.append(f'장표 없는 화면 {len(nm)}개')
+    # 2026-12-16 사용자 지시 '화면 캡처는 조회 전 상태로 캡처'(10_RULES_KEEP.md H25): 자동 캡처 기록이 있으면 조회 뒤 캡처인지 검사
+    cap_log = os.path.join(d, '_capture_src', '_capture_log.csv')
+    if os.path.isfile(cap_log):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import doc_basis_check
+        cb = doc_basis_check.check_capture(cap_log)
+        for x in cb[:50]:
+            out(f"[FAIL] 캡처 검사: {x['screen']} {x['why']}")
+        if cb:
+            problems.append(f'조회 뒤 캡처 아님 {len(cb)}행({os.path.relpath(cap_log, ROOT)}). manual_capture.js --search 로 다시 찍음')
     for p in problems:
         out(f'[FAIL] {p}')
     if plan.get('notInCapture'):

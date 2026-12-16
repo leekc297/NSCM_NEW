@@ -1,0 +1,132 @@
+{
+  "id": "20261216005310_SELF",
+  "at": "2026-12-16T00:53:10+09:00",
+  "ms": 1797349990123,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/perf_check/perf_check.py|일괄실행파일의spool이드라이브없는상대경로임",
+  "title": "사용자 지시 R596 같은 문제: tools/Analysis/perf_check/perf_check.py:150 일괄 실행 파일의 SPOOL 이 드라이브 없는 상대 경로임",
+  "evidence": "규칙 R596 \"사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함\" (원래 지시 2026-12-14 13:46 \"쿼리 실행 시 아래와 같이 오류 메세지 계속 발생 합니다. The filename, directory name, or volume label syntax is incorrect. SP2-0556: 파일 이름이 부적합합니다. TAG,DB_NAME,D_FROM,D_TO,SAVED_AT \"U\") · tools/Analysis/perf_check/perf_check.py:150 tag = tag_of(base); log = tag + '_RESULT.log'  /  161행: 'SPOOL %s APPEND' % log",
+  "targets": [
+    "tools/Analysis/perf_check/perf_check.py"
+  ],
+  "before_after": "log 를 C:\\TRANFILE\\RECEIVE\\PERF\\<tag>_RESULT.log 로 만들고 1201행 셀프테스트 기대 문장을 같이 바꿈",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/perf_check/perf_check.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:48:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:49:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0548"
+    },
+    {
+      "at": "2026-12-16T05:49:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:54:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(40.9초) · 50.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:54:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전 05:50:18: python perf_check.py --selftest = ALL PASS(PASS 20), node t_perf_job.js = ALL PASS → 반영 뒤 05:51:11: py_compile 통과, node --check t_perf_job.js 통과, selftest = ALL PASS(PASS 20, FAIL 0), t_perf_job.js = ALL PASS(FAIL 0). run_all.js 전체는 묶음 지시대로 미실행(VMO 게이트가 묶음 끝에 1회) · 변경 17개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_perf_job.js, Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+      "log": ".vibe\\logs\\2026-12-16T05-49-14_20261216005310SELF_claude_orch.log",
+      "sec": 253,
+      "costUsd": 0.7923969999999999,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/DbConn/_scratch/gen_ssp0200_err.py",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/E2E/run-e2e.cmd",
+        "tools/Harness/harness_pipeline.cmd",
+        "tools/Harness/harness_pkg.cmd",
+        "tools/Harness/harness_repair.cmd",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        ".gitattributes",
+        "Doc/verify/SSP0200/SSP0200_오류내역_ORACLE_20261211.sql",
+        "tools/VibeManager/test/t_trim_done_fix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 클라우드에서 실행할 SQL, bat 의 결과 저장(SPOOL) 경로는 클라우드 작업 폴더(C:\\TRANFILE\\RECEIVE) 아래 고정 폴더로 두고, 치환 변수로 만든 파일 이름은 제공 전 SQL*Plus 에서 SPOOL 오류 없이 열리는지 확인함 규칙을 tools/Analysis/perf_check/perf_check.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R596|tools/Analysis/perf_check/perf_check.py",
+  "kind": "fix",
+  "changeKind": "propagate",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367732363,
+  "autoFp": "642d9dcf45",
+  "applyStartMs": 1797367754432,
+  "aiEndMs": 1797368007844,
+  "verifyJudge": {
+    "at": "2026-12-16T05:53:30+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(40.9초) · 50.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0548",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368062539,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py",
+      "tools/VibeManager/test/t_perf_job.js"
+    ],
+    "verify_result": "반영 전 05:50:18: python perf_check.py --selftest = ALL PASS(PASS 20), node t_perf_job.js = ALL PASS → 반영 뒤 05:51:11: py_compile 통과, node --check t_perf_job.js 통과, selftest = ALL PASS(PASS 20, FAIL 0), t_perf_job.js = ALL PASS(FAIL 0). run_all.js 전체는 묶음 지시대로 미실행(VMO 게이트가 묶음 끝에 1회)",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험은 마지막 안 뒤 VMO 게이트 1회)로 미실행. 대신 고친 파일 시험 실행: perf_check.py --selftest ALL PASS 20건, t_perf_job.js ALL PASS. 웹뷰 파일 아님"
+      }
+    ],
+    "obsolete": null,
+    "note": "perf_check.py:138 SPOOL_DIR='C:\\TRANFILE\\RECEIVE\\' 추가, 150행 log = SPOOL_DIR + tag + '_RESULT.log', 155행 머리 주석 '실행 폴더의' 삭제, 1205행 셀프테스트 기대 문장 변경. before_after 의 하위 폴더 PERF 는 쓰지 않음: SQL*Plus SPOOL 은 폴더를 만들지 못하고 클라우드 PC 에 PERF 폴더가 있는지 미확인. 없으면 SP2-0556 이 다시 남. 이미 있는 폴더 C:\\TRANFILE\\RECEIVE 를 씀(memory reference_cloud_pc_receive_folder.md 'HOST mkdir 에 기대지 않는다', gen_run.py:40 과 같은 경로). targets 밖 tools/VibeManager/test/t_perf_job.js:73 기대 문자열 1줄을 같이 고침. 종전 상대 경로 'SPOOL UI_X_RESULT.log APPEND' 를 확인하던 시험이라 그대로 두면 게이트 S2 가 새로 실패함.",
+    "followups": []
+  },
+  "snap": "prop_20261216005310_SELF",
+  "earlyClosed": "2026-12-16T05:54:22+09:00"
+}

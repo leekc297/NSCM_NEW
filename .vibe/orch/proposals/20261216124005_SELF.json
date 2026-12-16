@@ -1,0 +1,42 @@
+{
+  "id": "20261216124005_SELF",
+  "at": "2026-12-16T12:40:05+09:00",
+  "ms": 1797392405197,
+  "source": "self",
+  "status": "pending",
+  "sig": "실행 룰 n find prune timeout 자동 백그라운드 명령 보고 전 종료 un rn",
+  "title": "실행 룰 5) 에 find -prune, timeout, 자동 백그라운드 명령 보고 전 종료 문구 추가(U67 원인, 검증 기대값 바로잡음)",
+  "evidence": "console.jsonl 20261215_192745_claude t=1797331331665 'Command did not complete within its 120s timeout and was moved to the background'. 명령 = nscm-fe find, -not -path 로 node_modules 탐색 계속, timeout 없음(t=1797331212074). 30분 한도 뒤 2턴 추가 결과(t=1797333140071). run-rule.js:17 지금 원문 '5) 30초 넘을 수 있는 실행은 시간 제한, 출력은 파일 또는 python -u, 긴 출력에 tail, grep, head 파이프 금지'. 앞선 반영 20261216021144_INC 는 v2 기대값(지난 실행 U67 건수 감소)이 orch-usercheck.js:2121 집계 방식과 맞지 않아 orch-verify.js:155 에서 fail (반영 실패한 20261216021144_INC 를 고친 안 · 원인 검증 v2 기대값이 틀림. 안은 U67 건수가 '이 실행 1건'에서 준다고 기대했으나 orch-usercheck.js:2121 postReportNoInput 은 events.jsonl 의 지난 실행을 24시간 동안 셈. 2026-12-15 20:12 VMA 실행 기록은 문구 변경과 무관하게 1건으로 남음. 반영 세션이 v2 기대값을 스스로 바꿔 pass 로 냈고 orch-verify.js:152-155 가 인정 안 된 기대값 바로잡음을 fail 로 바꿔 orch-verify.js:168 '실행한 항목 실패 1건(v2)' 으로 2026-12-16 12:32:12 반영 실패, 편집 되돌림. 안의 편집 자체는 통과함: run-rule.js SYNTAX_OK, doc_style 위반 0, t_wb_vma_bgonly BGONLY_OK, t_longsess, t_orch_busy, t_tokwatch, t_wb_priority, t_model_list 종료코드 0)",
+  "targets": [
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js",
+    "tools/VibeManager/test/t_longsess.js",
+    "tools/VibeManager/test/t_model_list.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_tokwatch.js",
+    "tools/VibeManager/test/t_wb_priority.js"
+  ],
+  "before_after": "전: A-13 5) 는 '30초 넘을 수 있는 실행은 시간 제한' 만 적음. 후: run-rule.js:17 5) 끝에 'find 는 -prune 으로 node_modules 를 빼고 timeout 을 검', '자동으로 백그라운드로 넘어간 명령은 보고 전에 끝내거나 TaskStop 으로 멈춤' 문구를 더함. t_wb_vma_bgonly.js ⑦ 절에 이 문구 포함 검사 1개 추가. 다른 시험 5개는 NOTE 문구 길이나 내용 검사가 깨질 때만 고침",
+  "verify": "1) Grep '-prune' tools/VibeManager/run-rule.js: 반영 전 0건 → 반영 뒤 기대 1건. 2) Grep 'TaskStop' tools/VibeManager/run-rule.js: 반영 전 0건 → 반영 뒤 기대 1건. 3) node tools/VibeManager/test/t_wb_vma_bgonly.js: 원문 chk 38개 중 '⑦' 검사 1개(213줄, 실행 결과는 반영 전 미측정) → 반영 뒤 기대 chk 39개, '⑦' PASS 줄 2개, FAIL 0, 종료코드 0. 4) 반영 뒤 확인(later): 반영 시각 뒤 시작한 VMA 실행의 U67 건수 0. 2026-12-15 20:12 지난 실행 1건은 24시간 집계(orch-usercheck.js:2121)에 남으므로 기대값에 넣지 않음. 반영 전 미측정",
+  "rollback": "백업 태그의 run-rule.js, t_wb_vma_bgonly.js 로 되돌림. 문구 1줄과 검사 1개만 빠짐",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 12:40:05",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261216021144_INC 에서): U67 검증 기대값을 '이 실행 1건 → 감소'에서 '새 실행 기준 0건'으로 바로잡음"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261216021144_INC",
+  "repairRoot": "20261216021144_INC",
+  "repairDepth": 1
+}

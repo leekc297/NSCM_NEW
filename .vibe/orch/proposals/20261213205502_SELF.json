@@ -3,7 +3,7 @@
   "at": "2026-12-13T20:55:02+09:00",
   "ms": 1797162902462,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn_gates.py 게이트 n 판정에서 기준 결과에 있는 차이와 사본 루트 글자 차이를 빼기",
   "title": "p9_gates.py 게이트 3 판정에서 기준 결과에 있는 차이와 사본 루트 글자 차이를 빼기",
   "evidence": "g3 pass 는 3경우 종료 코드 0 과 종전 계산 대비 차이 0 을 요구함. p12/gate3_paths.json(2026-12-09 09:42:30)도 종료 코드 1, 차이 3키이고 저장소에서도 3키 차이가 남. 기준에 없는 18키는 사본 루트를 저장소 루트로 바꾸면 baseline.json 과 같음",
@@ -18,13 +18,159 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:39:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:40:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:39:28), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1039"
+    },
+    {
+      "at": "2026-12-16T10:40:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T10:42:06+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 1개(p9_gates.py AI 편집 3건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T10:43:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:47:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9883, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1044"
+    },
+    {
+      "at": "2026-12-16T10:48:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 10:50:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T10:50:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 10:50:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216105005_SELF"
+    },
+    {
+      "at": "2026-12-16T10:50:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 10:48:40 반영 전 new_cause_diff 18 pass False → 10:49:38 반영 뒤 new_cause_diff 0 pass True(compare.json ok=True). py_compile COMPILE_OK, --selftest 'SELFTEST PASS'(⑫ 추가). 전체 시험 run_all.js 는 지시대로 실행 안 함(VMO 게이트 몫) · 변경 17개 파일 · 대상 목록 밖 변경 11개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/t_orch_selfcheck.js.style.csv, Doc/verify/_vq/INDEX.csv, Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt, Doc/vm_multi_project/p9/patches/docs.diff, Doc/vm_multi_project/p9/patches/e2e.diff",
+      "log": ".vibe\\logs\\2026-12-16T10-48-01_20261213205502SELF_claude_orch.log",
+      "sec": 120,
+      "costUsd": 1.0756259999999997,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/t_orch_selfcheck.js.style.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p9/move_list.csv",
+        "Doc/vm_multi_project/p9/patches/_gen/gen_patches.py",
+        "Doc/vm_multi_project/p9/patches/_gen/virtual_miss.txt",
+        "Doc/vm_multi_project/p9/patches/docs.diff",
+        "Doc/vm_multi_project/p9/patches/e2e.diff",
+        "Doc/vm_multi_project/p9/patches/harness.diff",
+        "Doc/vm_multi_project/p9/patches/index.csv",
+        "Doc/vm_multi_project/p9/patches/packs.diff",
+        "Doc/vm_multi_project/p9/patches/tools_other.diff",
+        "Doc/vm_multi_project/p9/patches/vibemanager.diff",
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:55:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209153724_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797385403515,
+  "autoFp": "b69911f006",
+  "applyStartMs": 1797385681613,
+  "interrupted": true,
+  "aiEndMs": 1797385801360,
+  "verifyJudge": {
+    "at": "2026-12-16T10:50:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1044",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797385804575,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project %TEMP%/p9_rehearsal/NSCM --core %TEMP%/p9_rehearsal/VibeCore --out %TEMP%/p9g3_post_1100 --ref Doc/vm_multi_project/p12 --gates 3 실행함. 반영 전(10:48:40, %TEMP%/p9g3_pre_1050) new_cause_diff 18 pass=False, 2026-12-09 15:31 값과 같음. 반영 뒤(10:49:38) 'gate3_paths.json pass=True', compare.json ok=True"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 new_cause_diff 0, pass true. 반영 뒤 new 0, pass True, ref_known_diff [rulesDir, claudeModel, modelList, claudeModelSet, planModel], root_only_keys_total 54"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/tools/p9_gates.py"
+    ],
+    "verify_result": "2026-12-16 10:48:40 반영 전 new_cause_diff 18 pass False → 10:49:38 반영 뒤 new_cause_diff 0 pass True(compare.json ok=True). py_compile COMPILE_OK, --selftest 'SELFTEST PASS'(⑫ 추가). 전체 시험 run_all.js 는 지시대로 실행 안 함(VMO 게이트 몫)",
+    "obsolete": null,
+    "followups": [
+      {
+        "title": "p1_paths_diff.js 3경우 종료 코드 1 원인 확인(종전 계산 대비 claudeModel, claudeModelSet, planModel 차이 3)",
+        "evidence": "%TEMP%/p9g3_post_1100/gate3_paths.json exit_codes [1,1,1], 각 경우 '종전 계산 대비 같음 32/35, 차이 3 (claudeModel,claudeModelSet,planModel)'. p12/gate3_paths.json 도 [1,1,1]",
+        "targets": [
+          "Doc/vm_multi_project/p1/p1_paths_diff.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "미확인. 모델 키가 시험 HOME 설정에 따라 달라지는 값인지 확인한 뒤 env 키로 분류할지 정함",
+        "verify": "p9_gates.py --gates 3 실행. 지금 exit_codes [1,1,1]. 기대값은 원인 확인 전이라 반영 전 미측정",
+        "rollback": "p1_paths_diff.js 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "note": "g3 판정만 고침. 사본 루트(--project, --core)를 baseline root 로 바꾼 뒤 기준 결과에 없는 차이 키 0 이면 통과. 종료 코드와 종전 계산 대비 차이는 기록만 함. 앞선 반영 20261213204410_SELF, 20261209133852_SELF 와 겹치는 변경 없음"
+  },
+  "snap": "prop_20261213205502_SELF",
+  "earlyClosed": "2026-12-16T10:50:04+09:00"
 }

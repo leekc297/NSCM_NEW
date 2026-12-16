@@ -59,8 +59,74 @@ def run(mid, account=''):
     return j
 
 
+def selftest():
+    """DB 없이 rows() 와 run() 의 개인화 없는 계정 계산 시험(2026-12-16). 전역 connect, OUT, ROOT 를 가짜로 바꾸고 끝에 되돌림."""
+    import tempfile, shutil
+    fails = []
+
+    def ok(name, cond):
+        print(('PASS ' if cond else 'FAIL ') + name)
+        if not cond:
+            fails.append(name)
+
+    class Cur:
+        def __init__(self):
+            self.description, self._r = [], []
+
+        def execute(self, sql, b=None):
+            if 'SCM_MST_TITLESET_USER' in sql:
+                self.description = [('USER_ID',), ('SHEET_NAME',), ('USER_INQUIRY_COLUMN_TYPE_CODE',), ('N',)]
+                self._r = [('U1', 'S1', None, 2)]
+            elif 'SCM_MST_SHEET_MEASURE' in sql:
+                self.description = [('SHEET_NAME',), ('COLUMN_NAME',)]
+                self._r = [('S1', 'M1')]
+            elif 'SCM_MST_SHEET_COLUMNS' in sql:
+                self.description = [('SHEET_NAME',), ('COLUMN_NAME',)]
+                self._r = [('S1', 'C1'), ('S1', 'C2')]
+            else:
+                self.description, self._r = [('A',), ('B',)], [(None, 3)]
+
+        def fetchall(self):
+            return list(self._r)
+
+    class Cx:
+        def cursor(self):
+            return Cur()
+
+        def close(self):
+            pass
+
+    g = globals()
+    saved = {k: g[k] for k in ('connect', 'OUT', 'ROOT')}
+    tmp = tempfile.mkdtemp(prefix='fpm_selftest_')
+    try:
+        c = Cur()
+        ok('(1) rows None -> 빈 문자열', rows(c, 'select A, B from DUAL') == [{'A': '', 'B': 3}])
+        g['connect'] = lambda *a, **k: Cx()
+        g['OUT'] = os.path.join(tmp, 'out')
+        g['ROOT'] = tmp
+        os.makedirs(os.path.join(tmp, 'tools', 'E2E'))
+        with open(os.path.join(tmp, 'tools', 'E2E', 'users.json'), 'w', encoding='utf-8') as f:
+            json.dump({'areas': {'a': [{'id': 'U1'}, 'u2', {'id': 'U2'}]}}, f)
+        j = run('ZZST001', 'u1')
+        ok('(2) no_personal_accounts == [u2]', j['no_personal_accounts'] == ['u2'])
+        ok('(2) account_personal 1행', len(j['account_personal']) == 1)
+        ok('(2) columns 2행, measures 1행', len(j['columns']) == 2 and len(j['measures']) == 1)
+        ok('(2) 출력 파일 생김', os.path.isfile(os.path.join(g['OUT'], 'ZZST001.meta.json')))
+        os.remove(os.path.join(tmp, 'tools', 'E2E', 'users.json'))
+        j = run('ZZST002')
+        ok('(3) users.json 없음 -> []', j['no_personal_accounts'] == [] and j['account_personal'] == [])
+    finally:
+        g.update(saved)
+        shutil.rmtree(tmp, ignore_errors=True)
+    print('ALL PASS' if not fails else f'SOME FAIL {len(fails)}')
+    return 0 if not fails else 1
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     a = sys.argv[1:]
     if '-h' in a or '--help' in a:
         print(__doc__)

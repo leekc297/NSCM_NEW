@@ -464,6 +464,43 @@ def read_text(rel):
     bom = raw.startswith(b'\xef\xbb\xbf')
     return raw, raw[3:].decode('utf-8') if bom else raw.decode('utf-8'), bom
 
+FIXED_ROOT_RE = re.compile(r'Projects[\\/]+NSCM', re.I)
+
+def shell_fixed_lines(rel, ext):
+    """cmd, ps1 파일에서 주석 줄(REM, ::, #, <# #>)을 뺀 실행 줄 중 Projects\\NSCM 고정 경로가 있는 줄 번호 집합.
+    파일이 없으면 None(개선안 20261216105617_SELF)."""
+    p = os.path.join(REPO, rel)
+    if not os.path.exists(p):
+        return None
+    raw = open(p, 'rb').read()
+    if raw.startswith(b'\xef\xbb\xbf'): raw = raw[3:]
+    try: text = raw.decode('utf-8')
+    except UnicodeDecodeError: text = raw.decode('cp949', errors='replace')
+    hits, in_block = set(), False
+    for i, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if ext == 'ps1':
+            if in_block:
+                if '#>' in s:
+                    in_block = False
+                    s = s.split('#>', 1)[1].strip()
+                else:
+                    continue
+            while '<#' in s:
+                head, tail = s.split('<#', 1)
+                if '#>' in tail:
+                    s = head + tail.split('#>', 1)[1]
+                else:
+                    s = head; in_block = True
+            s = s.split('#', 1)[0].strip() if s.startswith('#') else s
+        else:
+            low = s.lower()
+            if low.startswith('::') or low == 'rem' or low.startswith(('rem ', 'rem\t', '@rem ')):
+                continue
+        if s and FIXED_ROOT_RE.search(s):
+            hits.add(i)
+    return hits
+
 VIRT_MISS = []
 
 # ---------------------------------------------------------------- 수동 절(개선안 20261209150720_SELF)
@@ -533,8 +570,14 @@ def main():
                     put(r, '보류', '값을 상대 경로로 바꾸려면 읽는 코드(json.load, require 직접 읽기)가 프로젝트 루트 기준으로 풀어야 함. 읽는 쪽 수정 선행(followup F1)')
             continue
         if ext in ('cmd', 'ps1'):
+            hits = shell_fixed_lines(rel, ext)
             for r in rows:
-                put(r, '수동', '%s 고정 경로. 프로젝트 루트를 얻는 방법(VIBE_PROJECT 또는 vibe_ctx.py 출력) 정한 뒤 수정(followup F2)' % ext)
+                if hits is None:
+                    put(r, '수동', '저장소에 파일 없음')
+                elif int(r['줄']) in hits:
+                    put(r, '수동', '%s 실행 줄에 Projects\\NSCM 고정 경로 남음. 프로젝트 루트를 얻는 방법(VIBE_PROJECT 또는 vibe_ctx.py 출력)으로 수정(followup F2)' % ext)
+                else:
+                    put(r, '그대로', '%s 실행 줄에 Projects\\NSCM 고정 경로 없음(주석 줄 제외, 실행 줄은 프로젝트 루트를 실행 때 얻음)' % ext)
             continue
         if not os.path.exists(os.path.join(REPO, rel)):
             for r in rows: put(r, '수동', '저장소에 파일 없음')

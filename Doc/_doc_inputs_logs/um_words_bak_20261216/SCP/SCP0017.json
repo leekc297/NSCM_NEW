@@ -1,0 +1,83 @@
+{
+ "id": "SCP0017",
+ "uiName": "Production Plan Waterfall",
+ "menuPath": "SCP> Waterfall> Production Plan Waterfall",
+ "captures": [
+  "captures/SCP0017.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0017/",
+  "Doc/asisfacts/screens/SCP0017/"
+ ],
+ "buttons": [
+  "main:SEARCH",
+  "title:SEARCH"
+ ],
+ "definition": "생산 계획 Version 별 Model 생산 계획량을 일, 주, 월 단위로 나란히 조회하고 두 Version 의 차이(Gap)를 보는 조회 화면",
+ "pages": [
+  {
+   "title": "Production Plan Waterfall",
+   "keyPoint": "Gap 을 체크하면 Ver. 를 2개 골라야 함. 1개 또는 3개 이상이면 \"Gap 체크 시 version(2) 선택해야 합니다.\" 메시지가 뜸.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.655,
+     "y": 0.276
+    },
+    {
+     "no": 3,
+     "x": 0.142,
+     "y": 0.315
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Ver., Operation group, Period: 필수. 비어 있으면 \"{0} 값은 필수 입력 항목입니다.\" 메시지가 뜸",
+      "권한이 있는 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회되지 않음",
+      "Ver.: Div 에 등록된 생산 계획 Version 이 나옴. 복수 선택 가능. 고르면 Period 가 Version 기준으로 다시 채워짐",
+      "Plant Site, Line: Div, Operation group 에 맞는 값만 콤보에 나옴. 복수 선택 가능",
+      "Model/Nickname, Material: 돋보기 버튼으로 Model 찾기 팝업을 열어 고름",
+      "Electrode: Div 가 EE 로 시작할 때만 입력 가능",
+      "UOM: Div 가 EE 로 시작하고 Operation group 이 E 일 때만 보임. M 또는 EA 를 고르면 조회 결과에서 그 단위 행만 보임",
+      "Bucket: Daily, Weekly, Monthly, Weekly ISO 중 고름",
+      "Period: 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지가 뜸. 종료일이 SCP 계획 구간을 넘으면 종료일이 구간 끝 날짜로 바뀌고 안내 메시지가 뜸",
+      "Gap: 체크하면 고른 Version 2개의 차이를 조회함"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Set(아이콘): 그리드에 보일 칸과 순서를 고르는 팝업이 열림. 저장하면 다음 조회부터 적용됨",
+      "Measure(아이콘): 그리드에 보일 Measure 행을 고르는 팝업이 열림",
+      "Column Set, Measure 저장이 실패하면 \"저장 중 오류가 발생했습니다.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "그리드",
+     "lines": [
+      "Div, Operation Group, Line, Plant Site, Model, Material, Nick Name, Version, Measure, Unit 칸과 날짜 칸으로 구성됨. 입력 불가",
+      "Origin Div, Electrode Type 칸은 Div 가 EE 로 시작할 때만 보임",
+      "Sum: 체크하면 Daily 에서 주, 월 합계 칸이, Weekly 에서 월 합계 칸이 같이 보임",
+      "토요일 날짜 제목은 파란색, 일요일은 빨간색으로 보임. 계획 시작일 이전 날짜 칸은 회색 배경임"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Div, Ver., Operation group, Period 로 고른 생산 계획 Version 의 Model 별 Measure 값을 날짜 칸으로 보여주는 조회 전용 화면임. 저장 기능 없음",
+  "위쪽 조회 조건, Column Set, Measure 아이콘이 있는 버튼 줄, Model 정보 칸과 날짜 칸이 있는 그리드 1개로 구성됨. Model/Nickname, Material 찾기 팝업이 있음",
+  "Div 선택 → Ver. 선택(Gap 비교는 2개) → Operation group, Period 확인 → Search 순서로 조회함"
+ ]
+}

@@ -135,6 +135,10 @@ COLSEP = '|~|'
 BATCH_SET = BATCH_SET[:-1] + ["SET COLSEP ' %s '" % COLSEP] + BATCH_SET[-1:]
 
 
+# 2026-12-16 R596(개선안 20261216005310_SELF): SPOOL = 클라우드 작업 폴더(이미 있는 폴더) 절대 경로. 상대 경로면 SQL Developer F5 작업 폴더에 따라 SP2-0556
+SPOOL_DIR = 'C:\\TRANFILE\\RECEIVE\\'
+
+
 def tag_of(base):
     """쿼리 파일 이름 → 결과 파일 이름, 표지에 쓰는 글자(영문, 숫자, _)"""
     return re.sub(r'_+', '_', re.sub(r'[^A-Za-z0-9_]', '', base))
@@ -147,12 +151,12 @@ def batch_text(base, parts, stmts, skip=()):
     """일괄 실행 파일 내용. 순서는 쿼리 파일과 같고 실행 중 감시 [U4-M*](새 접속 창에서 실행)는 뺌.
     스키마 고정, COMMIT 막기가 실패하면 뒤 재실행이 다른 객체를 부르거나 COMMIT 하므로 그 두 블록만 오류 때 멈춤.
     skip = 앞 회신에서 끝난 블록 키(이어서 실행 파일). 스키마 고정, COMMIT 막기 블록은 skip 에 있어도 넣음"""
-    tag = tag_of(base); log = tag + '_RESULT.log'
+    tag = tag_of(base); log = SPOOL_DIR + tag + '_RESULT.log'
     st = {x['key']: x for x in stmts}
     gone = [x['key'] for x in stmts if x['key'] in skip and not re.match(GUARD_RE, x['sql'])]
     out = [LINE, '-- %s 일괄 실행%s' % (base, ' · 이어서' if skip else ''), '-- 실행 : SQL*Plus @파일 또는 SQL Developer F5. DBeaver 는 쿼리 파일 %s.sql 을 씀' % base,
            '-- SQL*Plus 는 실행 전 NLS_LANG=KOREAN_KOREA.AL32UTF8 설정',
-           '-- 결과 : 실행 폴더의 %s 파일 1개를 회신. 다시 실행하면 같은 파일 뒤에 이어 씀' % log,
+           '-- 결과 : %s 파일 1개를 회신. 다시 실행하면 같은 파일 뒤에 이어 씀' % log,
            '-- 멈춘 뒤 : 회신 정리(reply)가 결과 파일에서 끝난 블록을 읽어 %s_일괄_이어서.sql 을 만듦. 그 파일은 끝난 블록을 건너뜀(DB 에 쓰지 않음)' % base,
            '-- 블록 오류 = ORA- 줄 또는 [키] 오류 줄. 다음 블록으로 진행함',
            '-- 스키마 고정, COMMIT 막기 블록이 오류면 ROLLBACK 하고 멈춤']
@@ -1198,7 +1202,7 @@ def selftest():
         rt =io.open(rf, encoding='utf-8').read() if os.path.exists(rf) else ''
         chk('끊긴 파일: 이어서 실행 파일 = 끝난 블록 건너뜀, 스키마 고정 다시 실행, 같은 결과 파일·표지',
             'PROMPT ===== [U0-0]' in rt and all('PROMPT ===== END [%s]' % k in rt for k in ('U1', 'U2', 'U4-1', 'U9')) and '[U4-M1]' not in rt
-            and 'SPOOL %s_RESULT.log APPEND' % tag in rt and 'PROMPT ===== START ' + tag in rt and '이어서 실행 : 남은 블록 4개 : U1, U2, U4-1, U9' in o and 'BEGIN NULL; END;\n/' in rt, o + rt[:300])
+            and 'SPOOL %s%s_RESULT.log APPEND' % (SPOOL_DIR, tag) in rt and 'PROMPT ===== START ' + tag in rt and '이어서 실행 : 남은 블록 4개 : U1, U2, U4-1, U9' in o and 'BEGIN NULL; END;\n/' in rt, o + rt[:300])
         rc, o2, w2, R2 = go(log, head % (tag, 1) + b('U0-0', 'Session altered.') + b('U1', u1) + b('U2', 'x', end=False))
         rt2 = io.open(rf, encoding='utf-8').read() if os.path.exists(rf) else ''
         chk('끊긴 파일 2: U1 건너뜀, U2 부터', 'PROMPT ===== [U0-0]' in rt2 and 'PROMPT ===== [U1]' not in rt2 and all('PROMPT ===== [%s]' % k in rt2 for k in ('U2', 'U4-1', 'U9')) and '끝난 블록 1개 건너뜀(U1)' in rt2, o2 + rt2[:600])

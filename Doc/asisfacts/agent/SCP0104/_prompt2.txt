@@ -1,0 +1,953 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 12개 전부 원문 등장: `SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE`, `SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR`, `biz:CommonData.YesOrNo`, `SCP.SCP0104_GET_SPREAD_TITLE`, `SCP.SCP0104_ADD_CAPA_NEW_VERSION`, `SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR`, `SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR`, `SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY`, `SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR`, `SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR`, `XIF_DW.DW0105_GET_RESULT`, `SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR`
+2. business_analysis.md 에 SP 10개 전부 등장: `SCP0104_CHECK_NAME_ON_DUMMY_CODE`, `SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY`, `SCP0104_GET_SPREAD_TITLE`, `SCP0104_ADD_CAPA_NEW_VERSION`, `SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY`, `SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY`, `SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY`, `SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR`, `SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY`, `DW0105_GET_RESULT`
+3. screen_design.md 에 컨트롤 24개 전부 등장: `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `clbLine`, `clbFactory`, `clbPlant`, `cboDivision`, `clbSite`, `btnButtonList`, `spdAssign`, `spdMain_Sheet1`, `btnColumn`, `cboValid`, `clbOperation`, `clbElectrodeType`, `cboVersion`, `txtItem`, `btnItemId`, `cboVersionSeq`, `txtPlanType`, `spdSOP`, `spdSOP_Sheet1`, `btnSopNew`, `btnAddVersion`
+4. screen_design.md 에 시트 7개 전부 등장: `ASSEMBLY`, `ELTR`, `LINE`, `SOP_ASSEMBLY`, `SOP_ELTR`, `SOP_MODEL_ASSEMBLY`, `SOP_MODEL_ELTR`
+5. screen_design.md 에 이벤트 핸들러 20개와 엔드포인트 전부 등장: `Form_Load`, `cboDivision_SelectedIndexChanged`, `clbSite_SelectedIndexChanged`, `clbPlant_SelectedIndexChanged`, `clbFactory_SelectedIndexChanged`, `spdAssign_CellClick`, `btnButtonList_UsrButtonList_Click_Detected`, `rgrpDivisionType_SelectedIndexChanged`, `btnColumn_Click`, `cboVersion_SelectedIndexChanged`, `cboVersionSeq_SelectedIndexChanged`, `clbLine_SelectedIndexChanged`, `clbOperation_SelectedIndexChanged`, `spdAssign_ComboSelChange`, `spdAssign_Change`, `spdAssign_CellDoubleClick`, `spdAssign_TopChange`, `btnSopNew_Click`, `btnItem_Click`, `_defaultDataModel_Changed`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0104-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0104 As-is 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0104 |
+| 도메인 | SCP |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj |
+| .sln 등록 | 미등록임. files.csv sln_registered=N, current 로 취급함 |
+| 폼 클래스 | SCP0104_CAPA_Line_Assign, SCP0104_CAPA_Line, SCP0104_CAPA_Line_Assign_Model |
+| 폼 Text | SCP0104_CAPA_Line = "CAPA Line Search". 나머지 2개 클래스 Text 는 props.csv 잘림으로 확인 필요 |
+| 메뉴 메타 | TB_FX_MenuItemInfo 1행, TB_FX_ProgramInfo 1행, TB_FX_GroupMenuAuth 5행, TB_FX_Favorite 3행, TB_FX_SearchCondition 10행 |
+| Grid 메타 | SCM_MST_SHEET_COLUMNS 139행, SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 4행, SCM_MST_TITLESET_USER 181행 |
+
+### 1-1. 파일 구성
+
+공통 경로 `06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\` 이하. current 9건, shared 0건, legacy 0건.
+
+| 구분 | 파일 | 클래스 | 줄수 |
+|---|---|---|---:|
+| current | Properties\AssemblyInfo.cs | | 37 |
+| current | Properties\Resources.Designer.cs | | 64 |
+| current | SCP0104_CAPA_Line_Assign.cs | SCP0104_CAPA_Line_Assign | 6108 |
+| current | SCP0104_CAPA_Line_Assign.Designer.cs | SCP0104_CAPA_Line_Assign | 1201 |
+| current | SCP0104_CAPA_Linen.Designer.cs | SCP0104_CAPA_Line_Assign | 1279 |
+| current | SCP0104_CAPA_Line.cs | SCP0104_CAPA_Line | 1110 |
+| current | SCP0104_CAPA_Line.Designer.cs | SCP0104_CAPA_Line | 733 |
+| current | SCP0104_CAPA_Line_Assign_Model.cs | SCP0104_CAPA_Line_Assign_Model | 1373 |
+| current | SCP0104_CAPA_Line_Assign_Model.Designer.cs | SCP0104_CAPA_Line_Assign_Model | 903 |
+
+SCP0104_CAPA_Linen.Designer.cs 와 SCP0104_CAPA_Line_Assign.Designer.cs 가 같은 클래스 SCP0104_CAPA_Line_Assign 의 InitializeComponent 를 가짐. csproj Compile 포함 여부 확인 필요.
+
+## 2. 기능 흐름
+
+엔드포인트 ID(E01~E12)는 3장 표의 ID 임.
+
+| 진입점 | 클래스 | 경로 | 호출 줄 | 엔드포인트 | 상태 |
+|---|---|---|---:|---|---|
+| this.Load | SCP0104_CAPA_Line_Assign | Form_Load → InitControls → RefreshValid | 1737 | E03 | BIZ_MATCH |
+| this.Load | SCP0104_CAPA_Line_Assign | Form_Load → CreateSpread → RefreshSheetHeaderAssign → GetSpdTitleAssign | 2094 | E04 | MATCH |
+| this.cboDivision.SelectedIndexChanged | SCP0104_CAPA_Line_Assign | cboDivision_SelectedIndexChanged → BeforeFindDataAssign → RefreshSheetHeaderAssign → GetSpdTitleAssign | 2094 | E04 | MATCH |
+| this.cboVersion.SelectedIndexChanged | SCP0104_CAPA_Line_Assign | cboVersion_SelectedIndexChanged → BeforeFindDataAssign → RefreshSheetHeaderAssign → GetSpdTitleAssign | 2094 | E04 | MATCH |
+| this.cboVersionSeq.SelectedIndexChanged | SCP0104_CAPA_Line_Assign | cboVersionSeq_SelectedIndexChanged → BeforeFindDataAssign → RefreshSheetHeaderAssign → GetSpdTitleAssign | 2094 | E04 | MATCH |
+| this.rgrpDivisionType.SelectedIndexChanged | SCP0104_CAPA_Line_Assign | rgrpDivisionType_SelectedIndexChanged → BeforeFindDataAssign → RefreshSheetHeaderAssign → GetSpdTitleAssign | 2094 | E04 | MATCH |
+| this.btnColumn.Click | SCP0104_CAPA_Line_Assign | btnColumn_Click → BeforeFindDataAssign → RefreshSheetHeaderAssign → GetSpdTitleAssign | 2094 | E04 | MATCH |
+| FindButton | SCP0104_CAPA_Line_Assign | FindButton → _FindDataAssign → FindDataAssign → SetQueryInfoGetAssign | 4633 | E06 | MATCH_PATTERN |
+| FindButton | SCP0104_CAPA_Line_Assign | FindButton → _FindDataSOP → FindDataSOP → SetQueryInfoGetSOP | 4666 | E07 | MATCH_PATTERN |
+| SaveButton | SCP0104_CAPA_Line_Assign | SaveButton → SaveData → SaveDataAssign → SetQueryInfoGetAssign | 4633 | E06 | MATCH_PATTERN |
+| SaveButton | SCP0104_CAPA_Line_Assign | SaveButton → SaveData → SaveDataAssign → SetQueryInfoSaveAssign → SetQueryInfoSaveAssignASSEMBLY | 4952 | E08 | MATCH |
+| SaveButton | SCP0104_CAPA_Line_Assign | SaveButton → SaveData → SaveDataAssign → SetQueryInfoSaveAssign → SetQueryInfoSaveAssignELTR | 5051 | E09 | MATCH |
+| SaveButton | SCP0104_CAPA_Line_Assign | SaveButton → SaveData → SaveDataSOP → SetQueryInfoGetSOP | 4666 | E07 | MATCH_PATTERN |
+| SaveButton | SCP0104_CAPA_Line_Assign | SaveButton → SaveData → SaveDataSOP → SetQueryInfoSaveSOP | 5157 | E10 | MATCH_PATTERN |
+| this.spdAssign.Change | SCP0104_CAPA_Line_Assign | spdAssign_Change → CheckDummyName → CheckValidName → CheckNameOnDummyCodeDB | 2970 | E01 | MATCH |
+| _defaultDataModel.Changed | SCP0104_CAPA_Line_Assign | _defaultDataModel_Changed → CheckDummyName → CheckValidName → CheckNameOnDummyCodeDB | 2970 | E01 | MATCH |
+| this.Load | SCP0104_CAPA_Line | Form_Load → _FindData → FindData → SetQueryInfoGet | 826 | E12 | MATCH_PATTERN |
+| FindButton | SCP0104_CAPA_Line | FindButton → _FindData → FindData → SetQueryInfoGet | 826 | E12 | MATCH_PATTERN |
+| this.btnButtonList.UsrButtonList_Click_Detected | SCP0104_CAPA_Line | btnButtonList_UsrButtonList_Click_Detected → FindButton → _FindData → FindData → SetQueryInfoGet | 826 | E12 | MATCH_PATTERN |
+| this.Load | SCP0104_CAPA_Line_Assign_Model | Form_Load → _FindData → FindData → SetQueryInfoGet | 1084 | E02 | MATCH_PATTERN |
+| FindButton | SCP0104_CAPA_Line_Assign_Model | FindButton → _FindData → FindData → SetQueryInfoGet | 1084 | E02 | MATCH_PATTERN |
+| this.btnButtonList.UsrButtonList_Click_Detected | SCP0104_CAPA_Line_Assign_Model | btnButtonList_UsrButtonList_Click_Detected → FindButton → _FindData → FindData → SetQueryInfoGet | 1084 | E02 | MATCH_PATTERN |
+| 진입점 미연결 | SCP0104_CAPA_Line_Assign | field dtYesOrNo | 67 | E03 | BIZ_MATCH |
+| 진입점 미연결 | SCP0104_CAPA_Line_Assign_Model | CheckNameOnDummyCodeDB | 843 | E01 | MATCH |
+| 진입점 미연결 | SCP0104_CAPA_Line_Assign | SetQueryInfoAddNewVersion | 4608 | E05 | MATCH |
+| 진입점 미연결 | SCP0104_CAPA_Line_Assign | SetQueryInfoTestIF | 6085 | E11 | MATCH |
+
+## 3. 엔드포인트 전체 표
+
+| ID | 상태 | 호출 수 | 호출 메서드:줄 | SP | 참조 테이블 (임시 테이블 제외) |
+|---|---|---:|---|---|---|
+| E01 | MATCH | 2 | CheckNameOnDummyCodeDB Assign:2970, Model:843 | SCP0104_CHECK_NAME_ON_DUMMY_CODE | SCP_MST_CAPA_DUMMY_CODE SELECT, MERGE. PR_SCM_SYS_LOG_BATCH 거쳐 SCM_SYS_LOG_BATCH INSERT |
+| E02 | MATCH_PATTERN | 1 | SetQueryInfoGet Model:1084 | SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | SCP_MST_CAPA_VERSION, SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCP_MST_CAPA_LINE, SCM_MST_OPERATION_SN, SCP_MST_CAPA_LINE_ASSIGN, SCM_MST_DIVISION, SCP_MST_CAPA_ELTR_LINE, SCP_MST_CAPA_ELTR_LINE_ASSIGN |
+| E03 | BIZ_MATCH | 2 | RefreshValid Assign:1737, field dtYesOrNo Assign:67 | 없음. Data.Common[Type.YesOrNo] → Data.CallBizData | 확인 필요 |
+| E04 | MATCH | 1 | GetSpdTitleAssign Assign:2094 | SCP0104_GET_SPREAD_TITLE | SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_SYS_CALENDAR_M, 함수 FN_SCP0104_GET_SPREAD_TITLE |
+| E05 | MATCH | 1 | SetQueryInfoAddNewVersion Assign:4608 | SCP0104_ADD_CAPA_NEW_VERSION | SCP_MST_CAPA_VERSION SELECT, MERGE. SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_SYS_CALENDAR_M, SCM_SYS_LOG_BATCH |
+| E06 | MATCH_PATTERN | 1 | SetQueryInfoGetAssign Assign:4633 | SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SCP0104_GET_CAPA_LINE_ASSIGN_ELTR 외 MDL 2건 | SCM_MST_OPERATION_SN, SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCP_MST_CAPA_LINE, SCP_MST_CAPA_VERSION, SCP_MST_CAPA_LINE_ASSIGN_CUTF, SCP_MST_CAPA_LINE_ASSIGN, SCM_SYS_CALENDAR_M, SCM_MST_DIVISION, SCP_MST_CAPA_ELTR_LINE, SCM_MST_ITEM_CONV_CALC_SN, SCM_LINE_M_SN, SCM_ITEM_LANE_M_SN, SCM_MST_EQUIPMENT_SN, SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SCP_MST_CAPA_ELTR_LINE_ASSIGN, SCP_MST_FINAL_ITEM, SCM_MST_ITEM_SN. 동적 SQL 2곳 |
+| E07 | MATCH_PATTERN | 1 | SetQueryInfoGetSOP Assign:4666 | SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, SCP0104_GET_CAPA_LINE_SOP_ELTR | SCP_MST_CAPA_LINE_SOP, SCP_MST_CAPA_LINE, SCM_MST_OPERATION_SN, SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_DIVISION, SCP_MST_CAPA_ELTR_LINE_SOP, SCP_MST_CAPA_ELTR_LINE |
+| E08 | MATCH | 1 | SetQueryInfoSaveAssignASSEMBLY Assign:4952 | SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY | SCM_SITE_HIERARCHY_CPS_V_SN, SCM_MST_FACTORY_SN, SCM_LINE_HIERARCHY_CPS_V_SN, SCM_SYS_LOOKUP_VALUE_SN, SCP_MST_CAPA_LINE_ASSIGN SELECT, UPDATE:A 별칭 대상, SCM_SYS_LOG_BATCH |
+| E09 | MATCH | 1 | SetQueryInfoSaveAssignELTR Assign:5051 | SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR | SCM_SITE_HIERARCHY_CPS_V_SN, SCM_MST_FACTORY_SN, SCM_LINE_HIERARCHY_CPS_V_SN, SCM_SYS_LOOKUP_VALUE_SN, SCM_MST_EQUIPMENT_SN, SCP_MST_CAPA_ELTR_LINE_ASSIGN SELECT |
+| E10 | MATCH_PATTERN | 1 | SetQueryInfoSaveSOP Assign:5157 | SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY, SCP0104_SAVE_CAPA_LINE_SOP_ELTR | MERGE SCP_MST_CAPA_LINE_SOP, SCP_MST_CAPA_LOSS_PLAN_MDL, SCP_MST_CAPA_ELTR_LINE_SOP, SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL. SELECT SCP_MST_CAPA_SPEED_PLAN, SCP_MST_CAPA_ELTR_SPEED_PLAN. SCM_SYS_LOG_BATCH |
+| E11 | MATCH | 1 | SetQueryInfoTestIF Assign:6085 | DW0105_GET_RESULT | DB에 SP 없음 |
+| E12 | MATCH_PATTERN | 1 | SetQueryInfoGet Line:826 | 패턴 SCP.SCP0104_GET_CAPA_LINE_{?_division_type_name}, 후보 8건 | E06, E07 참조 테이블과 같음. 후보 중 SCP0104_GET_CAPA_LINE_ASSEMBLY, SCP0104_GET_CAPA_LINE_ELTR 의 SP 본문 추출 확인 필요 |
+
+ID별 엔드포인트 원문:
+
+- E01: `SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE`
+- E02: `SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR`
+- E03: `biz:CommonData.YesOrNo`
+- E04: `SCP.SCP0104_GET_SPREAD_TITLE`
+- E05: `SCP.SCP0104_ADD_CAPA_NEW_VERSION`
+- E06: `SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR`
+- E07: `SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR`
+- E08: `SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY`
+- E09: `SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR`
+- E10: `SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR`
+- E11: `XIF_DW.DW0105_GET_RESULT`
+- E12: `SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR`
+
+주석 처리됨 3건: SCP0104_CAPA_Line_Assign.cs 4713 `SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY`, 4830 `SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR`, 6050 `SELECT * FROM  TBL_TEST1`. 활성 집계에서 제외함.
+
+## 4. 이벤트 배선
+
+클래스 약칭 Line = SCP0104_CAPA_Line, Assign = SCP0104_CAPA_Line_Assign, Model = SCP0104_CAPA_Line_Assign_Model.
+
+| 핸들러 | 대상.이벤트 | 등록(+=) | 해제(-=) |
+|---|---|---|---|
+| Form_Load | this.Load | Line .ctor:360, Assign .ctor:1339, Model .ctor:451 | 없음 |
+| cboDivision_SelectedIndexChanged | cboDivision.SelectedIndexChanged | Line InitEvent:593, Assign InitEvent:2194, Model InitEvent:725 | Line ClearEvent:649, Model ClearEvent:783 |
+| clbSite_SelectedIndexChanged | clbSite.SelectedIndexChanged | Line 594, Assign 2197, Model 726 | Line 650, 651, Model 784 |
+| clbPlant_SelectedIndexChanged | clbPlant.SelectedIndexChanged | Line 595, Assign 2198, Model 727 | Line 652, Model 785 |
+| clbFactory_SelectedIndexChanged | clbFactory.SelectedIndexChanged | Line 596, Assign 2199, Model 728 | Line 653, Model 786 |
+| clbLine_SelectedIndexChanged | clbLine.SelectedIndexChanged | Assign 2200, Model 729 | Model 787 |
+| clbOperation_SelectedIndexChanged | clbOperation.SelectedIndexChanged | Assign 2201, Model 730 | Model 788 |
+| spdAssign_CellClick | spdAssign.CellClick | Line 600, Assign 2210, Model 734 | Line 657, Model 792 |
+| spdAssign_TopChange | spdAssign.TopChange | Assign 2211 | Line 658, Model 793 |
+| spdAssign_ComboSelChange | spdAssign.ComboSelChange | Assign 2205 | 없음 |
+| spdAssign_Change | spdAssign.Change | Assign InitEvent:2207, _defaultDataModel_Changed:2661, spdAssign_CellDoubleClick:5747 | _defaultDataModel_Changed:2567, spdAssign_CellDoubleClick:5738 |
+| spdAssign_CellDoubleClick | spdAssign.CellDoubleClick | Assign 2209 | 없음 |
+| btnButtonList_UsrButtonList_Click_Detected | btnButtonList.UsrButtonList_Click_Detected | Line 605, Model 739 | Line 662, Model 797 |
+| rgrpDivisionType_SelectedIndexChanged | rgrpDivisionType.SelectedIndexChanged | Line 607, Assign 2220, Model 741 | Line 664, Model 799 |
+| btnColumn_Click | btnColumn.Click | Assign.Designer InitializeComponent:213 | 없음 |
+| cboVersion_SelectedIndexChanged | cboVersion.SelectedIndexChanged | Assign 2195 | 없음 |
+| cboVersionSeq_SelectedIndexChanged | cboVersionSeq.SelectedIndexChanged | Assign 2196 | 없음 |
+| btnSopNew_Click | btnSopNew.Click | Assign 2215 | 없음 |
+| btnItem_Click | btnItemId.Click | Assign 2218 | 없음 |
+| _defaultDataModel_Changed | _defaultDataModel.Changed | _defaultDataModel_Changed:2660, AfterFindDataAssign:4510, spdAssign_CellDoubleClick:5746 | _defaultDataModel_Changed:2566, AfterFindDataAssign:4507, spdAssign_CellDoubleClick:5737 |
+
+- Assign 클래스 ClearEvent 행 추출 0건임.
+- Line, Model 의 spdAssign_TopChange 는 해제만 있고 등록 행 없음.
+- Line ClearEvent 에서 clbSite 해제가 650, 651 두 줄임.
+- _defaultDataModel_Changed 는 핸들러 안에서 자신과 spdAssign_Change 를 해제(2566, 2567)한 뒤 다시 등록(2660, 2661)함. AfterFindDataAssign, spdAssign_CellDoubleClick 도 같은 순서로 해제 → 등록함.
+
+## 5. Grid 구성 방식
+
+구성 방식: `HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)`
+
+| 시트 | Spread | 클래스 | AddSheet 줄 | AddSheet 인자 끝 3개 | 헤더 생성 호출 | iColumnHeaderRowCount | datePreColumnName | 표시 컬럼 수 |
+|---|---|---|---:|---|---|---:|---|---:|
+| ASSEMBLY | spdAssign | Assign | 2064 | 3, 1, 35 | SetSheetHeaderColumnSetInfo:2161, SetSheetHeaderColumnSCP:2163 | 3 | _fixed_column_name | 20 |
+| ELTR | spdAssign | Assign | 2065 | 3, 1, 35 | SetSheetHeaderColumnSetInfo:2161, SetSheetHeaderColumnSCP:2163 | 3 | _fixed_column_name | 21 |
+| SOP_ASSEMBLY | spdSOP | Assign | 2067 | 1, 1, 20 | SetSheetHeaderColumnSCP:2187 | 1 | VALID_YN | 20 |
+| SOP_ELTR | spdSOP | Assign | 2068 | 1, 1, 20 | SetSheetHeaderColumnSCP:2187 | 1 | VALID_YN | 20 |
+| LINE | spdAssign | Line | 538 | 1, 1, 20 | SetSheetHeaderColumnSCP:586 | 1 | LINE_NAME | 14 |
+| SOP_MODEL_ASSEMBLY | spdAssign | Model | 667 | 1, 1, 20 | SetSheetHeaderColumnSCP:718 | 1 | VALID_YN | 17 |
+| SOP_MODEL_ELTR | spdAssign | Model | 668 | 1, 1, 20 | SetSheetHeaderColumnSCP:718 | 1 | VALID_YN | 17 |
+
+코드 하드코딩과 표시 변경:
+
+- AddSelectCheckColumn: CHK 컬럼 헤더 "V", 폭 25, Center 정렬로 추가함(Line:548, Model:678). CellType chk, Value false, Border bevelbrdr 지정함.
+- ChangeColumnNameToCodeName: 결과 테이블 컬럼명을 CODE, NAME 으로 바꿈(Assign:1380, 1385 / Line:390, 395 / Model:490, 495).
+- SetVisibleSheetColumns(Assign:4378~4487): isPageSOP 이면 IsEditModes[DIC_GET_CAPA_LINE_SOP] 기준으로 표시 컬럼 목록 적용함. 그 외에는 IsEditModes[DIC_GET_CAPA_LINE_ASSIGN] 기준으로 DIVISION_ID, LINE_NAME, PLANT_NAME, FACTORY_NAME, OPERATION_NAME 폭을 바꿈.
+
+| 컬럼 | 편집 모드 아님 폭 | 편집 모드 폭 |
+|---|---:|---:|
+| DIVISION_ID | 0 | 40 |
+| LINE_NAME | 0 | 120 |
+| PLANT_NAME | 0 | 140 |
+| FACTORY_NAME | 0 | 120 |
+| OPERATION_NAME | 0 | 120 |
+
+- SetVisibleSheetColumn 의 컬럼 목록 인자(new List<string>() { DefColumns.SITE_ID , DefColumns.SITE_NA…)는 추출 잘림으로 확인 필요.
+- ASSEMBLY, ELTR 시트의 날짜 컬럼은 SP 가 만듦. 근거: SCP0104_GET_SPREAD_TITLE, FN_SCP0104_GET_SPREAD_TITLE, #TBLSCP0104_DATE_COLS. 메타 대조 grid_diff 98개 시트×division 비교에서 차이 2940건이며 날짜 컬럼은 '메타에 없음'으로 집계됨.
+
+division별 차이:
+
+- division 14개(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC)에서 7개 시트 컬럼 수가 같음.
+- 코드의 division 비교 분기 0건, 판단불가 분기 0건임.
+- 시트 선택은 division 값이 아닌 `_sheet_name`, `_division_type_name` 변수로 정해짐(ASSEMBLY, ELTR). 변수 값을 정하는 줄은 확인 필요.
+
+## 6. 확인 필요 항목
+
+| 번호 | 항목 | 근거 |
+|---:|---|---|
+| 1 | SetQueryInfoGet Line:826 실행 SP. 패턴 후보 8건 중 실제 이름 | SCP.SCP0104_GET_CAPA_LINE_{?_division_type_name} |
+| 2 | SetQueryInfoGetAssign:4633 후보 4건, SetQueryInfoGetSOP:4666 후보 2건, SetQueryInfoSaveSOP:5157 후보 2건, Model SetQueryInfoGet:1084 후보 2건 | 실행 시 결정 |
+| 3 | SetQueryInfoAddNewVersion:4608 호출 경로. AfterAddNewVersion:4342 가 result_code 를 읽고 UsrButton btnAddVersion 이 있으나 이벤트 등록 행 0건 | 진입점 미연결 |
+| 4 | SetQueryInfoTestIF:6085 와 XIF_DW.DW0105_GET_RESULT. DB에 SP 없음 | 진입점 미연결 |
+| 5 | SCP0104_CHECK_NAME_ON_DUMMY_CODE 가 SCP_MST_CAPA_DUMMY_CODE MERGE 를 가짐. spdAssign_Change 때마다 쓰기 발생 여부 | SP 참조 객체 |
+| 6 | SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY 의 UPDATE:A 별칭 대상, SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR 의 최종 쓰기 테이블 | 추출 목록에 원장 INSERT, MERGE 없음 |
+| 7 | PROG_STAT, PROG_STAT_NAME(GetCurrVersionProgessStatus:1580, RefreshProgressStatus:1602), RefreshLine CODE, SEQ1, SEQ2, SetCodeName NAME 의 데이터 출처 SP | 엔드포인트 추출 0건 |
+| 8 | 4-2 표의 SaveButton:4329 → PersonalSettingPopup.SaveData, ShowItem:5860 → LookupService.Init 연결 | 메서드 이름 일치로 잡힌 행. 실제 호출 대상 확인 필요 |
+| 9 | SCP0104_CAPA_Linen.Designer.cs 컴파일 포함 여부 | 같은 클래스 Designer 2개 |
+| 10 | 메뉴에 연결된 폼 클래스. Line, Model 폼을 Assign 에서 여는 줄 | TB_FX_MenuItemInfo 1행 내용 미포함 |
+| 11 | SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 4행 내용 | 행 내용 미포함 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0104 화면 컴포넌트
+
+## 1. 컨트롤 → React/Wijmo 매핑
+
+라벨은 props.csv 의 LayoutControlItem.Text 원문임. props.csv 309행 중 앞부분만 받아 라벨 미수록 항목은 확인 필요로 둠.
+
+### 1-1. SCP0104_CAPA_Line_Assign
+
+| 컨트롤 | AS-IS 유형 | LayoutControlItem | 라벨 원문 | 크기 | TO-BE 후보 |
+|---|---|---|---|---|---|
+| cboDivision | UsrCombo | Division | 확인 필요 | 148×20 | Wijmo ComboBox |
+| cboVersion | UsrCombo | Division1 | 확인 필요 | 126×20 | Wijmo ComboBox |
+| cboVersionSeq | UsrCombo | VersionSeq | 확인 필요 | 87×20 | Wijmo ComboBox |
+| txtPlanType | TextBox | PlanType | 확인 필요 | 37×21, Enabled false | 읽기 전용 input |
+| clbSite | UsrCheckedList | 확인 필요 | 확인 필요 | 166×21 | Wijmo MultiSelect |
+| clbPlant | UsrCheckedList | 확인 필요 | 확인 필요 | 160×21 | Wijmo MultiSelect |
+| clbFactory | UsrCheckedList | 확인 필요 | 확인 필요 | 246×21 | Wijmo MultiSelect |
+| clbLine | UsrCheckedList | 확인 필요 | 확인 필요 | 265×21 | Wijmo MultiSelect |
+| clbOperation | UsrCheckedList | lciOperation | 확인 필요 | 133×21 | Wijmo MultiSelect |
+| clbElectrodeType | UsrCheckedList | lciElectrodeType | 확인 필요 | 133×21 | Wijmo MultiSelect |
+| txtItem | TextBox | lciItem | Basic Nickname | 175×24 | input + 팝업 버튼 |
+| btnItemId | UsrButton | layoutControlItem10 | layoutControlItem2 | 24×24 | 팝업 버튼 |
+| cboValid | UsrComboBox | layoutControlItem9 | Valid | 60×20 | Wijmo ComboBox (YesOrNo) |
+| rgrpDivisionType | RadioGroup | lciDivisionType | 확인 필요 | 292×24 | 라디오 그룹 |
+| btnColumn | UsrButton | layoutControlItem1 | 확인 필요 | 24×24 | 버튼 |
+| tbcAll | TabControl | | | 확인 필요 | 탭 |
+| tabAssign | TabPage | | 확인 필요 | | 탭 1 |
+| spdAssign | FpSpread | | | 확인 필요 | Wijmo FlexGrid (ASSEMBLY, ELTR) |
+| tabSOP | TabPage | | 확인 필요 | | 탭 2 |
+| spdSOP | FpSpread | | | 확인 필요 | Wijmo FlexGrid (SOP_ASSEMBLY, SOP_ELTR) |
+| panel1 | Panel | | | 확인 필요 | tabSOP 안 버튼 영역 |
+| btnSopNew | Button | | 확인 필요 | 확인 필요 | 버튼 |
+| btnAddVersion | UsrButton | 확인 필요 | 확인 필요 | 확인 필요 | 버튼. 이벤트 등록 0건 |
+
+### 1-2. SCP0104_CAPA_Line (폼 Text "CAPA Line Search")
+
+| 컨트롤 | AS-IS 유형 | LayoutControlItem | 라벨 원문 | 크기 | TO-BE 후보 |
+|---|---|---|---|---|---|
+| cboDivision | UsrCombo | Division | 확인 필요 | 206×20 | Wijmo ComboBox |
+| clbSite | UsrCheckedList | layoutControlItem8 | Site | 224×21 | Wijmo MultiSelect |
+| clbPlant | UsrCheckedList | layoutControlItem2 | Plant | 264×21 | Wijmo MultiSelect |
+| clbFactory | UsrCheckedList | layoutControlItem4 | Building | 180×21 | Wijmo MultiSelect |
+| clbLine | UsrCheckedList | layoutControlItem6 | Line | 203×21 | Wijmo MultiSelect |
+| rgrpDivisionType | RadioGroup | lciDivisionType | 확인 필요 | 296×24, Enabled false | 라디오 그룹 (비활성) |
+| btnButtonList | UsrButtonList | layoutControlItem1 | | 254×25 | 버튼 목록 |
+| spdAssign | FpSpread | | | 1484×506, Dock Fill | Wijmo FlexGrid (LINE) |
+
+### 1-3. SCP0104_CAPA_Line_Assign_Model
+
+controls.csv 에 cboDivision, clbSite, clbPlant, clbFactory, clbLine, clbOperation, clbElectrodeType, btnButtonList, spdAssign 이 있음. 라벨, 크기는 props.csv 잘림으로 확인 필요. Grid 는 SOP_MODEL_ASSEMBLY, SOP_MODEL_ELTR 시트를 씀.
+
+## 2. 화면 배치
+
+controls.csv 에 SplitContainer 0건임. 분할은 Dock 기준으로 산출함.
+
+| 클래스 | 상단 | 하단 | 상:하 비율 | 좌우 분할 |
+|---|---|---|---|---|
+| SCP0104_CAPA_Line | usrConditionPanel1 Dock Top 1484×68, HidePanel | spdAssign Dock Fill 1484×506 | 68:506 = 11.8%:88.2% | 없음 |
+| SCP0104_CAPA_Line_Assign | usrConditionPanel1 Dock Top 1346×110, HidePanel | tbcAll(tabAssign, tabSOP) | tbcAll 크기 확인 필요 | 없음 |
+| SCP0104_CAPA_Line_Assign_Model | usrConditionPanel1 | spdAssign | 확인 필요 | 없음 |
+
+- SCP0104_CAPA_Line_Assign 조회조건 그룹 layoutControlGroup2 크기 1346×116, 행 높이 32 기준 3행 배치임(116 / 32 ≒ 3.6, 행 수 확인 필요).
+- SCP0104_CAPA_Line 조회조건 그룹 layoutControlGroup2 크기 1484×78, 행 높이 29 기준 2행 배치임.
+
+## 3. 시트별 Grid 컬럼 (grid_effective 기준)
+
+division 14개(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 값이 같아 division 열은 생략함. 셀 값은 기본, 필수, 숨김, 코드추가, '-' (시트에 없음).
+
+| COLUMN | 라벨 | ASSEMBLY | ELTR | LINE | SOP_ASSEMBLY | SOP_ELTR | SOP_MODEL_ASSEMBLY | SOP_MODEL_ELTR |
+|---|---|---|---|---|---|---|---|---|
+| CHK | V | - | - | 기본, 코드추가 | - | - | 기본, 코드추가 | 기본, 코드추가 |
+| COMPANY_ID | Company* | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| COMPANY_NAME | Company Name | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| DIVISION_ID | Div* | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| DUMMY_YN | Dummy | 기본 | 기본 | - | - | - | - | - |
+| ELTR_LN_TP_CD | 시트별 상이 | 필수 | 기본 | - | 기본 | 기본 | 기본 | 기본 |
+| EQUIPMENT_ID | Equipment | - | 숨김 | - | - | - | - | - |
+| EQUIPMENT_NAME | Equipment Name | - | 숨김 | - | - | - | - | - |
+| FACTORY_ID | Building* | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| FACTORY_NAME | Building Name | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| ITEM_ID | 시트별 상이 | 기본 | 필수 | - | - | - | 숨김 | 숨김 |
+| LANE_QTY | Lane Number | - | 필수 | - | - | - | - | - |
+| LAST_UPDATE_DATE | Last Update Date | - | - | 기본 | 기본 | 기본 | - | - |
+| LAST_UPDATED_BY | Last Updated By | - | - | 기본 | 기본 | 기본 | - | - |
+| LINE_ID | Line* | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| LINE_NAME | Line Name | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| NICK_NAME | 시트별 상이 | 필수 | 필수 | - | - | - | 숨김 | 숨김 |
+| OPERATION_ID | Operation* | 기본 | 기본 | - | 기본 | 기본 | 기본 | 기본 |
+| OPERATION_NAME | Operation Name | 필수 | 기본 | - | 기본 | 기본 | 기본 | 기본 |
+| PLANT_ID | Plant* | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| PLANT_NAME | Plant Name | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| SITE_ID | Site* | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| SITE_NAME | Site Name | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 | 기본 |
+| SOP_DDN | SOP_DDN | - | - | - | 숨김 | 숨김 | - | - |
+| SOP_DT | SOP | - | - | - | 기본 | 기본 | - | - |
+| SOP_YM | SOP_YM | - | - | - | 숨김 | 숨김 | - | - |
+| VALID_YN | Valid | 필수 | 필수 | - | 기본 | 기본 | - | - |
+| VER_ID | Ver | 기본 | 기본 | - | 기본 | 기본 | 기본 | 기본 |
+| VER_SEQ | Seq | 기본 | 기본 | - | 기본 | 기본 | 기본 | 기본 |
+| 표시 합계 | | 20 | 21 | 14 | 20 | 20 | 17 | 17 |
+
+시트별 라벨 차이:
+
+| COLUMN | ASSEMBLY | ELTR | SOP_ASSEMBLY | SOP_ELTR | SOP_MODEL_ASSEMBLY | SOP_MODEL_ELTR |
+|---|---|---|---|---|---|---|
+| ELTR_LN_TP_CD | Line Type* | Equipment Type | Line Type* | Equipment Type | Line Type* | Equipment Type |
+| ITEM_ID | Model | Model* | - | - | Model | Model |
+| NICK_NAME | Basic Nickname* | Nickname | - | - | Basic Nickname | Nickname* |
+
+코드 하드코딩, 표시 변경:
+
+- CHK: AddCheckColumn 헤더 "V", 폭 25, FPMerge.None, Center/Center. LINE(Line:548), SOP_MODEL 2개 시트(Model:678)에 적용함.
+- ASSEMBLY, ELTR: 메타 컬럼 뒤에 SP 생성 날짜 컬럼이 붙음. 고정 컬럼 기준 이름 `_fixed_column_name`, 헤더 3행임.
+- ASSEMBLY, ELTR: 편집 모드가 아니면 DIVISION_ID, LINE_NAME, PLANT_NAME, FACTORY_NAME, OPERATION_NAME 폭 0. 편집 모드면 40, 120, 140, 120, 120 임(Assign:4424~4487).
+- SOP_ASSEMBLY, SOP_ELTR: IsEditModes[DIC_GET_CAPA_LINE_SOP] 기준으로 표시 컬럼 목록 적용함(Assign:4378). 목록 원문은 잘림으로 확인 필요.
+- 헤더 스타일: Parent = "ColumnHeaderDefaultEnhanced", NoteIndicatorColor Red, 정렬 General.
+
+## 4. 시트 연결 규칙
+
+| 시트 | 연결 규칙 | Spread | 탭 | 선택 조건 |
+|---|---|---|---|---|
+| ASSEMBLY | META+코드연결 | spdAssign | tabAssign | _sheet_name = ASSEMBLY |
+| ELTR | META+코드연결 | spdAssign | tabAssign | _sheet_name = ELTR |
+| SOP_ASSEMBLY | META+코드연결 | spdSOP | tabSOP | _sheet_name = ASSEMBLY |
+| SOP_ELTR | META+코드연결 | spdSOP | tabSOP | _sheet_name = ELTR |
+| LINE | META+코드연결 | spdAssign (SCP0104_CAPA_Line) | 없음 | 시트 1개 |
+| SOP_MODEL_ASSEMBLY | META+코드연결 | spdAssign (Model) | 없음 | _sheet_name = ASSEMBLY |
+| SOP_MODEL_ELTR | META+코드연결 | spdAssign (Model) | 없음 | _sheet_name = ELTR |
+
+- 선택 조건 열은 SP 이름 패턴(`_{?_sheet_name}`)에서 옮긴 값임. _sheet_name 을 rgrpDivisionType 값에서 정하는 줄은 확인 필요.
+- SCP0104_CAPA_Line InitSpread:566 에서 `spdAssign.Sheets[i].Visible = (i == this._sheet_idx)` 로 현재 시트만 표시함.
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0104 TO-BE 설계 입력
+
+## 1. 조회조건 (SCP0104_CAPA_Line_Assign 기준)
+
+| 컨트롤 | 라벨 원문 | 유형 | 변경 이벤트 | 비고 |
+|---|---|---|---|---|
+| cboDivision | 확인 필요 | 단일 선택 | cboDivision_SelectedIndexChanged → SCP.SCP0104_GET_SPREAD_TITLE | Grid 헤더 다시 만듦 |
+| cboVersion | 확인 필요 | 단일 선택 | cboVersion_SelectedIndexChanged → SCP.SCP0104_GET_SPREAD_TITLE | 콤보 데이터 출처 확인 필요 |
+| cboVersionSeq | 확인 필요 | 단일 선택 | cboVersionSeq_SelectedIndexChanged → SCP.SCP0104_GET_SPREAD_TITLE | 콤보 데이터 출처 확인 필요 |
+| txtPlanType | 확인 필요 | 표시 전용 | 없음 | Enabled false |
+| clbSite | 확인 필요 | 다중 선택 | clbSite_SelectedIndexChanged | 하위 목록 갱신 여부 확인 필요 |
+| clbPlant | 확인 필요 | 다중 선택 | clbPlant_SelectedIndexChanged | |
+| clbFactory | 확인 필요 | 다중 선택 | clbFactory_SelectedIndexChanged | Grid 라벨은 Building |
+| clbLine | 확인 필요 | 다중 선택 | clbLine_SelectedIndexChanged | RefreshLine 이 CODE, SEQ1, SEQ2 사용 |
+| clbOperation | 확인 필요 | 다중 선택 | clbOperation_SelectedIndexChanged | |
+| clbElectrodeType | 확인 필요 | 다중 선택 | 등록 행 없음 | |
+| txtItem, btnItemId | Basic Nickname | 입력 + 팝업 | btnItem_Click | ShowItem:5860 |
+| cboValid | Valid | 단일 선택 | 없음 | biz:CommonData.YesOrNo |
+| rgrpDivisionType | 확인 필요 | 라디오 | rgrpDivisionType_SelectedIndexChanged → SCP.SCP0104_GET_SPREAD_TITLE | ASSEMBLY, ELTR 시트 전환 연결 확인 필요 |
+
+SCP0104_CAPA_Line 조회조건은 Division, Site, Plant, Building, Line, rgrpDivisionType(Enabled false) 임.
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 경로 | API 후보 (SP) | 구분 |
+|---|---|---|---|
+| 화면 열기 | Form_Load → InitControls → RefreshValid | 공통코드 YesOrNo | 조회 |
+| 화면 열기, 조회조건 변경, btnColumn 클릭 | RefreshSheetHeaderAssign → GetSpdTitleAssign | SCP0104_GET_SPREAD_TITLE | 조회 (헤더) |
+| 조회, tabAssign | FindButton → _FindDataAssign | SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY 또는 SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | 조회 |
+| 조회, tabSOP | FindButton → _FindDataSOP | SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY 또는 SCP0104_GET_CAPA_LINE_SOP_ELTR | 조회 |
+| 저장, tabAssign | SaveButton → SaveDataAssign | SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY 또는 SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR, 저장 뒤 ASSIGN 재조회 | 저장 |
+| 저장, tabSOP | SaveButton → SaveDataSOP | SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY 또는 SCP0104_SAVE_CAPA_LINE_SOP_ELTR, 저장 뒤 SOP 재조회 | 저장 |
+| Grid 셀 변경 | spdAssign_Change, _defaultDataModel_Changed → CheckDummyName | SCP0104_CHECK_NAME_ON_DUMMY_CODE | 검증 + MERGE |
+| Grid 더블클릭 | spdAssign_CellDoubleClick | 호출 SP 추출 0건 | 확인 필요 |
+| Grid 콤보 선택 | spdAssign_ComboSelChange | 호출 SP 추출 0건 | 확인 필요 |
+| btnSopNew 클릭 | btnSopNew_Click | 호출 SP 추출 0건 | 확인 필요 |
+| 버전 추가 | SetQueryInfoAddNewVersion (진입점 미연결) | SCP0104_ADD_CAPA_NEW_VERSION | 구현 여부 결정 필요 |
+| CAPA Line Search 조회 | SCP0104_CAPA_Line FindButton, btnButtonList | SCP.SCP0104_GET_CAPA_LINE_{?_division_type_name} | 조회 |
+| Model 조회 | SCP0104_CAPA_Line_Assign_Model FindButton, btnButtonList | SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY 또는 SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | 조회 |
+
+- 주석 처리됨 저장 호출 2건(4713, 4830)은 현행 기능에서 제외함.
+- SetQueryInfoTestIF(XIF_DW.DW0105_GET_RESULT)는 진입점 미연결, DB에 SP 없음으로 제외 후보임.
+
+## 3. division별 Grid 변형
+
+- division 14개에서 7개 시트 표시 컬럼 수 같음. ASSEMBLY 20, ELTR 21, LINE 14, SOP_ASSEMBLY 20, SOP_ELTR 20, SOP_MODEL_ASSEMBLY 17, SOP_MODEL_ELTR 17.
+- 변형 기준은 division 값이 아닌 ASSEMBLY, ELTR 구분임. ELTR 쪽에만 LANE_QTY 필수, EQUIPMENT_ID, EQUIPMENT_NAME 숨김이 있음. ASSEMBLY 쪽에만 OPERATION_NAME, ELTR_LN_TP_CD 가 필수임.
+- 편집 모드(IsEditModes[DIC_GET_CAPA_LINE_ASSIGN]) 여부로 DIVISION_ID, LINE_NAME, PLANT_NAME, FACTORY_NAME, OPERATION_NAME 폭이 0 ↔ 40~140 으로 바뀜.
+- ASSEMBLY, ELTR 는 헤더 3행에 SP 생성 날짜 컬럼이 붙음. 날짜 컬럼 수는 SCP0104_GET_SPREAD_TITLE 결과로 정해짐.
+
+## 4. 권한 관련 사실
+
+| 항목 | 사실 |
+|---|---|
+| TB_FX_GroupMenuAuth | SCP0104 행 5건. C/R/U/D 컬럼 값 미포함, 확인 필요 |
+| 조회(R) 진입점 | FindButton, btnButtonList_UsrButtonList_Click_Detected |
+| 저장(C/U) 진입점 | SaveButton |
+| 삭제(D) 진입점 | 추출 0건 |
+| 기타 버튼 | btnSopNew, btnItemId, btnColumn, btnAddVersion. 버튼 권한 연결 확인 필요 |
+| 저장 전 상태 확인 | GetCurrVersionProgessStatus 가 PROG_STAT 를 읽음. 저장 차단 조건 여부 확인 필요 |
+
+## 5. 미확정 사항
+
+| 번호 | 항목 |
+|---:|---|
+| 1 | 라벨 원문 미수록 컨트롤 17건 (props.csv 잘림) |
+| 2 | _sheet_name, _division_type_name 값 결정 위치와 rgrpDivisionType 항목 값 |
+| 3 | SCP0104_CAPA_Line, SCP0104_CAPA_Line_Assign_Model 을 여는 위치. 팝업인지 별도 메뉴인지 |
+| 4 | btnAddVersion, SCP0104_ADD_CAPA_NEW_VERSION 구현 여부 |
+| 5 | SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY, SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR 최종 쓰기 테이블 |
+| 6 | SCP0104_CHECK_NAME_ON_DUMMY_CODE 셀 변경 시 MERGE 동작을 TO-BE 에서 유지할지 |
+| 7 | cboVersion, cboVersionSeq, txtPlanType, PROG_STAT 데이터 출처 SP |
+| 8 | SetVisibleSheetColumn 컬럼 목록 원문 (Assign:4378, 4404, 4450) |
+| 9 | SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 4행, TB_FX_SearchCondition 10행 내용 |
+
+
+# Fact Pack — SCP0104
+# SCP0104 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\Properties\Resources.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 64 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 1373 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 903 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 6108 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 1201 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 1110 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 733 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Linen.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.csproj | 1279 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| event:_defaultDataModel.Changed | _defaultDataModel_Changed > CheckDummyName > CheckValidName > CheckNameOnDummyCodeDB | 2970 | SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE |
+| button:FindButton | FindButton > _FindData > FindData > SetQueryInfoGet | 826 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY |
+| button:FindButton | FindButton > _FindData > FindData > SetQueryInfoGet | 1084 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR |
+| button:FindButton | FindButton > _FindDataAssign > FindDataAssign > SetQueryInfoGetAssign | 4633 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY |
+| button:FindButton | FindButton > _FindDataSOP > FindDataSOP > SetQueryInfoGetSOP | 4666 | SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_SOP_ELTR |
+| button:SaveButton | SaveButton > SaveData > SaveDataAssign > SetQueryInfoGetAssign | 4633 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY |
+| button:SaveButton | SaveButton > SaveData > SaveDataSOP > SetQueryInfoGetSOP | 4666 | SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_SOP_ELTR |
+| button:SaveButton | SaveButton > SaveData > SaveDataAssign > SetQueryInfoSaveAssign > SetQueryInfoSaveAssignASSEMBLY | 4952 | SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY | MATCH | SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY |
+| button:SaveButton | SaveButton > SaveData > SaveDataAssign > SetQueryInfoSaveAssign > SetQueryInfoSaveAssignELTR | 5051 | SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR | MATCH | SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR |
+| button:SaveButton | SaveButton > SaveData > SaveDataSOP > SetQueryInfoSaveSOP | 5157 | SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR | MATCH_PATTERN | SP SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY \| SP SCP0104_SAVE_CAPA_LINE_SOP_ELTR |
+| event:spdAssign.Change | spdAssign_Change > CheckDummyName > CheckValidName > CheckNameOnDummyCodeDB | 2970 | SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindButton > _FindData > FindData > SetQueryInfoGet | 826 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindButton > _FindData > FindData > SetQueryInfoGet | 1084 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR |
+| event:this.btnColumn.Click | btnColumn_Click > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign | 2094 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.cboDivision.SelectedIndexChanged | cboDivision_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign | 2094 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.cboVersion.SelectedIndexChanged | cboVersion_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign | 2094 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.cboVersionSeq.SelectedIndexChanged | cboVersionSeq_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign | 2094 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.Load | Form_Load > _FindData > FindData > SetQueryInfoGet | 826 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY |
+| event:this.Load | Form_Load > _FindData > FindData > SetQueryInfoGet | 1084 | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR |
+| event:this.Load | Form_Load > InitControls > RefreshValid | 1737 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+| event:this.Load | Form_Load > CreateSpread > RefreshSheetHeaderAssign > GetSpdTitleAssign | 2094 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.rgrpDivisionType.SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign | 2094 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.spdAssign.Change | spdAssign_Change > CheckDummyName > CheckValidName > CheckNameOnDummyCodeDB | 2970 | SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE |
+| unreached:(진입점 미연결) | <field:dtYesOrNo> | 67 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | CheckNameOnDummyCodeDB | 843 | SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE |
+| unreached:(진입점 미연결) | SetQueryInfoAddNewVersion | 4608 | SCP.SCP0104_ADD_CAPA_NEW_VERSION | MATCH | SP SCP0104_ADD_CAPA_NEW_VERSION |
+| unreached:(진입점 미연결) | SetQueryInfoTestIF | 6085 | XIF_DW.DW0105_GET_RESULT | MATCH | SP DW0105_GET_RESULT |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.YesOrNo | BIZ_MATCH | 2 |  |  |  |
+| SCP.SCP0104_ADD_CAPA_NEW_VERSION | MATCH | 1 | SP SCP0104_ADD_CAPA_NEW_VERSION | EXEC:SCP0104_ADD_CAPA_NEW_VERSION, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCP_MST_CAPA_VERSION, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | 2 | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE | EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | 1 | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY | EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE |  |
+| SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR\|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR\|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ELTR | MATCH_PATTERN | 1 | SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR \| SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY | EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, SELECT:SCP_MST_CAPA_LINE_SOP |  |
+| SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | MATCH_PATTERN | 1 | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR | EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, REF:FN_GET_DIVISION_NAME, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE, SELECT:TBLSCP0104_COMPANY, SELECT:TBLSCP0104_PLANT, SELECT:TBLSCP0104_FACTORY, SELECT:TBLSCP0104_LINE, SELECT:TBL_OPERATION, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN |  |
+| SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR | MATCH_PATTERN | 1 | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY \| SP SCP0104_GET_CAPA_LINE_SOP_ELTR | EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:TBL_SITE, SELECT:TBL_COMPANY, SELECT:TBL_PLANT, SELECT:TBL_FACTORY, SELECT:TBL_LINE, SELECT:TBL_OPERATION, REF:STRING_SPLIT, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_SOP_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_LINE |  |
+| SCP.SCP0104_GET_SPREAD_TITLE | MATCH | 1 | SP SCP0104_GET_SPREAD_TITLE | EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY | MATCH | 1 | SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY | EXEC:SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_COMPANY, SELECT:SCM_SITE_HIERARCHY_CPS_V_SN, INSERT:#T_SCP0104_PLANT, INSERT:#T_SCP0104_FACTORY, SELECT:SCM_MST_FACTORY_SN, INSERT:#T_SCP0104_LINE, SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#T_SCP0104_ITEM, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0104_DATE_COLUMNS, REF:STRING_SPLIT, INSERT:#T_SCP0104_DATE_VALUES_TEMP, SELECT:#T_SCP0104_DATE_COLUMNS, INSERT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_DATE_VALUES_TEMP, INSERT:#T_SCP0104_P1, INSERT:#T_SCP0104_P2, INSERT:#T_SCP0104_P3, INSERT:#T_SCP0104_P4, INSERT:#T_SCP0104_P5, INSERT:#T_SCP0104_P6, INSERT:#T_SCP0104_P7, INSERT:#T_SCP0104_P8, INSERT:#T_SCP0104_P9, INSERT:#T_SCP0104_P10, INSERT:#T_SCP0104_P11, INSERT:#T_SCP0104_P12, INSERT:#T_SCP0104_P13, INSERT:#T_SCP0104_P14, INSERT:#T_SCP0104_P15, INSERT:#T_SCP0104_P16, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_TEMP, SELECT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_P1, SELECT:#T_SCP0104_P2, SELECT:#T_SCP0104_P3, SELECT:#T_SCP0104_P4, SELECT:#T_SCP0104_P5, SELECT:#T_SCP0104_P6, SELECT:#T_SCP0104_P7, SELECT:#T_SCP0104_P8, SELECT:#T_SCP0104_P9, SELECT:#T_SCP0104_P10, SELECT:#T_SCP0104_P11, SELECT:#T_SCP0104_P12, SELECT:#T_SCP0104_P13, SELECT:#T_SCP0104_P14, SELECT:#T_SCP0104_P15, SELECT:#T_SCP0104_P16, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, SELECT:SCP_MST_CAPA_LINE_ASSIGN, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_TEMP, DELETE:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, UPDATE:A, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN |  |
+| SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR | MATCH | 1 | SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR | EXEC:SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_COMPANY, SELECT:SCM_SITE_HIERARCHY_CPS_V_SN, INSERT:#T_SCP0104_PLANT, INSERT:#T_SCP0104_FACTORY, SELECT:SCM_MST_FACTORY_SN, INSERT:#T_SCP0104_LINE, SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#T_SCP0104_ITEM, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0104_DATE_COLUMNS, REF:STRING_SPLIT, INSERT:#T_SCP0104_DATE_VALUES_TEMP, SELECT:#T_SCP0104_DATE_COLUMNS, INSERT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_DATE_VALUES_TEMP, INSERT:#T_SCP0104_P1, INSERT:#T_SCP0104_P2, INSERT:#T_SCP0104_P3, INSERT:#T_SCP0104_P4, INSERT:#T_SCP0104_P5, INSERT:#T_SCP0104_P6, INSERT:#T_SCP0104_P7, INSERT:#T_SCP0104_P8, INSERT:#T_SCP0104_P9, INSERT:#T_SCP0104_P10, INSERT:#T_SCP0104_P11, INSERT:#T_SCP0104_P12, INSERT:#T_SCP0104_P13, INSERT:#T_SCP0104_P14, INSERT:#T_SCP0104_P15, INSERT:#T_SCP0104_P16, INSERT:#T_SCP0104_P17, INSERT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN_TEMP, SELECT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_P1, SELECT:#T_SCP0104_P2, SELECT:#T_SCP0104_P3, SELECT:#T_SCP0104_P4, SELECT:#T_SCP0104_P5, SELECT:#T_SCP0104_P6, SELECT:#T_SCP0104_P7, SELECT:#T_SCP0104_P8, SELECT:#T_SCP0104_P9, SELECT:#T_SCP0104_P10, SELECT:#T_SCP0104_P11, SELECT:#T_SCP0104_P12, SELECT:#T_SCP0104_P13, SELECT:#T_SCP0104_P14, SELECT:#T_SCP0104_P15, SELECT:#T_SCP0104_P16, SELECT:#T_SCP0104_P17, INSERT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN1, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, SELECT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN_TEMP |  |
+| SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY\|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR | MATCH_PATTERN | 1 | SP SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY \| SP SCP0104_SAVE_CAPA_LINE_SOP_ELTR | EXEC:SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP_TEMP, REF:STRING_SPLIT, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP_TEMP, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP, MERGE:SCP_MST_CAPA_LINE_SOP, INSERT:#T_SCP0104_SCP_MST_CAPA_LOSS, SELECT:SCP_MST_CAPA_LOSS_PLAN_MDL, SELECT:SCP_MST_CAPA_SPEED_PLAN, MERGE:SCP_MST_CAPA_LOSS_PLAN_MDL, SELECT:#T_SCP0104_SCP_MST_CAPA_LOSS, INSERT:SCM_SYS_LOG_BATCH, EXEC:SCP0104_SAVE_CAPA_LINE_SOP_ELTR, MERGE:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_SPEED_PLAN, SELECT:SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL, MERGE:SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL |  |
+| XIF_DW.DW0105_GET_RESULT | MATCH | 1 | SP DW0105_GET_RESULT | EXEC:DW0105_GET_RESULT | ⚠ DB에 SP 없음 |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| AfterAddNewVersion | ds.Tables[0].Rows[0] | result_code |
+| AfterSaveData | result.Tables[0].Rows[0] | result_code, result_cnt |
+| AppendNewDummyCode | r | CODE_TP, CODE, NAME |
+| CheckNameOnDummyCodeDB | tbl.Rows[0] | CODE |
+| GetCurrVersionProgessStatus | dtProgressStatusCurr.Rows[0] | PROG_STAT |
+| GetIdByName | tmp.Rows[0] | CODE |
+| GetNameById | tmp.Rows[0] | NAME |
+| RefreshLine | _dt.Rows[i] | CODE, SEQ1, SEQ2 |
+| RefreshProgressStatus | dtProgressStatus.Rows[0] | PROG_STAT, PROG_STAT_NAME |
+| SetCodeName | dtCode.Rows[0] | NAME |
+| SetSpreadNameToCode | r | CODE, NAME |
+| SetVisibleSheetColumns | _dt.Rows[i] | COLUMN_NAME |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | getDivision:164, getSite:192, getPlant:230, getFactory:259, getLine:288, getDivision:295, getSite:447, getPlant:509 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumnSCP | RefreshSheetHeader:586, RefreshSheetHeaderAssign:2163, RefreshSheetHeaderSOP:2187, RefreshSheetHeader:718 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| DataBind | RefreshValid:1737 | UsrComboBox.DataBind | CODE, NAME |
+| SaveData | SaveButton:4329 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+| Init | ShowItem:5860 | LookupService.Init | USER_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:360 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitEvent:593 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | InitEvent:594 |
+| this.clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | InitEvent:595 |
+| this.clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | InitEvent:596 |
+| this.spdAssign | CellClick | spdAssign_CellClick | InitEvent:600 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitEvent:605 |
+| this.rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | InitEvent:607 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | ClearEvent:649 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | ClearEvent:650 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | ClearEvent:651 |
+| this.clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | ClearEvent:652 |
+| this.clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | ClearEvent:653 |
+| this.spdAssign | CellClick | spdAssign_CellClick | ClearEvent:657 |
+| this.spdAssign | TopChange | spdAssign_TopChange | ClearEvent:658 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | ClearEvent:662 |
+| this.rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | ClearEvent:664 |
+| this.btnColumn | Click | btnColumn_Click | InitializeComponent:213 |
+| this | Load | Form_Load | .ctor:1339 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitEvent:2194 |
+| this.cboVersion | SelectedIndexChanged | cboVersion_SelectedIndexChanged | InitEvent:2195 |
+| this.cboVersionSeq | SelectedIndexChanged | cboVersionSeq_SelectedIndexChanged | InitEvent:2196 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | InitEvent:2197 |
+| this.clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | InitEvent:2198 |
+| this.clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | InitEvent:2199 |
+| this.clbLine | SelectedIndexChanged | clbLine_SelectedIndexChanged | InitEvent:2200 |
+| this.clbOperation | SelectedIndexChanged | clbOperation_SelectedIndexChanged | InitEvent:2201 |
+| this.spdAssign | ComboSelChange | spdAssign_ComboSelChange | InitEvent:2205 |
+| this.spdAssign | Change | spdAssign_Change | InitEvent:2207 |
+| this.spdAssign | CellDoubleClick | spdAssign_CellDoubleClick | InitEvent:2209 |
+| this.spdAssign | CellClick | spdAssign_CellClick | InitEvent:2210 |
+| this.spdAssign | TopChange | spdAssign_TopChange | InitEvent:2211 |
+| this.btnSopNew | Click | btnSopNew_Click | InitEvent:2215 |
+| this.btnItemId | Click | btnItem_Click | InitEvent:2218 |
+| this.rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | InitEvent:2220 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | _defaultDataModel_Changed:2566 |
+| spdAssign | Change | spdAssign_Change | _defaultDataModel_Changed:2567 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | _defaultDataModel_Changed:2660 |
+| spdAssign | Change | spdAssign_Change | _defaultDataModel_Changed:2661 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | AfterFindDataAssign:4507 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | AfterFindDataAssign:4510 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | spdAssign_CellDoubleClick:5737 |
+| spdAssign | Change | spdAssign_Change | spdAssign_CellDoubleClick:5738 |
+| _defaultDataModel | Changed | _defaultDataModel_Changed | spdAssign_CellDoubleClick:5746 |
+| spdAssign | Change | spdAssign_Change | spdAssign_CellDoubleClick:5747 |
+| this | Load | Form_Load | .ctor:451 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitEvent:725 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | InitEvent:726 |
+| this.clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | InitEvent:727 |
+| this.clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | InitEvent:728 |
+| this.clbLine | SelectedIndexChanged | clbLine_SelectedIndexChanged | InitEvent:729 |
+| this.clbOperation | SelectedIndexChanged | clbOperation_SelectedIndexChanged | InitEvent:730 |
+| this.spdAssign | CellClick | spdAssign_CellClick | InitEvent:734 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitEvent:739 |
+| this.rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | InitEvent:741 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | ClearEvent:783 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | ClearEvent:784 |
+| this.clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | ClearEvent:785 |
+| this.clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | ClearEvent:786 |
+| this.clbLine | SelectedIndexChanged | clbLine_SelectedIndexChanged | ClearEvent:787 |
+| this.clbOperation | SelectedIndexChanged | clbOperation_SelectedIndexChanged | ClearEvent:788 |
+| this.spdAssign | CellClick | spdAssign_CellClick | ClearEvent:792 |
+| this.spdAssign | TopChange | spdAssign_TopChange | ClearEvent:793 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | ClearEvent:797 |
+| this.rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | ClearEvent:799 |
+
+## 6. 컨트롤 (171개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 46 | Division, layoutControlItem8, layoutControlItem2, layoutControlItem4, layoutControlItem6, lciDivisionType, layoutControlItem1, Division, Division1, layoutControlItem8, layoutControlItem2, lciOperation, lciItem, lciElectrodeType, layoutControlItem4 … |
+| EmptySpaceItem | 33 | emptySpaceItem3, emptySpaceItem7, emptySpaceItem9, emptySpaceItem11, emptySpaceItem2, emptySpaceItem12, emptySpaceItem6, emptySpaceItem4, emptySpaceItem6, emptySpaceItem1, emptySpaceItem2, emptySpaceItem3, emptySpaceItem3, emptySpaceItem7, emptySpaceItem9 … |
+| UsrCheckedList | 22 | clbLine, clbFactory, clbPlant, clbSite, clbLine, clbOperation, clbFactory, clbPlant, clbElectrodeType, clbSite, clbLine, clbOperation, clbFactory, clbPlant, clbElectrodeType … |
+| UsrLayoutControl | 8 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 8 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
+| UsrCombo | 8 | cboDivision, cboDivision, cboVersion, cboVersionSeq, cboDivision, cboDivision, cboVersion, cboVersionSeq |
+| FpSpread | 6 | spdAssign, spdAssign, spdSOP, spdAssign, spdAssign, spdSOP |
+| SheetView | 6 | spdMain_Sheet1, spdMain_Sheet1, spdSOP_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdSOP_Sheet1 |
+| UsrConditionPanel | 4 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
+| RadioGroup | 4 | rgrpDivisionType, rgrpDivisionType, rgrpDivisionType, rgrpDivisionType |
+| ImageList | 4 | imageList1, imageList1, imageList1, imageList1 |
+| UsrButton | 4 | btnColumn, btnItemId, btnAddVersion, btnItemId |
+| TextBox | 4 | txtItem, txtPlanType, txtItem, txtPlanType |
+| TabPage | 4 | tabAssign, tabSOP, tabAssign, tabSOP |
+| UsrButtonList | 2 | btnButtonList, btnButtonList |
+| UsrComboBox | 2 | cboValid, cboValid |
+| TabControl | 2 | tbcAll, tbcAll |
+| Panel | 2 | panel1, panel1 |
+| Button | 2 | btnSopNew, btnSopNew |
+
+## 7. 확인 필요 (5건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+| 826 | SetQueryInfoGet | SCP.SCP0104_GET_CAPA_LINE_{?_division_type_name} | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=8 |
+| 4633 | SetQueryInfoGetAssign | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_{?_sheet_name} | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=4 |
+| 4666 | SetQueryInfoGetSOP | SCP.SCP0104_GET_CAPA_LINE_SOP_{?_sheet_name} | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
+| 5157 | SetQueryInfoSaveSOP | SCP.SCP0104_SAVE_CAPA_LINE_SOP_{?this._sheet_name} | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
+| 1084 | SetQueryInfoGet | SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_{?_sheet_name} | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 134 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 139 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N | 4 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS_SCP0104_valid_N.csv |
+| dbo.SCM_MST_TITLESET_USER | 181 | dbmeta_dbo_SCM_MST_TITLESET_USER.csv |
+| dbo.TB_FX_Favorite | 3 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 5 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 10 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (3건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 4713 | SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY | commented:MATCH |
+| 4830 | SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR | commented:MATCH |
+| 6050 | SELECT * FROM  TBL_TEST1 | commented:NOT_IN_FOXQUERY |
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0104 | ASSEMBLY | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0104 | ELTR | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0104 | LINE | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0104 | SOP_ASSEMBLY | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0104 | SOP_ELTR | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 | 20/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0104 | SOP_MODEL_ASSEMBLY | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0104 | SOP_MODEL_ELTR | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 |
+
+실제 SP 실행 결과 대조: 98개 시트×division 비교, 차이 2940건 (grid_diff.csv). 날짜 컬럼 등 SP가 생성하는 컬럼은 '메타에 없음'으로 표시됩니다.
+
+## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: LINE, ASSEMBLY, ELTR, SOP_ASSEMBLY, SOP_ELTR, SOP_MODEL_ASSEMBLY, SOP_MODEL_ELTR
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumnSCP@RefreshSheetHeader:586, SetSheetHeaderColumnSetInfo@RefreshSheetHeaderAssign:2161, SetSheetHeaderColumnSCP@RefreshSheetHeaderAssign:2163, SetSheetHeaderColumnSCP@RefreshSheetHeaderSOP:2187, SetSheetHeaderColumnSCP@RefreshSheetHeader:718
+- 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): AddSelectCheckColumn
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| ChangeColumnNameToCodeName |  | 490 | 표시/라벨 변경 | set:ColumnName | ColumnName = CODE |  | if(tbl.Columns.Contains(codeColumnName)) |
+| ChangeColumnNameToCodeName |  | 495 | 표시/라벨 변경 | set:ColumnName | ColumnName = NAME |  | if(tbl.Columns.Contains(nameColumnName)) |
+| AddSelectCheckColumn |  | 678 | 하드코딩 | AddCheckColumn | V | CHK |  |
+| AddSelectCheckColumn |  | 686 | 표시/라벨 변경 | set:CellType | CellType = {?chk} | CHK |  |
+| AddSelectCheckColumn |  | 687 | 표시/라벨 변경 | set:Value | Value = {?false} | CHK |  |
+| AddSelectCheckColumn |  | 688 | 표시/라벨 변경 | set:Border | Border = {?bevelbrdr} | CHK |  |
+| InitializeComponent |  | 759 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 760 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 761 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 762 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| ChangeColumnNameToCodeName |  | 1380 | 표시/라벨 변경 | set:ColumnName | ColumnName = CODE |  | if(tbl.Columns.Contains(codeColumnName)) |
+| ChangeColumnNameToCodeName |  | 1385 | 표시/라벨 변경 | set:ColumnName | ColumnName = NAME |  | if(tbl.Columns.Contains(nameColumnName)) |
+| SetVisibleSheetColumns |  | 4378 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | if(isPageSOP) |
+| SetVisibleSheetColumns |  | 4404 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ if(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) |
+| SetVisibleSheetColumns |  | 4424 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ if(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") |
+| SetVisibleSheetColumns |  | 4428 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ if(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") |
+| SetVisibleSheetColumns |  | 4433 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ if(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "PLANT_NAME") |
+| SetVisibleSheetColumns |  | 4438 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ if(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "PLANT_NAME") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "FACTORY_NAME") |
+| SetVisibleSheetColumns |  | 4443 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ if(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "PLANT_NAME") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "FACTORY_NAME") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "OPERATION_NAME") |
+| SetVisibleSheetColumns |  | 4450 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ else!(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) |
+| SetVisibleSheetColumns |  | 4468 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ else!(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") |
+| SetVisibleSheetColumns |  | 4472 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ else!(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") |
+| SetVisibleSheetColumns |  | 4477 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ else!(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "PLANT_NAME") |
+| SetVisibleSheetColumns |  | 4482 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ else!(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "PLANT_NAME") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "FACTORY_NAME") |
+| SetVisibleSheetColumns |  | 4487 | 표시/라벨 변경 | SetVisibleSheetColumn | {p:si} |  | else!(isPageSOP) ⟫ else!(!this.IsEditModes["DIC_GET_CAPA_LINE_ASSIGN"]) ⟫ if(_dt != null) ⟫ for(i < _dt.Rows.Count) ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "DIVISION_ID") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "LINE_NAME") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "PLANT_NAME") ⟫ else!(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "FACTORY_NAME") ⟫ if(_dt.Rows["0"]["COLUMN_NAME"].ToString() == "OPERATION_NAME") |
+| InitializeComponent |  | 984 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 985 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 986 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 987 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 1047 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 1048 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 1049 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 1050 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| ChangeColumnNameToCodeName |  | 390 | 표시/라벨 변경 | set:ColumnName | ColumnName = CODE |  | if(tbl.Columns.Contains(codeColumnName)) |
+| ChangeColumnNameToCodeName |  | 395 | 표시/라벨 변경 | set:ColumnName | ColumnName = NAME |  | if(tbl.Columns.Contains(nameColumnName)) |
+| AddSelectCheckColumn |  | 548 | 하드코딩 | AddCheckColumn | V | CHK |  |
+| AddSelectCheckColumn |  | 555 | 표시/라벨 변경 | set:CellType | CellType = {?chk} | CHK |  |
+| AddSelectCheckColumn |  | 556 | 표시/라벨 변경 | set:Value | Value = {?false} | CHK |  |
+| AddSelectCheckColumn |  | 557 | 표시/라벨 변경 | set:Border | Border = {?bevelbrdr} | CHK |  |
+| InitializeComponent |  | 627 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 628 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 629 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 630 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 1050 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 1051 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 1052 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 1053 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 1113 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 1114 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 1115 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 1116 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ASSEMBLY | META+코드연결 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| ELTR | META+코드연결 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 | 21 |
+| LINE | META+코드연결 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 |
+| SOP_ASSEMBLY | META+코드연결 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| SOP_ELTR | META+코드연결 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| SOP_MODEL_ASSEMBLY | META+코드연결 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 |
+| SOP_MODEL_ELTR | META+코드연결 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (14 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","CheckNameOnDummyCodeDB","843","ctor","fox","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","MATCH","SP SCP0104_CHECK_NAME_ON_DUMMY_CODE","EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","SetQueryInfoGet","1084","prop","fox","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_{?_sheet_name}","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, REF:FN_GET_DIVISION_NAME, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE, SELECT:TBLSCP0104_COMPANY, SELECT:TBLSCP0104_PLANT, SELECT:TBLSCP0104_FACTORY, SELECT:TBLSCP0104_LINE, SELECT:TBL_OPERATION, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN","","matches=2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","<field:dtYesOrNo>","67","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","Data.Common[case Type.YesOrNo:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","RefreshValid","1737","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","UsrComboBox.DataBind[case Type.YesOrNo:Type.YesOrNo] > Data.Common[case param:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","GetSpdTitleAssign","2094","ctor","fox","SCP.SCP0104_GET_SPREAD_TITLE","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","CheckNameOnDummyCodeDB","2970","ctor","fox","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","MATCH","SP SCP0104_CHECK_NAME_ON_DUMMY_CODE","EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoAddNewVersion","4608","prop","fox","SCP.SCP0104_ADD_CAPA_NEW_VERSION","SCP.SCP0104_ADD_CAPA_NEW_VERSION","MATCH","SP SCP0104_ADD_CAPA_NEW_VERSION","EXEC:SCP0104_ADD_CAPA_NEW_VERSION, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCP_MST_CAPA_VERSION, INSERT:SCM_SYS_LOG_BATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoGetAssign","4633","prop","fox","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_{?_sheet_name}","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE","","matches=4"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoGetSOP","4666","prop","fox","SCP.SCP0104_GET_CAPA_LINE_SOP_{?_sheet_name}","SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_SOP_ELTR","EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:TBL_SITE, SELECT:TBL_COMPANY, SELECT:TBL_PLANT, SELECT:TBL_FACTORY, SELECT:TBL_LINE, SELECT:TBL_OPERATION, REF:STRING_SPLIT, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_SOP_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_LINE","","matches=2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoSaveAssignASSEMBLY","4952","prop","fox","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","MATCH","SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","EXEC:SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_COMPANY, SELECT:SCM_SITE_HIERARCHY_CPS_V_SN, INSERT:#T_SCP0104_PLANT, INSERT:#T_SCP0104_FACTORY, SELECT:SCM_MST_FACTORY_SN, INSERT:#T_SCP0104_LINE, SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#T_SCP0104_ITEM, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0104_DATE_COLUMNS, REF:STRING_SPLIT, INSERT:#T_SCP0104_DATE_VALUES_TEMP, SELECT:#T_SCP0104_DATE_COLUMNS, INSERT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_DATE_VALUES_TEMP, INSERT:#T_SCP0104_P1, INSERT:#T_SCP0104_P2, INSERT:#T_SCP0104_P3, INSERT:#T_SCP0104_P4, INSERT:#T_SCP0104_P5, INSERT:#T_SCP0104_P6, INSERT:#T_SCP0104_P7, INSERT:#T_SCP0104_P8, INSERT:#T_SCP0104_P9, INSERT:#T_SCP0104_P10, INSERT:#T_SCP0104_P11, INSERT:#T_SCP0104_P12, INSERT:#T_SCP0104_P13, INSERT:#T_SCP0104_P14, INSERT:#T_SCP0104_P15, INSERT:#T_SCP0104_P16, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_TEMP, SELECT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_P1, SELECT:#T_SCP0104_P2, SELECT:#T_SCP0104_P3, SELECT:#T_SCP0104_P4, SELECT:#T_SCP0104_P5, SELECT:#T_SCP0104_P6, SELECT:#T_SCP0104_P7, SELECT:#T_SCP0104_P8, SELECT:#T_SCP0104_P9, SELECT:#T_SCP0104_P10, SELECT:#T_SCP0104_P11, SELECT:#T_SCP0104_P12, SELECT:#T_SCP0104_P13, SELECT:#T_SCP0104_P14, SELECT:#T_SCP0104_P15, SELECT:#T_SCP0104_P16, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, SELECT:SCP_MST_CAPA_LINE_ASSIGN, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_TEMP, DELETE:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, UPDATE:A, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoSaveAssignELTR","5051","prop","fox","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","MATCH","SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","EXEC:SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_COMPANY, SELECT:SCM_SITE_HIERARCHY_CPS_V_SN, INSERT:#T_SCP0104_PLANT, INSERT:#T_SCP0104_FACTORY, SELECT:SCM_MST_FACTORY_SN, INSERT:#T_SCP0104_LINE, SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#T_SCP0104_ITEM, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0104_DATE_COLUMNS, REF:STRING_SPLIT, INSERT:#T_SCP0104_DATE_VALUES_TEMP, SELECT:#T_SCP0104_DATE_COLUMNS, INSERT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_DATE_VALUES_TEMP, INSERT:#T_SCP0104_P1, INSERT:#T_SCP0104_P2, INSERT:#T_SCP0104_P3, INSERT:#T_SCP0104_P4, INSERT:#T_SCP0104_P5, INSERT:#T_SCP0104_P6, INSERT:#T_SCP0104_P7, INSERT:#T_SCP0104_P8, INSERT:#T_SCP0104_P9, INSERT:#T_SCP0104_P10, INSERT:#T_SCP0104_P11, INSERT:#T_SCP0104_P12, INSERT:#T_SCP0104_P13, INSERT:#T_SCP0104_P14, INSERT:#T_SCP0104_P15, INSERT:#T_SCP0104_P16, INSERT:#T_SCP0104_P17, INSERT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN_TEMP, SELECT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_P1, SELECT:#T_SCP0104_P2, SELECT:#T_SCP0104_P3, SELECT:#T_SCP0104_P4, SELECT:#T_SCP0104_P5, SELECT:#T_SCP0104_P6, SELECT:#T_SCP0104_P7, SELECT:#T_SCP0104_P8, SELECT:#T_SCP0104_P9, SELECT:#T_SCP0104_P10, SELECT:#T_SCP0104_P11, SELECT:#T_SCP0104_P12, SELECT:#T_SCP0104_P13, SELECT:#T_SCP0104_P14, SELECT:#T_SCP0104_P15, SELECT:#T_SCP0104_P16, SELECT:#T_SCP0104_P17, INSERT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN1, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, SELECT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN_TEMP","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoSaveSOP","5157","prop","fox","SCP.SCP0104_SAVE_CAPA_LINE_SOP_{?this._sheet_name}","SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR","MATCH_PATTERN","SP SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_SAVE_CAPA_LINE_SOP_ELTR","EXEC:SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP_TEMP, REF:STRING_SPLIT, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP_TEMP, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP, MERGE:SCP_MST_CAPA_LINE_SOP, INSERT:#T_SCP0104_SCP_MST_CAPA_LOSS, SELECT:SCP_MST_CAPA_LOSS_PLAN_MDL, SELECT:SCP_MST_CAPA_SPEED_PLAN, MERGE:SCP_MST_CAPA_LOSS_PLAN_MDL, SELECT:#T_SCP0104_SCP_MST_CAPA_LOSS, INSERT:SCM_SYS_LOG_BATCH, EXEC:SCP0104_SAVE_CAPA_LINE_SOP_ELTR, MERGE:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_SPEED_PLAN, SELECT:SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL, MERGE:SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL","","matches=2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","SetQueryInfoTestIF","6085","prop","fox","XIF_DW.DW0105_GET_RESULT","XIF_DW.DW0105_GET_RESULT","MATCH","SP DW0105_GET_RESULT","EXEC:DW0105_GET_RESULT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","SetQueryInfoGet","826","prop","fox","SCP.SCP0104_GET_CAPA_LINE_{?_division_type_name}","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, SELECT:SCP_MST_CAPA_LINE_SOP","","matches=8"
+```
+
+### FILE flow.csv (27 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","event","this.Load","Form_Load > _FindData > FindData > SetQueryInfoGet","SetQueryInfoGet","826","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, SELECT:SCP_MST_CAPA_LINE_SOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > FindButton > _FindData > FindData > SetQueryInfoGet","SetQueryInfoGet","826","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, SELECT:SCP_MST_CAPA_LINE_SOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","button","FindButton","FindButton > _FindData > FindData > SetQueryInfoGet","SetQueryInfoGet","826","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, SELECT:SCP_MST_CAPA_LINE_SOP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.btnColumn.Click","btnColumn_Click > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign","GetSpdTitleAssign","2094","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.Load","Form_Load > CreateSpread > RefreshSheetHeaderAssign > GetSpdTitleAssign","GetSpdTitleAssign","2094","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.Load","Form_Load > InitControls > RefreshValid","RefreshValid","1737","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.cboDivision.SelectedIndexChanged","cboDivision_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign","GetSpdTitleAssign","2094","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.cboVersion.SelectedIndexChanged","cboVersion_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign","GetSpdTitleAssign","2094","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.cboVersionSeq.SelectedIndexChanged","cboVersionSeq_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign","GetSpdTitleAssign","2094","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.spdAssign.Change","spdAssign_Change > CheckDummyName > CheckValidName > CheckNameOnDummyCodeDB","CheckNameOnDummyCodeDB","2970","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","MATCH","SP SCP0104_CHECK_NAME_ON_DUMMY_CODE","EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","this.rgrpDivisionType.SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged > BeforeFindDataAssign > RefreshSheetHeaderAssign > GetSpdTitleAssign","GetSpdTitleAssign","2094","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","_defaultDataModel.Changed","_defaultDataModel_Changed > CheckDummyName > CheckValidName > CheckNameOnDummyCodeDB","CheckNameOnDummyCodeDB","2970","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","MATCH","SP SCP0104_CHECK_NAME_ON_DUMMY_CODE","EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","event","spdAssign.Change","spdAssign_Change > CheckDummyName > CheckValidName > CheckNameOnDummyCodeDB","CheckNameOnDummyCodeDB","2970","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","MATCH","SP SCP0104_CHECK_NAME_ON_DUMMY_CODE","EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","FindButton","FindButton > _FindDataAssign > FindDataAssign > SetQueryInfoGetAssign","SetQueryInfoGetAssign","4633","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","FindButton","FindButton > _FindDataSOP > FindDataSOP > SetQueryInfoGetSOP","SetQueryInfoGetSOP","4666","SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_SOP_ELTR","EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:TBL_SITE, SELECT:TBL_COMPANY, SELECT:TBL_PLANT, SELECT:TBL_FACTORY, SELECT:TBL_LINE, SELECT:TBL_OPERATION, REF:STRING_SPLIT, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_SOP_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","SaveButton","SaveButton > SaveData > SaveDataAssign > SetQueryInfoGetAssign","SetQueryInfoGetAssign","4633","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, INSERT:#TBLSCP0104_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_DATE_COLS, SELECT:SCP_MST_CAPA_VERSION, INSERT:#TBLSCP0104_RAW, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_COMPANY, SELECT:#TBLSCP0104_PLANT, SELECT:#TBLSCP0104_FACTORY, SELECT:#TBLSCP0104_LINE, SELECT:#TBLSCP0104_OPERATION, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, INSERT:#TBLSCP0104_LANE_TEMP1, SELECT:SCM_MST_ITEM_CONV_CALC_SN, INSERT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_TEMP1, INSERT:#TBLSCP0104_LANE_LINE_TEMP1, SELECT:SCM_LINE_M_SN, SELECT:SCM_ITEM_LANE_M_SN, INSERT:#TBLSCP0104_LANE_LINE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP1, INSERT:#TBLSCP0104_LANE, SELECT:#TBLSCP0104_LANE_TEMP2, SELECT:#TBLSCP0104_LANE_LINE_TEMP2, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, INSERT:#TBLSCP_NICKNAME_ELTR, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN_CUTF, SELECT:#TBLSCP0104_EQPUIPMENT, SELECT:#TBLSCP0104_LANE, SELECT:#TBLSCP_NICKNAME_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, DYNAMIC@SCP0104_GET_CAPA_LINE_ASSIGN_ELTR, SELECT:SCP_MST_FINAL_ITEM, SELECT:SCM_MST_ITEM_SN, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","SaveButton","SaveButton > SaveData > SaveDataAssign > SetQueryInfoSaveAssign > SetQueryInfoSaveAssignELTR","SetQueryInfoSaveAssignELTR","5051","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","MATCH","SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","EXEC:SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_COMPANY, SELECT:SCM_SITE_HIERARCHY_CPS_V_SN, INSERT:#T_SCP0104_PLANT, INSERT:#T_SCP0104_FACTORY, SELECT:SCM_MST_FACTORY_SN, INSERT:#T_SCP0104_LINE, SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#T_SCP0104_ITEM, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, INSERT:#TBLSCP0104_EQPUIPMENT, SELECT:SCM_MST_EQUIPMENT_SN, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0104_DATE_COLUMNS, REF:STRING_SPLIT, INSERT:#T_SCP0104_DATE_VALUES_TEMP, SELECT:#T_SCP0104_DATE_COLUMNS, INSERT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_DATE_VALUES_TEMP, INSERT:#T_SCP0104_P1, INSERT:#T_SCP0104_P2, INSERT:#T_SCP0104_P3, INSERT:#T_SCP0104_P4, INSERT:#T_SCP0104_P5, INSERT:#T_SCP0104_P6, INSERT:#T_SCP0104_P7, INSERT:#T_SCP0104_P8, INSERT:#T_SCP0104_P9, INSERT:#T_SCP0104_P10, INSERT:#T_SCP0104_P11, INSERT:#T_SCP0104_P12, INSERT:#T_SCP0104_P13, INSERT:#T_SCP0104_P14, INSERT:#T_SCP0104_P15, INSERT:#T_SCP0104_P16, INSERT:#T_SCP0104_P17, INSERT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN_TEMP, SELECT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_P1, SELECT:#T_SCP0104_P2, SELECT:#T_SCP0104_P3, SELECT:#T_SCP0104_P4, SELECT:#T_SCP0104_P5, SELECT:#T_SCP0104_P6, SELECT:#T_SCP0104_P7, SELECT:#T_SCP0104_P8, SELECT:#T_SCP0104_P9, SELECT:#T_SCP0104_P10, SELECT:#T_SCP0104_P11, SELECT:#T_SCP0104_P12, SELECT:#T_SCP0104_P13, SELECT:#T_SCP0104_P14, SELECT:#T_SCP0104_P15, SELECT:#T_SCP0104_P16, SELECT:#T_SCP0104_P17, INSERT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN1, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN, SELECT:#T_SCP0104_SCP_MST_CAPA_ELTR_LINE_ASSIGN_TEMP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","SaveButton","SaveButton > SaveData > SaveDataAssign > SetQueryInfoSaveAssign > SetQueryInfoSaveAssignASSEMBLY","SetQueryInfoSaveAssignASSEMBLY","4952","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","MATCH","SP SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","EXEC:SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_COMPANY, SELECT:SCM_SITE_HIERARCHY_CPS_V_SN, INSERT:#T_SCP0104_PLANT, INSERT:#T_SCP0104_FACTORY, SELECT:SCM_MST_FACTORY_SN, INSERT:#T_SCP0104_LINE, SELECT:SCM_LINE_HIERARCHY_CPS_V_SN, SELECT:SCM_SYS_LOOKUP_VALUE_SN, INSERT:#T_SCP0104_ITEM, REF:FN_SCM0002_GET_CAPA_ITEM_POPUP, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0104_DATE_COLUMNS, REF:STRING_SPLIT, INSERT:#T_SCP0104_DATE_VALUES_TEMP, SELECT:#T_SCP0104_DATE_COLUMNS, INSERT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_DATE_VALUES_TEMP, INSERT:#T_SCP0104_P1, INSERT:#T_SCP0104_P2, INSERT:#T_SCP0104_P3, INSERT:#T_SCP0104_P4, INSERT:#T_SCP0104_P5, INSERT:#T_SCP0104_P6, INSERT:#T_SCP0104_P7, INSERT:#T_SCP0104_P8, INSERT:#T_SCP0104_P9, INSERT:#T_SCP0104_P10, INSERT:#T_SCP0104_P11, INSERT:#T_SCP0104_P12, INSERT:#T_SCP0104_P13, INSERT:#T_SCP0104_P14, INSERT:#T_SCP0104_P15, INSERT:#T_SCP0104_P16, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_TEMP, SELECT:#T_SCP0104_DATE_VALUES, SELECT:#T_SCP0104_P1, SELECT:#T_SCP0104_P2, SELECT:#T_SCP0104_P3, SELECT:#T_SCP0104_P4, SELECT:#T_SCP0104_P5, SELECT:#T_SCP0104_P6, SELECT:#T_SCP0104_P7, SELECT:#T_SCP0104_P8, SELECT:#T_SCP0104_P9, SELECT:#T_SCP0104_P10, SELECT:#T_SCP0104_P11, SELECT:#T_SCP0104_P12, SELECT:#T_SCP0104_P13, SELECT:#T_SCP0104_P14, SELECT:#T_SCP0104_P15, SELECT:#T_SCP0104_P16, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, SELECT:SCP_MST_CAPA_LINE_ASSIGN, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_TEMP, DELETE:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, UPDATE:A, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN_ALL, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_ASSIGN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","SaveButton","SaveButton > SaveData > SaveDataSOP > SetQueryInfoGetSOP","SetQueryInfoGetSOP","4666","SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_SOP_ELTR","EXEC:SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY, REF:FN_CHAR_TO_DATE, REF:FN_GET_DIVISION_NAME, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:TBL_SITE, SELECT:TBL_COMPANY, SELECT:TBL_PLANT, SELECT:TBL_FACTORY, SELECT:TBL_LINE, SELECT:TBL_OPERATION, REF:STRING_SPLIT, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_SOP_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_LINE"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","button","SaveButton","SaveButton > SaveData > SaveDataSOP > SetQueryInfoSaveSOP","SetQueryInfoSaveSOP","5157","SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR","MATCH_PATTERN","SP SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_SAVE_CAPA_LINE_SOP_ELTR","EXEC:SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP_TEMP, REF:STRING_SPLIT, INSERT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP, SELECT:SCP_MST_CAPA_LINE_SOP, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP_TEMP, SELECT:#T_SCP0104_SCP_MST_CAPA_LINE_SOP, MERGE:SCP_MST_CAPA_LINE_SOP, INSERT:#T_SCP0104_SCP_MST_CAPA_LOSS, SELECT:SCP_MST_CAPA_LOSS_PLAN_MDL, SELECT:SCP_MST_CAPA_SPEED_PLAN, MERGE:SCP_MST_CAPA_LOSS_PLAN_MDL, SELECT:#T_SCP0104_SCP_MST_CAPA_LOSS, INSERT:SCM_SYS_LOG_BATCH, EXEC:SCP0104_SAVE_CAPA_LINE_SOP_ELTR, MERGE:SCP_MST_CAPA_ELTR_LINE_SOP, SELECT:SCP_MST_CAPA_ELTR_SPEED_PLAN, SELECT:SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL, MERGE:SCP_MST_CAPA_ELTR_LOSS_PLAN_MDL"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","unreached","(진입점 미연결)","SetQueryInfoAddNewVersion","SetQueryInfoAddNewVersion","4608","SCP.SCP0104_ADD_CAPA_NEW_VERSION","MATCH","SP SCP0104_ADD_CAPA_NEW_VERSION","EXEC:SCP0104_ADD_CAPA_NEW_VERSION, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCP_MST_CAPA_VERSION, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","unreached","(진입점 미연결)","SetQueryInfoTestIF","SetQueryInfoTestIF","6085","XIF_DW.DW0105_GET_RESULT","MATCH","SP DW0105_GET_RESULT","EXEC:DW0105_GET_RESULT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","unreached","(진입점 미연결)","<field:dtYesOrNo>","<field:dtYesOrNo>","67","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","event","this.Load","Form_Load > _FindData > FindData > SetQueryInfoGet","SetQueryInfoGet","1084","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, REF:FN_GET_DIVISION_NAME, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE, SELECT:TBLSCP0104_COMPANY, SELECT:TBLSCP0104_PLANT, SELECT:TBLSCP0104_FACTORY, SELECT:TBLSCP0104_LINE, SELECT:TBL_OPERATION, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > FindButton > _FindData > FindData > SetQueryInfoGet","SetQueryInfoGet","1084","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, REF:FN_GET_DIVISION_NAME, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE, SELECT:TBLSCP0104_COMPANY, SELECT:TBLSCP0104_PLANT, SELECT:TBLSCP0104_FACTORY, SELECT:TBLSCP0104_LINE, SELECT:TBL_OPERATION, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","button","FindButton","FindButton > _FindData > FindData > SetQueryInfoGet","SetQueryInfoGet","1084","SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","MATCH_PATTERN","SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR","EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY, REF:FN_GET_DIVISION_NAME, SELECT:TBL_RAW, SELECT:TBLSCP0104_SITE, SELECT:TBLSCP0104_COMPANY, SELECT:TBLSCP0104_PLANT, SELECT:TBLSCP0104_FACTORY, SELECT:TBLSCP0104_LINE, SELECT:TBL_OPERATION, SELECT:SCP_MST_CAPA_VERSION, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCP_MST_CAPA_LINE, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_LINE_ASSIGN, REF:STRING_SPLIT, SELECT:SCM_MST_DIVISION, EXEC:SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LINE_ASSIGN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","unreached","(진입점 미연결)","CheckNameOnDummyCodeDB","CheckNameOnDummyCodeDB","843","SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE","MATCH","SP SCP0104_CHECK_NAME_ON_DUMMY_CODE","EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH"
+```
+
+### FILE events.csv (65 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line",".ctor","360","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","593","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","594","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","595","this.clbPlant","SelectedIndexChanged","clbPlant_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","596","this.clbFactory","SelectedIndexChanged","clbFactory_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","600","this.spdAssign","CellClick","spdAssign_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","605","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","InitEvent","607","this.rgrpDivisionType","SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","649","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","650","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","651","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","652","this.clbPlant","SelectedIndexChanged","clbPlant_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","653","this.clbFactory","SelectedIndexChanged","clbFactory_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","657","this.spdAssign","CellClick","spdAssign_CellClick","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","658","this.spdAssign","TopChange","spdAssign_TopChange","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","662","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.cs","SCP0104_CAPA_Line","ClearEvent","664","this.rgrpDivisionType","SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","InitializeComponent","213","this.btnColumn","Click","btnColumn_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign",".ctor","1339","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2194","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2195","this.cboVersion","SelectedIndexChanged","cboVersion_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2196","this.cboVersionSeq","SelectedIndexChanged","cboVersionSeq_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2197","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2198","this.clbPlant","SelectedIndexChanged","clbPlant_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2199","this.clbFactory","SelectedIndexChanged","clbFactory_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2200","this.clbLine","SelectedIndexChanged","clbLine_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2201","this.clbOperation","SelectedIndexChanged","clbOperation_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2205","this.spdAssign","ComboSelChange","spdAssign_ComboSelChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2207","this.spdAssign","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2209","this.spdAssign","CellDoubleClick","spdAssign_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2210","this.spdAssign","CellClick","spdAssign_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2211","this.spdAssign","TopChange","spdAssign_TopChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2215","this.btnSopNew","Click","btnSopNew_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2218","this.btnItemId","Click","btnItem_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","InitEvent","2220","this.rgrpDivisionType","SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","_defaultDataModel_Changed","2566","_defaultDataModel","Changed","_defaultDataModel_Changed","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","_defaultDataModel_Changed","2567","spdAssign","Change","spdAssign_Change","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","_defaultDataModel_Changed","2660","_defaultDataModel","Changed","_defaultDataModel_Changed","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","_defaultDataModel_Changed","2661","spdAssign","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","AfterFindDataAssign","4507","_defaultDataModel","Changed","_defaultDataModel_Changed","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","AfterFindDataAssign","4510","_defaultDataModel","Changed","_defaultDataModel_Changed","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","spdAssign_CellDoubleClick","5737","_defaultDataModel","Changed","_defaultDataModel_Changed","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","spdAssign_CellDoubleClick","5738","spdAssign","Change","spdAssign_Change","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","spdAssign_CellDoubleClick","5746","_defaultDataModel","Changed","_defaultDataModel_Changed","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","SCP0104_CAPA_Line_Assign","spdAssign_CellDoubleClick","5747","spdAssign","Change","spdAssign_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model",".ctor","451","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","725","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","726","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","727","this.clbPlant","SelectedIndexChanged","clbPlant_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","728","this.clbFactory","SelectedIndexChanged","clbFactory_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","729","this.clbLine","SelectedIndexChanged","clbLine_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","730","this.clbOperation","SelectedIndexChanged","clbOperation_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","734","this.spdAssign","CellClick","spdAssign_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","739","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","InitEvent","741","this.rgrpDivisionType","SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","783","this.cboDivision","SelectedIndexChanged","cboDivision_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","784","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","785","this.clbPlant","SelectedIndexChanged","clbPlant_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","786","this.clbFactory","SelectedIndexChanged","clbFactory_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","787","this.clbLine","SelectedIndexChanged","clbLine_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","788","this.clbOperation","SelectedIndexChanged","clbOperation_SelectedIndexChanged","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","792","this.spdAssign","CellClick","spdAssign_CellClick","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","793","this.spdAssign","TopChange","spdAssign_TopChange","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","797","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.cs","SCP0104_CAPA_Line_Assign_Model","ClearEvent","799","this.rgrpDivisionType","SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged","-="
+```
+
+### FILE controls.csv (171 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","clbFactory","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","clbSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","rgrpDivisionType","DevExpress.XtraEditors.RadioGroup","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","btnButtonList","GSCM.Windows.Forms.Controls.UsrButtonList","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","Division","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem7","DevExpress.XtraLayout.EmptySpaceItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem9","DevExpress.XtraLayout.EmptySpaceItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlItem8","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem11","DevExpress.XtraLayout.EmptySpaceItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlItem6","DevExpress.XtraLayout.LayoutControlItem","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem12","DevExpress.XtraLayout.EmptySpaceItem","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","lciDivisionType","DevExpress.XtraLayout.LayoutControlItem","","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","emptySpaceItem4","DevExpress.XtraLayout.EmptySpaceItem","","62"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","imageList1","System.Windows.Forms.ImageList","","63"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","spdAssign","FarPoint.Win.Spread.FpSpread","this","64"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line.Designer.cs","SCP0104_CAPA_Line","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","65"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","32"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","btnColumn","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","cboValid","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","clbOperation","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","clbFactory","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","clbElectrodeType","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","clbSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","cboVersion","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","txtItem","System.Windows.Forms.TextBox","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","btnItemId","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","cboVersionSeq","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","txtPlanType","System.Windows.Forms.TextBox","usrLayoutControl2","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","rgrpDivisionType","DevExpress.XtraEditors.RadioGroup","usrLayoutControl2","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","Division","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","Division1","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem8","DevExpress.XtraLayout.LayoutControlItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","lciOperation","DevExpress.XtraLayout.LayoutControlItem","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","lciItem","DevExpress.XtraLayout.LayoutControlItem","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","lciElectrodeType","DevExpress.XtraLayout.LayoutControlItem","","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem10","DevExpress.XtraLayout.LayoutControlItem","","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem6","DevExpress.XtraLayout.LayoutControlItem","","62"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","VersionSeq","DevExpress.XtraLayout.LayoutControlItem","","63"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","PlanType","DevExpress.XtraLayout.LayoutControlItem","","64"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","65"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","lciDivisionType","DevExpress.XtraLayout.LayoutControlItem","","66"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","67"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","68"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","69"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","70"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","imageList1","System.Windows.Forms.ImageList","","71"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","tbcAll","System.Windows.Forms.TabControl","this","72"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","tabAssign","System.Windows.Forms.TabPage","tbcAll","73"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","spdAssign","FarPoint.Win.Spread.FpSpread","tabAssign","74"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","75"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","tabSOP","System.Windows.Forms.TabPage","tbcAll","76"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","spdSOP","FarPoint.Win.Spread.FpSpread","tabSOP","77"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","spdSOP_Sheet1","FarPoint.Win.Spread.SheetView","","78"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","panel1","System.Windows.Forms.Panel","tabSOP","79"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.Designer.cs","SCP0104_CAPA_Line_Assign","btnSopNew","System.Windows.Forms.Button","panel1","80"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs","SCP0104_CAPA_Line_Assign_Model","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs","SCP0104_CAPA_Line_Assign_Model","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs","SCP0104_CAPA_Line_Assign_Model","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs","SCP0104_CAPA_Line_Assign_Model","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs","SCP0104_CAPA_Line_Assign_Model","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign_Model.Designer.cs","SCP0104_CAPA_Line_Assign_Model","clbOperation","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Ass
+… (truncated, 78232 chars more — 전체는 Fact Pack CSV 참조)

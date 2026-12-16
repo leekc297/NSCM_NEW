@@ -1,0 +1,123 @@
+{
+ "id": "SSP0003",
+ "uiName": "SSP Change Request Confirm",
+ "menuPath": "SSP> Shipping Schedule> SSP Change Request Confirm",
+ "captures": [
+  "captures/SSP0003.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0003/",
+  "Doc/asisfacts/screens/SSP0003/",
+  "Doc/gen/SSP0003/"
+ ],
+ "buttons": [
+  "delegate:SEARCH",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+  "main:EDIT",
+  "main:ERP_ERROR_CONFIRM",
+  "main:IF_CHECK",
+  "main:INSERT",
+  "main:PLAN_CHECK",
+  "main:SAVE",
+  "main:SAVE_40",
+  "main:SAVE_DE",
+  "main:SCS_CHECK",
+  "main:SEARCH",
+  "sub:SEARCH"
+ ],
+ "definition": "SSP 변경 요청(Change Request) 건을 조회하고 요청 상세를 확인한 뒤 Approval, Reject, Self Reject 로 처리하는 화면",
+ "pages": [
+  {
+   "title": "SSP Change Request Confirm",
+   "keyPoint": "Approval, Reject 는 상태가 Requested(Q)이고 로그인 사용자가 승인자 또는 대결자인 요청에서만 활성됨. Self Reject 는 Requested 요청의 요청자 본인에게만 활성됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.141,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.58,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.141,
+     "y": 0.268
+    },
+    {
+     "no": 4,
+     "x": 0.167,
+     "y": 0.472
+    },
+    {
+     "no": 5,
+     "x": 0.141,
+     "y": 0.662
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 이 나오며 EE 는 목록에서 빠짐. 복수 선택 가능",
+      "From Site: 고른 Div 기준 Plant Site 가 나옴. 복수 선택 가능",
+      "Status: 변경 요청 상태. 화면을 열면 Requested(Q)가 기본으로 들어감",
+      "Request Date: 필수. 기본값은 오늘 14일 전 ~ 오늘",
+      "Requestor: 돋보기 버튼을 누르면 사용자 찾기 팝업이 열려 요청자를 고름",
+      "Model/Nickname: 돋보기 버튼을 누르면 모델 찾기 팝업이 열림",
+      "Change Type: 변경 유형. 기본값 ALL"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Approval: 체크한 상세 행을 승인함. 체크한 행이 없으면 \"승인 대상을 체크해주세요.\" 메시지 표시. 확인 창 문구는 \"요청하신 내용을 승인 하시겠습니까?\"",
+      "Reject: Reject Reason 을 입력하고 상세 행을 전부 체크한 뒤 누름. 사유가 비어 있으면 \"Reject Reason을 입력하세요.\", 일부만 체크하면 \"전체 체크 후 Reject 버튼 눌러 주세요. 부분 승인 필요 시, 승인 대상 체크 후 Approval 눌러주세요.\" 메시지 표시",
+      "Self Reject: 요청자가 자기 요청을 취소함. Reject Reason 필수이고 상세 행을 전부 체크해야 함. 일부만 체크하면 \"전체 체크 후 Self Reject 버튼 눌러주세요.\" 메시지 표시",
+      "Approval 때 SSP Daily Plan 이 돌고 있으면 \"SSP Daily Plan 수행중입니다.약 {0} 분후에 다시 수행 바랍니다.\" 메시지가 뜨고 처리되지 않음",
+      "Approval 때 ERP D/O 가 이미 생성된 계획이 있으면 \"해당 계획에 대한 ERP D/O(Delivery Order) 생성되어 SSP 계획 변경 불가합니다.\" 메시지가 뜨고 그 요청은 반려 처리됨",
+      "ERP 송신 중단 기간이면 \"하기 기간동안 서버 교체 작업으로 인한 SCM 시스템 가동 중단 됩니다.\" 메시지와 기간이 뜨고 처리되지 않음",
+      "처리가 끝나면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 목록이 다시 조회됨. ERP 송신 오류가 나면 \"하기 ERP ISSUE로 인해 처리할 수 없습니다.\" 메시지와 오류 내용이 나타남",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음. Insert, Delete, Save 버튼은 없음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "변경 요청 목록 그리드",
+     "lines": [
+      "Request No 단위로 Div, From Site, To Site, Change Type, Status, Model, Nick Name, Title, Change Reason, Requestor, Request Date, Approval 이 표시됨. 입력 불가",
+      "행을 더블클릭하면 아래 요청 정보 칸과 상세 그리드가 조회되고 Approval, Reject, Self Reject 활성 여부가 정해짐"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "요청 정보",
+     "lines": [
+      "Request No, Title, Change Reason, Requestor, Dept Name, Approval, Reason Detail: 더블클릭한 요청의 값이 표시되며 입력 불가",
+      "Reject Reason: Reject 또는 Self Reject 가 활성일 때만 입력 가능"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "변경 상세 그리드",
+     "lines": [
+      "변경 전 값(Confirmed)과 변경 값(Change)을 L/T(Day), ETD, ETA, Trans Mode, Shipment Date, Qty 별로 나란히 보여 줌",
+      "Change Type 이 P 인 요청은 SO No 칸이 숨겨지고 묶음 제목이 Plan, Confirm 으로 바뀜",
+      "체크 칸: Requested 요청에서만 바꿀 수 있음. 조회 직후 전체 행이 체크됨. 다른 상태의 요청은 상태에 따라 체크가 고정됨",
+      "Building, Remarks, Consignee Name, Contact Point, Lot, Status Detail, Reject Reason 은 참고 값이며 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "SSP Change Request 화면과 SSP Plan 화면에서 올린 출하 계획 변경 요청을 승인자, 대결자, 요청자가 처리하는 화면임",
+  "위쪽 조회 조건, 버튼 줄, 변경 요청 목록 그리드, 요청 정보 칸(Request No, Title, Reject Reason 등), 아래 변경 상세 그리드로 구성됨",
+  "Search → 목록 행 더블클릭 → 요청 정보와 상세 행 확인 → 상세 행 체크 → Approval 또는 Reject, Self Reject 순서로 작업함",
+  "대결자는 Delegate 화면에 등록한 값을 씀. 처리 결과는 SSP Change History 화면에서 조회함"
+ ]
+}

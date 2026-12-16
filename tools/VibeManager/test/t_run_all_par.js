@@ -1,6 +1,6 @@
 // 전체 시험 실행기 동시 실행 시험(2026-12-02 개선안 20261201043355_SELF_2)
 //   (가) 동시 4 와 순차의 files 이름순, 합계 같음 (나) 동시 실행 중 한 번 실패하고 혼자 돌리면 통과 = ok true, parRerun 1건
-//   (다) 늘 실패하는 시험 = 실패, 전체 exit 1 (라) VM_TEST_PAR=1 = parRerun 0건
+//   (다) 늘 실패하는 시험 = 실패, 전체 exit 1 (라) VM_TEST_PAR=1 = parRerun 0건 (마) 실행 중 메모리 회복 = 동시 개수 1 → 4(2026-12-16)
 //   임시 폴더에서만 실행. 사용: node test/t_run_all_par.js <VibeManager 폴더>
 const path = require('path'); const fs = require('fs'); const os = require('os'); const cp = require('child_process');
 const resultOf = out => { const L = String(out || '').split(/\r?\n/); const a = L.slice().reverse().find(l => l.startsWith('RESULT ')); if (a) { try { return JSON.parse(a.slice(7)); } catch { return null; } } const b = L.slice().reverse().find(l => l.startsWith('RESULT_FILE ')); try { return b ? JSON.parse(fs.readFileSync(b.slice(12).trim(), 'utf8')) : null; } catch { return null; } }; // 2026-12-08 사람용 출력 = RESULT_FILE <경로>
@@ -55,5 +55,26 @@ chk('(라) 순차에서 소스 변경 없는 실패 = 종전대로 실패', !!fC
 // 기본값: VM_TEST_PAR 없으면 남은 메모리로 정함(4096MB 이상 = 코어 절반, 4~8 · 3072~4096MB = 4 · 3072MB 미만 = 1), 사유 기록(2026-12-03 변경)
 const d = run(vmA, null); const big = Math.max(4, Math.min(8, Math.floor(require('os').cpus().length / 2)));
 chk('VM_TEST_PAR 없음 = 남은 메모리, 코어 기준, parWhy 기록', !!d.j && ((d.j.par === big && /기본\(남은 메모리 \d+MB, 코어 \d+\)/.test(d.j.parWhy)) || (d.j.par === 4 && /< 4096MB/.test(d.j.parWhy)) || (d.j.par === 1 && /3072MB/.test(d.j.parWhy))), d.j && `${d.j.par} ${d.j.parWhy}`);
+// (마) 개선안 20261214144845_INC: 실행 중 메모리 회복 = 동시 개수 늘림. os.freemem 대역(--require, run_all.js 프로세스에만 걸림. 시험 자식은 execArgv 를 물려받지 않음)
+//   VM_FAKE_MEM=up: 시작 900ms 동안 1587MB, 그 뒤 3533MB(사건 20261214_144219 12:52 → 12:57 값). VM_FAKE_MEM=low: 늘 1587MB
+const stubDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rap-stub-')); tmps.push(stubDir); const stub = path.join(stubDir, 'fake_mem.js');
+fs.writeFileSync(stub, ["const os = require('os'); const t0 = Date.now(); const M = 1048576;",
+  "os.freemem = () => (process.env.VM_FAKE_MEM === 'up' && Date.now() - t0 >= 900 ? 3533 : 1587) * M;", ''].join(NL));
+const runMem = (vm, mode, par) => {
+  const env = { ...process.env, VM_TEST_PRIORITY: 'normal', VM_FAKE_MEM: mode }; if (par == null) delete env.VM_TEST_PAR; else env.VM_TEST_PAR = String(par);
+  const r = cp.spawnSync(process.execPath, ['--require', stub, path.join(vm, 'test', 'run_all.js'), vm, '--json'], { encoding: 'utf8', env, timeout: 120000 });
+  return { r, j: resultOf(r.stdout) };
+};
+const E = {}; for (let i = 1; i <= 8; i++) E[`t_m${i}.js`] = passT(1, 800);
+const vmE = mkVm(E);
+const up = runMem(vmE, 'up', null);
+chk('(마) 1587MB 시작 = par 1, parWhy 3072MB', !!up.j && up.j.par === 1 && /1587MB < 3072MB/.test(up.j.parWhy), up.j ? `${up.j.par} ${up.j.parWhy}` : String(up.r.stdout).slice(-300));
+chk('(마) 3533MB 회복 = parMax 4, parUp 1건(1 → 4)', !!up.j && up.j.parMax === 4 && up.j.parUp.length === 1 && up.j.parUp[0].from === 1 && up.j.parUp[0].to === 4 && /3533MB < 4096MB/.test(up.j.parUp[0].why), up.j && JSON.stringify({ parMax: up.j.parMax, parUp: up.j.parUp }));
+chk('(마) 회복 실행 통과, 8개 이름순, PASS 8', !!up.j && up.j.ok === true && up.r.status === 0 && up.j.files.length === 8 && up.j.pass === 8 && names(up.j) === Object.keys(E).sort().join(','), up.j && `${names(up.j)} pass ${up.j.pass}`);
+const low = runMem(vmE, 'low', null);
+chk('(마) 계속 1587MB = parMax 1, parUp 0건', !!low.j && low.j.par === 1 && low.j.parMax === 1 && low.j.parUp.length === 0 && low.j.ok === true, low.j && JSON.stringify({ par: low.j.par, parMax: low.j.parMax, parUp: low.j.parUp }));
+const fixed = runMem(vmE, 'up', 1);
+chk('(마) VM_TEST_PAR=1 = 회복해도 parMax 1, parUp 0건', !!fixed.j && fixed.j.par === 1 && fixed.j.parMax === 1 && fixed.j.parUp.length === 0 && /VM_TEST_PAR=1/.test(fixed.j.parWhy), fixed.j && JSON.stringify({ par: fixed.j.par, parMax: fixed.j.parMax, parUp: fixed.j.parUp }));
+chk('(마) --json 출력에 RESULT 줄 앞 PROG 외 다른 줄 없음', !!up.j && String(up.r.stdout).split(/\r?\n/).filter(l => l.trim()).every(l => /^(RESULT |PROG )/.test(l)), String(up.r.stdout).slice(0, 200));
 for (const t of tmps) { try { fs.rmSync(t, { recursive: true, force: true }); } catch { } }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

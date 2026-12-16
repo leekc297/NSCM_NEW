@@ -1,0 +1,87 @@
+{
+ "id": "SSP0012",
+ "uiName": "SSP Plan Detail",
+ "menuPath": "SSP> Shipping Schedule> SSP Plan Detail",
+ "captures": [
+  "captures/SSP0012.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0012/",
+  "Doc/asisfacts/screens/SSP0012/"
+ ],
+ "buttons": [
+  "bodPopup:SEARCH",
+  "main:DELETE",
+  "main:EDIT",
+  "main:GET_BOD_DETAIL",
+  "main:GET_REQ_DRAFTING",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "확정된 출하계획(Shipment Plan Confirm)을 Div, From Site, 기간 조건으로 조회하는 조회 전용 화면",
+ "pages": [
+  {
+   "title": "SSP Plan Detail",
+   "keyPoint": "Period 는 시작일부터 1년 7일 안으로만 조회됨. 넘으면 \"최대 조회일은 From Date + 371 입니다.\" 메시지 표시.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.527,
+     "y": 0.228
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 만 나옴(EE 제외). 복수 선택 가능. Div 를 바꾸면 From Site 가 비워지고 Period 가 기본값으로 다시 채워짐",
+      "From Site: 고른 Div 의 Site 만 나옴. 복수 선택 가능",
+      "Model/Nickname: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업을 열어 복수 선택함. 쉼표나 줄바꿈으로 Model 을 나눠 입력 가능",
+      "Period: 필수. 기본값은 오늘부터 55 영업일 뒤까지임",
+      "Sold To Party, Ship To Party: 직접 입력",
+      "권한이 있는 Division 이 없으면 조회 조건이 잠기고 Search 때 \"권한을 가진 Division이 없습니다.\" 메시지 표시",
+      "Period 가 비어 있으면 \"필수 입력란을 입력해 주세요.\", 시작일이 종료일보다 늦으면 \"시작일자가 종료일자보다 늦을 수 없습니다.\" 메시지 표시"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Setting(Insert 왼쪽 아이콘): 그리드에 보일 컬럼, 순서, 폭, 색을 Invisible, Visible 목록에서 정해 사용자별로 저장함",
+      "Insert(F8), Delete(F9), Save(F7): 버튼은 보이나 동작하지 않음",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment Plan Confirm Detail 그리드",
+     "lines": [
+      "전 컬럼 입력 불가",
+      "주요 컬럼: Div, From Site, Biz Name, Project Name, FCST Type, Model, Nick Name, To Site, MKT Owner, Sold To Party, Ship To Party, Incoterms, L/T(Day), ETD, ETA, Trans Mode, L/T Type, Shipment Date(GI), Expected Shipping Date, Confirm ID, Confirmed Qty, SO No, Change Request No",
+      "오른쪽에 Departure Port, Arrival Port(Port, Country, Port Code), Departure days(Mon~Sun), Lead Time(Departure Inland, Waiting For Shipping, Voyage, Lay Off/Customs Clearance, Arrival Inland, Total L/T) 2단 헤더 컬럼이 있음",
+      "Incoterms: 왼쪽 고정 컬럼. 셀을 누르면 BOD Detail 팝업이 열려 경로별 Port, 요일, 구간별 Lead Time 을 보여줌",
+      "Change Request No: 값이 있는 셀을 누르면 Request Info Popup 이 열려 요청 내용과 Request Confirm Detail 그리드를 보여줌"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "확정된 출하계획 건의 고객, 운송 경로, 출항, 도착 일자, 확정 수량, SO No, 변경요청 번호를 한 줄씩 보여주는 상세 조회 화면임",
+  "위쪽 조회 조건, 버튼 줄, Shipment Plan Confirm Detail 그리드 1개로 구성됨. 입력, 저장 기능은 없음",
+  "조회 조건 입력 → Search(F5) → 그리드에서 Incoterms 또는 Change Request No 셀을 눌러 상세 팝업 확인 순서로 작업함",
+  "Change Request No 팝업은 SSP Change Request Confirm 화면과 같은 변경요청 정보를 보여줌"
+ ]
+}

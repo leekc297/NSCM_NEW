@@ -1,0 +1,3 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","86","code","const expandedIds = useMemo(() => collectExpandedIds(nodes), [nodes]);"
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","96","code","const handleClick = (id: string) => { const build = parseBuildNodeId(id); if (build) { onSelectBuild(build); return; } const index = expandedIds.indexOf(id); if (index > -1) { for (let i = 0; i < expandedIds.length; i++) { if (expandedIds[i"

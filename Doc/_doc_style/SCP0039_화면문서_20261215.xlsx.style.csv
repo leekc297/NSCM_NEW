@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+DoD,D6,용어,딩 금지: call-proc 3-키의,call-proc → 서버 호출(규칙 19),시트명 문자열 하드코딩 금지: call-proc 3-키의 sheet,문장
+DoD,D8,용어,메타 기반 call-proc 훅으로:,call-proc → 서버 호출(규칙 19),화면 조회는 메타 기반 call-proc 훅으로: apiClient 직접 호출 금지,문장
+게이트,A31,용어,"메타 기반 call-proc 훅으로,",call-proc → 서버 호출(규칙 19),"- WARN B05 Page: useTabProcQuery<MENU_ID> 조회, 화면 조회는 메타 기반 call-proc 훅으로, apiClient 직접 호출 금지",문장

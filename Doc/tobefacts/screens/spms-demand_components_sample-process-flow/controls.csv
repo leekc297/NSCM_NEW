@@ -1,2 +1,3 @@
 ﻿"page_key","menu_id","file","line","in_function","component","props"
-"spms-demand/components/sample-process-flow","","features/spms-demand/src/components/sample-process-flow/SampleProcessFlow.tsx","57","SampleProcessFlow","ProcessFlow",""
+"spms-demand/components/sample-process-flow","","features/spms-demand/src/components/sample-process-flow/SampleProcessFlow.tsx","107","SampleProcessFlow","ProcessFlow",""
+"spms-demand/components/sample-process-flow","","features/spms-demand/src/components/sample-process-flow/SampleProcessFlow.tsx","116","SampleProcessFlow","Switch","label=t('LBL01044', '_Process Area')"

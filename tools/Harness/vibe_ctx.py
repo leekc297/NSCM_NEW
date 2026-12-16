@@ -433,6 +433,38 @@ def stage_applies(ctx, stage, screen_id=None):
     return r
 
 
+_MODEL_TIERS = ['fable', 'opus', 'sonnet', 'haiku']
+
+
+def default_model(claude_model_set, model_list):
+    """model-list.js defaultModel 과 같음(R492). 설정값이 있으면 그 값, 비면 목록의 최상위 Opus(등급 → 버전 높은 순 → 출시일 최근 순), 목록에 없으면 'opus'"""
+    v = str(claude_model_set or '').strip()
+    if v:
+        return v
+    hits = []
+    for i, x in enumerate(model_list if isinstance(model_list, list) else []):
+        mid = x.get('id') if isinstance(x, dict) else None
+        if not mid:
+            continue
+        t = str(mid).lower().split('-')
+        if t[0] != 'claude' or next((s for s in t if s in _MODEL_TIERS), None) != 'opus':
+            continue
+        hits.append(([int(s) for s in t if re.fullmatch(r'\d{1,2}', s)], str(x.get('created_at') or ''), i, str(mid)))
+    if not hits:
+        return 'opus'
+    best = hits[0]  # 버전 높은 쪽(짧은 쪽 0 채움) → 같으면 출시일 최근 → 같으면 앞 항목
+    for h in hits[1:]:
+        n = max(len(h[0]), len(best[0]))
+        a = h[0] + [0] * (n - len(h[0]))
+        b = best[0] + [0] * (n - len(best[0]))
+        if a != b:
+            if a > b:
+                best = h
+        elif h[1] > best[1]:
+            best = h
+    return best[3]
+
+
 def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=None, resolve_claude=None,
             env=None, cwd=None, home=None, platform=None, registry_home=None):
     """vibe-ctx.js resolve 와 같은 33키 + project. cfg 를 주지 않으면 SettingsCfg(작업 폴더 또는 현재 폴더 기준)"""
@@ -502,7 +534,7 @@ def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=Non
         'claude': claude_of(), 'claudeModel': get('claudeModel') or '', 'modelList': model_list if isinstance(model_list, list) else [],
         'permissionMode': get('defaultPermissionMode') or 'bypassPermissions',
         'language': 'ko' if get('language') == 'ko' else 'en',
-        'claudeDelay': delay, 'agentDriver': get('agentDriver') or 'claude-cli', 'agentModel': get('agentModel') or 'claude-opus-5-5',
+        'claudeDelay': delay, 'agentDriver': get('agentDriver') or 'claude-cli', 'agentModel': default_model(get('agentModel'), model_list),
         'excludeScreens': [], 'envFiles': get('envFiles') or []
     }
     # 프로젝트 값 중 경로가 아닌 2개. legacy-in-repo 가 아니고 project.json 에 배열이 있으면 그 값(vibe-ctx.js 와 같음, 개선안 20261204203205_SELF)

@@ -33,7 +33,7 @@ ROOT = ER.ROOT
 def expect_src(root=None):
     """(기대값 원천 폴더, 신규 프로젝트 여부). 2026-12-05 개선안 20261205161951_SELF(플랜 3.8절 180줄 '원장 기대값'): 맥락 해석기 project.expectDir.
        conversion(NSCM) = <ROOT>/Doc/asisfacts(종전 글자 그대로) · greenfield, generative = 요구 원장 Fact Pack 투영 폴더(spec_project.py 가 쓰는 <요구 원장>/screens).
-       paths.spec(원천 문서 폴더)에 screens 가 없으면 <문서 폴더>/spec. coverage.py expect_src 와 같은 식"""
+       요구 원장 = paths.specLedger, 없으면 <문서 폴더>/spec(vibe_ctx.spec_ledger_dir_of). coverage.py expect_src 와 같은 식"""
     root = root or ROOT
     try:
         import vibe_ctx as VC
@@ -43,11 +43,8 @@ def expect_src(root=None):
         pj, new = {}, False
     if not new:
         return os.path.join(root, 'Doc', 'asisfacts'), False
-    paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
-    ab = lambda p: os.path.normpath(p if os.path.isabs(p) else os.path.join(root, p))
-    doc_spec = ab(os.path.join(paths.get('doc') or 'Doc', 'spec'))
-    ctx = ab(paths['spec']) if paths.get('spec') else doc_spec
-    return (ctx if os.path.isdir(os.path.join(ctx, 'screens')) or not os.path.isdir(os.path.join(doc_spec, 'screens')) else doc_spec), True
+    # 2026-12-16 개선안 20261213105932_SELF: paths.spec, <doc>/spec 중 screens 있는 쪽 고르기 삭제 → 해석기 expectDir 와 같은 요구 원장 폴더(paths.specLedger, 없으면 <doc>/spec)
+    return os.path.normpath(VC.spec_ledger_dir_of(root, pj)), True
 
 
 ASIS, NEW_PROJECT = expect_src()  # 이름 ASIS 는 종전 호출부(메시지 원장, 화면 사실) 그대로. 신규 프로젝트 = 요구 원장(AS-IS 메시지 원장 없음 → 0건)

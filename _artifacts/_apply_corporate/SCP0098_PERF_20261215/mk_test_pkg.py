@@ -7,7 +7,7 @@ cur.execute('ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR')
 if sys.argv[1] == 'drop':
     cur.execute('DROP PACKAGE PKG_SCP0098_T'); print('dropped'); sys.exit()
 spec = io.open('PKG_SCP0098.SPEC.FRESH.sql', encoding='utf-8', newline='').read()
-body = io.open('PKG_SCP0098.BODY.AFTER7.sql', encoding='utf-8', newline='').read()
+body = io.open((sys.argv[2] if len(sys.argv)>2 else 'PKG_SCP0098.BODY.AFTER7.sql'), encoding='utf-8', newline='').read()
 spec = re.sub(r'\bPKG_SCP0098\b', 'PKG_SCP0098_T', spec); body = re.sub(r'\bPKG_SCP0098\b', 'PKG_SCP0098_T', body)
 for s in (spec, body):
     cur.execute('CREATE OR REPLACE ' + s.rstrip().rstrip('/'))

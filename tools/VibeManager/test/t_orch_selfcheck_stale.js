@@ -118,6 +118,14 @@ const hist = () => fs.readFileSync(path.join(vibeDir, 'orch', 'selfcheck', 'hist
   chk('⑨ 보류 121분 = 고치는 중이어도 사건', s2n() === 1 && !Object.keys(held()).length);
   put('test/t_a.js', OKT); await sc.run(['S2'], '정기'); hj({ s2BusyHold: false }); put('test/t_a.js', BADT); await sc.run(['S2'], '정기'); chk('⑨ s2BusyHold false = 종전대로 사건', s2n() === 1 && !Object.keys(held()).length);
   chk('⑨ tick 이 보류 시험을 다시 잼', /await s2HoldDue\(now\)\) res = await run\(\['S2'\]/.test(src));
+  // ⑩ 개선안 20261215030344_SELF: open_proposals.md 가 있으면 known 에 미완료 안을 넣지 않고 knownOpenFile 에 경로와 건수
+  { const L10 = [{ id: 'K1', status: 'pending', title: 'a' }, { id: 'K2', status: 'approved', title: 'b' }, { id: 'K3', status: 'rejected', title: 'c', reason: 'r' }];
+    const opF = path.join(vibeDir, 'orch', 'open_proposals.md'); try { fs.rmSync(opF); } catch { }
+    const st = x => x.known.map(k => k.status); const OPEN10 = /^(pending|approved|applying|apply-failed|planned)$/;
+    const n10 = sc._knownInput(L10); chk('⑩ 목록 파일 없음 = known 에 미완료 안 종전대로, knownOpenFile 없음', st(n10).filter(s => OPEN10.test(s)).length === 2 && st(n10).includes('rejected') && !n10.knownOpenFile, JSON.stringify(n10));
+    mk(opF, '# 끝나지 않은 개선안 2건' + NL); const y10 = sc._knownInput(L10);
+    chk('⑩ 목록 파일 있음 = known 미완료 0건, 반려 안 있음, knownOpenFile 경로와 건수 2', st(y10).filter(s => OPEN10.test(s)).length === 0 && st(y10).includes('rejected') && y10.knownOpenFile && y10.knownOpenFile.file === '.vibe/orch/open_proposals.md' && y10.knownOpenFile.count === 2, JSON.stringify(y10));
+    chk('⑩ 진단 지시문 = knownOpenFile Grep 대조, node/python 못 씀 안내', /knownOpenFile\.file 에서 Grep/.test(src) && /node, python 을 쓸 수 없다/.test(src)); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

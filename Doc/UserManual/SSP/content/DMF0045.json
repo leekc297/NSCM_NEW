@@ -1,0 +1,122 @@
+{
+ "id": "DMF0045",
+ "uiName": "SSP Request(Auto&ESS)",
+ "menuPath": "SSP> Shipping Schedule> SSP Request(Auto&ESS)",
+ "captures": [
+  "captures/DMF0045.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/DMF0045/",
+  "Doc/asisfacts/screens/DMF0045/"
+ ],
+ "buttons": [
+  "Cell Biz:COLUMN_SETUP",
+  "Cell Biz:DELETE",
+  "Cell Biz:EXCEL",
+  "Cell Biz:INSERT",
+  "Cell Biz:MEASURE_SELECT",
+  "Cell Biz:SAVE",
+  "Cell Biz:SEARCH",
+  "Pack Biz:COLUMN_SETUP",
+  "Pack Biz:DELETE",
+  "Pack Biz:EXCEL",
+  "Pack Biz:INSERT",
+  "Pack Biz:MEASURE_SELECT",
+  "Pack Biz:SAVE",
+  "Pack Biz:SEARCH",
+  "bodPopup:SEARCH",
+  "spreadTitle:SEARCH",
+  "titleSet:SAVE",
+  "titleSet:SEARCH"
+ ],
+ "definition": "Division 별 Model, From Plant, To Sales Site 조합의 일자별 출하 요청 수량(Ship Req)을 조회하고 입력하는 화면",
+ "pages": [
+  {
+   "title": "SSP Request(Auto&ESS)",
+   "keyPoint": "수량은 Measure 가 Ship Req 인 행에서만 입력함. From Site 별 Frozen 일수 안의 일자 칸은 회색으로 잠겨 입력할 수 없음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.141,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.512,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.141,
+     "y": 0.268
+    },
+    {
+     "no": 4,
+     "x": 0.141,
+     "y": 0.305
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 단일 선택. Div 없이 Search 하면 \"Division 을 선택하세요.\" 메시지 표시",
+      "Div 를 바꾸면 Period 를 뺀 조회 조건과 그리드가 초기화됨. 수정 중인 데이터가 있으면 확인 창이 먼저 나타남",
+      "Team, End Customer, Sales Site, From Site: 복수 선택 가능. 앞 조건을 바꾸면 뒤 조건 목록이 다시 구성됨",
+      "Period: 필수. 오늘 ~ 오늘 + 55일로 고정되며 입력 불가",
+      "PJT: Project 찾기 팝업에서 복수 선택. 여러 줄을 붙여 넣을 수 있음",
+      "Model/Nickname: 쉼표로 구분해 입력하거나 돋보기 버튼으로 모델 찾기 팝업에서 고름",
+      "Div 40 에서는 PJT, From Site 가 입력 불가임",
+      "Bucket: 조회 조건 아래 펼침 영역에 있음. 기본값 Daily. Insert 한 행이나 수정한 칸이 있으면 \"Insert 된 행이 있어 Bucket 을 변경할 수 없습니다.\" 메시지 표시"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Column Setting(첫째 아이콘): 그리드에 보일 컬럼을 골라 저장함. 저장하면 그리드가 비워지고 Search 로 다시 조회함",
+      "Measure 선택(둘째 아이콘): 그리드에 보일 Measure 를 골라 저장함. 저장 뒤 동작은 Column Setting 과 같음",
+      "Insert(F8): Div 와 Measure(Ship Req)가 채워진 새 행을 위에 추가함",
+      "Delete(F9): Insert 로 추가하고 저장하지 않은 행만 지움. 저장된 수량은 칸을 0 으로 고쳐 Save 하면 삭제됨",
+      "Save(F7): 저장 확인 창 없이 바로 저장함. 바뀐 칸이 없으면 \"수정한 내용이 없습니다.\", 음수가 있으면 \"{0} 이상의 값만 입력 가능합니다.\" 메시지 표시",
+      "저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 다시 조회됨. 오류가 나면 \"저장 중 오류가 발생했습니다.\" 또는 \"시스템 오류입니다. 화면 캡쳐 후 시스템 담당자에게 전달하세요.\" 메시지 표시",
+      "수정 중에 Search 하면 확인 창이 뜨고, 확인해야 수정 내용을 버리고 조회함",
+      "Reset Condition(F10): \"저장된 검색조건을 초기화 하겠습니까?\" 확인 뒤 조회 조건을 기본값으로 되돌림",
+      "Sort, Filter, Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Pack Biz, Cell Biz 탭",
+     "lines": [
+      "탭마다 따로 조회함. 탭을 바꾸면 그 탭에서 Search 를 눌러야 조회됨. 먼저 조회한 탭 결과는 남아 있음",
+      "탭을 바꾸면 저장하지 않은 수정 내용은 버려짐"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "Shipment Request 그리드",
+     "lines": [
+      "앞쪽 칸: Div, Model, Nick Name, From ( Plant ), To ( Sales-Site ), Team, End Customer, Project Code, Incoterms, FCST Type, Trans Mode, Measure, Requestor. 같은 값은 세로로 병합되어 보임",
+      "뒤쪽 칸: Period 기간의 일(D), 주(W), 월(M) 수량. Bucket 에 맞는 칸만 입력 가능함. 주, 월 칸에 입력하면 아래 일자 칸으로 나뉘어 들어감",
+      "월 제목을 더블클릭하면 그 달의 주 칸, 주 제목을 더블클릭하면 그 주의 일자 칸을 펼치거나 접음",
+      "기존 행은 Measure 가 Ship Req 인 행의 수량, FCST Type 만 입력 가능함. 토, 일 제목은 파란색, 빨간색으로 표시됨",
+      "Insert 한 행 필수 입력: Div, Model, From ( Plant ), To ( Sales-Site ), Project Code, Incoterms, FCST Type, Trans Mode, Measure(제목 앞 빨간 점). 비어 있으면 \"{0} 값은 필수 입력 항목입니다.\" 메시지에 칸 이름과 행 번호가 들어가 나타남",
+      "Insert 한 행의 Model 칸 더블클릭: 모델 찾기 팝업에서 Model, Nick Name 을 채움",
+      "Insert 한 행의 Project Code 칸 더블클릭: Project 찾기 팝업에서 Project Code, End Customer 를 채움",
+      "Insert 한 행의 Trans Mode 칸 더블클릭: BOD 찾기 팝업에서 From, To, Incoterms, Trans Mode, End Customer, Team 을 채움. Model 이 비어 있으면 \"먼저 {0}을(를) 선택하십시오.\" 메시지에 Model 이 들어가 나타남",
+      "Insert 한 행은 From Site 가 정해지기 전까지 오늘 + 10일 이전 일자 칸이 잠김. BOD 팝업으로 From Site 가 채워지면 그 Site 의 Frozen 일수로 바뀜",
+      "Frozen 일자 칸에 값이 있는 채로 Save 하면 \"수정할 수 없는 플랜입니다.\" 메시지와 Frozen 일자가 뜨고 그 칸으로 이동함"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Auto, ESS Division 의 출하 요청(DM_PLN_SHIPMENT_REQ)을 일, 주, 월 단위 수량으로 등록하는 화면임",
+  "위쪽 조회 조건, 버튼 줄, Pack Biz, Cell Biz 탭, Measure 별 기간 그리드로 구성됨. Column Setting, Measure 선택 팝업과 셀 더블클릭 팝업(Project, BOD, Model)이 있음",
+  "Search → Ship Req 행 수량 입력 또는 Insert 로 새 행 추가 → Model, Project Code, Trans Mode 팝업으로 값 채움 → Save 순서로 작업함",
+  "저장한 출하 요청은 SSP Plan(Mobility & IT), SSP Plan(Auto & ESS), SSP Plan(Auto & ESS)-WA_UC, SSP Change Request Confirm 화면에서 읽음"
+ ]
+}

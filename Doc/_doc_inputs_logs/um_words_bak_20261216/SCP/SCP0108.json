@@ -1,0 +1,88 @@
+{
+ "id": "SCP0108",
+ "uiName": "LOB Report",
+ "menuPath": "SCP> Capa Plan> LOB Report",
+ "captures": [
+  "captures/SCP0108.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0108/",
+  "Doc/asisfacts/screens/SCP0108/",
+  "Doc/gen/SCP0108/"
+ ],
+ "buttons": [
+  "CURRENT:DELETE",
+  "CURRENT:EXCEL",
+  "CURRENT:INSERT",
+  "CURRENT:SEARCH",
+  "CUTOFF:DELETE",
+  "CUTOFF:EXCEL",
+  "CUTOFF:INSERT",
+  "CUTOFF:SEARCH",
+  "spreadTitle:SEARCH"
+ ],
+ "definition": "CAPA 계획 버전의 라인, 모델, 공정별 LOB 값을 월, 연 단위로 조회하는 리포트 화면",
+ "pages": [
+  {
+   "title": "LOB Report",
+   "keyPoint": "버전의 진행 상태가 Current 이전(-)이면 조회되지 않음. Status 가 Current 이면 CURRENT 시트, 1차, 2차 Cut off 이면 CUTOFF 시트로 조회함.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.137
+    },
+    {
+     "no": 2,
+     "x": 0.68,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.143,
+     "y": 0.27
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Operation group: Cell, Module/Pack 중 선택. Electrode 는 선택 불가",
+      "Basic Nickname: 직접 입력하거나 돋보기 버튼으로 품목 찾기 팝업을 열어 고름",
+      "Bottleneck: ALL, Y, N 중 선택",
+      "Div: 권한이 있는 Division 만 나옴. 권한 Division 이 없으면 \"No authority assigned.\" 메시지가 뜨고 조회 조건이 비활성됨",
+      "Plan Month, Ver.: CAPA 계획 버전을 고름. Ver. 오른쪽 칸은 계획 구분(RP 또는 BP) 표시 전용임",
+      "Status: 고른 버전의 진행 상태가 표시되며 입력 불가",
+      "Search(F5) 오른쪽 펼침 버튼을 누르면 Site, Plant, Building, Line, Operation, Line Type 조건이 나옴. 복수 선택 가능"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Search(F5): 진행 상태가 Current 이전인 버전이면 \"Cannot be retrieved because the progress status is before 'Current'\" 메시지가 뜨고 조회되지 않음",
+      "버튼 줄 맨 왼쪽 아이콘은 Column Setting 팝업을 열어 칸 순서, 너비, 색을 저장함. 설정은 CURRENT, CUTOFF 시트별로 따로 저장됨",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "결과 그리드",
+     "lines": [
+      "왼쪽 고정 칸: Div, Plant Name, Line Name, Basic Nickname, Operation Name, Line Type",
+      "오른쪽 기간 칸은 Plan Month 다음 달부터 월 칸이 이어지고 그 뒤에 연 칸이 붙음. 제목 1단은 연도, 2단은 월임",
+      "Bottleneck 공정 값이 Y 인 셀은 배경색으로 강조됨",
+      "입력 칸 없음"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Plan Month, Ver. 로 고른 CAPA 계획 버전의 LOB 값을 라인, Basic Nickname, 공정 행과 월, 연 칸으로 보여 주는 조회 전용 화면임",
+  "위쪽 조회 조건, 버튼 줄, 결과 그리드로 구성됨. 저장, Insert, Delete 버튼이 없음",
+  "조회 조건 입력 → Search(F5) → 그리드 확인, Excel(F2) 내려받기 순서로 작업함",
+  "Line Assign(SCP0104) 화면에 등록한 라인 배정(SCP_MST_CAPA_LINE_ASSIGN)과 LOB 결과(SCP_RPT_CAPA_LOB)를 읽음"
+ ]
+}

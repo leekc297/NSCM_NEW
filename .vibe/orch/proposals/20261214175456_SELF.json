@@ -3,7 +3,7 @@
   "at": "2026-12-14T17:54:56+09:00",
   "ms": 1797238496879,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "grid.cmd db.cmd hook psn 고정 경로 프로젝트 루트 계산 hook 구문 검사 rn",
   "title": "grid.cmd, db.cmd, hook ps1 2개의 고정 경로 9행을 프로젝트 루트 계산으로 바꾸고 hook 구문 검사 추가",
   "evidence": "20261209125649_SELF 반영 실패(2026-12-14 17:51:40)의 원인은 검증 기대값임. 2026-12-14 17:54 무렵 Grep 'Projects.NSCM' 결과: tools/AsisFacts/grid.cmd:2,3,4,5, tools/DbConn/db.cmd:8,9(2행), tools/Harness/hooks/check-asis-harness.ps1:10, tools/Harness/hooks/harness-gen-context.ps1:26,29. 합계 9행. tools/Harness/vibe_ctx.py:652 project_root() 가 VIBE_PROJECT → 현재 폴더 위쪽의 vibe/project.json → 이 파일 위치 위쪽 → 종전 계산 순서로 루트를 돌려줌. tools/VibeManager/test/t_harness_ps1_parse.js:5 는 new-screen.ps1 1개만 구문 검사함. hook 2개는 .claude/settings.json:89,111 이 호출하는 실행 hook 임. 원래 안에 'hook ps1 은 승인 대상'이라고 적혀 있고, 지금 기준은 orch-selfcheck.js:1344-1345 임(orch.hookAutoApply false 또는 금지 목록에 hook 이 있을 때만 자동 반영 제외. harness.json 은 autoApplyAll true, 두 키 없음). 나머지 5개 파일 8행과 gen_patches.py 판정은 보관 중인 추가 항목 2건이 다룸 (반영 실패한 20261209125649_SELF 를 고친 안 · 원인 검증 기대값이 대상 파일 변경만으로 나올 수 없는 값임. 원래 안의 verify 는 index.csv 의 cmd·ps1 수동 18행 → 0행이었음. 1) Doc/vm_multi_project/p9/patches/_gen/gen_patches.py:535-538 이 확장자가 cmd, ps1 이면 소스 내용을 보지 않고 '수동'으로 적으므로 소스를 고쳐도 18행이 그대로임. 2) index.csv 18행 중 9행은 대상 밖 파일 6개의 행임(tools/AsisFacts/db.ps1 1, tools/E2E/run-e2e.cmd 1, tools/Harness/harness_pipeline.cmd 1, harness_pkg.cmd 1, harness_repair.cmd 1, tools/Harness/hooks/harness-stop-gate.ps1 4). 기록: 2026-12-14 17:51:40 반영 실패 v1, 대상 4개 파일의 고정 경로는 9행 → 0행이었고 실패 뒤 복원됨. 게이트 결과는 없음(gate null). hook 2개 실행 시험은 반영 세션 권한 검사에서 거절돼 미실행이었고, tools/VibeManager/test/t_harness_ps1_pars)",
@@ -22,7 +22,58 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:30:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:30:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9877, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:29:42), 정의 정합 통과 · 백업 태그 20261216_self1030"
+    },
+    {
+      "at": "2026-12-16T10:30:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-16T10:32:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:34:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9877, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:29:42), 정의 정합 통과 · 백업 태그 20261216_self1033"
+    },
+    {
+      "at": "2026-12-16T10:34:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T10:39:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T10:39:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 반영 세션. Grep 'Projects.NSCM' 9행 → 0행. t_harness_ps1_parse.js PASS 3행, ALL PASS(315ms). python -c vibe_ctx.project_root() 를 tools/AsisFacts 에서 실행한 출력은 C:\\Projects\\NSCM. 두 hook 첫 3바이트 232043(BOM 없음, Edit 로 줄만 바꿈). node --check 와 run_all.js 는 VMO 게이트에서 실행하므로 이번에 실행하지 않음 · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-16T10-34-22_claude_orch.log",
+      "sec": 124,
+      "costUsd": 1.0136793999999998,
+      "files": [
+        "tools/AsisFacts/grid.cmd",
+        "tools/DbConn/db.cmd",
+        "tools/Harness/hooks/check-asis-harness.ps1",
+        "tools/Harness/hooks/harness-gen-context.ps1",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209103403_SELF",
@@ -30,5 +81,64 @@
   "changeKind": "request",
   "repairOf": "20261209125649_SELF",
   "repairRoot": "20261209125649_SELF",
-  "repairDepth": 1
+  "repairDepth": 1,
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1797384724108,
+  "autoFp": "d9280c63c6",
+  "applyStartMs": 1797384862075,
+  "aiEndMs": 1797384986409,
+  "verifyJudge": {
+    "at": "2026-12-16T10:36:33+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9879, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261216_self1033",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797385173530,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 'Projects.NSCM' 대상 4개 파일. 반영 전 9행(grid.cmd 4, db.cmd 2, check-asis-harness.ps1 1, harness-gen-context.ps1 2) → 반영 뒤 0행(파일마다 Grep count 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "1번 항목의 반영 뒤 기대값 0을 Grep 4회로 확인함. 4개 파일 모두 0건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_harness_ps1_parse.js 출력: 'PASS new-screen.ps1 구문 오류 0 (315ms)', 'PASS hooks/check-asis-harness.ps1 구문 오류 0 (315ms)', 'PASS hooks/harness-gen-context.ps1 구문 오류 0 (315ms)', 'ALL PASS'. 반영 전은 미측정이며 소스 기준 검사 대상 1개(new-screen.ps1)"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisFacts/grid.cmd",
+      "tools/DbConn/db.cmd",
+      "tools/Harness/hooks/check-asis-harness.ps1",
+      "tools/Harness/hooks/harness-gen-context.ps1",
+      "tools/VibeManager/test/t_harness_ps1_parse.js"
+    ],
+    "verify_result": "2026-12-16 반영 세션. Grep 'Projects.NSCM' 9행 → 0행. t_harness_ps1_parse.js PASS 3행, ALL PASS(315ms). python -c vibe_ctx.project_root() 를 tools/AsisFacts 에서 실행한 출력은 C:\\Projects\\NSCM. 두 hook 첫 3바이트 232043(BOM 없음, Edit 로 줄만 바꿈). node --check 와 run_all.js 는 VMO 게이트에서 실행하므로 이번에 실행하지 않음",
+    "obsolete": null,
+    "followups": [],
+    "note": "grid.cmd, db.cmd 의 루트 계산은 vibe_ctx.py project_root() 값을 쓰고, 값이 없거나 폴더가 없으면 %~dp0 두 단계 위를 씀. grid.cmd 주석은 OEM 코드 페이지에서 깨지지 않게 영문으로 적음. grid.cmd, db.cmd 전체는 재추출 금지 지시와 DB 접속 때문에 실행하지 않음. harness-gen-context.ps1 은 VIBE_PROJECT 가 폴더일 때만 그 값을 씀(project.json 경로나 프로젝트 id 이면 건너뜀). 두 hook 의 반영 전 BOM 유무는 미확인임(커밋본과 비교하는 git show 가 권한 확인에서 막힘)"
+  },
+  "snap": "prop_20261214175456_SELF"
 }

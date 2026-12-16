@@ -64,12 +64,31 @@ def redact(t):
     return RX_SECRET.sub(r'\1=***', t or '')
 
 
-def load_areas():
+def project_kind():
+    """맥락 kind(vibe_ctx.load_project · vibe/project.json kind). 없거나 읽지 못하면 conversion"""
+    try:
+        from vibe_ctx import load_project
+        pj = load_project(ROOT) or {}
+        return str((pj.get('data') or {}).get('kind') or 'conversion').strip() or 'conversion'
+    except Exception:
+        return 'conversion'
+
+
+def kinds_ok(r, kind):
+    """영역 행 kinds 열(빈칸 = 모든 종류, 여러 값은 | , 공백으로 나눔)에 맥락 kind 가 있는가(VMO 20261205192401_SELF)"""
+    ks = [k.strip().lower() for k in re.split(r'[|,\s]+', r.get('kinds') or '') if k.strip()]
+    return not ks or (kind or '').lower() in ks
+
+
+def load_areas(kind=None):
     out = []
     if not os.path.exists(AREAS):
         return out
+    kind = kind or project_kind()
     with open(AREAS, encoding='utf-8-sig', newline='') as f:
         for r in csv.DictReader(f):
+            if not kinds_ok(r, kind):
+                continue
             try:
                 r['rx'] = re.compile(r.get('path_regex') or '^$', re.I)
             except re.error:
@@ -1643,7 +1662,7 @@ def selftest():
     def chk(n, c):
         nonlocal ok
         ok &= bool(c); print(('PASS ' if c else 'FAIL ') + n)
-    areas = load_areas()
+    areas = load_areas('conversion')
     chk('영역 목록 읽기', len(areas) >= 10)
     chk('잠금 해석 영역', area_of(areas, 'tools/Harness/verify/facts_lockrules.py')['area'] == 'LOCKFACTS')
     chk('검사기 영역', area_of(areas, 'tools/Harness/verify/judge.py')['area'] == 'CHECKER')
@@ -1943,6 +1962,16 @@ def selftest():
     if os.path.exists(os.path.join(ROOT, 'Doc', 'verify', '_checker_defects.md')):
         chk('실제 결함 기록: T672 고친 곳에 facts_lockrules.py · T611 에 nscm.ts', 'facts_lockrules.py' in _DEFFIX.get('T672', '') and 'nscm.ts' in _DEFFIX.get('T611', ''))
     chk('영역 목록 ANALYSIS = human(VMO 20261127204147_SELF)', area_of(areas, 'tools/Analysis/x/y.py')['status'] == 'human')
+    # VMO 20261205192401_SELF: 영역 행 kinds 열이 맥락 kind 와 맞지 않으면 뺌(빈칸 = 모든 종류)
+    gf = load_areas('greenfield')
+    asis_gf = [a['area'] for a in gf if 'conversion' in (a.get('kinds') or '').lower()]
+    chk('kinds: greenfield 맥락 AS-IS 영역 0 · 빈칸 행과 greenfield 행은 남음',
+        asis_gf == [] and area_of(gf, 'tools/Harness/verify/facts_lockrules.py')['area'] != 'LOCKFACTS'
+        and area_of(gf, 'tools/Harness/verify/judge.py')['area'] == 'CHECKER'
+        and not any((a.get('kinds') or '').strip() == 'greenfield' for a in areas)
+        and kinds_ok({'kinds': 'conversion|greenfield'}, 'greenfield') and kinds_ok({'kinds': ''}, 'generative')
+        and not kinds_ok({'kinds': 'generative'}, 'conversion'))
+    print(f'kinds 매칭: greenfield 맥락 AS-IS 영역 {len(asis_gf)}개 · conversion 맥락 영역 {len(areas)}개 · greenfield 맥락 영역 {len(gf)}개')
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 

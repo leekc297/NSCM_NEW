@@ -1,0 +1,556 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 4개 전부 원문 등장: `biz:CommonData.YesOrNo`, `SCP.SCP0128_GET_SEARCH_INFO`, `SCP.SCP0131_GET_SALES_SITE_PRIORITY`, `SCP.SCP0131_SAVE_SALES_SITE_PRIORITY`
+2. business_analysis.md 에 SP 3개 전부 등장: `SCP0128_GET_SEARCH_INFO`, `SCP0131_GET_SALES_SITE_PRIORITY`, `SCP0131_SAVE_SALES_SITE_PRIORITY`
+3. screen_design.md 에 컨트롤 12개 전부 등장: `usrLayoutControl1`, `pnlCondition`, `usrLayoutControl2`, `cboDivision`, `txtItemId`, `btnItemId`, `cboValid`, `dCalendar`, `spdMain`, `spdMain_Sheet1`, `clbPlanGroup`, `clbSite`
+4. screen_design.md 에 시트 1개 전부 등장: `Sales Site Priority`
+5. screen_design.md 에 이벤트 핸들러 7개와 엔드포인트 전부 등장: `Form_Load`, `SpdMain_TopChange`, `spdMain_CellClick`, `SpdMain_CellDoubleClick`, `SpdMain_ClipboardPasted`, `btnItemId_Click`, `ClbDivision_SelectedIndexChanged`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0131-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0131 Sales Site Priority AS-IS 분석
+
+## 1. 화면 개요
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0131 |
+| 도메인 | SCP |
+| 클래스 | SCP0131_SalesSitePriority |
+| Form Text | "SCP0131_SalesSitePriority" |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj |
+| .sln 등록 | 미등록(sln_registered=N), current 로 취급함 |
+| 파일 구성 | current 5건, shared 0건, legacy 0건 |
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | Properties\AssemblyInfo.cs | 37 |
+| current | Properties\Resources.Designer.cs | 64 |
+| current | Properties\Settings.Designer.cs | 27 |
+| current | SCP0131_SalesSitePriority.cs | 1075 |
+| current | SCP0131_SalesSitePriority.Designer.cs | 699 |
+
+## 2. 기능 흐름
+| 진입점 | 경로 | 호출 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| event:this.Load | Form_Load > InitControls | 170 | `biz:CommonData.YesOrNo` | BIZ_MATCH | 없음 |
+| button:FindButton | FindButton > FindData_Main | 434 | `SCP.SCP0131_GET_SALES_SITE_PRIORITY` | MATCH | SCP0131_GET_SALES_SITE_PRIORITY |
+| button:SaveButton | SaveButton > SaveData > GetSearchInfo | 199 | `SCP.SCP0128_GET_SEARCH_INFO` | MATCH | SCP0128_GET_SEARCH_INFO |
+| button:SaveButton | SaveButton > SaveData | 743 | `SCP.SCP0131_SAVE_SALES_SITE_PRIORITY` | MATCH | SCP0131_SAVE_SALES_SITE_PRIORITY |
+| button:SaveButton | SaveButton > SaveData > FindData_Main | 434 | `SCP.SCP0131_GET_SALES_SITE_PRIORITY` | MATCH | SCP0131_GET_SALES_SITE_PRIORITY |
+
+- SaveButton 경로의 SP 3개 호출 순서는 Fact Pack 에 없음. 확인 필요
+- `biz:CommonData.YesOrNo` 호출 체인: UsrComboBox.DataBind[case Type.YesOrNo] > Data.Common[case param:Type.YesOrNo] > Data.CallBizData
+- 저장 SP 를 부르기 전에 SCP0128 화면 SP(SCP0128_GET_SEARCH_INFO)를 GetSearchInfo:199 에서 호출함
+
+## 3. 엔드포인트 전체
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 객체 (EXEC 전이 포함) |
+|---|---|---:|---|---|
+| `biz:CommonData.YesOrNo` | BIZ_MATCH | 1 | 없음 | 없음 |
+| `SCP.SCP0128_GET_SEARCH_INFO` | MATCH | 1 | SCP0128_GET_SEARCH_INFO | SCP_OPMZ_PLAN_GR_M, SCM_MST_SITE, SCM_MST_SITE_ITEM, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_ITEM_SN, SCP_OPMZ_VIRTUAL_BOM (SELECT), STRING_SPLIT (REF) |
+| `SCP.SCP0131_GET_SALES_SITE_PRIORITY` | MATCH | 1 | SCP0131_GET_SALES_SITE_PRIORITY | SCP_OPMZ_SALES_SITE_PRIORITY (SELECT), STRING_SPLIT (REF) |
+| `SCP.SCP0131_SAVE_SALES_SITE_PRIORITY` | MATCH | 1 | SCP0131_SAVE_SALES_SITE_PRIORITY | SCP_OPMZ_SALES_SITE_PRIORITY (SELECT, INSERT, UPDATE, DELETE), SCM_SYS_LOG_BATCH (INSERT), PR_SCM_SYS_LOG_BATCH (EXEC), SCM_ARR_SPL_CNT, SCM_ARR_SPL_VAL (REF) |
+
+주석 처리됨 호출 0건, 확인 필요 엔드포인트 0건.
+
+## 4. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 등록 위치 |
+|---|---|---|---|
+| this | Load | `Form_Load` | .ctor:126 |
+| this.spdMain | TopChange | `SpdMain_TopChange` | InitEvent:321 |
+| this.spdMain | CellClick | `spdMain_CellClick` | InitEvent:322 |
+| this.spdMain | CellDoubleClick | `SpdMain_CellDoubleClick` | InitEvent:323 |
+| this.spdMain | ClipboardPasted | `SpdMain_ClipboardPasted` | InitEvent:324 |
+| this.btnItemId | Click | `btnItemId_Click` | InitEvent:326 |
+| cboDivision | SelectedIndexChanged | `ClbDivision_SelectedIndexChanged` | InitEvent:328 |
+
+| 핸들러/메서드 | Fact Pack 사실 |
+|---|---|
+| spdMain_CellClick | 872줄에서 CString.GetCheckedListValue 호출함 |
+| SpdMain_ClipboardPasted | 1062줄에서 dtPlanGroup 의 NAME 이 붙여넣은 셀 Text 와 같은 행의 CODE 를 읽음 |
+| btnItemId_Click | 969줄에서 txtItemId.Text = itemId 대입함 |
+| ClbDivision_SelectedIndexChanged | 본문 미추출. RefreshPlanGroupByDivision:249, RefreshSiteByDivision:256 호출 여부 확인 필요 |
+| SpdMain_TopChange, SpdMain_CellDoubleClick | 본문 미추출. 확인 필요 |
+
+## 5. 프레임워크 메타 소비 메서드
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 컬럼 |
+|---|---|---|---|
+| DataBind | InitControls:170 | UsrComboBox.DataBind | CODE, NAME |
+| GetCheckedListValue | RefreshPlanGroupByDivision:249, RefreshSiteByDivision:256, FindData_Main:409, FindData_Main:410, FindData_Main:417, Insert_Row:512, SaveData:687, spdMain_CellClick:872 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumnSCP | InitSpread:315 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1~5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SaveData | SaveButton:384 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+
+SaveButton:384 의 SaveData 가 PersonalSettingPopup.SaveData 로 매칭됨. 화면 클래스 자체 SaveData(687, 743줄)와 이름이 같아 파서 오매칭 여부 확인 필요.
+
+## 6. Grid 구성
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+| 순서 | 메서드:줄 | 처리 |
+|---|---|---|
+| 1 | CreateSpread:290 | AddSheet(spdMain, "Sales Site Priority", "Sales Site Priority", 1, 1, 35) |
+| 2 | CreateSpread:291 | GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex) |
+| 3 | CreateSpread:292 | ChangeSheet |
+| 4 | InitSpread:303 | InitSheet("Sales Site Priority") |
+| 5 | InitSpread:315 | SetSheetHeaderColumnSCP(siMain, 1, false, "") 로 SCM_MST_SHEET_COLUMNS 메타 컬럼 생성 |
+| 6 | FindData_Main:407 | ChangeSheet("Sales Site Priority") |
+| 참고 | EditButton:373 | if(spdMain != null) 조건에서 GetSheetInfo 호출 |
+| 참고 | InitializeComponent:492~495 | 컬럼 헤더 스타일 HorizontalAlignment General, NoteIndicatorColor Red, Parent "ColumnHeaderDefaultEnhanced", VerticalAlignment General |
+
+division별 차이: 14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 전부 메타 14컬럼 필수+기본, 선택 0컬럼. 코드 분기로 컬럼을 숨기거나 더하는 행 0건. 차이 없음.
+
+## 7. 확인 필요
+| 항목 | 내용 |
+|---|---|
+| 저장 흐름 순서 | SaveButton 에서 GetSearchInfo:199, SAVE:743, FindData_Main:434 호출 순서 미추출 |
+| SaveData 매칭 | SaveButton:384 → PersonalSettingPopup.SaveData 매칭 확인 필요 |
+| DataBind 대상 | InitControls:170 의 YesOrNo 바인딩 대상 컨트롤 미추출. UsrComboBox 타입은 cboValid 1개임 |
+| AddSheet 인자 | 마지막 인자 1, 1, 35 의미 미확인 |
+| 미추출 핸들러 본문 | SpdMain_TopChange, SpdMain_CellDoubleClick, ClbDivision_SelectedIndexChanged |
+| usrLayoutControl1 | Size 657x184, parent 없음. 화면 배치 사용 여부 미확인 |
+| GetSearchInfo 용도 | 저장 경로에서 SCP0128_GET_SEARCH_INFO 결과 사용처 미추출 |
+| SP 실행 결과 | grid 단계 미실행. 메타 시트와 SP 결과 컬럼 대조 안 함 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0131 화면 컴포넌트 매핑
+
+## 1. 컨트롤 → React/Wijmo
+| AS-IS 컨트롤 | 타입 | 라벨 원문 | Size | TO-BE 후보 |
+|---|---|---|---|---|
+| cboDivision | UsrCombo | "Division*" (lblCombo1) | 211x20 | 단일 선택 ComboBox, 필수 |
+| txtItemId | UsrMultiLineEditor | "Model" (lblItemId) | 199x21 | 여러 줄 입력 텍스트 |
+| btnItemId | UsrButton | "layoutControlItem1" (lblItemIdButton) | 35x25 | Model 입력 보조 버튼. 클릭 시 txtItemId.Text 에 itemId 대입함 |
+| cboValid | UsrComboBox | "Valid" (lblValid) | 113x20 | ComboBox, YesOrNo 코드 바인딩 확인 필요 |
+| dCalendar | UsrDateRangePicker3 | "Period*" (lblPeriod) | 210x22 | 기간 From~To 선택, 필수 |
+| clbPlanGroup | UsrCheckedList | "Plan Group" (lblPlanGroup) | 181x21 | 다중 선택 ComboBox(체크) |
+| clbSite | UsrCheckedList | "SCM Site" (lblSite) | 184x21 | 다중 선택 ComboBox(체크) |
+| spdMain / spdMain_Sheet1 | FpSpread / SheetView | 시트 "Sales Site Priority" | 1377x531 | Wijmo FlexGrid |
+| pnlCondition | UsrConditionPanel | 없음 | 1377x43 | 조회조건 영역. UsrPanelType = HidePanel |
+
+lblItemIdButton 라벨 원문 "layoutControlItem1" 은 디자이너 기본값임. 화면 표시 여부 확인 필요.
+
+## 2. 화면 배치
+SplitContainer 없음.
+
+| 영역 | 컨트롤 | Dock | 높이 | 비율 |
+|---|---|---|---:|---:|
+| 상단 | pnlCondition | Top | 43 | 7.5% |
+| 하단 | spdMain | Fill | 531 | 92.5% |
+
+- 비율 계산: 43 / (43 + 531), 531 / (43 + 531)
+- 조회조건 1줄 배치. 항목 너비: Division* 250, Model 240, 버튼 39, Valid 150, Period* 260, Plan Group 250, SCM Site 240. 사이 EmptySpaceItem 10 폭 6개
+- 조회조건 왼쪽→오른쪽 순서는 Fact Pack 에 없음. 확인 필요
+- usrLayoutControl1(657x184, Dock Fill)은 parent 미추출. 화면 표시 여부 확인 필요
+
+## 3. 시트별 Grid 컬럼
+
+### Sales Site Priority
+연결 규칙: META+코드연결. 메타 테이블 SCM_MST_SHEET_COLUMNS, PROGRAM_ID SCP0131, 14행.
+
+| COLUMN_NAME | 라벨 | 출처 | 표시 |
+|---|---|---|---|
+| DIVISION_ID | Division* | META | 기본 |
+| OPMZ_PLAN_GR_ID | Plan Group* | META | 기본 |
+| ITEM_ID | Model* | META | 기본 |
+| SCM_SITE_ID | SCM site* | META | 기본 |
+| PRIO_RANK | Priority* | META | 기본 |
+| FROM_YYYYMMDD | Valid From* | META | 기본 |
+| TO_YYYYMMDD | Valid To* | META | 기본 |
+| VALID_YN | Valid | META | 기본 |
+| VALUE_DESCRIPTION | Description | META | 기본 |
+| PRE_KEY_VALUES | PRE_KEY_VALUES | META | 기본 |
+| CREATED_BY | Create By | META | 기본 |
+| CREATION_DATE | Creation Date | META | 기본 |
+| LAST_UPDATED_BY | Last Update By | META | 기본 |
+| LAST_UPDATE_DATE | Last Update Date | META | 기본 |
+
+- 컬럼 순서, COLUMN_WIDTH, CELL_CONTROL_OBJECT_TYPE_CODE, FIXED_FLAG 값은 Fact Pack 에 없음. dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv 확인 필요
+- 코드 하드코딩 컬럼 0건
+- 코드 변경: 컬럼 헤더 스타일 4건(HorizontalAlignment General, NoteIndicatorColor Red, Parent "ColumnHeaderDefaultEnhanced", VerticalAlignment General)
+- division별 표시 차이 없음. 14개 division 전부 14컬럼
+- PRE_KEY_VALUES 컬럼은 라벨이 컬럼명과 같음. 화면 표시 여부 확인 필요
+- Plan Group* 셀은 붙여넣기 때 dtPlanGroup NAME → CODE 변환함(SpdMain_ClipboardPasted:1062)
+
+## 4. 시트 연결 규칙
+| 시트 | 생성 | 메타 연결 | 사용 메서드 |
+|---|---|---|---|
+| Sales Site Priority | CreateSpread:290 AddSheet | SetSheetHeaderColumnSCP@InitSpread:315 | InitSpread:303, FindData_Main:407 ChangeSheet |
+
+시트 1개. 다른 시트와 연동 없음.
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0131 TO-BE 설계 입력
+
+## 1. 조회조건
+| 컨트롤 | 라벨 | 필수 | 값 출처 | 비고 |
+|---|---|---|---|---|
+| cboDivision | Division* | Y | 확인 필요 | 변경 시 ClbDivision_SelectedIndexChanged. Plan Group, SCM Site 재조회 여부 확인 필요 |
+| txtItemId | Model | N | 직접 입력, btnItemId | 여러 줄 입력 |
+| cboValid | Valid | N | biz:CommonData.YesOrNo 확인 필요 | |
+| dCalendar | Period* | Y | 기간 선택 | From, To 2값 |
+| clbPlanGroup | Plan Group | N | 확인 필요 | 다중 선택. RefreshPlanGroupByDivision:249 |
+| clbSite | SCM Site | N | 확인 필요 | 다중 선택. RefreshSiteByDivision:256 |
+
+TB_FX_SearchCondition 에 SCP0131 행 4건 있음. 저장 조건 항목 확인 필요.
+
+## 2. 액션별 API 후보
+| 액션 | AS-IS 경로 | 호출 API 후보 |
+|---|---|---|
+| 화면 로드 | Form_Load > InitControls | 공통코드 YesOrNo 조회 |
+| 조회 | FindButton > FindData_Main | SCP0131_GET_SALES_SITE_PRIORITY |
+| 저장 | SaveButton > SaveData | SCP0128_GET_SEARCH_INFO, SCP0131_SAVE_SALES_SITE_PRIORITY, 저장 뒤 SCP0131_GET_SALES_SITE_PRIORITY 재조회 |
+| 행 추가 | Insert_Row | API 없음. 512줄에서 체크 목록 CODE 사용함 |
+| 수정 | EditButton | API 없음. 373줄 GetSheetInfo |
+| Model 버튼 | btnItemId_Click | 호출 엔드포인트 미추출. 확인 필요 |
+| 셀 클릭 | spdMain_CellClick | API 없음. 872줄 GetCheckedListValue |
+| 붙여넣기 | SpdMain_ClipboardPasted | API 없음. Plan Group NAME → CODE 변환 |
+| 셀 더블클릭, 스크롤 | SpdMain_CellDoubleClick, SpdMain_TopChange | 본문 미추출. 확인 필요 |
+
+## 3. division별 Grid 변형
+변형 없음. 시트 "Sales Site Priority" 1개, 14개 division 전부 META 14컬럼 기본 표시.
+
+## 4. 권한
+| 메타 테이블 | 행 수 | 사실 |
+|---|---:|---|
+| TB_FX_GroupMenuAuth | 3 | 그룹별 C/R/U/D 값 Fact Pack 에 없음. 확인 필요 |
+| TB_FX_MenuItemInfo | 1 | 메뉴 등록 1건 |
+| TB_FX_ProgramInfo | 1 | 프로그램 등록 1건 |
+
+화면 버튼은 FindButton, SaveButton, EditButton 과 Insert_Row 경로가 있음. 삭제 버튼 경로는 Fact Pack 에 없음. 저장 SP 가 DELETE 를 하므로 삭제 표시 방식 확인 필요.
+
+## 5. 미확정 사항
+| 항목 | 내용 |
+|---|---|
+| 저장 순서 | GetSearchInfo, SAVE, 재조회 호출 순서 |
+| GetSearchInfo 용도 | 저장 전 SCP0128_GET_SEARCH_INFO 결과로 검증하는지 미확인 |
+| SaveData 매칭 | SaveButton:384 → PersonalSettingPopup.SaveData 오매칭 여부 |
+| 컬럼 속성 | 순서, 너비, 편집 여부, 콤보 타입 |
+| 조회조건 순서 | 조회조건 7개 항목 배치 순서 |
+| Model 버튼 | btnItemId_Click 팝업 대상, 반환 itemId 출처 |
+| LOOKUP 메타 | SCM_ADM_LOOKUP_MASTER_DETAIL_H 3행 내용 |
+| DB 스크립트 이력 | SCM_ADM_DB_SCRIPT_BACKUP 12행 내용 |
+| 프로젝트 등록 | .sln 미등록 csproj 의 운영 배포 여부 |
+
+
+# Fact Pack — SCP0131
+# SCP0131 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\Properties\Resources.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj | 64 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\Properties\Settings.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj | 27 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj | 1075 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.csproj | 699 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData_Main | 434 | SCP.SCP0131_GET_SALES_SITE_PRIORITY | MATCH | SP SCP0131_GET_SALES_SITE_PRIORITY |
+| button:SaveButton | SaveButton > SaveData > GetSearchInfo | 199 | SCP.SCP0128_GET_SEARCH_INFO | MATCH | SP SCP0128_GET_SEARCH_INFO |
+| button:SaveButton | SaveButton > SaveData > FindData_Main | 434 | SCP.SCP0131_GET_SALES_SITE_PRIORITY | MATCH | SP SCP0131_GET_SALES_SITE_PRIORITY |
+| button:SaveButton | SaveButton > SaveData | 743 | SCP.SCP0131_SAVE_SALES_SITE_PRIORITY | MATCH | SP SCP0131_SAVE_SALES_SITE_PRIORITY |
+| event:this.Load | Form_Load > InitControls | 170 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.YesOrNo | BIZ_MATCH | 1 |  |  |  |
+| SCP.SCP0128_GET_SEARCH_INFO | MATCH | 1 | SP SCP0128_GET_SEARCH_INFO | EXEC:SCP0128_GET_SEARCH_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCP_OPMZ_VIRTUAL_BOM |  |
+| SCP.SCP0131_GET_SALES_SITE_PRIORITY | MATCH | 1 | SP SCP0131_GET_SALES_SITE_PRIORITY | EXEC:SCP0131_GET_SALES_SITE_PRIORITY, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, REF:STRING_SPLIT |  |
+| SCP.SCP0131_SAVE_SALES_SITE_PRIORITY | MATCH | 1 | SP SCP0131_SAVE_SALES_SITE_PRIORITY | EXEC:SCP0131_SAVE_SALES_SITE_PRIORITY, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, INSERT:SCP_OPMZ_SALES_SITE_PRIORITY, UPDATE:SCP_OPMZ_SALES_SITE_PRIORITY, DELETE:SCP_OPMZ_SALES_SITE_PRIORITY, INSERT:SCM_SYS_LOG_BATCH |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| SpdMain_ClipboardPasted | dtPlanGroup.Select().Where(c => c["NAME"].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault() | CODE |
+| SpdMain_ClipboardPasted | c | NAME |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| DataBind | InitControls:170 | UsrComboBox.DataBind | CODE, NAME |
+| GetCheckedListValue | RefreshPlanGroupByDivision:249, RefreshSiteByDivision:256, FindData_Main:409, FindData_Main:410, FindData_Main:417, Insert_Row:512, SaveData:687, spdMain_CellClick:872 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumnSCP | InitSpread:315 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SaveData | SaveButton:384 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:126 |
+| this.spdMain | TopChange | SpdMain_TopChange | InitEvent:321 |
+| this.spdMain | CellClick | spdMain_CellClick | InitEvent:322 |
+| this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitEvent:323 |
+| this.spdMain | ClipboardPasted | SpdMain_ClipboardPasted | InitEvent:324 |
+| this.btnItemId | Click | btnItemId_Click | InitEvent:326 |
+| cboDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitEvent:328 |
+
+## 6. 컨트롤 (27개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 7 | lblCombo1, lblItemId, lblItemIdButton, lblValid, lblPeriod, lblPlanGroup, lblSite |
+| EmptySpaceItem | 6 | emptySpaceItem1, emptySpaceItem6, emptySpaceItem3, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5 |
+| UsrLayoutControl | 2 | usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 2 | layoutControlGroup1, layoutControlGroup2 |
+| UsrCheckedList | 2 | clbPlanGroup, clbSite |
+| UsrConditionPanel | 1 | pnlCondition |
+| UsrCombo | 1 | cboDivision |
+| UsrMultiLineEditor | 1 | txtItemId |
+| UsrButton | 1 | btnItemId |
+| UsrComboBox | 1 | cboValid |
+| UsrDateRangePicker3 | 1 | dCalendar |
+| FpSpread | 1 | spdMain |
+| SheetView | 1 | spdMain_Sheet1 |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 12 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H | 3 | dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL_H.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 14 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_GroupMenuAuth | 3 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 4 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0131 | Sales Site Priority | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Sales Site Priority
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumnSCP@InitSpread:315
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitializeComponent |  | 492 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 493 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 494 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 495 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Sales Site Priority | META+코드연결 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (4 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitControls","170","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","UsrComboBox.DataBind[case Type.YesOrNo:Type.YesOrNo] > Data.Common[case param:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","GetSearchInfo","199","ctor","fox","SCP.SCP0128_GET_SEARCH_INFO","SCP.SCP0128_GET_SEARCH_INFO","MATCH","SP SCP0128_GET_SEARCH_INFO","EXEC:SCP0128_GET_SEARCH_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCP_OPMZ_VIRTUAL_BOM","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","FindData_Main","434","ctor","fox","SCP.SCP0131_GET_SALES_SITE_PRIORITY","SCP.SCP0131_GET_SALES_SITE_PRIORITY","MATCH","SP SCP0131_GET_SALES_SITE_PRIORITY","EXEC:SCP0131_GET_SALES_SITE_PRIORITY, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, REF:STRING_SPLIT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","SaveData","743","ctor","fox","SCP.SCP0131_SAVE_SALES_SITE_PRIORITY","SCP.SCP0131_SAVE_SALES_SITE_PRIORITY","MATCH","SP SCP0131_SAVE_SALES_SITE_PRIORITY","EXEC:SCP0131_SAVE_SALES_SITE_PRIORITY, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, INSERT:SCP_OPMZ_SALES_SITE_PRIORITY, UPDATE:SCP_OPMZ_SALES_SITE_PRIORITY, DELETE:SCP_OPMZ_SALES_SITE_PRIORITY, INSERT:SCM_SYS_LOG_BATCH","",""
+```
+
+### FILE flow.csv (5 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","event","this.Load","Form_Load > InitControls","InitControls","170","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","button","FindButton","FindButton > FindData_Main","FindData_Main","434","SCP.SCP0131_GET_SALES_SITE_PRIORITY","MATCH","SP SCP0131_GET_SALES_SITE_PRIORITY","EXEC:SCP0131_GET_SALES_SITE_PRIORITY, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, REF:STRING_SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","button","SaveButton","SaveButton > SaveData","SaveData","743","SCP.SCP0131_SAVE_SALES_SITE_PRIORITY","MATCH","SP SCP0131_SAVE_SALES_SITE_PRIORITY","EXEC:SCP0131_SAVE_SALES_SITE_PRIORITY, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, INSERT:SCP_OPMZ_SALES_SITE_PRIORITY, UPDATE:SCP_OPMZ_SALES_SITE_PRIORITY, DELETE:SCP_OPMZ_SALES_SITE_PRIORITY, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","button","SaveButton","SaveButton > SaveData > FindData_Main","FindData_Main","434","SCP.SCP0131_GET_SALES_SITE_PRIORITY","MATCH","SP SCP0131_GET_SALES_SITE_PRIORITY","EXEC:SCP0131_GET_SALES_SITE_PRIORITY, SELECT:SCP_OPMZ_SALES_SITE_PRIORITY, REF:STRING_SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","button","SaveButton","SaveButton > SaveData > GetSearchInfo","GetSearchInfo","199","SCP.SCP0128_GET_SEARCH_INFO","MATCH","SP SCP0128_GET_SEARCH_INFO","EXEC:SCP0128_GET_SEARCH_INFO, SELECT:SCP_OPMZ_PLAN_GR_M, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCP_OPMZ_VIRTUAL_BOM"
+```
+
+### FILE events.csv (7 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority",".ctor","126","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitEvent","321","this.spdMain","TopChange","SpdMain_TopChange","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitEvent","322","this.spdMain","CellClick","spdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitEvent","323","this.spdMain","CellDoubleClick","SpdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitEvent","324","this.spdMain","ClipboardPasted","SpdMain_ClipboardPasted","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitEvent","326","this.btnItemId","Click","btnItemId_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitEvent","328","cboDivision","SelectedIndexChanged","ClbDivision_SelectedIndexChanged","+="
+```
+
+### FILE controls.csv (27 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","32"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","pnlCondition","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","pnlCondition","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","cboDivision","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","txtItemId","GSCM.Windows.Forms.Controls.UsrMultiLineEditor","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","btnItemId","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","cboValid","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","dCalendar","GSCM.Windows.Forms.Controls.UsrDateRangePicker3","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblCombo1","DevExpress.XtraLayout.LayoutControlItem","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","emptySpaceItem3","DevExpress.XtraLayout.EmptySpaceItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblItemId","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblItemIdButton","DevExpress.XtraLayout.LayoutControlItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblValid","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblPeriod","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","emptySpaceItem4","DevExpress.XtraLayout.EmptySpaceItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","emptySpaceItem5","DevExpress.XtraLayout.EmptySpaceItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","spdMain","FarPoint.Win.Spread.FpSpread","this","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","clbPlanGroup","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblPlanGroup","DevExpress.XtraLayout.LayoutControlItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","clbSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","lblSite","DevExpress.XtraLayout.LayoutControlItem","","58"
+```
+
+### FILE props.csv (52 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","89","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","93","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","102","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","107","pnlCondition","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","110","pnlCondition","Size","new System.Drawing.Size(1377, 43)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","112","pnlCondition","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","124","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","128","usrLayoutControl2","Size","new System.Drawing.Size(1377, 43)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","130","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","162","cboDivision","Size","new System.Drawing.Size(211, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","196","txtItemId","Size","new System.Drawing.Size(199, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","229","btnItemId","Size","new System.Drawing.Size(35, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","243","cboValid","Size","new System.Drawing.Size(113, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","285","dCalendar","Size","new System.Drawing.Size(210, 22)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","316","layoutControlGroup2","Size","new System.Drawing.Size(1509, 49)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","324","emptySpaceItem1","Size","new System.Drawing.Size(10, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","329","lblCombo1","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","335","lblCombo1","Size","new System.Drawing.Size(250, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","337","lblCombo1","Text","""Division*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","351","emptySpaceItem6","Size","new System.Drawing.Size(10, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","363","emptySpaceItem3","Size","new System.Drawing.Size(10, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","365","emptySpaceItem3","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","370","lblItemId","Control","this.txtItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","376","lblItemId","Size","new System.Drawing.Size(240, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","378","lblItemId","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","385","lblItemIdButton","Control","this.btnItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","391","lblItemIdButton","Size","new System.Drawing.Size(39, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","393","lblItemIdButton","Text","""layoutControlItem1"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","399","lblValid","Control","this.cboValid"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","406","lblValid","Size","new System.Drawing.Size(150, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","408","lblValid","Text","""Valid"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","421","emptySpaceItem2","Size","new System.Drawing.Size(10, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","423","emptySpaceItem2","Text","""emptySpaceItem6"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","428","lblPeriod","Control","this.dCalendar"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","434","lblPeriod","Size","new System.Drawing.Size(260, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","436","lblPeriod","Text","""Period*"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","449","emptySpaceItem4","Size","new System.Drawing.Size(10, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","451","emptySpaceItem4","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","462","emptySpaceItem5","Size","new System.Drawing.Size(10, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","464","emptySpaceItem5","Text","""emptySpaceItem2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","470","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","475","spdMain","Size","new System.Drawing.Size(1377, 531)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","550","clbPlanGroup","Size","new System.Drawing.Size(181, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","559","lblPlanGroup","Control","this.clbPlanGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","565","lblPlanGroup","Size","new System.Drawing.Size(250, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","567","lblPlanGroup","Text","""Plan Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","604","clbSite","Size","new System.Drawing.Size(184, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","613","lblSite","Control","this.clbSite"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","619","lblSite","Size","new System.Drawing.Size(240, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","621","lblSite","Text","""SCM Site"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","635","this","Text","""SCP0131_SalesSitePriority"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","btnItemId_Click","969","txtItemId","Text","itemId"
+```
+
+### FILE grid_effective.csv (14 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Sales Site Priority","META+코드연결","CREATED_BY","Create By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","CREATION_DATE","Creation Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","FROM_YYYYMMDD","Valid From*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","ITEM_ID","Model*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","LAST_UPDATED_BY","Last Update By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","OPMZ_PLAN_GR_ID","Plan Group*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","PRE_KEY_VALUES","PRE_KEY_VALUES","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","PRIO_RANK","Priority*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","SCM_SITE_ID","SCM site*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","TO_YYYYMMDD","Valid To*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","VALID_YN","Valid","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Sales Site Priority","META+코드연결","VALUE_DESCRIPTION","Description","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+```
+
+### FILE grid_code.csv (11 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","CreateSpread","290","Sales Site Priority","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Sales Site Priority ¦ Sales Site Priority ¦ 1 ¦ 1 ¦ 35","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","CreateSpread","291","Sales Site Priority","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","CreateSpread","292","Sales Site Priority","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitSpread","303","Sales Site Priority","SHEET","InitSheet","HARDCODED","","","","Sales Site Priority","","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","InitSpread","315","Sales Site Priority","META_BUILD","SetSheetHeaderColumnSCP","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ 1 ¦ {?false} ¦ ","siObj,iColumnHeaderRowCount,chkAll,datePreColumnName","","siMain ¦ 1 ¦ false ¦ """""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","EditButton","373","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","if(spdMain != null)","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","FindData_Main","407","Sales Site Priority","SHEET","ChangeSheet","HARDCODED","","","","Sales Site Priority","","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","492","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","493","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","494","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.Designer.cs","SCP0131_SalesSitePriority","InitializeComponent","495","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (2 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","SpdMain_ClipboardPasted","1062","dtPlanGroup.Select().Where(c => c[""NAME""].ToString() == siMain.ActiveSheet.Cells[iRow, iCol].Text).FirstOrDefault()","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0131_SalesSitePriority\SCP0131_SalesSitePriority.cs","SCP0131_SalesSitePriority","SpdMain_ClipboardPasted","1062","c","NAME","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

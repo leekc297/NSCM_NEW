@@ -331,12 +331,44 @@
   "S16|A|VERIFY|T6|tools/Harness/verify/popup_data_check.py|argv": {
    "rows": 1,
    "at": "2026-12-12 10:28:04"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/_once/ssp0020_style_fix_20261216.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/precision.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/repair_apply.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/repair_plan.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/row_run.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/save_audit.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/save_diff_targets.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/scenario_env.py|argv": {
+   "rows": 1,
+   "at": "2026-12-16 04:43:47"
   }
  },
- "lastMs": 1797038884994,
- "lastAt": "2026-12-12 10:28:04",
+ "lastMs": 1797363827985,
+ "lastAt": "2026-12-16 04:43:47",
  "lastResult": "개선안 2건",
- "summary": "항목 8개 = 원인 2개. 원인 1(5개): measure_by_site_check, meta_live_check, popup_args_check, popup_data_check, menu_auth_sync 에 모르는 '-' 인자 검사가 없어 '--help' 같은 인자가 화면 ID 로 들어가 Doc/verify/<인자>/ 를 만들고 쓰거나(measure_by_site_check.py:69,74 · meta_live_check.py:142,242 · popup_args_check.py:661,807 · popup_data_check.py:202,214), 옵션 오타가 결과 파일을 덮어씀(menu_auth_sync.py:163,167,130 '--asiss' 오타면 AS-IS ID 가 화면 ID 로 바뀜). 원인 2(3개, 결함 아님): measure_sweep.py:99-101 combo_src 없음 rc 0 으로 쓰기 전 끝남 · pattern_coverage.py:125-128 '-' 인자 거르고 ID 없으면 사용법 rc 2 · pending_recheck.py:72 쓰기는 --mark 안에만 있음. 이 3개는 toolhealth_t6_ok.csv 등록안으",
+ "summary": "항목 8개 = 원인 3개(모르는 옵션이 쓰기까지 감 4개, 쓰기 전에 끝나 결함 아님 4개, 옵션 검사 기록 없음 0개). 결함 아님 근거: precision.py:107 Doc/verify/<ID> 없으면 rc 2로 끝나 :109 쓰기 전 막힘, 옵션 없는 도구라 ID 뒤 오타는 결과 같음. repair_apply.py:103~111 쓰기가 --apply 안에만 있음, --help 는 :77 대상 0건 rc 0. row_run.py:365 원장 없음 rc 3, 옵션 오타(--opne 등)는 :371 행 ID 로 읽혀 :377 원장에 행 없음 rc 3, --regress 는 :734 argv[2] 일치만. scenario_env.py:151 '-' 인자 제외, :152~154 ID 없으면 사용법 rc 2. 결함 = repair_plan.py, save_audit.py, save_diff_targets.py(VERIFY 1건), ssp0020_style_fix_20261216.py(DOCS_TOOL 1건). 반영됨 없음(_ENGINE_MASTER.md 옵션 검사 기록 없음). 20261213150445_SELF 가 save_audit.py, save_diff_",
  "left": {},
  "remaining": []
 }

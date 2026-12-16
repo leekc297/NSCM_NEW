@@ -79,5 +79,25 @@ chk('U28 정상 조회 없음 = U27 몫, U28 판정 없음', D.aiUsageShown({ pa
     clock += 10 * 60000; const o = stale(); chk('U27 실패가 이어져 20분 넘음 = 오래됨 fail 유지', o.length === 1 && o[0].level === 'fail', JSON.stringify(o));
   } finally { Date.now = realNow; }
 }
+// 2026-12-16 개선안 20261216122918_SELF: U27 연결 오류 목록 = claude-usage.js NET_ERR(EAI_AGAIN 포함). 재시도 대기 중 '마지막 조회 실패' 안 올림. HTTP 429 는 fail 유지
+{
+  const U27 = L.find(u => u.id === 'U27'); const t0 = Date.now();
+  const st = err => { fs.writeFileSync(sf, JSON.stringify({ lastTry: t0 - 30000, lastOk: t0 - 5 * 60000, nextMs: t0 - 30000 + 600000, retryMs: t0 + 30000, err, pid: process.pid })); return D.aiUsageStale(U27, x()); };
+  let o = st('사용량 조회 실패: getaddrinfo EAI_AGAIN api.anthropic.com');
+  chk('U27 EAI_AGAIN + retryMs 대기 = fail 0건, 경고 S13|U27|aiUsage|net 1건', o.filter(v => v.level === 'fail').length === 0 && o.filter(v => v.key === 'S13|U27|aiUsage|net' && v.level === 'warn').length === 1, JSON.stringify(o));
+  o = st('사용량 조회 실패: HTTP 429'); const s4 = JSON.parse(fs.readFileSync(sf, 'utf8')); s4.retryMs = 0; fs.writeFileSync(sf, JSON.stringify(s4)); o = D.aiUsageStale(U27, x());
+  chk('U27 HTTP 429 retryMs 0 = fail 1건 유지', o.filter(v => v.level === 'fail').length === 1 && o[0].key === 'S13|U27|aiUsage|err', JSON.stringify(o));
+  const alts = s => (s || '').split('|').map(v => v.trim()).filter(Boolean).sort().join('|');
+  const cuM = /NET_ERR = \/([^/]+)\//.exec(fs.readFileSync(path.join(dir, 'claude-usage.js'), 'utf8'));
+  const ucLn = fs.readFileSync(path.join(dir, 'orch-usercheck.js'), 'utf8').split(/\r?\n/).find(ln => ln.includes("'S13|U27|aiUsage|net'")) || ''; const ucM = /\/([^/]*ECONNRESET[^/]*)\/\.test\(err\)/.exec(ucLn);
+  chk('U27 orch-usercheck.js 연결 오류 목록 = claude-usage.js NET_ERR 목록', !!cuM && !!ucM && alts(cuM[1]) === alts(ucM[1]), `${cuM && cuM[1]} / ${ucM && ucM[1]}`);
+}
+// 2026-12-16 개선안 20261213024710_INC: 점검 간격이 20분(selfLightMin x 2)을 넘어도 그 사이 조회 시도 기록(lastTry > 앞 점검)이 있으면 절전이 아니므로 판정함. 시도 기록이 없으면(절전) 종전대로 건너뜀
+{
+  const U27 = L.find(u => u.id === 'U27'); const t0 = Date.now(); const M = 60000;
+  const run = (seenAgo, tryAgo) => { fs.writeFileSync(sf, JSON.stringify({ lastTry: t0 - tryAgo * M, lastOk: t0 - 236 * M, nextMs: t0 - tryAgo * M + 600000, err: '사용량 조회 실패: ECONNRESET', pid: process.pid })); return D.aiUsageStale(U27, { now: t0, state: { u27Seen: t0 - seenAgo * M }, cfg: {}, events: [] }).filter(o => o.key === 'S13|U27|aiUsage|stale' && o.level === 'fail'); };
+  let o = run(30, 2); chk('U27 앞 점검 30분 전 + lastTry 2분 전 + lastOk 236분 전 + ECONNRESET = 오래됨 fail 1건', o.length === 1, JSON.stringify(o));
+  o = run(37, 37); chk('U27 앞 점검 37분 전 + lastTry 37분 전(절전) = 판정 건너뜀 0건', o.length === 0, JSON.stringify(o));
+}
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

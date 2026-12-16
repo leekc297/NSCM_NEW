@@ -18,6 +18,16 @@ const c1 = H.consoleLogs(p, it1); chk('Console 로그 = 연결 기록', c1.how =
 const t1 = H.tailText(lf); chk('색 코드 제거', !/\x1b/.test(t1.text) && /\[ERROR\] 기본 실측 실패/.test(t1.text));
 const task = H.innerHtml(p, 'date', d1, 'all', 'task');
 chk('Task 화면 = Console 내용 + Console 열기 단추, 폴더 열기 없음', /🖥 Console/.test(task) && /hist-log/.test(task) && /기본 실측 실패/.test(task) && !/폴더 열기/.test(task));
+// 2026-12-16 개선안 20261213054342_SELF(R568): 이력 표시 글은 VM 머리말(첫 ' — 참고 후: ' 앞)을 걷어내고 @경로 줄은 남김. 저장 값은 그대로
+{
+  const HEAD = '[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager) · 룰: tools/VibeManager/rules/10_RULES_KEEP.md · 문장 규칙 안내 문구 — 참고 후: ';
+  chk('bareQ = 머리말 걷어냄, @경로 줄 남김, 구분자 없으면 그대로', H.bareQ(HEAD + '고쳐줘') === '고쳐줘' && H.bareQ('@a/b.png\n' + HEAD + '첨부 보고 고쳐줘') === '@a/b.png\n첨부 보고 고쳐줘' && H.bareQ('그냥 글') === '그냥 글');
+  const dp = H.begin(p, '', 'claude', (HEAD + '사람이 쓴 글').slice(0, 140), 'none', { source: 'prompt', text: HEAD + '사람이 쓴 글', win: 'vma' });
+  H.finish(p, dp, 0); const ip = H.list(p).find(x => x.dir === dp);
+  chk('noteOf = 프롬프트 기록은 걷어낸 원문, 저장 note 는 그대로, isVma 판정 유지', H.noteOf(ip) === '사람이 쓴 글' && /참고 후/.test(ip.note) && H.isVma(ip));
+  const tp = H.innerHtml(p, 'date', dp, 'all', 'task').replace(/data-s="[^"]*"/g, ''); // 검색 문자열(data-s)은 원문 전체를 담음
+  chk('이력 상세 작업 줄, 프롬프트 원문, 목록 제목 = 사람 글만(머리말 없음)', /사람이 쓴 글/.test(tp) && !/10_RULES_KEEP/.test(tp) && !/참고 후/.test(tp));
+}
 // 2) Revision 화면은 폴더 열기 유지(스냅샷 이력)
 const d2 = H.begin(p, 'DMF0082', 'S5.pkg', 'PKG', 'none', {}); const m2 = JSON.parse(fs.readFileSync(path.join(d2, 'meta.json'), 'utf8')); m2.scope = 'pkg'; m2.end = m2.start; m2.exit = 0; m2.afterMode = 'end'; m2.changed = []; fs.writeFileSync(path.join(d2, 'meta.json'), JSON.stringify(m2));
 chk('Revision 화면 = 폴더 열기 유지', /폴더 열기/.test(H.innerHtml(p, 'date', d2, 'all', 'rev')));
@@ -68,6 +78,9 @@ chk('예전 AI 실행 = claude 로그', base(H.consoleLogs(p, L.find(x => x.dir 
     const rw = d => wv.html.split('<div class="it').find(x => x.slice(0, x.indexOf('>')).includes(`data-dir="${d}"`)) || '';
     chk('R311 Revision 창 도는 행 = 경과, 창을 다시 로드하기 전 행 = 미종료', /data-live/.test(rw(g3)) && /data-t0/.test(rw(g3)) && /미종료/.test(rw(g2)) && !/data-t0/.test(rw(g2)) && !!msg);
     const js = (wv.html.replace(/<script id="vmtip-js"[\s\S]*?<\/script>/, '').replace(/<script id="vmdbl-js"[\s\S]*?<\/script>/, '').match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('R311 Revision 창 스크립트 구문, 1초 갱신', js && !syn && js.includes('setInterval(histTick,1000)') && src.length > 0, syn);
+    { const r = rw(g3); const css = wv.html; // R572: 줄 단추(↗, 현재와) = 줄 오른쪽 끝 같은 자리, 긴 글은 말줄임
+      chk('R572 Revision 창 이력 줄 = 글 상자(.lt) 뒤 ↗ 를 같은 flex 줄(.hl) 끝에 둠', /<div class="hl"><span class="lt" title="[^"]*">[\s\S]*<\/span><a class="wb"[^>]*>↗<\/a><\/div>/.test(r) && /\.it \.hl\{display:flex/.test(css) && /\.it \.lt\{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/.test(css) && /\.it \.hl \.wb\{flex:none;margin-left:auto\}/.test(css), r.slice(0, 200));
+      chk('R572 Revision 창 변경 파일 줄 = 파일 이름 말줄임(title 전체 경로), 현재와 단추 오른쪽 끝', /<span class="fn" title="\$\{esc\(c\.file\)\}">/.test(src) && /\.f\{[^}]*display:flex/.test(css) && /\.f \.fn\{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/.test(css) && /\.f \.live\{flex:none;margin-left:auto\}/.test(css)); }
     H2.finish(p, g3, 0); H.finish(p, g2, 0); }
   // Workbench 조각에 끼워 넣은 코드(onerror)를 모의 요소로 실행
   const code = ((h.match(/onerror="([^"]*)"/) || [])[1] || '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');

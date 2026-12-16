@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T00:00:14+09:00",
+  "end": "2026-12-16T00:13:09+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "추가 조치 진행해 주세요. 1) 사건 조치가 이어지는 동안에도 BATCH JOB 항목이나 게이트를 막는 안이 자리를 받게 할지는 정책 결정입니다. 예를 들어 반영 차례와 사건 조치를 번갈아 자리에 앉히는 방식이 있습니다. 2) 지금 사건 조치 중인 \"BATCH JOB 다음 항목 시작 안 됨\" 사건은 VMO가 같은 원인을 진단하고 있습니다. 그 결과가 겹치는지 확인이 필요합니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T00-00-14_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

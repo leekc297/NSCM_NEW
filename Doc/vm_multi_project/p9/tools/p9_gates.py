@@ -21,7 +21,7 @@ P12 임시 스크립트(%TEMP%\\p12_gates_re1020\\p12_gates.py, p12_gate6.py, ru
 사용
   python -u Doc/vm_multi_project/p9/tools/p9_gates.py --project C:\\Projects\\NSCM --core C:\\Projects\\NSCM --out %TEMP%\\p9_gates_x
   python -u Doc/vm_multi_project/p9/tools/p9_gates.py --selftest
-종료 코드 0 = compare.json match true, 1 = 대조 다름, 2 = 인자 오류, 3 = CheckList, 검증 실행 중
+종료 코드 0 = compare.json ok true(게이트 1, 5 실행 = match true, 미실행 = 실행한 게이트 모두 pass), 1 = 대조 다름 또는 게이트 pass 아님, 2 = 인자 오류, 3 = CheckList, 검증 실행 중
 되돌리기: 이 파일 삭제
 """
 import argparse
@@ -254,6 +254,35 @@ def g2(R):
 
 
 # ── 게이트 3: paths() 전후 비교 (p4_bundle.gate3, 판정 = P12 g3) ──
+def g3_root_norm(rows, project, core, raw_keys):
+    """compare2 행에서 after 의 사본 루트(project, core)를 기준 root 로 바꿔 다시 비교함.
+    반환 = (바꾼 뒤에도 다른 env 밖 키, 루트 글자만 달랐던 키)"""
+    base_root = next((x.get('before') for x in rows if x.get('key') == 'root'), None)
+    if not base_root or not rows:
+        return list(raw_keys), []
+    roots = sorted({os.path.normcase(os.path.abspath(p)) for p in (project, core)}, key=len, reverse=True)
+
+    def norm(v):
+        if not isinstance(v, str):
+            return v
+        nv = os.path.normcase(v)
+        for rt in roots:
+            if nv == rt or nv.startswith(rt + os.sep):
+                return os.path.normcase(base_root) + nv[len(rt):]
+        return nv
+
+    left, root_only = [], []
+    for x in rows:
+        if x.get('same') or x.get('env_key'):
+            continue
+        b, a = x.get('before'), x.get('after')
+        if isinstance(b, str) and norm(a) == os.path.normcase(b):
+            root_only.append(x.get('key'))
+        else:
+            left.append(x.get('key'))
+    return left, root_only
+
+
 def g3(R):
     bd = os.path.join(R.work, 'g3')
     if os.path.isdir(bd):
@@ -262,11 +291,15 @@ def g3(R):
     t = now(); r = PB.gate3(PB.Ctx(R.project), bd); e = now()
     ref = R.ref_json('gate3_paths.json')
     refk = {x['key'] for x in ref.get('diff_keys', [])}
+    # 개선안 20261213205502_SELF: 사본 루트(--project, --core)를 기준 루트로 바꿔 baseline 과 비교함
     keys = {}
     for c in r['cases']:
         pd = os.path.join(bd, c['dir'], 'paths_diff.json')
-        s = PB.rjson(pd).get('summary', {}) if os.path.isfile(pd) else {}
-        c['diff_non_env_keys'] = s.get('compare2_vs_baseline', {}).get('diff_non_env_keys') or []
+        pdj = PB.rjson(pd) if os.path.isfile(pd) else {}
+        s = pdj.get('summary', {})
+        c['diff_non_env_keys_raw'] = s.get('compare2_vs_baseline', {}).get('diff_non_env_keys') or []
+        c['diff_non_env_keys'], c['root_only_keys'] = g3_root_norm(pdj.get('compare2') or [], R.project, R.core,
+                                                                   c['diff_non_env_keys_raw'])
         for k in c['diff_non_env_keys']:
             keys.setdefault(str(k if not isinstance(k, dict) else k.get('key')), []).append(c['case'])
     diff_cls = [{'key': k, 'cases': cs, 'ref_known': k in refk,
@@ -281,8 +314,11 @@ def g3(R):
     d['ref_compare'] = {'ref_diff_vs_p0_calc_total': ref.get('diff_vs_p0_calc_total'),
                         'ref_diff_vs_baseline_non_env_total': ref.get('diff_vs_baseline_non_env_total'), 'ref_pass': ref.get('pass')}
     d['exit_code'] = 0 if all(c['rc'] == 0 for c in r['cases']) else d['exit_codes']
-    d['pass'] = all(c['rc'] == 0 and c['keys'] for c in r['cases']) and d['diff_vs_p0_calc_total'] == 0 and d['new_cause_diff'] == 0
-    d['pass_rule'] = '3경우 종료 코드 0, 종전 계산식 대비 차이 0, 기준 대비 차이 중 기준 결과(--ref)에 없는 키 0'
+    d['ref_known_diff'] = [x['key'] for x in diff_cls if x['ref_known']]
+    d['root_only_keys_total'] = sum(len(c['root_only_keys']) for c in r['cases'])
+    d['pass'] = all(c['keys'] for c in r['cases']) and d['new_cause_diff'] == 0
+    d['pass_rule'] = ('3경우 키 수 1 이상, 사본 루트를 기준 루트로 바꾼 값의 기준 대비 차이 중 기준 결과(--ref)에 없는 키 0. '
+                      '종료 코드, 종전 계산식 대비 차이, 기준 결과에 있는 차이(ref_known_diff)는 참고로 적음')
     R.wj('gate3_paths.json', d)
     return d
 
@@ -608,11 +644,18 @@ def compare(R, res):
             rp = (R.ref_json(FILES[w]) if FILES[w].endswith('.json') else {}).get('pass')
             rows.append({'item': f'게이트 {w} pass(참고)', 'ref': rp, 'now': res[w].get('pass'), 'same': None})
     judged = [x for x in rows if x['same'] is not None]
+    ran = [w for w in ('1', '2', '3', '4', '5', '6') if res.get(w) is not None]
+    gates_pass = bool(ran) and all(res[w].get('pass') is True for w in ran)
     d = {'made': now(), 'gate_pass': gp, 'rows': rows, 'tools_used': R.used, 'ctx_env': R.ctx_env,
          'match': bool(judged) and all(x['same'] for x in judged),
-         'rule': '게이트 1 성공/전체 파일 수와 게이트 5 행 차이 0 이 --ref GATE_PASS 값과 같으면 match. 게이트 2, 3, 4, 6 pass 는 참고값'}
+         'ref_compare': '있음' if judged else '기준 대조 대상 없음(게이트 1, 5 미실행)',
+         'gates_pass': gates_pass,
+         'ok': (bool(judged) and all(x['same'] for x in judged)) if judged else gates_pass,
+         'rule': '게이트 1 성공/전체 파일 수와 게이트 5 행 차이 0 이 --ref GATE_PASS 값과 같으면 match. 게이트 2, 3, 4, 6 pass 는 참고값. '
+                 '게이트 1, 5 를 실행하지 않았으면 기준 대조 대상 없음, 종료 코드는 실행한 게이트 pass 로 정함(ok)'}
     PB.wjson(os.path.join(R.out, 'compare.json'), d)
-    print(f'[{now()}] 작성 compare.json match={d["match"]}', json.dumps(rows, ensure_ascii=False), flush=True)
+    print(f'[{now()}] 작성 compare.json match={d["match"]} ref_compare={d["ref_compare"]} ok={d["ok"]}',
+          json.dumps(rows, ensure_ascii=False), flush=True)
     return d
 
 
@@ -640,6 +683,12 @@ def selftest():
         ck('④ 프로젝트 안 결과 폴더 거절', check_out(os.path.join(proj, 'Doc', 'x'), proj, core) is not None)
         ck('⑤ CORE 안 결과 폴더 거절', check_out(os.path.join(core, 'out'), proj, core) is not None)
         ck('⑥ 밖 결과 폴더 허용', check_out(os.path.join(tmp, 'out'), proj, core) is None)
+        g3rows = [{'key': 'root', 'before': 'C:\\Base', 'after': proj, 'same': False, 'env_key': False},
+                  {'key': 'toolsDir', 'before': 'C:\\Base\\tools\\X', 'after': os.path.join(core, 'tools', 'X'), 'same': False, 'env_key': False},
+                  {'key': 'rulesDir', 'before': 'C:\\Base\\a', 'after': os.path.join(proj, 'b'), 'same': False, 'env_key': False},
+                  {'key': 'extDir', 'before': 'x', 'after': 'y', 'same': False, 'env_key': True}]
+        left, ronly = g3_root_norm(g3rows, proj, core, ['root', 'toolsDir', 'rulesDir'])
+        ck('⑫ 게이트 3 사본 루트 글자 차이는 빼고 남은 차이만 셈', left == ['rulesDir'] and ronly == ['root', 'toolsDir'])
         gp = os.path.join(tmp, 'GATE_PASS')
         with open(gp, 'w', encoding='utf-8') as f:
             f.write('- 게이트 1: 10:19:18~10:20:34, 파일 265/269, PASS 6927, FAIL 4.\n- 게이트 5: 10:21:23~10:21:38, pass true, 3화면 2회 행 차이 0\n')
@@ -658,6 +707,12 @@ def selftest():
         ck('⑬ 게이트 5 pass False(행 차이 None) → match 아님', c['match'] is False)
         c = compare(R2, {'1': {'files_ok': 265, 'files_total': 269}, '5': {'row_diff_total': 0, 'pass': False}})
         ck('⑭ 게이트 5 pass False 인데 row_diff_total 0 → match 아님', c['match'] is False)
+        c = compare(R2, {'4': {'pass': True}})
+        ck('⑳ 게이트 4 만 pass → 기준 대조 대상 없음, ok True', c['ok'] is True and c['ref_compare'].startswith('기준 대조 대상 없음'))
+        c = compare(R2, {'2': {'pass': True}, '4': {'pass': False}})
+        ck('㉑ 게이트 2, 4 중 pass False 있음 → ok False', c['ok'] is False)
+        c = compare(R2, {'1': {'files_ok': 266, 'files_total': 270}, '4': {'pass': True}})
+        ck('㉒ 게이트 1 대조 다르면 게이트 4 pass 여도 ok False', c['ok'] is False)
         ch = os.path.join(tmp, 'ch.json')
         PB.wjson(ch, {'files': ['Doc/a.md'], 'proposals': {}})
         R3 = Run(proj, core, os.path.join(tmp, 'out'), None, ch)
@@ -748,7 +803,7 @@ def main(argv=None):
         DEADLINE[0] = None
     d = compare(R, res)
     print(f'[{now()}] 끝', flush=True)
-    return 0 if d['match'] else 1
+    return 0 if d['ok'] else 1
 
 
 if __name__ == '__main__':

@@ -3,7 +3,7 @@
   "at": "2026-12-05T19:24:01+09:00",
   "ms": 1796466241972,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "세션 작업 탐지기가 영역 표 kinds 열을 보지 않음",
   "title": "세션 작업 탐지기가 영역 표 kinds 열을 보지 않음",
   "evidence": "tools/Harness/verify/session_work_scan.py load_areas(66~77줄)가 csv.DictReader 로 모든 행을 읽고 kinds 로 거르지 않음",
@@ -18,10 +18,123 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T07:57:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T07:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:56:25), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0757"
+    },
+    {
+      "at": "2026-12-16T07:58:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 08:00:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T08:00:05+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/session_work_scan.py, tools/harness/verify/session_work_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16 08:08:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216080805_SELF"
+    },
+    {
+      "at": "2026-12-16T08:08:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 07:59:38 py_compile COMPILE_OK. session_work_scan.py --selftest 반영 전 PASS 93 ALL PASS → 반영 뒤 PASS 94 ALL PASS. greenfield 맥락 AS-IS 영역 4 → 0. 호출처 toolhealth_scan.py --selftest ALL PASS. run_all.js, engine_selfcheck.py 전체는 지시대로 미실행(묶음 끝 VMO 게이트) · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T07-58-35_20261205192401SELF_claude_orch.log",
+      "sec": 86,
+      "costUsd": 0.82712,
+      "files": [
+        "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+        "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162004_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261209030416_SELF(다시 세운 20261212191547_SELF)"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797375450356,
+  "autoFp": "473f481927",
+  "applyStartMs": 1797375515174,
+  "aiEndMs": 1797375601461,
+  "verifyJudge": {
+    "at": "2026-12-16T08:00:05+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9814, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0757",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797376084933,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --selftest: 반영 전 PASS 93건 ALL PASS → 반영 뒤 PASS 94건 ALL PASS(새 항목 'kinds: greenfield 맥락 AS-IS 영역 0 · 빈칸 행과 greenfield 행은 남음' PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "greenfield 맥락 AS-IS 영역 매칭 수: 반영 전 4(LOCKFACTS, FORMSCEN, FACTS, ASISLIVE 행이 그대로 읽힘, facts_lockrules.py → LOCKFACTS) → 반영 뒤 0(selftest 출력 'kinds 매칭: greenfield 맥락 AS-IS 영역 0개 · conversion 맥락 영역 30개 · greenfield 맥락 영역 30개')"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py"
+    ],
+    "verify_result": "2026-12-16 07:59:38 py_compile COMPILE_OK. session_work_scan.py --selftest 반영 전 PASS 93 ALL PASS → 반영 뒤 PASS 94 ALL PASS. greenfield 맥락 AS-IS 영역 4 → 0. 호출처 toolhealth_scan.py --selftest ALL PASS. run_all.js, engine_selfcheck.py 전체는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "load_areas(kind=None)에 kinds 거르기를 더함. kind 기본값은 project_kind()로 vibe/project.json kind를 읽고, 없으면 conversion. kinds 빈칸 = 모든 종류, 여러 값은 | , 공백으로 나눔. 자체 시험은 load_areas('conversion')로 고정함. 현재 NSCM kind conversion 이라 운영 결과는 SPEC, SPECGAP, SPECOPEN, SPECNOSRC(greenfield), GENWAIT, GENGATE(generative) 6행이 빠진 30행. 앞선 반영 20261203080606_SELF, 20261203170731_SELF 는 쓰기 호출 분석 부분이라 load_areas 와 겹치지 않음.",
+    "followups": [
+      {
+        "title": "toolhealth_scan.py 다른 루트 영역 읽기가 kinds 를 거르지 않음",
+        "evidence": "tools/Harness/verify/toolhealth_scan.py:44-50 areas_of(root) 에서 root 가 ROOT 가 아니면 csv.DictReader 로 모든 행을 읽음. 같은 루트면 sw.load_areas() 로 kinds 거름",
+        "targets": [
+          "tools/Harness/verify/toolhealth_scan.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "다른 루트 영역 표 전 행 사용 → 그 루트 vibe/project.json kind 로 session_work_scan.kinds_ok 를 적용해 맞지 않는 행 제외",
+        "verify": "python tools/Harness/verify/toolhealth_scan.py --selftest(지금 ALL PASS). 다른 루트 greenfield 맥락 AS-IS 영역 수 반영 전 미측정 → 기대 0",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205192401_SELF"
 }

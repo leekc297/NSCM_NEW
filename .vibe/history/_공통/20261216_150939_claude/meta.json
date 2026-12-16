@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-16T15:09:39+09:00",
+  "end": "2026-12-16T15:22:27+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "추가 조치 진행해 주세요. 1) SCP0085, SCP0101 Plant 콤보는 클라우드 이관 파일 실행 뒤 Plant 목록이 나오는지 확인이 필요합니다. 2) SCM_MGR에는 다른 스키마 객체를 가리키는 시노님이 있는데 SCMP_APP에 같은 이름이 없는 것이 397개입니다(예: SCM_YIELD_VER_H_SN). 이 중 콤보 SQL이나 화면 조회에서 쓰는 것이 있는지는 아직 보지 않았습니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-16T15-09-39_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

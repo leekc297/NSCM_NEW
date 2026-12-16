@@ -3,7 +3,7 @@
   "at": "2026-12-12T17:43:59+09:00",
   "ms": 1797065039983,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "package.json vibemanager.agentmodel 기본값 claude opus n n 를 빈 값으로 바꿔 목록의 최상위 opus 가 쓰이게 함",
   "title": "package.json vibeManager.agentModel 기본값 claude-opus-5-5 를 빈 값으로 바꿔 목록의 최상위 Opus 가 쓰이게 함",
   "evidence": "tools/VibeManager/package.json:539 \"default\": \"claude-opus-5-5\". ~/.vibe-manager/user-settings.json 에 agentModel 없음인데 vm-settings.get('agentModel') = claude-opus-5-5. 목록에 claude-opus-9-1 을 넣고 잰 vibe-ctx agentModel = claude-opus-5-5(2026-12-12 17:42)",
@@ -18,12 +18,125 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:52:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:53:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0953"
+    },
+    {
+      "at": "2026-12-16T09:53:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 09:54:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:54:40+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 09:52~09:54. v1 \"claude-opus-5-5\" → \"\". v2 ALL PASS 71 → ALL PASS 71. require('./tools/VibeManager/package.json') 'package.json JSON OK 2026. 12. 16. 오전 9:54:22'. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트 몫이라 미실행 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T09-53-31_20261212174359SELF_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.6935981999999998,
+      "files": [
+        "tools/Docs/ops_struct.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_orch_proptarget.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:08:30+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216100830_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 낡음. 개선안 verify 2번 기대 'ALL PASS 58' 인데 2026-12-16 09:52 반영 전 실측 'ALL PASS  71'(%TEMP%/vctx_pre.txt:73), 반영 뒤 'ALL PASS  71'(vctx_post.txt:73). 개선안 작성(2026-12-12 17:43) 뒤 tools/VibeManager/test/t_vibe_ctx.js 시험이 13건 늘었고 지금 71건임. 반영 세션이 기대값을 71 로 바로잡았으나 VMO 가 인정하지 않아 09:54:40 v2 실패로 판정하고 편집을 되돌림. 편집 자체는 맞음: v1 '\"claude-opus-5-5\" → \"\"' 통과, C9 4줄(vctx_pre/post.txt:33~36) PASS. 지금 package.json:539 는 \"claude-opus-5-5\" 로 되돌아가 있음"
+    },
+    {
+      "at": "2026-12-16 10:08:30",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261216100830_SELF 에 포함됨(등록 안 함): 개선안 20261212174359_SELF 의 t_vibe_ctx.js 기대 건수 58 이 현재 시험 수 71 과 다름"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261212020224_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382370185,
+  "autoFp": "a78bf7fb71",
+  "applyStartMs": 1797382411826,
+  "aiEndMs": 1797382477818,
+  "verifyJudge": {
+    "at": "2026-12-16T09:54:40+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e \"...vm-settings').get('agentModel')\" 반영 전 \"claude-opus-5-5\" → 반영 뒤 \"\""
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "ALL PASS 71",
+        "note": "기대값 바로잡음 인정 안 됨. node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 반영 전 'ALL PASS 71'(vctx_pre.txt:73) → 반영 뒤 'ALL PASS 71'(vctx_post.txt:73). C9 4줄 PASS, 'C9 설정 비움 = 목록 최상위 Opus claude-opus-9-1'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/package.json"
+    ],
+    "verify_result": "2026-12-16 09:52~09:54. v1 \"claude-opus-5-5\" → \"\". v2 ALL PASS 71 → ALL PASS 71. require('./tools/VibeManager/package.json') 'package.json JSON OK 2026. 12. 16. 오전 9:54:22'. 전체 시험(run_all.js)은 묶음 끝 VMO 게이트 몫이라 미실행",
+    "obsolete": null,
+    "note": "package.json:539 default \"claude-opus-5-5\" → \"\", 540 description 에 '비우면 모델 목록의 최상위 Opus 를 씀' 추가. extension.js:110 고정값은 20261212020226_SELF 담당이라 손대지 않음. v2 기대값 58 → 71 바로잡음(반영 전 실측 71)",
+    "followups": [
+      {
+        "title": "개선안 20261212174359_SELF 의 t_vibe_ctx.js 기대 건수 58 이 현재 시험 수 71 과 다름",
+        "evidence": "반영 전 실행 결과 C:/Users/LG/AppData/Local/Temp/vctx_pre.txt:73 'ALL PASS  71'. 개선안 verify 에는 'ALL PASS 58'",
+        "targets": [
+          ".vibe/orch/proposals/20261212174359_SELF.json"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "verify 기대값 'ALL PASS 58' → 'ALL PASS 71'. 개선안 작성 뒤 t_vibe_ctx.js 항목 13건 추가로 생긴 차이",
+        "verify": "node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager 지금 ALL PASS 71. 기록 수정만이라 결과값 변화 없음",
+        "rollback": "verify 문구를 58 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T10:08:29+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 낡음. 개선안 verify 2번 기대 'ALL PASS 58' 인데 2026-12-16 09:52 반영 전 실측 'ALL PASS  71'(%TEMP%/vctx_pre.txt:73), 반영 뒤 'ALL PASS  71'(vctx_post.txt:73). 개선안 작성(2026-12-12 17:43) 뒤 tools/VibeManager/test/t_vibe_ctx.js 시험이 13건 늘었고 지금 71건임. 반영 세션이 기대값을 71 로 바로잡았으나 VMO 가 인정하지 않아 09:54:40 v2 실패로 판정하고 편집을 되돌림. 편집 자체는 맞음: v1 '\"claude-opus-5-5\" → \"\"' 통과, C9 4줄(vctx_pre/post.txt:33~36) PASS. 지금 package.json:539 는 \"claude-opus-5-5\" 로 되돌아가 있음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T10-06-34_claude_orch.log",
+    "costUsd": 0.5336774,
+    "sec": 116
+  },
+  "supersededBy": "20261216100830_SELF"
 }

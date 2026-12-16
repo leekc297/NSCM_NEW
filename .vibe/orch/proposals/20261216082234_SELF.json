@@ -1,0 +1,149 @@
+{
+  "id": "20261216082234_SELF",
+  "at": "2026-12-16T08:22:34+09:00",
+  "ms": 1797376954423,
+  "source": "self",
+  "status": "applied",
+  "sig": "asset_class_summary.md 표 전체를 반영 시점 asset_class.csv 집계로 다시 씀 rn",
+  "title": "asset_class_summary.md 두 표와 머리, 검증 줄을 반영 시점 asset_class.csv 집계로 한 번에 다시 씀",
+  "evidence": "2026-12-16 08:14 판 asset_class.csv(1,482행) python csv.DictReader 집계 대 asset_class_summary.md 비교 결과 22칸 다름. 부분 3 행 512/520, BASE 331/337, BASE-TPL 44/46, AS-IS 의존 Y 173/174, 확인 필요 Y 107/112. 부분 4 BASE-TPL 116/115, PROJECT 78/79, Y 174/173. 부분 5 행 143/135, BASE 75/66, PROJECT 28/29, Y 42/37. 합계 BASE 488/485, BASE-TPL 253/254, PROJECT 440/442, AS-IS 의존 Y 784/785, Y 431/430. 분류별 BASE Y 16/15, N 439/437, BASE-TPL Y 194/195, PROJECT Y 100/99, N 101/104. 실패 원인 = 원 안이 일부 칸만 고정값으로 고침(repair_20261213221801_SELF.json result.verify_items) (반영 실패한 20261213221801_SELF 를 고친 안 · 원인 실패한 안(20261213221801_SELF)의 검증 기대값 '요약 표와 asset_class.csv 차이 0' 은 before_after 가 바꾸는 4칸(부분 3 Y, 합계 Y, PROJECT Y·N)만으로는 나올 수 없음. 반영 결과(result.verify_items n1·n2, 2026-12-16 08:12): 맡은 칸은 csv 와 일치, 부분 4 Y 174/173, 부분 5 행 143/135, Y 42/37, BASE Y 16/11, BASE-TPL Y 194/193, PROJECT N 102/104 차이가 남아 검증 2건 실패 뒤 되돌림(history 08:13:30). csv 는 08:01(V071, V096)과 08:14(asset_class.csv mtime 2026-12-16 08:14)에 다시 바뀌어 지금 부분 3 은 520행, Y 112 로 원 안 전제(Y 106)도 맞지 않음. 같은 요약 파일을 칸 단위 고정값으로 고치는 대기 안이 4건(20261213204521_SELF, 20261213204749_SELF, 20261216080944_SELF, 20261216080945_SELF) 있어 csv 가 바뀔 때마다 같은 실패가 되풀이됨)",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "before_after": "편집 직전 asset_class.csv 를 다시 읽어 part 별 행 수, class 별 수, asis_dep Y, confirm Y, confirm 미기재와 class 별 confirm Y/N/미기재를 셈. 9~16행 부분표별 표 5행과 합계행, 20~25행 분류별 표 4행, 3행 건수 갱신 시각과 기준 판(csv mtime), 4행 합본 행 수, 37행 검증 줄의 부분별 행 수 식을 그 집계값으로 바꿈. 표 틀, 열 순서, 27~35행 합본 규칙 절은 그대로 둠. 39행 vm_items.csv 차이 설명 줄은 20261216080944_SELF 대상이라 건드리지 않음",
+  "verify": "python -I -c 로 asset_class.csv 를 part, class 별로 세어 요약 표 9~16행, 20~25행 값과 칸마다 비교. 반영 전 2026-12-16 08:14 판 기준 다른 칸 22곳 → 반영 뒤 기대 반영 시점 csv 집계와 다른 칸 0곳. 비교 행 수는 부분표 6행, 분류별 4행으로 반영 전후 같음",
+  "rollback": "Doc/vm_multi_project/p0/asset_class_summary.md 를 반영 전 백업(.bak_<yyyymmdd>_self<hhmm>)으로 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16 08:22:34",
+      "by": "VMO",
+      "what": "추가 항목 1건 포함됨(반영 실패한 20261213221801_SELF 에서): asset_class_summary.md 표 전체를 현재 asset_class.csv 집계로 다시 맞춤(기대값 차이 정리)"
+    },
+    {
+      "at": "2026-12-16T13:37:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T13:40:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9974, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Docs/make_docs.py, tools/Docs/manual_capture.js), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1337"
+    },
+    {
+      "at": "2026-12-16T13:41:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T13:42:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T13:42:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. cmp.py 반영 전 2026-12-16 13:41:30 다른 칸 22곳(부분 3 행 512/520, BASE 331/337, BASE-TPL 44/46, AS-IS 의존 Y 173/174, 확인 필요 Y 107/112, 부분 4 BASE-TPL 116/115, PROJECT 78/79, Y 174/173, 부분 5 행 143/135, BASE 75/66, PROJECT 28/29, Y 42/37, 합계 BASE 488/485, BASE-TPL 253/254, PROJECT 440/442, AS-IS 의존 Y 784/785, Y 4 · 변경 23개 파일 · 대상 목록 밖 변경 14개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/Docs/make_docs.py, Doc/_doc_inputs_logs/recap_20261216/SCM0014.png, Doc/_doc_inputs_logs/recap_20261216/SCM0014.ui.json, Doc/_doc_inputs_logs/recap_20261216/SCP0001.png",
+      "log": ".vibe\\logs\\2026-12-16T13-41-03_20261216082234SELF_claude_orch.log",
+      "sec": 69,
+      "costUsd": 0.6608856,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_orch_selfcheck.js",
+        "tools/VibeManager/test/t_webview_kit.js",
+        "Doc/_doc_inputs_logs/recap_20261216/SCM0014.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCM0014.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0001.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0001.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0002.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0002.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0006.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0006.ui.json",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0007.png",
+        "Doc/_doc_inputs_logs/recap_20261216/SCP0007.ui.json",
+        "Doc/_doc_style/_cmp_now.bak.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-16T13:47:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 9975, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203194149_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261213221801_SELF",
+  "repairRoot": "20261213221801_SELF",
+  "repairDepth": 1,
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797395842410,
+  "autoFp": "3126c9e8a5",
+  "applyStartMs": 1797396063784,
+  "aiEndMs": 1797396132374,
+  "verifyJudge": {
+    "at": "2026-12-16T13:42:15+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1337",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797396135900,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I C:/Users/LG/AppData/Local/Temp/acs/cmp.py C:/Projects/NSCM (csv.DictReader 로 part, class, asis_dep, confirm 을 세어 요약 표 9~16행, 20~25행 칸마다 비교). 반영 뒤 출력 'csv rows 1482 mtime 2026-12-16 08:14', 'rows [6, 4] diff 0'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 13:41:30 출력 'rows [6, 4] diff 22'(부분 3 512→520 등 22줄) → 반영 뒤 13:41:53 'diff 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "비교 행 수 반영 전 [6, 4], 반영 뒤 [6, 4]"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "verify_result": "cmp.py 반영 전 2026-12-16 13:41:30 다른 칸 22곳(부분 3 행 512/520, BASE 331/337, BASE-TPL 44/46, AS-IS 의존 Y 173/174, 확인 필요 Y 107/112, 부분 4 BASE-TPL 116/115, PROJECT 78/79, Y 174/173, 부분 5 행 143/135, BASE 75/66, PROJECT 28/29, Y 42/37, 합계 BASE 488/485, BASE-TPL 253/254, PROJECT 440/442, AS-IS 의존 Y 784/785, Y 431/430, 분류별 BASE Y 16/15, N 439/437, BASE-TPL Y 194/195, PROJECT Y 100/99, N 101/104) → 반영 뒤 13:41:53 'rows [6, 4] diff 0'. parts.py 로 부분표 행 수 hooks 157, tobe_rules 357, rules_hooks 510, tools 313, vm_items 135, 합본에만 있는 부분 3 행 10건 확인",
+    "obsolete": null,
+    "note": "3행 갱신 시각과 기준 판, 13~16행, 22·23·25행, 37행 검증 식을 csv 2026-12-16 08:14 판 집계로 바꿈. 4행은 1,482 그대로라 바꾸지 않음. 표 틀, 27~35행 합본 규칙, 38행은 그대로 둠. 20261216080944_SELF 의 vm_items.csv 차이 설명 줄은 지금 파일에 없어 건드릴 것이 없었음"
+  },
+  "snap": "prop_20261216082234_SELF",
+  "earlyClosed": "2026-12-16T13:42:15+09:00"
+}

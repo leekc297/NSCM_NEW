@@ -14,12 +14,21 @@ const VARIANT = require('./lib/variant');  // 2026-11-09 T172: variant 'only' �
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 // 2026-12-14 VMO 20261209022934_SELF: harness.json 없음 = 안내와 종료 코드 2(종전 ENOENT 원문, 종료 코드 1)
 const CFG_FILE = opt('--config', HARNESS_JSON); if (!fs.existsSync(CFG_FILE)) { console.error(`프로젝트 harness.json 없음: ${CFG_FILE}`); process.exit(2); }
-const cfg = JSON.parse(fs.readFileSync(CFG_FILE, 'utf8').replace(/^﻿/, ''));
+// 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로(vibe-ctx absHarnessPaths). 해석 실패 = 원문 값
+const absCfg = h => { try { const vc = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); return vc.absHarnessPaths(h, vc.projectRoot()); } catch (_) { return h; } };
+const cfg = absCfg(JSON.parse(fs.readFileSync(CFG_FILE, 'utf8').replace(/^﻿/, '')));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 // 2026-12-05 VMO 20261205162010_SELF: 맥락 해석기(vibe-ctx resolve) 값. 기대값 원천 = 신규(greenfield, generative) 면 project.expectDir, 그 밖 = 종전 cfg.asisOutDir
 //   금지 목록 = forbidden.csv + project.tobeRules(TO-BE RULE 등록부) detect_rules 'forbid.*' 중 forbidden.csv 에 같은 패턴이 없는 것. 해석 실패 = 종전 값
 const VCX = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); } catch (_) { return null; } })();
-const PCTX = (() => { try { const r = VCX && VCX.resolve({ cwd: process.cwd() }); return r && r.project ? r.project : null; } catch (_) { return null; } })();
+const RCTX = (() => { try { const r = VCX && VCX.resolve({ cwd: process.cwd() }); return r && r.project ? r : null; } catch (_) { return null; } })();
+const PCTX = RCTX ? RCTX.project : null;
+// 2026-12-16 VMO 20261213182417_SELF: harness.json 에 경로 키가 없으면(생성형 프로젝트 vibe/harness.json) 맥락 해석기 프로젝트 경로로 채움(gen.js 와 같은 기준). 있으면 종전 값
+//   종전 = cfg.genOutDir undefined 로 path.join 이 ERR_INVALID_ARG_TYPE 예외 종료(종료 코드 1)
+if (RCTX) {
+  const pathDef = { genOutDir: RCTX.genDir, feRoot: RCTX.tobeDir, tobeOutDir: RCTX.tobeOutDir, analysisRoot: RCTX.root && path.join(RCTX.root, (PCTX.paths && PCTX.paths.doc) || 'Doc') };
+  for (const [k, v] of Object.entries(pathDef)) if (!cfg[k] && v) cfg[k] = v;
+}
 if (PCTX && VCX && (VCX.NEW_KINDS || []).includes(PCTX.kind) && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir; else if (!cfg.asisOutDir && PCTX && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir;
 // TO-BE RULE 금지 id(vm-tobe-propose.js layout().forbid) → tsx 검사 패턴. be.*, db.* 는 tsx 대상 아님, fe.featureCross 는 feature 이름이 프로젝트마다 달라 패턴 없음
 const TOBE_FORBID_RE = { 'fe.import': "from\\s+'(\\.\\./){3,}", 'fe.any': ':\\s*any\\b|as\\s+any\\b|<any>', 'fe.inlineStyle': 'style=\\{\\{' };

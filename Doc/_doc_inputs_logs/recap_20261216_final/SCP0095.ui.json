@@ -1,0 +1,172 @@
+{
+ "title": "Global PSI Elec",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "EE_HD Electrode(HD)",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Company",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Material",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Date",
+   "required": true,
+   "kind": "콤보",
+   "value": "2026-10-26 (W44)",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Type",
+   "required": true,
+   "kind": "콤보",
+   "value": "FN",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.10.26 ~ 2027.10.24",
+   "disabled": false,
+   "x": 650,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Weekly",
+   "disabled": false,
+   "x": 1013,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 226
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 279
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 279
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 279
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 279
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 279
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총8건",
+   "headers": [
+    "Company",
+    "Elec Material",
+    "PSI",
+    "Cell Material",
+    "Nick Name",
+    "Elec Type",
+    "From Site",
+    "To Site",
+    "Measure",
+    "Elec Stock (Pancake)",
+    "Elec Stock (Assy)",
+    "2026-10",
+    "2026-11",
+    "2026-12",
+    "W44",
+    "W45",
+    "W46",
+    "W47",
+    "W48",
+    "W49",
+    "SUM"
+   ],
+   "visibleRows": 8,
+   "x": 270,
+   "y": 311,
+   "w": 1620,
+   "h": 733
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0095",
+ "menu": "Global PSI Elec",
+ "url": "/view/SCP0095",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "zero_retry": [
+  "Div: EE Electrode → EE_UC Electrode(UC)",
+  "Div: EE Electrode → EE_HM Electrode(HM)",
+  "Div: EE Electrode → EE_ST Electrode(ST)",
+  "Div: EE Electrode → EE_HD Electrode(HD)",
+  "Plan Date: 2026-11-16 (W47) → 2026-11-09 (W46)",
+  "Plan Date: 2026-11-16 (W47) → 2026-11-02 (W45)",
+  "Plan Date: 2026-11-16 (W47) → 2026-10-26 (W44)"
+ ],
+ "at": "2026-12-16T05:11:37.850Z"
+}

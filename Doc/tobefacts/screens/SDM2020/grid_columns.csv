@@ -1,0 +1,5 @@
+﻿"page_key","menu_id","file","line","in_function","context","binding","header","width","visible","isReadOnly","dataType","format","other_props","via"
+"spms-demand/plan-yield","SDM2020","features/spms-demand/src/pages/plan-yield/components/YieldExcelUploadModal.tsx","49","(module)","ERROR_COLUMNS","EXCEL_ROW","Row","70","true","","","","horzAlgnCd visible inputTpCd","meta-shape"
+"spms-demand/plan-yield","SDM2020","features/spms-demand/src/pages/plan-yield/components/YieldExcelUploadModal.tsx","58","(module)","ERROR_COLUMNS","MESSAGE","Error","520","true","","","","horzAlgnCd visible inputTpCd","meta-shape"
+"spms-demand/plan-yield","SDM2020","features/spms-demand/src/pages/plan-yield/PlanYield.tsx","463","getUploadColumns","getUploadColumns","column.binding","toText(column.header)","","","","","","ctrlType inputTpCd","object"
+"spms-demand/plan-yield","SDM2020","features/spms-demand/src/pages/plan-yield/utils/plan-yield.excel.ts","103","toUploadColumns","toUploadColumns","c.binding","normalizeHeader(c.header)","","","","","","kind numeric","object"

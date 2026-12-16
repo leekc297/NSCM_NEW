@@ -226,7 +226,8 @@
    "tools/VibeManager/test/t_orch_afterwork.js",
    "tools/VibeManager/test/t_orch_agent.js",
    "tools/VibeManager/test/t_orch_ailimit.js"
-  ]
+  ],
+  "released": "2026-12-16 11:29:15"
  },
  {
   "id": "20261209235054_SELF",
@@ -1254,6 +1255,62 @@
    "tools/VibeManager/test/t_engine_block.js",
    "tools/VibeManager/test/t_engine_gate.js",
    "tools/VibeManager/test/t_followups_failed.js"
+  ]
+ },
+ {
+  "id": "20261214181911_SELF",
+  "title": "quick.json 항목 번호(Q035 뒤)가 바뀐 분류표에 맞춰 P3, P5 문서의 옛 번호 갱신",
+  "at": "2026-12-16 09:28:08",
+  "sec": 1966,
+  "kind": "slow",
+  "dep": "",
+  "why": "시도가 끝난 뒤 확인",
+  "batch": "B20261216_051801",
+  "targets": [
+   "Doc/vm_multi_project/p3/confirmed_base.csv",
+   "Doc/vm_multi_project/p3/placeholders.csv",
+   "Doc/vm_multi_project/p3/questions.csv",
+   "Doc/vm_multi_project/p3/QUESTIONS.md",
+   "Doc/vm_multi_project/p3/spec_draft_index.csv",
+   "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+   "Doc/vm_multi_project/p3/spec_draft/spec_text.json",
+   "Doc/vm_multi_project/p3/spec_draft/tools/VibeManager/quick.json.spec.md",
+   "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+   "Doc/vm_multi_project/p5/pack_members.csv"
+  ]
+ },
+ {
+  "id": "20261214184604_SELF",
+  "title": "왕복 검증에 남은 9건(hook 사본 2, 규칙 사본 1, 자리표시 초안 3, 계층 행 3)을 현재 원문으로 다시 만듦",
+  "at": "2026-12-16 09:28:08",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261214181911_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261216_051801",
+  "targets": [
+   "Doc/vm_multi_project/p3/manifest.json",
+   "Doc/vm_multi_project/p3/base/.claude/hooks/auto-improve-on-stop.js",
+   "Doc/vm_multi_project/p3/base/.claude/hooks/check-vm-doc-style.py",
+   "Doc/vm_multi_project/p3/base/tools/Harness/rules/vmo_generators.csv",
+   "Doc/vm_multi_project/p3/tpl_draft/",
+   "Doc/vm_multi_project/p3/layers/steps/",
+   "Doc/vm_multi_project/p3/layers/user_rules/",
+   "Doc/vm_multi_project/p3/layers/user_checks/"
+  ]
+ },
+ {
+  "id": "20261213204751_SELF",
+  "title": "p3/roundtrip.json, p3/gate6_assets.json 을 지금 분류표 기준으로 다시 씀",
+  "at": "2026-12-16 09:28:08",
+  "sec": 0,
+  "kind": "dep",
+  "dep": "20261214184604_SELF",
+  "why": "앞 차례 보류",
+  "batch": "B20261216_051801",
+  "targets": [
+   "Doc/vm_multi_project/p3/roundtrip.json",
+   "Doc/vm_multi_project/p3/gate6_assets.json"
   ]
  }
 ]

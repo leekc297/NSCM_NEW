@@ -1,0 +1,31 @@
+{
+  "id": "20261216090244_SELF",
+  "at": "2026-12-16T09:02:44+09:00",
+  "ms": 1797379364901,
+  "source": "self",
+  "status": "pending",
+  "sig": "리허설 패치 적용 스크립트 n개에 core.autocrlf false 넣기",
+  "title": "리허설 패치 적용 스크립트 2개에 core.autocrlf=false 넣기",
+  "evidence": "%TEMP%/p9_tools/p9_rehearsal_apply.py:15,19,23 과 apply_1515.py:10,13,14 가 ['git','apply',...] 를 조건 없이 부름. 범위 사본에서 조건 없이 적용하면 LF→CRLF 21건, autocrlf=false 는 0건(2026-12-16 09:01)",
+  "targets": [
+    "%TEMP%/p9_tools/p9_rehearsal_apply.py",
+    "%TEMP%/p9_tools/apply_1515.py"
+  ],
+  "before_after": "['git','apply',...] → ['git','-c','core.autocrlf=false','apply',...]",
+  "verify": "스크립트로 적용한 뒤 python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/VibeCore tools/VibeManager. 지금 24, 기대 0",
+  "rollback": "두 스크립트의 git 인자에서 -c core.autocrlf=false 를 뺌",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213202508_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797380892572,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

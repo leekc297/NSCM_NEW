@@ -1,0 +1,7 @@
+﻿"page_key","menu_id","file","line","in_function","element","event","handler","via"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","267","GanttGrid","g","resizedColumn","<arrow> Number,setColWidth","addHandler"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","272","GanttGrid","g","formatItem","formatHandler","addHandler"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","374","GanttGrid","g","updatedView","paint","addHandler"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","396","GanttGrid","g.hostElement","click","clickHandler","addEventListener"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","433","GanttGrid","g","updatedLayout","applyHeaderHeight","addHandler"
+"spms-demand/components/gantt-chart","","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","464","GanttGrid","DataGrid","initialized","handleInitialized","jsx"

@@ -1,0 +1,1528 @@
+{
+ "module": "SCP",
+ "groups": [
+  {
+   "top": "Supply",
+   "group": "Supply Master",
+   "screens": [
+    {
+     "id": "SCP0006",
+     "name": "Project Route",
+     "menuPath": "SCP> Supply Master> Project Route",
+     "captures": [
+      "captures/SCP0006.png"
+     ],
+     "captureFrom": "제목 일치 4",
+     "captureFile": 1,
+     "captureSlide": 4,
+     "inMenu": true,
+     "buttons": [
+      "bom:SEARCH",
+      "plant:DELETE",
+      "plant:INSERT",
+      "plant:SAVE",
+      "plant:SEARCH",
+      "site:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0027",
+     "name": "ProjectRoute(Electrode)",
+     "menuPath": "SCP> Supply Master> ProjectRoute(Electrode)",
+     "captures": [
+      "captures/SCP0027.png"
+     ],
+     "captureFrom": "제목 일치 19",
+     "captureFile": 1,
+     "captureSlide": 19,
+     "inMenu": true,
+     "buttons": [
+      "Main:DELETE",
+      "Main:EDIT",
+      "Main:EXCEL",
+      "Main:INSERT",
+      "Main:SAVE",
+      "Main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0048",
+     "name": "ProjectRoute(Warranty)",
+     "menuPath": "SCP> Supply Master> ProjectRoute(Warranty)",
+     "captures": [
+      "captures/SCP0048.png"
+     ],
+     "captureFrom": "제목 일치 25",
+     "captureFile": 1,
+     "captureSlide": 25,
+     "inMenu": true,
+     "buttons": [
+      "Main:DELETE",
+      "Main:EXCEL",
+      "Main:INSERT",
+      "Main:SAVE",
+      "Main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0053",
+     "name": "SCP BOM (Cell~Pack)",
+     "menuPath": "SCP> Supply Master> SCP BOM (Cell~Pack)",
+     "captures": [
+      "captures/SCP0053.png"
+     ],
+     "captureFrom": "제목 일치 27",
+     "captureFile": 1,
+     "captureSlide": 27,
+     "inMenu": true,
+     "buttons": [
+      "SCP BOM:SAVE",
+      "SCP BOM:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0097",
+     "name": "SCP BOM(Elec)",
+     "menuPath": "SCP> Supply Master> SCP BOM(Elec)",
+     "captures": [
+      "captures/SCP0097.png"
+     ],
+     "captureFrom": "제목 일치 32",
+     "captureFile": 1,
+     "captureSlide": 32,
+     "inMenu": true,
+     "buttons": [
+      "SCP BOM Elec:DELETE",
+      "SCP BOM Elec:INSERT",
+      "SCP BOM Elec:SAVE",
+      "SCP BOM Elec:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0007",
+     "name": "BOD",
+     "menuPath": "SCP> Supply Master> BOD",
+     "captures": [
+      "captures/SCP0007.png"
+     ],
+     "captureFrom": "제목 일치 5",
+     "captureFile": 1,
+     "captureSlide": 5,
+     "inMenu": true,
+     "buttons": [
+      "bod:DELETE",
+      "bod:INSERT",
+      "bod:SAVE",
+      "bod:SEARCH",
+      "countryCity:SEARCH",
+      "routeCnt:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0098",
+     "name": "CAPA (Mobility IT)",
+     "menuPath": "SCP> Supply Master> CAPA (Mobility IT)",
+     "captures": [
+      "captures/SCP0098.png"
+     ],
+     "captureFrom": "제목 일치 33",
+     "captureFile": 1,
+     "captureSlide": 33,
+     "inMenu": true,
+     "buttons": [
+      "capaMonth:SAVE",
+      "capaProductRate:SAVE",
+      "capaWork:SAVE",
+      "copy:SAVE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:MEASURE_SELECT",
+      "main:SEARCH",
+      "titleSet:SAVE",
+      "titleSet:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0022",
+     "name": "Formation",
+     "menuPath": "SCP> Supply Master> Formation",
+     "captures": [
+      "captures/SCP0022.png"
+     ],
+     "captureFrom": "제목 일치 15",
+     "captureFile": 1,
+     "captureSlide": 15,
+     "inMenu": true,
+     "buttons": [
+      "except:DELETE",
+      "except:INSERT",
+      "except:SAVE",
+      "except:SEARCH",
+      "exceptLt:DELETE",
+      "exceptLt:INSERT",
+      "exceptLt:SAVE",
+      "exceptLt:SEARCH",
+      "formation:DELETE",
+      "formation:INSERT",
+      "formation:SAVE",
+      "formation:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0030",
+     "name": "BOD ITEM",
+     "menuPath": "SCP> Supply Master> BOD ITEM",
+     "captures": [
+      "captures/SCP0030.png"
+     ],
+     "captureFrom": "제목 일치 20",
+     "captureFile": 1,
+     "captureSlide": 20,
+     "inMenu": true,
+     "buttons": [
+      "bodItem:DELETE",
+      "bodItem:INSERT",
+      "bodItem:SAVE",
+      "bodItem:SEARCH",
+      "bodItemExcluded:DELETE",
+      "bodItemExcluded:INSERT",
+      "bodItemExcluded:SAVE",
+      "bodItemExcluded:SEARCH",
+      "bodPopup:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0110",
+     "name": "Demand Group Master",
+     "menuPath": "SCP> Supply Master> Demand Group Master",
+     "captures": [
+      "captures/SCP0110.png"
+     ],
+     "captureFrom": "제목 일치 40",
+     "captureFile": 1,
+     "captureSlide": 40,
+     "inMenu": true,
+     "buttons": [
+      "groupName:DELETE",
+      "groupName:INSERT",
+      "groupName:SAVE",
+      "groupName:SEARCH",
+      "modelList:DELETE",
+      "modelList:INSERT",
+      "modelList:SAVE",
+      "modelList:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0020",
+     "name": "Tact Time(OSP)",
+     "menuPath": "SCP> Supply Master> Tact Time(OSP)",
+     "captures": [
+      "captures/SCP0020.png"
+     ],
+     "captureFrom": "제목 일치 14",
+     "captureFile": 1,
+     "captureSlide": 14,
+     "inMenu": true,
+     "buttons": [
+      "except:DELETE",
+      "except:INSERT",
+      "except:SAVE",
+      "except:SEARCH",
+      "itemSearch:SEARCH",
+      "packer:DELETE",
+      "packer:INSERT",
+      "packer:SAVE",
+      "packer:SEARCH",
+      "plant:DELETE",
+      "plant:INSERT",
+      "plant:SAVE",
+      "plant:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0023",
+     "name": "Outsourcing Capacity",
+     "menuPath": "SCP> Supply Master> Outsourcing Capacity",
+     "captures": [
+      "captures/SCP0023.png"
+     ],
+     "captureFrom": "제목 일치 16",
+     "captureFile": 1,
+     "captureSlide": 16,
+     "inMenu": true,
+     "buttons": [
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0019",
+     "name": "Work Calendar(OSP)",
+     "menuPath": "SCP> Supply Master> Work Calendar(OSP)",
+     "captures": [
+      "captures/SCP0019.png"
+     ],
+     "captureFrom": "제목 일치 13",
+     "captureFile": 1,
+     "captureSlide": 13,
+     "inMenu": true,
+     "buttons": [
+      "MonthPeriod:SEARCH",
+      "Working Time:SAVE",
+      "Working Time:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0096",
+     "name": "Shipment Working Day(OSP)",
+     "menuPath": "SCP> Supply Master> Shipment Working Day(OSP)",
+     "captures": [
+      "captures/SCP0096.png"
+     ],
+     "captureFrom": "제목 일치 31",
+     "captureFile": 1,
+     "captureSlide": 31,
+     "inMenu": true,
+     "buttons": [
+      "Shipment Working Day OSP:EDIT",
+      "Shipment Working Day OSP:SAVE",
+      "Shipment Working Day OSP:SEARCH",
+      "calendar:SEARCH",
+      "dayRange:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0001",
+     "name": "Plant Site",
+     "menuPath": "SCP> Supply Master> Plant Site",
+     "captures": [
+      "captures/SCP0001.png"
+     ],
+     "captureFrom": "제목 일치 2",
+     "captureFile": 1,
+     "captureSlide": 2,
+     "inMenu": true,
+     "buttons": [
+      "customer:DELETE",
+      "customer:INSERT",
+      "customer:SAVE",
+      "customer:SEARCH",
+      "location:DELETE",
+      "location:INSERT",
+      "location:SAVE",
+      "location:SEARCH",
+      "locationOsp:DELETE",
+      "locationOsp:INSERT",
+      "locationOsp:SAVE",
+      "locationOsp:SEARCH",
+      "site:DELETE",
+      "site:INSERT",
+      "site:SAVE",
+      "site:SEARCH",
+      "vendor:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0041",
+     "name": "Stock OSP",
+     "menuPath": "SCP> Supply Master> Stock OSP",
+     "captures": [
+      "captures/SCP0041.png"
+     ],
+     "captureFrom": "제목 일치 24",
+     "captureFile": 1,
+     "captureSlide": 24,
+     "inMenu": true,
+     "buttons": [
+      "Osp Stock:FORM_DATA",
+      "Osp Stock:SEARCH",
+      "Osp Stock:UPLOAD",
+      "Osp Stock:UPLOAD_SAVE",
+      "Pack Hold Stock:SAVE",
+      "Pack Hold Stock:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0002",
+     "name": "Line Master",
+     "menuPath": "SCP> Supply Master> Line Master",
+     "captures": [
+      "captures/SCP0002.png"
+     ],
+     "captureFrom": "제목 일치 3",
+     "captureFile": 1,
+     "captureSlide": 3,
+     "inMenu": true,
+     "buttons": [
+      "Packer:DELETE",
+      "Packer:EXCEL",
+      "Packer:INSERT",
+      "Packer:SAVE",
+      "Packer:SEARCH",
+      "Plant:EXCEL",
+      "Plant:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0080",
+     "name": "Model Code Master",
+     "menuPath": "SCP> Supply Master> Model Code Master",
+     "captures": [
+      "captures/SCP0080.png"
+     ],
+     "captureFrom": "제목 일치 28",
+     "captureFile": 1,
+     "captureSlide": 28,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:PIC_CHECK",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0087",
+     "name": "MDM Class Master",
+     "menuPath": "SCP> Supply Master> MDM Class Master",
+     "captures": [
+      "captures/SCP0087.png"
+     ],
+     "captureFrom": "제목 일치 29",
+     "captureFile": 1,
+     "captureSlide": 29,
+     "inMenu": true,
+     "buttons": [
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0037",
+     "name": "Operation LT",
+     "menuPath": "SCP> Supply Master> Operation LT",
+     "captures": [
+      "captures/SCP0037.png"
+     ],
+     "captureFrom": "제목 일치 22",
+     "captureFile": 1,
+     "captureSlide": 22,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0049",
+     "name": "CAPA",
+     "menuPath": "SCP> Supply Master> CAPA",
+     "captures": [
+      "captures/SCP0049.png"
+     ],
+     "captureFrom": "제목 일치 26",
+     "captureFile": 1,
+     "captureSlide": 26,
+     "inMenu": true,
+     "buttons": [
+      "CAPA:UPLOAD",
+      "CAPA:UPLOAD_SAVE",
+      "calendar:SEARCH",
+      "calendarPopup:SEARCH",
+      "capa:SAVE",
+      "capa:SEARCH",
+      "dayRange:SEARCH",
+      "find:SEARCH",
+      "fpInstance:SEARCH",
+      "mailSend:SAVE",
+      "newModel:SAVE",
+      "newModel:SEARCH",
+      "newVersion:SAVE",
+      "newVersion:SEARCH",
+      "userTitle:SEARCH"
+     ]
+    }
+   ]
+  },
+  {
+   "top": "Supply",
+   "group": "Supply Plan",
+   "screens": [
+    {
+     "id": "SCP0134",
+     "name": "Plan Management",
+     "menuPath": "SCP> Supply Plan> Plan Management",
+     "captures": [
+      "captures/SCP0134.png"
+     ],
+     "captureFrom": "제목 일치 57",
+     "captureFile": 1,
+     "captureSlide": 57,
+     "inMenu": true,
+     "buttons": [
+      "detailGrid:SEARCH",
+      "mainGrid:EXECUTE",
+      "mainGrid:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0013",
+     "name": "Production Plan Line",
+     "menuPath": "SCP> Supply Plan> Production Plan Line",
+     "captures": [
+      "captures/SCP0013.png"
+     ],
+     "captureFrom": "제목 일치 9",
+     "captureFile": 1,
+     "captureSlide": 9,
+     "inMenu": true,
+     "buttons": [
+      "editInfo:SEARCH",
+      "extraSpec:SEARCH",
+      "fix:SAVE",
+      "lineList:SEARCH",
+      "load:SEARCH",
+      "main:SAVE",
+      "main:SEARCH",
+      "newCheck:SEARCH",
+      "newPopup:SEARCH",
+      "savePopup:SAVE",
+      "saveYn:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0011",
+     "name": "Production Plan",
+     "menuPath": "SCP> Supply Plan> Production Plan",
+     "captures": [
+      "captures/SCP0011.png"
+     ],
+     "captureFrom": "제목 일치 8",
+     "captureFile": 1,
+     "captureSlide": 8,
+     "inMenu": true,
+     "buttons": [
+      "amend:SAVE",
+      "calendar:SEARCH",
+      "editInfo:SEARCH",
+      "lastVer:SEARCH",
+      "line:SAVE",
+      "line:SEARCH",
+      "main:SEARCH",
+      "modelTitle:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0009",
+     "name": "Shipment Plan FG",
+     "menuPath": "SCP> Supply Plan> Shipment Plan FG",
+     "captures": [
+      "captures/SCP0009.png"
+     ],
+     "captureFrom": "제목 일치 6",
+     "captureFile": 1,
+     "captureSlide": 6,
+     "inMenu": true,
+     "buttons": [
+      "bodMaster:SEARCH",
+      "bodPopup:SEARCH",
+      "calendar:SEARCH",
+      "main:COLUMN_SETUP",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:FIX",
+      "main:MEASURE_SELECT",
+      "main:NEW",
+      "main:RTF_EXECUTION",
+      "main:SAVE",
+      "main:SEARCH",
+      "main:UNFIX",
+      "main:W26",
+      "main:W52",
+      "newCheck:SEARCH",
+      "savePopup:SAVE",
+      "saveYn:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0010",
+     "name": "Shipment Plan SEMI",
+     "menuPath": "SCP> Supply Plan> Shipment Plan SEMI",
+     "captures": [
+      "captures/SCP0010.png"
+     ],
+     "captureFrom": "제목 일치 7",
+     "captureFile": 1,
+     "captureSlide": 7,
+     "inMenu": true,
+     "buttons": [
+      "bodMaster:SEARCH",
+      "bodPopup:SEARCH",
+      "calendar:SEARCH",
+      "main:COLUMN_SETUP",
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:FIX",
+      "main:MEASURE_SELECT",
+      "main:NEW",
+      "main:SAVE",
+      "main:SAVE_WEEKLY",
+      "main:SEARCH",
+      "main:UNFIX",
+      "newCheck:SEARCH",
+      "savePopup:SAVE"
+     ]
+    },
+    {
+     "id": "SCP0031",
+     "name": "Global PSI",
+     "menuPath": "SCP> Supply Plan> Global PSI",
+     "captures": [
+      "captures/SCP0031.png"
+     ],
+     "captureFrom": "제목 일치 21",
+     "captureFile": 1,
+     "captureSlide": 21,
+     "inMenu": true,
+     "buttons": [
+      "calendar:SEARCH",
+      "main:EXCEL",
+      "main:MEASURE_SELECT",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0095",
+     "name": "Global PSI Elec",
+     "menuPath": "SCP> Supply Plan> Global PSI Elec",
+     "captures": [
+      "captures/SCP0095.png"
+     ],
+     "captureFrom": "제목 일치 30",
+     "captureFile": 1,
+     "captureSlide": 30,
+     "inMenu": true,
+     "buttons": [
+      "calendar:SEARCH",
+      "globalPsiElec:MEASURE_SELECT",
+      "globalPsiElec:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0100",
+     "name": "Global PSI New",
+     "menuPath": "SCP> Supply Plan> Global PSI New",
+     "captures": [
+      "captures/SCP0100.png"
+     ],
+     "captureFrom": "제목 일치 34",
+     "captureFile": 1,
+     "captureSlide": 34,
+     "inMenu": true,
+     "buttons": [
+      "calendar:SEARCH",
+      "planDate:SEARCH",
+      "report:COLUMN_SETUP",
+      "report:EXCEL",
+      "report:MEASURE_SELECT",
+      "report:SEARCH",
+      "searchLevel:SEARCH",
+      "searchLevelDetail:SEARCH",
+      "site:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0111",
+     "name": "Integration PSI",
+     "menuPath": "SCP> Supply Plan> Integration PSI",
+     "captures": [
+      "captures/SCP0111.png"
+     ],
+     "captureFrom": "제목 일치 41",
+     "captureFile": 1,
+     "captureSlide": 41,
+     "inMenu": true,
+     "buttons": [
+      "essPackLine:SEARCH",
+      "main:DELETE",
+      "main:EDIT",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SAVEDETAIL",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0024",
+     "name": "Production Plan Fix",
+     "menuPath": "SCP> Supply Plan> Production Plan Fix",
+     "captures": [
+      "captures/SCP0024.png"
+     ],
+     "captureFrom": "제목 일치 17",
+     "captureFile": 1,
+     "captureSlide": 17,
+     "inMenu": true,
+     "buttons": [
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0025",
+     "name": "Shipment Plan Fix",
+     "menuPath": "SCP> Supply Plan> Shipment Plan Fix",
+     "captures": [
+      "captures/SCP0025.png"
+     ],
+     "captureFrom": "제목 일치 18",
+     "captureFile": 1,
+     "captureSlide": 18,
+     "inMenu": true,
+     "buttons": [
+      "main:GET_SCP_DAY_PERIOD",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    }
+   ]
+  },
+  {
+   "top": "Supply",
+   "group": "OPT Plan",
+   "screens": [
+    {
+     "id": "SCP0123",
+     "name": "Plan Control",
+     "menuPath": "SCP> OPT Plan> Plan Control",
+     "captures": [
+      "captures/SCP0123.png"
+     ],
+     "captureFrom": "제목 일치 46",
+     "captureFile": 1,
+     "captureSlide": 46,
+     "inMenu": true,
+     "buttons": [
+      "engineRun:SEARCH",
+      "planControl:EXCEL",
+      "planControl:SAVE",
+      "planControl:SEARCH",
+      "planIdCreate:SAVE",
+      "planIdCreate82:SAVE",
+      "planIdInfo:SEARCH",
+      "searchInfo:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0126",
+     "name": "OPT CAPA",
+     "menuPath": "SCP> OPT Plan> OPT CAPA",
+     "captures": [
+      "captures/SCP0126.png"
+     ],
+     "captureFrom": "제목 일치 49",
+     "captureFile": 1,
+     "captureSlide": 49,
+     "inMenu": true,
+     "buttons": [
+      "No Work:UPLOAD",
+      "No Work:UPLOAD_SAVE",
+      "dailyCapa:DELETE",
+      "dailyCapa:EDIT",
+      "dailyCapa:EXCEL",
+      "dailyCapa:INSERT",
+      "dailyCapa:SAVE",
+      "dailyCapa:SEARCH",
+      "init:SEARCH",
+      "noWork:DELETE",
+      "noWork:EDIT",
+      "noWork:EXCEL",
+      "noWork:INSERT",
+      "noWork:SAVE",
+      "noWork:SEARCH",
+      "noWorkBatch:SAVE",
+      "noWorkWeek:SAVE",
+      "noWorkWeek:SEARCH",
+      "prepRt:DELETE",
+      "prepRt:EDIT",
+      "prepRt:EXCEL",
+      "prepRt:INSERT",
+      "prepRt:SAVE",
+      "prepRt:SEARCH",
+      "rampUp:DELETE",
+      "rampUp:EDIT",
+      "rampUp:EXCEL",
+      "rampUp:INSERT",
+      "rampUp:SAVE",
+      "rampUp:SEARCH",
+      "rampUpItvl:DELETE",
+      "rampUpItvl:EDIT",
+      "rampUpItvl:EXCEL",
+      "rampUpItvl:INSERT",
+      "rampUpItvl:SAVE",
+      "rampUpItvl:SEARCH",
+      "sopEop:DELETE",
+      "sopEop:EDIT",
+      "sopEop:EXCEL",
+      "sopEop:INSERT",
+      "sopEop:SAVE",
+      "sopEop:SEARCH",
+      "utilRt:DELETE",
+      "utilRt:EDIT",
+      "utilRt:EXCEL",
+      "utilRt:INSERT",
+      "utilRt:SAVE",
+      "utilRt:SEARCH",
+      "yldElec:DELETE",
+      "yldElec:EDIT",
+      "yldElec:EXCEL",
+      "yldElec:INSERT",
+      "yldElec:SAVE",
+      "yldElec:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0125",
+     "name": "Workbench",
+     "menuPath": "SCP> OPT Plan> Workbench",
+     "captures": [
+      "captures/SCP0125.png"
+     ],
+     "captureFrom": "제목 일치 48",
+     "captureFile": 1,
+     "captureSlide": 48,
+     "inMenu": true,
+     "buttons": [
+      "elecDemand:DELETE",
+      "elecDemand:EDIT",
+      "elecDemand:EXCEL",
+      "elecDemand:INSERT",
+      "elecDemand:SAVE",
+      "elecDemand:SEARCH",
+      "init:SEARCH",
+      "mktFcst:DELETE",
+      "mktFcst:EDIT",
+      "mktFcst:EXCEL",
+      "mktFcst:INSERT",
+      "mktFcst:SAVE",
+      "mktFcst:SEARCH",
+      "stock:DELETE",
+      "stock:EDIT",
+      "stock:EXCEL",
+      "stock:INSERT",
+      "stock:SAVE",
+      "stock:SEARCH",
+      "stock2ndOcv:DELETE",
+      "stock2ndOcv:EDIT",
+      "stock2ndOcv:EXCEL",
+      "stock2ndOcv:INSERT",
+      "stock2ndOcv:SAVE",
+      "stock2ndOcv:SEARCH",
+      "stockElec:DELETE",
+      "stockElec:EDIT",
+      "stockElec:EXCEL",
+      "stockElec:INSERT",
+      "stockElec:SAVE",
+      "stockElec:SEARCH",
+      "stockElecUc:DELETE",
+      "stockElecUc:EDIT",
+      "stockElecUc:EXCEL",
+      "stockElecUc:INSERT",
+      "stockElecUc:SAVE",
+      "stockElecUc:SEARCH",
+      "stockUc:DELETE",
+      "stockUc:EDIT",
+      "stockUc:EXCEL",
+      "stockUc:INSERT",
+      "stockUc:SAVE",
+      "stockUc:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0120",
+     "name": "Constraint Mgmt",
+     "menuPath": "SCP> OPT Plan> Constraint Mgmt",
+     "captures": [
+      "captures/SCP0120.png"
+     ],
+     "captureFrom": "제목 일치 43",
+     "captureFile": 1,
+     "captureSlide": 43,
+     "inMenu": true,
+     "buttons": [
+      "lookupDetail:DELETE",
+      "lookupDetail:EDIT",
+      "lookupDetail:INSERT",
+      "lookupDetail:SAVE",
+      "lookupDetail:SEARCH",
+      "lookupMaster:DELETE",
+      "lookupMaster:EDIT",
+      "lookupMaster:INSERT",
+      "lookupMaster:SAVE",
+      "lookupMaster:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0124",
+     "name": "Plan Group Dashboard",
+     "menuPath": "SCP> OPT Plan> Plan Group Dashboard",
+     "captures": [
+      "captures/SCP0124.png"
+     ],
+     "captureFrom": "제목 일치 47",
+     "captureFile": 1,
+     "captureSlide": 47,
+     "inMenu": true,
+     "buttons": [
+      "main:SEARCH",
+      "searchInfo:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0121",
+     "name": "Plan Group Master",
+     "menuPath": "SCP> OPT Plan> Plan Group Master",
+     "captures": [
+      "captures/SCP0121.png"
+     ],
+     "captureFrom": "제목 일치 44",
+     "captureFile": 1,
+     "captureSlide": 44,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:INSERT",
+      "main:PLAN_GROUP_REG",
+      "main:SAVE",
+      "main:SEARCH",
+      "ownerPopup:SEARCH",
+      "planGroupPopup:SAVE",
+      "planGroupPopup:SEARCH",
+      "searchInfo:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0122",
+     "name": "Plan Activity Mgmt",
+     "menuPath": "SCP> OPT Plan> Plan Activity Mgmt",
+     "captures": [
+      "captures/SCP0122.png"
+     ],
+     "captureFrom": "제목 일치 45",
+     "captureFile": 1,
+     "captureSlide": 45,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0127",
+     "name": "Precede/Safety Stock Day",
+     "menuPath": "SCP> OPT Plan> Precede/Safety Stock Day",
+     "captures": [
+      "captures/SCP0127.png"
+     ],
+     "captureFrom": "제목 일치 50",
+     "captureFile": 1,
+     "captureSlide": 50,
+     "inMenu": true,
+     "buttons": [
+      "init:SEARCH",
+      "main:DELETE",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0128",
+     "name": "Precede/Safety Stock Qty",
+     "menuPath": "SCP> OPT Plan> Precede/Safety Stock Qty",
+     "captures": [
+      "captures/SCP0128.png"
+     ],
+     "captureFrom": "제목 일치 51",
+     "captureFile": 1,
+     "captureSlide": 51,
+     "inMenu": true,
+     "buttons": [
+      "init:SEARCH",
+      "main:DELETE",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0129",
+     "name": "Demand Exception",
+     "menuPath": "SCP> OPT Plan> Demand Exception",
+     "captures": [
+      "captures/SCP0129.png"
+     ],
+     "captureFrom": "제목 일치 52",
+     "captureFile": 1,
+     "captureSlide": 52,
+     "inMenu": true,
+     "buttons": [
+      "init:SEARCH",
+      "main:DELETE",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0130",
+     "name": "Scheduled Receipt Information",
+     "menuPath": "SCP> OPT Plan> Scheduled Receipt Information",
+     "captures": [
+      "captures/SCP0130.png"
+     ],
+     "captureFrom": "제목 일치 53",
+     "captureFile": 1,
+     "captureSlide": 53,
+     "inMenu": true,
+     "buttons": [
+      "scheduledReceipt:DELETE",
+      "scheduledReceipt:EDIT",
+      "scheduledReceipt:INSERT",
+      "scheduledReceipt:SAVE",
+      "scheduledReceipt:SEARCH",
+      "virtualBom:DELETE",
+      "virtualBom:EDIT",
+      "virtualBom:INSERT",
+      "virtualBom:SAVE",
+      "virtualBom:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0131",
+     "name": "Sales Site Priority",
+     "menuPath": "SCP> OPT Plan> Sales Site Priority",
+     "captures": [
+      "captures/SCP0131.png"
+     ],
+     "captureFrom": "제목 일치 54",
+     "captureFile": 1,
+     "captureSlide": 54,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0132",
+     "name": "Constraint Of Shipment Qty",
+     "menuPath": "SCP> OPT Plan> Constraint Of Shipment Qty",
+     "captures": [
+      "captures/SCP0132.png"
+     ],
+     "captureFrom": "제목 일치 55",
+     "captureFile": 1,
+     "captureSlide": 55,
+     "inMenu": true,
+     "buttons": [
+      "init:SEARCH",
+      "main:DELETE",
+      "main:EDIT",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0133",
+     "name": "Warehouse Capacity",
+     "menuPath": "SCP> OPT Plan> Warehouse Capacity",
+     "captures": [
+      "captures/SCP0133.png"
+     ],
+     "captureFrom": "제목 일치 56",
+     "captureFile": 1,
+     "captureSlide": 56,
+     "inMenu": true,
+     "buttons": [
+      "itemMapping:DELETE",
+      "itemMapping:EXCEL",
+      "itemMapping:INSERT",
+      "itemMapping:SAVE",
+      "itemMapping:SEARCH",
+      "main:DELETE",
+      "main:EXCEL",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    }
+   ]
+  },
+  {
+   "top": "Supply",
+   "group": "Validation",
+   "screens": [
+    {
+     "id": "SCP0039",
+     "name": "Master Validation",
+     "menuPath": "SCP> Validation> Master Validation",
+     "captures": [
+      "captures/SCP0039.png"
+     ],
+     "captureFrom": "제목 일치 23",
+     "captureFile": 1,
+     "captureSlide": 23,
+     "inMenu": true,
+     "buttons": [
+      "bod:SEARCH",
+      "bom:SEARCH",
+      "intransitInventory:SEARCH",
+      "lineAssign:SEARCH",
+      "main:EXCEL",
+      "outsourcingCapacity:SEARCH",
+      "planGroup:SEARCH",
+      "projectRoute:SEARCH",
+      "projectRouteElec:SEARCH",
+      "stockOsp:SEARCH",
+      "tactTime:SEARCH",
+      "tactTimeOsp:SEARCH",
+      "yield:SEARCH"
+     ]
+    },
+    {
+     "id": "SCM0014",
+     "name": "Intransit Inventory",
+     "menuPath": "SCP> Validation> Intransit Inventory",
+     "captures": [
+      "captures/SCM0014.png"
+     ],
+     "captureFrom": "제목 일치 1",
+     "captureFile": 1,
+     "captureSlide": 1,
+     "inMenu": true,
+     "buttons": [
+      "main:SEARCH"
+     ]
+    }
+   ]
+  },
+  {
+   "top": "Supply",
+   "group": "Capa Plan",
+   "screens": [
+    {
+     "id": "SCP0114",
+     "name": "CAPA LineMaster",
+     "menuPath": "SCP> Capa Plan> CAPA LineMaster",
+     "captures": [
+      "captures/SCP0114.png"
+     ],
+     "captureFrom": "제목 일치 42",
+     "captureFile": 1,
+     "captureSlide": 42,
+     "inMenu": true,
+     "buttons": [
+      "Level1:DELETE",
+      "Level1:EDIT",
+      "Level1:EXCEL",
+      "Level1:INSERT",
+      "Level1:SAVE",
+      "Level1:SEARCH",
+      "Level2:DELETE",
+      "Level2:EDIT",
+      "Level2:EXCEL",
+      "Level2:INSERT",
+      "Level2:SAVE",
+      "Level2:SEARCH",
+      "Level3:DELETE",
+      "Level3:EDIT",
+      "Level3:EXCEL",
+      "Level3:INSERT",
+      "Level3:SAVE",
+      "Level3:SEARCH",
+      "Level4:DELETE",
+      "Level4:EDIT",
+      "Level4:EXCEL",
+      "Level4:INSERT",
+      "Level4:SAVE",
+      "Level4:SEARCH",
+      "Level5:DELETE",
+      "Level5:EDIT",
+      "Level5:EXCEL",
+      "Level5:INSERT",
+      "Level5:SAVE",
+      "Level5:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0104",
+     "name": "Line Assign",
+     "menuPath": "SCP> Capa Plan> Line Assign",
+     "captures": [
+      "captures/SCP0104.png"
+     ],
+     "captureFrom": "제목 일치 35",
+     "captureFile": 1,
+     "captureSlide": 35,
+     "inMenu": true,
+     "buttons": [
+      "ASSEMBLY:CHECK_NAME_ON_DUMMY_CODE",
+      "ASSEMBLY:DELETE",
+      "ASSEMBLY:EDIT",
+      "ASSEMBLY:EXCEL",
+      "ASSEMBLY:INSERT",
+      "ASSEMBLY:SAVE",
+      "ASSEMBLY:SEARCH",
+      "ELTR:CHECK_NAME_ON_DUMMY_CODE",
+      "ELTR:DELETE",
+      "ELTR:EDIT",
+      "ELTR:EXCEL",
+      "ELTR:INSERT",
+      "ELTR:SAVE",
+      "ELTR:SEARCH",
+      "LINE_ASSEMBLY:SEARCH",
+      "LINE_ELTR:SEARCH",
+      "SOP_ASSEMBLY:DELETE",
+      "SOP_ASSEMBLY:EDIT",
+      "SOP_ASSEMBLY:EXCEL",
+      "SOP_ASSEMBLY:INSERT",
+      "SOP_ASSEMBLY:SAVE",
+      "SOP_ASSEMBLY:SEARCH",
+      "SOP_ELTR:DELETE",
+      "SOP_ELTR:EDIT",
+      "SOP_ELTR:EXCEL",
+      "SOP_ELTR:INSERT",
+      "SOP_ELTR:SAVE",
+      "SOP_ELTR:SEARCH",
+      "SOP_MODEL_ASSEMBLY:SEARCH",
+      "SOP_MODEL_ELTR:SEARCH",
+      "spreadTitle:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0105",
+     "name": "Speed Plan",
+     "menuPath": "SCP> Capa Plan> Speed Plan",
+     "captures": [
+      "captures/SCP0105.png"
+     ],
+     "captureFrom": "제목 일치 36",
+     "captureFile": 1,
+     "captureSlide": 36,
+     "inMenu": true,
+     "buttons": [
+      "ASSEMBLY:DELETE",
+      "ASSEMBLY:EDIT",
+      "ASSEMBLY:EXCEL",
+      "ASSEMBLY:INSERT",
+      "ASSEMBLY:SAVE",
+      "ASSEMBLY:SEARCH",
+      "ELTR:DELETE",
+      "ELTR:EDIT",
+      "ELTR:EXCEL",
+      "ELTR:INSERT",
+      "ELTR:SAVE",
+      "ELTR:SEARCH",
+      "spreadTitle:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0106",
+     "name": "Loss Plan",
+     "menuPath": "SCP> Capa Plan> Loss Plan",
+     "captures": [
+      "captures/SCP0106.png"
+     ],
+     "captureFrom": "제목 일치 37",
+     "captureFile": 1,
+     "captureSlide": 37,
+     "inMenu": true,
+     "buttons": [
+      "1ST_CUTOFF_LINE_ASSEMBLY:DELETE",
+      "1ST_CUTOFF_LINE_ASSEMBLY:EDIT",
+      "1ST_CUTOFF_LINE_ASSEMBLY:EXCEL",
+      "1ST_CUTOFF_LINE_ASSEMBLY:INSERT",
+      "1ST_CUTOFF_LINE_ASSEMBLY:SAVE",
+      "1ST_CUTOFF_LINE_ASSEMBLY:SEARCH",
+      "1ST_CUTOFF_LINE_ELTR:DELETE",
+      "1ST_CUTOFF_LINE_ELTR:EDIT",
+      "1ST_CUTOFF_LINE_ELTR:EXCEL",
+      "1ST_CUTOFF_LINE_ELTR:INSERT",
+      "1ST_CUTOFF_LINE_ELTR:SAVE",
+      "1ST_CUTOFF_LINE_ELTR:SEARCH",
+      "2ND_CUTOFF_LINE_ASSEMBLY:DELETE",
+      "2ND_CUTOFF_LINE_ASSEMBLY:EDIT",
+      "2ND_CUTOFF_LINE_ASSEMBLY:EXCEL",
+      "2ND_CUTOFF_LINE_ASSEMBLY:INSERT",
+      "2ND_CUTOFF_LINE_ASSEMBLY:SAVE",
+      "2ND_CUTOFF_LINE_ASSEMBLY:SEARCH",
+      "2ND_CUTOFF_LINE_ELTR:DELETE",
+      "2ND_CUTOFF_LINE_ELTR:EDIT",
+      "2ND_CUTOFF_LINE_ELTR:EXCEL",
+      "2ND_CUTOFF_LINE_ELTR:INSERT",
+      "2ND_CUTOFF_LINE_ELTR:SAVE",
+      "2ND_CUTOFF_LINE_ELTR:SEARCH",
+      "CURRENT_ASSEMBLY:DELETE",
+      "CURRENT_ASSEMBLY:EDIT",
+      "CURRENT_ASSEMBLY:EXCEL",
+      "CURRENT_ASSEMBLY:INSERT",
+      "CURRENT_ASSEMBLY:SAVE",
+      "CURRENT_ASSEMBLY:SEARCH",
+      "CURRENT_ELTR:DELETE",
+      "CURRENT_ELTR:EDIT",
+      "CURRENT_ELTR:EXCEL",
+      "CURRENT_ELTR:INSERT",
+      "CURRENT_ELTR:SAVE",
+      "CURRENT_ELTR:SEARCH",
+      "CUTOFF_MODEL_ASSEMBLY:DELETE",
+      "CUTOFF_MODEL_ASSEMBLY:EDIT",
+      "CUTOFF_MODEL_ASSEMBLY:EXCEL",
+      "CUTOFF_MODEL_ASSEMBLY:INSERT",
+      "CUTOFF_MODEL_ASSEMBLY:SAVE",
+      "CUTOFF_MODEL_ASSEMBLY:SEARCH",
+      "CUTOFF_MODEL_ELTR:DELETE",
+      "CUTOFF_MODEL_ELTR:EDIT",
+      "CUTOFF_MODEL_ELTR:EXCEL",
+      "CUTOFF_MODEL_ELTR:INSERT",
+      "CUTOFF_MODEL_ELTR:SAVE",
+      "CUTOFF_MODEL_ELTR:SEARCH",
+      "spreadTitle:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0108",
+     "name": "LOB Report",
+     "menuPath": "SCP> Capa Plan> LOB Report",
+     "captures": [
+      "captures/SCP0108.png"
+     ],
+     "captureFrom": "제목 일치 39",
+     "captureFile": 1,
+     "captureSlide": 39,
+     "inMenu": true,
+     "buttons": [
+      "CURRENT:DELETE",
+      "CURRENT:EXCEL",
+      "CURRENT:INSERT",
+      "CURRENT:SEARCH",
+      "CUTOFF:DELETE",
+      "CUTOFF:EXCEL",
+      "CUTOFF:INSERT",
+      "CUTOFF:SEARCH",
+      "spreadTitle:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0107",
+     "name": "TEEP Report",
+     "menuPath": "SCP> Capa Plan> TEEP Report",
+     "captures": [
+      "captures/SCP0107.png"
+     ],
+     "captureFrom": "제목 일치 38",
+     "captureFile": 1,
+     "captureSlide": 38,
+     "inMenu": true,
+     "buttons": [
+      "ASSEMBLY:EXCEL",
+      "ASSEMBLY:SEARCH",
+      "ELTR:EXCEL",
+      "ELTR:SEARCH",
+      "spreadTitle:SEARCH"
+     ]
+    }
+   ]
+  },
+  {
+   "top": "Supply",
+   "group": "Waterfall",
+   "screens": [
+    {
+     "id": "SCP0016",
+     "name": "Shipment Plan FG Waterfall",
+     "menuPath": "SCP> Waterfall> Shipment Plan FG Waterfall",
+     "captures": [
+      "captures/SCP0016.png"
+     ],
+     "captureFrom": "제목 일치 10",
+     "captureFile": 1,
+     "captureSlide": 10,
+     "inMenu": true,
+     "buttons": [
+      "main:MEASURE_SELECT",
+      "main:SEARCH",
+      "spreadTitle:SEARCH",
+      "spreadTitleIso:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0017",
+     "name": "Production Plan Waterfall",
+     "menuPath": "SCP> Waterfall> Production Plan Waterfall",
+     "captures": [
+      "captures/SCP0017.png"
+     ],
+     "captureFrom": "제목 일치 11",
+     "captureFile": 1,
+     "captureSlide": 11,
+     "inMenu": true,
+     "buttons": [
+      "main:SEARCH",
+      "title:SEARCH"
+     ]
+    },
+    {
+     "id": "SCP0018",
+     "name": "Shipment Plan Semi Waterfall",
+     "menuPath": "SCP> Waterfall> Shipment Plan Semi Waterfall",
+     "captures": [
+      "captures/SCP0018.png"
+     ],
+     "captureFrom": "제목 일치 12",
+     "captureFile": 1,
+     "captureSlide": 12,
+     "inMenu": true,
+     "buttons": [
+      "main:MEASURE_SELECT",
+      "main:SEARCH",
+      "spreadTitle:SEARCH",
+      "spreadTitleIso:SEARCH"
+     ]
+    }
+   ]
+  }
+ ],
+ "captureFile": [
+  "C:\\Projects\\NSCM\\Doc\\UserManual\\SCP\\_capture_src"
+ ],
+ "sample": "c:\\Users\\LG\\Downloads\\SCM_IM_사용자매뉴얼_DM_v1.0.pptx",
+ "at": "2026-12-16 01:10",
+ "order": [
+  "SCM0014",
+  "SCP0001",
+  "SCP0002",
+  "SCP0006",
+  "SCP0007",
+  "SCP0009",
+  "SCP0010",
+  "SCP0011",
+  "SCP0013",
+  "SCP0016",
+  "SCP0017",
+  "SCP0018",
+  "SCP0019",
+  "SCP0020",
+  "SCP0022",
+  "SCP0023",
+  "SCP0024",
+  "SCP0025",
+  "SCP0027",
+  "SCP0030",
+  "SCP0031",
+  "SCP0037",
+  "SCP0039",
+  "SCP0041",
+  "SCP0048",
+  "SCP0049",
+  "SCP0053",
+  "SCP0080",
+  "SCP0087",
+  "SCP0095",
+  "SCP0096",
+  "SCP0097",
+  "SCP0098",
+  "SCP0100",
+  "SCP0104",
+  "SCP0105",
+  "SCP0106",
+  "SCP0107",
+  "SCP0108",
+  "SCP0110",
+  "SCP0111",
+  "SCP0114",
+  "SCP0120",
+  "SCP0121",
+  "SCP0122",
+  "SCP0123",
+  "SCP0124",
+  "SCP0125",
+  "SCP0126",
+  "SCP0127",
+  "SCP0128",
+  "SCP0129",
+  "SCP0130",
+  "SCP0131",
+  "SCP0132",
+  "SCP0133",
+  "SCP0134"
+ ],
+ "orderRule": "화면 장표 = 최신 UI 캡처 파일 화면 목록 순서, 계층도 = 사내 메뉴(SCM_ADM_MNU_M) 묶음과 SORT_ORD",
+ "notInCapture": [
+  {
+   "id": "SCP0055",
+   "name": "Shipment(Allo) Report",
+   "group": "SCM Supply"
+  },
+  {
+   "id": "SCP0084",
+   "name": "Long-term stock",
+   "group": "SCM Supply"
+  },
+  {
+   "id": "SCP0085",
+   "name": "Ending Inventory",
+   "group": "SCM Supply"
+  },
+  {
+   "id": "SCP0101",
+   "name": "Inventory Trend",
+   "group": "SCM Supply"
+  }
+ ],
+ "notInMenu": [],
+ "scopeDiff": [
+  {
+   "id": "DMF0003",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0020",
+   "rule": "keep",
+   "useYn": "N"
+  },
+  {
+   "id": "DMF0022",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0003_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0020_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  }
+ ]
+}

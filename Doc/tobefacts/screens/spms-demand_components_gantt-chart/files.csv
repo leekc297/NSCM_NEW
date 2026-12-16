@@ -1,0 +1,7 @@
+﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
+"spms-demand/components/gantt-chart","","feature-component","spms-demand","gantt-chart","features/spms-demand/src/components/gantt-chart/gantt.utils.test.ts","test","180"
+"spms-demand/components/gantt-chart","","feature-component","spms-demand","gantt-chart","features/spms-demand/src/components/gantt-chart/gantt.utils.ts","other","304"
+"spms-demand/components/gantt-chart","","feature-component","spms-demand","gantt-chart","features/spms-demand/src/components/gantt-chart/ganttExcel.ts","other","255"
+"spms-demand/components/gantt-chart","","feature-component","spms-demand","gantt-chart","features/spms-demand/src/components/gantt-chart/GanttGrid.module.scss","style","88"
+"spms-demand/components/gantt-chart","","feature-component","spms-demand","gantt-chart","features/spms-demand/src/components/gantt-chart/GanttGrid.tsx","page","468"
+"spms-demand/components/gantt-chart","","feature-component","spms-demand","gantt-chart","features/spms-demand/src/components/gantt-chart/index.ts","index","4"

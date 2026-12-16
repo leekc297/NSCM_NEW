@@ -1,0 +1,685 @@
+{
+ "key": "SCP",
+ "auto": true,
+ "screenNotes": {},
+ "jobNotes": {},
+ "tableNotes": {},
+ "processOf": {},
+ "processOrder": [
+  "기준 정보 동기화",
+  "인터페이스 수신",
+  "계획 생성",
+  "인터페이스 송신",
+  "분석과 KPI",
+  "메일과 SMS 알림",
+  "기타"
+ ],
+ "chapters": [
+  {
+   "id": "C1",
+   "title": "1. 업무 개요",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "1. 업무 개요",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/screens.csv",
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "2. 전체 업무 흐름",
+   "slides": [
+    {
+     "kind": "flow",
+     "title": "2. 전체 업무 흐름",
+     "nodes": [
+      {
+       "id": "기준 정보 동기화",
+       "label": "기준 정보 동기화",
+       "sub": "잡 17개"
+      },
+      {
+       "id": "인터페이스 수신",
+       "label": "인터페이스 수신",
+       "sub": "잡 2개"
+      },
+      {
+       "id": "계획 생성",
+       "label": "계획 생성",
+       "sub": "잡 47개"
+      },
+      {
+       "id": "인터페이스 송신",
+       "label": "인터페이스 송신",
+       "sub": "잡 1개"
+      },
+      {
+       "id": "분석과 KPI",
+       "label": "분석과 KPI",
+       "sub": "잡 34개"
+      },
+      {
+       "id": "메일과 SMS 알림",
+       "label": "메일과 SMS 알림",
+       "sub": "잡 4개"
+      },
+      {
+       "id": "기타",
+       "label": "기타",
+       "sub": "잡 20개"
+      }
+     ],
+     "edges": [
+      {
+       "from": "기준 정보 동기화",
+       "to": "인터페이스 수신",
+       "label": ""
+      },
+      {
+       "from": "인터페이스 수신",
+       "to": "계획 생성",
+       "label": ""
+      },
+      {
+       "from": "계획 생성",
+       "to": "인터페이스 송신",
+       "label": ""
+      },
+      {
+       "from": "인터페이스 송신",
+       "to": "분석과 KPI",
+       "label": ""
+      },
+      {
+       "from": "분석과 KPI",
+       "to": "메일과 SMS 알림",
+       "label": ""
+      },
+      {
+       "from": "메일과 SMS 알림",
+       "to": "기타",
+       "label": ""
+      }
+     ],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/flow_edges.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "title": "3. 프로세스 구조",
+   "slides": [
+    {
+     "kind": "divider",
+     "title": "기준 정보 동기화"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 기준 정보 동기화",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_MST_ALTER_BOM_BATCH",
+       "label": "JOB_PR_SCP_MST_ALTER_BOM_BATCH",
+       "sub": "매일 04:30, 09:30, 12:30, 16:30,"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_BOD_ITEM",
+       "label": "JOB_PR_SCP_MST_BOD_ITEM",
+       "sub": "매일 30분마다 / 매일 00:30 / 매일 06:30"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_BOM_ELEC",
+       "label": "JOB_PR_SCP_MST_BOM_ELEC",
+       "sub": "월 07:01"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_CAPA_ALL",
+       "label": "JOB_PR_SCP_MST_CAPA_ALL",
+       "sub": "매일 01:01"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_CAPA_CUT",
+       "label": "JOB_PR_SCP_MST_CAPA_CUT",
+       "sub": "일 23:05"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_CAPA_LOSS_BASE_INIT",
+       "label": "JOB_PR_SCP_MST_CAPA_LOSS_BASE_INIT",
+       "sub": "매월 10일 05:00 / 매월 1일 05:00 / 매"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_COPY_FROM_FP_FORMATION",
+       "label": "JOB_PR_SCP_MST_COPY_FROM_FP_FORMATION",
+       "sub": "매일 20:00"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_COPY_FROM_FP_TACT_TIME_FINAL_ITEM",
+       "label": "JOB_PR_SCP_MST_COPY_FROM_FP_TACT_TIME_FI",
+       "sub": "매일 13:20 / 매일 23:00 / 수 19:00"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_GROUP_MODEL_MAPPING",
+       "label": "JOB_PR_SCP_MST_GROUP_MODEL_MAPPING",
+       "sub": "매일 00:01, 01:01, 02:01, 03:01,"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_ITEM_CELL_CF",
+       "label": "JOB_PR_SCP_MST_ITEM_CELL_CF",
+       "sub": "화 06:01"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_ITEM_SN_SCP_EXTRA_SPEC_UPDATE",
+       "label": "JOB_PR_SCP_MST_ITEM_SN_SCP_EXTRA_SPEC_UP",
+       "sub": "매일 04:01"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_LOSS_TIME_GET_BIG_DATA",
+       "label": "JOB_PR_SCP_MST_LOSS_TIME_GET_BIG_DATA",
+       "sub": "매일 01:00"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_NO_USE_3M",
+       "label": "JOB_PR_SCP_MST_NO_USE_3M",
+       "sub": "매월 20일 01:50 / 매월 8일 01:50"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_PIC_INFO",
+       "label": "JOB_PR_SCP_MST_PIC_INFO",
+       "sub": "매월 20일 01:45 / 매월 8일 01:45"
+      },
+      {
+       "id": "JOB_PR_SCP_MST_PROJECT_ROUTE_INSERT_BACTH",
+       "label": "JOB_PR_SCP_MST_PROJECT_ROUTE_INSERT_BACT",
+       "sub": "매일 03:00, 12:00"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "인터페이스 수신"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 인터페이스 수신",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_ANL_MONTH_END_STOCK_R",
+       "label": "JOB_PR_SCP_ANL_MONTH_END_STOCK_R",
+       "sub": "매월 4일 04:40 / 매월 5일 04:40 / 매월"
+      },
+      {
+       "id": "JOB_PR_SCP_XIF_MMD_ALL_R",
+       "label": "JOB_PR_SCP_XIF_MMD_ALL_R",
+       "sub": "매일 01:10"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "계획 생성"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 계획 생성",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_SHIPMENT_ALLO_TARGET_40_PLAN",
+       "label": "JOB_PR_SCP_SHIPMENT_ALLO_TARGET_40_PLAN",
+       "sub": "금 06:00"
+      },
+      {
+       "id": "JOB_SCMPROD_OPMZ_ACTV_DAILY_CREATION",
+       "label": "JOB_SCMPROD_OPMZ_ACTV_DAILY_CREATION",
+       "sub": "매일 00:10"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_40_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_40_CREATION",
+       "sub": "목 01:30 / 화 15:30"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_81_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_81_CREATION",
+       "sub": "수 06:20"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_81_HD_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_81_HD_CREATION",
+       "sub": "목 13:10 / 수 13:10"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_81_HG_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_81_HG_CREATION",
+       "sub": "수 00:01"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_81_HM_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_81_HM_CREATION",
+       "sub": "수 06:00"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_81_ST_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_81_ST_CREATION",
+       "sub": "수 06:10"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_81_UC_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_81_UC_CREATION",
+       "sub": "수 11:00"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_82_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_82_CREATION",
+       "sub": "목 00:01"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_EE_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_EE_CREATION",
+       "sub": "목 09:00 / 금 06:00"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_EE_HD_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_EE_HD_CREATION",
+       "sub": "목 13:00"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_EE_HG_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_EE_HG_CREATION",
+       "sub": "목 06:40 / 수 13:00"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_EE_HM_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_EE_HM_CREATION",
+       "sub": "목 08:10 / 목 07:00"
+      },
+      {
+       "id": "JOB_SCMPROD_PLAN_FINAL_EE_ST_CREATION",
+       "label": "JOB_SCMPROD_PLAN_FINAL_EE_ST_CREATION",
+       "sub": "목 07:40 / 금 07:10"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "인터페이스 송신"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 인터페이스 송신",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_IF_BPS_PROD_PSI_D_S",
+       "label": "JOB_PR_SCP_IF_BPS_PROD_PSI_D_S",
+       "sub": "토 00:01"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "분석과 KPI"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 분석과 KPI",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_ANL_LONG_TERM_STOCK_REPORT",
+       "label": "JOB_PR_SCP_ANL_LONG_TERM_STOCK_REPORT",
+       "sub": "매월 3일 08:00 / 매월 4일 08:00 / 매월"
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_MAT_SUPPLY",
+       "label": "JOB_PR_SCP_ANL_MAT_SUPPLY",
+       "sub": "화,금 08:01"
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_1",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_1",
+       "sub": "일 08:30, 08:31, 08:32, 08:33, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_2",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_2",
+       "sub": "일 08:30, 08:31, 08:32, 08:33, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_3",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_3",
+       "sub": "일 08:30, 08:31, 08:32, 08:33, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_4",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_4",
+       "sub": "일 08:30, 08:31, 08:32, 08:33, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_5",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_5",
+       "sub": "일 08:30, 08:31, 08:32, 08:33, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_6",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_6",
+       "sub": "일 08:30, 08:31, 08:32, 08:33, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_7",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_7",
+       "sub": "일 08:31, 08:32, 08:33, 08:34, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_8",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_8",
+       "sub": "일 08:31, 08:32, 08:33, 08:34, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_9",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_9",
+       "sub": "일 08:31, 08:32, 08:33, 08:34, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_A",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_A",
+       "sub": "일 08:31, 08:32, 08:33, 08:34, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_B",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_B",
+       "sub": "일 08:31, 08:32, 08:33, 08:34, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_C",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_C",
+       "sub": "일 08:31, 08:32, 08:33, 08:34, "
+      },
+      {
+       "id": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_D",
+       "label": "JOB_PR_SCP_ANL_PLN_TABLE_DELETE_D",
+       "sub": "일 08:32, 08:33, 08:34, 08:35, "
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "메일과 SMS 알림"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 메일과 SMS 알림",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_CHECK_BEFOREHAND_SMS_SEND",
+       "label": "JOB_PR_SCP_CHECK_BEFOREHAND_SMS_SEND",
+       "sub": "매일 5분마다"
+      },
+      {
+       "id": "JOB_PR_SCP_IF_CHECK_SMS_SEND",
+       "label": "JOB_PR_SCP_IF_CHECK_SMS_SEND",
+       "sub": "매일 08:50"
+      },
+      {
+       "id": "JOB_PR_XIF_SCP_EUMP_PLAN_S",
+       "label": "JOB_PR_XIF_SCP_EUMP_PLAN_S",
+       "sub": "일 10:00"
+      },
+      {
+       "id": "JOB_RFC_ERP_GSCM_END_STOCK_D",
+       "label": "JOB_RFC_ERP_GSCM_END_STOCK_D",
+       "sub": "매일 00:10, 01:10, 02:10, 03:10,"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "기타"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 기타",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCP_BI_FP_RESULT",
+       "label": "JOB_PR_SCP_BI_FP_RESULT",
+       "sub": "매일 07:01 / 월 11:00"
+      },
+      {
+       "id": "JOB_PR_SCP_BI_FP_RESULT_999952",
+       "label": "JOB_PR_SCP_BI_FP_RESULT_999952",
+       "sub": "매일 07:31, 11:31"
+      },
+      {
+       "id": "JOB_PR_SCP_BI_FP_RESULT_P5200",
+       "label": "JOB_PR_SCP_BI_FP_RESULT_P5200",
+       "sub": "매일 06:31 / 월 11:05"
+      },
+      {
+       "id": "JOB_PR_SCP_IF_SCS",
+       "label": "JOB_PR_SCP_IF_SCS",
+       "sub": "수 03:01 / 화 09:01"
+      },
+      {
+       "id": "JOB_PR_SCP_IF_SCS_40",
+       "label": "JOB_PR_SCP_IF_SCS_40",
+       "sub": "월 23:30"
+      },
+      {
+       "id": "JOB_PR_SCP_OPT_ENG_AI_AGENT_EXEC",
+       "label": "JOB_PR_SCP_OPT_ENG_AI_AGENT_EXEC",
+       "sub": "매일 00:00, 00:01, 00:02, 00:03,"
+      },
+      {
+       "id": "JOB_PR_SCP_OPT_ENG_DAILY_DELETE",
+       "label": "JOB_PR_SCP_OPT_ENG_DAILY_DELETE",
+       "sub": "월,화,수,목,금 08:30"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT",
+       "label": "JOB_PR_SCP_RPT",
+       "sub": "매일 08:01, 11:01, 16:01, 23:01"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_ELEC_PSI",
+       "label": "JOB_PR_SCP_RPT_ELEC_PSI",
+       "sub": "금 09:01 / 수 10:01"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_ELEC_PSI_FOR_IF_FRI",
+       "label": "JOB_PR_SCP_RPT_ELEC_PSI_FOR_IF_FRI",
+       "sub": "금 09:31"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_ELEC_PSI_FOR_IF_WED",
+       "label": "JOB_PR_SCP_RPT_ELEC_PSI_FOR_IF_WED",
+       "sub": "수 14:40"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81",
+       "label": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81",
+       "sub": "수 10:05"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81_HD",
+       "label": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81_HD",
+       "sub": "수 15:40"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81_HG",
+       "label": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81_HG",
+       "sub": "수 15:35"
+      },
+      {
+       "id": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81_HM",
+       "label": "JOB_PR_SCP_RPT_GLOBAL_PSI_MD_MM_81_HM",
+       "sub": "수 10:15"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv",
+      "Doc/OpsManual/SCP/facts/sp_tables.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CT",
+   "title": "T. TO-BE 변경 사항과 개선점",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "T. TO-BE 변경 사항과 개선점",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "title": "9. 일상 운영 점검표",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "9. 일상 운영 점검표",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "title": "10. 장애 대응",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "10. 장애 대응",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "title": "11. 로그와 모니터링",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "11. 로그와 모니터링",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "title": "12. 기준 정보 관리",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "12. 기준 정보 관리",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "title": "13. 권한과 메뉴 관리",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "13. 권한과 메뉴 관리",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SCP/facts/jobs.csv"
+     ]
+    }
+   ]
+  }
+ ]
+}

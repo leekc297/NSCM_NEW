@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/spms-demand/src/components/tag-layer/index.ts | index | 3 |
-| features/spms-demand/src/components/tag-layer/TagLayer.tsx | page | 232 |
+| features/spms-demand/src/components/tag-layer/TagLayer.tsx | page | 228 |
 | features/spms-demand/src/components/tag-layer/tagLayer.utils.ts | other | 6 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)

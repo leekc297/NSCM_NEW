@@ -139,6 +139,11 @@
         "tools/VibeManager/orch-agent.js",
         "tools/VibeManager/test/t_orch_agent.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "recurSig": {
@@ -153,9 +158,7 @@
   },
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797224645612,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -309,5 +312,7 @@
     "note": "앞선 반영 20261212211926_SELF 의 대화, 작업 이력 구분은 그대로 두고 report 구분만 더함. 시험 (3), (5)는 반영 전에도 mine 1 로 기대값과 같았고, 반환값에 report 가 없어 FAIL 로 나옴. 조치 기록 문구 '문장 검사 보고 파일 N개'가 실제 조치에서 남는지 보는 시험은 없음. targets 의 나머지 시험 파일은 고칠 내용이 없어 바꾸지 않음",
     "followups": []
   },
-  "snap": "prop_20261214133642_INC"
+  "snap": "prop_20261214133642_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

@@ -37,7 +37,7 @@
 | harness-gen-context.ps1:29 | 문구 | `powershell -File C:\Projects\NSCM\tools\Harness\new-screen.ps1 $id` | new-screen.ps1 은 CORE 로 이동(move_list.csv:2861). 안내 경로를 CORE 경로로 바꿈 |
 | harness-stop-gate.ps1:15 | 경로 | `$fe = "C:\Projects\NSCM\nscm-fe"; $harness = "C:\Projects\NSCM\tools\Harness"` | `$fe` = 프로젝트 루트 기준, `$harness` = `Join-Path $PSScriptRoot '..'` |
 | harness-stop-gate.ps1:16 | 경로 | `Test-Path "C:\Projects\NSCM\.git"` | 프로젝트 루트 기준 |
-| harness-stop-gate.ps1:18 | 경로 | `$env:NSCM_HARNESS_JSON` 없으면 `"$harness\harness.json"` | harness.json 은 CORE 로 이동(move_list.csv:2803). `$harness` 가 바뀌면 같이 따라감 |
+| harness-stop-gate.ps1:18 | 경로 | `$env:NSCM_HARNESS_JSON` 없으면 `"$harness\harness.json"` | harness.json 은 프로젝트 파일로 남음(core_root_design.md:47). `$harness` 가 CORE 로 바뀌므로 기본값을 프로젝트 루트의 `tools/Harness/harness.json` 으로 따로 적음. `$env:NSCM_HARNESS_JSON` 우선은 그대로 |
 | harness-stop-gate.ps1:19 | 경로 | `$env:NSCM_GATE_BASELINE` 없으면 `"$harness\gate_baseline.tsv"` | gate_baseline.tsv 는 CORE 로 이동(move_list.csv:2758). 같이 따라감 |
 | harness-stop-gate.ps1:59 | 경로 | `Test-Path "C:\Projects\NSCM\Doc\gen\..."` | 프로젝트 루트 기준 |
 | harness-stop-gate.ps1:63 | 경로 | `$evF = "C:\Projects\NSCM\.vibe\orch\events.jsonl"` | 프로젝트 루트 기준 |
@@ -48,12 +48,12 @@
 
 | 파일:줄 | 종류 | 지금 내용 | 바꾸는 방법 |
 |---|---|---|---|
-| check-work-mode.ps1:15 | 경로 | `Join-Path $PSScriptRoot '..\..\tools\Harness\harness.json'` (`$env:NSCM_HARNESS_JSON` 우선) | CORE 경로 기준으로 바꿈. CORE 위치는 맥락 해석기 순서(VIBE_CORE → project.json core.root → 기본값)를 따름 |
+| check-work-mode.ps1:15 | 경로 | `Join-Path $PSScriptRoot '..\..\tools\Harness\harness.json'` (`$env:NSCM_HARNESS_JSON` 우선) | hook 이 NSCM 에 남아 이 경로가 프로젝트 루트의 `tools/Harness/harness.json` 을 가리킴. 그대로 둠. `$env:NSCM_HARNESS_JSON` 우선도 그대로 |
 | check-work-mode.ps1:5, 6, 55 | 문구 | `tools/Harness/harness.json repairScope`, `tools/Harness/verify/set_scope.py` | 상대 경로 문구라 그대로 둠 |
 | check-plan-before-test.ps1:31 | 경로 | `Join-Path $PSScriptRoot '..\..\tools\Harness\plan_state.json'` | plan_state.json 은 CORE 로 이동(move_list.csv:2868). CORE 경로 기준으로 바꿈 |
 | check-plan-before-test.ps1:6, 10, 42, 43 | 문구 | `python tools/Harness/plan_state.py ...` | 그대로 둠 |
 | auto-improve-on-stop.js:11 | 경로 | `root = AUTO_IMPROVE_ROOT 또는 path.resolve(__dirname, '..', '..')` | 그대로. 프로젝트 루트임 |
-| auto-improve-on-stop.js:16 | 경로 | `path.join(root, 'tools', 'Harness', 'harness.json')` | CORE 경로 기준으로 바꿈 |
+| auto-improve-on-stop.js:16 | 경로 | `path.join(root, 'tools', 'Harness', 'harness.json')` | 프로젝트 루트(`root`)의 `tools/Harness/harness.json` 기준이라 그대로 둠 |
 | auto-improve-on-stop.js:40 | 경로 | `require(path.join(__dirname, '..', '..', 'tools', 'VibeManager', 'orch-busy.js'))` | orch-busy.js 는 CORE 로 이동(move_list.csv:4691). CORE 경로 기준으로 바꿈 |
 | auto-improve-on-stop.js:4, 7, 36, 78 | 문구 | `tools/Harness/harness.json`, `node tools/VibeManager/claim_proposal.js claim` | 78줄은 세션에 보내는 실행 안내라 CORE 경로로 바꿈. 4, 7, 36줄 주석은 그대로 |
 | check-vm-doc-style.py:10 | 경로 | `ROOT = ...dirname(__file__), '..', '..'` | 그대로. git show 기준 저장소 |

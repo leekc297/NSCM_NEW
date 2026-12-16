@@ -1,0 +1,3 @@
+﻿"page_key","menu_id","file","line","in_function","component","props"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/Footnote.tsx","20","Footnote","Tooltip","title=t(note.id, note.fallback)"
+"spms-demand/components/footnote","","features/spms-demand/src/components/footnote/GridFootnotes.tsx","137","GridFootnotes","Tooltip","title=state ? t(state.note.id, state.note.fallback) : ''"

@@ -1,0 +1,166 @@
+{
+ "title": "Formation",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Material",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Formation Except",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 842
+  },
+  {
+   "text": "Formation Except LT",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 842
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1,376건",
+   "headers": [
+    "Div",
+    "Plant Site",
+    "Material",
+    "Nick Name",
+    "Model PIC",
+    "Formation L/T (Days)",
+    "Formation Add L/T (Days)",
+    "Formation Yield(%)",
+    "Characteristic Yield(%)",
+    "Formation Total Yield(%)",
+    "User Modify Yield(%)",
+    "Created By",
+    "Creation Date"
+   ],
+   "visibleRows": 27,
+   "x": 270,
+   "y": 236,
+   "w": 1620,
+   "h": 586
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Plant Site",
+    "Material",
+    "Nick Name",
+    "Start Date",
+    "End Date",
+    "Formation Yield(%)",
+    "Characteristic Yield(%)",
+    "Formation Total Yield(%)",
+    "Comment",
+    "Created By",
+    "Creation Date",
+    "Last Updated By",
+    "Last Update Date"
+   ],
+   "visibleRows": 6,
+   "x": 270,
+   "y": 878,
+   "w": 1620,
+   "h": 166
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0022",
+ "menu": "Formation",
+ "url": "/view/SCP0022",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:44:38.890Z"
+}

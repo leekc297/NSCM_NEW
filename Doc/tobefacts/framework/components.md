@@ -55,19 +55,19 @@ props/params:
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
 | **MaterialByDivisionModal** | `features/master/src/components` | 75 |  |  |
-| **PeriodField** | `features/master/src/components` | 71 | UsrDateRangePicker / UsrDateRangePicker3 / UsrDateRangePickerWtWeek / UsrMonthRangePicker / UsrDateRangePickerWtWeek2 / field:^(drp\|d\|mrp)Period\d*$\|^dCalendar$\|^drpDate$ |  |
+| **PeriodField** | `features/master/src/components` | 75 | UsrDateRangePicker / UsrDateRangePicker3 / UsrDateRangePickerWtWeek / UsrMonthRangePicker / UsrDateRangePickerWtWeek2 / field:^(drp\|d\|mrp)Period\d*$\|^dCalendar$\|^drpDate$ |  |
 | **ProjectByDivisionModal** | `features/master/src/components` | 38 | button:^btnProject$ |  |
 | **MeasureSelectModal** | `features/master/src/components` | 32 | button:^btnMeasure$ |  |
-| **ItemByDivisionModal** | `features/master/src/components` | 28 | button:^btn(Item\|Model\|Material)(Id)?$ |  |
-| **ProjectField** | `features/master/src/components` | 18 | field:^(txt\|usr)Project(Code)?$ |  |
-| **ItemField** | `features/master/src/components` | 14 | field:^(txt\|usr)(Item\|ItemId\|Model\|ModelId\|Nickname\|Material\|MaterialId)$ / field:^(txt\|usr)NickName$ |  |
+| **ItemByDivisionModal** | `features/master/src/components` | 30 | button:^btn(Item\|Model\|Material)(Id)?$ |  |
+| **ProjectField** | `features/master/src/components` | 21 | field:^(txt\|usr)Project(Code)?$ |  |
+| **ItemField** | `features/master/src/components` | 15 | field:^(txt\|usr)(Item\|ItemId\|Model\|ModelId\|Nickname\|Material\|MaterialId)$ / field:^(txt\|usr)NickName$ |  |
 | **OwnerField** | `features/master/src/components` | 13 | field:^(txt\|cbo\|usr)Owner$ |  |
 | **ModelByDivisionPopup** | `features/master/src/components` | 8 |  |  |
 | **SalesSiteField** | `features/master/src/components` | 8 | field:^clbSalesSite$\|^cboSalesSite$ | // 4. SalesSiteField (size=4, combo=SalesSite) // |
 | **DivisionField** | `features/master/src/components` | 7 | field:^cboDivision$\|^cboDiv$ |  |
+| **VersionField** | `features/master/src/components` | 7 | field:^cboVersion$\|^cboVer(sion)?No$ |  |
 | **CustomerModal** | `features/master/src/components` | 5 | button:^btnCustomer$ |  |
 | **TeamModal** | `features/master/src/components` | 5 |  |  |
-| **VersionField** | `features/master/src/components` | 5 | field:^cboVersion$\|^cboVer(sion)?No$ |  |
 | **ContributeVersionModal** | `features/master/src/components` | 4 |  |  |
 | **EndCustomerField** | `features/master/src/components` | 4 | field:^clb(End)?Customer$\|^cboEndCustomer$ | // 3. EndCustomerField (size=4, combo=EndCustomer) // |
 | **OwnerByDivisionModal** | `features/master/src/components` | 4 | button:^btnOwner$ |  |
@@ -288,6 +288,22 @@ props/params:
 - `onChange: (v: string) => void`
 - `gridSize?: number`
 
+### VersionField  <sub>features/master/src/components/searchFields/SearchFields.tsx:1382</sub>
+
+```ts
+({ value, onOpenPopup, gridSize, label, emptyText, onValueChange, versionNo, }: VersionFieldProps): any
+```
+
+props/params:
+
+- `value: string`
+- `onOpenPopup: () => void`
+- `gridSize?: number`
+- `label?: string — 라벨 override — 화면별 Version 명칭이 다른 경우(DMF0044/0049 BP/SP Version). 미전달 = LBL00513 'Version'`
+- `emptyText?: string — value 가 빈 값일 때 표시할 문자열. 미전달 = 'Current' (DMF0020 기존 동작 보존)`
+- `onValueChange?: (v: string) => void — 직접 입력(key-in) 허용. 미전달 = 팝업 선택 전용 (기존 동작 그대로 — 회귀 0). 사용자가 친 문자열이 가공 없이 그대로 올라오므로, 조회키/표시문 매핑은 호출 측이 정한다.`
+- `versionNo?: string — 조회에 실제로 나가는 VERSION_NO. 팝업이 채운 표시문(`value`)은 'VERSION_NO + 설명' 이라 그 상태에서 편집을 시작하면 설명까지 조회키로 올라가 0건이 된다. 이 값을 주면 포커스 순간 표시문을 코드만 남긴 상태로 되돌린다 (정본 DemandManagerFor`
+
 ### CustomerModal  <sub>features/master/src/components/customerModal/CustomerModal.tsx:32</sub>
 
 ```ts
@@ -317,22 +333,6 @@ props/params:
 - `teamId?: string`
 - `teamName?: string`
 - `divisionId?: string`
-
-### VersionField  <sub>features/master/src/components/searchFields/SearchFields.tsx:1382</sub>
-
-```ts
-({ value, onOpenPopup, gridSize, label, emptyText, onValueChange, versionNo, }: VersionFieldProps): any
-```
-
-props/params:
-
-- `value: string`
-- `onOpenPopup: () => void`
-- `gridSize?: number`
-- `label?: string — 라벨 override — 화면별 Version 명칭이 다른 경우(DMF0044/0049 BP/SP Version). 미전달 = LBL00513 'Version'`
-- `emptyText?: string — value 가 빈 값일 때 표시할 문자열. 미전달 = 'Current' (DMF0020 기존 동작 보존)`
-- `onValueChange?: (v: string) => void — 직접 입력(key-in) 허용. 미전달 = 팝업 선택 전용 (기존 동작 그대로 — 회귀 0). 사용자가 친 문자열이 가공 없이 그대로 올라오므로, 조회키/표시문 매핑은 호출 측이 정한다.`
-- `versionNo?: string — 조회에 실제로 나가는 VERSION_NO. 팝업이 채운 표시문(`value`)은 'VERSION_NO + 설명' 이라 그 상태에서 편집을 시작하면 설명까지 조회키로 올라가 0건이 된다. 이 값을 주면 포커스 순간 표시문을 코드만 남긴 상태로 되돌린다 (정본 DemandManagerFor`
 
 ### ContributeVersionModal  <sub>features/master/src/components/contributeVersionModal/ContributeVersionModal.tsx:93</sub>
 
@@ -659,20 +659,20 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **DataGrid** | `@shared/components` | 292 | FpSpread |  |
-| **CustomDropdown** | `@shared/components` | 187 | UsrCombo / UsrComboBox / ComboBox / UsrCheckedList / UsrCheckedList2 / CheckedListBoxControl |  |
-| **SearchArea** | `@shared/components` | 181 | UsrConditionPanel / button:^btn(Search\|Find\|Inquiry\|Retrieve)$ / button:^(FindButton\|btnQuery)$ |  |
-| **InputField** | `@shared/lib` | 159 | UsrMultiLineEditor / UsrTextBox / TextBox / TextEdit |  |
-| **MainTitle** | `@shared/components` | 144 |  |  |
-| **SubTitle** | `@shared/components` | 144 | button:^btnExcel(Down\|Download\|Export)?$ |  |
-| **CustomDialog** | `@shared/components` | 107 |  |  |
-| **ResultArea** | `@shared/components` | 66 |  |  |
-| **ColumnLayoutModal** | `@shared/components` | 34 | button:^btnColumn$ |  |
+| **DataGrid** | `@shared/components` | 314 | FpSpread |  |
+| **CustomDropdown** | `@shared/components` | 198 | UsrCombo / UsrComboBox / ComboBox / UsrCheckedList / UsrCheckedList2 / CheckedListBoxControl |  |
+| **SearchArea** | `@shared/components` | 191 | UsrConditionPanel / button:^btn(Search\|Find\|Inquiry\|Retrieve)$ / button:^(FindButton\|btnQuery)$ |  |
+| **InputField** | `@shared/lib` | 166 | UsrMultiLineEditor / UsrTextBox / TextBox / TextEdit |  |
+| **MainTitle** | `@shared/components` | 157 |  |  |
+| **SubTitle** | `@shared/components` | 151 | button:^btnExcel(Down\|Download\|Export)?$ |  |
+| **CustomDialog** | `@shared/components` | 118 |  |  |
+| **ResultArea** | `@shared/components` | 71 |  |  |
+| **ColumnLayoutModal** | `@shared/components` | 39 | button:^btnColumn$ |  |
 | **TabItem** | `@shared/components` | 32 | TabPage |  |
 | **TabWrapper** | `@shared/components` | 32 | TabControl |  |
 | **PeriodRangePicker** | `@shared/components` | 22 |  |  |
 | **SsoUserModal** | `@shared/components` | 15 |  |  |
-| **DETAIL_CONDITIONS_SX** | `@shared/components` | 2 |  | 하단 DetailBar 전용. 상단(CSS Grid)과 달리 레거시 flex-wrap Grid 를 그대로 둔다 — 하단바는 // 리사이즈 Panel(width 1460 + overflow:hidden) 안이라 넘쳐도 가로 스크롤이 닿지 않아, 넘치면  |
+| **DETAIL_CONDITIONS_SX** | `@shared/components` | 3 |  | 하단 DetailBar 전용. 상단(CSS Grid)과 달리 레거시 flex-wrap Grid 를 그대로 둔다 — 하단바는 // 리사이즈 Panel(width 1460 + overflow:hidden) 안이라 넘쳐도 가로 스크롤이 닿지 않아, 넘치면  |
 | **MessageModal** | `@shared/components` | 2 |  |  |
 | **CascadeDropdown** | `@shared/components` | 1 |  | 종속 콤보(공유 캐스케이더) — 1~N단계 필드를 항상 나란히 보여주되, 어느 필드를 누르든 같은 액션(하나의 컬럼 팝업)이 열린다. 팝업에서 경로를 골라 내려가면 각 단계 필드가 함께 채워지고, 상위를 다시 고르면 하위는 초기화된다. 값은 name  |
 | **ColumnSelectDualList** | `@shared/components` | 1 |  |  |
@@ -692,10 +692,10 @@ props/params:
 | **SEARCH_AREA_MIN_WIDTH** | `@shared/components` | 0 |  | 조회조건 필드(4개/행, 각 25%)가 이 폭 아래에서 더 줄지 않도록 유지하는 페이지 최소너비. // ViewContainer(apps/web/src/mdi)가 페이지 전체(MainTitle+SearchArea+SubTitle+Result)를 //  |
 | **ToastMessage** | `@shared/components` | 0 |  |  |
 
-### DataGrid  <sub>packages/shared/src/components/organisms/data-grid/DataGrid.tsx:2399</sub>
+### DataGrid  <sub>packages/shared/src/components/organisms/data-grid/DataGrid.tsx:2525</sub>
 
 ```ts
-<T extends WijmoRowItem = WijmoRowItem>({ gridFilterRef, gridRef, editTrackerRef, enableUndo, reapplyEditOnUndo, itemsSource, staticColumns, dynamicColumns, useSummaryTooltip, useCellTooptip, useCheckbox, useResultColumns, useAggregationRow, aggregationRowPlacement, emptyCellAsZero, negativeCellAsZero, numberRules, excludeFromDirtyCheck, hideStatusColumn, saveAuth, isReadOnly, useContextMenu, contextMenuItems, excelFileName, layoutKey, comboParams, sheetName, allowMerging, selectionMode, initial
+<T extends WijmoRowItem = WijmoRowItem>({ gridFilterRef, gridRef, editTrackerRef, enableUndo, reapplyEditOnUndo, itemsSource, staticColumns, dynamicColumns, useSummaryTooltip, useCellTooptip, useCheckbox, useResultColumns, useAggregationRow, aggregationRowPlacement, emptyCellAsZero, negativeCellAsZero, numberRules, excludeFromDirtyCheck, hideStatusColumn, saveAuth, isReadOnly, useContextMenu, contextMenuItems, excelFileName, layoutKey, columnWidthAutoSave, comboParams, sheetName, allowMerging, s
 ```
 
 props/params:
@@ -727,6 +727,7 @@ props/params:
 - `{ menuId?: string; sheetName?: string; } — SAVE 권한 연동 — SAVE 권한이 없으면 그리드를 읽기전용으로 강제한다(AS-IS MODIFY 파리티). 셀 편집 차단은 공용 dataGridUtils 가 grid.isReadOnly 하나로 수렴해 두어 isReadOnly 만 올리면 전 셀이 잠긴다. 버튼 노출(툴바 SAVE/IN`
 - `useContextMenu?: boolean — 공통 컨텍스트(우클릭) 메뉴 사용 여부 (기본 true)`
 - `layoutKey?: GridLayoutKey — 그리드 레이아웃 개인화(컬럼 표시/순서/폭) 활성화 키 — GSCM TitleSet 승계(opt-in). 지정 시: 진입할 때 저장된 레이아웃 자동 적용 + 컨텍스트 메뉴에 Save/Load/Reset Layout 항목. ⚠️ sheetName 은 admin SHEET_NAME(컬럼 메`
+- `columnWidthAutoSave?: ColumnWidthAutoSave — 헤더 경계 드래그로 바꾼 정적 컬럼 폭을 개인화(titleSet)에 자동 저장한다(opt-in). 키는 화면 ColumnLayoutModal 저장 키와 같아야 한다. 표시/순서/색은 저장본을 유지하고 폭만 바꾼다.`
 - `contextMenuItems?: GridContextMenuItem[]`
 - `((context: GridContextMenuContext) => GridContextMenuIte — 컨텍스트 메뉴 하단에 붙는 화면 전용 항목. 배열이면 항상 노출, 함수면 우클릭 지점 context 로 셀 조건부(예: 특정 measure 행에서만) 반환.`
 - `excelFileName?: string — 컨텍스트 메뉴 Export 파일명 (SubTitle 의 excelFileName 과 동일 용도, 기본 'Excel File')`
@@ -790,7 +791,7 @@ props/params:
 - `className?: string`
 - `style?: CSSProperties`
 
-### ColumnLayoutModal  <sub>packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx:108</sub>
+### ColumnLayoutModal  <sub>packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx:113</sub>
 
 ```ts
 ({ open, modalClose, menuId, sheetName, columnType, divisionId, fallbackColumns, initialSettings, defaultSettings, onSave, title, leftTitle, rightTitle, hiddenColumns, showSmallClass, }: Props): any

@@ -39,6 +39,33 @@
 
 원본은 VMO, 다른 반영 세션이 쓰는 중이라 파일이 늘어남. 12:26:59 대조에서 원본에만 있던 17건은 .vibe/logs 2건, .vibe/orch/proposals 2건, .vibe/orch/snap 5건, Doc/_doc_style 3건, Doc/vm_multi_project/p9 5건이고 전부 복사 시작 뒤 생긴 파일임. 사본에만 있는 파일은 회차마다 0건.
 
+## 패치 적용(줄바꿈 LF 유지)
+
+Git 설정 core.autocrlf 가 true 라서 `git apply` 를 그대로 쓰면 패치가 고친 파일이 CRLF 로 저장됨. 사본에는 .git 이 없어 저장소 .gitattributes 도 적용되지 않음. 시험(t_vm_settings.js, t_vm_settings_env.js)이 extension.js 에서 `\n` 을 찾으므로 CRLF 사본에서 실패함.
+
+적용: NSCM 사본 루트에서 패치 7개를 ctx_core_root, vibemanager, harness, e2e, docs, packs, tools_other 순서로 적용함. 패치 파일은 Doc/vm_multi_project/p9/patches/<이름>.diff.
+
+- 확인: `git -c core.autocrlf=false apply --check <패치>`
+- 적용: `git -c core.autocrlf=false apply <패치>`
+- 되돌림 확인: `git -c core.autocrlf=false apply --check -R <패치>`
+
+%TEMP%/p9_tools/p9_rehearsal_apply.py, apply_1515.py 는 `git apply` 를 조건 없이 부름. 이 두 스크립트로 적용하면 아래 줄바꿈 확인에서 0건이 아님.
+
+줄바꿈 확인: 이동(p9_move.py copy) 뒤, 연결 전에 실행함. 저장소는 LF 인데 사본은 CRLF 인 파일 수가 0이어야 다음 단계로 감. 0이 아니면 사본을 다시 복사하고 위 명령으로 다시 적용함.
+
+- CORE 사본: `python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/VibeCore tools/VibeManager`
+- NSCM 사본: `python -u %TEMP%/p9_tools/eol_diff.py C:/Projects/NSCM %TEMP%/p9_rehearsal/NSCM tools`
+
+출력 첫 줄 `count <건수>` 뒤에 해당 파일 경로가 한 줄씩 나옴.
+
+| 측정 | 대상 | 저장소 LF, 사본 CRLF 파일 수 | 시각 |
+|---|---|---|---|
+| 기존 사본(`git apply` 그대로 적용) | VibeCore/tools/VibeManager | 24(test 12) | 2026-12-16 08:59:45 |
+| tools/VibeManager 만 복사 → `git apply --reject` | %TEMP%/p9_eol_check/NSCM_rejplain | 21(test 11) | 2026-12-16 09:01 |
+| tools/VibeManager 만 복사 → `git -c core.autocrlf=false apply --reject` | %TEMP%/p9_eol_check/NSCM_rejlf | 0 | 2026-12-16 09:01:49 |
+
+범위 측정 명령: `python -u %TEMP%/p9_tools/eol_scoped.py C:/Projects/NSCM %TEMP%/p9_eol_check <rejplain|rejlf>`. 지금 ctx_core_root.diff, vibemanager.diff 는 현재 소스와 어긋난 절이 있어 `--reject` 로 맞는 절만 적용해 잼.
+
 ## node_modules 연결(정션)
 
 시험이 읽는 원본 모듈 폴더를 사본에 정션으로 연결함. 복사하지 않음. 순서는 복사 → 패치 → 이동(p9_move.py copy) → 연결 → 게이트 실행.

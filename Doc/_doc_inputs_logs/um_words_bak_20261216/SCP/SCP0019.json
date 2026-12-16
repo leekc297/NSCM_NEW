@@ -1,0 +1,81 @@
+{
+ "id": "SCP0019",
+ "uiName": "Work Calendar(OSP)",
+ "menuPath": "SCP> Supply Master> Work Calendar(OSP)",
+ "captures": [
+  "captures/SCP0019.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0019/",
+  "Doc/asisfacts/screens/SCP0019/",
+  "Doc/gen/SCP0019/"
+ ],
+ "buttons": [
+  "MonthPeriod:SEARCH",
+  "Working Time:SAVE",
+  "Working Time:SEARCH"
+ ],
+ "definition": "Line 별 일자 근무시간(Working Time)과 기본 근무시간(Working Time Default)을 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "Work Calendar(OSP)",
+   "keyPoint": "OSP_YN = Y 인 Line 행만 일자 칸을 수정할 수 있음. 일자 칸은 0~1440, Working Time Default 는 0~7 범위로 입력함.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.15,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.6,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 고르지 않고 조회하면 \"Division 을 선택하세요.\" 메시지가 뜸",
+      "Plant Site, Operation, Line: 콤보에서 고름. 기본값 ALL",
+      "Period: 필수. 화면을 열면 기본 기간이 채워짐",
+      "시작일이 종료일보다 늦으면 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\", 기간이 980일을 넘으면 \"최대 조회일은 From Date + {0} 입니다.\" 메시지가 뜸"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Bulk Update: 조회 뒤에 누름. 조회 전이면 \"조회 후 수정모드로 가능합니다.\" 메시지가 뜸",
+      "Bulk Update 팝업: Day of the week 와 Input Value 를 넣고 확인함. EveryDay 는 전체 일자, Mon~Sun 은 그 요일 칸, SelectDay 는 그리드에서 고른 칸에 값이 들어감",
+      "Input Value 가 숫자가 아니면 \"유효한 숫자 형식이 아닙니다. {0}\", 값을 넣을 칸이 없으면 \"날짜 선택 후 입력하세요.\" 메시지가 뜸",
+      "Save(F7): 수정한 칸을 저장함. 바뀐 값이 없으면 \"저장할 데이터가 없습니다.\" 메시지가 뜸. 범위를 벗어난 값이 있으면 \"{0}~{1} 사이의 수를 입력하세요.\" 메시지가 뜸",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Working Time 그리드",
+     "lines": [
+      "고정 컬럼: Div, Plant Site, Building, Operation, Line Code, Line, Working Time Default, Last Input Date, Measure, OSP_YN",
+      "OSP_YN 오른쪽에 Period 기간의 일자 컬럼이 펼쳐짐",
+      "Working Time Default: 입력 가능. 0~7",
+      "일자 칸: OSP_YN = Y 인 행만 입력 가능. 0~1440",
+      "그 밖의 컬럼은 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Division, Plant Site, Building, Operation, Line 단위로 일자별 Working Time 을 조회하고 저장하는 SCP 기준정보 화면임",
+  "위쪽 조회 조건, 아래 Working Time 그리드 1개, 값을 한 번에 넣는 Bulk Update 팝업으로 구성됨",
+  "Div, Period 선택 → Search(F5) → 일자 칸 직접 입력 또는 Bulk Update 로 일괄 입력 → Save(F7) 순서로 작업함"
+ ]
+}

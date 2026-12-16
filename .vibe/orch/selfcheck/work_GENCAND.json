@@ -1,15 +1,15 @@
 {
- "at": "2026-12-15 03:49:51",
+ "at": "2026-12-16 06:46:01",
  "days": 14,
  "totals": {
-  "G1": 13,
-  "G3": 3
+  "G1": 45,
+  "G3": 4
  },
- "cluster_count": 16,
+ "cluster_count": 49,
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 70,
-  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 7,
-  "VMO 작업 횟수 3회 미만": 2
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 127,
+  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 16,
+  "VMO 작업 횟수 3회 미만": 5
  },
  "generators": [
   {
@@ -24,12 +24,124 @@
    "key": "G1|조회+속도+개선",
    "name": "조회 속도 개선 측정",
    "baseline_sec": 1347.0,
-   "after_n": 1,
-   "after_sec": 3387,
+   "after_n": 0,
+   "after_sec": null,
    "fails": 0
   }
  ],
  "clusters": [
+  {
+   "key": "G1|_INC+BATCH+JOB+우선권+시한+보완+개선안+반영해서",
+   "kind": "G1",
+   "what": "요청 작업: 20261216000303_INC(BATCH JOB 우선권 시한 보완) 개선안을 반영해서 20261215230914_INC가 반영 차례를 받도록 해 주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 6582,
+   "sec_total": 6582,
+   "screens": [],
+   "tools": {
+    "Bash": 76,
+    "Read": 7
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T00-40-28_claude_wb2.log",
+    ".vibe/logs/2026-12-16T00-56-53_claude_wb1.log",
+    ".vibe/logs/2026-12-16T01-17-34_claude_wb1.log",
+    ".vibe/logs/2026-12-16T01-35-06_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 8회"
+   ],
+   "last": "2026-12-16 02:46"
+  },
+  {
+   "key": "G1|SCP+화면설계서+운영자메뉴얼+생성+자료+취합해야+파싱+필요하면",
+   "kind": "G1",
+   "what": "요청 작업: SCP 화면설계서, 운영자메뉴얼 생성을 위한 자료도 모두 취합해야 합니다. 파싱부터 필요하면 다시 파싱부터 분석까지 진행해주세요",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 6486,
+   "sec_total": 6486,
+   "screens": [],
+   "tools": {
+    "Bash": 68,
+    "Read": 10,
+    "Grep": 3,
+    "PowerShell": 6,
+    "Write": 1,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T21-53-00_claude_wb5.log"
+   ],
+   "samples": [
+    "Write doc_inputs.py",
+    "즉석 python 40회"
+   ],
+   "last": "2026-12-15 23:41"
+  },
+  {
+   "key": "G1|SCP+BATCH+JOB+속도개선+PR_SCP_ANL_RTF_SIMULATION_FIXED+PR_SCP_ANL_PRODUCTION_PLAN_FIXED+개의+대해서",
+   "kind": "G1",
+   "what": "요청 작업: SCP BATCH JOB 속도개선 PR_SCP_ANL_RTF_SIMULATION_FIXED, PR_SCP_ANL_PRODUCTION_PLAN_FIXED 2개의 S",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 3451,
+   "sec_total": 3451,
+   "screens": [],
+   "tools": {
+    "Bash": 95,
+    "Skill": 1,
+    "Read": 7,
+    "Write": 6,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Edit": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T14-12-40_claude_wb4.log"
+   ],
+   "samples": [
+    "Write 30_build_rtf_tobe.py",
+    "Write 30_build_pp_tobe.py",
+    "Write 60_gen_pkg.py",
+    "즉석 python 34회"
+   ],
+   "last": "2026-12-15 15:10"
+  },
+  {
+   "key": "G1|적용+조회해+속도+거의+유사하네요+그럼+처음+진행해볼게요",
+   "kind": "G1",
+   "what": "요청 작업: 적용 후 조회해도 속도는 거의 유사하네요.. 자.. 그럼 처음부터 다시 진행해볼게요. 81 디비전 기준으로 조회해서 각각의 상세항목 중 어디에서 시간이 많이 소요",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 3364,
+   "sec_total": 3364,
+   "screens": [],
+   "tools": {
+    "Bash": 132,
+    "Write": 7,
+    "TaskStop": 3,
+    "Read": 23,
+    "PowerShell": 1,
+    "ToolSearch": 2,
+    "Edit": 2,
+    "Glob": 1,
+    "Grep": 9
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T15-50-08_claude_wb1.log",
+    ".vibe/logs/2026-12-15T16-18-18_claude_wb1.log",
+    ".vibe/logs/2026-12-15T16-41-24_claude_wb1.log",
+    ".vibe/logs/2026-12-15T16-55-09_claude_wb1.log"
+   ],
+   "samples": [
+    "Write 40_PKG_SCP0049_ITEMPK.sql",
+    "즉석 python 96회"
+   ],
+   "last": "2026-12-15 16:13"
+  },
   {
    "key": "G1|적용+클라우드+조회+소용+됩니다",
    "kind": "G1",
@@ -55,6 +167,74 @@
    "last": "2026-12-14 17:19"
   },
   {
+   "key": "G1|조회+건이+나가고+건의+동일+항목+발생된+것이",
+   "kind": "G1",
+   "what": "요청 작업: 1. 조회 시 2건이 나가고, 2건의 조회는 동일 항목이 2번 발생된 것이 아니라, 다른 2개의 조회를 각각 호출한 것 입니다. 3. 적용해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 2704,
+   "sec_total": 2704,
+   "screens": [],
+   "tools": {
+    "Bash": 93,
+    "Read": 4,
+    "ToolSearch": 1,
+    "Monitor": 1,
+    "TaskStop": 1,
+    "Grep": 2,
+    "Edit": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T15-57-22_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 64회"
+   ],
+   "last": "2026-12-15 16:42"
+  },
+  {
+   "key": "G1|모드+범위+내애서+개선할+속도개선",
+   "kind": "G1",
+   "what": "요청 작업: DB모드의 범위 내애서 개선할 수 있는 속도개선 진행해주세요",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 2688,
+   "sec_total": 2688,
+   "screens": [],
+   "tools": {
+    "Bash": 68
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T19-27-45_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 46회"
+   ],
+   "last": "2026-12-15 20:12"
+  },
+  {
+   "key": "G1|변경+점검하고+남은+문제+있으면+이어서+고쳐",
+   "kind": "G1",
+   "what": "요청 작업: 이번 변경 결과를 다시 점검하고 남은 문제가 있으면 이어서 고쳐 주세요",
+   "count": 1,
+   "runs": 2,
+   "sec_avg": 1064,
+   "sec_total": 2128,
+   "screens": [],
+   "tools": {
+    "Bash": 44
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T17-05-03_claude_wb3.log",
+    ".vibe/logs/2026-12-15T23-49-05_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 30회",
+    "즉석 python 6회"
+   ],
+   "last": "2026-12-16 00:15"
+  },
+  {
    "key": "G1|화면+조회+속도+개선+매뉴얼+먼저+읽고+순서",
    "kind": "G1",
    "what": "요청 작업: SSP0060, SSP0046 화면 조회 속도를 개선합니다. 작업 매뉴얼 Doc/routine/UI_속도개선_작업매뉴얼.md 를 먼저 읽고 그 순서로 진행해 주세",
@@ -75,6 +255,34 @@
     "즉석 python 60회"
    ],
    "last": "2026-12-14 15:34"
+  },
+  {
+   "key": "G1|추가+조치+진행해+SCP+사용자+매뉴얼+만들려면+SSP",
+   "kind": "G1",
+   "what": "요청 작업: 추가 조치 진행해 주세요. 1) SCP 사용자 매뉴얼을 만들려면 SSP 사용자 매뉴얼 설정처럼 SCP 설정 파일을 만들고 준비 단계(prep)를 돌려야 합니다. ",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1600,
+   "sec_total": 1600,
+   "screens": [],
+   "tools": {
+    "Bash": 193,
+    "TaskStop": 1,
+    "Edit": 1,
+    "Agent": 32,
+    "Read": 24,
+    "PowerShell": 3,
+    "Write": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T00-58-48_claude_wb2.log",
+    ".vibe/logs/2026-12-16T01-05-11_claude_wb2.log"
+   ],
+   "samples": [
+    "Write _write_content_20261216.py",
+    "즉석 python 129회"
+   ],
+   "last": "2026-12-16 01:28"
   },
   {
    "key": "G1|멈춤+반영할+때마다+원인+반영+절차+확인해",
@@ -98,6 +306,296 @@
    "last": "2026-12-14 12:00"
   },
   {
+   "key": "G1|SCP+속도개선+진행하려고+먼저+속도+개선",
+   "kind": "G1",
+   "what": "요청 작업: SCP UI 속도개선 진행하려고 합니다. 먼저 SCP0030 에 대한 속도 개선 작업 진행해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1530,
+   "sec_total": 1530,
+   "screens": [],
+   "tools": {
+    "Bash": 83,
+    "Glob": 1,
+    "Read": 4,
+    "Grep": 1,
+    "Write": 2,
+    "Edit": 1,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T10-29-57_claude_wb4.log",
+    ".vibe/logs/2026-12-15T11-25-55_claude_wb2.log"
+   ],
+   "samples": [
+    "즉석 python 34회"
+   ],
+   "last": "2026-12-15 10:55"
+  },
+  {
+   "key": "G1|DIVISON+경우+아직+정도+소요됩니다+반복해서+적용+해도",
+   "kind": "G1",
+   "what": "요청 작업: 81 divison 의 경우 아직도 10초 정도 소요됩니다. 반복해서 적용을 해도 시간이 줄지 않습니다. 근본적인 원인에 대한 고민 요청 드립니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 1228,
+   "sec_total": 1228,
+   "screens": [],
+   "tools": {
+    "Bash": 54,
+    "Grep": 2,
+    "Read": 1,
+    "PowerShell": 4,
+    "Write": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T17-50-55_claude_wb1.log",
+    ".vibe/logs/2026-12-15T18-14-40_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 8회"
+   ],
+   "last": "2026-12-15 18:09"
+  },
+  {
+   "key": "G1|SCP+프로세스+정리+FLOW",
+   "kind": "G1",
+   "what": "요청 작업: scp 전체 프로세스 에 대한 프로세스 정리 및 flow 정리 ui에 대한 flow정리 요청합니다",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 992,
+   "sec_total": 992,
+   "screens": [],
+   "tools": {
+    "Bash": 55,
+    "Glob": 1,
+    "Read": 3,
+    "Write": 1,
+    "Edit": 12
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T21-25-12_claude_wb5.log",
+    ".vibe/logs/2026-12-15T21-50-52_claude_wb5.log"
+   ],
+   "samples": [
+    "Write scp_flow.py",
+    "즉석 python 64회"
+   ],
+   "last": "2026-12-15 21:41"
+  },
+  {
+   "key": "G1|다음+개선+항목+대해서+보완+적용",
+   "kind": "G1",
+   "what": "요청 작업: 다음 개선 항목에 대해서 보완 적용해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 980,
+   "sec_total": 980,
+   "screens": [],
+   "tools": {
+    "Bash": 39,
+    "Write": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T17-12-57_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 46회"
+   ],
+   "last": "2026-12-15 17:29"
+  },
+  {
+   "key": "G1|SCP+에서+BATCH+JOB+수행+PR_SSP_ANL_SHIP_REQ_FG+멈춤+현상",
+   "kind": "G1",
+   "what": "요청 작업: SCP 에서 BATCH JOB 수행 시, PR_SSP_ANL_SHIP_REQ_FG에서 멈춤 현상 발생합니다. 클라우드에서 왜 멈췄는지 로그 확인 할 수 있는 점검",
+   "count": 3,
+   "runs": 3,
+   "sec_avg": 323,
+   "sec_total": 970,
+   "screens": [],
+   "tools": {
+    "Bash": 34
+   },
+   "refs": [
+    ".vibe/logs/2026-12-14T18-14-24_claude_wb3.log",
+    ".vibe/logs/2026-12-15T14-09-03_claude_wb1.log",
+    ".vibe/logs/2026-12-15T14-45-46_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 2회",
+    "즉석 python 4회"
+   ],
+   "last": "2026-12-15 14:50"
+  },
+  {
+   "key": "G1|TESTCASES+생성기+고정+문장+규칙+위반+건을+고쳐",
+   "kind": "G1",
+   "what": "요청 작업: SSP0020 TestCases 생성기 고정 문장의 문장 규칙 위반 86건을 고쳐 주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 929,
+   "sec_total": 929,
+   "screens": [],
+   "tools": {
+    "Bash": 63,
+    "Grep": 7
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T01-34-08_claude_wb2.log"
+   ],
+   "samples": [
+    "즉석 python 40회"
+   ],
+   "last": "2026-12-16 01:49"
+  },
+  {
+   "key": "G1|실행+했습니다+아직+이상+조회시간+소요됩니다",
+   "kind": "G1",
+   "what": "요청 작업: 20 실행 했습니다. 아직도 10초 이상의 조회시간이 소요됩니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 862,
+   "sec_total": 862,
+   "screens": [],
+   "tools": {
+    "Bash": 52,
+    "Grep": 8,
+    "ToolSearch": 1,
+    "TaskStop": 2,
+    "Glob": 2,
+    "Read": 2,
+    "Write": 2,
+    "Skill": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T15-19-57_claude_wb3.log",
+    ".vibe/logs/2026-12-15T15-40-38_claude_wb3.log",
+    ".vibe/logs/2026-12-15T15-45-12_claude_wb3.log"
+   ],
+   "samples": [
+    "Write UI_속도점검_SCP0098_20261215_1530_변경후.sql",
+    "즉석 python 16회"
+   ],
+   "last": "2026-12-15 15:31"
+  },
+  {
+   "key": "G1|로컬+조회+이내+에서+먼저+방법+강구한+후에",
+   "kind": "G1",
+   "what": "요청 작업: 그리고 로컬에서 조회 시 3초 이내에 ui 에서 조회 되는 지 확인해주세요. 로컬에서 3초 이내에 조회 되도록 먼저 방법 강구한 후에 클라우드 반영하도록 할게요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 810,
+   "sec_total": 810,
+   "screens": [],
+   "tools": {
+    "Bash": 24,
+    "Read": 9,
+    "PowerShell": 1,
+    "Grep": 2,
+    "TaskStop": 1,
+    "Write": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T18-21-05_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 8회"
+   ],
+   "last": "2026-12-15 18:34"
+  },
+  {
+   "key": "G1|추가+조치+진행해+사건+이어지+동안+BATCH+JOB",
+   "kind": "G1",
+   "what": "요청 작업: 추가 조치 진행해 주세요. 1) 사건 조치가 이어지는 동안에도 BATCH JOB 항목이나 게이트를 막는 안이 자리를 받게 할지는 정책 결정입니다. 예를 들어 반영",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 775,
+   "sec_total": 775,
+   "screens": [],
+   "tools": {
+    "Bash": 17,
+    "Read": 1,
+    "Write": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T00-00-14_claude_wb2.log"
+   ],
+   "samples": [
+    "Write t_agent_apply_turn.js",
+    "즉석 python 2회"
+   ],
+   "last": "2026-12-16 00:13"
+  },
+  {
+   "key": "G1|로컬+이내+조회+보완+후에+클라우드+반영할+있도록",
+   "kind": "G1",
+   "what": "요청 작업: 로컬에서 3초 이내에 조회 되도록 보완 후에 클라우드 반영할 수 있도록 해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 747,
+   "sec_total": 747,
+   "screens": [],
+   "tools": {
+    "PowerShell": 4,
+    "Grep": 3,
+    "Bash": 52
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T18-19-44_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 20회"
+   ],
+   "last": "2026-12-15 18:32"
+  },
+  {
+   "key": "G1|각각+수행해야+하나요+한번+수행하면+쿼리+생성",
+   "kind": "G1",
+   "what": "요청 작업: 각각을 수행해야 하나요? 한번만 수행하면 되도록 쿼리 생성해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 721,
+   "sec_total": 721,
+   "screens": [],
+   "tools": {
+    "Bash": 43,
+    "Write": 3,
+    "Edit": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T19-28-29_claude_wb1.log",
+    ".vibe/logs/2026-12-15T19-41-05_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 8회"
+   ],
+   "last": "2026-12-15 19:48"
+  },
+  {
+   "key": "G1|적용+원문+달라+오류+발생+아래+DUMP+PACKAGE",
+   "kind": "G1",
+   "what": "요청 작업: SSP0026 적용 시 원문이 달라 오류 발생 합니다. 아래는 DUMP 결과 입니다. -- PACKAGE BODY VALID LAST_DDL=2026-11-25 ",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 700,
+   "sec_total": 700,
+   "screens": [],
+   "tools": {
+    "Bash": 49,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T09-57-01_claude_wb2.log",
+    ".vibe/logs/2026-12-15T10-09-08_claude_wb2.log"
+   ],
+   "samples": [
+    "즉석 python 20회"
+   ],
+   "last": "2026-12-15 10:02"
+  },
+  {
    "key": "G1|오류확인+돌아가볼게요+오류내역+추출+쿼리로+오류+확인되는데+맞나요",
    "kind": "G1",
    "what": "요청 작업: SSP0200 의 오류확인으로 다시 돌아가볼게요.. 오류내역 추출 쿼리로는 오류가 없는 것으로 확인되는데 맞나요?",
@@ -119,6 +617,50 @@
    "last": "2026-12-14 14:07"
   },
   {
+   "key": "G1|클라우드+인덱스+있더라+수행하지+않도록+하면+되지+않나요",
+   "kind": "G1",
+   "what": "요청 작업: 클라우드에 인덱스가 있더라도 인덱스를 수행하지 않도록 하면 되지 않나요? 만들어진 인덱스의 경우 다른 케이스에 사용될 소지가 있으므로, 조회 속도 개선 시 만들어",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 690,
+   "sec_total": 690,
+   "screens": [],
+   "tools": {
+    "Bash": 36,
+    "Write": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T15-24-46_claude_wb1.log"
+   ],
+   "samples": [
+    "Write 40_PKG_SCP0049_NOIX_TABLE.sql",
+    "Write 00_PRECHECK_CLOUD.sql",
+    "즉석 python 22회"
+   ],
+   "last": "2026-12-15 15:36"
+  },
+  {
+   "key": "G1|번을+사내+먼저+실속해서+속도개선+효과+있는지",
+   "kind": "G1",
+   "what": "요청 작업: 3번을 사내에서 먼저 실속해서 속도개선 효과 있는지 확인해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 640,
+   "sec_total": 640,
+   "screens": [],
+   "tools": {
+    "Read": 1,
+    "Bash": 26
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T11-49-47_claude_wb2.log"
+   ],
+   "samples": [
+    "즉석 python 20회"
+   ],
+   "last": "2026-12-15 12:00"
+  },
+  {
    "key": "G1|VMO+조치+먼저+확인한+LINKINCIDENTS+반영+전후+비교",
    "kind": "G1",
    "what": "요청 작업: VMO 조치 결과를 먼저 확인한 뒤 orch-improve.js 186줄 linkIncidents와 613줄 반영 전후 비교를 고쳐 주세요.",
@@ -135,6 +677,54 @@
    ],
    "samples": [],
    "last": "2026-12-14 11:32"
+  },
+  {
+   "key": "G1|추가+조치+진행해+항목+자동+반영할+있는지+확인하지",
+   "kind": "G1",
+   "what": "요청 작업: 추가 조치 진행해 주세요. 1) 1번 항목을 자동 반영할 수 있는지는 확인하지 못했습니다. orch-selfcheck.js의 자동 반영 판정 함수를 따로 불러 보",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 527,
+   "sec_total": 527,
+   "screens": [],
+   "tools": {
+    "Bash": 25,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Glob": 2,
+    "Read": 4,
+    "Edit": 6,
+    "Write": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T23-26-27_claude_wb6.log",
+    ".vibe/logs/2026-12-15T23-35-53_claude_wb6.log"
+   ],
+   "samples": [
+    "Write t_batch_urgent_turns.js",
+    "즉석 python 2회"
+   ],
+   "last": "2026-12-15 23:34"
+  },
+  {
+   "key": "G1|실행+소스+계속+되고+있고+종료+되지+않습니다",
+   "kind": "G1",
+   "what": "요청 작업: 실행 소스 확인해주세요. 계속 실행이 되고 있고 종료가 되지 않습니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 504,
+   "sec_total": 504,
+   "screens": [],
+   "tools": {
+    "Bash": 17
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T13-53-27_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 8회"
+   ],
+   "last": "2026-12-15 14:01"
   },
   {
    "key": "G1|VMO+NORMAL+모드+에서+상단+부하내역+보이+안보이도록",
@@ -157,24 +747,25 @@
    "last": "2026-12-14 16:31"
   },
   {
-   "key": "G1|SCP+에서+BATCH+JOB+수행+PR_SSP_ANL_SHIP_REQ_FG+멈춤+현상",
+   "key": "G1|SCP+캡쳐+TOBE+실행해서",
    "kind": "G1",
-   "what": "요청 작업: SCP 에서 BATCH JOB 수행 시, PR_SSP_ANL_SHIP_REQ_FG에서 멈춤 현상 발생합니다. 클라우드에서 왜 멈췄는지 로그 확인 할 수 있는 점검",
+   "what": "요청 작업: scp 캡쳐는 tobe을 실행해서 캡쳐 진행해주세요",
    "count": 1,
    "runs": 1,
-   "sec_avg": 485,
-   "sec_total": 485,
+   "sec_avg": 457,
+   "sec_total": 457,
    "screens": [],
    "tools": {
-    "Bash": 15
+    "Bash": 9,
+    "Read": 3
    },
    "refs": [
-    ".vibe/logs/2026-12-14T18-14-24_claude_wb3.log"
+    ".vibe/logs/2026-12-16T00-27-33_claude_wb1.log"
    ],
    "samples": [
-    "즉석 python 2회"
+    "즉석 python 10회"
    ],
-   "last": "2026-12-14 18:22"
+   "last": "2026-12-16 00:35"
   },
   {
    "key": "G1|이쿼리+폴더+저장하고+저장결과+DASHBOARD+있도록+생성",
@@ -202,6 +793,66 @@
    "last": "2026-12-14 10:20"
   },
   {
+   "key": "G1|적용+초였던+시간+초로+늘려졌습니다",
+   "kind": "G1",
+   "what": "요청 작업: 10 파일 적용 후 30초였던 시간이 45초로 더 늘려졌습니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 409,
+   "sec_total": 409,
+   "screens": [],
+   "tools": {
+    "Bash": 15,
+    "Write": 2,
+    "Edit": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T11-27-21_claude_wb2.log",
+    ".vibe/logs/2026-12-15T11-39-59_claude_wb2.log"
+   ],
+   "samples": [
+    "Write UI_적용후점검_SCP0030_20261215_1130_V1_일괄.sql",
+    "즉석 python 16회"
+   ],
+   "last": "2026-12-15 11:32"
+  },
+  {
+   "key": "G1|_SELF+반영+끝나+대로+_INC+상태+확인해",
+   "kind": "G1",
+   "what": "요청 작업: 20261215030342_SELF 반영이 끝나는 대로 20261215230914_INC 반영 상태를 확인해 주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 361,
+   "sec_total": 361,
+   "screens": [],
+   "tools": {
+    "Bash": 3
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T00-30-29_claude_wb2.log"
+   ],
+   "samples": [],
+   "last": "2026-12-16 00:36"
+  },
+  {
+   "key": "G1|로컬+조치+이내+조회+먼저",
+   "kind": "G1",
+   "what": "요청 작업: 로컬에서 할 수 있는 조치 다 진행해주세요... 그리고 3초 이내에 조회가 되는 지 먼저 확인해주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 277,
+   "sec_total": 277,
+   "screens": [],
+   "tools": {
+    "Bash": 17
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T18-34-49_claude_wb1.log"
+   ],
+   "samples": [],
+   "last": "2026-12-15 18:39"
+  },
+  {
    "key": "G1|클라우드+폴더+위치+TRANFILE+RECEIVE+SSP_USAGE",
    "kind": "G1",
    "what": "요청 작업: 클라우드 폴더 위치 C:\\TRANFILE\\RECEIVE\\SSP_USAGE 입니다.",
@@ -220,6 +871,27 @@
     "즉석 python 12회"
    ],
    "last": "2026-12-14 13:52"
+  },
+  {
+   "key": "G1|클라우드+적용+조회시간+소요+됩니다+데이터+건수+제가",
+   "kind": "G1",
+   "what": "요청 작업: 클라우드에서 적용 후 조회시간 8초 소요 됩니다. 데이터 건수가 1,942건 입니다. 제가 생각하는 목표는 3초 이내 입니다. 추가 보완 요청 합니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 236,
+   "sec_total": 236,
+   "screens": [],
+   "tools": {
+    "Bash": 13
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T16-48-50_claude_wb3.log",
+    ".vibe/logs/2026-12-15T17-01-25_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 4회"
+   ],
+   "last": "2026-12-15 16:50"
   },
   {
    "key": "G1|SSP+기간별+사용자+로그인+사용현황+추출하기+위해서+쿼리",
@@ -243,6 +915,24 @@
    "last": "2026-12-14 13:07"
   },
   {
+   "key": "G1|_INC+반영+끝나면+BATCH+JSON+긴급+건수+AGENT_QUEUE",
+   "kind": "G1",
+   "what": "요청 작업: 20261216000304_INC 반영이 끝나면 batch.json의 긴급 안 반영 건수와 agent_queue.json의 사건 대기 건수를 다시 확인해 주세요.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 199,
+   "sec_total": 199,
+   "screens": [],
+   "tools": {
+    "Bash": 4
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T00-23-26_claude_wb2.log"
+   ],
+   "samples": [],
+   "last": "2026-12-16 00:26"
+  },
+  {
    "key": "G1|클라우드+SSP+화면별+사용자+현황+사용자별+사용현황+조회화",
    "kind": "G1",
    "what": "요청 작업: 클라우드에서 SSP 화면별 사용자 현황, 사용자별 SSP UI 사용현황 조회화는 쿼리 제공해주세요",
@@ -261,6 +951,26 @@
     "즉석 python 4회"
    ],
    "last": "2026-12-14 09:47"
+  },
+  {
+   "key": "G1|완료+했는데+클라우드+적용해야할+보이지+않습니다",
+   "kind": "G1",
+   "what": "요청 작업: 완료는 했는데, 클라우드에 적용해야할 파일이 보이지 않습니다.",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 182,
+   "sec_total": 182,
+   "screens": [],
+   "tools": {
+    "Bash": 7,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T16-16-57_claude_wb4.log"
+   ],
+   "samples": [],
+   "last": "2026-12-15 16:19"
   },
   {
    "key": "G1|클라우드+SSP+화면+사용현황+HTML+열어보면+오늘자+데이터",
@@ -284,6 +994,27 @@
    "last": "2026-12-14 13:21"
   },
   {
+   "key": "G1|경과+시간+HEAD+APPLY_STAGE_+OCGSCMQ_P+SCM_MGR+오류+ORA",
+   "kind": "G1",
+   "what": "요청 작업: 경과 시간: 00:00:00.027 VQ|HEAD|SCP0098|APPLY_STAGE_1815|OCGSCMQ_P01|SCM_MGR|2026-12-15 18:08:",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 156,
+   "sec_total": 156,
+   "screens": [],
+   "tools": {
+    "Bash": 9
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T18-09-54_claude_wb3.log",
+    ".vibe/logs/2026-12-15T18-19-35_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 2회"
+   ],
+   "last": "2026-12-15 18:21"
+  },
+  {
    "key": "G1|VMO+BATCH+JOB",
    "kind": "G1",
    "what": "요청 작업: vmo batch job 확인해주세요",
@@ -303,13 +1034,33 @@
    "last": "2026-12-14 11:17"
   },
   {
+   "key": "G1|실행+오류+발생+계정+SCM_MGR+CURRENT_SCHEMA+권한+CREATE",
+   "kind": "G1",
+   "what": "요청 작업: 실행 시 오류 발생합니다. OK 실행 계정 SCM_MGR · CURRENT_SCHEMA SCM_MGR · 권한 CREATE PROCEDURE PL/SQL 프로시저",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 130,
+   "sec_total": 130,
+   "screens": [],
+   "tools": {
+    "Bash": 11
+   },
+   "refs": [
+    ".vibe/logs/2026-12-15T14-17-27_claude_wb3.log"
+   ],
+   "samples": [
+    "즉석 python 12회"
+   ],
+   "last": "2026-12-15 14:19"
+  },
+  {
    "key": "G3|VM 자가진단",
    "kind": "G3",
    "what": "VMO AI 작업: VM 자가진단",
-   "count": 10,
-   "runs": 22,
-   "sec_avg": 223,
-   "sec_total": 4906,
+   "count": 30,
+   "runs": 30,
+   "sec_avg": 215,
+   "sec_total": 6460,
    "screens": [],
    "tools": {
     "Skill": 7,
@@ -332,16 +1083,16 @@
     "Write u21patch.js",
     "Write tw_probe_1214.js"
    ],
-   "last": "2026-12-15 03:47"
+   "last": "2026-12-16 04:26"
   },
   {
    "key": "G3|진단 사다리",
    "kind": "G3",
    "what": "VMO AI 작업: 진단 사다리",
-   "count": 3,
-   "runs": 8,
-   "sec_avg": 188,
-   "sec_total": 1503,
+   "count": 10,
+   "runs": 10,
+   "sec_avg": 182,
+   "sec_total": 1820,
    "screens": [],
    "tools": {
     "Skill": 6,
@@ -359,16 +1110,16 @@
    "samples": [
     "즉석 python 3회"
    ],
-   "last": "2026-12-14 23:11"
+   "last": "2026-12-16 02:13"
   },
   {
    "key": "G3|반영 실패",
    "kind": "G3",
    "what": "VMO AI 작업: 반영 실패",
    "count": 3,
-   "runs": 3,
-   "sec_avg": 168,
-   "sec_total": 504,
+   "runs": 4,
+   "sec_avg": 173,
+   "sec_total": 690,
    "screens": [],
    "tools": {
     "Bash": 43,
@@ -383,12 +1134,41 @@
    "refs": [
     ".vibe/logs/2026-12-14T15-50-01_claude_orch.log",
     ".vibe/logs/2026-12-14T17-39-40_claude_orch.log",
-    ".vibe/logs/2026-12-14T23-11-36_claude_orch.log"
+    ".vibe/logs/2026-12-14T23-11-36_claude_orch.log",
+    ".vibe/logs/2026-12-16T03-12-51_claude_orch.log"
    ],
    "samples": [
     "즉석 python 4회"
    ],
-   "last": "2026-12-14 23:14"
+   "last": "2026-12-16 03:15"
+  },
+  {
+   "key": "G3|작업 영역",
+   "kind": "G3",
+   "what": "VMO AI 작업: 작업 영역",
+   "count": 3,
+   "runs": 3,
+   "sec_avg": 140,
+   "sec_total": 420,
+   "screens": [],
+   "tools": {
+    "PowerShell": 22,
+    "Read": 33,
+    "Grep": 50,
+    "Glob": 11,
+    "ToolSearch": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-16T04-33-47_claude_orch.log",
+    ".vibe/logs/2026-12-16T04-36-08_claude_orch.log",
+    ".vibe/logs/2026-12-16T04-41-10_claude_orch.log"
+   ],
+   "samples": [
+    "즉석 python 9회",
+    "즉석 python 12회",
+    "즉석 python 6회"
+   ],
+   "last": "2026-12-16 04:43"
   }
  ]
 }

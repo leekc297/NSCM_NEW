@@ -37,5 +37,11 @@ chk('없는 대상 = absent 그대로(크기 확인이 막지 않음)', s4.absen
 { const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8');
   chk('지시문에 _orchprop 사본 지시 없음', !/_orchprop 백업을 둔다/.test(src));
   chk('지시문에 .bak 사본 만들지 않음 · 생성물, backupMaxMB 제외 문구 · skipWhy 목록', /이미 떴으니 \.bak 사본을 만들지 않는다/.test(src) && /orch\.backupMaxMB\(기본 100MB\) 넘는 파일은 사본을 만들지 않는다/.test(src) && /사본 제외: \$\{snap\.skipWhy/.test(src)); }
+{ // 개선안 20261215023414_SELF: 있는 파일 복사가 계속 EBUSY = absent 아님(skipped, skipWhy) · 없는 파일은 absent
+  setCfg({ backupMaxMB: 0 }); const lk = mk('tools/VibeManager/zz_locked.js', 64); const origC = fs.copyFileSync; let s5;
+  try { fs.copyFileSync = () => { const e = new Error('EBUSY: resource busy or locked, copyfile'); e.code = 'EBUSY'; throw e; }; s5 = im._backupTargets({ id: 'T5', title: 'x', targets: [lk, 'tools/VibeManager/none2.js'] }); } finally { fs.copyFileSync = origC; }
+  chk('있는 파일 복사 계속 EBUSY = absent 에 없고 skipped, skipWhy 에 있음', !s5.absent.includes(lk) && s5.skipped.includes(lk) && s5.skipWhy.some(x => x.includes(lk) && /사본 실패 EBUSY/.test(x)), s5);
+  chk('없는 파일 = 종전대로 absent', s5.absent.includes('tools/VibeManager/none2.js') && !s5.skipped.includes('tools/VibeManager/none2.js'), s5);
+}
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

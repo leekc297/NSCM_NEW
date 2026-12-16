@@ -1,0 +1,221 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,기호,trol ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ SetChangeControl(GetSSPInnerTable ×8, GROUP_ID·USER_ID 필터)
+│               ├─ SetChangedControl ─▶ SSP.SSP0021_GET_SHIPMENT_DIVISION ─▶ Division 콤보
+│               └─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE   ─▶ Bucket 콤보
+└─ CreateSpread ─ InitSpread ─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN ─▶ 날짜 헤더
+▼",문장
+2.전체흐름,C6,기호,SION ─▶ Divis,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ SetChangeControl(GetSSPInnerTable ×8, GROUP_ID·USER_ID 필터)
+│               ├─ SetChangedControl ─▶ SSP.SSP0021_GET_SHIPMENT_DIVISION ─▶ Division 콤보
+│               └─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE   ─▶ Bucket 콤보
+└─ CreateSpread ─ InitSpread ─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN ─▶ 날짜 헤더
+▼",문장
+2.전체흐름,C6,기호,─▶ DM.DM,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ SetChangeControl(GetSSPInnerTable ×8, GROUP_ID·USER_ID 필터)
+│               ├─ SetChangedControl ─▶ SSP.SSP0021_GET_SHIPMENT_DIVISION ─▶ Division 콤보
+│               └─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE   ─▶ Bucket 콤보
+└─ CreateSpread ─ InitSpread ─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN ─▶ 날짜 헤더
+▼",문장
+2.전체흐름,C6,기호,DE   ─▶ Bucke,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ SetChangeControl(GetSSPInnerTable ×8, GROUP_ID·USER_ID 필터)
+│               ├─ SetChangedControl ─▶ SSP.SSP0021_GET_SHIPMENT_DIVISION ─▶ Division 콤보
+│               └─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE   ─▶ Bucket 콤보
+└─ CreateSpread ─ InitSpread ─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN ─▶ 날짜 헤더
+▼",문장
+2.전체흐름,C6,기호,itle ─▶ SCP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ SetChangeControl(GetSSPInnerTable ×8, GROUP_ID·USER_ID 필터)
+│               ├─ SetChangedControl ─▶ SSP.SSP0021_GET_SHIPMENT_DIVISION ─▶ Division 콤보
+│               └─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE   ─▶ Bucket 콤보
+└─ CreateSpread ─ InitSpread ─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN ─▶ 날짜 헤더
+▼",문장
+2.전체흐름,C6,기호,SPAN ─▶ 날짜 헤더,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ SetChangeControl(GetSSPInnerTable ×8, GROUP_ID·USER_ID 필터)
+│               ├─ SetChangedControl ─▶ SSP.SSP0021_GET_SHIPMENT_DIVISION ─▶ Division 콤보
+│               └─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE   ─▶ Bucket 콤보
+└─ CreateSpread ─ InitSpread ─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN ─▶ 날짜 헤더
+▼",문장
+2.전체흐름,C7,기호,nged ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Division 변경 ─ clbDivision_ID_SelectedIndexChanged
+Company 변경  ─ clbCompanyID_SelectedIndexChanged ─▶ SSP.SSP0021_GET_SHIPMENT_FROM_SITE (From Site)
+└▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN
+Plan-date 변경 ─ cboPlanDate_SelectedIndexChanged ─▶ Period(FROM/TO) + SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN
+Bucket/Sum 변경 ─ SetSpreadColumn (열 표시만 전환, DB 호출 없음)
+▼",문장
+2.전체흐름,C7,기호,ite) └▶ SCP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Division 변경 ─ clbDivision_ID_SelectedIndexChanged
+Company 변경  ─ clbCompanyID_SelectedIndexChanged ─▶ SSP.SSP0021_GET_SHIPMENT_FROM_SITE (From Site)
+└▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN
+Plan-date 변경 ─ cboPlanDate_SelectedIndexChanged ─▶ Period(FROM/TO) + SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN
+Bucket/Sum 변경 ─ SetSpreadColumn (열 표시만 전환, DB 호출 없음)
+▼",문장
+2.전체흐름,C7,기호,nged ─▶ Perio,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Division 변경 ─ clbDivision_ID_SelectedIndexChanged
+Company 변경  ─ clbCompanyID_SelectedIndexChanged ─▶ SSP.SSP0021_GET_SHIPMENT_FROM_SITE (From Site)
+└▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN
+Plan-date 변경 ─ cboPlanDate_SelectedIndexChanged ─▶ Period(FROM/TO) + SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN
+Bucket/Sum 변경 ─ SetSpreadColumn (열 표시만 전환, DB 호출 없음)
+▼",문장
+2.전체흐름,C9,기호,열)  ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,AIL  ─▶ Shipm,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,TAIL ─▶ Stock,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,─▶ oWMS,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,─▶ Hold,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,TOCK ─▶ MES S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C9,기호,lick ─▶ 위 상세,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SpdMain_CellDoubleClick
+├─ MEASURE=SHIP_PLAN (날짜 열)  ─▶ SSP.SSP0021_GET_SHIPMENT_PLAN_DETAIL  ─▶ Shipment Plan Detail
+├─ BOH_QTY & BOH_TYPE=ERP       ─▶ SSP.SSP0021_GET_STOCK_LOCATION_DETAIL ─▶ Stock Location Detail
+├─ BOH_QTY & BOH_TYPE=oWMS      ─▶ SSP.SSP0021_GET_OWMS_DETAIL           ─▶ oWMS Detail
+├─ BOH_QTY & BOH_TYPE=HOLD      ─▶ SSP.SSP0021_GET_HOLD_STOCK            ─▶ Hold stock
+└─ BOH_QTY & BOH_TYPE=MES       ─▶ SSP.SSP0021_GET_MES_STOCK_DETAIL / SSP.SSP0021_GET_MES_STOCK ─▶ MES Stock ",문장
+2.전체흐름,C11,기호,s) ├─ ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,줄) ├─ ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,eTime ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,usChk ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,├─ ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,├─ ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,nSoNo ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,No    ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,ckNew ▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+2.전체흐름,C11,기호,▶ SSP.P,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Detail
+├─ Validation_Check (shipment_confirm_qty, shipment_date, TRANSPORT_MODE, remarks2, remarks)
+├─ ▶ SSP.SSP0021_SAVE_SHIPMENT_REQUEST_CONFIRM (2664줄)
+├─ ▶ SSP.SSP0021_SAVE_HOLD_STOCK_DATA (2822줄, DB 미존재)
+├─ GetERPInterface
+│    ├─ ChkConfirmChangeTime ▶ SSP.SCM_SSP_CHECK_CONFIRM_CHANGETIME
+│    ├─ GetErpSoNoCnt        ▶ SSP.SSP0021_GET_ERP_SO_NO_CNT (CNT)
+│    ├─ GetShipmentStatusChk ▶ SSP.SSP0021_GET_SHIPMENT_STATUS (Tables[0~2].CONFIRM_ID)
+│    ├─ ▶ SSP.SCM_SSP_ANL_S",문장
+4.MATRIX_Division,A13,수식어,ision 모두 표시 컬럼,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"9개 시트 × 14개 division 모두 표시 컬럼 수가 같다(Hold stock 10, Hold stock Detail 10, MES Stock 9, MES Stock Detail 13, oWMS Detail 25, Shipment Plan 8, Shipment Plan Detail 42, Shipment Result 18, Stock Location Detail 20).",문장

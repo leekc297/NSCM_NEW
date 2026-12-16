@@ -536,8 +536,8 @@
         },
         "vibeManager.agentModel": {
           "type": "string",
-          "default": "claude-opus-5-5",
-          "description": "3단계 Agent 모델 (agent.ps1 -Model → claude -p --model). VMU 대화·자동 보완에는 영향 없음(그쪽은 claudeModel/드롭다운). 기본 Opus 5.5 (2026-10-20 변경, 이전 claude-sonnet-4-5)"
+          "default": "",
+          "description": "3단계 Agent 모델 (agent.ps1 -Model → claude -p --model). VMU 대화·자동 보완에는 영향 없음(그쪽은 claudeModel/드롭다운). 비우면 모델 목록의 최상위 Opus 를 씀 (2026-12-16 변경, 이전 기본 claude-opus-5-5)"
         },
         "vibeManager.excludeScreenPatterns": {
           "type": "array",

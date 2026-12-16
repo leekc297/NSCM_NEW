@@ -1,0 +1,32 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C8,기호,tton ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"FindButton ─▶ SSP.SSP0022_GET_SHIPMENT_PSI ─▶ spdMain [Shipment Request(Electrode)]
+│      ├─ 표시 토글(재조회 없음): rdButton_Changed / chkSum_CheckedChanged / cboBucketType / chkPastPeriod
+│      └─ SpdMain_CellDoubleClick ─▶ SSP.SSP0022_GET_SHIPMENT_PSI (재조회)
+│",문장
+2.전체흐름,C8,기호,_PSI ─▶ spdMa,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"FindButton ─▶ SSP.SSP0022_GET_SHIPMENT_PSI ─▶ spdMain [Shipment Request(Electrode)]
+│      ├─ 표시 토글(재조회 없음): rdButton_Changed / chkSum_CheckedChanged / cboBucketType / chkPastPeriod
+│      └─ SpdMain_CellDoubleClick ─▶ SSP.SSP0022_GET_SHIPMENT_PSI (재조회)
+│",문장
+2.전체흐름,C8,기호,lick ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"FindButton ─▶ SSP.SSP0022_GET_SHIPMENT_PSI ─▶ spdMain [Shipment Request(Electrode)]
+│      ├─ 표시 토글(재조회 없음): rdButton_Changed / chkSum_CheckedChanged / cboBucketType / chkPastPeriod
+│      └─ SpdMain_CellDoubleClick ─▶ SSP.SSP0022_GET_SHIPMENT_PSI (재조회)
+│",문장
+2.전체흐름,C10,기호,tton ─▶ biz:C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"InsertButton ─▶ biz:CommonData.CommonDataList[PlantByElectordeShipFromSite/ToSite]
+│   셀 편집·붙여넣기 ─▶ SSP.SSP0022_GET_ITEM_POPUP (BOD 정보 채움)
+│   (팝업) SSP0022_BodItemPopup / SSP0022_ShipmentRequestPopup: 여는 지점 확인 필요
+│",문장
+2.전체흐름,C10,기호,붙여넣기 ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"InsertButton ─▶ biz:CommonData.CommonDataList[PlantByElectordeShipFromSite/ToSite]
+│   셀 편집·붙여넣기 ─▶ SSP.SSP0022_GET_ITEM_POPUP (BOD 정보 채움)
+│   (팝업) SSP0022_BodItemPopup / SSP0022_ShipmentRequestPopup: 여는 지점 확인 필요
+│",문장
+2.전체흐름,C12,기호,tton ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─▶ SSP.SSP0022_SAVE_SHIPMENT_REQUEST
+│   ├─ SaveData_Detail → SSP.SSP0022_GET_REQUEST_DETAIL (재조회)
+│   └─ SaveData        → SSP.SSP0022_GET_SHIPMENT_PSI   (재조회)
+│",문장
+3.VALIDATION취합,E24,기호,자료에 없음 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"필수 표시, Company*, Division*, Plan-date*, Period* / 상세·Excel·팝업 시트 '*' 컬럼, 검증 코드와 메시지 문구는 분석 자료에 없음 → 확인 필요",문장
+3.VALIDATION취합,E29,기호,자료에 없다 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"필수값: 영역: 상단 조회조건, 필수 표시 항목: Company*, Division*, Plan-date*, Period*, 근거: props.csv Text (1차 web_components §2-1), '*'를 검사하는 코드(메시지·차단)는 분석 자료에 없다 → 확인 필요",문장
+3.VALIDATION취합,E52,소개·맺음,체 순)는 다음과 같다.,'다음과 같다' 삭제 — 바로 내용 쓰기,저장·입력 규칙: 저장 SP SSP0022_SAVE_SHIPMENT_REQUEST의 처리 순서(참조 객체 순)는 다음과 같다.,문장
+3.VALIDATION취합,E61,소개·맺음,는 객체는 아래와 같다.,'다음과 같다' 삭제 — 바로 내용 쓰기,SP 분기 조건: SSP0022_GET_SHIPMENT_PSI가 쓰는 객체는 아래와 같다.,문장
+3.VALIDATION취합,E71,기호,자료에 없다 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),SP 분기 조건: 위 객체가 어떤 파라미터 조건으로 분기하는지(예: Delegate Model / Team Leader / Part Leader 체크가 SP 인자로 연결되는지)는 분석 자료에 없다 → 확인 필요.,문장
+3.VALIDATION취합,E72,기호,출되지 않았다 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SP 분기 조건: SSP0022_GET_REQUEST_DETAIL, SSP0022_GET_STOCK_DETAIL은 동적 SQL이라 분기와 참조 테이블이 추출되지 않았다 → 확인 필요.",문장
+8.가시성_LAYER종속,A9,수식어,ode)가 실제로 어느 팝업에,삭제,하드코딩 시트 Project / Shipment Reqeust(Electrode)가 실제로 어느 팝업에 있는지.,문장

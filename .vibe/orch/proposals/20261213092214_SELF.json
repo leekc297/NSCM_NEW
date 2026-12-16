@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:22:14+09:00",
   "ms": 1797121334585,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "doc spec pack.json planned 에 이미 있는 생성기 n개가 추가 예정으로 남음",
   "title": "doc-spec pack.json planned 에 이미 있는 생성기 4개가 추가 예정으로 남음",
   "evidence": "tools/packs/spec/doc-spec/pack.json planned 의 spec_xlsx.py, spec_md.py, spec_build.py, spec_crosscheck.py 가 gen 폴더에 있음(2026-12-13 09:21 ls). selftest.js 출력 'INFO 생성기 4개 중 아직 없음 0개'. planned_note 는 '생성기는 뒤 개선안에서 추가'로 남음",
@@ -18,12 +18,91 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:58:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:58:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0558"
+    },
+    {
+      "at": "2026-12-16T05:58:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:59:30+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 05:59:02 node -e JSON.parse → 'json ok'. node tools/packs/spec/doc-spec/selftest.js → 반영 전 '결과 5/5 통과'(T4 3개, T5 4개 중 통과 4개) → 반영 뒤 '결과 5/5 통과'(같음) · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T05-58-24_20261213092214SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.6160216000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/spec/doc-spec/pack.json",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-grid/tanstack-table-v8/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:09:33+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216060933_SELF 로 다시 올림(자동 반영). 원인 안 작성(2026-12-13 09:22) 뒤 11:10 에 반영된 20261205171908_SELF 가 tools/packs/spec/doc-spec/selftest.js:56-72 T5 를 넣음. T5 는 pack.planned 의 생성기마다 python --selftest 를 실행함(머리 주석 selftest.js:9). planned 를 members 로 옮겨 비우면 생성기 4개 자기 시험과 T5 판정이 빠지므로 반영 세션이 이동을 하지 않았고, 이동을 전제로 한 기대값 'T4 members 7개, INFO 생성기 0개, 결과 4/4' 가 맞지 않아 v1 fail(2026-12-16 05:59:02 측정 = 'T4 members 3개, T5 4개 중 통과 4개, 결과 5/5 통과'). VMO 가 편집을 되돌려 지금 pack.json:31 planned_note 는 '생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증' 그대로임"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205174122_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368297631,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797368304289,
+  "aiEndMs": 1797368367156,
+  "verifyJudge": {
+    "at": "2026-12-16T05:59:30+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "node tools/packs/spec/doc-spec/selftest.js 반영 전(05:58:37) → 반영 뒤(05:59:02) 같음: 'PASS T4 members | 3개 · 없음 0개', 'PASS T5 생성기 자기 시험 | 4개 중 통과 4개', '결과 5/5 통과'. 기대값 'T4 members 7개', 'INFO 생성기 0개', '결과 4/4'는 planned → members 이동을 전제로 한 값임. 이동이 selftest.js:56-72 T5(20261205171908_SELF, 2026-12-13 11:10 반영)와 충돌해 이동하지 않았으므로 기대와 다름"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/pack.json"
+    ],
+    "verify_result": "2026-12-16 05:59:02 node -e JSON.parse → 'json ok'. node tools/packs/spec/doc-spec/selftest.js → 반영 전 '결과 5/5 통과'(T4 3개, T5 4개 중 통과 4개) → 반영 뒤 '결과 5/5 통과'(같음)",
+    "obsolete": null,
+    "note": "일부 충돌이라 남은 부분만 반영함. planned 4개를 members 로 옮기고 planned 를 비우는 부분은 하지 않음. 근거 = tools/packs/spec/doc-spec/selftest.js:56-72 T5 가 pack.planned 의 생성기마다 python --selftest 를 실행함(20261205171908_SELF, CHANGELOG.md:1951-1955, 2026-12-13 11:10 반영, 이 안 작성 09:22 이후). 옮기면 생성기 4개 자기 시험과 T5 판정이 빠짐. 반영한 것 = planned_note 1줄을 현재 상태(생성기 4개 있음, T5 가 목록을 씀)로 고침. 기대값이 이동 전제라 v1 은 fail 로 냄. 이 문장 변경을 되돌려도 selftest 결과는 같음"
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T06:09:32+09:00",
+    "decision": "revise",
+    "cause": "안 작성(2026-12-13 09:22) 뒤 11:10 에 반영된 20261205171908_SELF 가 tools/packs/spec/doc-spec/selftest.js:56-72 T5 를 넣음. T5 는 pack.planned 의 생성기마다 python --selftest 를 실행함(머리 주석 selftest.js:9). planned 를 members 로 옮겨 비우면 생성기 4개 자기 시험과 T5 판정이 빠지므로 반영 세션이 이동을 하지 않았고, 이동을 전제로 한 기대값 'T4 members 7개, INFO 생성기 0개, 결과 4/4' 가 맞지 않아 v1 fail(2026-12-16 05:59:02 측정 = 'T4 members 3개, T5 4개 중 통과 4개, 결과 5/5 통과'). VMO 가 편집을 되돌려 지금 pack.json:31 planned_note 는 '생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증' 그대로임",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T06-08-43_claude_orch.log",
+    "costUsd": 0.6611720000000001,
+    "sec": 49
+  },
+  "supersededBy": "20261216060933_SELF"
 }

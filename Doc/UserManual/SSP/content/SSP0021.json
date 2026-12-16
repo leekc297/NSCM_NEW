@@ -1,0 +1,145 @@
+{
+ "id": "SSP0021",
+ "uiName": "SSP Plan(Auto & ESS)",
+ "menuPath": "SSP> Shipping Schedule> SSP Plan(Auto & ESS)",
+ "captures": [
+  "captures/SSP0021.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0021/",
+  "Doc/asisfacts/screens/SSP0021/",
+  "Doc/gen/SSP0021/"
+ ],
+ "buttons": [
+  "calendar:SEARCH",
+  "confirmDetail:SEARCH",
+  "division:SEARCH",
+  "fromSite:SEARCH",
+  "holdStock:SEARCH",
+  "main:CHECK_CONFIRM_CHANGETIME",
+  "main:DELETE",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+  "main:EDIT",
+  "main:ERP_ERROR_CONFIRM",
+  "main:GET_ERP_SO_NO_CNT",
+  "main:GET_ORDER_DETAIL",
+  "main:GET_REQ_DRAFTING",
+  "main:GET_SHIPMENT_STATUS",
+  "main:IF_CHECK",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SAVE_SHIPMENT_REQUEST_DRAFTING",
+  "main:SEARCH",
+  "main:USER_CHECK",
+  "mesStock:SEARCH",
+  "mesStockDetail:SEARCH",
+  "owmsDetail:SEARCH",
+  "planDetail:SAVE",
+  "planDetail:SEARCH",
+  "shipmentResult:SEARCH",
+  "stockDetail:SEARCH"
+ ],
+ "definition": "Auto, ESS 출하계획을 From Site, Model, 일자별 PSI 로 조회하고 Shipment Plan Detail 에서 출하 수량, 일자 변경요청을 저장하는 화면",
+ "pages": [
+  {
+   "title": "SSP Plan(Auto & ESS)",
+   "keyPoint": "Shipment Plan 그리드는 조회 전용임. 수정은 Shipment Plan Detail 에서 Status 가 C 이고 ERP DO 가 만들어지지 않은 행만 할 수 있음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.525,
+     "y": 0.225
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.262
+    },
+    {
+     "no": 4,
+     "x": 0.145,
+     "y": 0.66
+    },
+    {
+     "no": 5,
+     "x": 0.145,
+     "y": 0.7
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Company, Plan Date, Period: 필수",
+      "Company 를 바꾸면 From Site 목록이 다시 채워짐",
+      "Plan Date 를 고르면 Period 가 채워지며 Period 는 입력 불가",
+      "From Site: 복수 선택 가능",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 바꾸면 다시 조회하지 않고 일자, 주, 월 열 표시만 바뀜",
+      "Model/Nickname: 직접 입력하거나 돋보기를 눌러 팝업에서 고름",
+      "필수 값이 비어 있으면 \"Please enter the required fields.\" 메시지 표시"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Sum: 체크하면 주, 월 합계 열이 같이 보임",
+      "Measure(Insert 왼쪽 아이콘): Shipment Plan 그리드에 보일 Measure 를 고름",
+      "Insert(F8): Shipment Plan Detail 에서 Status 가 C 인 행을 골라 누르면 그 행을 복사한 새 행이 생김. Shipment Qty 는 0 으로 채워짐",
+      "Delete(F9): 동작 없음",
+      "Save(F7): Shipment Plan Detail 수정분을 저장함. \"Are you sure you want to confirm the shipping plan change requests?\" 확인 뒤 저장됨. 바뀐 행이 없으면 \"No modifications have been made.\" 메시지 표시",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음. Excel 은 Shipment Plan 그리드를 내려받음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment Plan 그리드",
+     "lines": [
+      "Div, From Site, Model, Nick Name, BOH, PSI, Measure 와 일자 열로 구성됨. 열 제목은 주차(W49 등)와 일자 2단임",
+      "BOH 셀 더블클릭: 재고 구분이 ERP 면 Stock Location Detail, oWMS 면 oWMS Detail, MES 면 MES Stock 탭이 조회됨",
+      "Measure 가 SHIP_PLAN 인 행의 일자 셀 더블클릭: 그 행의 From Site, Model 과 클릭한 일자로 Shipment Plan Detail 이 조회됨"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "아래 상세 조회 조건",
+     "lines": [
+      "Shipment Date: 필수. 위쪽 Period 범위 안에서만 입력됨",
+      "Model/Nickname, Requestor: 직접 입력하거나 돋보기를 눌러 팝업에서 고름",
+      "고른 탭에 따라 보이는 조건이 바뀜. Shipment Result 탭은 Result Type, MES Stock Detail 탭은 LOT ID 조건이 나옴",
+      "Search: 지금 고른 탭만 다시 조회함"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "Shipment Plan Detail 탭",
+     "lines": [
+      "필수 입력: Shipment Qty, Shipment Date, Trans Mode(제목 앞 빨간 점)",
+      "고칠 수 있는 칸: Shipment Qty, Shipment Date, Trans Mode, Building, Remarks, Change Reason, Reason Detail",
+      "같은 SO No 를 가진 행은 한 행을 고치면 나머지 행에도 같은 값이 들어감",
+      "ERP DO 가 만들어진 행을 고치면 편집 차단 메시지 표시",
+      "Trans Mode 가 비어 있으면 \"{0} value is required.\" 메시지 표시. 수량, 일자를 바꾸고 Change Reason 을 고르지 않으면 저장되지 않음",
+      "Model, Project Code: 새 행에서 더블클릭하면 찾기 팝업이 열림",
+      "SO No 더블클릭: ERP Order Detail 팝업이 열림. Change Request No 더블클릭: 변경요청 상세 팝업이 열림",
+      "ERP 중단 기간에는 \"The SSP shipment change request cannot be used during the ERP system downtime below. {0}\" 메시지가 뜨고 저장되지 않음",
+      "직전 저장 뒤 2분 안에 다시 저장하면 \"Due to ERP I/F, changes can be made after 2 minutes of previous work.\" 메시지 표시",
+      "기준정보가 없으면 \"기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?\" 메시지가 뜨고, 예를 누르면 SSP 매뉴얼이 열림",
+      "Stock Location Detail, oWMS Detail, MES Stock, MES Stock Detail, Shipment Result 탭은 조회만 함"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Div, Company, Plan Date 기준 출하계획(Shipment Plan)을 Measure 행과 일자 열로 보여주고, 아래 탭에서 출하계획 상세와 재고, 출하실적을 조회함",
+  "위쪽 조회 조건, Shipment Plan 그리드, 아래 상세 조회 조건, Shipment Plan Detail, Stock Location Detail, oWMS Detail, MES Stock, MES Stock Detail, Shipment Result 탭으로 구성됨",
+  "Search → Shipment Plan 셀 더블클릭 또는 아래 Search → Shipment Plan Detail 에서 Shipment Qty, Shipment Date, Trans Mode, Change Reason 수정 → Save 순서로 작업함",
+  "Save 하면 출하 변경요청(Drafting)이 등록되고 ERP I/F 로 전송됨"
+ ]
+}

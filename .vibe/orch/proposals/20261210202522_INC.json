@@ -159,7 +159,9 @@
     }
   ],
   "recurSig": {
-    "rules": [],
+    "rules": [
+      "R12|S13|U21|대상 어긋남"
+    ],
     "funcs": [
       {
         "file": "orch-usercheck.js",
@@ -170,13 +172,7 @@
         "fn": "applyFailNa"
       }
     ],
-    "events": [
-      {
-        "type": "selfcheck.autoapply",
-        "noRunId": false,
-        "running": false
-      }
-    ]
+    "events": []
   },
   "kind": "fix",
   "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-improve.js",

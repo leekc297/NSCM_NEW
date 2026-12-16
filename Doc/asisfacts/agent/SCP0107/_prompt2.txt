@@ -1,0 +1,875 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 5개 전부 원문 등장: `SCM.SCM0002_GET_TITLESET_POPUP`, `SCP.SCP0083_GET_DIO_REPORT_H`, `biz:CommonData.YesOrNo`, `SCP.SCP0104_GET_SPREAD_TITLE`, `SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY|SCP.SCP0107_GET_CAPA_TEEP_ELTR`
+2. business_analysis.md 에 SP 4개 전부 등장: `SCM0002_GET_TITLESET_POPUP`, `SCP0083_GET_DIO_REPORT_H`, `SCP0104_GET_SPREAD_TITLE`, `SCP0107_GET_CAPA_TEEP_ASSEMBLY`
+3. screen_design.md 에 컨트롤 24개 전부 등장: `spdBase`, `spdBase_Sheet1`, `spdUser`, `spdUser_Sheet1`, `btnRight`, `btnLeft`, `usrButtonList2`, `usrButtonList1`, `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `clbLine`, `clbOperation`, `clbFactory`, `clbPlant`, `clbSite`, `cboVersion`, `clbElectrodeType`, `cboVersionSeq`, `txtPlanType`, `clbDivision`, `spdMain`, `spdMain_Sheet1`, `btnColumn`
+4. screen_design.md 에 시트 4개 전부 등장: `ASSEMBLY`, `ELTR`, `SpdBase`, `SpdUser`
+5. screen_design.md 에 이벤트 핸들러 11개와 엔드포인트 전부 등장: `Form_Load`, `clbDivision_SelectedIndexChanged`, `cboVersion_SelectedIndexChanged`, `cboVersionSeq_SelectedIndexChanged`, `clbSite_SelectedIndexChanged`, `clbPlant_SelectedIndexChanged`, `clbFactory_SelectedIndexChanged`, `clbLine_SelectedIndexChanged`, `clbOperation_SelectedIndexChanged`, `rgrpDivisionType_SelectedIndexChanged`, `btnColumn_Click`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0107-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0107 AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 내용 |
+|---|---|
+| 화면ID | SCP0107 |
+| 도메인 | SCP |
+| 메인 클래스 | SCP0107_CAPA_TEEP_Report |
+| 팝업 클래스 | SCP0107_CAPAReportPopup (폼 Text "CAPA Column Setting") |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj |
+| .sln 등록 | 미등록 (files.csv sln_registered=N), current 로 취급함 |
+| 호출 SP | 5종, 이름이 전부 GET 으로 시작함. 저장 SP 호출 없음 |
+| 주석 처리됨 호출 | 0건 |
+
+### 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs | 1781 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs | 950 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs | 480 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs | 317 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\Properties\AssemblyInfo.cs | 37 |
+| shared | 없음 | |
+| legacy | 없음 | |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+
+| 클래스 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 |
+|---|---|---|---:|---|---|
+| SCP0107_CAPA_TEEP_Report | event:this.Load | Form_Load > CreateSpread > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH |
+| SCP0107_CAPA_TEEP_Report | event:this.clbDivision.SelectedIndexChanged | clbDivision_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH |
+| SCP0107_CAPA_TEEP_Report | event:this.cboVersion.SelectedIndexChanged | cboVersion_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH |
+| SCP0107_CAPA_TEEP_Report | event:this.cboVersionSeq.SelectedIndexChanged | cboVersionSeq_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH |
+| SCP0107_CAPA_TEEP_Report | event:this.rgrpDivisionType.SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH |
+| SCP0107_CAPA_TEEP_Report | event:this.btnColumn.Click | btnColumn_Click > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH |
+| SCP0107_CAPA_TEEP_Report | button:FindButton | FindButton > FindData > FindDataMain > SetQueryInfoGet | 1598 | SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY \| SCP.SCP0107_GET_CAPA_TEEP_ELTR | MATCH_PATTERN |
+| SCP0107_CAPA_TEEP_Report | unreached (진입점 미연결) | <field:dtYesOrNo> | 70 | biz:CommonData.YesOrNo | BIZ_MATCH |
+| SCP0107_CAPAReportPopup | ctor:.ctor | .ctor > GetTitleSet | 410 | SCM.SCM0002_GET_TITLESET_POPUP | MATCH |
+| SCP0107_CAPAReportPopup | button:FindButton | FindButton > FindData | 445 | SCP.SCP0083_GET_DIO_REPORT_H | MATCH |
+
+메인 조회 엔드포인트 원문: SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY|SCP.SCP0107_GET_CAPA_TEEP_ELTR
+
+- SetQueryInfoGet:1598 의 원문 값은 `SCP.SCP0107_GET_CAPA_TEEP_{?_sheet_name}` 임. 시트 이름이 SP 이름 끝자리를 정함
+- 후보 2건(ASSEMBLY, ELTR)이 패턴과 일치함. 실행 때 어느 SP 가 불리는지는 _sheet_name 값으로 결정됨
+- 그리드 머리글 갱신(SCP0104_GET_SPREAD_TITLE)은 Form_Load 1번, 조회조건 4종 변경 때마다, btnColumn 클릭 때 호출됨
+
+## 3. 엔드포인트 전체
+
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 테이블, 함수 |
+|---|---|---:|---|---|
+| SCM.SCM0002_GET_TITLESET_POPUP | MATCH | 1 | SCM0002_GET_TITLESET_POPUP | EXEC SCM0002_SET_DEFAULT_TITLESET_POPUP, FN_SCM_SYS_NVL, SELECT SCM_MST_SHEET_COLUMNS, SCM_MST_TITLESET_USER, SCM_MST_SHEET_MEASURE, INSERT SCM_MST_TITLESET_USER |
+| SCP.SCP0083_GET_DIO_REPORT_H | MATCH | 1 | SCP0083_GET_DIO_REPORT_H | 동적 SQL(DYNAMIC@SCP0083_GET_DIO_REPORT_H)만 추출됨. 참조 테이블 확인 필요 |
+| SCP.SCP0104_GET_SPREAD_TITLE | MATCH | 1 | SCP0104_GET_SPREAD_TITLE | FN_SCP0104_GET_SPREAD_TITLE, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_SYS_CALENDAR_M |
+| SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY \| SCP.SCP0107_GET_CAPA_TEEP_ELTR | MATCH_PATTERN | 1 | SCP0107_GET_CAPA_TEEP_ASSEMBLY, SCP0107_GET_CAPA_TEEP_ELTR | 실테이블 10개(SCP_MST_CAPA_LINE, SCP_MST_CAPA_VERSION, SCP_MST_CAPA_LOSS_PLAN_LN_CUTF, SCP_MST_CAPA_ELTR_LINE, SCP_MST_CAPA_ELTR_LOSS_PLAN_LN_CUTF, SCM_MST_OPERATION_SN, SCM_MST_SHEET_MEASURE, SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_SYS_CALENDAR_M), 임시 테이블 25개, 함수 FN_SCP0104_GET_SPREAD_TITLE, STRING_SPLIT, SCM_ARR_SPL_CNT, 동적 SQL 2곳 |
+| biz:CommonData.YesOrNo | BIZ_MATCH | 1 | 없음 | Data.Common[case Type.YesOrNo] > Data.CallBizData 경유. 원본 테이블 확인 필요 |
+
+- SCP0083_GET_DIO_REPORT_H 는 화면ID가 SCP0083 인 SP 임. SCP0107 팝업 FindData:445 가 이 SP 를 호출함
+- SCM0002_GET_TITLESET_POPUP 은 이름이 GET 이지만 SCM0002_SET_DEFAULT_TITLESET_POPUP 을 거쳐 SCM_MST_TITLESET_USER 에 INSERT 함
+
+## 4. 이벤트 배선
+
+| 클래스 | 대상 | 이벤트 | 핸들러 | 배선 위치 | 엔드포인트 |
+|---|---|---|---|---|---|
+| SCP0107_CAPAReportPopup | this | Load | Form_Load | .ctor:82 | 경로 미추출 |
+| SCP0107_CAPA_TEEP_Report | this | Load | Form_Load | .ctor:787 | SCP.SCP0104_GET_SPREAD_TITLE |
+| SCP0107_CAPA_TEEP_Report | clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitEvent:1321 | SCP.SCP0104_GET_SPREAD_TITLE |
+| SCP0107_CAPA_TEEP_Report | cboVersion | SelectedIndexChanged | cboVersion_SelectedIndexChanged | InitEvent:1322 | SCP.SCP0104_GET_SPREAD_TITLE |
+| SCP0107_CAPA_TEEP_Report | cboVersionSeq | SelectedIndexChanged | cboVersionSeq_SelectedIndexChanged | InitEvent:1323 | SCP.SCP0104_GET_SPREAD_TITLE |
+| SCP0107_CAPA_TEEP_Report | clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | InitEvent:1324 | 경로 미추출 |
+| SCP0107_CAPA_TEEP_Report | clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | InitEvent:1325 | 경로 미추출 |
+| SCP0107_CAPA_TEEP_Report | clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | InitEvent:1326 | 경로 미추출 |
+| SCP0107_CAPA_TEEP_Report | clbLine | SelectedIndexChanged | clbLine_SelectedIndexChanged | InitEvent:1327 | 경로 미추출 |
+| SCP0107_CAPA_TEEP_Report | clbOperation | SelectedIndexChanged | clbOperation_SelectedIndexChanged | InitEvent:1328 | 경로 미추출 |
+| SCP0107_CAPA_TEEP_Report | rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | InitEvent:1330 | SCP.SCP0104_GET_SPREAD_TITLE |
+| SCP0107_CAPA_TEEP_Report | btnColumn | Click | btnColumn_Click | InitEvent:1331 | SCP.SCP0104_GET_SPREAD_TITLE |
+
+- clbElectrodeType(Line Type)은 이벤트 배선 없음
+- clbSite, clbPlant, clbFactory, clbLine, clbOperation 핸들러 5개는 엔드포인트 경로가 추출되지 않음. 하위 목록 갱신 여부 확인 필요
+- RefreshLine(1041~1070)이 _dt 의 CODE, SEQ1, SEQ2 를 읽음. 어느 핸들러가 부르는지 확인 필요
+
+## 5. Grid 구성 방식
+
+구성 방식: `HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)`
+
+### 5-1. 메인 spdMain
+- CreateSpread:1190 이 `foreach(kvp in this._SHEETS)` 로 시트를 만듦(머리글 3행). 시트 이름은 kvp.Key 이며 _SHEETS 키 값은 확인 필요
+- RefreshSheetHeader:1277 GetSpdTitle(SCP0104_GET_SPREAD_TITLE)이 COLUMN_NAME, SORT_ORDER_NO 를 읽음
+- RefreshSheetHeader:1279 SetSheetHeaderColumnSCP(_si, 3, refreshAllColumn, _fixed_column_name)가 메타 컬럼을 만듦
+- MergeKeyColumns:1265~1267 이 머리글 0~2행에서 라벨이 같은 이웃 컬럼을 가운데 정렬, 높이 20으로 병합함
+- SetVisibleSheetColumns:1459 SetVisibleSheetColumn(_si, IsEditMode, VER_ID, VER_SEQ …)이 표시 컬럼을 바꿈. 목록 전체는 잘려 있어 확인 필요
+- ChangeColumnNameToCodeName:814, 819 가 DataTable 컬럼 이름을 CODE, NAME 으로 바꿈
+
+### 5-2. 메타 시트(SCM_MST_SHEET_COLUMNS, SCM_MST_SHEET_MEASURE)
+
+| 시트 | 메타 컬럼 | 필수 | 기본 | 숨김 | MEASURE 행 |
+|---|---:|---:|---:|---:|---:|
+| ASSEMBLY | 25 | 3 | 14 | 8 | 28 |
+| ELTR | 25 | 1 | 15 | 9 | 28 |
+
+- division 14종(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC)에서 표시 컬럼 수 차이 없음(ASSEMBLY 17, ELTR 16)
+- 시트 사이 차이 2건
+  - ELTR_LN_TP_CD: ASSEMBLY 필수(라벨 "Line Type"), ELTR 숨김(라벨 "LineType")
+  - OPERATION_NAME: ASSEMBLY 필수, ELTR 기본
+- 파서 연결 판정은 '메타 정의만, 코드 미참조(미사용 가능)' 임. 코드가 시트 이름을 kvp.Key 변수로 쓰기 때문에 정적 연결이 안 잡힘. SP 패턴 후보가 ASSEMBLY, ELTR 와 일치하므로 사용 여부는 _SHEETS 값으로 확인 필요
+- SP 실행 결과 대조: 시트×division 28건 비교, 차이 840건(grid_diff.csv). 날짜 컬럼은 SP 가 만들어 메타에 없음
+
+### 5-3. 팝업 spdBase, spdUser
+
+| 시트 | 줄 | 컬럼 | 헤더 | 폭 | 표시 |
+|---|---:|---|---|---:|---|
+| SpdBase | 151 | COLUMN_NAME | ColumnName | 80 | false |
+| SpdBase | 152 | COLUMN_LABEL_NAME | COLUMN_LABEL_NAME | 200 | true |
+| SpdUser | 158 | COLUMN_NAME | COLUMN_NAME | 80 | false |
+| SpdUser | 159 | COLUMN_LABEL_NAME | COLUMN_LABEL_NAME | 200 | true |
+
+- InitSpread:150, 157 SetSheetHeaderColumn 을 먼저 부르고 AddTextColumn 2개를 더함. SpdBase, SpdUser 메타 행은 없음
+- SetTitleSet:304~311 이 svTarget 행에 8개 컬럼 값을 씀(COLUMN_NAME, COLUMN_LABEL_NAME, SMALL_CLASS_LABEL_NAME, LARGE_CLASS_LABEL_NAME, SORT_METHOD_CODE, SORT_ORDER_NO, USER_SORT_METHOD_CODE, USER_SELECTABLE_FLAG). 하드코딩 컬럼은 2개뿐이라 나머지 6개 컬럼 생성 위치 확인 필요
+
+## 6. 확인 필요
+
+| 번호 | 항목 | 근거 |
+|---:|---|---|
+| 1 | _SHEETS 키 값(ASSEMBLY, ELTR 외 시트 여부) | CreateSpread:1190, SetQueryInfoGet:1598 |
+| 2 | 팝업 FindData 가 SCP0083_GET_DIO_REPORT_H 를 부르는 이유와 실제 사용 여부 | POPUP FindData:445 |
+| 3 | 팝업을 여는 위치. btnColumn_Click 경로에서 팝업 호출이 추출되지 않음 | flow.csv |
+| 4 | 조회조건 7개 UsrCheckedList, UsrCombo 2개 목록 데이터 출처 | 엔드포인트 미추출 |
+| 5 | dtProgressStatusCurr(PROG_STAT) 조회 SP | GetCurrVersionProgessStatus:979 |
+| 6 | dtYesOrNo 사용처. 진입점에 연결되지 않음 | 필드 선언:70 |
+| 7 | rgrpDivisionType 항목 값, txtPlanType 값 출처 | props.csv 미기재 |
+| 8 | grid_effective 가 SpdUser COLUMN_NAME 라벨을 ColumnName 으로 기록함. 코드 158줄 헤더는 COLUMN_NAME 임 | grid_code.csv 158 |
+| 9 | grid_effective 표시 2컬럼과 코드 bVisible=false 차이. 화면 표시 컬럼은 1개로 확인 필요 | InitSpread:151, 158 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0107 React/Wijmo 컴포넌트 매핑
+
+## 1. 컨트롤 매핑 (메인 SCP0107_CAPA_TEEP_Report)
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|---|
+| cboVersion | UsrCombo | "Plan Month" (Division1) | 126×20 | Wijmo ComboBox | SelectedIndexChanged 있음 |
+| cboVersionSeq | UsrCombo | "Version" (VersionSeq) | 87×20 | Wijmo ComboBox | SelectedIndexChanged 있음 |
+| txtPlanType | TextBox | PlanType Text 미기재 | 37×21 | 읽기 전용 입력칸 | Enabled false |
+| clbDivision | UsrCheckedList | Division Text 미기재 | 148×21 | Wijmo MultiSelect | getDivision:203 GetCheckedListValue |
+| clbSite | UsrCheckedList | "Site" | 166×21 | Wijmo MultiSelect | GetCheckedListValueNone |
+| clbPlant | UsrCheckedList | "Plant" | 160×21 | Wijmo MultiSelect | GetCheckedListValueNone |
+| clbFactory | UsrCheckedList | "Building" | 246×21 | Wijmo MultiSelect | GetCheckedListValueNone |
+| clbLine | UsrCheckedList | "Line" | 265×21 | Wijmo MultiSelect | GetCheckedListValueNone |
+| clbOperation | UsrCheckedList | "Operation" | 133×21 | Wijmo MultiSelect | GetCheckedListValueNone |
+| clbElectrodeType | UsrCheckedList | "Line Type" | 133×21 | Wijmo MultiSelect | 이벤트 배선 없음 |
+| rgrpDivisionType | RadioGroup | lciDivisionType Text 미기재 | 292×24 | 라디오 그룹 | 항목 값 확인 필요 |
+| btnColumn | UsrButton | layoutControlItem1 Text "layoutControlItem1", 버튼 Text 미기재 | 300×32(항목) | 버튼 | 머리글 갱신 호출 |
+| spdMain | FpSpread | | | Wijmo FlexGrid | 시트 탭 _SHEETS 키별 |
+| usrConditionPanel1 | UsrConditionPanel | | 1346×110 | 조회조건 영역 | HidePanel 유형 |
+
+## 2. 컨트롤 매핑 (팝업 SCP0107_CAPAReportPopup)
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 후보 | 비고 |
+|---|---|---|---|---|---|
+| 폼 | Form | "CAPA Column Setting" | 600×400 | 모달 팝업 | InitControl:124 |
+| spdBase | FpSpread | | 187×94 | Wijmo FlexGrid (좌측 원본 목록) | splMain.Panel1 |
+| spdUser | FpSpread | | 181×94 | Wijmo FlexGrid (우측 선택 목록) | splMain.Panel2 |
+| btnRight | Button | Text 미기재 | 40×26 | 이동 버튼 | pnlCenterButton |
+| btnLeft | Button | Text 미기재 | 40×26 | 이동 버튼 | pnlCenterButton |
+| usrButtonList1 | UsrButtonList | | 195×28 | 하단 버튼 영역(우측) | Dock Right |
+| usrButtonList2 | UsrButtonList | | 188×28 | 없음 | Visible false |
+
+## 3. 화면 배치
+
+### 메인
+- usrConditionPanel1 Dock Top, 높이 110. 아래 spdMain 배치
+- spdMain Dock 값은 props.csv 778줄에서 잘려 확인 필요
+- 조회조건 행 구성(LayoutControlItem 폭): Division 300, Plan Month 300, Version 155, PlanType 45, Site 300, Plant 300, Building 200, Line 250, Operation 200, Line Type 200, DivisionType 300, btnColumn 300
+- usrLayoutControl1, layoutControlGroup1(657×184)은 parent 미기재. 화면 표시 여부 확인 필요
+
+### 팝업
+- splMain Orientation 은 props.csv 미기재. WinForms 기본값 Vertical 기준 좌/우 분할임
+- 디자이너 값: 폭 509 중 SplitterDistance 217, 좌측 42.6%
+- 실행 값: InitControl:127, 128 에 `this.Width / iSplitter - ((pnlCenter.Width + splMain.SplitterWidth))`, `this.Width / iSplitter - ((pnlCenter.Width + splMain.SplitterWidth) / 2)` 2개 식이 있음. iSplitter 값 확인 필요
+- ResetWidth:377 은 `this.Width / 2 - iWidth2` 로 다시 계산함
+- 우측 패널 안 pnlCenter(폭 42) Dock Left, 그 안 btnRight, btnLeft
+- pnlBottom Dock Bottom, 높이 28
+
+## 4. 시트별 Grid 컬럼 (grid_effective 기준)
+
+### ASSEMBLY (표시 17, 숨김 8)
+
+| 컬럼 | 라벨 | 구분 |
+|---|---|---|
+| ELTR_LN_TP_CD | Line Type | 필수 |
+| MEASURE_NAME | Level 2 | 필수 |
+| OPERATION_NAME | Operation Name | 필수 |
+| BASE_QTY | Base | 기본 |
+| BIZ_QTY | BP | 기본 |
+| COMPANY_ID | Company | 기본 |
+| DIVISION_ID | Div | 기본 |
+| FACTORY_NAME | Building Name | 기본 |
+| LINE_NAME | Line Name | 기본 |
+| MEASURE | Level 2 | 기본 |
+| MEASURE_GROUP | Level 1 | 기본 |
+| MEASURE_GROUP_NAME | Level 1 | 기본 |
+| OPERATION_ID | Operation | 기본 |
+| PFRSLT_QTY | Result | 기본 |
+| PLANT_NAME | Plant Name | 기본 |
+| PRE_QTY | RP | 기본 |
+| SITE_NAME | Site Name | 기본 |
+| FACTORY_ID, LINE_ID, PLANT_ID, SITE_ID, SORT_ORDER_NO, SORT_ORDER_NO_GR, VER_ID, VER_SEQ | Building, Line, Plant, Site, SORT_ORDER_NO, SORT_ORDER_NO_GR, Ver, Seq | 숨김 |
+
+### ELTR (표시 16, 숨김 9)
+
+| 컬럼 | 라벨 | 구분 |
+|---|---|---|
+| MEASURE_NAME | Level 2 | 필수 |
+| OPERATION_NAME | Operation Name | 기본 |
+| BASE_QTY, BIZ_QTY, COMPANY_ID, DIVISION_ID, FACTORY_NAME, LINE_NAME, MEASURE, MEASURE_GROUP, MEASURE_GROUP_NAME, OPERATION_ID, PFRSLT_QTY, PLANT_NAME, PRE_QTY, SITE_NAME | ASSEMBLY 와 같은 라벨 | 기본 |
+| ELTR_LN_TP_CD | LineType | 숨김 |
+| FACTORY_ID, LINE_ID, PLANT_ID, SITE_ID, SORT_ORDER_NO, SORT_ORDER_NO_GR, VER_ID, VER_SEQ | ASSEMBLY 와 같은 라벨 | 숨김 |
+
+- 두 시트 MEASURE 행 28건씩(SCM_MST_SHEET_MEASURE)
+- division 14종 표시 차이 없음
+- 날짜 컬럼은 SP 가 만듦(메타에 없음). SP 실행 대조 차이 840건(grid_diff.csv)
+- 머리글 3행, MergeKeyColumns 가 같은 라벨 이웃 컬럼을 병합함
+
+### SpdBase (팝업, 코드 하드코딩)
+
+| 컬럼 | 헤더 | 폭 | 표시 |
+|---|---|---:|---|
+| COLUMN_NAME | ColumnName | 80 | 숨김(bVisible false) |
+| COLUMN_LABEL_NAME | COLUMN_LABEL_NAME | 200 | 표시 |
+
+### SpdUser (팝업, 코드 하드코딩)
+
+| 컬럼 | 헤더 | 폭 | 표시 |
+|---|---|---:|---|
+| COLUMN_NAME | COLUMN_NAME | 80 | 숨김(bVisible false) |
+| COLUMN_LABEL_NAME | COLUMN_LABEL_NAME | 200 | 표시 |
+
+- grid_effective 는 SpdBase, SpdUser 표시 2컬럼으로 집계함. 코드 인자 기준 표시 1컬럼이라 확인 필요
+
+## 5. 시트 연결 규칙
+
+| 시트 | 연결 규칙 (파서) | 실제 연결 근거 |
+|---|---|---|
+| ASSEMBLY | 메타 정의만, 코드 미참조(미사용 가능) | SetQueryInfoGet:1598 SP 패턴 후보와 이름 일치. _SHEETS 키 확인 필요 |
+| ELTR | 메타 정의만, 코드 미참조(미사용 가능) | 같은 근거. _SHEETS 키 확인 필요 |
+| SpdBase | 코드 하드코딩 전용(메타 없음) | CreateSpread:133 |
+| SpdUser | 코드 하드코딩 전용(메타 없음) | CreateSpread:137 |
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0107 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| 순서 | AS-IS 컨트롤 | 라벨 | TO-BE 컴포넌트 | 값 추출 | 변경 이벤트 |
+|---:|---|---|---|---|---|
+| 1 | clbDivision | Division Text 미기재 | MultiSelect | getDivision:203 GetCheckedListValue | 머리글 갱신 |
+| 2 | cboVersion | Plan Month | ComboBox | 확인 필요 | 머리글 갱신 |
+| 3 | cboVersionSeq | Version | ComboBox | 확인 필요 | 머리글 갱신 |
+| 4 | txtPlanType | PlanType Text 미기재 | 읽기 전용 입력칸 | 값 출처 확인 필요 | 없음 |
+| 5 | clbSite | Site | MultiSelect | getSite:363 GetCheckedListValueNone | 핸들러 있음, 동작 확인 필요 |
+| 6 | clbPlant | Plant | MultiSelect | getPlant:401 GetCheckedListValueNone | 핸들러 있음, 동작 확인 필요 |
+| 7 | clbFactory | Building | MultiSelect | getFactory:425 GetCheckedListValueNone | 핸들러 있음, 동작 확인 필요 |
+| 8 | clbLine | Line | MultiSelect | getLine:449 GetCheckedListValueNone | 핸들러 있음, 동작 확인 필요 |
+| 9 | clbOperation | Operation | MultiSelect | getOperation:473 GetCheckedListValueNone | 핸들러 있음, 동작 확인 필요 |
+| 10 | clbElectrodeType | Line Type | MultiSelect | getElectrodeType:497 GetCheckedListValueNone | 없음 |
+| 11 | rgrpDivisionType | lciDivisionType Text 미기재 | 라디오 그룹 | 확인 필요 | 머리글 갱신 |
+
+- 컨트롤 배치 순서는 LayoutControl 좌표가 Fact Pack 에 없어 확인 필요
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 경로 | AS-IS SP | TO-BE API 후보 |
+|---|---|---|---|
+| 화면 진입 | Form_Load > CreateSpread > RefreshSheetHeader | SCP0104_GET_SPREAD_TITLE | 머리글(날짜 컬럼) 조회 API |
+| Division, Plan Month, Version, DivisionType 변경 | 각 핸들러 > BeforeFindData > RefreshSheetHeader | SCP0104_GET_SPREAD_TITLE | 머리글 조회 API 재호출 |
+| btnColumn 클릭 | btnColumn_Click > BeforeFindData > RefreshSheetHeader | SCP0104_GET_SPREAD_TITLE | 머리글 조회 API. 팝업 열기 여부 확인 필요 |
+| 조회 | FindButton > FindData > FindDataMain > SetQueryInfoGet | SCP0107_GET_CAPA_TEEP_ASSEMBLY 또는 SCP0107_GET_CAPA_TEEP_ELTR | 시트 구분 파라미터를 받는 메인 조회 API 1개 또는 시트별 2개 |
+| 팝업 열기 | SCP0107_CAPAReportPopup .ctor > GetTitleSet | SCM0002_GET_TITLESET_POPUP | 컬럼 설정 조회 API (공통 타이틀셋 API 재사용 후보) |
+| 팝업 조회 | 팝업 FindButton > FindData | SCP0083_GET_DIO_REPORT_H | 사용 여부 확인 뒤 결정 |
+| 조회조건 목록 | 미추출 | 미추출 | 콤보 메타 또는 공통 API, 확인 필요 |
+
+## 3. division별 Grid 변형
+
+| 시트 | division 14종 표시 컬럼 | 시트 사이 차이 |
+|---|---|---|
+| ASSEMBLY | 17 (차이 없음) | ELTR_LN_TP_CD 필수, OPERATION_NAME 필수 |
+| ELTR | 16 (차이 없음) | ELTR_LN_TP_CD 숨김, OPERATION_NAME 기본 |
+| SpdBase | 하드코딩 2컬럼 (COLUMN_NAME 숨김) | 팝업 좌측 |
+| SpdUser | 하드코딩 2컬럼 (COLUMN_NAME 숨김) | 팝업 우측 |
+
+- 메인 Grid 머리글 3행, 같은 라벨 병합 있음(MergeKeyColumns:1265~1267)
+- 날짜 컬럼은 SP 가 만듦. 메타 컬럼 뒤에 붙는 위치는 _fixed_column_name 기준(RefreshSheetHeader:1279)
+
+## 4. 권한(C/R/U/D) 관련 사실
+
+| 항목 | 내용 |
+|---|---|
+| 호출 SP 종류 | GET 5종. 저장, 삭제 SP 호출 없음 |
+| 쓰기 발생 지점 | SCM0002_GET_TITLESET_POPUP 이 SCM_MST_TITLESET_USER 에 INSERT 함(기본 타이틀셋) |
+| IsEditMode 참조 | SetVisibleSheetColumns:1459 |
+| 권한 메타 | TB_FX_GroupMenuAuth 5행, TB_FX_MenuItemInfo 1행, TB_FX_ProgramInfo 1행. 행 값 확인 필요 |
+
+## 5. 미확정 사항
+
+| 번호 | 항목 |
+|---:|---|
+| 1 | _SHEETS 키 값과 시트 탭 순서 |
+| 2 | 팝업 여는 위치, 팝업 FindData 의 SCP0083_GET_DIO_REPORT_H 사용 여부 |
+| 3 | 조회조건 9개 목록 데이터 출처 |
+| 4 | clbSite, clbPlant, clbFactory, clbLine, clbOperation 변경 때 하위 목록 갱신 규칙 |
+| 5 | rgrpDivisionType 항목과 기본값, DivisionType 값이 시트 선택에 쓰이는지 여부 |
+| 6 | txtPlanType 값 출처, dtProgressStatusCurr(PROG_STAT) 조회 SP |
+| 7 | 날짜 컬럼 최대 개수(Oracle 1000 컬럼 한도 대비) |
+| 8 | 팝업 SetTitleSet 이 쓰는 컬럼 8개 중 하드코딩되지 않은 6개 컬럼 생성 위치 |
+
+
+# Fact Pack — SCP0107
+# SCP0107 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+> ⚠ .sln 미등록 전용 프로젝트(current 로 취급 · files.csv sln_registered=N): 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj | 480 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj | 317 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj | 1781 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.csproj | 950 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| ctor:.ctor | .ctor > GetTitleSet | 410 | SCM.SCM0002_GET_TITLESET_POPUP | MATCH | SP SCM0002_GET_TITLESET_POPUP |
+| button:FindButton | FindButton > FindData | 445 | SCP.SCP0083_GET_DIO_REPORT_H | MATCH | SP SCP0083_GET_DIO_REPORT_H |
+| button:FindButton | FindButton > FindData > FindDataMain > SetQueryInfoGet | 1598 | SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY\|SCP.SCP0107_GET_CAPA_TEEP_ELTR | MATCH_PATTERN | SP SCP0107_GET_CAPA_TEEP_ASSEMBLY \| SP SCP0107_GET_CAPA_TEEP_ELTR |
+| event:this.btnColumn.Click | btnColumn_Click > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.cboVersion.SelectedIndexChanged | cboVersion_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.cboVersionSeq.SelectedIndexChanged | cboVersionSeq_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.clbDivision.SelectedIndexChanged | clbDivision_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.Load | Form_Load > CreateSpread > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| event:this.rgrpDivisionType.SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle | 1204 | SCP.SCP0104_GET_SPREAD_TITLE | MATCH | SP SCP0104_GET_SPREAD_TITLE |
+| unreached:(진입점 미연결) | <field:dtYesOrNo> | 70 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.YesOrNo | BIZ_MATCH | 1 |  |  |  |
+| SCM.SCM0002_GET_TITLESET_POPUP | MATCH | 1 | SP SCM0002_GET_TITLESET_POPUP | EXEC:SCM0002_GET_TITLESET_POPUP, EXEC:SCM0002_SET_DEFAULT_TITLESET_POPUP, REF:FN_SCM_SYS_NVL, SELECT:SCM_MST_SHEET_COLUMNS, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_MEASURE, INSERT:SCM_MST_TITLESET_USER |  |
+| SCP.SCP0083_GET_DIO_REPORT_H | MATCH | 1 | SP SCP0083_GET_DIO_REPORT_H | EXEC:SCP0083_GET_DIO_REPORT_H, DYNAMIC@SCP0083_GET_DIO_REPORT_H |  |
+| SCP.SCP0104_GET_SPREAD_TITLE | MATCH | 1 | SP SCP0104_GET_SPREAD_TITLE | EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M |  |
+| SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY\|SCP.SCP0107_GET_CAPA_TEEP_ELTR | MATCH_PATTERN | 1 | SP SCP0107_GET_CAPA_TEEP_ASSEMBLY \| SP SCP0107_GET_CAPA_TEEP_ELTR | EXEC:SCP0107_GET_CAPA_TEEP_ASSEMBLY, INSERT:#TBLSCP0107_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0107_PLAN_TP, SELECT:#TBLSCP0107_DATE_COLS, INSERT:#TBLSCP0107_MEASURE_ALL, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0107_MEASURE_VISIBLE, SELECT:SCM_MST_SHEET_MEASURE, INSERT:#TBLSCP0107_MEASURE, SELECT:#TBLSCP0107_MEASURE_ALL, SELECT:#TBLSCP0107_MEASURE_VISIBLE, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_VERSION, REF:STRING_SPLIT, INSERT:#TBLSCP0107_DAY_CNT, INSERT:#TBLSCP0107_RAW_TEMP_ALL, SELECT:SCP_MST_CAPA_LOSS_PLAN_LN_CUTF, INSERT:#TBLSCP0107_YYYYMM_DDN, SELECT:#TBLSCP0107_RAW_TEMP_ALL, INSERT:#TBLSCP0107_OPERATION_KEY, INSERT:#TBLSCP0107_OPERATION_TOTAL, SELECT:#TBLSCP0107_OPERATION_TOTAL, SELECT:#TBLSCP0107_YYYYMM_DDN, SELECT:#TBLSCP0107_OPERATION_KEY, REF:SCM_ARR_SPL_CNT, INSERT:#TBLSCP0107_YYYYMM_DDN_DV, INSERT:#TBLSCP0107_OPERATION_KEY_DV, INSERT:#TBLSCP0107_OPERATION_TOTAL_DV, SELECT:#TBLSCP0107_OPERATION_TOTAL_DV, SELECT:#TBLSCP0107_YYYYMM_DDN_DV, SELECT:#TBLSCP0107_OPERATION_KEY_DV, INSERT:#TBLSCP0107_RAW_ALL, SELECT:#TBLSCP0107_MEASURE, INSERT:#TBLSCP0107_RAW, SELECT:#TBLSCP0107_RAW_ALL, DYNAMIC@SCP0107_GET_CAPA_TEEP_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, EXEC:SCP0107_GET_CAPA_TEEP_ELTR, INSERT:#TBLSCP0107_EQP, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LOSS_PLAN_LN_CUTF, INSERT:#TBLSCP0107_TOTAL_KEY, SELECT:#TBLSCP0107_TOTAL_KEY, INSERT:#TBLSCP0107_TOTAL_KEY_DV, SELECT:#TBLSCP0107_TOTAL_KEY_DV, DYNAMIC@SCP0107_GET_CAPA_TEEP_ELTR |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| GetCurrVersionProgessStatus | dtProgressStatusCurr.Rows[0] | PROG_STAT |
+| RefreshLine | _dt.Rows[i] | CODE, SEQ1, SEQ2 |
+| ResetWidth | spdUser.ActiveSheet.Columns | COLUMN_LABEL_NAME |
+| SetFixColumnStatus | svSource.Columns | COLUMN_NAME |
+| SetTitleSet | svSource.Columns | COLUMN_NAME, USER_SELECTABLE_FLAG, SORT_ORDER_NO, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME, COLUMN_LABEL_NAME, SORT_METHOD_CODE, USER_SORT_METHOD_CODE |
+| SetTitleSet | svTarget.Columns | COLUMN_NAME, COLUMN_LABEL_NAME, SMALL_CLASS_LABEL_NAME, LARGE_CLASS_LABEL_NAME, SORT_METHOD_CODE, SORT_ORDER_NO, USER_SORT_METHOD_CODE, USER_SELECTABLE_FLAG |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| SetSheetHeaderColumn | InitSpread:150, InitSpread:157 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| GetCheckedListValue | getDivision:203 | CString.GetCheckedListValue | CODE |
+| GetCheckedListValueNone | getSite:363, getPlant:401, getFactory:425, getLine:449, getOperation:473, getElectrodeType:497 | CString.GetCheckedListValueNone | CODE |
+| GetSpdTitle | RefreshSheetHeader:1277 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| SetSheetHeaderColumnSCP | RefreshSheetHeader:1279 | SpreadInfo.SetSheetHeaderColumnSCP | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:82 |
+| this | Load | Form_Load | .ctor:787 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitEvent:1321 |
+| this.cboVersion | SelectedIndexChanged | cboVersion_SelectedIndexChanged | InitEvent:1322 |
+| this.cboVersionSeq | SelectedIndexChanged | cboVersionSeq_SelectedIndexChanged | InitEvent:1323 |
+| this.clbSite | SelectedIndexChanged | clbSite_SelectedIndexChanged | InitEvent:1324 |
+| this.clbPlant | SelectedIndexChanged | clbPlant_SelectedIndexChanged | InitEvent:1325 |
+| this.clbFactory | SelectedIndexChanged | clbFactory_SelectedIndexChanged | InitEvent:1326 |
+| this.clbLine | SelectedIndexChanged | clbLine_SelectedIndexChanged | InitEvent:1327 |
+| this.clbOperation | SelectedIndexChanged | clbOperation_SelectedIndexChanged | InitEvent:1328 |
+| this.rgrpDivisionType | SelectedIndexChanged | rgrpDivisionType_SelectedIndexChanged | InitEvent:1330 |
+| this.btnColumn | Click | btnColumn_Click | InitEvent:1331 |
+
+## 6. 컨트롤 (48개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 12 | Division1, layoutControlItem8, lciOperation, layoutControlItem2, lciElectrodeType, Division, VersionSeq, PlanType, layoutControlItem6, layoutControlItem4, lciDivisionType, layoutControlItem1 |
+| UsrCheckedList | 7 | clbLine, clbOperation, clbFactory, clbPlant, clbSite, clbElectrodeType, clbDivision |
+| EmptySpaceItem | 4 | emptySpaceItem12, emptySpaceItem1, emptySpaceItem5, emptySpaceItem2 |
+| FpSpread | 3 | spdBase, spdUser, spdMain |
+| SheetView | 3 | spdBase_Sheet1, spdUser_Sheet1, spdMain_Sheet1 |
+| Panel | 3 | pnlCenter, pnlCenterButton, pnlBottom |
+| Button | 2 | btnRight, btnLeft |
+| UsrButtonList | 2 | usrButtonList2, usrButtonList1 |
+| UsrLayoutControl | 2 | usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 2 | layoutControlGroup1, layoutControlGroup2 |
+| UsrCombo | 2 | cboVersion, cboVersionSeq |
+| SplitContainer | 1 | splMain |
+| ImageList | 1 | imageList1 |
+| UsrConditionPanel | 1 | usrConditionPanel1 |
+| TextBox | 1 | txtPlanType |
+| RadioGroup | 1 | rgrpDivisionType |
+| UsrButton | 1 | btnColumn |
+
+## 7. 확인 필요 (1건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+| 1598 | SetQueryInfoGet | SCP.SCP0107_GET_CAPA_TEEP_{?_sheet_name} | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 49 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_ADM_LOOKUP_MASTER_DETAIL | 2 | dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 50 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.SCM_MST_SHEET_MEASURE | 56 | dbmeta_dbo_SCM_MST_SHEET_MEASURE.csv |
+| dbo.SCM_MST_TITLESET_USER | 137 | dbmeta_dbo_SCM_MST_TITLESET_USER.csv |
+| dbo.TB_FX_Favorite | 3 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 5 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0107 | ASSEMBLY | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 | 17/0 |
+| SCM_MST_SHEET_COLUMNS | SCP0107 | ELTR | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 | 16/0 |
+| SCM_MST_SHEET_MEASURE | SCP0107 | ASSEMBLY | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 |
+| SCM_MST_SHEET_MEASURE | SCP0107 | ELTR | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 | 28/0 |
+
+실제 SP 실행 결과 대조: 28개 시트×division 비교, 차이 840건 (grid_diff.csv). 날짜 컬럼 등 SP가 생성하는 컬럼은 '메타에 없음'으로 표시됩니다.
+
+## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: SpdBase, SpdUser, {?kvp.Key}
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@InitSpread:150, SetSheetHeaderColumn@InitSpread:157, SetSheetHeaderColumnSCP@RefreshSheetHeader:1279
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitSpread |  | 151 | 하드코딩 | AddTextColumn | ColumnName | COLUMN_NAME |  |
+| InitSpread |  | 152 | 하드코딩 | AddTextColumn | COLUMN_LABEL_NAME | COLUMN_LABEL_NAME |  |
+| InitSpread |  | 158 | 하드코딩 | AddTextColumn | COLUMN_NAME | COLUMN_NAME |  |
+| InitSpread |  | 159 | 하드코딩 | AddTextColumn | COLUMN_LABEL_NAME | COLUMN_LABEL_NAME |  |
+| SetTitleSet | 0 | 304 | 표시/라벨 변경 | set:Text | Text = {?sColumnName} | COLUMN_NAME | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 305 | 표시/라벨 변경 | set:Text | Text = {?sLabelName} | COLUMN_LABEL_NAME | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 306 | 표시/라벨 변경 | set:Text | Text = {?sSLabelName} | SMALL_CLASS_LABEL_NAME | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 307 | 표시/라벨 변경 | set:Text | Text = {?sLLabelName} | LARGE_CLASS_LABEL_NAME | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 308 | 표시/라벨 변경 | set:Text | Text = {?sSortMethod} | SORT_METHOD_CODE | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 309 | 표시/라벨 변경 | set:Text | Text = {?sSortOrderNo} | SORT_ORDER_NO | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 310 | 표시/라벨 변경 | set:Text | Text = {?sUSortMethod} | USER_SORT_METHOD_CODE | foreach(i in selectIndex.Keys) |
+| SetTitleSet | 0 | 311 | 표시/라벨 변경 | set:Text | Text = {?sUserSelectedFlag} | USER_SELECTABLE_FLAG | foreach(i in selectIndex.Keys) |
+| FindData |  | 437 | 표시/라벨 변경 | SetColumnHeader | 0 | SEL_COLUMN |  |
+| ChangeColumnNameToCodeName |  | 814 | 표시/라벨 변경 | set:ColumnName | ColumnName = CODE |  | if(tbl.Columns.Contains(codeColumnName)) |
+| ChangeColumnNameToCodeName |  | 819 | 표시/라벨 변경 | set:ColumnName | ColumnName = NAME |  | if(tbl.Columns.Contains(nameColumnName)) |
+| SetVisibleSheetColumns |  | 1459 | 표시/라벨 변경 | SetVisibleSheetColumn | {?GetSheetInfo(spdMain.Name, _sheet_idx)} |  |  |
+| InitializeComponent |  | 800 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 801 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 802 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 803 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ASSEMBLY | 메타 정의만, 코드 미참조(미사용 가능) | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 |
+| ELTR | 메타 정의만, 코드 미참조(미사용 가능) | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+| SpdBase | 코드 하드코딩 전용(메타 없음) | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| SpdUser | 코드 하드코딩 전용(메타 없음) | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (5 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","GetTitleSet","410","ctor","fox","SCM.SCM0002_GET_TITLESET_POPUP","SCM.SCM0002_GET_TITLESET_POPUP","MATCH","SP SCM0002_GET_TITLESET_POPUP","EXEC:SCM0002_GET_TITLESET_POPUP, EXEC:SCM0002_SET_DEFAULT_TITLESET_POPUP, REF:FN_SCM_SYS_NVL, SELECT:SCM_MST_SHEET_COLUMNS, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_MEASURE, INSERT:SCM_MST_TITLESET_USER","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","FindData","445","ctor","fox","SCP.SCP0083_GET_DIO_REPORT_H","SCP.SCP0083_GET_DIO_REPORT_H","MATCH","SP SCP0083_GET_DIO_REPORT_H","EXEC:SCP0083_GET_DIO_REPORT_H, DYNAMIC@SCP0083_GET_DIO_REPORT_H","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","<field:dtYesOrNo>","70","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","Data.Common[case Type.YesOrNo:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","GetSpdTitle","1204","ctor","fox","SCP.SCP0104_GET_SPREAD_TITLE","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","SetQueryInfoGet","1598","prop","fox","SCP.SCP0107_GET_CAPA_TEEP_{?_sheet_name}","SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY|SCP.SCP0107_GET_CAPA_TEEP_ELTR","MATCH_PATTERN","SP SCP0107_GET_CAPA_TEEP_ASSEMBLY | SP SCP0107_GET_CAPA_TEEP_ELTR","EXEC:SCP0107_GET_CAPA_TEEP_ASSEMBLY, INSERT:#TBLSCP0107_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0107_PLAN_TP, SELECT:#TBLSCP0107_DATE_COLS, INSERT:#TBLSCP0107_MEASURE_ALL, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0107_MEASURE_VISIBLE, SELECT:SCM_MST_SHEET_MEASURE, INSERT:#TBLSCP0107_MEASURE, SELECT:#TBLSCP0107_MEASURE_ALL, SELECT:#TBLSCP0107_MEASURE_VISIBLE, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_VERSION, REF:STRING_SPLIT, INSERT:#TBLSCP0107_DAY_CNT, INSERT:#TBLSCP0107_RAW_TEMP_ALL, SELECT:SCP_MST_CAPA_LOSS_PLAN_LN_CUTF, INSERT:#TBLSCP0107_YYYYMM_DDN, SELECT:#TBLSCP0107_RAW_TEMP_ALL, INSERT:#TBLSCP0107_OPERATION_KEY, INSERT:#TBLSCP0107_OPERATION_TOTAL, SELECT:#TBLSCP0107_OPERATION_TOTAL, SELECT:#TBLSCP0107_YYYYMM_DDN, SELECT:#TBLSCP0107_OPERATION_KEY, REF:SCM_ARR_SPL_CNT, INSERT:#TBLSCP0107_YYYYMM_DDN_DV, INSERT:#TBLSCP0107_OPERATION_KEY_DV, INSERT:#TBLSCP0107_OPERATION_TOTAL_DV, SELECT:#TBLSCP0107_OPERATION_TOTAL_DV, SELECT:#TBLSCP0107_YYYYMM_DDN_DV, SELECT:#TBLSCP0107_OPERATION_KEY_DV, INSERT:#TBLSCP0107_RAW_ALL, SELECT:#TBLSCP0107_MEASURE, INSERT:#TBLSCP0107_RAW, SELECT:#TBLSCP0107_RAW_ALL, DYNAMIC@SCP0107_GET_CAPA_TEEP_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, EXEC:SCP0107_GET_CAPA_TEEP_ELTR, INSERT:#TBLSCP0107_EQP, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LOSS_PLAN_LN_CUTF, INSERT:#TBLSCP0107_TOTAL_KEY, SELECT:#TBLSCP0107_TOTAL_KEY, INSERT:#TBLSCP0107_TOTAL_KEY_DV, SELECT:#TBLSCP0107_TOTAL_KEY_DV, DYNAMIC@SCP0107_GET_CAPA_TEEP_ELTR","","matches=2"
+```
+
+### FILE flow.csv (10 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","button","FindButton","FindButton > FindData","FindData","445","SCP.SCP0083_GET_DIO_REPORT_H","MATCH","SP SCP0083_GET_DIO_REPORT_H","EXEC:SCP0083_GET_DIO_REPORT_H, DYNAMIC@SCP0083_GET_DIO_REPORT_H"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","ctor",".ctor",".ctor > GetTitleSet","GetTitleSet","410","SCM.SCM0002_GET_TITLESET_POPUP","MATCH","SP SCM0002_GET_TITLESET_POPUP","EXEC:SCM0002_GET_TITLESET_POPUP, EXEC:SCM0002_SET_DEFAULT_TITLESET_POPUP, REF:FN_SCM_SYS_NVL, SELECT:SCM_MST_SHEET_COLUMNS, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_MEASURE, INSERT:SCM_MST_TITLESET_USER"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","event","this.Load","Form_Load > CreateSpread > RefreshSheetHeader > GetSpdTitle","GetSpdTitle","1204","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","event","this.clbDivision.SelectedIndexChanged","clbDivision_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle","GetSpdTitle","1204","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","event","this.cboVersion.SelectedIndexChanged","cboVersion_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle","GetSpdTitle","1204","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","event","this.cboVersionSeq.SelectedIndexChanged","cboVersionSeq_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle","GetSpdTitle","1204","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","event","this.rgrpDivisionType.SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged > BeforeFindData > RefreshSheetHeader > GetSpdTitle","GetSpdTitle","1204","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","event","this.btnColumn.Click","btnColumn_Click > BeforeFindData > RefreshSheetHeader > GetSpdTitle","GetSpdTitle","1204","SCP.SCP0104_GET_SPREAD_TITLE","MATCH","SP SCP0104_GET_SPREAD_TITLE","EXEC:SCP0104_GET_SPREAD_TITLE, REF:FN_SCP0104_GET_SPREAD_TITLE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_SYS_CALENDAR_M"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","button","FindButton","FindButton > FindData > FindDataMain > SetQueryInfoGet","SetQueryInfoGet","1598","SCP.SCP0107_GET_CAPA_TEEP_ASSEMBLY|SCP.SCP0107_GET_CAPA_TEEP_ELTR","MATCH_PATTERN","SP SCP0107_GET_CAPA_TEEP_ASSEMBLY | SP SCP0107_GET_CAPA_TEEP_ELTR","EXEC:SCP0107_GET_CAPA_TEEP_ASSEMBLY, INSERT:#TBLSCP0107_DATE_COLS, REF:FN_SCP0104_GET_SPREAD_TITLE, INSERT:#TBLSCP0107_PLAN_TP, SELECT:#TBLSCP0107_DATE_COLS, INSERT:#TBLSCP0107_MEASURE_ALL, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TBLSCP0107_MEASURE_VISIBLE, SELECT:SCM_MST_SHEET_MEASURE, INSERT:#TBLSCP0107_MEASURE, SELECT:#TBLSCP0107_MEASURE_ALL, SELECT:#TBLSCP0107_MEASURE_VISIBLE, INSERT:#TBLSCP0104_CODE_ALL, SELECT:SCP_MST_CAPA_LINE, INSERT:#TBLSCP0104_SITE, SELECT:#TBLSCP0104_CODE_ALL, INSERT:#TBLSCP0104_COMPANY, INSERT:#TBLSCP0104_PLANT, INSERT:#TBLSCP0104_FACTORY, INSERT:#TBLSCP0104_LINE, INSERT:#TBLSCP0104_OPERATION, SELECT:SCM_MST_OPERATION_SN, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCP_MST_CAPA_VERSION, REF:STRING_SPLIT, INSERT:#TBLSCP0107_DAY_CNT, INSERT:#TBLSCP0107_RAW_TEMP_ALL, SELECT:SCP_MST_CAPA_LOSS_PLAN_LN_CUTF, INSERT:#TBLSCP0107_YYYYMM_DDN, SELECT:#TBLSCP0107_RAW_TEMP_ALL, INSERT:#TBLSCP0107_OPERATION_KEY, INSERT:#TBLSCP0107_OPERATION_TOTAL, SELECT:#TBLSCP0107_OPERATION_TOTAL, SELECT:#TBLSCP0107_YYYYMM_DDN, SELECT:#TBLSCP0107_OPERATION_KEY, REF:SCM_ARR_SPL_CNT, INSERT:#TBLSCP0107_YYYYMM_DDN_DV, INSERT:#TBLSCP0107_OPERATION_KEY_DV, INSERT:#TBLSCP0107_OPERATION_TOTAL_DV, SELECT:#TBLSCP0107_OPERATION_TOTAL_DV, SELECT:#TBLSCP0107_YYYYMM_DDN_DV, SELECT:#TBLSCP0107_OPERATION_KEY_DV, INSERT:#TBLSCP0107_RAW_ALL, SELECT:#TBLSCP0107_MEASURE, INSERT:#TBLSCP0107_RAW, SELECT:#TBLSCP0107_RAW_ALL, DYNAMIC@SCP0107_GET_CAPA_TEEP_ASSEMBLY, SELECT:SCM_SYS_CALENDAR_M, EXEC:SCP0107_GET_CAPA_TEEP_ELTR, INSERT:#TBLSCP0107_EQP, SELECT:SCP_MST_CAPA_ELTR_LINE, SELECT:SCP_MST_CAPA_ELTR_LOSS_PLAN_LN_CUTF, INSERT:#TBLSCP0107_TOTAL_KEY, SELECT:#TBLSCP0107_TOTAL_KEY, INSERT:#TBLSCP0107_TOTAL_KEY_DV, SELECT:#TBLSCP0107_TOTAL_KEY_DV, DYNAMIC@SCP0107_GET_CAPA_TEEP_ELTR"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","unreached","(진입점 미연결)","<field:dtYesOrNo>","<field:dtYesOrNo>","70","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+```
+
+### FILE events.csv (12 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup",".ctor","82","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report",".ctor","787","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1321","this.clbDivision","SelectedIndexChanged","clbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1322","this.cboVersion","SelectedIndexChanged","cboVersion_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1323","this.cboVersionSeq","SelectedIndexChanged","cboVersionSeq_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1324","this.clbSite","SelectedIndexChanged","clbSite_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1325","this.clbPlant","SelectedIndexChanged","clbPlant_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1326","this.clbFactory","SelectedIndexChanged","clbFactory_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1327","this.clbLine","SelectedIndexChanged","clbLine_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1328","this.clbOperation","SelectedIndexChanged","clbOperation_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1330","this.rgrpDivisionType","SelectedIndexChanged","rgrpDivisionType_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitEvent","1331","this.btnColumn","Click","btnColumn_Click","+="
+```
+
+### FILE controls.csv (48 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","splMain","System.Windows.Forms.SplitContainer","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","spdBase","FarPoint.Win.Spread.FpSpread","splMain.Panel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","spdBase_Sheet1","FarPoint.Win.Spread.SheetView","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","spdUser","FarPoint.Win.Spread.FpSpread","splMain.Panel2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","spdUser_Sheet1","FarPoint.Win.Spread.SheetView","","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","pnlCenter","System.Windows.Forms.Panel","splMain.Panel2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","pnlCenterButton","System.Windows.Forms.Panel","pnlCenter","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","btnRight","System.Windows.Forms.Button","pnlCenterButton","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","btnLeft","System.Windows.Forms.Button","pnlCenterButton","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","pnlBottom","System.Windows.Forms.Panel","this","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","usrButtonList2","GSCM.Windows.Forms.Controls.UsrButtonList","pnlBottom","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","usrButtonList1","GSCM.Windows.Forms.Controls.UsrButtonList","pnlBottom","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","imageList1","System.Windows.Forms.ImageList","","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbLine","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbOperation","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbFactory","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","cboVersion","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbElectrodeType","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","cboVersionSeq","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","txtPlanType","System.Windows.Forms.TextBox","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","clbDivision","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","rgrpDivisionType","DevExpress.XtraEditors.RadioGroup","usrLayoutControl2","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","Division1","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlItem8","DevExpress.XtraLayout.LayoutControlItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","lciOperation","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","emptySpaceItem12","DevExpress.XtraLayout.EmptySpaceItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","lciElectrodeType","DevExpress.XtraLayout.LayoutControlItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","Division","DevExpress.XtraLayout.LayoutControlItem","","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","VersionSeq","DevExpress.XtraLayout.LayoutControlItem","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","PlanType","DevExpress.XtraLayout.LayoutControlItem","","59"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlItem6","DevExpress.XtraLayout.LayoutControlItem","","60"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","61"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","emptySpaceItem5","DevExpress.XtraLayout.EmptySpaceItem","","62"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","lciDivisionType","DevExpress.XtraLayout.LayoutControlItem","","63"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","spdMain","FarPoint.Win.Spread.FpSpread","this","64"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","65"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","66"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","btnColumn","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","67"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","68"
+```
+
+### FILE props.csv (97 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","116","pnlBottom","Dock","DockStyle.Bottom"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","118","pnlCenter","Dock","DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","120","spdBase","Dock","DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","121","spdUser","Dock","DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","122","splMain","Dock","DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","124","this","Size","new Size(600, 400)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","127","splMain","SplitterDistance","this.Width / iSplitter - ((pnlCenter.Width + splMain.SplitterWidth))"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitControl","128","splMain","SplitterDistance","this.Width / iSplitter - ((pnlCenter.Width + splMain.SplitterWidth) / 2)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","304","svTarget.Cells[iRow, svTarget.Columns[""COLUMN_NAME""].Index]","Text","sColumnName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","305","svTarget.Cells[iRow, svTarget.Columns[""COLUMN_LABEL_NAME""].Index]","Text","sLabelName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","306","svTarget.Cells[iRow, svTarget.Columns[""SMALL_CLASS_LABEL_NAME""].Index]","Text","sSLabelName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","307","svTarget.Cells[iRow, svTarget.Columns[""LARGE_CLASS_LABEL_NAME""].Index]","Text","sLLabelName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","308","svTarget.Cells[iRow, svTarget.Columns[""SORT_METHOD_CODE""].Index]","Text","sSortMethod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","309","svTarget.Cells[iRow, svTarget.Columns[""SORT_ORDER_NO""].Index]","Text","sSortOrderNo"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","310","svTarget.Cells[iRow, svTarget.Columns[""USER_SORT_METHOD_CODE""].Index]","Text","sUSortMethod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","311","svTarget.Cells[iRow, svTarget.Columns[""USER_SELECTABLE_FLAG""].Index]","Text","sUserSelectedFlag"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","ResetWidth","377","splMain","SplitterDistance","this.Width / 2 - iWidth2"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","77","splMain","Size","new System.Drawing.Size(509, 158)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","78","splMain","SplitterDistance","217"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","91","spdBase","Size","new System.Drawing.Size(187, 94)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","117","spdUser","Size","new System.Drawing.Size(181, 94)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","139","pnlCenter","Size","new System.Drawing.Size(42, 101)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","148","pnlCenterButton","Size","new System.Drawing.Size(42, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","157","btnRight","Size","new System.Drawing.Size(40, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","166","btnLeft","Size","new System.Drawing.Size(40, 26)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","176","pnlBottom","Size","new System.Drawing.Size(509, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","192","usrButtonList2","Dock","System.Windows.Forms.DockStyle.Left"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","207","usrButtonList2","Size","new System.Drawing.Size(188, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","214","usrButtonList2","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","229","usrButtonList1","Dock","System.Windows.Forms.DockStyle.Right"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","244","usrButtonList1","Size","new System.Drawing.Size(195, 28)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.designer.cs","SCP0107_CAPAReportPopup","InitializeComponent","279","this","Text","""CAPA Column Setting"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","103","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","107","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","116","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","127","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","130","usrConditionPanel1","Size","new System.Drawing.Size(1346, 110)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","132","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","149","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","153","usrLayoutControl2","Size","new System.Drawing.Size(1346, 110)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","155","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","190","clbLine","Size","new System.Drawing.Size(265, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","230","clbOperation","Size","new System.Drawing.Size(133, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","270","clbFactory","Size","new System.Drawing.Size(246, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","310","clbPlant","Size","new System.Drawing.Size(160, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","350","clbSite","Size","new System.Drawing.Size(166, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","390","cboVersion","Size","new System.Drawing.Size(126, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","427","clbElectrodeType","Size","new System.Drawing.Size(133, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","467","cboVersionSeq","Size","new System.Drawing.Size(87, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","473","txtPlanType","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","476","txtPlanType","Size","new System.Drawing.Size(37, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","513","clbDivision","Size","new System.Drawing.Size(148, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","530","rgrpDivisionType","Size","new System.Drawing.Size(292, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","557","layoutControlGroup2","Size","new System.Drawing.Size(1346, 116)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","562","lciDivisionType","Control","this.rgrpDivisionType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","566","lciDivisionType","Size","new System.Drawing.Size(300, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","573","layoutControlItem1","Control","this.btnColumn"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","577","layoutControlItem1","Size","new System.Drawing.Size(300, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","579","layoutControlItem1","Text","""layoutControlItem1"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","588","emptySpaceItem5","Size","new System.Drawing.Size(200, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","597","emptySpaceItem12","Size","new System.Drawing.Size(641, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","603","Division","Control","this.clbDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","609","Division","Size","new System.Drawing.Size(300, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","618","Division1","Control","this.cboVersion"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","624","Division1","Size","new System.Drawing.Size(300, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","627","Division1","Text","""Plan Month"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","634","VersionSeq","Control","this.cboVersionSeq"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","640","VersionSeq","Size","new System.Drawing.Size(155, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","643","VersionSeq","Text","""Version"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","650","PlanType","Control","this.txtPlanType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","656","PlanType","Size","new System.Drawing.Size(45, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","669","emptySpaceItem2","Size","new System.Drawing.Size(741, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","674","layoutControlItem8","Control","this.clbSite"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","680","layoutControlItem8","Size","new System.Drawing.Size(300, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","683","layoutControlItem8","Text","""Site"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","690","layoutControlItem2","Control","this.clbPlant"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","695","layoutControlItem2","Size","new System.Drawing.Size(300, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","698","layoutControlItem2","Text","""Plant"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","705","layoutControlItem4","Control","this.clbFactory"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","710","layoutControlItem4","Size","new System.Drawing.Size(200, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","713","layoutControlItem4","Text","""Building"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","720","layoutControlItem6","Control","this.clbLine"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","725","layoutControlItem6","Size","new System.Drawing.Size(250, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","728","layoutControlItem6","Text","""Line"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","735","lciOperation","Control","this.clbOperation"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","740","lciOperation","Size","new System.Drawing.Size(200, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","743","lciOperation","Text","""Operation"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","750","lciElectrodeType","Control","this.clbElectrodeType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","756","lciElectrodeType","Size","new System.Drawing.Size(200, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","759","lciElectrodeType","Text","""Line Type"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","770","emptySpaceItem1","Size","new System.Drawing.Size(141, 32)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","778","spdMain","Dock","Syste
+… (truncated, 1052 chars more — 전체는 Fact Pack CSV 참조)
+```
+
+### FILE grid_effective.csv (54 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","BASE_QTY","Base","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","BIZ_QTY","BP","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","COMPANY_ID","Company","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","DIVISION_ID","Div","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","ELTR_LN_TP_CD","Line Type","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","FACTORY_ID","Building","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","FACTORY_NAME","Building Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","LINE_ID","Line","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","LINE_NAME","Line Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","MEASURE","Level 2","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","MEASURE_GROUP","Level 1","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","MEASURE_GROUP_NAME","Level 1","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","MEASURE_NAME","Level 2","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","OPERATION_ID","Operation","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","OPERATION_NAME","Operation Name","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","PFRSLT_QTY","Result","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","PLANT_ID","Plant","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","PLANT_NAME","Plant Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","PRE_QTY","RP","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","SITE_ID","Site","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","SITE_NAME","Site Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","SORT_ORDER_NO","SORT_ORDER_NO","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","SORT_ORDER_NO_GR","SORT_ORDER_NO_GR","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","VER_ID","Ver","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ASSEMBLY","메타 정의만, 코드 미참조(미사용 가능)","VER_SEQ","Seq","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","BASE_QTY","Base","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","BIZ_QTY","BP","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","COMPANY_ID","Company","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","DIVISION_ID","Div","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","ELTR_LN_TP_CD","LineType","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","FACTORY_ID","Building","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","FACTORY_NAME","Building Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","LINE_ID","Line","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","LINE_NAME","Line Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","MEASURE","Level 2","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","MEASURE_GROUP","Level 1","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","MEASURE_GROUP_NAME","Level 1","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","MEASURE_NAME","Level 2","META","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수","필수"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","OPERATION_ID","Operation","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","OPERATION_NAME","Operation Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","PFRSLT_QTY","Result","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","PLANT_ID","Plant","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","PLANT_NAME","Plant Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","PRE_QTY","RP","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","SITE_ID","Site","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","SITE_NAME","Site Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","SORT_ORDER_NO","SORT_ORDER_NO","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","SORT_ORDER_NO_GR","SORT_ORDER_NO_GR","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","VER_ID","Ver","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"ELTR","메타 정의만, 코드 미참조(미사용 가능)","VER_SEQ","Seq","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"SpdBase","코드 하드코딩 전용(메타 없음)","COLUMN_LABEL_NAME","COLUMN_LABEL_NAME","CODE","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가"
+"SpdBase","코드 하드코딩 전용(메타 없음)","COLUMN_NAME","ColumnName","CODE","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가"
+"SpdUser","코드 하드코딩 전용(메타 없음)","COLUMN_LABEL_NAME","COLUMN_LABEL_NAME","CODE","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가"
+"SpdUser","코드 하드코딩 전용(메타 없음)","COLUMN_NAME","ColumnName","CODE","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가","코드추가 코드추가"
+```
+
+### FILE grid_code.csv (42 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","133","SpdBase","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ SpdBase ¦ SpdBase ¦ 1 ¦ 1 ¦ 30","","","spdBase ¦ SpdSheet.shtSpdBase ¦ SpdSheet.shtSpdBase ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","134","0","SHEET","GetSheetInfo","EXPR","","","","{?spdBase.Name} ¦ 0","","","spdBase.Name ¦ 0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","135","0","SHEET","InitSheet","EXPR","","","","{?GetSheetInfo(spdBase.Name, 0)} ¦ 0","","","siSpdBase ¦ 0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","137","SpdUser","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ SpdUser ¦ SpdUser ¦ 1 ¦ 1 ¦ 30","","","spdUser ¦ SpdSheet.shtSpdUser ¦ SpdSheet.shtSpdUser ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","138","0","SHEET","GetSheetInfo","EXPR","","","","{?spdUser.Name} ¦ 0","","","spdUser.Name ¦ 0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","139","0","SHEET","InitSheet","EXPR","","","","{?GetSheetInfo(spdUser.Name, 0)} ¦ 0","","","siSpdUser ¦ 0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","141","0","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","CreateSpread","142","0","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","149","","SHEET","InitSheet","EXPR","","","","{?siSpdBase.SheetName}","","","siSpdBase.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","150","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{?GetSheetInfo(spdBase.Name, 0)} ¦ 1","siObj,iColumnHeaderRowCount","","siSpdBase ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","151","","COLUMN","AddTextColumn","HARDCODED","ColumnName","COLUMN_NAME","","ColumnName ¦ COLUMN_NAME ¦ {?FPMerge.None} ¦ 80 ¦ {?false}","sHeaderText,sFieldName,merge,fWidth,bVisible","","""ColumnName"" ¦ ""COLUMN_NAME"" ¦ FPMerge.None ¦ 80 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","152","","COLUMN","AddTextColumn","HARDCODED","COLUMN_LABEL_NAME","COLUMN_LABEL_NAME","","COLUMN_LABEL_NAME ¦ COLUMN_LABEL_NAME ¦ {?FPMerge.None} ¦ 200 ¦ {?true}","sHeaderText,sFieldName,merge,fWidth,bVisible","","""COLUMN_LABEL_NAME"" ¦ ""COLUMN_LABEL_NAME"" ¦ FPMerge.None ¦ 200 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","156","","SHEET","InitSheet","EXPR","","","","{?siSpdUser.SheetName}","","","siSpdUser.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","157","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{?GetSheetInfo(spdUser.Name, 0)} ¦ 1","siObj,iColumnHeaderRowCount","","siSpdUser ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","158","","COLUMN","AddTextColumn","HARDCODED","COLUMN_NAME","COLUMN_NAME","","COLUMN_NAME ¦ COLUMN_NAME ¦ {?FPMerge.None} ¦ 80 ¦ {?false}","sHeaderText,sFieldName,merge,fWidth,bVisible","","""COLUMN_NAME"" ¦ ""COLUMN_NAME"" ¦ FPMerge.None ¦ 80 ¦ false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","InitSpread","159","","COLUMN","AddTextColumn","HARDCODED","COLUMN_LABEL_NAME","COLUMN_LABEL_NAME","","COLUMN_LABEL_NAME ¦ COLUMN_LABEL_NAME ¦ {?FPMerge.None} ¦ 200 ¦ {?true}","sHeaderText,sFieldName,merge,fWidth,bVisible","","""COLUMN_LABEL_NAME"" ¦ ""COLUMN_LABEL_NAME"" ¦ FPMerge.None ¦ 200 ¦ true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","175","0","SHEET","GetSheetInfo","EXPR","","","","{?spdBase.Name} ¦ 0","","","spdBase.Name ¦ 0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","181","0","SHEET","GetSheetInfo","EXPR","","","","{?spdUser.Name} ¦ 0","","","spdUser.Name ¦ 0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","304","0","OVERRIDE","set:Text","EXPR","","","COLUMN_NAME","{?sColumnName}","Text","foreach(i in selectIndex.Keys)","sColumnName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","305","0","OVERRIDE","set:Text","EXPR","","","COLUMN_LABEL_NAME","{?sLabelName}","Text","foreach(i in selectIndex.Keys)","sLabelName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","306","0","OVERRIDE","set:Text","EXPR","","","SMALL_CLASS_LABEL_NAME","{?sSLabelName}","Text","foreach(i in selectIndex.Keys)","sSLabelName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","307","0","OVERRIDE","set:Text","EXPR","","","LARGE_CLASS_LABEL_NAME","{?sLLabelName}","Text","foreach(i in selectIndex.Keys)","sLLabelName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","308","0","OVERRIDE","set:Text","EXPR","","","SORT_METHOD_CODE","{?sSortMethod}","Text","foreach(i in selectIndex.Keys)","sSortMethod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","309","0","OVERRIDE","set:Text","EXPR","","","SORT_ORDER_NO","{?sSortOrderNo}","Text","foreach(i in selectIndex.Keys)","sSortOrderNo"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","310","0","OVERRIDE","set:Text","EXPR","","","USER_SORT_METHOD_CODE","{?sUSortMethod}","Text","foreach(i in selectIndex.Keys)","sUSortMethod"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","311","0","OVERRIDE","set:Text","EXPR","","","USER_SELECTABLE_FLAG","{?sUserSelectedFlag}","Text","foreach(i in selectIndex.Keys)","sUserSelectedFlag"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","FindData","437","","OVERRIDE","SetColumnHeader","EXPR","","","SEL_COLUMN","0 ¦ {?siMain.GetColumnIndex(DefColumns.SEL_COLUMN)} ¦ {?SEL_COLUMN_TEXT}","RowIndex,ColumnIndex,sHeaderText","","0 ¦ siMain.GetColumnIndex(DefColumns.SEL_COLUMN) ¦ SEL_COLUMN_TEXT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","ChangeColumnNameToCodeName","814","","OVERRIDE","set:ColumnName","HARDCODED","","","","CODE","ColumnName","if(tbl.Columns.Contains(codeColumnName))","""CODE"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","ChangeColumnNameToCodeName","819","","OVERRIDE","set:ColumnName","HARDCODED","","","","NAME","ColumnName","if(tbl.Columns.Contains(nameColumnName))","""NAME"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","CreateSpread","1190","","SHEET","AddSheet","EXPR","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ {?kvp.Key} ¦ {?kvp.Key} ¦ 3 ¦ 1 ¦ 35","","foreach(kvp in this._SHEETS)","spdMain ¦ kvp.Key ¦ kvp.Key ¦ 3 ¦ 1 ¦ 35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitSpread","1234","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?_sheet_idx}","","","spdMain.Name ¦ _sheet_idx"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitSpread","1238","","SHEET","InitSheet","EXPR","","","","{?this._sheet_idx}","","","this._sheet_idx"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","InitSpread","1240","","SHEET","ChangeSheet","EXPR","","","","{?this._sheet_idx}","","","this._sheet_idx"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","MergeKeyColumns","1265","","OTHER","ColumnHeaderSpan","EXPR","","","","0 ¦ {?headers.First().Key} ¦ 1 ¦ {?headers.Count} ¦ 20 ¦ {?headers.First().Value} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","for(c <= toIdx) ⟫ else!(_si.ActiveSheet.ColumnHeader.Columns[""1""].Label == _si.ActiveSheet.ColumnHeader.Columns[""1""- 1].Label) ⟫ if(headers.Count > 1)","0 ¦ headers.First().Key ¦ 1 ¦ headers.Count ¦ 20 ¦ headers.First().Value ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","MergeKeyColumns","1266","","OTHER","ColumnHeaderSpan","EXPR","","","","1 ¦ {?headers.First().Key} ¦ 1 ¦ {?headers.Count} ¦ 20 ¦ {?headers.First().Value} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","for(c <= toIdx) ⟫ else!(_si.ActiveSheet.ColumnHeader.Columns[""1""].Label == _si.ActiveSheet.ColumnHeader.Columns[""1""- 1].Label) ⟫ if(headers.Count > 1)","1 ¦ headers.First().Key ¦ 1 ¦ headers.Count ¦ 20 ¦ headers.First().Value ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","MergeKeyColumns","1267","","OTHER","ColumnHeaderSpan","EXPR","","","","2 ¦ {?headers.First().Key} ¦ 1 ¦ {?headers.Count} ¦ 20 ¦ {?headers.First().Value} ¦ {?FPHAlign.Center}","iRow,iCol,iRowCount,iColCount,iHeight,sHeaderString,fph","for(c <= toIdx) ⟫ else!(_si.ActiveSheet.ColumnHeader.Columns[""1""].Label == _si.ActiveSheet.ColumnHeader.Columns[""1""- 1].Label) ⟫ if(headers.Count > 1)","2 ¦ headers.First().Key ¦ 1 ¦ headers.Count ¦ 20 ¦ headers.First().Value ¦ FPHAlign.Center"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshSheetHeader","1279","","META_BUILD","SetSheetHeaderColumnSCP","EXPR","","","","{?GetSheetInfo(spdMain.Name, _sheet_idx)} ¦ 3 ¦ {p:refreshAllColumn} ¦ {?_fixed_column_name}","siObj,iColumnHeaderRowCount,chkAll,datePreColumnName","","_si ¦ 3 ¦ refreshAllColumn ¦ _fixed_column_name"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","SetVisibleSheetColumns","1459","","OVERRIDE","SetVisibleSheetColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, _sheet_idx)} ¦ {?false} ¦ ?new List<string>() { DefColumns.VER_ID , DefColumns.VER_SEQ …","si,isEditMode,columnNames","","_si ¦ this.IsEditMode ¦ new List<string>() { DefColumns.VER_ID , DefColumns.VER_SEQ …"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","800","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","801","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","802","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.Designer.cs","SCP0107_CAPA_TEEP_Report","InitializeComponent","803","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (37 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","231","svSource.Columns","COLUMN_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","236","svSource.Columns","USER_SELECTABLE_FLAG","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","240","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","244","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","246","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","262","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","266","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","268","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","279","svSource.Columns","COLUMN_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","280","svSource.Columns","LARGE_CLASS_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","281","svSource.Columns","SMALL_CLASS_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","282","svSource.Columns","COLUMN_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","283","svSource.Columns","SORT_METHOD_CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","284","svSource.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","285","svSource.Columns","USER_SORT_METHOD_CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","287","svSource.Columns","USER_SELECTABLE_FLAG","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","304","svTarget.Columns","COLUMN_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","305","svTarget.Columns","COLUMN_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","306","svTarget.Columns","SMALL_CLASS_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","307","svTarget.Columns","LARGE_CLASS_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","308","svTarget.Columns","SORT_METHOD_CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","309","svTarget.Columns","SORT_ORDER_NO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","310","svTarget.Columns","USER_SORT_METHOD_CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetTitleSet","311","svTarget.Columns","USER_SELECTABLE_FLAG","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","SetFixColumnStatus","352","svSource.Columns","COLUMN_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","ResetWidth","370","spdUser.ActiveSheet.Columns","COLUMN_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\POPUP\SCP0107_CAPAReportPopup.cs","SCP0107_CAPAReportPopup","ResetWidth","371","spdUser.ActiveSheet.Columns","COLUMN_LABEL_NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","GetCurrVersionProgessStatus","979","dtProgressStatusCurr.Rows[0]","PROG_STAT","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1041","_dt.Rows[i]","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1042","_dt.Rows[i]","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1048","_dt.Rows[i]","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1057","_dt.Rows[i]","SEQ1","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1058","_dt.Rows[i]","SEQ2","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1062","_dt.Rows[i]","SEQ1","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1063","_dt.Rows[i]","SEQ2","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1069","_dt.Rows[i]","SEQ1","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0107_CAPA_TEEP_Report\SCP0107_CAPA_TEEP_Report.cs","SCP0107_CAPA_TEEP_Report","RefreshLine","1070","_dt.Rows[i]","SEQ2","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

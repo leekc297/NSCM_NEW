@@ -27,7 +27,7 @@ def rd(p):
 
 # 2026-12-05 개선안 20261205161951_SELF(플랜 3.8절 180줄 '4축 커버리지'): 기대값 원천 = 맥락 해석기 project.expectDir.
 #   conversion(NSCM) = <ROOT>/Doc/asisfacts(종전 글자 그대로) · greenfield, generative = 요구 원장 Fact Pack 투영 폴더.
-#   투영 위치 = spec_project.py 가 쓰는 <요구 원장>/screens. paths.spec(원천 문서 폴더)에 screens 가 없으면 <문서 폴더>/spec 을 씀
+#   투영 위치 = spec_project.py 가 쓰는 <요구 원장>/screens. 요구 원장 = paths.specLedger, 없으면 <문서 폴더>/spec(vibe_ctx.spec_ledger_dir_of)
 #   커버리지 분모(신규) = 요구 원장 원장 파일 → 1행씩 투영되는 화면 사실 파일 행 수(spec_project.py 머리말 대응표). 확정 행만 투영됨
 EXPECT_FILES = {'actions.csv': ('actions.csv',), 'controls.csv': ('controls.csv',), 'grid_columns.csv': ('grid_columns_asis.csv',),
                 'validations.csv': ('cell_prereq.csv',), 'rules.csv': ('lock_rules.csv', 'color_rules.csv', 'sort_rules.csv')}
@@ -44,11 +44,8 @@ def expect_src(root=None):
         pj, new = {}, False
     if not new:
         return os.path.join(root, 'Doc', 'asisfacts'), False
-    paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
-    ab = lambda p: os.path.normpath(p if os.path.isabs(p) else os.path.join(root, p))
-    doc_spec = ab(os.path.join(paths.get('doc') or 'Doc', 'spec'))
-    ctx = ab(paths['spec']) if paths.get('spec') else doc_spec
-    return (ctx if os.path.isdir(os.path.join(ctx, 'screens')) or not os.path.isdir(os.path.join(doc_spec, 'screens')) else doc_spec), True
+    # 2026-12-16 개선안 20261213105932_SELF: paths.spec, <doc>/spec 중 screens 있는 쪽 고르기 삭제 → 해석기 expectDir 와 같은 요구 원장 폴더(paths.specLedger, 없으면 <doc>/spec)
+    return os.path.normpath(VC.spec_ledger_dir_of(root, pj)), True
 
 
 def feature_present(rule, sd):

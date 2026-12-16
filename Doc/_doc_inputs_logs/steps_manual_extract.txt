@@ -1,0 +1,195 @@
+---- 운영자 매뉴얼 42567
+        "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "OM.prep",
+          "title": "운영자 매뉴얼 준비: 양식 구조, 메뉴(사내 DB), 화면별 읽기/쓰기 테이블, 배치 잡, 화면 흐름(Doc/OpsManual/<모듈>)",
+          "title_en": "Operator manual prep",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ops_manual.py",
+          "args": [
+            "prep",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "OM.check",
+          "title": "운영자 매뉴얼 내용 검사: 양식 장 빠짐, 화면 빠짐, 배치 잡 빠짐, 근거, 문장 규칙",
+          "title_en": "Operator manual content check",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ops_manual.py",
+          "args": [
+            "check",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "OM.build",
+          "title": "운영자 매뉴얼 PPTX 생성: 양식 구조 + 분석 자료 내용",
+          "title_en": "Operator manual PPTX build",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ops_manual.py",
+          "args": [
+            "build",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "VI.prep",
+          "title": "VM 소개 자료 준비: VM 측정 + 대상별 초안(Doc/VMIntro/<대상>)",
+          "title_en": "VM 소개 자료 준비: VM 측정 + 대상별 초안(Doc/VMIntro/<대상>)",
+          "kind": "python",
+          "script": "${root}/tools/Docs/vm_intro.py",
+          "args": [
+            "prep",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "대상 (EXEC, DEV, SHARE)",
+              "default": "EXEC"
+            }
+          ]
+        },
+        {
+          "id": "VI.check",
+          "title": "VM 소개 자료 내용 검사: 장 수, fact 키, 본문 숫자, 문장 규칙",
+          "title_en": "VM 소개 자료 내용 검사: 장 수, fact 키, 본문 숫자, 문장 규칙",
+          "kind": "python",
+          "script": "${root}/tools/Docs/vm_intro.py",
+          "args": [
+            "check",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+      
+---- 사용자 매뉴얼 40977
+        {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
+          "id": "UM.prep",
+          "title": "사용자 매뉴얼 준비: 사용자 메뉴(사내 DB), 최신 UI 캡처 추출, 화면별 초안(Doc/UserManual/<모듈>)",
+          "title_en": "User manual prep",
+          "kind": "python",
+          "script": "${root}/tools/Docs/user_manual.py",
+          "args": [
+            "prep",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "UM.check",
+          "title": "사용자 매뉴얼 내용 검사: 빠진 화면, 번호 위치, 문장 규칙",
+          "title_en": "User manual content check",
+          "kind": "python",
+          "script": "${root}/tools/Docs/user_manual.py",
+          "args": [
+            "check",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "UM.build",
+          "title": "사용자 매뉴얼 PPTX 생성: 양식 샘플 + 최신 UI 캡처 + 화면별 내용",
+          "title_en": "User manual PPTX build",
+          "kind": "python",
+          "script": "${root}/tools/Docs/user_manual.py",
+          "args": [
+            "build",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "OM.prep",
+          "title": "운영자 매뉴얼 준비: 양식 구조, 메뉴(사내 DB), 화면별 읽기/쓰기 테이블, 배치 잡, 화면 흐름(Doc/OpsManual/<모듈>)",
+          "title_en": "Operator manual prep",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ops_manual.py",
+          "args": [
+            "prep",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (DM, SCP, SSP, SYSTEM)",
+              "default": "DM"
+            }
+          ]
+        },
+        {
+          "id": "OM.check",
+          "title": "운영자 매뉴얼 내용 검사: 양식 장 빠짐, 화면 빠짐, 배치 잡 빠짐, 근거, 문장 규칙",
+          "title_en": "Operator manual content check",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ops_manual.py",
+          "args": [
+            "check",
+            "--module",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": 

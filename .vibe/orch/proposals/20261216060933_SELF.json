@@ -1,0 +1,164 @@
+{
+  "id": "20261216060933_SELF",
+  "at": "2026-12-16T06:09:33+09:00",
+  "ms": 1797368973756,
+  "source": "self",
+  "status": "applied",
+  "sig": "doc spec pack.json planned_note 가 생성기 있음에도 추가 예정 미검증으로 남음 rn",
+  "title": "doc-spec pack.json planned_note 가 생성기 4개가 이미 있는데도 '뒤 개선안에서 추가, 미검증'으로 남음",
+  "evidence": "tools/packs/spec/doc-spec/pack.json:25-31 planned 4개(gen/spec_xlsx.py, gen/spec_md.py, gen/spec_build.py, gen/spec_crosscheck.py), planned_note '생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증'. selftest.js:56-72 T5 가 planned 목록으로 생성기 자기 시험을 돌림. 2026-12-16 05:58:37 selftest 출력 'PASS T5 생성기 자기 시험 | 4개 중 통과 4개'. 앞 안 20261213092214_SELF 의 planned → members 이동은 T5 를 깨므로 뺌 (반영 실패한 20261213092214_SELF 를 고친 안 · 원인 안 작성(2026-12-13 09:22) 뒤 11:10 에 반영된 20261205171908_SELF 가 tools/packs/spec/doc-spec/selftest.js:56-72 T5 를 넣음. T5 는 pack.planned 의 생성기마다 python --selftest 를 실행함(머리 주석 selftest.js:9). planned 를 members 로 옮겨 비우면 생성기 4개 자기 시험과 T5 판정이 빠지므로 반영 세션이 이동을 하지 않았고, 이동을 전제로 한 기대값 'T4 members 7개, INFO 생성기 0개, 결과 4/4' 가 맞지 않아 v1 fail(2026-12-16 05:59:02 측정 = 'T4 members 3개, T5 4개 중 통과 4개, 결과 5/5 통과'). VMO 가 편집을 되돌려 지금 pack.json:31 planned_note 는 '생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증' 그대로임)",
+  "targets": [
+    "tools/packs/spec/doc-spec/pack.json"
+  ],
+  "before_after": "planned_note 1줄만 고침. 전 '생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증' → 후 '생성기 4개 gen 폴더에 있음. selftest.js T5 가 이 목록으로 생성기마다 --selftest 를 실행함'. planned 4개와 members 3개는 그대로 둠",
+  "verify": "node -e \"const p=require('./tools/packs/spec/doc-spec/pack.json');console.log(p.planned.length,p.members.length,/뒤 개선안에서 추가/.test(p.planned_note))\": 반영 전 미측정(이번 진단에서 node 실행이 승인 대기로 막힘, 파일 읽기로는 4 3 true) → 반영 뒤 기대 '4 3 false'. node tools/packs/spec/doc-spec/selftest.js: 반영 전 'T4 members | 3개', 'T5 생성기 자기 시험 | 4개 중 통과 4개'(2026-12-16 05:58:37) → 반영 뒤 같은 값 유지(planned 목록을 건드리지 않음)",
+  "rollback": "tools/packs/spec/doc-spec/pack.json 의 planned_note 를 전 문구로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T12:07:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:07:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:32), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1207"
+    },
+    {
+      "at": "2026-12-16T12:08:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:08:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T12:08:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. v1 node -e: 4 3 true → 4 3 false. v2 selftest.js: 5/5 통과 → 5/5 통과(T4 members 3개, T5 4개 중 통과 4개 유지). 2026-12-16 12:08:09 → 12:08:17 · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-16T12-08-01_20261216060933SELF_claude_orch.log",
+      "sec": 32,
+      "costUsd": 0.43736559999999997,
+      "files": [
+        "tools/VibeManager/orch-orbit.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_orch_busy.js",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:15:55+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T12:15:55+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_orch_propstate.js 실패: exit 1 · PASS 15 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 5건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_orch_propstate.js 관련 안 20261213164132_SELF 은 먼저 종료한 안이 아님"
+    },
+    {
+      "at": "2026-12-16T12:50:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:50:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9951, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:50:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1250"
+    },
+    {
+      "at": "2026-12-16T12:51:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:51:08+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T03:15:55.780Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 1개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T12:51:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T12:51:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. v1 node -e: 4 3 true → 4 3 false. v2 selftest.js: 5/5 통과 → 5/5 통과(T4 members 3개, T5 4개 중 통과 4개 유지). 2026-12-16 12:08:09 → 12:08:17 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-16T12-08-01_20261216060933SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/orch-orbit.js",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205174122_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "repairOf": "20261213092214_SELF",
+  "repairRoot": "20261213092214_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797393037182,
+  "autoFp": "b2aeaf569e",
+  "applyStartMs": 1797393068457,
+  "aiEndMs": 1797393068528,
+  "verifyJudge": {
+    "at": "2026-12-16T12:51:19+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1250",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e pack.json 검사: 반영 전 '4 3 true'(2026-12-16 12:08:09) → 반영 뒤 '4 3 false'(12:08:17), 기대 '4 3 false' 일치"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/packs/spec/doc-spec/selftest.js: 반영 전후 모두 'PASS T4 members | 3개 · 없음 0개', 'PASS T5 생성기 자기 시험 | 4개 중 통과 4개', '결과 5/5 통과'(12:08:09, 12:08:17)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/pack.json"
+    ],
+    "verify_result": "v1 node -e: 4 3 true → 4 3 false. v2 selftest.js: 5/5 통과 → 5/5 통과(T4 members 3개, T5 4개 중 통과 4개 유지). 2026-12-16 12:08:09 → 12:08:17",
+    "obsolete": null,
+    "note": "planned_note 1줄만 Edit. planned 4개, members 3개 그대로. 전체 시험(run_all.js)은 묶음 지시대로 실행하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261216060933_SELF",
+  "earlyClosed": "2026-12-16T12:51:19+09:00",
+  "waveMax": 5,
+  "appliedMs": 1797393079815
+}

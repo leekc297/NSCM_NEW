@@ -1,17 +1,6 @@
 {
  "miss": [
   {
-   "ms": 1797149868765,
-   "tab": "prop",
-   "received": 660,
-   "total": 2636,
-   "gapMs": 68000,
-   "shownAt": "2026-12-13T17:16:32+09:00",
-   "srcAt": "2026-12-13T17:17:40+09:00",
-   "srcId": "20261209061556_SELF",
-   "kind": "time"
-  },
-  {
    "ms": 1797149869049,
    "tab": "prop",
    "received": 660,
@@ -549,24 +538,35 @@
    "srcAt": "2026-12-14T11:32:17+09:00",
    "srcId": "20261204134509_SELF",
    "kind": "time"
+  },
+  {
+   "ms": 1797362846734,
+   "tab": "inc",
+   "received": 214,
+   "total": 2213,
+   "gapMs": 61000,
+   "shownAt": "2026-12-16T04:26:14+09:00",
+   "srcAt": "2026-12-16T04:27:15+09:00",
+   "srcId": "20261215_132333_R2_ALL",
+   "kind": "time"
   }
  ],
  "last": {
   "inc": {
-   "ms": 1797324118945,
-   "received": 221,
-   "total": 2178,
+   "ms": 1797409280105,
+   "received": 207,
+   "total": 2225,
    "gapMs": 0
   },
   "prop": {
-   "ms": 1797301472023,
-   "received": 605,
-   "total": 2817,
+   "ms": 1797410000549,
+   "received": 495,
+   "total": 2962,
    "gapMs": 0
   }
  },
  "scr": {
-  "ms": 1796720073182,
+  "ms": 1797337391777,
   "received": 71,
   "blank": []
  },
@@ -601,18 +601,18 @@
   }
  },
  "ai": {
-  "ms": 1797326808567,
-  "shownAt": 1797326773129,
-  "pct": 95,
+  "ms": 1797410064474,
+  "shownAt": 1797409715898,
+  "pct": 26,
   "source": "api",
   "stale": false
  },
  "batch": {
-  "ms": 1797326822012,
-  "id": "B20261212_102540",
+  "ms": 1797410068445,
+  "id": "B20261216_051801",
   "phase": "run",
-  "done": 420,
-  "total": 513
+  "done": 221,
+  "total": 376
  },
  "card": {
   "ms": 1796369986220,
@@ -624,20 +624,20 @@
   "changed": false
  },
  "look": {
-  "ms": 1797326827940,
+  "ms": 1797410067830,
   "by": {
    "vmo": {
-    "ms": 1797326827940,
+    "ms": 1797410067830,
     "theme": "dark",
     "empty": [],
     "fg": "191,191,191",
     "themeFg": "191,191,191",
     "diff": 0,
-    "worst": "body.vscode-dark.vscode-reduce-motion.jv.jvgm-obj",
+    "worst": "body.vscode-dark.vscode-reduce-motion.jvgm-both",
     "bright": []
    },
    "wb": {
-    "ms": 1797326114206,
+    "ms": 1797409562165,
     "theme": "dark",
     "empty": [],
     "fg": "191,191,191",
@@ -647,9 +647,9 @@
     "bright": [],
     "sel": {
      "file": true,
-     "target": "#dt-c__projects_nscm_doc_perf____ui_scp0098_ui______scp0098_20261215_1530_____sq"
+     "target": "#dt-c__projects_nscm_doc_perf____ui_scp0027_ui______scp0027_20261216_1740_sql"
     },
-    "selMs": 1797326114206
+    "selMs": 1797409562165
    }
   }
  }

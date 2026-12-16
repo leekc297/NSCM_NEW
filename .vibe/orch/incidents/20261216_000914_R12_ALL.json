@@ -1,0 +1,36 @@
+{
+  "id": "20261216_000914_R12_ALL",
+  "at": "2026-12-16T00:09:14+09:00",
+  "ms": 1797347354401,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S3 설치본 차이: orch-agent.js 내용 다름",
+  "screen": "",
+  "sig": "R12|S3|orch-agent.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "저장소 120276바이트 2026-12-16 00:01 / 설치본 117648바이트 2026-12-15 23:34",
+  "evidence": {
+    "check": "S3",
+    "key": "S3|orch-agent.js",
+    "file": "orch-agent.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T00:10:15+09:00",
+      "by": "VMO",
+      "what": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-16 00:07:58). 자동 조치 보류(사건 기록, 감시는 계속. 사건 탭 에이전트 단추로 직접 실행 가능)"
+    },
+    {
+      "at": "2026-12-16T00:20:35+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S3 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "PC 메모리 부족(커밋 85%(기준 85%), 측정 2026-12-16 00:07:58)",
+  "waitAt": "2026-12-16T00:10:15+09:00"
+}

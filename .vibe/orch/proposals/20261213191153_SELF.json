@@ -3,7 +3,7 @@
   "at": "2026-12-13T19:11:53+09:00",
   "ms": 1797156713751,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 n건 빼기",
   "title": "stay_list.csv 에서 move_list 제외 행으로 옮긴 생성물 101건 빼기",
   "evidence": "2026-12-13 18:51:36 move_list 와 stay_list 경로 겹침 103건(반영 전 2건). 늘어난 101건은 tools/Analysis 등 프로젝트 전용 폴더의 __pycache__, .log. stay_list 생성 규칙(%TEMP%/p9_stay_split.py 1번 주석)은 move_list 제외 행을 넣지 않음",
@@ -18,13 +18,119 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T14:33:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T14:33:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10010, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1433"
+    },
+    {
+      "at": "2026-12-16T14:33:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 14:34:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T14:34:58+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v2) 2026-12-16 14:34:37. 반영 전: check_excl.py 'stay_list 와 겹침 458', stay 583행. del_excl.py 출력 'before 583 delete 101 after 482', 'written'. 반영 뒤: check_excl.py 'stay_list 와 겹침 357', ov_probe.py 'stay rows 482 / overlap 357', 사유 종류 Counter({'재판정 남김': 269, 'PROJECT 분류': 56, 'PROJECT · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T14-33-31_20261213191153SELF_claude_orch.log",
+      "sec": 83,
+      "costUsd": 0.8463807999999999,
+      "files": [
+        "Doc/vm_multi_project/p9/stay_list.csv",
+        "tools/Docs/make_docs.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T14:38:31+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261216143831_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 낡음. 반영(2026-12-16 14:34:37)은 stay_list.csv 583행에서 move_list 제외 행과 같은 경로 101행을 지워 482행이 됐고 순번 1..482, BOM, CRLF 유지됨. 안의 기대값 '겹침 2'는 12-13 기준이고, 그 뒤 20261216111033_SELF 가 남김 269행을 더해 check_excl.py:23-24(move_list 전체 경로와 겹침 셈) 출력은 357이 맞는 값임. 검증 2번이 기대 2와 달라 실패 처리되고 편집이 되돌려짐. 지금 측정: 전체 겹침 458, 제외 행 겹침 101(__pycache__ 74, .log 27), 이동·남김 겹침 357, stay 583행"
+    },
+    {
+      "at": "2026-12-16 14:38:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216143832_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209120612_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797399200969,
+  "autoFp": "e871873150",
+  "applyStartMs": 1797399211922,
+  "aiEndMs": 1797399295107,
+  "verifyJudge": {
+    "at": "2026-12-16T14:34:58+09:00",
+    "verified": false,
+    "text": "실행 통과 1건, 실패 1건",
+    "why": "실행한 항목 실패 1건(v2)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/p9mv/check_excl.py 실행. 출력 'stay_list 와 겹침 357'. 겹친 행 중 move_list 구분 제외 0건(ov_probe.py 사유 종류 집계에 '프로젝트 전용 폴더' 없음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "expect": "458 → 357",
+        "note": "기대값 바로잡음 인정 안 됨. 반영 전 458(제외 101 = __pycache__ 74, .log 27 + 이동·남김 357) → 반영 뒤 357. 적힌 기대 2는 12-13 기준값이고, 그 뒤 20261216111033_SELF 가 남김 269행을 stay_list 에 더해 이동·남김 겹침 357건은 의도된 행임"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p9/stay_list.csv"
+    ],
+    "verify_result": "2026-12-16 14:34:37. 반영 전: check_excl.py 'stay_list 와 겹침 458', stay 583행. del_excl.py 출력 'before 583 delete 101 after 482', 'written'. 반영 뒤: check_excl.py 'stay_list 와 겹침 357', ov_probe.py 'stay rows 482 / overlap 357', 사유 종류 Counter({'재판정 남김': 269, 'PROJECT 분류': 56, 'PROJECT 분류; 섞인 파일 원문': 30, '섞인 파일 원문': 2}), 순번 1..482 연속 'seq ok True'. round-trip 검사 'roundtrip same True'(BOM, CRLF 유지)",
+    "obsolete": null,
+    "note": "편집 전 앞선 반영 20261216111033_SELF 내용 확인: stay_list 에 남김 269행 추가, 제외 행 101건은 그대로 남아 있었음. 이번 안 부분(제외 101행 삭제, 순번 다시 매김)만 반영함. 종전 겹침 2건은 지금 이동·남김 357건 안에 들고, move_list 비고에 'stay_list 는 남김'이 적혀 있어 그대로 둠. 쓴 도구: %TEMP%/p9mv/del_excl.py, ov_probe.py",
+    "followups": [
+      {
+        "title": "check_excl.py 'stay_list 와 겹침' 검사가 move_list 이동·남김 행 357건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
+        "evidence": "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:23-24 가 move_list 전체 경로와 겹침을 셈. 개선안 20261213191153_SELF 기대 2는 12-13 기준이고, 20261216111033_SELF 반영 뒤 의도된 겹침이 357건이 됨",
+        "targets": [
+          "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "겹침 1줄 → 'stay_list 와 겹침(제외)', 'stay_list 와 겹침(이동·남김)' 2줄로 나눠 출력",
+        "verify": "python %TEMP%/p9mv/check_excl.py. 지금 'stay_list 와 겹침 357' → 기대 '겹침(제외) 0', '겹침(이동·남김) 357'",
+        "rollback": "check_excl.py 23-24줄 원래대로",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-16T14:38:30+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 낡음. 반영(2026-12-16 14:34:37)은 stay_list.csv 583행에서 move_list 제외 행과 같은 경로 101행을 지워 482행이 됐고 순번 1..482, BOM, CRLF 유지됨. 안의 기대값 '겹침 2'는 12-13 기준이고, 그 뒤 20261216111033_SELF 가 남김 269행을 더해 check_excl.py:23-24(move_list 전체 경로와 겹침 셈) 출력은 357이 맞는 값임. 검증 2번이 기대 2와 달라 실패 처리되고 편집이 되돌려짐. 지금 측정: 전체 겹침 458, 제외 행 겹침 101(__pycache__ 74, .log 27), 이동·남김 겹침 357, stay 583행",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-16T14-37-47_claude_orch.log",
+    "costUsd": 0.5407299999999999,
+    "sec": 43
+  },
+  "supersededBy": "20261216143831_SELF"
 }

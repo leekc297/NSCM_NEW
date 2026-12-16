@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:19:20+09:00",
   "ms": 1797139160259,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gn_api.js 확정 대기 문구의 지점 번호를 확정 n 로 맞춤",
   "title": "g5_api.js 확정 대기 문구의 지점 번호를 확정 5 로 맞춤",
   "evidence": "2026-12-13 MES S 표본 state.json steps.G5.tail '확정 대기: 3.9.6 G5 (G6 와 같이 확정 4)'. flow.js APPROVALS 는 화면 설계 확정 = no 5, no 4 = DB 설계 확정",
@@ -18,12 +18,114 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:13:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:13:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:06:38), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261216_self0613"
+    },
+    {
+      "at": "2026-12-16T06:13:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:17:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:17:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 06:16 node --check g5_api.js = CHECK_OK. node g5_api.js --selftest = 'ALL PASS 7'. flow.js MES S --test-confirm --until G5: steps.G5.tail 반영 전 '확정 4' → 반영 뒤 '확정 5'(06:16:00 → 06:16:18). 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행) · 변경 19개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-undo.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T06-13-45_20261213141920SELF_claude_orch.log",
+      "sec": 209,
+      "costUsd": 1.0039225999999999,
+      "files": [
+        "Doc/_doc_style/orch-undo.js.style.csv",
+        "tools/Harness/generative/flow.js",
+        "tools/Harness/generative/g5_api.js",
+        "tools/Harness/generative/g7_build.js",
+        "tools/Harness/templates.js",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_fs_retry.js",
+        "tools/VibeManager/test/t_gen_db.js",
+        "tools/VibeManager/test/t_gen_flow.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js",
+        "tools/VibeManager/test/t_orch_undo.js",
+        "tools/catalog/scale_profiles.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:31:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209020522_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797369207932,
+  "autoFp": "97023c428b",
+  "applyStartMs": 1797369225347,
+  "aiEndMs": 1797369434854,
+  "verifyJudge": {
+    "at": "2026-12-16T06:17:17+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0613",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797369437755,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/mes_s_run.js = 임시 MES S 프로젝트(domain MES, scale S, modules 기준정보·작업지시·생산실적)로 flow.js <루트> --test-confirm --until G5 실행. 종료 코드 0, G1~G5 done, 확정 1~4 자동 확정, state.json steps.G5.gate true. 첫 시도 modules 기준정보·작업 지시 는 G3 고아 엔터티 PROCESS 1건으로 막혀 표본 모듈을 바꿈"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "steps.G5.tail 반영 전(06:16:00) '확정 대기: 3.9.6 G5 (G6 와 같이 확정 4)' → 반영 뒤(06:16:18) '확정 대기: 3.9.6 G5 (G6 와 같이 확정 5)'. 기대값 확정 5 와 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/g5_api.js"
+    ],
+    "verify_result": "2026-12-16 06:16 node --check g5_api.js = CHECK_OK. node g5_api.js --selftest = 'ALL PASS 7'. flow.js MES S --test-confirm --until G5: steps.G5.tail 반영 전 '확정 4' → 반영 뒤 '확정 5'(06:16:00 → 06:16:18). 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "g5_api.js:26 APPROVAL.plan 문구만 바꿈. APPROVAL 사용처는 g5_api.js:167 approvalPoint, :210 statusText 2곳. tools/VibeManager/test 에서 이 문구를 확인하는 시험 0건"
+  },
+  "snap": "prop_20261213141920_SELF",
+  "earlyClosed": "2026-12-16T06:17:17+09:00"
 }

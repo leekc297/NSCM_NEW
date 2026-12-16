@@ -24,6 +24,7 @@ const runner = async (prompt, o) => {
   if (gates[key] && !cls) await gates[key].p;
   if (!cls && typeof p.act === 'function') p.act(); // 실행 중 파일 쓰기 흉내
   if (cls) return { ok: true, text: J(p.cls || { size: 'small', reason: '한 파일', files: [], plan: [] }) };
+  if (p.timedOut) return { ok: false, timedOut: true, text: '', log: 'to.log' }; // R591 시간 초과 흉내
   return { ok: p.ok !== false, text: J(p.out || { done: true, summary: '고침', skills_used: ['db'], need_skills: [] }), writes: (p.writes || []).map(w => path.join(root, w)), log: 'x.log' };
 };
 const ag = { jsonOrRetry: async r => { const mm = /```json\s*([\s\S]*?)```/.exec((r && r.text) || ''); return { out: mm ? JSON.parse(mm[1]) : null }; }, stopWave: w => { stoppedW.push(w); return true; } };
@@ -124,7 +125,13 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
     const k1 = T('pm', p1.id).children; await until(() => { R.schedule(); return (T('dba', k1[0]) || {}).status === 'fail'; }); R.schedule(); await wait(50);
     chk('PM 앞 작업 실패 = 뒤 작업 보류(다시 단추 대상), PM 실패', T('fe', k1[1]).status === 'hold' && (R.syncPm(), T('pm', p1.id).status === 'fail'), JSON.stringify([T('fe', k1[1]).status, T('pm', p1.id).status]));
     plan['PM빈'] = { cls: { summary: '없음', tasks: [] } }; const p2 = R.add({ role: 'pm', title: 'PM빈 작업', text: 'x' }); R.schedule(); await until(() => /^(fail|split)$/.test((T('pm', p2.id) || {}).status));
-    chk('PM 나누기 결과 없음 = 실패', T('pm', p2.id).status === 'fail'); }
+    chk('PM 나누기 결과 없음 = 실패', T('pm', p2.id).status === 'fail');
+    // 개선안 20261212130858_SELF(R557): 실패 원인 구분 failKind, failWhy
+    chk('R557 실행 실패 = system, PM 은 하위 system 이어받음, 나누기 JSON 없음 = system', T('dba', k1[0]).failKind === 'system' && T('pm', p1.id).failKind === 'system' && T('pm', p2.id).failKind === 'system' && !!T('pm', p2.id).failWhy, JSON.stringify([T('dba', k1[0]).failKind, T('pm', p1.id).failKind, T('pm', p2.id).failKind]));
+    plan['정상실패N'] = { out: { done: false, summary: '조건 안 맞음' } }; const nf = R.add({ role: 'fe', title: '정상실패N', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test((T('fe', nf.id) || {}).status));
+    chk('R557 AI 가 done false = normal', T('fe', nf.id).status === 'fail' && T('fe', nf.id).failKind === 'normal' && /done false/.test(T('fe', nf.id).failWhy || ''), JSON.stringify(T('fe', nf.id)).slice(0, 300));
+    chk('R557 하위 이어받기 = system 1건 있으면 system, 없으면 normal', R.inheritKind([{ failKind: 'normal' }, { failKind: 'system' }]) === 'system' && R.inheritKind([{ failKind: 'normal' }, { status: 'hold' }]) === 'normal' && R.inheritKind([{ status: 'lost' }]) === 'system');
+    chk('R557 failMark 결과 = status fail, failKind, failWhy', JSON.stringify(R.failMark('fe', 'RTZ', 'normal', 'x')) === JSON.stringify({ status: 'fail', failKind: 'normal', failWhy: 'x' })); }
   // 2026-12-08 스스로 점검: Role 이 자기 영역을 읽기 전용으로 점검해 찾은 문제를 자기 큐에 넣음
   { fs.mkdirSync(path.join(vibeDir, 'orch', 'incidents'), { recursive: true }); fs.writeFileSync(path.join(vibeDir, 'orch', 'incidents', '20261208_100000_R1.json'), JSON.stringify({ id: 'INC_OPEN1', status: 'open', title: '열린 사건 보기' }));
     fs.writeFileSync(path.join(vibeDir, 'orch', 'incidents', '20261208_090000_R1.json'), JSON.stringify({ id: 'INC_DONE', status: 'resolved', title: '닫힌 사건' }));
@@ -258,6 +265,14 @@ const T = (k, id) => R.tasks(k).find(x => x.id === id);
   // 화면 자료
   const v = R.view(); const fe = v.roles.find(r => r.k === 'fe');
   chk('R9 자료 = 역할 8개, 담당자 수, 건수, 최근 작업(최대 15건, 진행 중 먼저, 최신 먼저)', v.roles.length === 8 && fe.workerMax === 4 && fe.n.done >= 5 && fe.recent.length === Math.min(15, R.tasks('fe').length) && fe.recent[0].id === (R.tasks('fe').filter(t => !/^(done|fail|stop|batch)$/.test(t.status)).slice(-1)[0] || R.tasks('fe').slice(-1)[0]).id && !/^(done|fail|stop|batch)$/.test(fe.recent[0].status) && /^(done|fail|stop|batch)$/.test(fe.recent[1].status) && fe.recent[0].statusKo, JSON.stringify(fe.n) + ' ' + fe.recent.length + ' ' + fe.recent.map(x => x.status).join() + ' ' + R.tasks('fe').map(x => x.status).join());
+  // R591(개선안 20261214095615_SELF) 시간 초과 = 보류, 합 60분 이상 = SKIP, 다시 = retry
+  { const L = { lim: 1800, skip: 3600 }; const m1 = R.timeoutMark(0, 1810, L); const m2 = R.timeoutMark(1810, 1800, L);
+    chk('R591 시간 초과 보류, 합 60분 이상 SKIP', m1.status === 'hold' && m1.holdKind === 'timeout' && /^시간 초과 보류/.test(m1.result) && m2.holdKind === 'timeout-skip' && m2.spentSec === 3610 && /^시간 초과 SKIP/.test(m2.result), JSON.stringify([m1, m2]));
+    plan['초과 T'] = { timedOut: true }; const t0 = R.add({ role: 'fe', title: '초과 T', text: '화면 버튼 수정' }); R.schedule(); await until(() => T('fe', t0.id).status === 'hold');
+    const tt = T('fe', t0.id); const vv = R.view().roles.find(r => r.k === 'fe');
+    chk('R591 Role 작업 시간 초과 = fail 아닌 보류, 화면 자료 timeoutHold', tt.status === 'hold' && tt.holdKind === 'timeout' && /시간 초과 보류/.test(tt.result) && !tt.failKind && vv.n.timeout >= 1 && vv.timeoutHold.some(x => x.id === t0.id), JSON.stringify([tt.status, tt.result, vv.n]));
+    R.retry('fe', t0.id); chk('R591 보류 풀기 = retry 로 대기', T('fe', t0.id).status === 'wait');
+    R.stopTask('fe', t0.id); }
   // 다시 로드
   const a = R.tasks('fe'); a.push({ id: 'RTX', role: 'fe', title: '끊김', text: 'x', status: 'run', log: [] }); fs.writeFileSync(path.join(vibeDir, 'orch', 'roles', 'fe', 'tasks.json'), JSON.stringify(a));
   R.dispose(); R.init({ paths: () => ({ root, vibeDir }), runner, mods, tickMs: 0, noScan: true });

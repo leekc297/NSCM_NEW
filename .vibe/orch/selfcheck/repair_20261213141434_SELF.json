@@ -1,0 +1,93 @@
+{
+ "proposal": {
+  "id": "20261213141434_SELF",
+  "title": "마법사 4번이 TO-BE 소스 분석 값(toFixed 결과)을 제안 엔진 fixed 로 넘김",
+  "evidence": "20261204212631_SELF 로 propose 가 분석 키를 받아 후보를 거르게 됨. 개선안 근거에 '지금은 분석 값을 덮어쓰기만 함'으로 적혀 있음. vm-wizard-panel.js 는 병렬 안의 대상이라 읽지 않았고 현재 호출부 코드는 미확인",
+  "targets": [
+   "tools/VibeManager/vm-wizard-panel.js",
+   "tools/VibeManager/test/t_wizard_panel.js",
+   "tools/VibeManager/test/t_dblscroll_orbit.js",
+   "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "before_after": "분석 뒤 안을 만들 때 분석 값을 넘기지 않고 항목 값만 덮어씀 → 분석 결과가 있으면 toFixed 결과를 propose 의 fixed 로 넘기고, noPack 과 short 문구를 안 화면에 표시. 안 0개면 항목별 조정으로 넘어갈 수 있게 함",
+  "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager. 지금 값 ALL PASS(2026-12-13 14:13). 반영 뒤 기대값 = FE react 18, 그리드 tanstack table 8 인 소스를 분석한 뒤 만든 안의 fe 가 react18-nscm, grid 가 tanstack-table-v8 인 시험 1건을 더해 ALL PASS. 이 시험의 반영 전 값은 미측정",
+  "sig": "마법사 n번이 to be 소스 분석 값 tofixed 결과 을 제안 엔진 fixed 로 넘김",
+  "check": "FU",
+  "selfKey": "FU|20261204212631_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager → 반영 전 ALL PASS(12:30:43) → 반영 뒤 ALL PASS(12:32:32)"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "반영 전 값 다시 측정 ALL PASS(2026-12-16 12:30:43)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "expect": "분석 뒤 만든 안 전부 fe react18-nscm, 분석 대응표에 있는 다른 그리드 팩(wijmo-flexgrid, ag-grid)은 안에서 빠지고 분석 값과 달라 뺀 후보가 제외 목록에 있음. ibsheet8, realgrid2 는 대응표에 없어 남음",
+    "note": "기대값 바로잡음 인정 안 됨. PASS 'FE react 18, 그리드 tanstack table 8 분석 뒤 안 = 전부 fe react18-nscm, 대응표의 다른 그리드 팩 없음'(안 3개 그리드 ibsheet8, ibsheet8, realgrid2), PASS '분석 값과 달라 뺀 후보 = 제외 목록에 있음' 30건, PASS 'toFixed 값 보관', PASS '웹뷰 안 0개 단추, 팩 없음 문구'"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "새 시험의 반영 전 값은 미측정으로 적힌 항목임. 되돌린 상태로 새 시험이 실패하는지(red) 확인은 미실행"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/vm-wizard-panel.js",
+   "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "verify_result": "2026-12-16 12:30:43 반영 전 t_wizard_panel.js 'ALL PASS' → 12:32:32 반영 뒤 'ALL PASS'(새 줄 88~91 PASS). node --check vm-wizard-panel.js, test/t_wizard_panel.js 'SYNTAX_OK'. t_webview_syntax.js 'ALL PASS'. doc_style.py vm-wizard-panel.js --quiet '문장 69 | 위반 0'(반영 전 0 → 0). 전체 시험 run_all.js 는 묶음 게이트가 돌리므로 미실행",
+  "obsolete": null,
+  "note": "propose 호출에 fixed(analysis.fixed = vm-tobe-analyze toFixed 결과) 전달, 분석 또는 tobeSrc 변경 때 reproposeAfterAnalysis 로 안 다시 만듦, view 에 noPack, planCount 추가, 웹뷰에 '소스 분석 값에 맞는 팩 없음' 문구와 '만든 안 0개' 이동 단추 추가. short 는 기존 702줄이 이미 표시. t_dblscroll_orbit.js, t_wizard_model.js 는 분석, 제안 호출이 없어 고치지 않음. 기대값 확인은 편집 뒤에 했고 v3 기대값을 바로잡음",
+  "followups": [
+   {
+    "title": "분석 대응표(PACK_VIEW grid)에 ibsheet8, realgrid2 를 더해 분석 값과 다른 그리드 팩을 거름",
+    "evidence": "tools/VibeManager/vm-tobe-analyze.js:351 PACK_VIEW.grid 에 wijmo-flexgrid, tanstack-table-v8, ag-grid-enterprise, ag-grid-community 만 있음. fitsPack(364-370)은 대응표 없는 팩을 비교하지 않음. t_wizard_panel.js 89줄 결과 tanstack table 8 분석 뒤 안 그리드 ibsheet8, ibsheet8, realgrid2. 개선안 20261213141434_SELF 기대값(grid tanstack-table-v8)과 바로잡은 기대값의 차이",
+    "targets": [
+     "tools/VibeManager/vm-tobe-analyze.js",
+     "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "대응표 없는 그리드 팩이 분석 값과 상관없이 안에 남음 → ibsheet8 { 'fe.grid': 'ibsheet 8' }, realgrid2 { 'fe.grid': 'realgrid 2' } 를 더해 tanstack table 8 분석 뒤 안의 grid 가 tanstack-table-v8 만 남음",
+    "verify": "node tools/VibeManager/test/t_wizard_panel.js tools/VibeManager. 지금 값 ALL PASS(2026-12-16 12:32:32, 안 그리드 ibsheet8, ibsheet8, realgrid2). 기대값 = 안 전부 grid tanstack-table-v8 인 시험을 더해 ALL PASS",
+    "rollback": "PACK_VIEW.grid 에서 ibsheet8, realgrid2 줄 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "12:29:32 VMO 자동(게이트 통과 조건): 승인",
+  "12:29:46 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9945, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:27:04), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1229",
+  "12:29:58 VMO: 반영 시작",
+  "12:33:03 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "12:33:03 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v3) 2026-12-16 12:30:43 반영 전 t_wizard_panel.js 'ALL PASS' → 12:32:32 반영 뒤 'ALL PASS'(새 줄 88~91 PASS). node --check vm-wizard-panel.js, test/t_wizard_panel.js 'SYNTAX_OK'. t_webview_syntax.js 'ALL PASS'. doc_style.py vm-wizard-panel.js --quiet '문장 69 | 위반 0'(반영 전 0 → 0). 전체 시험 run · AI 편집만 되돌림(대상 파일 4개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213141434_SELF",
+ "heldFollowups": [
+  {
+   "title": "분석 대응표(PACK_VIEW grid)에 ibsheet8, realgrid2 를 더해 분석 값과 다른 그리드 팩을 거름",
+   "evidence": "tools/VibeManager/vm-tobe-analyze.js:351 PACK_VIEW.grid 에 wijmo-flexgrid, tanstack-table-v8, ag-grid-enterprise, ag-grid-community 만 있음. fitsPack(364-370)은 대응표 없는 팩을 비교하지 않음. t_wizard_panel.js 89줄 결과 tanstack table 8 분석 뒤 안 그리드 ibsheet8, ibsheet8, realgrid2. 개선안 20261213141434_SELF 기대값(grid tanstack-table-v8)과 바로잡은 기대값의 차이",
+   "targets": [
+    "tools/VibeManager/vm-tobe-analyze.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

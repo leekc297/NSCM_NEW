@@ -1,0 +1,5 @@
+any SCP0019 design | 저장 분기, 861~864 블록과 869~872 블록 분기 조건, 929·930·931 세 호출 분기 조건 분석 자료 에 없음, 확인 필요, 근거: e
+any SCP0019 analysis | 저장 분기, 861~864 블록과 869~872 블록 분기 조건, 929·930·931 세 호출 분기 조건 분석 자료 에 없음, 확인 필요, 근거: e
+any SSP0015 design | InitControls는 dtShipmentInputPeriod.Rows[0·1]의 VALUE와 Diff_VALUE, dtCompany의 COMPANY
+any SSP0015 analysis | InitControls는 dtShipmentInputPeriod.Rows[0·1]의 VALUE와 Diff_VALUE, dtCompany의 COMPANY
+target 0 any 4

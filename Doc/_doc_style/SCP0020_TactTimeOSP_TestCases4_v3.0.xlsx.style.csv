@@ -1,0 +1,271 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+0.개요,B9,기호,드 분기 없음 → Divis,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"컬럼 표시가 Division 계열(40, 81, 82, EE)마다 같고, AS-IS 에 특정 Division 코드 분기 없음 → Division 은 데이터 필터·권한 축으로만 작용(권한·Division CASCADE→CRUD 흐름에서 계열별 확인)",문장
+테스트,W28,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+테스트,AQ28,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 6, ERROR 5, NA 26
+[PASS I1] t() 코드 7개 KO/EN/CN 전부 등록
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 15건 일치, 사전에 없는 문구 9건
+[PASS I2] EN 문구 16건 일치, 사전에 없는 문구 9건",문장
+테스트,AQ117,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA H1] 규칙 H1 대상 일치 2행이 모두 NA: [V-a09fe6d4] Plant.VALID_YN (Valid*): 숨김 컬럼(VISIBLE_FLAG=N), 표시 정렬 대상 아님, AS-IS META SCM_MST_SHEET_COLUMNS(SCP0020/Plant), TO-BE 메타 SCP0020/Plant | [V-8a8ae3a4] Tact Time.VALID_YN (Valid*): 숨김 ",문장
+테스트,W123,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,W124,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 조건·결과 모두 영문,문장
+테스트,AQ143,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 규칙 H5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-17f2bc19] SCP0020 팝업 SCM0002_ItembyDivisionPopup COND:Model TITLE: 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Material by Division', 근거 문서 SCPSSP-16·GAP-33",문장
+테스트,W145,틀,것은 오류가 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,- SCP·SSP 화면의 컬럼(그리드·팝업 그리드) 명칭과 조회조건 명칭 'Valid' 는 'Active' 로 변경한다(일괄 적용). ① AS-IS 라벨 'Valid'(또는 'Valid*') 이 TO-BE 에서 'Active' 로 바뀐 것은 오류가 아니라 PASS 다. ② 실제 개발·보완 시 TO-BE 에 'Valid' 로 남아 있는 라벨(메타 SHEET_CO,문장
+테스트,W151,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- 제목 등록 문구, '_' 폴백/코드 노출 0",문장
+테스트,AQ151,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Material by Division', 근거 문서 SCPSSP-16·GAP-33",문장
+테스트,AQ152,기호,"ept"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 1
+[PASS H2] TO-BE 셀 색 변경 코드 4곳 존재(예 nscm-fe\features\supply\src\pages\tact-time\components\TactTimeMainGrid.tsx:6), 조건·색 일치는 E2E H2 실측, AS-IS SaveData_Except SetBGColor  [if (fps.Name == ""spdExcept"") ▸ if (siExcept != null && siEx",문장
+테스트,AQ153,기호,"ept"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 1
+[PASS H2] TO-BE 셀 색 변경 코드 4곳 존재(예 nscm-fe\features\supply\src\pages\tact-time\components\TactTimeMainGrid.tsx:6), 조건·색 일치는 E2E H2 실측, AS-IS SaveData_Except_Packer SetBGColor  [if (fps.Name == ""spdExcept"") ▸ if (siExcept != null ",문장
+테스트,AQ154,기호,"ain"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 1
+[PASS H2] TO-BE 셀 색 변경 코드 4곳 존재(예 nscm-fe\features\supply\src\pages\tact-time\components\TactTimeMainGrid.tsx:6), 조건·색 일치는 E2E H2 실측, AS-IS SaveData_Main SetBGColor  [if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.IsL",문장
+테스트,AQ155,기호,"ain"") ▸ if (s",문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 1
+[PASS H2] TO-BE 셀 색 변경 코드 4곳 존재(예 nscm-fe\features\supply\src\pages\tact-time\components\TactTimeMainGrid.tsx:6), 조건·색 일치는 E2E H2 실측, AS-IS SaveData_Packer SetBGColor  [if (fps.Name == ""spdMain"") ▸ if (siMain != null && siMain.I",문장
+테스트,AQ169,기호,판정 불가 —,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 3, ERROR 3
+[PASS B1] 조회조건 Line 후보 49건, 빈 항목 0
+[PASS B2] 조회조건 Line 후보 49건, 중복 0
+[PASS B6] 조회조건 Line: 다중선택 기대 true/화면 true, ALL 기대 true/화면 true, 기대 원천 AS-IS 원문 UsrCheckedList
+[ERROR B3] [화면 초기(선택 Div=82)] 설명 불가(SCM_MST_LINE_SN.LINE_ID 이 두 DB 에 함께 있지 않음), 원천 UP_FX_GetCommonDataList_SCP_ALL LineByOperation2 @RefreshLineByOperation (SCP0020_TactTime.cs:310 ← SCP0020_TactTime.cs:52), 표현 CODE → 기계 판정 불가 — ",문장
+테스트,W191,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+테스트,W202,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,W203,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,AQ206,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G2] 규칙 G2 대상 일치 1행이 모두 NA: [V-35fa72ca] 조회조건 Operation group: Operation group 단일 선택 콤보, ALL/다중 사양 대상 아님",문장
+테스트,W263,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,AQ264,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1, NA 1
+[PASS G1] 규칙 G1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-51f7b5c6] 조회조건 Operation group: [단일선택 Operation group] 'Pack' → 862행, 요청 인자 미확인 | 'Cell' → 0행, 요청 인자 미확인 | 'Electrode' → 0행, 요청 인자 미확인 | [T-791ceb4e] cboValid / Valid / Activ
+[NA G2] 규칙 G2 대상 일치 1행이 모두 NA: [V-35fa72ca] 조회조건 Operation group: Operation group 단일 선택 콤보, ALL/다중 사양 대상 아님",문장
+테스트,W301,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+테스트,W301,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+테스트,W312,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,W320,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,- 팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+테스트,W332,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'EU0410N00B11,EU0407N00B13' → 두 값 모두 조회",문장
+테스트,AQ332,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'EU0410N00B11,EU0407N00B13' → 두 값 모두 조회, 실제 2행, 'EU0410N00B11' true, 'EU0407N00B13' true, AS-IS 콤마 분해=true, 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",문장
+테스트,AQ368,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-a7d42a91]: 진입점 동작 재현 시나리오 필요, 문장 종류 BRANCH/CALL_LOCAL/ENTRY, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+테스트,W405,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W423,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W429,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W429,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W429,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W429,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W430,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W430,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W430,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,W430,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요",문장
+테스트,AQ438,기호,TE='' — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"ERROR 19, NA 58, PASS 50
+[PASS D4] [사용자판정] 판정오류 - as-is 와 동일(AS-IS 오판): 실측: 신규행 VALID_YN='' ↔ AS-IS 기본값 ""Y"" 불일치
+[PASS D4] 조회 Division '82'(단일 → 자동세팅+잠금 기대) ↔ 신규행 DIVISION_ID='82' 편집=false
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] AS-IS 문장 'ITEM_UOM,TACT_TIME' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: ITEM_UOM",문장
+테스트,AQ459,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 3, PASS 9
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] CREATION_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 r0 CREATION_DATE 편집=false (AS-IS 잠금)
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd",문장
+테스트,AQ463,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 3, PASS 12
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 신규행 r0 LAST_UPDATE_DATE 편집=false (AS-IS 잠금)
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd",문장
+테스트,AQ486,기호,TE='' — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 5, PASS 2, ERROR 1
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 JUMBO_MIN='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)
+[NA E1] Division 기본 순회: JUMBO_MIN(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 신규행 r0 JUMBO_MIN: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+테스트,AQ490,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 4
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 BIG_LAST_UPDATE_DATE='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)",문장
+테스트,AQ490,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 4
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 BIG_LAST_UPDATE_DATE='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)",문장
+테스트,AQ490,기호,TE='' — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 6, PASS 4
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 BIG_LAST_UPDATE_DATE='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)",문장
+테스트,AQ526,수식어,치 4행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 4행이 모두 NA: [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 | [T-66b5b468] PLANT_SITE_N",문장
+테스트,W528,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,AQ535,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2
+[NA C3] 규칙 C3 대상 일치 3행이 모두 NA: [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 | [T-66b5b468] PLANT_SITE_N
+[NA C2] 규칙 C2 요소 판정에 FAIL 0, 판정필요 0, 미검증 8 있으나 이 결함 대상과 직접 일치하는 요소 없음, 규칙 전반 상속으로 FAIL 을 만들지 않음(원천 행 참조: [V-284d1a95] LINE_ID | [V-c0dd2769] siMain.SetCellTypeCombo | [V-9df42a61] siMain.SetCellTypeCombo)",문장
+테스트,AQ540,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2
+[NA C2] 규칙 C2 요소 판정에 FAIL 0, 판정필요 0, 미검증 8 있으나 이 결함 대상과 직접 일치하는 요소 없음, 규칙 전반 상속으로 FAIL 을 만들지 않음(원천 행 참조: [V-284d1a95] LINE_ID | [V-c0dd2769] siMain.SetCellTypeCombo | [V-9df42a61] siMain.SetCellTypeCombo)
+[NA C3] 규칙 C3 대상 일치 3행이 모두 NA: [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 | [T-66b5b468] PLANT_SITE_N",문장
+테스트,AQ543,수식어,치 4행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 4행이 모두 NA: [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 | [T-66b5b468] PLANT_SITE_N",문장
+테스트,AQ545,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 3행이 모두 NA: [T-804f2500] OPERATION_NAME / Operation: 신규행 OPERATION_NAME='' ↔ AS-IS InsertButton 기본값 strOPERATION_NAME, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기 | [T-66b5b468]",문장
+테스트,AQ545,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 규칙 C3 대상 일치 3행이 모두 NA: [T-804f2500] OPERATION_NAME / Operation: 신규행 OPERATION_NAME='' ↔ AS-IS InsertButton 기본값 strOPERATION_NAME, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기 | [T-66b5b468]",문장
+테스트,AQ550,수식어,치 4행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 4행이 모두 NA: [T-63630229] DAILY_CAPACITY / Daily Capacity: DAILY_CAPACITY: AS-IS 문장이 값 대입이 아님(잠금·셀 타입·스타일), 연쇄 채움 대상 아님(D1/D3/H2 에서 판정) | [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-I",문장
+테스트,AQ552,수식어,치 4행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 4행이 모두 NA: [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 | [T-66b5b468] PLANT_SITE_N",문장
+테스트,W557,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,AQ558,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 3행이 모두 NA: [T-473eb31f] PLANT_SITE_ID: 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 | [T-66b5b468] PLANT_SITE_N",문장
+테스트,AQ566,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 OPERATION_NAME='' ↔ AS-IS InsertButton 기본값 strOPERATION_NAME, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ567,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 DIVISION_ID='82' ↔ AS-IS InsertButton 기본값 strDIVISION_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ568,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 PLANT_SITE_ID='US02182600_82-P' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ569,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 PLANT_SITE_NAME='' ↔ AS-IS InsertButton 기본값 strPLANT_SITE_NAME, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ570,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 ITEM_ID='EP096636PFB1-CG0' ↔ AS-IS InsertButton 기본값 strITEM_ID: 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ571,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 OPERATION_ID='US02182600' ↔ AS-IS InsertButton 기본값 strOPERATION_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ572,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 NICK_NAME='JF2 4P30S CH' ↔ AS-IS InsertButton 기본값 strNICK_NAME, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ573,번역투,eet) 안에 있어 TO-BE,'~에 있어서' → '~에서' · '~할 때',"ERROR 1
+[ERROR C3] 신규행 VALID_YN='' ↔ AS-IS InsertButton 기본값 ""Y"" 불일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정) → AS-IS 문장이 시트 상태 가드(fps.Name == \""spdMain\"" && (spdMain.ActiveSheetIndex == 0 || spdMain.ActiveSheet) 안에 있어 TO-BE 시트와의 대응을 기계가 확정할",문장
+테스트,AQ573,번역투,-BE 시트와의 대응을 기,조사 겹침('~에서의') → 풀어 쓰기(예: 화면에서의 조회 → 화면 조회),"ERROR 1
+[ERROR C3] 신규행 VALID_YN='' ↔ AS-IS InsertButton 기본값 ""Y"" 불일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정) → AS-IS 문장이 시트 상태 가드(fps.Name == \""spdMain\"" && (spdMain.ActiveSheetIndex == 0 || spdMain.ActiveSheet) 안에 있어 TO-BE 시트와의 대응을 기계가 확정할",문장
+테스트,AQ573,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"ERROR 1
+[ERROR C3] 신규행 VALID_YN='' ↔ AS-IS InsertButton 기본값 ""Y"" 불일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정) → AS-IS 문장이 시트 상태 가드(fps.Name == \""spdMain\"" && (spdMain.ActiveSheetIndex == 0 || spdMain.ActiveSheet) 안에 있어 TO-BE 시트와의 대응을 기계가 확정할",문장
+테스트,AQ574,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1, ERROR 2
+[NA C3] 신규행 OPERATION_GROUP_ID='' ↔ AS-IS InsertButton 기본값 strOPERATION_GROUP_ID, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)
+[ERROR C2] OPERATION_GROUP_ID 연쇄 원천 해석 불가: AS-IS SpdMain_Changed:2630 siMain.ActiveSheet.GetText(nRow, siMain.GetColumnIndex(DefColumns.OPERATION_GROUP_ID)).ToString() [if (siMain.ActiveSheet.SheetName == SpdSheet.shtMain)], 검사기가
+[ERROR C6] OPERATION_GROUP_ID 연쇄 원천 해석 불가: 검사기가 원천 셀을 열 수 없어 측정하지 못함(검사기 한계, 화면 오류 아님)",문장
+테스트,AQ575,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA C3] 신규행 SITE_DESCRIPTION='PeopleWorks-US-AZ' ↔ AS-IS InsertButton 기본값 strSiteDescription, 식 해석 불가(변수 대입값은 검사기가 풀지 못함, 화면 오류 아님 → 수동 검수 W7) (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ576,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 INPUT_STATUS='I' ↔ AS-IS InsertButton 기본값 ""I"" 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ577,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 EXCEPT_YN='N' ↔ AS-IS InsertButton 기본값 ""N"" 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ578,틀,대입은 연쇄가 아니라 Inser,'A가 아니라 B' 틀 → B 만 쓰기,"PASS 1
+[PASS C3] 신규행 OSP_YN='Y' ↔ AS-IS InsertButton 기본값 ""Y"" 일치 (값 대입은 연쇄가 아니라 Insert 기본값, D4 와 같은 판정)",문장
+테스트,AQ601,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 3, PASS 9
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] CREATION_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 기존행 r0 CREATION_DATE 편집=false (AS-IS 잠금)
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd",문장
+테스트,AQ605,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, ERROR 3, PASS 12
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 기존행 r0 LAST_UPDATE_DATE 편집=false (AS-IS 잠금)
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd",문장
+테스트,AQ627,기호,TE='' — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 5, PASS 2, ERROR 1
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 JUMBO_MIN='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)
+[NA E1] Division 기본 순회: JUMBO_MIN(표시 여부는 A5·편집은 D1 행에서 판정)
+[NA D1] 기존행 r0 JUMBO_MIN: 현재 그리드에 없음(Division·개인화·다른 시트), 표시 여부는 A5 행에서 판정",문장
+테스트,AQ631,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 4
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 BIG_LAST_UPDATE_DATE='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)",문장
+테스트,AQ631,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 4
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 BIG_LAST_UPDATE_DATE='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)",문장
+테스트,AQ631,기호,TE='' — [PASS,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 6, PASS 4
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS E2] BIG_LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D4] AS-IS 문장 'JUMBO_MIN,BIG_LAST_UPDATE_DATE' 의 신규행 기본값·자동세팅 기대를 TO-BE 컬럼 실측으로 판정: JUMBO_MIN: PASS, 신규행 JUMBO_MIN='', AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값) | BIG_LAST_UPDATE_DATE: PASS, 신규행 BIG_LAST_UPDATE_DATE='' —
+[PASS D4] 신규행 BIG_LAST_UPDATE_DATE='': AS-IS InsertButton 은 이 컬럼에 값을 넣지 않음(기대 빈값)",문장
+테스트,AQ663,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-ddc56924]: 진입점 동작 재현 시나리오 필요, 문장 종류 ENTRY/FLAG, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+테스트,AQ665,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-1763c021]: 진입점 동작 재현 시나리오 필요, 문장 종류 BRANCH/ENTRY/EXPR/GRID_SET/LOCAL, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+테스트,AQ666,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-5cdb363c]: 진입점 동작 재현 시나리오 필요, 문장 종류 ENTRY/FLAG, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+테스트,AQ687,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 2행이 모두 NA: [T-1969e805] MODEL_SITE / Model Site: MODEL_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-0b60c394] PLANT_SITE_ID: PLANT_SITE_ID: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음 ",문장
+테스트,AQ689,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 2행이 모두 NA: [T-1969e805] MODEL_SITE / Model Site: MODEL_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-0b60c394] PLANT_SITE_ID: PLANT_SITE_ID: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음 ",문장
+테스트,W692,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+테스트,W698,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,AQ699,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 2행이 모두 NA: [T-1969e805] MODEL_SITE / Model Site: MODEL_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-0b60c394] PLANT_SITE_ID: PLANT_SITE_ID: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음 ",문장
+테스트,AQ700,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2
+[NA D2] 대상 없음, 대상 없음(근거: DYNAMIC_HEADER: plan.dynamicHeader=None)
+[NA D3] 규칙 D3 대상 일치 2행이 모두 NA: [T-1969e805] MODEL_SITE / Model Site: MODEL_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-0b60c394] PLANT_SITE_ID: PLANT_SITE_ID: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음 ",문장
+테스트,AQ706,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 2행이 모두 NA: [T-1969e805] MODEL_SITE / Model Site: MODEL_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정 | [T-0b60c394] PLANT_SITE_ID: PLANT_SITE_ID: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음 ",문장
+테스트,AQ712,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 1행이 모두 NA: [T-0b60c394] PLANT_SITE_ID: PLANT_SITE_ID: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정",문장
+테스트,W714,수식어,오류' 로 명확히 보인다. 시,삭제,"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,W714,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,AQ752,추측,"(팝업 입력일 수 있음), 문구",'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"ERROR 1, PASS 1
+[PASS E3] [사용자판정] 판정오류: TO-BE 에서는 * 빼도 오류 아님. *을 제외한 TEXT 만 일치하면 오류 아님(사용자 2026-10-29 → CR-077), 실측: 필수 표시 AS-IS *('Line*') ↔ TO-BE -('Line' INPUT_TP_CD=S), TO-BE 룰 CR-077: '*' 를 뺀 라벨 문구 일치 → 오류 아님
+[ERROR E3] [대조군 실패] 시트 Packer 대조군 blocked, 화면 추가 필수 PRIORITY, PRIORITY 입력 실패(팝업 입력일 수 있음), 문구 '[Priority] 값은 필수 입력 항목입니다.', LINE_ID 공란 효과 측정 불가",문장
+테스트,AQ798,수식어,값·원복값 모두 재조회에,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS F6] 수정값·원복값 모두 재조회에 그대로(변형 없음), 수정 저장 경로 강제(edit-save), [1s] 수정 입력 완료, [3s] 저장 응답 SAVE:200 요청={""data"":[{""CREATED_BY"":""lgsoo"",""LAST_UPDATED_BY"":""minyonglee1"",""DAILY_CAPACITY"":0,""PLANT_SITE_ID"":""CN00249500-P"",""OPERATION_GRO",문장
+테스트,AQ827,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] TACT_TIME_START_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+테스트,AQ828,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E2] TACT_TIME_END_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가",문장
+테스트,AQ829,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS E5] USE_YN 신규행·기존행 모두 편집 불가: 입력 경로 없음",문장
+테스트,W851,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,AQ870,추측,"(팝업 입력일 수 있음), 문구",'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"ERROR 1
+[ERROR E3] 규칙 E3 판정 6행 중 FAIL 0, 판정필요 0, 미검증 1: [V-0f9afdee] SCP0020 필수 공란 Packer.LINE_ID: [대조군 실패] 시트 Packer 대조군 blocked, 화면 추가 필수 PRIORITY, PRIORITY 입력 실패(팝업 입력일 수 있음), 문구 '[Priority] 값은 필수 입력 항목입니다.', LINE_ID 공란 효과 측정 불가",문장
+테스트,AQ897,기호,소 검사 없음 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"ERROR 1
+[ERROR X-ROW] 실측[T-71d033f4]: 진입점 동작 재현 시나리오 필요, 문장 종류 DATA_OP/ENTRY/EXPR/LOCAL, 연결된 요소 검사 없음 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+테스트,W928,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',- 동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트,W944,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,W947,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트,V962,수식어,정 17개 모두 권한 보유,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"Division 권한이 없는 계정(시험 데이터 준비: 테스트 계정 17개 모두 권한 보유), Sales Plan 진입 → Division 빈 값 상태로 Search",문장
+테스트,W973,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+자동검증 전용,F5,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F6,기호,.tsx 없음 → GAP 문,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"구현 위치 실존 안 함: modals/ItemSearchModal.tsx 없음 → GAP 문서 보강 항목(화면 결함 아님), 조치 필요에 올리지 않음(2026-10-29)",문장
+자동검증 전용,F8,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F9,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F10,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F11,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F12,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F13,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F14,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F15,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F16,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F17,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F18,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F19,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F20,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F21,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F22,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F26,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F27,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F28,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F29,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장
+자동검증 전용,F30,기호,보강) 필요 → 기계 판정,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"이 표에 구현 위치 열이 없고 행에도 파일 참조 없음, 구현 위치 기입(GAP 서술 보강) 필요 → 기계 판정 불가, 수동 검수 대상(작업 원장 W7)",문장

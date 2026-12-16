@@ -97,18 +97,22 @@ def item_files(out_dir):
     return n_file, bad
 
 
+# 2026-12-16 VMO 20261216005311_SELF(R596): 결과·진행 기록 SPOOL 은 클라우드 작업 폴더 아래 고정 폴더(드라이브 포함 절대 경로)
+SPOOL_DIR = 'C:\\TRANFILE\\RECEIVE\\SSP_VQ\\'
+
+
 def batch_file(sel):
     """Oracle 검증쿼리 일괄 실행(SQL*Plus). 쿼리마다 결과 파일 1개, 오류가 나도 다음 쿼리로 진행.
     2026-12-03 VMO 20261201174743_SELF(R315 '끝난 케이스는 건너뜀'): 다시 실행하면 끝난 쿼리는 건너뜀.
       쿼리 본문 = 하위 폴더 {pre}SQL 의 VQ-번호.sql. 쿼리가 끝나면 진행 기록 파일({pre}done.sql)에 DEFINE 1줄을 덧붙이고,
       일괄 실행 파일은 시작할 때 진행 기록을 읽어 끝난 쿼리는 _skip.sql 로 보냄. 반환 (일괄 실행 파일, {하위 폴더 파일 이름: 내용}, 하위 폴더 이름)"""
-    pre = f'SSP_VQ_{T}_'; sub = f'{pre}SQL'; done = f'{pre}done.sql'
+    sub = f'SSP_VQ_{T}_SQL'; pre = f'{SPOOL_DIR}SSP_VQ_{T}_'; done = f'{pre}done.sql'   # sub = 쿼리 본문 폴더(@@ 상대), pre·done = SPOOL 절대 경로
     go = lambda v: 'GO_' + v.replace('-', '_')   # 치환 변수 이름(VQ-01 → GO_VQ_01)
     L = [BAR, f'-- SSP 통합테스트 시나리오(e2e) 사전점검 단계 검증쿼리 일괄 실행 · Oracle(TO-BE) · {len(sel)}개',
          f'-- 시험일(PLAN_DATE) = {T}',
          f'-- 실행 : SQL*Plus 에서 이 파일을 @ 로 실행(NLS_LANG = KOREAN_KOREA.AL32UTF8). 쿼리 본문은 같은 폴더의 {sub} 폴더에 있어 두 개를 같이 둠. DBeaver 는 검증쿼리 파일을 씀',
-         f'-- 결과 : 현재 폴더에 쿼리마다 {pre}VQ-번호.log 1개',
-         f'-- 다시 실행 : 끝난 쿼리는 건너뜀(결과 파일 그대로 둠). 쿼리가 끝날 때마다 현재 폴더의 {done} 에 1줄을 덧붙여 기록함',
+         f'-- 결과 : 쿼리마다 {pre}VQ-번호.log 1개. 실행 전 {SPOOL_DIR.rstrip(chr(92))} 폴더가 있어야 함(없으면 만든 뒤 실행)',
+         f'-- 다시 실행 : 끝난 쿼리는 건너뜀(결과 파일 그대로 둠). 쿼리가 끝날 때마다 {done} 에 1줄을 덧붙여 기록함',
          f'--   중간에 멈춘 쿼리부터 다시 실행됨. 전부 처음부터 실행할 때는 {done} 를 지움. 한 쿼리만 다시 실행할 때는 {done} 에서 그 번호 줄을 지움',
          '-- 쿼리가 오류여도 다음 쿼리로 진행하고 오류 문구는 그 쿼리의 결과 파일에 남음(오류로 끝난 쿼리도 끝난 쿼리로 기록). 조회만 수행(변경 문장 없음)',
          f'-- 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} · tools/Analysis/ssp_it_precheck/gen_sql_files.py', BAR,
@@ -319,7 +323,7 @@ os.makedirs(os.path.join(OUT, bat_dir), exist_ok=True)
 for fn, txt in bat_sub.items(): io.open(os.path.join(OUT, bat_dir, fn), 'w', encoding='utf-8', newline='\r\n').write(txt)
 sub_all = '\n'.join(bat_sub.values())
 print(f'{bat_name} : 쿼리 {len(ora_rows)} · 쿼리 파일 {len(bat_sub) - 1}({bat_dir}) · 호출 줄', len(re.findall(r'(?m)^@@' + bat_dir + r'/&GO_VQ_\d+$', bat_txt)),
-      '· PROMPT', len(re.findall(r'(?m)^PROMPT \[VQ-', sub_all)), '· SPOOL', len(re.findall(r'(?m)^SPOOL SSP_VQ_\d+_VQ-', sub_all)), '· SPOOL OFF', len(re.findall(r'(?m)^SPOOL OFF$', sub_all)),
+      '· PROMPT', len(re.findall(r'(?m)^PROMPT \[VQ-', sub_all)), '· SPOOL', len(re.findall(r'(?m)^SPOOL ' + re.escape(SPOOL_DIR) + r'SSP_VQ_\d+_VQ-', sub_all)), '· SPOOL OFF', len(re.findall(r'(?m)^SPOOL OFF$', sub_all)),
       '· 진행 기록 줄', len(re.findall(r'(?m)^PROMPT DEFINE GO_VQ_\d+ = "_skip VQ-\d+"$', sub_all)),
       '· 원문 불일치', sum(1 for r in ora_rows if r[5] + ';\nSPOOL OFF' not in bat_sub.get(f'{r[0]}.sql', '') or r[5] + ';' not in ora_txt),
       '· 일괄 파일 & 문자(DEFINE ON 구간, 호출 줄 제외)', sum(1 for x in bat_txt.split('\n') if '&' in x and not x.startswith('@@')),

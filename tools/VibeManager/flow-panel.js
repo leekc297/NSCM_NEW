@@ -52,27 +52,49 @@ function pageDirOf(p, id) { try { const r = JSON.parse(rd(path.join(p.genDir, id
 // 개선안 20261124043431_SELF: UI/DB MODE 게이트 대상 = tools/Harness/gate_baseline.tsv 와 내용이 다른 파일이 있는 화면 폴더(harness-stop-gate.ps1 과 같은 계산).
 //   nscm-fe git status(-uall) 중 features/<f>/src/pages/<dir>/ 파일의 SHA1(없는 파일 = D)이 기준선과 다르면 그 폴더를 바뀐 화면으로 본다. 15초 동안 재사용.
 //   기준선·nscm-fe .git 이 없거나 git 실행 실패 = null(호출 쪽이 종전대로 CHECK.md 판정)
-let gbCache = { ms: 0, v: null };
-function gateBaseline(p) {
-  const bf = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'gate_baseline.tsv');
-  if (!p.tobeDir || !has(bf) || !has(path.join(p.tobeDir, '.git'))) return null;
-  const now = Date.now(); if (gbCache.ms && now - gbCache.ms < 15000) return gbCache.v;
-  let v = null;
-  try {
-    const txt = rd(bf); const base = new Map(); const at = (/at=(\S+ \S+)/.exec(txt.split(/\r?\n/, 1)[0] || '') || [])[1] || '';
+// 개선안 20261213170851_SELF(규칙 R584): git status 와 SHA1 계산을 비동기(execFile, fs.promises)로 돌려 확장 메인 스레드를 막지 않음.
+//   계산 중에는 앞 값(gbCache.v)을 돌려줌. 앞 값이 없으면 { pending: true } = '확인 중'(CHECK.md 판정으로 단정하지 않음). 끝나면 onGateBaseline 구독자에게 알려 화면을 다시 그림.
+let gbCache = { ms: 0, v: null, key: '' };
+let gbRun = null; const gbSubs = new Set();
+function onGateBaseline(fn) { gbSubs.add(fn); return () => gbSubs.delete(fn); }
+function gbCompute(tobeDir, bf) {
+  return new Promise(resolve => {
+    let txt = ''; try { txt = rd(bf); } catch { return resolve(null); }
+    const base = new Map(); const at = (/at=(\S+ \S+)/.exec(txt.split(/\r?\n/, 1)[0] || '') || [])[1] || '';
     for (const l of txt.split(/\r?\n/)) { if (!l || l[0] === '#') continue; const i = l.indexOf('\t'); if (i > 0) base.set(l.slice(i + 1), l.slice(0, i)); }
-    const out = require('./proc-registry').cp('flow-panel').execFileSync('git', ['-c', 'core.quotepath=false', 'status', '--porcelain', '-uall'], { cwd: p.tobeDir, encoding: 'utf8', timeout: 15000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
-    const crypto = require('crypto'); const dirs = new Set();
-    for (const l of out.split(/\r?\n/)) {
-      if (!l || l.length < 4) continue;
-      let f = l.slice(3).replace(/^"|"$/g, ''); if (f.includes(' -> ')) f = f.split(' -> ').pop().replace(/^"|"$/g, '');
-      const m = /(features\/[^/]+\/src\/pages\/[^/]+)\//.exec(f); if (!m) continue;
-      let h = 'D'; try { const full = path.join(p.tobeDir, f); if (fs.statSync(full).isFile()) h = crypto.createHash('sha1').update(fs.readFileSync(full)).digest('hex'); } catch { /* 없는 파일 = D */ }
-      if (base.get(f) !== h) dirs.add(m[1]);
-    }
-    v = { at, dirs };
-  } catch { v = null; }
-  gbCache = { ms: now, v }; return v;
+    let child; try {
+      child = require('./proc-registry').cp('flow-panel').execFile('git', ['-c', 'core.quotepath=false', 'status', '--porcelain', '-uall'], { cwd: tobeDir, encoding: 'utf8', timeout: 15000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 }, async (e, out) => {
+        if (e) return resolve(null);
+        try {
+          const crypto = require('crypto'); const dirs = new Set();
+          for (const l of String(out || '').split(/\r?\n/)) {
+            if (!l || l.length < 4) continue;
+            let f = l.slice(3).replace(/^"|"$/g, ''); if (f.includes(' -> ')) f = f.split(' -> ').pop().replace(/^"|"$/g, '');
+            const m = /(features\/[^/]+\/src\/pages\/[^/]+)\//.exec(f); if (!m || dirs.has(m[1])) continue;
+            let h = 'D'; try { const full = path.join(tobeDir, f); if ((await fs.promises.stat(full)).isFile()) h = crypto.createHash('sha1').update(await fs.promises.readFile(full)).digest('hex'); } catch { /* 없는 파일 = D */ }
+            if (base.get(f) !== h) dirs.add(m[1]);
+          }
+          resolve({ at, dirs });
+        } catch { resolve(null); }
+      });
+    } catch { return resolve(null); }
+    if (!child) resolve(null);
+  });
+}
+function gateBaseline(p, bfIn) {
+  const bf = bfIn || path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'gate_baseline.tsv');
+  if (!p.tobeDir || !has(bf) || !has(path.join(p.tobeDir, '.git'))) return null;
+  const key = p.tobeDir + '|' + bf; const now = Date.now();
+  const prev = gbCache.key === key && gbCache.ms ? gbCache.v : undefined;
+  if (prev !== undefined && now - gbCache.ms < 15000) return prev;
+  if (!gbRun) {
+    gbRun = gbCompute(p.tobeDir, bf).then(v => {
+      gbCache = { ms: Date.now(), v, key }; gbRun = null;
+      for (const fn of [...gbSubs]) { try { fn(v); } catch { /* 구독자 오류는 무시 */ } }
+      return v;
+    });
+  }
+  return prev !== undefined ? prev : { pending: true };
 }
 // 개선안 20261201112957_SELF_2(규칙 R325 · 2026-11-25 사용자 지시): 미검증 합계만 보이지 않고 처리 대상, 담당 결정, 집계로 나눠 보인다.
 //   근거 = Doc/verify/<ID>/unverified_triage.json. 분류가 지금 원장(verify_ledger.csv)과 이번 CheckList(run_verify started) 기준일 때만 나눈 건수를 쓴다.
@@ -128,6 +150,7 @@ function stageStatus(p, id) {
   const pgDir = pageDirOf(p, id); const pgRel = pgDir && p.tobeDir ? path.relative(p.tobeDir, pgDir).replace(/\\/g, '/') : '';
   const gb = wm && !wm.db && pgRel ? gateBaseline(p) : null;
   if (wm && wm.db) { s.gate = 'ok'; s.gateN = p.language === 'en' ? 'skip' : '제외'; s.gateTip = 'DB MODE: FE 변경 대상 아님(게이트 제외 · harness.json repairScope DB_ONLY)'; }
+  else if (gb && gb.pending) { s.gate = 'none'; s.gateN = p.language === 'en' ? 'checking' : '확인 중'; s.gateTip = 'UI/DB MODE: 기준선(gate_baseline.tsv) 대조를 백그라운드에서 계산 중. 끝나면 다시 그림'; }
   else if (gb && !gb.dirs.has(pgRel)) { s.gate = 'ok'; s.gateN = p.language === 'en' ? 'no change' : '변경 없음'; s.gateTip = `UI/DB MODE: 기준선(gate_baseline.tsv ${gb.at}) 이후 바뀐 파일 없음 · 게이트 대상 아님`; }
   else { const chk = rd(path.join(g, 'CHECK.md')); const m = chk.match(/BLOCK (\d+) \/ WARN (\d+)/); s.gate = m ? (Number(m[1]) === 0 ? 'ok' : 'bad') : 'none'; s.gateN = m ? `${m[1]}/${m[2]}` : ''; }
   // 2026-11-18: 게이트 = FE 게이트(Doc/verify/<ID>/fe_gate.json · 실제 브라우저 열기·콘솔·조회)가 있으면 그것을, 없으면 check.js(CHECK.md)
@@ -285,7 +308,7 @@ function body(p, rows, filter, opts) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const en = p.language === 'en'; const L = (ko, e) => en ? e : ko;
   // 2026-11-12 사용자: DB MODE 에서는 Batch Run 을 실행하지 않는다 — 버튼을 흐리게 하고 이유를 툴팁에 적는다(실제 차단은 workbench.flowEnd)
-  let dbMode = true; try { dbMode = (JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^\uFEFF/, '')).repairScope || 'DB_ONLY') !== 'DB_FE'; } catch { }
+  let dbMode = true; try { dbMode = (require('./vibe-ctx').readHarnessOf(p).repairScope || 'DB_ONLY') !== 'DB_FE'; } catch { }
   const calc = rows.map(r => ({ r, cs: COLS.map(c => cell(c, r.s, en)) }));
   const noMenu = rows.filter(r => r.noMenu).map(r => r.id);
   const total = rows.length; const done = calc.filter(x => x.cs.every(c => c.v === 'ok')).length; const pct = total ? Math.round(done * 100 / total) : 0;
@@ -353,7 +376,8 @@ function open(api) {
   };
   if (panel) { panel.reveal(); render(panel._filter || ''); return; }
   panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, VIMAESTRO ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
-  panel.onDidDispose(() => { panel = null; });
+  const offGb = onGateBaseline(() => { if (panel) render(panel._filter || ''); }); // R584: 기준선 대조가 끝나면 다시 그림
+  panel.onDidDispose(() => { panel = null; offGb(); });
   panel.webview.onDidReceiveMessage(async m => {
     const p = api.paths(); const wb = require('./workbench');
     const unlock = () => { try { if (panel) panel.webview.postMessage({ type: 'runDone', lock: m.lock }); } catch { /* 닫힌 창 */ } };
@@ -370,4 +394,4 @@ function refresh() { if (panel) open._api && open(open._api); }
 // 워크벤치 내부 탭용: 전체 HTML 문서가 아닌 콘텐츠 영역만 반환
 function innerHtml(p, filter) { return body(p, loadRows(p, filter), filter, {}); }
 
-module.exports = { open, html, refresh, STAGES, COLS, stageStatus, triageSplit, targets, screenRules, innerHtml, FLOW_CSS, RUN_LOCK_JS };
+module.exports = { open, html, refresh, STAGES, COLS, stageStatus, triageSplit, targets, screenRules, innerHtml, FLOW_CSS, RUN_LOCK_JS, gateBaseline, onGateBaseline };

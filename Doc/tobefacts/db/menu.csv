@@ -57,7 +57,7 @@ DMF0042,Demand_Plan,business-plan,,MNU00014,Business Plan,5,3,SCREEN,D,Y,NSCM,,,
 DMF0043,Demand_Master,contribute-main,,MNU00030,Contribution Rate Reg.,7,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:35:12,qjastar,2026-11-30 11:37:11,demand/demand-master/contribute-main
 DMF0043_01,Demand_Master,contribute-view,,MNU00031,Contribution Sales,8,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:35:12,qjastar,2026-11-30 11:37:11,demand/demand-master/contribute-view
 DMF0044,Demand_Plan,sales-reports,,MNU00038,Sales Reports,6,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:36:43,admin,2026-07-22 00:34:14,demand/demand-plan/sales-reports
-DMF0045,Shipping_Schedule,shipment-request,,MNU00097,Shipment Request(Auto & ESS),1,3,SCREEN,D,N,NSCM,,,,,,,,,,hwi1993,2019-10-02 12:10:42,minyonglee1,2026-11-27 09:16:43,demand/demand-plan/shipment-request
+DMF0045,Shipping_Schedule,shipment-request,,MNU00097,Shipment Request(Auto & ESS),1,3,SCREEN,D,Y,NSCM,,,,,,,,,,hwi1993,2019-10-02 12:10:42,minyonglee1,2026-12-04 13:38:34,demand/demand-plan/shipment-request
 DMF0048,Demand_Plan,sales-monitoring,,MNU00035,Sales Monitoring,3,3,SCREEN,D,Y,NSCM,,,,,,,,,,hwi1993,2019-12-20 12:52:18,admin,2026-07-21 19:28:58,demand/demand-plan/sales-monitoring
 DMF0049,Demand_Plan,etc-sales-reports,,MNU00039,ETC Sales Reports,7,3,SCREEN,D,Y,NSCM,,,,,,,,,,hwi1993,2020-05-12 14:42:10,admin,2026-07-22 08:04:27,demand/demand-plan/etc-sales-reports
 DMF0050,Waterfall,dmf0050,,MNU00191,EDI Waterfall,92,3,SCREEN,D,N,NSCM,,,,,,,,,,kdw2819,2021-12-16 12:54:58,admin,2026-07-21 19:28:58,report/waterfall/dmf0050
@@ -74,7 +74,11 @@ DMF0074,Demand_Plan,metal-link-price,,MNU00041,Metal Link Price,8,3,SCREEN,D,Y,N
 DMF0081,Demand_Plan,dmf0081,,MNU00040,MKT FCST (Auto),532,3,SCREEN,D,N,NSCM,,,,,,,,,,dsiol,2024-12-20 09:42:21,admin,2026-07-21 19:28:58,demand/demand-plan/dmf0081
 DMF0082,Demand_Plan,forecast-price,,MNU00042,Fcst MGMT,9,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2025-01-13 16:19:54,admin,2026-07-21 17:30:41,demand/demand-plan/forecast-price
 DMF0083,Demand_Master,sales-price-model-group,,MNU01042,Model Group Sales Price,10,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2026-11-04 15:35:25,qjastar,2026-11-30 11:37:11,demand/demand-master/sales-price-model-group
-DMF0084,Demand_Waterfall,,,MNU00005,AS 수요예측 대시보드,6,3,SCREEN,-,Y,NSCM,,,,,,,,,,minyonglee1,2026-11-12 11:10:15,POJ,2026-12-01 11:20:07,report/dashboard
+DMF0084,Demand_Waterfall,,,MNU01041,AS Forecast Dashboard,6,3,SCREEN,D,Y,NSCM,,,,,,,,,,minyonglee1,2026-11-12 11:10:15,k0101,2026-12-14 09:21:51,report/dashboard
+DMF0085,Demand_Master,reporting-master,,MNU01043,Reporting Master,13,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-12-09 12:01:24,ZIONEX,2026-12-09 12:01:24,demand/demand-master/reporting-master
+DMF0086,Demand_Plan,ampc,,MNU01044,AMPC,10,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-12-09 20:22:51,ZIONEX,2026-12-09 20:22:51,demand/demand-plan/ampc
+DMF0087,Demand_Master,sales-price-scheme,,MNU01045,Sales Price Scheme,14,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-12-14 09:28:07,ZIONEX,2026-12-14 09:28:07,demand/demand-master/sales-price-scheme
+DMF0088,Demand_Waterfall,exchange-rate-report,,MNU01046,Exchange Rate Report,7,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-12-14 09:28:10,ZIONEX,2026-12-14 09:28:10,demand/demand-waterfall/exchange-rate-report
 Dashboard,Report,dashboard,,/,Dashboard,1,2,MENU,-,N,,,,,,,,,,,minyonglee1,2026-11-12 11:04:54,admin,2026-11-30 10:57:41,
 Demand,,demand,,MNU00002,Demand,2,1,MENU,-,Y,NSCM,,,,,,,,,,admin,2018-03-13 13:25:35,minyonglee1,2026-12-01 16:00:06,demand
 Demand_JV_Plant,Demand,demand-jv-plant,,MNU00012,Demand JV Plant,3,2,MENU,-,N,NSCM,,,,,,,,,,lgda106,2021-09-07 16:09:38,admin,2026-07-21 19:28:58,demand/demand-jv-plant
@@ -84,7 +88,7 @@ Demand_Waterfall,Demand,demand-waterfall,,MNU00020,Demand Waterfall,4,2,MENU,-,Y
 Master,,master,,MNU00001,Master,1,1,MENU,-,N,NSCM,,,,,,,,,,20140001,2018-03-13 13:25:35,minyonglee1,2026-09-22 14:12:19,master
 Popup,,-,,MNU00207,Popup,99,1,MENU,-,Y,COMMON,,,,,,,,,,20140001,2018-03-13 13:25:35,admin,2026-07-21 19:28:58,-
 Project_Mgmt,Sample_Demand,project-management,,MNU00693,Project Management,1,2,MENU,D,Y,SPMS,,,,,,,,,,SPMS,2026-08-07 13:28:21,loveidea,2026-08-25 14:26:05,
-Report,,report,,MNU00005,Report,5,1,MENU,-,Y,NSCM,,,,,,,,,,20140001,2018-03-13 13:25:35,minyonglee1,2026-11-12 16:48:04,report
+Report,,report,,MNU00005,Report,5,1,MENU,-,N,NSCM,,,,,,,,,,20140001,2018-03-13 13:25:35,minyonglee1,2026-12-14 10:49:23,report
 SCM Supply,Report,supply,,MNU00021,SCM Supply,7,2,MENU,-,Y,NSCM,,,,,,,,,,minyonglee1,2026-10-12 10:25:58,minyonglee1,2026-11-12 16:45:44,
 SCM0002,CommonPopup,-,,MNU00167,ModelByDivision,20,3,POPUP,-,Y,COMMON,,,,,,,,,,SYSTEM,2026-09-16 10:53:38,minyonglee1,2026-11-03 09:57:42,-/-/-
 SCM0002_PROJECT_ROUTE_LIST_SAVE,SupplyPopup,-,-,MNU01028,Project Route List Save Popup,21,3,POPUP,-,Y,COMMON,,,,,,,,,,SYSADMIN,2026-09-17 16:22:45,admin,2026-11-03 10:49:15,-/-/-

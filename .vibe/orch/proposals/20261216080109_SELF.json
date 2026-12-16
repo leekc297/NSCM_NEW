@@ -1,0 +1,32 @@
+{
+  "id": "20261216080109_SELF",
+  "at": "2026-12-16T08:01:09+09:00",
+  "ms": 1797375669972,
+  "source": "self",
+  "status": "pending",
+  "sig": "교체 문장 재생성 때 quick.json qn 행 키를 찾지 못해 교체 문장 n행이 빠짐",
+  "title": "교체 문장 재생성 때 quick.json Q057 행 키를 찾지 못해 교체 문장 1행이 빠짐",
+  "evidence": "_build_spec_draft.py --text 출력 '오류 tools/VibeManager/quick.json Q057: 행 키를 찾지 못함'. 색인 제목 '📂 산출물 폴더 (Doc/asisfacts)' 가 Doc/vm_multi_project/p3/layers/quick/rows_*.json 4개와 tpl_draft/rows/quick.json 에 없음. 일부 계층 파일 수정 시각 2026-12-14 전후",
+  "targets": [
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "Doc/vm_multi_project/p3/spec_draft_index.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json"
+  ],
+  "before_after": "Q057 색인 행이 지금 quick.json 메뉴 행과 맞도록 계층 행이나 색인을 다시 맞춤 → spec_text.json 교체 문장 86행 → 87행",
+  "verify": "python Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py --text 출력의 '오류' 건수. 지금 1(2026-12-16 08:00), 기대 0",
+  "rollback": "바꾼 계층 파일, 색인을 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213115858_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797377293103,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

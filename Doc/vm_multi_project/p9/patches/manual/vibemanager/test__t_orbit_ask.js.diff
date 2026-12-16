@@ -1,21 +1,21 @@
 diff --git a/tools/VibeManager/test/t_orbit_ask.js b/tools/VibeManager/test/t_orbit_ask.js
 --- a/tools/VibeManager/test/t_orbit_ask.js
 +++ b/tools/VibeManager/test/t_orbit_ask.js
-@@ -37,7 +37,7 @@
-   const jvAsk = run(document, $, vscode, window, esc, true, longSes, needTop);
-   return { jvAsk, els, posts, cmds, st: () => st, body };
+@@ -39,7 +39,7 @@
+   const { jvAsk, setLong } = run(document, $, vscode, window, esc, true, longSes, needTop);
+   return { jvAsk, setLong, els, posts, cmds, st: () => st, body };
  }
 -const LS = [{ id: 'aaaa1111-2222', title: 'NSCM 작업', entrypoint: 'claude-desktop', ctx: 350000, limit: 300000, file: 'f.jsonl', cwd: 'C:\\Projects\\NSCM' }];
 +const LS = [{ id: 'aaaa1111-2222', title: 'NSCM 작업', entrypoint: 'claude-desktop', ctx: 350000, limit: 300000, file: 'f.jsonl', cwd: require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot() }];
  const NT = [{ id: 'INC1', line: 'DB MODE FE 수정 승인', next: '승인 또는 반려' }];
  {
    const e = env(false, LS, NT); e.jvAsk();
-@@ -49,7 +49,7 @@
-   chk('옮기기 단추 글 = 새 대화로 옮기기, 사건 단추 = 사건 보기', b._btns[0].text === '새 대화로 옮기기' && b._btns.map(x => x.dataset.act).join() === 'go,snooze,clear,new,go,later' && b._btns[4].text === '사건 보기', b._btns.map(x => x.dataset.act).join());
+@@ -51,7 +51,7 @@
+   chk('옮기기 단추 글 = 새 대화로 옮기기, 사건 단추 = 사건 보기', b._btns[0].text === '새 대화로 옮기기' && b._btns.map(x => x.dataset.act).join() === 'go,snooze,clear,new,confirm,snooze,remove,go,later' && b._btns[7].text === '사건 보기' && b._btns[4].text === '확인', b._btns.map(x => x.dataset.act).join());
    chk('첫 단추에 초점', b.focused === b._btns[0]);
    b._btns[0].onclick();
 -  chk('새 대화로 옮기기 = orch:handover 보냄(일반 모드 단추와 같은 값)', e.posts.length === 1 && e.posts[0].type === 'orch:handover' && e.posts[0].file === 'f.jsonl' && e.posts[0].entrypoint === 'claude-desktop' && e.posts[0].cwd === 'C:\\Projects\\NSCM', JSON.stringify(e.posts));
 +  chk('새 대화로 옮기기 = orch:handover 보냄(일반 모드 단추와 같은 값)', e.posts.length === 1 && e.posts[0].type === 'orch:handover' && e.posts[0].file === 'f.jsonl' && e.posts[0].entrypoint === 'claude-desktop' && e.posts[0].cwd === require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot(), JSON.stringify(e.posts));
    chk('처리한 건 = 팝업에서 빠지고 남은 1건 표시', b.classList.contains('on') && /사용자 승인 필요 1건/.test(b.innerHTML) && (e.st().jvAskSeen || []).includes('L:aaaa1111-2222'));
-   b._btns[0].onclick();
+   b._btns.find(x => x.dataset.act === 'go').onclick();
    chk('사건 보기 = 팝업 닫고 ORBIT 사건 객체 열기', !b.classList.contains('on') && e.cmds[0] === '사건');

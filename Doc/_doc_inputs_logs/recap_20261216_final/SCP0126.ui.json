@@ -1,0 +1,222 @@
+{
+ "title": "OPT CAPA",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Plan Group",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 634,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Plant",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Line",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1393,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12 ~ 2027.12",
+   "disabled": false,
+   "x": 634,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Day",
+   "disabled": false,
+   "x": 1046,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Excel Form",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel Upload",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Batch Save",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "No Work",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Daily Capa",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "SOP/EOP",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Ramp-up(From/To)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Ramp-up(Interval)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1,151건",
+   "headers": [
+    "Plan Group",
+    "Plant",
+    "Line ID",
+    "Line Name",
+    "Operation",
+    "Line Type",
+    "Date",
+    "Day of Week",
+    "Week",
+    "Off Time(Day)",
+    "Type",
+    "Desc",
+    "Active",
+    "Last Updated By"
+   ],
+   "visibleRows": 34,
+   "x": 270,
+   "y": 320,
+   "w": 1620,
+   "h": 724
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0126",
+ "menu": "OPT CAPA",
+ "url": "/view/SCP0126",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "at": "2026-12-16T04:51:52.888Z"
+}

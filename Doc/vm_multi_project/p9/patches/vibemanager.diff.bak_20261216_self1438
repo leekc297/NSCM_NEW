@@ -1,0 +1,356 @@
+diff --git a/tools/VibeManager/extension.js b/tools/VibeManager/extension.js
+--- a/tools/VibeManager/extension.js
++++ b/tools/VibeManager/extension.js
+@@ -80,7 +80,7 @@
+   const hit = ws.find(f => fs.existsSync(path.join(f.uri.fsPath, c.get('toolsDir') || 'tools/AsisFacts')));
+   if (hit) return hit.uri.fsPath;
+   for (const f of ws) { let d = f.uri.fsPath; for (let i = 0; i < 3; i++) { if (fs.existsSync(path.join(d, 'tools', 'AsisFacts'))) return d; d = path.dirname(d); } }
+-  const def = process.platform === 'win32' ? 'C:\\Projects\\NSCM' : path.join(process.env.HOME || '', 'Projects', 'NSCM');
++  const def = process.platform === 'win32' ? require(path.join(__dirname, 'vibe-ctx.js')).projectRoot() : path.join(process.env.HOME || '', 'Projects', 'NSCM');
+   return fs.existsSync(def) ? def : (ws[0] ? ws[0].uri.fsPath : '');
+ }
+ // 2026-11-20 성능: CheckList 4화면 실행 중 확장 호스트가 8초씩 응답 없음을 반복(renderer.log 09시 100회). CPU 표본 20초 중 VM 14.8초, 그중 paths() → findRoot 의 existsSync 7.9초.
+diff --git a/tools/VibeManager/scripts/prompt_catalog.py b/tools/VibeManager/scripts/prompt_catalog.py
+--- a/tools/VibeManager/scripts/prompt_catalog.py
++++ b/tools/VibeManager/scripts/prompt_catalog.py
+@@ -14,7 +14,7 @@
+ """
+ import json, os, re, sys, glob, time, hashlib, collections, statistics
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ REF = ' — 참고 후: '
+ ADD_HEAD = '[추가 요청: 진행 중인 작업에 합침]'
+ SID = re.compile(r'\b(?:DMF|SCP|SSP|FP|SCM|SYS|DM|COM|CMN|EG|POP)[A-Z]?\d{3,4}[A-Z]?\b')
+diff --git a/tools/VibeManager/scripts/prompt_catalog_ai.py b/tools/VibeManager/scripts/prompt_catalog_ai.py
+--- a/tools/VibeManager/scripts/prompt_catalog_ai.py
++++ b/tools/VibeManager/scripts/prompt_catalog_ai.py
+@@ -6,8 +6,8 @@
+   사용: python tools/VibeManager/scripts/prompt_catalog_ai.py [--batch 80] [--par 4] [--max-batches N] [--selftest]
+ """
+ import json, os, sys, time, hashlib, concurrent.futures as cf
+-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'Harness', 'verify'))
++HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
++sys.path.insert(0, HERE); sys.path.insert(0, os.path.join((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').tools_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')), 'Harness', 'verify'))
+ import prompt_catalog as pc
+ 
+ OUT = os.path.join(ROOT, '.vibe', 'prompt_catalog'); FIX = os.path.join(OUT, 'ai_fix.json')
+diff --git a/tools/VibeManager/scripts/routine_options.py b/tools/VibeManager/scripts/routine_options.py
+--- a/tools/VibeManager/scripts/routine_options.py
++++ b/tools/VibeManager/scripts/routine_options.py
+@@ -10,7 +10,7 @@
+   SCM_SYS_LOG_BATCH 는 195,627행(2026-11-22 통계), 인덱스 없음 → 최근 30일 조건 1번 읽기"""
+ import sys, os, io, re, json, time, datetime
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++ROOT = (lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness'))
+ if '--root' in sys.argv:
+     ROOT = os.path.abspath(sys.argv[sys.argv.index('--root') + 1])
+ OWNER = 'SCM_MGR'
+diff --git a/tools/VibeManager/test/t_cloud_reveal.js b/tools/VibeManager/test/t_cloud_reveal.js
+--- a/tools/VibeManager/test/t_cloud_reveal.js
++++ b/tools/VibeManager/test/t_cloud_reveal.js
+@@ -19,7 +19,7 @@
+ };
+ const mod = new Function('fs', 'path', 'vscode', src.slice(s, e) + '\nreturn { cloudReadmeOf, revealCloudReadme };')(fs, path, vscode);
+ 
+-const root = path.resolve(__dirname, '..', '..', '..');
++const root = require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot();
+ const p = { root };
+ const pk = fs.readdirSync(path.join(root, '_artifacts', '_deploy_packages')).filter(d => fs.existsSync(path.join(root, '_artifacts', '_deploy_packages', d, '00_README.md')));
+ assert(pk.length > 0, '시험용 패키지 폴더 없음');
+diff --git a/tools/VibeManager/test/t_gate_why.js b/tools/VibeManager/test/t_gate_why.js
+--- a/tools/VibeManager/test/t_gate_why.js
++++ b/tools/VibeManager/test/t_gate_why.js
+@@ -18,7 +18,7 @@
+ const count = (s, t) => s.split(t).length - 1;
+ 
+ // 1) run_verify.py main() 을 가짜 엔진 점검 결과로 돌린 실제 출력. 저장소 run_verify.py 를 쓴다(설치 폴더에서 돌리면 이 부분은 cwd 의 저장소 파일)
+-const repo = [path.resolve(__dirname, '..', '..', '..'), process.cwd()].find(d => fs.existsSync(path.join(d, 'tools', 'Harness', 'verify', 'run_verify.py')));
++const repo = [require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot(), process.cwd()].find(d => fs.existsSync(path.join(d, 'tools', 'Harness', 'verify', 'run_verify.py')));
+ const py = W('gate.py', `import sys, os, subprocess
+ sys.path.insert(0, sys.argv[1]); root = sys.argv[2]; new = sys.argv[3]
+ import run_verify as rv
+diff --git a/tools/VibeManager/test/t_orch_errlog.js b/tools/VibeManager/test/t_orch_errlog.js
+--- a/tools/VibeManager/test/t_orch_errlog.js
++++ b/tools/VibeManager/test/t_orch_errlog.js
+@@ -10,9 +10,9 @@
+ (async () => {
+   chk('init 전 기록 = 파일 없이 객체만', errlog.file() === '' && errlog.note('t', 'a', new Error('x')) !== null);
+   errlog.init(p.vibeDir);
+-  const r1 = errlog.note('modA', 'fnA', new Error('C:\\Projects\\NSCM\\a.js 줄 12 읽기 실패 SCP0111'));
++  const r1 = errlog.note('modA', 'fnA', new Error(path.join(require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot(), 'a.js 줄 12 읽기 실패 SCP0111')));
+   chk('기록 1건 · 필드', lines().length === 1 && r1.mod === 'modA' && r1.fn === 'fnA' && r1.stack.length > 0 && /<path>/.test(r1.sig) && /<ID>/.test(r1.sig), JSON.stringify(r1 && r1.sig));
+-  const r2 = errlog.note('modA', 'fnA', new Error('C:\\Projects\\NSCM\\b.js 줄 99 읽기 실패 DMF0042'));
++  const r2 = errlog.note('modA', 'fnA', new Error(path.join(require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot(), 'b.js 줄 99 읽기 실패 DMF0042')));
+   chk('같은 서명 60초 안 = 기록 안 함', r2 === null && lines().length === 1);
+   errlog.note('modA', 'fnB', 'plain text error');
+   chk('다른 서명 = 기록', lines().length === 2 && lines()[1].msg === 'plain text error');
+diff --git a/tools/VibeManager/test/t_orch_history.js b/tools/VibeManager/test/t_orch_history.js
+--- a/tools/VibeManager/test/t_orch_history.js
++++ b/tools/VibeManager/test/t_orch_history.js
+@@ -22,7 +22,7 @@
+ mk(sf, line({ type: 'session-owner', accountUuid: 'secret-owner', sessionId: 'abc-123' })
+   + line({ type: 'user', isSidechain: false, message: { role: 'user', content: [{ type: 'text', text: '<system-reminder>무시</system-reminder>VMO 에이전트 탭을 고쳐주세요. tester01 계정 someone@example.com SCP0111' }] }, timestamp: '2026-11-19T09:50:00.000Z', sessionId: 'abc-123' })
+   + line({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', content: 'ok' }] }, timestamp: '2026-11-19T09:51:00.000Z' })
+-  + line({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', name: 'Edit', input: { file_path: 'C:\\Projects\\NSCM\\tools\\VibeManager\\orchestra.js' } }, { type: 'tool_use', name: 'Bash', input: { command: 'node tools/VibeManager/test/t.js' } }] }, timestamp: '2026-11-19T09:52:00.000Z' })
++  + line({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', name: 'Edit', input: { file_path: path.join(require(path.join(__dirname, '..', 'vibe-ctx.js')).toolsRoot(), 'VibeManager', 'orchestra.js') } }, { type: 'tool_use', name: 'Bash', input: { command: 'node tools/VibeManager/test/t.js' } }] }, timestamp: '2026-11-19T09:52:00.000Z' })
+   + line({ type: 'custom-title', customTitle: 'VM 고도화', sessionId: 'abc-123' }));
+ mk(path.join(sess, 'memory', 'feedback_x_20261119.md'), ['---', 'name: feedback-x', 'description: VMO 관련 지시', 'metadata:', '  type: feedback', '  originSessionId: abc-123', '---', '본문'].join(NL));
+ mk(path.join(vibeDir, 'history', 'SCP0111', '20261119_101500_claude', 'meta.json'), JSON.stringify({ id: 'SCP0111', task: 'claude', source: 'prompt', label: '프롬프트', text: '검증쿼리 제공해주세요', start: '2026-11-19T10:15:00+09:00', end: '2026-11-19T10:20:00+09:00', exit: 0, changed: [] }));
+diff --git a/tools/VibeManager/claim_proposal.js b/tools/VibeManager/claim_proposal.js
+--- a/tools/VibeManager/claim_proposal.js
++++ b/tools/VibeManager/claim_proposal.js
+@@ -12,7 +12,7 @@
+ //     자기 세션 편집은 뺌(CLAUDE_CODE_SESSION_ID 또는 --session <세션 id>). 시험 파일과 기록 문서 겹침은 종전대로 WARN 만 냄. 끄기 = harness.json orch.busyCheck false(종전 WARN 만 남음)
+ const fs = require('fs'); const path = require('path');
+ const argv0 = process.argv.slice(2); const ri = argv0.indexOf('--root'); const rootArg = ri >= 0 ? argv0.splice(ri, 2)[1] : '';
+-const root = rootArg ? path.resolve(rootArg) : path.resolve(__dirname, '..', '..'); const dir = path.join(root, '.vibe', 'orch', 'proposals');
++const root = rootArg ? path.resolve(rootArg) : require(path.join(__dirname, 'vibe-ctx.js')).projectRoot(); const dir = path.join(root, '.vibe', 'orch', 'proposals');
+ const si = argv0.indexOf('--session'); const mySession = String((si >= 0 ? argv0.splice(si, 2)[1] : process.env.CLAUDE_CODE_SESSION_ID) || '').slice(0, 8);
+ const normT = t => String(t || '').replace(/\\/g, '/').replace(/\s*\(.*$/, '').trim().replace(/^\.\//, '');
+ const activeClaims = (exceptId, who) => { const out = []; for (const n of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) { let q; try { q = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch { continue; } if (q.id !== exceptId && q.claimedBy && q.claimedBy !== who && Number(q.autoWaitMs) > Date.now() && /^(pending|apply-failed|approved)$/.test(q.status) && !q.userHold) out.push(q); } return out; };
+diff --git a/tools/VibeManager/orch-dict.js b/tools/VibeManager/orch-dict.js
+--- a/tools/VibeManager/orch-dict.js
++++ b/tools/VibeManager/orch-dict.js
+@@ -13,7 +13,7 @@ const mod = n => { try { return require(`./${n}`); } catch (e) { errlog.note('or
+ //   팩이 없거나 함수가 null 이면 NSCM 값(nscm-be/logs, 8080, 5173, tools/CommonSync/screen_sync.py, tools/Harness/verify/checker_defect_scan.py)
+ const PACK_DEF = { tobeBe: 'springboot35-mybatis', tobeFe: 'react18-nscm' };
+ const NSCM_VAL = { beLogDir: 'nscm-be/logs', bePort: 8080, fePort: 5173, screenSync: 'tools/CommonSync/screen_sync.py', checkerScan: 'tools/Harness/verify/checker_defect_scan.py' };
+-const REPO_ROOT = path.resolve(__dirname, '..', '..');
++const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
+ const packCache = new Map();
+ function packOf(axis, root) {
+   const r = root || REPO_ROOT; const key = `${r}|${axis}`; if (packCache.has(key)) return packCache.get(key);
+@@ -21,7 +21,7 @@ function packOf(axis, root) {
+   const name = (typeof pv === 'string' && pv) || (pv && typeof pv.name === 'string' && pv.name) || PACK_DEF[axis];
+   const dir = String(axis).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+   let c = null;
+-  for (const base of [path.join(r, 'tools', 'packs'), path.join(__dirname, '..', 'packs')]) {
++  for (const base of [path.join(r, 'tools', 'packs'), path.join(__dirname, '..', '..', 'packs')]) {
+     const f = path.join(base, dir, name, 'contract.js'); if (!fs.existsSync(f)) continue;
+     try { c = require(f); break; } catch (e) { errlog.note('orch-dict', `pack ${axis}`, e); }
+   }
+diff --git a/tools/VibeManager/test/t_orbit_ask.js b/tools/VibeManager/test/t_orbit_ask.js
+--- a/tools/VibeManager/test/t_orbit_ask.js
++++ b/tools/VibeManager/test/t_orbit_ask.js
+@@ -37,7 +37,7 @@
+   const jvAsk = run(document, $, vscode, window, esc, true, longSes, needTop);
+   return { jvAsk, els, posts, cmds, st: () => st, body };
+ }
+-const LS = [{ id: 'aaaa1111-2222', title: 'NSCM 작업', entrypoint: 'claude-desktop', ctx: 350000, limit: 300000, file: 'f.jsonl', cwd: 'C:\\Projects\\NSCM' }];
++const LS = [{ id: 'aaaa1111-2222', title: 'NSCM 작업', entrypoint: 'claude-desktop', ctx: 350000, limit: 300000, file: 'f.jsonl', cwd: require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot() }];
+ const NT = [{ id: 'INC1', line: 'DB MODE FE 수정 승인', next: '승인 또는 반려' }];
+ {
+   const e = env(false, LS, NT); e.jvAsk();
+@@ -49,7 +49,7 @@
+   chk('옮기기 단추 글 = 새 대화로 옮기기, 사건 단추 = 사건 보기', b._btns[0].text === '새 대화로 옮기기' && b._btns.map(x => x.dataset.act).join() === 'go,snooze,clear,new,go,later' && b._btns[4].text === '사건 보기', b._btns.map(x => x.dataset.act).join());
+   chk('첫 단추에 초점', b.focused === b._btns[0]);
+   b._btns[0].onclick();
+-  chk('새 대화로 옮기기 = orch:handover 보냄(일반 모드 단추와 같은 값)', e.posts.length === 1 && e.posts[0].type === 'orch:handover' && e.posts[0].file === 'f.jsonl' && e.posts[0].entrypoint === 'claude-desktop' && e.posts[0].cwd === 'C:\\Projects\\NSCM', JSON.stringify(e.posts));
++  chk('새 대화로 옮기기 = orch:handover 보냄(일반 모드 단추와 같은 값)', e.posts.length === 1 && e.posts[0].type === 'orch:handover' && e.posts[0].file === 'f.jsonl' && e.posts[0].entrypoint === 'claude-desktop' && e.posts[0].cwd === require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot(), JSON.stringify(e.posts));
+   chk('처리한 건 = 팝업에서 빠지고 남은 1건 표시', b.classList.contains('on') && /사용자 승인 필요 1건/.test(b.innerHTML) && (e.st().jvAskSeen || []).includes('L:aaaa1111-2222'));
+   b._btns[0].onclick();
+   chk('사건 보기 = 팝업 닫고 ORBIT 사건 객체 열기', !b.classList.contains('on') && e.cmds[0] === '사건');
+diff --git a/tools/VibeManager/test/t_packs.js b/tools/VibeManager/test/t_packs.js
+--- a/tools/VibeManager/test/t_packs.js
++++ b/tools/VibeManager/test/t_packs.js
+@@ -14,13 +14,13 @@ const cp = require('child_process');
+ 
+ const VM = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+ const REPO = path.resolve(VM, '..', '..');
+-const SA = path.join(REPO, 'tools', 'packs', 'selftest_all.js');
++const SA = path.join(REPO, 'packs', 'selftest_all.js');
+ let fails = 0, passes = 0;
+ const ok = (c, m) => { if (c) { passes++; console.log('PASS ' + m); } else { fails++; console.log('FAIL ' + m); } };
+ 
+ let sa;
+ try { sa = require(SA); } catch (e) { console.log('LOAD_FAIL selftest_all.js ' + e.message); process.exit(1); }
+-const cv = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
++const cv = JSON.parse(fs.readFileSync(path.join(REPO, 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
+ 
+ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 't_packs_'));
+ try {
+diff --git a/tools/VibeManager/test/t_project_create.js b/tools/VibeManager/test/t_project_create.js
+--- a/tools/VibeManager/test/t_project_create.js
++++ b/tools/VibeManager/test/t_project_create.js
+@@ -99,7 +99,7 @@ try {
+   ok(!fs.existsSync(r6), 'C6 오류 때 폴더·파일 쓰기 0');
+ 
+   // C7 없는 팩 = '팩 없음' + 초안 1개, 항목 수 = 계약의 tobeFe 축 함수 수. 있는 팩 = 초안 없음
+-  const cv = JSON.parse(fs.readFileSync(path.join(VM, '..', 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
++  const cv = JSON.parse(fs.readFileSync(path.join(VM, '..', '..', 'packs', 'contract_v1.json'), 'utf8').replace(/^﻿/, ''));
+   const feFns = cv.contracts.filter(c => (Array.isArray(c.axis) ? c.axis : [c.axis]).includes('tobeFe')).reduce((s, c) => s + c.functions.length, 0);
+   // 2026-12-05 개선안 20261204230934_SELF: P7 에 tobe-fe/react19-vite-tailwind 팩 추가. 없는 팩 사례 = P7 에 없는 이름(NOPACK_FE)
+   const NOPACK_FE = 'vue3-vite-nopack';
+@@ -143,7 +143,7 @@ try {
+   ok(kg.parser.status === '실행 안 함' && /paths\.spec/.test(kg.parser.reason) && kg.packs.every(x => x.selftest === '대상 아님'), `C8 신규 원천 경로 없음 = 요구 원장 ${kg.parser.status}(${kg.parser.reason}), 팩 없는 축 대상 아님`);
+   // 신규 = 요구 원장 생성기 spec_build 1화면(개선안 20261205162008_SELF). 원천 = spec_md 표본(spec_build --selftest 기대 7종 26행, 미해결 2)
+   const rg = path.join(TMP, 'g8'); fs.mkdirSync(path.join(rg, 'spec'), { recursive: true });
+-  const GEN = path.join(__dirname, '..', '..', 'packs', 'spec', 'doc-spec', 'gen');
++  const GEN = path.join(__dirname, '..', '..', '..', 'packs', 'spec', 'doc-spec', 'gen');
+   const smp = require('child_process').spawnSync(process.env.PYTHON || 'python', ['-c', `import sys; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(GEN)}); import spec_md; spec_md.write_sample_md(${JSON.stringify(path.join(rg, 'spec', 'sample_spec.md'))})`], { encoding: 'utf8', timeout: 30000, windowsHide: true });
+   const pg = pc.projectJson({ id: 'G2', kind: 'greenfield', paths: { spec: 'spec' } }); pg.paths.spec = 'spec';
+   const filesG = Object.fromEntries(walk(rg).map(f => [f, sha(f)]));
+diff --git a/tools/VibeManager/test/t_vibe_ctx.js b/tools/VibeManager/test/t_vibe_ctx.js
+--- a/tools/VibeManager/test/t_vibe_ctx.js
++++ b/tools/VibeManager/test/t_vibe_ctx.js
+@@ -56,7 +56,7 @@
+     const hit = ws.find(f => fs.existsSync(path.join(f.uri.fsPath, c.get('toolsDir') || 'tools/AsisFacts')));
+     if (hit) return hit.uri.fsPath;
+     for (const f of ws) { let d = f.uri.fsPath; for (let i = 0; i < 3; i++) { if (fs.existsSync(path.join(d, 'tools', 'AsisFacts'))) return d; d = path.dirname(d); } }
+-    const def = process.platform === 'win32' ? 'C:\\Projects\\NSCM' : path.join(process.env.HOME || '', 'Projects', 'NSCM');
++    const def = process.platform === 'win32' ? require(path.join(__dirname, '..', 'vibe-ctx.js')).projectRoot() : path.join(process.env.HOME || '', 'Projects', 'NSCM');
+     return fs.existsSync(def) ? def : (ws[0] ? ws[0].uri.fsPath : '');
+   };
+   const root = normDrive(findRoot());
+diff --git a/tools/VibeManager/test/t_vm_settings_env.js b/tools/VibeManager/test/t_vm_settings_env.js
+--- a/tools/VibeManager/test/t_vm_settings_env.js
++++ b/tools/VibeManager/test/t_vm_settings_env.js
+@@ -34,7 +34,7 @@
+ chk('VM 모듈에 실행 기록, Revision, Task History, 산출물 폴더 없음', ov && !ov.items.some(x => ['vibeManager.openTaskLog', 'vibeManager.openHistory', 'vibeManager.openTaskHistory', 'vibeManager.openOutputFolder'].includes(x.command)));
+ const labels = q.groups.flatMap(g => g.items.map(x => x.label)); const dup = labels.filter((l, i) => labels.indexOf(l) !== i);
+ chk('메뉴 항목 이름 중복 없음', dup.length === 0, dup.join(', '));
+-chk('뺀 항목(환경 요약 env.json, 환경 노트)은 룰 > 이관 룰셋(VibeManager/rules)에 있음', !labels.some(l => /env\.json|환경 노트|VS Code 설정 \(vibeManager\)/.test(l)) && (!fs.existsSync(path.join(dir, 'rules')) || (fs.existsSync(path.join(dir, 'rules', 'env.json')) && fs.existsSync(path.join(dir, 'rules', '00_ENV.md')))));
++chk('뺀 항목(환경 요약 env.json, 환경 노트)은 룰 > 이관 룰셋(VibeManager/rules)에 있음', !labels.some(l => /env\.json|환경 노트|VS Code 설정 \(vibeManager\)/.test(l)) && (!fs.existsSync(path.join(dir, 'rules')) || (fs.existsSync(path.join(require(path.join(dir, 'vibe-ctx.js')).projectRoot(), 'tools', 'VibeManager', 'rules', 'env.json')) && fs.existsSync(path.join(require(path.join(dir, 'vibe-ctx.js')).projectRoot(), 'tools', 'VibeManager', 'rules', '00_ENV.md')))));
+ 
+ // 2. 사이드바·VMO 메뉴 코드
+ const ext = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'), wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'), pn = fs.readFileSync(path.join(dir, 'vm-settings-panel.js'), 'utf8');
+diff --git a/tools/VibeManager/test/t_wizard_model.js b/tools/VibeManager/test/t_wizard_model.js
+--- a/tools/VibeManager/test/t_wizard_model.js
++++ b/tools/VibeManager/test/t_wizard_model.js
+@@ -92,7 +92,7 @@ chk('없는 종류 = 예외', thrown);
+   try {
+     const put = (rel) => { const f = path.join(tmp, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, ''); };
+     ['a.cs', 'sub/b.cs', 'sub/deep/c.cs', 'pb/d_x.srd', 'pb/d_y.SRD', 'obj/skip.cs', '.git/skip.cs'].forEach(put);
+-    const realPacks = path.join(dir, '..', 'packs');
++    const realPacks = path.join(dir, '..', '..', 'packs');
+     const r = wm.scanAsis(tmp, { packsDir: realPacks });
+     const by = Object.fromEntries(r.packs.map(p => [p.name, p]));
+     chk('scan 파일 수 5(obj, .git 제외)', r.files === 5 && r.ok && !r.aborted, JSON.stringify({ files: r.files, aborted: r.aborted }));
+@@ -158,7 +158,7 @@ chk('없는 종류 = 예외', thrown);
+ // 2026-12-09 개선안 20261208230530_SELF: 업무 분야, 모듈 선택지 = 도메인 팩 modules.csv
+ {
+   const fs = require('fs');
+-  const packsDir = path.join(dir, '..', 'packs');
++  const packsDir = path.join(dir, '..', '..', 'packs');
+   const mf = path.join(packsDir, 'domain', 'mes', 'modules.csv');
+   if (fs.existsSync(mf)) {
+     const raw = wm.parseCsv(fs.readFileSync(mf, 'utf8'));
+diff --git a/tools/VibeManager/test/t_wizard_panel.js b/tools/VibeManager/test/t_wizard_panel.js
+--- a/tools/VibeManager/test/t_wizard_panel.js
++++ b/tools/VibeManager/test/t_wizard_panel.js
+@@ -156,7 +156,7 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
+     // 2026-12-09 개선안 20261208230530_SELF: 업무 분야 팩 유무, 모듈 선택지 = 도메인 팩 modules.csv, 등급 기본 포함 미리 채움
+     {
+       const wmm = require(path.join(dir, 'vm-wizard-model'));
+-      const realPacks = path.join(dir, '..', 'packs');
++      const realPacks = path.join(dir, '..', '..', 'packs');
+       const dmw = wmm.domainModules('MES', { packsDir: realPacks });
+       const mp = []; const c7 = wp.createController({ post: m => mp.push(m), run }); c7.state.cur = 2;
+       for (const [k, v] of [['kind', 'generative'], ['domain', 'MES'], ['scale', 'S']]) await c7.handle({ type: 'wiz:set', field: k, value: v });
+@@ -313,7 +313,7 @@ const set = (field, value) => send({ type: 'wiz:set', field, value });
+     chk('workbench 환경설정 연결 = ／ 메뉴 스킬 표, VMO 환경설정 그룹 항목, openSkills', /id="skillT"/.test(wbSrc) && /type:'skillTable'/.test(wbSrc) && /case 'skillTable'/.test(wbSrc) && /g\.title === '환경설정' \? \[SKILL_ITEM\]/.test(wbSrc) && /m\.label === SKILL_ITEM\.label/.test(wbSrc) && /openSkills\(/.test(wbSrc));
+ 
+     // 2026-12-04 개선안 20261204224305_SELF: 설치 폴더에서 열어도 팩, 기능표, 승인 기록, 하위 실행 위치 = extension 이 넘긴 프로젝트 루트 기준
+-    chk('opts 없음 = 종전 경로(마법사 파일 기준 ../packs, ../catalog, 저장소 .vibe)', JSON.stringify(wp.projectOpts({})) === '{}' && wp.pathsOf({}).packsDir === path.join(dir, '..', 'packs') && wp.pathsOf({}).scaleFile === path.join(dir, '..', 'catalog', 'scale_profiles.json') && wp.pathsOf({}).approvalLog === path.join(path.resolve(dir, '..', '..'), '.vibe', 'skill_approvals.jsonl') && wp.pathsOf({}).cwd === path.resolve(dir, '..', '..'), JSON.stringify(wp.pathsOf({})));
++    chk('opts 없음 = 종전 경로(마법사 파일 기준 ../../packs, ../catalog, 프로젝트 루트 .vibe)', JSON.stringify(wp.projectOpts({})) === '{}' && wp.pathsOf({}).packsDir === path.join(dir, '..', '..', 'packs') && wp.pathsOf({}).scaleFile === path.join(dir, '..', 'catalog', 'scale_profiles.json') && wp.pathsOf({}).approvalLog === path.join(require(path.join(dir, 'vibe-ctx.js')).projectRoot(), '.vibe', 'skill_approvals.jsonl') && wp.pathsOf({}).cwd === require(path.join(dir, 'vibe-ctx.js')).projectRoot(), JSON.stringify(wp.pathsOf({})));
+     const r9 = path.join(tmp, 'ROOT9'); const pk9 = path.join(r9, 'tools', 'packs'); const vb9 = path.join(r9, '.vibe');
+     fs.mkdirSync(path.join(pk9, 'tobe-fe', 'fe9'), { recursive: true }); fs.mkdirSync(path.join(r9, 'tools', 'catalog'), { recursive: true });
+     fs.writeFileSync(path.join(pk9, 'tobe-fe', 'fe9', 'pack.json'), JSON.stringify({ name: 'fe9' }));
+diff --git a/tools/VibeManager/vm-project-create.js b/tools/VibeManager/vm-project-create.js
+--- a/tools/VibeManager/vm-project-create.js
++++ b/tools/VibeManager/vm-project-create.js
+@@ -152,7 +152,7 @@ function summary(pl, res) {
+ //   초안만 새 프로젝트 vibe/pack_requests/<팩 이름>.md 에 씀. VMO BATCH JOB 요청 등록은 하지 않음(사용자가 올림)
+ const PACK_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+ const axisDir = key => String(key).replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+-const packsDirOf = o => obj(o).packsDir || path.join(__dirname, '..', 'packs');
++const packsDirOf = o => obj(o).packsDir || path.join(__dirname, '..', '..', 'packs');
+ function loadContract(o) {
+   const f = obj(o).contractFile || path.join(packsDirOf(o), 'contract_v1.json');
+   return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+@@ -222,7 +222,7 @@ const os = require('os');
+ const PACK_AXES = ['asisLang', 'asisDb', 'tobeFe', 'tobeGrid', 'tobeBe', 'tobeDb', 'devMode'];
+ const CHECK_TIMEOUT = 120000;
+ const TOOL_TIMEOUT = 20000;
+-const REPO_ROOT = path.resolve(__dirname, '..', '..');
++const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
+ const PY = () => process.env.PYTHON || 'python';
+ // 도구 이름 → 버전 확인 명령. 목록에 없는 이름은 python 모듈로 확인(import 성공 = 있음)
+ const TOOL_CMDS = {
+@@ -308,7 +308,7 @@ function parserCheck(p, root, o) {
+ }
+ 
+ // 요구 원장 생성기 1화면. 원천 = paths.spec(파일 또는 폴더). 화면 = opts.screen, 없으면 screens.csv 첫 화면
+-const SPEC_BUILD = path.join(REPO_ROOT, 'tools', 'packs', 'spec', 'doc-spec', 'gen', 'spec_build.py');
++const SPEC_BUILD = path.join(__dirname, '..', '..', 'packs', 'spec', 'doc-spec', 'gen', 'spec_build.py');
+ function specCheck(p, root, o) {
+   const gen = str(o.specBuild) || SPEC_BUILD;
+   if (!fs.existsSync(gen)) return { status: '실행 안 함', reason: `요구 원장 생성기 파일 없음 ${gen}` };
+diff --git a/tools/VibeManager/vm-tobe-propose.js b/tools/VibeManager/vm-tobe-propose.js
+--- a/tools/VibeManager/vm-tobe-propose.js
++++ b/tools/VibeManager/vm-tobe-propose.js
+@@ -91,7 +91,7 @@ const constNeeds = (domain) => (DOMAIN_NEEDS[String(domain || '').toUpperCase()]
+ const GRADES = ['S', 'M', 'L', 'E'];
+ const PACK_REF = { fieldDevice: 'terminal', print: 'label', schedule: 'gantt', grid: 'grid.basic', 'grid.virtualRows': 'grid.virtual', 'grid.bulkEditPaste': 'grid.bulkEdit',
+   'grid.pivot': 'pivot', 'grid.groupSubtotal': 'grid.group', 'grid.excelIO': 'excel.io', 'grid.frozen': 'grid.freeze', 'grid.mergeCells': 'grid.merge' };
+-const PACKS_DIR = path.join(__dirname, '..', 'packs', 'domain');
++const PACKS_DIR = path.join(__dirname, '..', '..', 'packs', 'domain');
+ function readPackNeeds(domain, packsDir) {
+   const f = path.join(packsDir || PACKS_DIR, String(domain || '').toLowerCase(), 'needs.json');
+   try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; }
+diff --git a/tools/VibeManager/vm-wizard-model.js b/tools/VibeManager/vm-wizard-model.js
+--- a/tools/VibeManager/vm-wizard-model.js
++++ b/tools/VibeManager/vm-wizard-model.js
+@@ -151,7 +151,7 @@ function scanAsis(dir, opt) {
+   const fs = require('fs'); const path = require('path');
+   const o = opt || {};
+   const limitMs = Number.isFinite(o.limitMs) ? o.limitMs : SCAN_LIMIT_MS;
+-  const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
++  const packsDir = o.packsDir || path.join(__dirname, '..', '..', 'packs');
+   const t0 = Date.now(); const deadline = t0 + limitMs;
+   const counts = {}; const errors = []; let files = 0; let aborted = false;
+   if (!isAbsPath(dir) || !fs.existsSync(dir)) {
+@@ -227,7 +227,7 @@ function packNames(packs) {
+ function inheritPreview(packs, kind, opt) {
+   const fs = require('fs'); const path = require('path');
+   const o = opt || {};
+-  const root = o.root || path.join(__dirname, '..', '..');
++  const root = o.root || require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
+   const classFile = o.classFile || path.join(root, 'Doc', 'vm_multi_project', 'p0', 'asset_class.csv');
+   const specFile = o.specIndexFile || path.join(root, 'Doc', 'vm_multi_project', 'p3', 'spec_draft_index.csv');
+   if (kind !== undefined && !KINDS.includes(kind)) throw new Error(`프로젝트 종류 없음: ${kind}`);
+@@ -313,7 +313,7 @@ function domainPackName(domain, packsDir) {
+ }
+ function domainModules(domain, opt) {
+   const fs = require('fs'); const path = require('path');
+-  const o = opt || {}; const packsDir = o.packsDir || path.join(__dirname, '..', 'packs');
++  const o = opt || {}; const packsDir = o.packsDir || path.join(__dirname, '..', '..', 'packs');
+   const pack = domainPackName(domain, packsDir);
+   if (!pack) return { ok: false, domain: String(domain || ''), pack: null, file: '', rows: 0, modules: [], errors: [`도메인 팩 없음: ${domain || '(업무 분야 입력 없음)'}`] };
+   const file = path.join(packsDir, 'domain', pack, 'modules.csv');
+@@ -332,7 +332,7 @@ function domainModules(domain, opt) {
+ // 업무 분야 목록 = scale_profiles 의 domain 값 + 도메인 팩 폴더(목록에 없는 팩). 값마다 팩 유무
+ function domainChoices(profiles, packsDir) {
+   const fs = require('fs'); const path = require('path');
+-  const pd = packsDir || path.join(__dirname, '..', 'packs');
++  const pd = packsDir || path.join(__dirname, '..', '..', 'packs');
+   const inp = profiles && Array.isArray(profiles.inputs) ? profiles.inputs.find(i => i && i.key === 'domain') : null;
+   const vals = inp && Array.isArray(inp.values) ? inp.values.filter(v => typeof v === 'string' && v) : [];
+   let folders = [];
+diff --git a/tools/VibeManager/vm-wizard-panel.js b/tools/VibeManager/vm-wizard-panel.js
+--- a/tools/VibeManager/vm-wizard-panel.js
++++ b/tools/VibeManager/vm-wizard-panel.js
+@@ -32,8 +32,8 @@ const pc = require('./vm-project-create');
+ const tp = require('./vm-tobe-propose');
+ const vsk = require('./vm-skills');
+ 
+-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+-const PACKS_DIR = path.join(__dirname, '..', 'packs');
++const REPO_ROOT = require(path.join(__dirname, 'vibe-ctx.js')).projectRoot();
++const PACKS_DIR = path.join(__dirname, '..', '..', 'packs');
+ const SCALE_FILE = path.join(__dirname, '..', 'catalog', 'scale_profiles.json');
+ const CHILD_TIMEOUT = { scan: 40000, check: 300000, analyze: 60000 };
+ 

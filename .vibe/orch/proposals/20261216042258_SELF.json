@@ -1,0 +1,157 @@
+{
+  "id": "20261216042258_SELF",
+  "at": "2026-12-16T04:22:58+09:00",
+  "ms": 1797362578797,
+  "source": "self",
+  "status": "applied",
+  "sig": "함께 담긴 고침 판정에서 이미 있으면 그대로 표시를 같은 안의 다른 항목에서도 인정함",
+  "title": "함께 담긴 고침 판정에서 '이미 있으면 그대로' 표시를 같은 안의 다른 항목에서도 인정함",
+  "evidence": "pending 33건 중 23건이 그대로 남음. 확인한 2건(20261213021353_SELF, 20261214092047_SELF)은 (1) 항목에 orch-improve.js 코드 줄 \"if (i.status === 'acting' && !same) continue;\" 이 있고 표시는 (2) 항목에만 있음. 나머지 21건은 미확인. 20261213021353_SELF 는 (4) 항목도 orch-improve.js 를 고쳐 기준을 넓혀도 남음",
+  "targets": [
+    "tools/VibeManager/orch-cofix.js",
+    "tools/VibeManager/test/t_orch_cofix.js"
+  ],
+  "before_after": "전: 표시가 코드 줄이 있는 항목 안에 있어야 끝난 항목으로 봄. 후: 표시가 before_after 어디든 있고 항목의 코드 줄을 '후 =' 뒤 구간에서만 뽑아 그 줄이 파일에 다 있으면 끝난 항목으로 봄",
+  "verify": "node tools/VibeManager/test/t_orch_cofix.js 에 표본 2개 추가(다른 항목 표시 + 후 구간 코드 = 빠짐, 전 구간 코드만 있음 = 그대로). 지금 값 = 대상 33건 중 뺄 수 있음 10건. 이 변경만으로 늘어나는 건수는 반영 전 미측정",
+  "rollback": "orch-cofix.js 의 doneOf 조건을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-16T05:42:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:47:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0542"
+    },
+    {
+      "at": "2026-12-16T05:47:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:51:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(8.2초), 문장 규칙 위반 0 · 80.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-cofix.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T05:51:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 05:48:24. node --check tools/VibeManager/orch-cofix.js 통과. node tools/VibeManager/test/t_orch_cofix.js → PASS 8, 'ALL PASS'(반영 전 PASS 6). 뺄 수 있는 대기 안 10 → 29건(표시 있는 안 33건 중). python tools/Docs/doc_style.py tools/VibeManager/orch-cofix.js --quiet → 'orch-cofix.js | 문장 3 | 위반 0 |'(반영 전 0 →  · 변경 26개 파일 · 대상 목록 밖 변경 14개: Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql, Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+      "log": ".vibe\\logs\\2026-12-16T05-47-09_20261216042258SELF_claude_orch.log",
+      "sec": 181,
+      "costUsd": 0.7659888000000001,
+      "files": [
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/01_PREPARE.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/02_RUN_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/03_RUN_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/04_RUN_3_ALERT.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_09.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_11.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_16.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_22.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/05_RUN_TIME_MON01.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_1_SKIP.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_2_ERROR.sql",
+        "Doc/verify/_common/SSP_BATCH_VT/RUN/06_EVIDENCE_3_ALERT.sql",
+        "tools/Analysis/ssp_batch_vt/gen_run.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/DbConn/_scratch/gen_ssp_usage_save.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/repair_plan.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/Docs/_once/ssp0020_style_fix_20261216.py",
+        "tools/VibeManager/orch-cofix.js",
+        "tools/VibeManager/test/t_orch_cofix.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-16T07:16:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T07:15:53+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261214230644_VISION",
+  "kind": "fix",
+  "changeKind": "request",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367327962,
+  "autoFp": "555dc4da04",
+  "applyStartMs": 1797367629000,
+  "aiEndMs": 1797367810460,
+  "verifyJudge": {
+    "at": "2026-12-16T05:50:14+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(8.2초), 문장 규칙 위반 0 · 80.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0542",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-cofix.js"
+  ],
+  "appliedMs": 1797367894790,
+  "synced": [
+    "orch-cofix.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_cofix.js → 반영 전 PASS 6/6, 반영 뒤 PASS 8/8 ALL PASS. 추가 표본: '표시가 다른 항목에 있고 후 구간 코드 줄이 파일에 있으면 빠짐' PASS, '전 구간에만 코드 줄이 있으면 그대로' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node %TEMP%/cofix_measure.js (proposals 에서 pending 이고 targets 에 orch-improve.js 가 있는 안 판정) 반영 전 = 49건 중 표시 있음 33, 뺄 수 있음 10건. 기대 값과 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 측정을 반영 뒤 다시 돌림. 뺄 수 있음 10 → 29건(+19). 20261214092047_SELF 는 새로 빠짐. 20261213021353_SELF 는 (4) 항목도 orch-improve.js 를 가리켜 남음(evidence 와 같음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-cofix.js",
+      "tools/VibeManager/test/t_orch_cofix.js"
+    ],
+    "verify_result": "2026-12-16 05:48:24. node --check tools/VibeManager/orch-cofix.js 통과. node tools/VibeManager/test/t_orch_cofix.js → PASS 8, 'ALL PASS'(반영 전 PASS 6). 뺄 수 있는 대기 안 10 → 29건(표시 있는 안 33건 중). python tools/Docs/doc_style.py tools/VibeManager/orch-cofix.js --quiet → 'orch-cofix.js | 문장 3 | 위반 0 |'(반영 전 0 → 반영 뒤 0). run_all.js 전체 시험은 지시대로 실행하지 않음",
+    "obsolete": null,
+    "note": "afterPart() 를 더함. '후 =' 뒤 구간만 이어 붙이고 다음 '전 =' 앞에서 자름. 전, 후 표시가 없으면 글 전체, 전 구간만 있으면 빈 글. judge 의 표시 판정을 before_after 전체로 바꿈. keyOf 도 같은 기준으로 맞춤. 종전 코드에서 새 표본이 실패하는지는 되돌려 돌려 보지 않았음. 새로 빠지는 19건은 안마다 열어 보지 않았음. 되돌림 = afterPart 호출과 markAll 을 종전 it.text 기준으로 바꿈"
+  },
+  "snap": "prop_20261216042258_SELF",
+  "earlyClosed": "2026-12-16T05:51:34+09:00",
+  "effectiveMs": 1797372953856,
+  "effectiveAt": "2026-12-16T07:15:53+09:00"
+}

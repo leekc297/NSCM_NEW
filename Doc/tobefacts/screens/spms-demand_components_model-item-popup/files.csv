@@ -1,0 +1,7 @@
+﻿"page_key","menu_id","scope","feature","page_dir","file","role","lines"
+"spms-demand/components/model-item-popup","","feature-component","spms-demand","model-item-popup","features/spms-demand/src/components/model-item-popup/index.ts","index","8"
+"spms-demand/components/model-item-popup","","feature-component","spms-demand","model-item-popup","features/spms-demand/src/components/model-item-popup/item-by-division-modal.constants.ts","constants","61"
+"spms-demand/components/model-item-popup","","feature-component","spms-demand","model-item-popup","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.module.scss","style","18"
+"spms-demand/components/model-item-popup","","feature-component","spms-demand","model-item-popup","features/spms-demand/src/components/model-item-popup/ItemByDivisionModal.tsx","page","508"
+"spms-demand/components/model-item-popup","","feature-component","spms-demand","model-item-popup","features/spms-demand/src/components/model-item-popup/itemByDivisionModalStore.ts","store","53"
+"spms-demand/components/model-item-popup","","feature-component","spms-demand","model-item-popup","features/spms-demand/src/components/model-item-popup/model-item-popup.utils.ts","other","74"

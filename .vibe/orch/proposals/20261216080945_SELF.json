@@ -1,0 +1,30 @@
+{
+  "id": "20261216080945_SELF",
+  "at": "2026-12-16T08:09:45+09:00",
+  "ms": 1797376185222,
+  "source": "self",
+  "status": "pending",
+  "sig": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
+  "title": "asset_class_summary.md 부분표별 건수 표를 지금 합본 기준으로 다시 셈",
+  "evidence": "asset_class_summary.md:15 부분표 5 = 143행, BASE 75, BASE-TPL 22, PROJECT 28, :20 합계 1,482. 2026-12-16 08:02 측정 합본 part 5 = 135행, BASE 66, BASE-TPL 22, PACK 18, PROJECT 29, asset_class.csv 1,475줄(머리 포함)",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_summary.md"
+  ],
+  "before_after": "표 5행 143/75/22/18/28 → 135/66/22/18/29, 합계, 검증 절 행 수 식을 합본 08:01 판 기준으로 갱신",
+  "verify": "python csv 로 part별 class 집계 뒤 표 값과 대조. 지금 part 5 표 143행, 합본 135행. 기대 표 = 합본 값",
+  "rollback": "이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213204526_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797377393726,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

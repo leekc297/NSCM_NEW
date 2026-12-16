@@ -1,0 +1,30 @@
+{
+  "id": "20261216072300_SELF_2",
+  "at": "2026-12-16T07:23:00+09:00",
+  "ms": 1797373380830,
+  "source": "self",
+  "status": "pending",
+  "sig": "줄 번호 비교 스크립트 compare_vn.py 정의에 근거 n/m 표 n/m 형태를 더함",
+  "title": "줄 번호 비교 스크립트 compare_v4.py 정의에 '근거: N/M', '표 N/M' 형태를 더함",
+  "evidence": "compare_v4.py after_dot.json pre_dot2.json 결과 business_number_lost 19. 19건 전부 SSP0015 '근거: DB 컬럼 사용 표 7449/7458', SSP0026 '근거: 2921 / 2925 / 2930', '근거: 2937 / 2941', '근거: 3604 / 3629' 칸에서 나옴(cmp_pre.txt). 앞선 반영 20261211114454_SELF(make_docs.py _LN_EVID, _LN_TABLE)가 지운 표기를 비교 정의가 줄 번호로 보지 않음",
+  "targets": [
+    ".vibe/orch/scratch_lineno/compare_v4.py"
+  ],
+  "before_after": "LN 정규식에 '근거\\s*:\\s*\\d{3,}(?:\\s*/\\s*\\d{3,})+', '표\\s+\\d{3,}(?:\\s*/\\s*\\d{3,})+' 를 더함. 원래 기대값(after_dot.json 비교 0)과 바로잡은 기대값(pre_dot2.json 비교 0)의 차이를 없앰",
+  "verify": "python compare_v4.py after_dot.json after_dot2.json. 지금 잰 값 business_number_lost 19, 기대값 0",
+  "rollback": "compare_v4.py 의 LN 정의를 이번 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261212202707_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797374586750,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

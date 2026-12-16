@@ -329,4 +329,33 @@ async function aiFillTests() {
   chk('aiFill 팩 표시 = 기능표 pack 값만 팩 있음', !!packed.id && a3.candidates.map(c => `${c.pack}:${c.packText}`).join() === 'true:팩 있음,false:팩 없음', a3.candidates.map(c => `${c.value} ${c.packText}`).join(' / '));
 }
 
+// 2026-12-16 개선안 20261213185334_SELF: 업무 분야 선택지 이름(괄호, 가운뎃점 붙음) = 앞 이름 키로 찾음
+for (const [label, key] of [['ERP(영업·구매·재고·회계)', 'ERP'], ['HR·급여', 'HR']]) {
+  for (const o of [undefined, { scale: 'L' }]) {
+    const a = tp.needsFor(label, o).map(n => n.id).join(); const b = tp.needsFor(key, o).map(n => n.id).join();
+    chk(`선택지 '${label}' ${o ? 'scale L' : '상수'} 필요 기능 = '${key}' 와 같고 0개 아님`, a === b && a.length > 0, a);
+  }
+}
+// 2026-12-16 20261213150919_SELF: 프로젝트 후보 팩 유무 = tools/packs/tobe-<축>/<값> 폴더 확인
+{
+  const mk = (fe) => [{ id: 'PX', name: 'PX', items: { fe, grid: 'wijmo-flexgrid', be: 'springboot35-mybatis', db: 'mssql' } }];
+  const px = (fe) => tp.propose({ needs: [] }, { projects: mk(fe), packStacks: [] }).plans.find(p => p.id === 'PX') || {};
+  const a = px('react18-nscm');
+  chk('프로젝트 후보 4축 팩 폴더 있음 = 팩 있음', a.pack === true && a.reasons.includes('팩 있음'), JSON.stringify({ pack: a.pack, miss: a.packMissing }));
+  const b = px('no-such-fe');
+  chk('프로젝트 후보 팩 폴더 없는 fe = 팩 없음과 그 값 이름', b.pack === false && (b.packMissing || []).join() === 'no-such-fe' && b.reasons.some(r => r.includes('팩 없음(no-such-fe)')), JSON.stringify({ pack: b.pack, miss: b.packMissing }));
+}
+// 2026-12-16 20261213121159_SELF: 도메인 팩 기본 폴더 = vm-wizard-model basePaths().packsDir 아래 domain(설치 폴더 사본에서도 같은 결과)
+{
+  const fs = require('fs'); const os = require('os');
+  const wm = require(path.join(dir, 'vm-wizard-model.js'));
+  chk('도메인 팩 기본 폴더 = basePaths().packsDir/domain', path.resolve(tp.PACKS_DIR) === path.resolve(wm.basePaths().packsDir, 'domain'), tp.PACKS_DIR);
+  const ext = fs.mkdtempSync(path.join(os.tmpdir(), 't_tobe_ext_'));
+  try {
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) fs.copyFileSync(path.join(dir, f), path.join(ext, f));
+    const cp = require(path.join(ext, 'vm-tobe-propose.js'));
+    const a = JSON.stringify(tp.needsFor('MES', {})); const b = JSON.stringify(cp.needsFor('MES', {}));
+    chk('저장소 밖 사본 needsFor(MES, {}) = 저장소 결과', a === b, `저장소 ${a.length}자, 사본 ${b.length}자`);
+  } finally { try { fs.rmSync(ext, { recursive: true, force: true }); } catch (e) { } }
+}
 aiFillTests().catch(e => chk('aiFill 시험 실행', false, e.stack)).then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });

@@ -131,6 +131,11 @@
         "Doc/_doc_style/t_apply_partial.js.style.csv",
         "tools/VibeManager/test/t_apply_partial.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "newFiles": [
@@ -300,5 +305,7 @@
     "note": "20261214193913_INC 의 selfStopOf 가 이미 있어 그대로 쓰고 시간 초과 보류의 상태 처리는 그 안을 따름. 병렬 묶음에서 첫 시간 초과로 끊긴 안은 종전 waveBack 처럼 다음에 1건씩 반영함(noWave). 대상에 적힌 나머지 시험 파일은 고칠 것이 없어 그대로 둠. 시험은 가짜 claude 로 했고 실제 Claude 반영이 시간 제한으로 끊기는 경우는 미확인",
     "followups": []
   },
-  "snap": "prop_20261214225437_SELF"
+  "snap": "prop_20261214225437_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

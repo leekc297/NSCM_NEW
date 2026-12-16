@@ -59,7 +59,7 @@ KIND, IS_NEW, _PJ_PATHS, _CTX_EXPECT = _expect_ctx()
 if IS_NEW and _PJ_PATHS.get('doc'):
     DOC = _PJ_PATHS['doc'] if os.path.isabs(_PJ_PATHS['doc']) else os.path.join(ROOT, _PJ_PATHS['doc'])
 if IS_NEW:
-    # expectDir(paths.spec)에 screens 가 없으면 spec_build.py 기본 출력 <doc>/spec 의 투영을 씀
+    # expectDir(<doc>/spec, 개선안 20261213091430_SELF)에 screens 가 없으면 spec_build.py 기본 출력 <doc>/spec 의 투영을 씀
     _cands = [d for d in (_CTX_EXPECT, os.path.join(DOC, 'spec')) if d]
     EXPECT_BASE = next((d for d in _cands if os.path.isdir(os.path.join(d, 'screens'))), _cands[0])
 else:

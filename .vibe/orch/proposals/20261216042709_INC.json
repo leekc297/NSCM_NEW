@@ -1,0 +1,48 @@
+{
+  "id": "20261216042709_INC",
+  "at": "2026-12-16T04:27:09+09:00",
+  "ms": 1797362829512,
+  "source": "incident",
+  "status": "pending",
+  "sig": "역할 스킬 role 을 .claude/skills 로 복사하지 않고 role 실행에서만 tools/role 경로로 읽게 함",
+  "title": "역할 스킬(role-*)을 .claude/skills 로 복사하지 않고 Role 실행에서만 tools/Role 경로로 읽게 함",
+  "evidence": "orch-roles.js:196-205 publishSkills 가 tools/Role/<역할>/skills/role-* 를 .claude/skills/ 로 복사함. .claude/skills 의 role-* 27개 폴더가 12-09 생성됐고 목록은 6,135자임. 캐시 생성분 중앙값은 12-08 35,493 → 12-09 39,480 토큰. 이번 VMO 세션 스킬 목록에도 role-* 27개가 들어 있음. Role 은 멈춘 상태임(roleEnabled false)",
+  "targets": [
+    "tools/VibeManager/orch-roles.js",
+    ".claude/skills/role-*(27개 폴더)",
+    "tools/VibeManager/test/t_orch_roles_skills.js"
+  ],
+  "before_after": "전: 역할 스킬이 .claude/skills 로 복사되어 VMO, VMA, VMU 모든 Claude 세션 스킬 목록에 들어감. 후: publishSkills 는 복사하지 않고, Role 작업 프롬프트(orch-roles.js:412-414, 460)에 그 역할 스킬 SKILL.md 경로 목록(tools/Role/<역할>/skills/role-*/SKILL.md)을 넣어 Read 로 읽게 함. 스킬 내용은 같고 목록이 들어가는 세션만 Role 로 좁아짐",
+  "verify": "node %TEMP%/s17prompt.js 와 같은 방식으로 반영 뒤 24시간 VMO 세션 첫 응답 중앙값 측정. 지금 63,167. 기대값 = 6,135자 x 0.609(TOK_PER_CHAR) = 약 3,736 토큰 감소로 59,400 안팎(반영 전 미측정). Role 시험 = 새 t_orch_roles_skills.js(publishSkills 가 .claude/skills 에 쓰지 않음, Role 프롬프트에 SKILL.md 경로가 들어감), node tools/VibeManager/test/run_all.js",
+  "rollback": "orch-roles.js 되돌림 뒤 publishSkills 1회 실행으로 .claude/skills/role-* 27개를 다시 복사함(원본 tools/Role 에 남아 있음)",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "같은 서명(R12|S17|T6) 과거 사건 0건. 원인 1곳(orch-roles.js:197 publishSkills 복사)이 모든 세션 고정 맥락을 6,135자 늘림",
+  "incident": "20261215_174158_R12_ALL",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_roles_skills.js"
+  ],
+  "deletes": [
+    ".claude/skills/role-*"
+  ],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-roles.js",
+        "fn": "publishSkills"
+      }
+    ],
+    "events": [],
+    "broad": [
+      "rule:R12"
+    ]
+  },
+  "kind": "fix",
+  "changeKind": "defect",
+  "waitNote": "창 다시 로드 대기"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-13T15:09:19+09:00",
   "ms": 1797142159688,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "제안 엔진이 프로젝트 후보의 팩 유무를 팩 없음 project 으로 고정 표시",
   "title": "제안 엔진이 프로젝트 후보의 팩 유무를 '팩 없음(project)'으로 고정 표시",
   "evidence": "vm-tobe-propose.js propose 의 hasPack 은 source 가 pack, variant 일 때만 true. 2026-12-13 15:07 실행: 항목 react18-nscm, wijmo-flexgrid, springboot35-mybatis, mssql 인 프로젝트 후보가 pack=false, 이유 '팩 없음(project), 팩 만들기 BATCH JOB 필요'",
@@ -21,7 +21,59 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T11:12:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:12:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9885, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:06:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1112"
+    },
+    {
+      "at": "2026-12-16T11:12:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 11:15:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T11:18:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9887, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 11:18:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216111811_SELF"
+    },
+    {
+      "at": "2026-12-16T11:18:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 11:14. node --check vm-tobe-propose.js 통과. node test/t_tobe_propose.js ALL PASS (238 'PASS 프로젝트 후보 4축 팩 폴더 있음 = 팩 있음 {pack:true,miss:[]}', 239 'PASS 프로젝트 후보 팩 폴더 없는 fe = 팩 없음과 그 값 이름 {pack:false,miss:[no-such-fe]}'). test/t_tobe_propose_spec.js ALL PASS. test/t_wizard_panel.js ALL PASS. p · 변경 6개 파일 · 대상 목록 밖 변경 4개: _artifacts/_diagnostics/SCP0009_PERF_20261216/body_after.sql, _artifacts/_diagnostics/SCP0009_PERF_20261216/patch.diff, _artifacts/_diagnostics/SCP0009_PERF_20261216/patch_wkupd.py, _artifacts/_diagnostics/SCP0009_PERF_20261216/test_wkupd.py",
+      "log": ".vibe\\logs\\2026-12-16T11-12-52_20261213150919SELF_claude_orch.log",
+      "sec": 132,
+      "costUsd": 0.9609128000000001,
+      "files": [
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/body_after.sql",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/patch.diff",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/patch_wkupd.py",
+        "_artifacts/_diagnostics/SCP0009_PERF_20261216/test_wkupd.py"
+      ]
+    },
+    {
+      "at": "2026-12-16T11:32:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T11:31:14+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204212628_SELF",
@@ -31,7 +83,81 @@
     "tools/VibeManager/test/t_tobe_propose_spec.js",
     "tools/VibeManager/test/t_wizard_panel.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797387159580,
+  "autoFp": "4392862cc5",
+  "applyStartMs": 1797387172656,
+  "aiEndMs": 1797387304820,
+  "verifyJudge": {
+    "at": "2026-12-16T11:15:07+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9887, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self1112",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1797387490177,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node v_pre.js: propose({needs:[]},{projects:[PX fe react18-nscm, grid wijmo-flexgrid, be springboot35-mybatis, db mssql], packStacks:[]}) 의 plans 에서 PX(source project) 확인. 반영 전 pack=false '팩 없음(project), 팩 만들기 BATCH JOB 필요' → 반영 뒤 pack=true '팩 있음'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "PX pack 값 반영 전 false → 반영 뒤 true(기대 true)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "fe=no-such-fe 인 PX: 반영 전 pack=false packMissing [] 사유 '팩 없음(project)' → 반영 뒤 pack=false packMissing ['no-such-fe'] 사유 '팩 없음(no-such-fe), 팩 만들기 BATCH JOB 필요'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-16 11:14. node --check vm-tobe-propose.js 통과. node test/t_tobe_propose.js ALL PASS (238 'PASS 프로젝트 후보 4축 팩 폴더 있음 = 팩 있음 {pack:true,miss:[]}', 239 'PASS 프로젝트 후보 팩 폴더 없는 fe = 팩 없음과 그 값 이름 {pack:false,miss:[no-such-fe]}'). test/t_tobe_propose_spec.js ALL PASS. test/t_wizard_panel.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/vm-tobe-propose.js --quiet: '문장 102 | 위반 0' (반영 전 0 → 반영 뒤 0). run_all.js 는 VMO 게이트가 돌림(미실행).",
+    "obsolete": null,
+    "note": "propose 의 hasPack 판정에 source project 를 넣음. 프로젝트 후보는 PACK_AXES(fe, grid, be, db) 값마다 tools/packs/tobe-<축>/<값> 폴더(opts.packRoot 로 바꿀 수 있음)를 확인하고, 없는 값과 비어 있는 축은 packMissing 에 이름으로 넣음. 종전 식 = (s.source === 'pack' || s.source === 'variant') && !packMissing.length. t_tobe_propose_spec.js, t_wizard_panel.js 는 고칠 것이 없어 실행만 함. 앞선 반영 4건이 hasPack 줄을 건드리지 않은 것을 소스에서 확인함.",
+    "followups": [
+      {
+        "title": "프로젝트를 바탕으로 만든 변형 후보도 4축 팩 폴더 확인",
+        "evidence": "반영 뒤 v_pre.js: fe=no-such-fe 인 프로젝트 PX 를 바탕으로 만든 변형 후보 PX+tanstack-table-v8 가 pack=true '팩 있음'. 변형 후보 hasPack 은 카탈로그 pack 값만 봄(vm-tobe-propose.js packMissing = cat.filter 줄)",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js",
+          "tools/VibeManager/test/t_tobe_propose.js"
+        ],
+        "newFiles": [],
+        "deletes": [],
+        "before_after": "변형 후보는 카탈로그 기준으로만 팩 있음 → 변형 후보도 fe, grid, be, db 값이 tools/packs/tobe-<축> 폴더에 없으면 팩 없음과 그 값 이름",
+        "verify": "node v_pre.js 의 no-such-fe 경우에서 PX+tanstack-table-v8 pack 확인. 지금 값 true, 기대값 false, packMissing ['no-such-fe']",
+        "rollback": "변형 후보 팩 폴더 확인 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261213150919_SELF",
+  "effectiveMs": 1797388274268,
+  "effectiveAt": "2026-12-16T11:31:14+09:00"
 }

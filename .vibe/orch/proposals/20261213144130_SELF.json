@@ -3,7 +3,7 @@
   "at": "2026-12-13T14:41:30+09:00",
   "ms": 1797140490242,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "반영 실패와 진단이 같은 초에 기록되면 새 실패를 이미 진단한 것으로 봐서 다시 진단하지 않음",
   "title": "반영 실패와 진단이 같은 초에 기록되면 새 실패를 이미 진단한 것으로 봐서 다시 진단하지 않음",
   "evidence": "orch-propstate.js:17 repairAfterFail 이 ra >= lastFailMs(p) 로 비교하고 두 시각은 초 단위 기록에서 읽음. retry 뒤 같은 초에 다시 실패하면 진단 대상에서 빠지는 식. 2026-12-13 대상 시험 72개 병렬 실행 1회에서 t_followups_failed.js 사례2 가 {none:true} 로 실패, 이후 4회 통과. 그 실패의 두 시각은 확인하지 못함",
@@ -20,7 +20,113 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:15:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:15:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0915"
+    },
+    {
+      "at": "2026-12-16T09:16:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:18:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(37.8초), 문장 규칙 위반 0 · 40.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-propstate.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:18:28+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 실패 다음 진단이면 진단 시각) (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-16T09:18:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-12-16 09:17 실행. node --check orch-propstate.js, t_orch_propstate.js 통과. t_orch_propstate.js 반영 전 ALL PASS(15건) → 반영 뒤 ALL PASS(16건, 같은 초 사례 추가). t_orch_usercheck.js 반영 뒤 PASS 1103, FAIL 0, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-propstate.js --quiet: 반영 전 'orch-propsta · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-16-21_20261213144130SELF_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.7054027999999999,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-propstate.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/test/t_orch_openfail.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 3개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:04+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:47:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:48:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0948"
+    },
+    {
+      "at": "2026-12-16T09:49:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:49:04+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:03.961Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 3개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:49:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(30.9초), 문장 규칙 위반 0 · 42.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-propstate.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:49:53+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 실패 다음 진단이면 진단 시각) (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-16T09:49:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-12-16 09:17 실행. node --check orch-propstate.js, t_orch_propstate.js 통과. t_orch_propstate.js 반영 전 ALL PASS(15건) → 반영 뒤 ALL PASS(16건, 같은 초 사례 추가). t_orch_usercheck.js 반영 뒤 PASS 1103, FAIL 0, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-propstate.js --quiet: 반영 전 'orch-propsta · 변경 8개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-16-21_20261213144130SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-longsess.js",
+        "tools/VibeManager/orch-propstate.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_longsess.js",
+        "tools/VibeManager/test/t_orch_openfail.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261211160454_SELF",
@@ -28,7 +134,67 @@
   "testsAdded": [
     "tools/VibeManager/test/t_orch_usercheck.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382028272,
+  "autoFp": "aa07110c94",
+  "applyStartMs": 1797382144253,
+  "aiEndMs": 1797382144388,
+  "verifyJudge": {
+    "at": "2026-12-16T09:49:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(30.9초), 문장 규칙 위반 0 · 42.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0948",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-propstate.js"
+  ],
+  "synced": [
+    "orch-propstate.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_propstate.js: 반영 전 15건 PASS, 같은 초 사례 없음 → 반영 뒤 16건 ALL PASS. 새 사례 'PASS 같은 초에 진단 다음 실패 = 0(다시 진단 대상), 실패 다음 진단 = 진단 시각 0 1795748405000'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-propstate.js",
+      "tools/VibeManager/test/t_orch_propstate.js"
+    ],
+    "verify_result": "2026-12-16 09:17 실행. node --check orch-propstate.js, t_orch_propstate.js 통과. t_orch_propstate.js 반영 전 ALL PASS(15건) → 반영 뒤 ALL PASS(16건, 같은 초 사례 추가). t_orch_usercheck.js 반영 뒤 PASS 1103, FAIL 0, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-propstate.js --quiet: 반영 전 'orch-propstate.js | 문장 0 | 위반 0 |' → 반영 뒤 'orch-propstate.js | 문장 0 | 위반 0 |'. run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "repairAfterFail 이 두 시각이 같은 초일 때 history 의 마지막 반영 실패 줄(isFailLine 또는 '병렬 반영에서 합격하지 못함')과 마지막 '반영 실패 진단' 줄 순서로 판정함. 진단 줄이 실패 줄보다 앞이면 0. 두 줄 중 하나가 없으면 종전대로 진단 시각. t_orch_usercheck.js 는 targets 에 있으나 isFailLine, lastFailMs 동작이 바뀌지 않아 수정하지 않고 실행으로만 확인함(PASS 1103, FAIL 0). 2026-12-13 실패 회차의 두 시각은 미확인.",
+    "followups": []
+  },
+  "snap": "prop_20261213144130_SELF",
+  "earlyClosed": "2026-12-16T09:49:53+09:00",
+  "waveMax": 13,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "실패 다음 진단이면 진단 시각)",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-16T09:49:11+09:00"
+    }
+  ],
+  "appliedMs": 1797382193542,
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

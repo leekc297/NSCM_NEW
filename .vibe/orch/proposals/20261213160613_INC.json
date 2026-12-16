@@ -148,6 +148,11 @@
         "tools/VibeManager/test/t_orch_hotreload.js",
         "tools/VibeManager/test/t_orch_selfcheck.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "recurSig": {
@@ -170,9 +175,7 @@
   },
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -326,5 +329,7 @@
     "note": "orch-propstate.js 는 개선안대로 내용을 고치지 않음. 개선안에 없던 추가 1건: 함께 복사할 모듈에 구문 오류가 있거나 복사가 실패하면 부르는 파일도 복사하지 않고 fail 에 사유를 적음. 검사하지 못하는 호출: mod('이름') 도우미로 부르는 모듈, Object.defineProperty 로 내보낸 이름. exports 를 정적으로 못 읽은 모듈은 sync_log.jsonl depsUnknown 에 적고 종전대로 복사함. v4 는 창 다시 로드 뒤 확인이라 실행하지 않음",
     "followups": []
   },
-  "snap": "prop_20261213160613_INC"
+  "snap": "prop_20261213160613_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

@@ -1,0 +1,784 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 10개 전부 원문 등장: `DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx`, `DM_H.DM0000_GET_COMMON_SPREAD_TITLE`, `SCM.SCM0001_GET_DIVISION`, `SCM.SCM0001_GET_SITE_BY_DIVISION`, `SCM.SCM0001_GET_TEAM_BY_DIVISION`, `SCM.SCM0001_GET_CUSTOMER_BY_DIVISION`, `biz:CommonData.YesOrNo`, `biz:CommonData.CommonDataList`, `SCP.SCP0048_GET_ProjectRoute_Warranty`, `SCP.SCP0048_SAVE_PROJECTROUTE_Warranty`
+2. business_analysis.md 에 SP 8개 전부 등장: `SCM0002_GET_ITEM_BY_DIVISION_POPUPEx`, `DM0000_GET_COMMON_SPREAD_TITLE`, `SCM0001_GET_DIVISION`, `SCM0001_GET_SITE_BY_DIVISION`, `SCM0001_GET_TEAM_BY_DIVISION`, `SCM0001_GET_CUSTOMER_BY_DIVISION`, `SCP0048_GET_PROJECTROUTE_WARRANTY`, `SCP0048_SAVE_PROJECTROUTE_WARRANTY`
+3. screen_design.md 에 컨트롤 17개 전부 등장: `usrLayoutControl1`, `usrConditionPanel1`, `usrLayoutControl2`, `txtItemID`, `clbDivision`, `clbScmSite`, `btnButtonList`, `txtProject`, `clbTeam`, `clbEndCustomer`, `spdMain`, `spdMain_Sheet1`, `cboValid`, `clbPlantSite`, `btnItemId`, `cboOperationGroup`, `txtItemId`
+4. screen_design.md 에 시트 1개 전부 등장: `Main`
+5. screen_design.md 에 이벤트 핸들러 10개와 엔드포인트 전부 등장: `txtItemID_KeyDown`, `clbDivision_SelectedIndexChanged`, `btnButtonList_UsrButtonList_Click_Detected`, `spdMain_CellDoubleClick`, `Form_Load`, `cboOperationGroup_SelectedIndexChanged`, `spdMain_Change`, `ClbDivision_SelectedIndexChanged`, `btnItemId_Click`, `SpdMain_CellClick`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0048-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0048 As-is 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0048 |
+| 도메인 | SCP (Master) |
+| 메인 폼 클래스 | SCP0048_ProjectRoute_Warranty, Text "SCP0048_ProjectRoute_Warranty" |
+| 팝업 폼 클래스 | SCP0048_ItembyDivisionPopupEx, Text "Model by DivisionPopup" |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.csproj |
+| Grid 구성 방식 | `META(프레임워크) (+코드 표시/라벨 변경)` |
+
+### 1-1. 파일 구성
+
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | SCP0048_ProjectRoute_Warranty.cs | 1775 |
+| current | SCP0048_ProjectRoute_Warranty.Designer.cs | 496 |
+| current | POPUP\SCP0048_ItembyDivisionPopupEx.cs | 564 |
+| current | POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs | 606 |
+| current | Properties\AssemblyInfo.cs | 37 |
+| shared | 없음 | |
+| legacy | 없음 (CSV 전 행 variant=current) | |
+
+## 2. 기능 흐름
+
+메인 = SCP0048_ProjectRoute_Warranty.cs, 팝업 = SCP0048_ItembyDivisionPopupEx.cs.
+
+| 진입점 | 파일 | 경로 | 줄 | 엔드포인트 | SP |
+|---|---|---|---:|---|---|
+| Form_Load | 메인 | Form_Load > InitControls | 162 | `biz:CommonData.YesOrNo` | 없음 (BIZ) |
+| Form_Load | 메인 | Form_Load > InitControls | 164 | `biz:CommonData.CommonDataList` [code=LookupCommon] | 없음 (BIZ) |
+| Form_Load | 메인 | Form_Load > InitControls | 169 | `biz:CommonData.CommonDataList` [code=PERIOD_ \|\| PERIOD_DEFAULT] | 없음 (BIZ) |
+| Form_Load | 메인 | Form_Load > InitControls > SetChangedControl | 195 | `biz:CommonData.CommonDataList` [code=PlantSiteByDivision] | 없음 (BIZ) |
+| Form_Load | 메인 | Form_Load > InitControls > SetChangedPeriod | 427 | `biz:CommonData.CommonDataList` [code=PERIOD_{p:value} \|\| PERIOD_DEFAULT] | 없음 (BIZ) |
+| ClbDivision_SelectedIndexChanged | 메인 | ClbDivision_SelectedIndexChanged > SetChangedControl | 195 | `biz:CommonData.CommonDataList` [code=PlantSiteByDivision] | 없음 (BIZ) |
+| FindButton | 메인 | FindButton > FindData | 371 | `SCP.SCP0048_GET_ProjectRoute_Warranty` | SCP0048_GET_PROJECTROUTE_WARRANTY |
+| SaveButton | 메인 | SaveButton > SaveData | 598 | `SCP.SCP0048_SAVE_PROJECTROUTE_Warranty` | SCP0048_SAVE_PROJECTROUTE_WARRANTY |
+| SaveButton | 메인 | SaveButton > SaveData > FindData | 371 | `SCP.SCP0048_GET_ProjectRoute_Warranty` | SCP0048_GET_PROJECTROUTE_WARRANTY |
+| Form_Load | 팝업 | Form_Load > CreateSpread > InitSpread > GetSpdTitle | 422 | `DM_H.DM0000_GET_COMMON_SPREAD_TITLE` | DM0000_GET_COMMON_SPREAD_TITLE |
+| FindButton | 팝업 | FindButton > FindData | 339 | `DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx` | SCM0002_GET_ITEM_BY_DIVISION_POPUPEx |
+| FindButton | 팝업 | FindButton > FindData > InitSpread > GetSpdTitle | 422 | `DM_H.DM0000_GET_COMMON_SPREAD_TITLE` | DM0000_GET_COMMON_SPREAD_TITLE |
+| btnButtonList_UsrButtonList_Click_Detected | 팝업 | btnButtonList_UsrButtonList_Click_Detected > FindData | 339 | `DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx` | SCM0002_GET_ITEM_BY_DIVISION_POPUPEx |
+| btnButtonList_UsrButtonList_Click_Detected | 팝업 | btnButtonList_UsrButtonList_Click_Detected > FindData > InitSpread > GetSpdTitle | 422 | `DM_H.DM0000_GET_COMMON_SPREAD_TITLE` | DM0000_GET_COMMON_SPREAD_TITLE |
+| txtItemID_KeyDown | 팝업 | txtItemID_KeyDown > FindButton > FindData | 339 | `DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx` | SCM0002_GET_ITEM_BY_DIVISION_POPUPEx |
+| txtItemID_KeyDown | 팝업 | txtItemID_KeyDown > FindButton > FindData > InitSpread > GetSpdTitle | 422 | `DM_H.DM0000_GET_COMMON_SPREAD_TITLE` | DM0000_GET_COMMON_SPREAD_TITLE |
+| clbDivision_SelectedIndexChanged | 팝업 | clbDivision_SelectedIndexChanged > GetDivisionbyScmSite | 515 | `SCM.SCM0001_GET_SITE_BY_DIVISION` | SCM0001_GET_SITE_BY_DIVISION |
+| 진입점 미연결 | 팝업 | GetDivision | 501 | `SCM.SCM0001_GET_DIVISION` | SCM0001_GET_DIVISION |
+| 진입점 미연결 | 팝업 | GetTeambyDivision | 532 | `SCM.SCM0001_GET_TEAM_BY_DIVISION` | SCM0001_GET_TEAM_BY_DIVISION |
+| 진입점 미연결 | 팝업 | GetEndCustomerbyDivision | 546 | `SCM.SCM0001_GET_CUSTOMER_BY_DIVISION` | SCM0001_GET_CUSTOMER_BY_DIVISION |
+| 진입점 미연결 | 메인 | <field:dtYesOrNo> | 47 | `biz:CommonData.YesOrNo` | 없음 (BIZ) |
+
+- 저장 뒤 FindData(371)를 다시 호출해 재조회함.
+- 팝업의 Division 목록은 GetDivision(501)이 진입점 미연결이라 로드 경로 확인 필요. 501 다음 줄 502 의 `DM.Get_Division` 은 주석 처리됨.
+
+## 3. 엔드포인트 전체 표
+
+| 엔드포인트 | 상태 | 호출 수 | 호출 위치 | SP | 참조 테이블 | 진입 연결 |
+|---|---|---:|---|---|---|---|
+| `DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx` | MATCH | 1 | 팝업 FindData:339 | SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | SCM_MST_DIVISION, SCM_MST_SITE_ITEM, SCM_MST_PROJECT, SCM_MST_SITE, DM_MST_ITEM_SINGLE_V, SCM_MST_SSO_USER_INFO, SCM_MST_SSO_DEPT_INFO, SCM_ADM_LOOKUP_MASTER_DETAIL, 함수 STRING_SPLIT, UF_FX_STRING_SPLITFORIN, UF_FX_STRING_SPLIT | 연결됨 |
+| `DM_H.DM0000_GET_COMMON_SPREAD_TITLE` | MATCH | 1 | 팝업 GetSpdTitle:422 | DM0000_GET_COMMON_SPREAD_TITLE | SCM_MST_TITLESET_USER, SCM_MST_SHEET_COLUMNS | 연결됨 |
+| `SCM.SCM0001_GET_DIVISION` | MATCH | 1 | 팝업 GetDivision:501 | SCM0001_GET_DIVISION | SCM_MST_DIVISION | 미연결 |
+| `SCM.SCM0001_GET_SITE_BY_DIVISION` | MATCH | 1 | 팝업 GetDivisionbyScmSite:515 | SCM0001_GET_SITE_BY_DIVISION | SCM_MST_SITE, XML VALUE/NODES 참조 | 연결됨 |
+| `SCM.SCM0001_GET_TEAM_BY_DIVISION` | MATCH | 1 | 팝업 GetTeambyDivision:532 | SCM0001_GET_TEAM_BY_DIVISION | SCM_MST_SITE, SCM_MST_SSO_DEPT_INFO, XML VALUE/NODES 참조 | 미연결 |
+| `SCM.SCM0001_GET_CUSTOMER_BY_DIVISION` | MATCH | 1 | 팝업 GetEndCustomerbyDivision:546 | SCM0001_GET_CUSTOMER_BY_DIVISION | SCM_MST_SITE, SCM_MST_SSO_DEPT_INFO, XML VALUE/NODES 참조 | 미연결 |
+| `biz:CommonData.YesOrNo` | BIZ_MATCH | 2 | 메인 <field:dtYesOrNo>:47, InitControls:162 | 없음 | DB 보강 없음 | 162 연결, 47 미연결 |
+| `biz:CommonData.CommonDataList` [LookupCommon] | BIZ_MATCH | 1 | 메인 InitControls:164 | UP_FX_GetCommonDataList | SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL | 연결됨 |
+| `biz:CommonData.CommonDataList` [PERIOD_ \|\| PERIOD_DEFAULT] | BIZ_MATCH | 1 | 메인 InitControls:169 | 확인 필요 | DB 보강 없음 | 연결됨 |
+| `biz:CommonData.CommonDataList` [PERIOD_{p:value} \|\| PERIOD_DEFAULT] | BIZ_MATCH | 1 | 메인 SetChangedPeriod:427 | 확인 필요 | DB 보강 없음 | 연결됨 |
+| `biz:CommonData.CommonDataList` [PlantSiteByDivision] | BIZ_MATCH | 1 | 메인 SetChangedControl:195 | UP_FX_GetCommonDataList, UP_FX_GetCommonDataList_SCP | SCM_MST_SITE, 함수 STRING_SPLIT | 연결됨 |
+| `SCP.SCP0048_GET_ProjectRoute_Warranty` | MATCH | 1 | 메인 FindData:371 | SCP0048_GET_PROJECTROUTE_WARRANTY | SCP_MST_TACT_TIME, SCM_MST_LINE_SN, SCP_MST_OUTSOURCING_CAPA, SCP_MST_TACT_TIME_OSP, SCM_MST_LINE_OSP, SCM_MST_SITE_ITEM_PRIORITY, SCM_MST_SITE, SCM_MST_SITE_ITEM, SCM_MST_DIVISION, SCM_MST_ITEM_SN, SCM_MST_PROJECT, 함수 FN_CHAR_TO_DATE, FN_GET_ITEM_NICKNAME, STRING_SPLIT | 연결됨 |
+| `SCP.SCP0048_SAVE_PROJECTROUTE_Warranty` | MATCH | 1 | 메인 SaveData:598 | SCP0048_SAVE_PROJECTROUTE_WARRANTY | MERGE SCM_MST_SITE_ITEM, UPDATE/INSERT SCM_MST_SITE_ITEM_PRIORITY, INSERT SCM_SYS_LOG_BATCH, SCM_MST_SITE_ITEM_H, SCM_MST_SITE_ITEM_PRIORITY_H, EXEC PR_SCM_SYS_LOG_BATCH, PR_SCM_MST_SITE_ITEM_HIST, PR_SCM_MST_SITE_ITEM_PRIORITY_HIST | 연결됨 |
+
+주석 처리됨: 팝업 502줄 `DM.Get_Division` (commented:NOT_IN_FOXQUERY). 활성 집계에서 제외함.
+
+## 4. 이벤트 배선 표
+
+| 파일 | 대상 | 이벤트 | 핸들러 | 배선 위치 | 연결 동작 |
+|---|---|---|---|---|---|
+| 팝업 Designer | this.txtItemID | KeyDown | `txtItemID_KeyDown` | InitializeComponent:130 | FindButton > FindData 호출 |
+| 팝업 Designer | this.clbDivision | SelectedIndexChanged | `clbDivision_SelectedIndexChanged` | InitializeComponent:170 | GetDivisionbyScmSite(515) 호출 |
+| 팝업 Designer | this.btnButtonList | UsrButtonList_Click_Detected | `btnButtonList_UsrButtonList_Click_Detected` | InitializeComponent:264 | FindData 호출 |
+| 팝업 Designer | this.spdMain | CellDoubleClick | `spdMain_CellDoubleClick` | InitializeComponent:504 | 엔드포인트 없음, 동작 확인 필요 |
+| 팝업 | this | Load | `Form_Load` | .ctor:156 | CreateSpread > InitSpread > GetSpdTitle |
+| 메인 | this | Load | `Form_Load` | .ctor:118 | InitControls, CreateSpread |
+| 메인 | cboOperationGroup | SelectedIndexChanged | `cboOperationGroup_SelectedIndexChanged` | InitEvent:146 | 엔드포인트 없음, 동작 확인 필요 |
+| 메인 | dsdm | Changed | `spdMain_Change` | InitEvent:150 | ITEM_ID, PLANT_SITE_ID 변경 처리 (5장) |
+| 메인 | clbDivision | SelectedIndexChanged | `ClbDivision_SelectedIndexChanged` | InitControls:171 | SetChangedControl > PlantSiteByDivision |
+| 메인 | this.btnItemId | Click | `btnItemId_Click` | InitControls:173 | 327줄에서 txtItemId.Text = sItemId 설정함 |
+| 메인 | spdMain | CellClick | `SpdMain_CellClick` | InitControls:175 | PLANT_SITE_ID 콤보 설정 (976, 995) |
+| 메인 | spdMain | CellDoubleClick | `spdMain_CellDoubleClick` | InitControls:176 | 엔드포인트 없음, 동작 확인 필요 |
+| 메인 | dsdm | Changed | spdMain_Change 해제 | SpdMain_ClipboardPasted:703 | 붙여넣기 처리 동안 해제 |
+| 메인 | dsdm | Changed | spdMain_Change 재연결 | SpdMain_ClipboardPasted:714 | |
+| 메인 | dsdm | Changed | spdMain_Change 해제 | SpdMain_CellClick:967 | 셀 클릭 처리 동안 해제 |
+| 메인 | dsdm | Changed | spdMain_Change 재연결 | SpdMain_CellClick:1008 | |
+
+- spdMain_Change 863줄에서 drs[0]["nick_name"] 을 읽음. 값을 쓰는 컬럼은 확인 필요.
+- 팝업 InitControls 217, 223, 230줄에서 UserInfoContext.Current.NowGroupID 를 읽음.
+
+## 5. Grid 구성 방식
+
+구성 방식: `META(프레임워크) (+코드 표시/라벨 변경)`
+
+| 시트 | 파일 | 시트 생성 | 메타 컬럼 생성 | 메타 출처 |
+|---|---|---|---|---|
+| Main | 메인 | CreateSpread:206 AddSheet, 207 GetSheetInfo, 208 ChangeSheet | InitSpread:215 InitSheet, 217 SetSheetHeaderColumn | SCM_MST_SHEET_COLUMNS (SCP0048/Main 31행) |
+| ItemPopup | 팝업 | CreateSpread:258 AddSheet, 259 GetSheetInfo, 260 ChangeSheet | InitSpread:269 CreateSheetHeaderColumn(GetSpdTitle) | DM0000_GET_COMMON_SPREAD_TITLE 결과. PROGRAM_ID 값 확인 필요 |
+
+코드 처리 (메인 Main 시트):
+
+| 메서드 | 줄 | 대상 컬럼 | 처리 | 조건 |
+|---|---:|---|---|---|
+| InsertRow | 453 | DIVISION_ID | SetCellTypeCombo, 데이터 BLUtils.GetDivisionWithoutEE(false, "") | siMain 잠금 아님, SheetName == "Main" |
+| SpdMain_ClipboardPasted | 712 | PLANT_SITE_ID | SetCellTypeCombo, 데이터 Data_SCP.Common(ElecRoutePlantByOperation, division, pOperationGroup, pItemId) | 붙여넣은 셀이 PLANT_SITE_ID, division, pItemId 값 있음 |
+| spdMain_Change | 872 | PLANT_SITE_ID | ITEM_ID 변경 시 SetCellTypeCombo. 운영그룹 인자 "W" 또는 pOperationGroup | e.Column == ITEM_ID, drs.Length != 0, division != "" |
+| spdMain_Change | 926 | PLANT_SITE_ID | SetCellTypeCombo. 운영그룹 인자 "W" 또는 pOperationGroup | e.Column == PLANT_SITE_ID, division, pItemId 값 있음 |
+| SpdMain_CellClick | 976 | PLANT_SITE_ID | 빈 DataTable 콤보 | division 빈값 |
+| SpdMain_CellClick | 995 | PLANT_SITE_ID | ElecRoutePlantByOperation 콤보 | division 값 있음, 시트, 셀 잠금 아님 |
+| InitializeComponent (Designer) | 406~409 | 헤더 스타일 | HorizontalAlignment General, NoteIndicatorColor Red, Parent ColumnHeaderDefaultEnhanced, VerticalAlignment General | 없음 |
+
+팝업 Designer 520~523줄에 같은 헤더 스타일 4건 있음.
+
+### 5-1. division별 차이
+
+- SCM_MST_SHEET_COLUMNS 기준 Main 시트 표시 컬럼 14개, 숨김 17개. division 14종(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 값 같음.
+- 코드에 division 값으로 컬럼 표시를 바꾸는 분기 없음. 분기 판단불가 0건.
+- division 은 PLANT_SITE_ID 콤보 데이터 인자로만 쓰임. 운영그룹 인자 "W" 와 pOperationGroup 중 고르는 조건은 확인 필요.
+
+## 6. 확인 필요 항목
+
+| 번호 | 항목 | 근거 |
+|---:|---|---|
+| 1 | btnItemId_Click 에서 SCP0048_ItembyDivisionPopupEx 를 여는 줄 | 327줄 txtItemId.Text 설정만 추출됨 |
+| 2 | 팝업 Division 목록 로드 경로 | GetDivision(501) 진입점 미연결, 502 `DM.Get_Division` 주석 처리됨 |
+| 3 | GetTeambyDivision(532), GetEndCustomerbyDivision(546) 사용 여부 | 진입점 미연결. clbTeam, clbEndCustomer 는 InitControls 245, 246줄에서 Enabled=false |
+| 4 | Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation) 호출 SP | 엔드포인트 목록에 없음 |
+| 5 | BLUtils.GetDivisionWithoutEE 호출 SP | 엔드포인트 목록에 없음 |
+| 6 | LookupCommon(164)이 바인딩되는 컨트롤 | Fact Pack 에 대상 컨트롤 없음 |
+| 7 | PERIOD_ 코드(169, 427) 조회 SP와 화면 사용처 | DB 보강 없음. 기간 컨트롤 없음 |
+| 8 | §4-2 SaveData 가 PersonalSettingPopup.SaveData 로 연결된 건 | 화면 SaveData(598)와 대상 다름 |
+| 9 | spdMain_CellDoubleClick, cboOperationGroup_SelectedIndexChanged 동작 | 엔드포인트 없음 |
+| 10 | ItemPopup 시트 메타 PROGRAM_ID | grid_effective 에 ItemPopup 행 없음 |
+| 11 | 실제 SP 실행 결과와 시트 매칭 | grid 단계 매칭 시트 없음 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0048 웹 컴포넌트 매핑
+
+## 1. 메인 화면 조건 컨트롤
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | TO-BE 컴포넌트 |
+|---|---|---|---|---|
+| clbDivision | UsrCheckedList | "Division" | 140x21 | Wijmo MultiSelect |
+| clbPlantSite | UsrCheckedList | "Plant Site" | 161x21 | Wijmo MultiSelect |
+| cboOperationGroup | UsrCombo | "Operation Group" | 84x20 | Wijmo ComboBox |
+| cboValid | UsrComboBox | "Valid" | 67x20 | Wijmo ComboBox (YesOrNo) |
+| txtItemId | TextBox | "Model" | 189x20 | 텍스트 입력 |
+| btnItemId | UsrButton | 라벨 없음 (layoutControlItem11) | 39x25 | 팝업 열기 버튼 |
+| spdMain | FpSpread | 없음 | 1093x526 | Wijmo FlexGrid |
+
+## 2. 팝업 (SCP0048_ItembyDivisionPopupEx) 컨트롤
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | 크기 | 초기 Enabled | TO-BE 컴포넌트 |
+|---|---|---|---|---|---|
+| clbDivision | UsrCheckedList | "Division" | 263x21 | false | Wijmo MultiSelect |
+| clbScmSite | UsrCheckedList | "Sales Site" | 250x21 | false | Wijmo MultiSelect |
+| clbTeam | UsrCheckedList | 확인 필요 (LayoutControlItem 이름 Team, Text 미추출) | 376x21 | false | Wijmo MultiSelect |
+| clbEndCustomer | UsrCheckedList | "End Customer" | 284x21 | false | Wijmo MultiSelect |
+| txtProject | UsrMultiLineEditor | "Project" | 368x21 | true | 여러 줄 입력 |
+| txtItemID | TextBox | "Model" | 331x20 | 확인 필요 | 텍스트 입력, Enter 조회 |
+| btnButtonList | UsrButtonList | 라벨 없음 (layoutControlItem1) | 239x20 | 확인 필요 | 버튼 묶음 |
+| spdMain | FpSpread | 없음 | 1384x405 | | Wijmo FlexGrid |
+
+## 3. 화면 배치
+
+SplitContainer 없음. 조건 패널 Dock Top, Grid Dock Fill 구조임.
+
+| 폼 | 조건 패널 (usrConditionPanel1) | Grid (spdMain) | 상/하 비율 |
+|---|---|---|---|
+| 메인 | 1093x48, HidePanel | 1093x526 | 상 8.4%, 하 91.6% |
+| 팝업 | 1384x65, HidePanel | 1384x405 | 상 13.8%, 하 86.2% |
+
+- 메인 조건 줄 layoutControlGroup2 1093x49. 항목 폭: Plant Site 222, btnItemId 43, Valid 101, 빈 칸 107, Operation Group 184, Model 228, Division 188.
+- 팝업 조건 영역 layoutControlGroup2 1384x78, 2줄. 1줄 Division 319, Sales Site 319, Team 424 순서와 2줄 배치는 Location 미추출이라 확인 필요.
+
+## 4. Grid 컬럼 (Main 시트)
+
+출처: grid_effective.csv. 14개 division 표시값 같음.
+
+| 순번 | 컬럼 | 라벨 원문 | 표시 | 코드 처리 |
+|---:|---|---|---|---|
+| 1 | DIVISION_ID | Division* | 기본 | InsertRow:453 콤보 (BLUtils.GetDivisionWithoutEE) |
+| 2 | SCM_SITE_ID | Sales Site Code | 기본 | |
+| 3 | PROJECT_CODE | Project | 기본 | |
+| 4 | ITEM_ID | Model* | 기본 | spdMain_Change:863 nick_name 조회, 872 PLANT_SITE_ID 콤보 재설정 |
+| 5 | NICK_NAME | Nick Name | 기본 | 값 설정 위치 확인 필요 |
+| 6 | PLANT_SITE_ID | Plant Site* | 기본 | 콤보 (712, 872, 926, 976, 995) |
+| 7 | PRIORITY | Priority* | 기본 | |
+| 8 | FROM_YYYYMMDD | FROM* | 기본 | |
+| 9 | TO_YYYYMMDD | TO* | 기본 | |
+| 10 | VALID_YN | Valid* | 기본 | |
+| 11 | CREATED_BY | Created By | 기본 | |
+| 12 | CREATION_DATE | Creation Date | 기본 | |
+| 13 | LAST_UPDATED_BY | Last Updated By | 기본 | |
+| 14 | LAST_UPDATE_DATE | Last Update Date | 기본 | |
+| 15 | ACTION_FLAG_DIV | ACTION_FLAG_DIV | 숨김 | |
+| 16~22 | IS_PASS_N1 ~ IS_PASS_N7 | N1 ~ N7 | 숨김 | |
+| 23 | OPERATION_GROUP | OPERATION_GROUP | 숨김 | |
+| 24 | OPERATION_GROUP_NAME | Operation Group | 숨김 | |
+| 25 | ORG_FROM_YYYYMMDD | ORG_FROM_YYYYMMDD | 숨김 | |
+| 26 | ORG_TO_YYYYMMDD | ORG_TO_YYYYMMDD | 숨김 | |
+| 27 | ORG_VALID_YN | ORG_VALID_YN | 숨김 | |
+| 28 | PLANT_SITE_ID_B | PLANT_SITE_ID_B | 숨김 | |
+| 29 | PRIORITY_SEQ | priority seq | 숨김 | |
+| 30 | ROW_COLOR_INDEX | ROW_COLOR_INDEX | 숨김 | |
+| 31 | TACT_TIME_FLAG | Tact Time Flag | 숨김 | |
+
+- 컬럼 순서는 SORT_ORDER_NO 미추출이라 위 순번은 확인 필요. 표시 14개, 숨김 17개, 합계 31개.
+- 컬럼 폭, 정렬, 잠금, 셀 유형은 SCM_MST_SHEET_COLUMNS 의 COLUMN_WIDTH, HORIZONTAL_ALIGN_CODE, FIXED_FLAG, CELL_CONTROL_OBJECT_TYPE_CODE 를 따름. 값은 dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv 확인 필요.
+- 헤더 스타일: HorizontalAlignment General, VerticalAlignment General, NoteIndicatorColor Red (Designer 406~409).
+
+### 4-1. ItemPopup 시트 (팝업)
+
+- DM0000_GET_COMMON_SPREAD_TITLE 결과로 CreateSheetHeaderColumn(269) 생성함. 컬럼 목록은 grid_effective 에 없음, 확인 필요.
+
+## 5. 시트 연결 규칙
+
+| 시트 | 연결 규칙 | 근거 |
+|---|---|---|
+| Main | META+코드연결 | CreateSpread:206 AddSheet "Main", InitSpread:217 SetSheetHeaderColumn |
+| ItemPopup | 코드 생성, 메타 행 미확인 | CreateSpread:258 AddSheet "ItemPopup", InitSpread:269 CreateSheetHeaderColumn |
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0048 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| 순서 | 라벨 | AS-IS 컨트롤 | 데이터 출처 | 연동 |
+|---:|---|---|---|---|
+| 1 | Plant Site | clbPlantSite | CommonDataList [PlantSiteByDivision], 바인딩 대상 확인 필요 | Division 변경 시 SetChangedControl(195) 재조회 |
+| 2 | Valid | cboValid | CommonData.YesOrNo (InitControls:162) | 없음 |
+| 3 | Operation Group | cboOperationGroup | 확인 필요 (LookupCommon:164 후보) | cboOperationGroup_SelectedIndexChanged 동작 확인 필요 |
+| 4 | Model | txtItemId + btnItemId | btnItemId_Click(327) 결과 sItemId | 팝업 SCP0048_ItembyDivisionPopupEx 연결 줄 확인 필요 |
+| 5 | Division | clbDivision | 확인 필요 | ClbDivision_SelectedIndexChanged |
+
+- 순서는 메인 layoutControlItem 정의 순서임. Location 미추출이라 화면 위치 확인 필요.
+- 팝업 조건: Division, Sales Site, Team, End Customer, Project, Model. Project 만 Enabled=true, 나머지 CheckedList 는 Enabled=false (InitControls 242~246).
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 경로 | API 후보 (SP) | 비고 |
+|---|---|---|---|
+| 화면 열기 | Form_Load > InitControls | 공통코드 YesOrNo, LookupCommon, PERIOD_, PlantSiteByDivision | PERIOD_ 사용처 확인 필요 |
+| 조회 | FindButton > FindData:371 | SCP0048_GET_PROJECTROUTE_WARRANTY | |
+| 저장 | SaveButton > SaveData:598 | SCP0048_SAVE_PROJECTROUTE_WARRANTY | 저장 뒤 FindData 재조회 |
+| 행 추가 | InsertRow:453 | Division 목록 (BLUtils.GetDivisionWithoutEE) | 호출 SP 확인 필요 |
+| ITEM_ID 셀 변경 | spdMain_Change:863, 872 | nick_name 조회, ElecRoutePlantByOperation | 호출 SP 확인 필요 |
+| PLANT_SITE_ID 셀 변경, 클릭 | spdMain_Change:926, SpdMain_CellClick:976, 995 | ElecRoutePlantByOperation | division 빈값이면 빈 콤보 |
+| 붙여넣기 | SpdMain_ClipboardPasted:703~714 | ElecRoutePlantByOperation | 처리 중 Changed 이벤트 해제 |
+| Model 팝업 열기 | 팝업 Form_Load | DM0000_GET_COMMON_SPREAD_TITLE | |
+| 팝업 조회 | 팝업 FindData:339 (FindButton, btnButtonList, txtItemID Enter) | SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | |
+| 팝업 Division 변경 | GetDivisionbyScmSite:515 | SCM0001_GET_SITE_BY_DIVISION | |
+| 팝업 Division, Team, End Customer 목록 | GetDivision:501, GetTeambyDivision:532, GetEndCustomerbyDivision:546 | SCM0001_GET_DIVISION, SCM0001_GET_TEAM_BY_DIVISION, SCM0001_GET_CUSTOMER_BY_DIVISION | 진입점 미연결. 구현 여부 확인 필요 |
+| 팝업 행 더블클릭 | spdMain_CellDoubleClick | 없음 | 선택 값 반환 동작 확인 필요 |
+
+## 3. division별 Grid 변형
+
+- Main 시트 표시 컬럼 14개, 14개 division 같음. division별 컬럼 변형 없음.
+- division 값은 PLANT_SITE_ID 콤보 조회 인자로 쓰임. 운영그룹 인자 "W" 와 cboOperationGroup 값 중 선택 조건은 확인 필요 (spdMain_Change 872, 926).
+
+## 4. 권한 (C/R/U/D)
+
+- TB_FX_GroupMenuAuth 에 SCP0048 4행, TB_FX_MenuItemInfo 1행, TB_FX_ProgramInfo 1행 있음. 행 값은 dbmeta CSV 확인 필요.
+- 코드에 있는 버튼 처리 메서드: FindButton, SaveButton, EditButton(270), InsertRow(453). 삭제 메서드는 추출되지 않음.
+- TB_FX_SearchCondition 8행, TB_FX_Favorite 2행 있음.
+
+## 5. 미확정 사항
+
+| 번호 | 항목 |
+|---:|---|
+| 1 | btnItemId_Click 의 팝업 호출 여부와 반환 값 전달 방식 |
+| 2 | ElecRoutePlantByOperation, GetDivisionWithoutEE 호출 SP |
+| 3 | Operation Group 콤보 데이터 출처 |
+| 4 | PERIOD_ 공통코드 사용처 |
+| 5 | 팝업 진입점 미연결 메서드 3개 (GetDivision, GetTeambyDivision, GetEndCustomerbyDivision) 구현 여부 |
+| 6 | ItemPopup 시트 컬럼 정의 |
+| 7 | NICK_NAME 컬럼 값 설정 위치 |
+| 8 | TB_FX_GroupMenuAuth 4행의 권한 값 |
+
+
+# Fact Pack — SCP0048
+# SCP0048 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.csproj | 564 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.csproj | 606 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.csproj | 1775 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.csproj | 496 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| event:clbDivision.SelectedIndexChanged | ClbDivision_SelectedIndexChanged > SetChangedControl | 195 | biz:CommonData.CommonDataList [code=PlantSiteByDivision] | BIZ_MATCH |  |
+| button:FindButton | FindButton > FindData | 339 | DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | MATCH | SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx |
+| button:FindButton | FindButton > FindData | 371 | SCP.SCP0048_GET_ProjectRoute_Warranty | MATCH | SP SCP0048_GET_PROJECTROUTE_WARRANTY |
+| button:FindButton | FindButton > FindData > InitSpread > GetSpdTitle | 422 | DM_H.DM0000_GET_COMMON_SPREAD_TITLE | MATCH | SP DM0000_GET_COMMON_SPREAD_TITLE |
+| button:SaveButton | SaveButton > SaveData > FindData | 371 | SCP.SCP0048_GET_ProjectRoute_Warranty | MATCH | SP SCP0048_GET_PROJECTROUTE_WARRANTY |
+| button:SaveButton | SaveButton > SaveData | 598 | SCP.SCP0048_SAVE_PROJECTROUTE_Warranty | MATCH | SP SCP0048_SAVE_PROJECTROUTE_WARRANTY |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData | 339 | DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | MATCH | SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > InitSpread > GetSpdTitle | 422 | DM_H.DM0000_GET_COMMON_SPREAD_TITLE | MATCH | SP DM0000_GET_COMMON_SPREAD_TITLE |
+| event:this.clbDivision.SelectedIndexChanged | clbDivision_SelectedIndexChanged > GetDivisionbyScmSite | 515 | SCM.SCM0001_GET_SITE_BY_DIVISION | MATCH | SP SCM0001_GET_SITE_BY_DIVISION |
+| event:this.Load | Form_Load > InitControls | 162 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls | 164 | biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls | 169 | biz:CommonData.CommonDataList [code=PERIOD_ \|\| PERIOD_DEFAULT] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls > SetChangedControl | 195 | biz:CommonData.CommonDataList [code=PlantSiteByDivision] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > CreateSpread > InitSpread > GetSpdTitle | 422 | DM_H.DM0000_GET_COMMON_SPREAD_TITLE | MATCH | SP DM0000_GET_COMMON_SPREAD_TITLE |
+| event:this.Load | Form_Load > InitControls > SetChangedPeriod | 427 | biz:CommonData.CommonDataList [code=PERIOD_{p:value} \|\| PERIOD_DEFAULT] | BIZ_MATCH |  |
+| event:this.txtItemID.KeyDown | txtItemID_KeyDown > FindButton > FindData | 339 | DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | MATCH | SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx |
+| event:this.txtItemID.KeyDown | txtItemID_KeyDown > FindButton > FindData > InitSpread > GetSpdTitle | 422 | DM_H.DM0000_GET_COMMON_SPREAD_TITLE | MATCH | SP DM0000_GET_COMMON_SPREAD_TITLE |
+| unreached:(진입점 미연결) | <field:dtYesOrNo> | 47 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
+| unreached:(진입점 미연결) | GetDivision | 501 | SCM.SCM0001_GET_DIVISION | MATCH | SP SCM0001_GET_DIVISION |
+| unreached:(진입점 미연결) | GetTeambyDivision | 532 | SCM.SCM0001_GET_TEAM_BY_DIVISION | MATCH | SP SCM0001_GET_TEAM_BY_DIVISION |
+| unreached:(진입점 미연결) | GetEndCustomerbyDivision | 546 | SCM.SCM0001_GET_CUSTOMER_BY_DIVISION | MATCH | SP SCM0001_GET_CUSTOMER_BY_DIVISION |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:CommonData.CommonDataList [code=LookupCommon] | BIZ_MATCH | 1 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER, UP_FX_GetCommonDataList:SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |
+| biz:CommonData.CommonDataList [code=PERIOD_ \|\| PERIOD_DEFAULT] | BIZ_MATCH | 1 |  |  |  |
+| biz:CommonData.CommonDataList [code=PERIOD_{p:value} \|\| PERIOD_DEFAULT] | BIZ_MATCH | 1 |  |  |  |
+| biz:CommonData.CommonDataList [code=PlantSiteByDivision] | BIZ_MATCH | 1 |  |  | 코드분기 UP_FX_GetCommonDataList:SELECT:SCM_MST_SITE, UP_FX_GetCommonDataList:REF:STRING_SPLIT, UP_FX_GetCommonDataList_SCP:SELECT:SCM_MST_SITE, UP_FX_GetCommonDataList_SCP:REF:STRING_SPLIT |
+| biz:CommonData.YesOrNo | BIZ_MATCH | 2 |  |  |  |
+| DM_H.DM0000_GET_COMMON_SPREAD_TITLE | MATCH | 1 | SP DM0000_GET_COMMON_SPREAD_TITLE | EXEC:DM0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS |  |
+| DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | MATCH | 1 | SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx | EXEC:SCM0002_GET_ITEM_BY_DIVISION_POPUPEX, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SITE, SELECT:DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:UF_FX_STRING_SPLITFORIN, REF:UF_FX_STRING_SPLIT, SELECT:SPLIT |  |
+| SCM.SCM0001_GET_CUSTOMER_BY_DIVISION | MATCH | 1 | SP SCM0001_GET_CUSTOMER_BY_DIVISION | EXEC:SCM0001_GET_CUSTOMER_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES |  |
+| SCM.SCM0001_GET_DIVISION | MATCH | 1 | SP SCM0001_GET_DIVISION | EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION |  |
+| SCM.SCM0001_GET_SITE_BY_DIVISION | MATCH | 1 | SP SCM0001_GET_SITE_BY_DIVISION | EXEC:SCM0001_GET_SITE_BY_DIVISION, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES |  |
+| SCM.SCM0001_GET_TEAM_BY_DIVISION | MATCH | 1 | SP SCM0001_GET_TEAM_BY_DIVISION | EXEC:SCM0001_GET_TEAM_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES |  |
+| SCP.SCP0048_GET_ProjectRoute_Warranty | MATCH | 1 | SP SCP0048_GET_PROJECTROUTE_WARRANTY | EXEC:SCP0048_GET_PROJECTROUTE_WARRANTY, REF:FN_CHAR_TO_DATE, REF:FN_GET_ITEM_NICKNAME, SELECT:SCP_MST_TACT_TIME, SELECT:SCM_MST_LINE_SN, REF:STRING_SPLIT, SELECT:SCP_MST_OUTSOURCING_CAPA, SELECT:SCP_MST_TACT_TIME_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE_ITEM_PRIORITY, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT |  |
+| SCP.SCP0048_SAVE_PROJECTROUTE_Warranty | MATCH | 1 | SP SCP0048_SAVE_PROJECTROUTE_WARRANTY | EXEC:SCP0048_SAVE_PROJECTROUTE_WARRANTY, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCM_MST_SITE_ITEM, EXEC:PR_SCM_MST_SITE_ITEM_HIST, EXEC:PR_SCM_MST_SITE_ITEM_PRIORITY_HIST, MERGE:SCM_MST_SITE_ITEM, UPDATE:SCM_MST_SITE_ITEM_PRIORITY, INSERT:SCM_MST_SITE_ITEM_PRIORITY, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_MST_SITE_ITEM_H, INSERT:SCM_MST_SITE_ITEM_PRIORITY_H |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| InitControls | UserInfoContext.Current | NowGroupID |
+| spdMain_Change | drs[0] | nick_name |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | InitControls:222, InitControls:227, FindData:341, SetChangedControl:193, FindData:352, FindData:353, FindData:354, InsertRow:457 | CString.GetCheckedListValue | CODE |
+| GetSpdTitle | InitSpread:268 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| CreateSheetHeaderColumn | InitSpread:269 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
+| DataBind | InitControls:162 | UsrComboBox.DataBind | CODE, NAME |
+| SetSheetHeaderColumn | InitSpread:217 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+| SaveData | SaveButton:240 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:504 |
+| this | Load | Form_Load | .ctor:156 |
+| this | Load | Form_Load | .ctor:118 |
+| cboOperationGroup | SelectedIndexChanged | cboOperationGroup_SelectedIndexChanged | InitEvent:146 |
+| dsdm | Changed | spdMain_Change | InitEvent:150 |
+| clbDivision | SelectedIndexChanged | ClbDivision_SelectedIndexChanged | InitControls:171 |
+| this.btnItemId | Click | btnItemId_Click | InitControls:173 |
+| spdMain | CellClick | SpdMain_CellClick | InitControls:175 |
+| spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitControls:176 |
+| dsdm | Changed | spdMain_Change | SpdMain_ClipboardPasted:703 |
+| dsdm | Changed | spdMain_Change | SpdMain_ClipboardPasted:714 |
+| dsdm | Changed | spdMain_Change | SpdMain_CellClick:967 |
+| dsdm | Changed | spdMain_Change | SpdMain_CellClick:1008 |
+
+## 6. 컨트롤 (44개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 13 | layoutControlItem1, lblDivision, Team, lblDivision2, lblScmSite, lblProject, layoutControlItem2, layoutControlItem2, layoutControlItem11, layoutControlItem9, layoutControlItem1, layoutControlItem3, layoutControlItem4 |
+| UsrCheckedList | 6 | clbDivision, clbScmSite, clbTeam, clbEndCustomer, clbPlantSite, clbDivision |
+| UsrLayoutControl | 4 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
+| LayoutControlGroup | 4 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
+| EmptySpaceItem | 3 | emptySpaceItem2, emptySpaceItem1, emptySpaceItem1 |
+| UsrConditionPanel | 2 | usrConditionPanel1, usrConditionPanel1 |
+| TextBox | 2 | txtItemID, txtItemId |
+| FpSpread | 2 | spdMain, spdMain |
+| SheetView | 2 | spdMain_Sheet1, spdMain_Sheet1 |
+| UsrButtonList | 1 | btnButtonList |
+| UsrMultiLineEditor | 1 | txtProject |
+| UsrComboBox | 1 | cboValid |
+| UsrButton | 1 | btnItemId |
+| UsrCombo | 1 | cboOperationGroup |
+| ImageList | 1 | imageList1 |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 6 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 31 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_Favorite | 2 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 4 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 8 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (1건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+| 502 | DM.Get_Division | commented:NOT_IN_FOXQUERY |
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0048 | Main | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 | 14/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: ItemPopup, Main
+- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumn@InitSpread:269, SetSheetHeaderColumn@InitSpread:217
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| InitializeComponent |  | 520 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 521 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 522 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 523 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+| InitializeComponent |  | 406 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 407 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 408 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 409 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main | META+코드연결 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (14 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","FindData","339","ctor","fox","DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","MATCH","SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","EXEC:SCM0002_GET_ITEM_BY_DIVISION_POPUPEX, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SITE, SELECT:DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:UF_FX_STRING_SPLITFORIN, REF:UF_FX_STRING_SPLIT, SELECT:SPLIT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","GetSpdTitle","422","ctor","fox","DM_H.DM0000_GET_COMMON_SPREAD_TITLE","DM_H.DM0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DM0000_GET_COMMON_SPREAD_TITLE","EXEC:DM0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","GetDivision","501","ctor","fox","SCM.SCM0001_GET_DIVISION","SCM.SCM0001_GET_DIVISION","MATCH","SP SCM0001_GET_DIVISION","EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","GetDivisionbyScmSite","515","ctor","fox","SCM.SCM0001_GET_SITE_BY_DIVISION","SCM.SCM0001_GET_SITE_BY_DIVISION","MATCH","SP SCM0001_GET_SITE_BY_DIVISION","EXEC:SCM0001_GET_SITE_BY_DIVISION, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","GetTeambyDivision","532","ctor","fox","SCM.SCM0001_GET_TEAM_BY_DIVISION","SCM.SCM0001_GET_TEAM_BY_DIVISION","MATCH","SP SCM0001_GET_TEAM_BY_DIVISION","EXEC:SCM0001_GET_TEAM_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","GetEndCustomerbyDivision","546","ctor","fox","SCM.SCM0001_GET_CUSTOMER_BY_DIVISION","SCM.SCM0001_GET_CUSTOMER_BY_DIVISION","MATCH","SP SCM0001_GET_CUSTOMER_BY_DIVISION","EXEC:SCM0001_GET_CUSTOMER_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","<field:dtYesOrNo>","47","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","Data.Common[case Type.YesOrNo:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","162","derived","biz","CommonData.YesOrNo","biz:CommonData.YesOrNo","BIZ_MATCH","","","UsrComboBox.DataBind[case Type.YesOrNo:Type.YesOrNo] > Data.Common[case param:Type.YesOrNo] > Data.CallBizData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","164","derived","biz","CommonData.CommonDataList [code=LookupCommon]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.LookupCommon:Type.LookupCommon] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","169","derived","biz","CommonData.CommonDataList [code=PERIOD_ || PERIOD_DEFAULT]","biz:CommonData.CommonDataList","BIZ_MATCH","","","SCP0048_ProjectRoute_Warranty.SetChangedPeriod > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SetChangedControl","195","derived","biz","CommonData.CommonDataList [code=PlantSiteByDivision]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.Common[case Type.PlantSiteByDivision:Type.PlantSiteByDivision] > Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","FindData","371","ctor","fox","SCP.SCP0048_GET_ProjectRoute_Warranty","SCP.SCP0048_GET_ProjectRoute_Warranty","MATCH","SP SCP0048_GET_PROJECTROUTE_WARRANTY","EXEC:SCP0048_GET_PROJECTROUTE_WARRANTY, REF:FN_CHAR_TO_DATE, REF:FN_GET_ITEM_NICKNAME, SELECT:SCP_MST_TACT_TIME, SELECT:SCM_MST_LINE_SN, REF:STRING_SPLIT, SELECT:SCP_MST_OUTSOURCING_CAPA, SELECT:SCP_MST_TACT_TIME_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE_ITEM_PRIORITY, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SetChangedPeriod","427","derived","biz","CommonData.CommonDataList [code=PERIOD_{p:value} || PERIOD_DEFAULT]","biz:CommonData.CommonDataList","BIZ_MATCH","","","Data.CallBizCommonData",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SaveData","598","ctor","fox","SCP.SCP0048_SAVE_PROJECTROUTE_Warranty","SCP.SCP0048_SAVE_PROJECTROUTE_Warranty","MATCH","SP SCP0048_SAVE_PROJECTROUTE_WARRANTY","EXEC:SCP0048_SAVE_PROJECTROUTE_WARRANTY, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCM_MST_SITE_ITEM, EXEC:PR_SCM_MST_SITE_ITEM_HIST, EXEC:PR_SCM_MST_SITE_ITEM_PRIORITY_HIST, MERGE:SCM_MST_SITE_ITEM, UPDATE:SCM_MST_SITE_ITEM_PRIORITY, INSERT:SCM_MST_SITE_ITEM_PRIORITY, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_MST_SITE_ITEM_H, INSERT:SCM_MST_SITE_ITEM_PRIORITY_H","",""
+```
+
+### FILE flow.csv (21 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","event","this.txtItemID.KeyDown","txtItemID_KeyDown > FindButton > FindData","FindData","339","DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","MATCH","SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","EXEC:SCM0002_GET_ITEM_BY_DIVISION_POPUPEX, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SITE, SELECT:DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:UF_FX_STRING_SPLITFORIN, REF:UF_FX_STRING_SPLIT, SELECT:SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","event","this.txtItemID.KeyDown","txtItemID_KeyDown > FindButton > FindData > InitSpread > GetSpdTitle","GetSpdTitle","422","DM_H.DM0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DM0000_GET_COMMON_SPREAD_TITLE","EXEC:DM0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","event","this.clbDivision.SelectedIndexChanged","clbDivision_SelectedIndexChanged > GetDivisionbyScmSite","GetDivisionbyScmSite","515","SCM.SCM0001_GET_SITE_BY_DIVISION","MATCH","SP SCM0001_GET_SITE_BY_DIVISION","EXEC:SCM0001_GET_SITE_BY_DIVISION, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > FindData","FindData","339","DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","MATCH","SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","EXEC:SCM0002_GET_ITEM_BY_DIVISION_POPUPEX, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SITE, SELECT:DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:UF_FX_STRING_SPLITFORIN, REF:UF_FX_STRING_SPLIT, SELECT:SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","event","this.btnButtonList.UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected > FindData > InitSpread > GetSpdTitle","GetSpdTitle","422","DM_H.DM0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DM0000_GET_COMMON_SPREAD_TITLE","EXEC:DM0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","event","this.Load","Form_Load > CreateSpread > InitSpread > GetSpdTitle","GetSpdTitle","422","DM_H.DM0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DM0000_GET_COMMON_SPREAD_TITLE","EXEC:DM0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","button","FindButton","FindButton > FindData","FindData","339","DM_H.SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","MATCH","SP SCM0002_GET_ITEM_BY_DIVISION_POPUPEx","EXEC:SCM0002_GET_ITEM_BY_DIVISION_POPUPEX, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_PROJECT, SELECT:SCM_MST_SITE, SELECT:DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, REF:UF_FX_STRING_SPLITFORIN, REF:UF_FX_STRING_SPLIT, SELECT:SPLIT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","button","FindButton","FindButton > FindData > InitSpread > GetSpdTitle","GetSpdTitle","422","DM_H.DM0000_GET_COMMON_SPREAD_TITLE","MATCH","SP DM0000_GET_COMMON_SPREAD_TITLE","EXEC:DM0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","unreached","(진입점 미연결)","GetDivision","GetDivision","501","SCM.SCM0001_GET_DIVISION","MATCH","SP SCM0001_GET_DIVISION","EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","unreached","(진입점 미연결)","GetTeambyDivision","GetTeambyDivision","532","SCM.SCM0001_GET_TEAM_BY_DIVISION","MATCH","SP SCM0001_GET_TEAM_BY_DIVISION","EXEC:SCM0001_GET_TEAM_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","unreached","(진입점 미연결)","GetEndCustomerbyDivision","GetEndCustomerbyDivision","546","SCM.SCM0001_GET_CUSTOMER_BY_DIVISION","MATCH","SP SCM0001_GET_CUSTOMER_BY_DIVISION","EXEC:SCM0001_GET_CUSTOMER_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","event","this.Load","Form_Load > InitControls","InitControls","164","biz:CommonData.CommonDataList [code=LookupCommon]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","event","this.Load","Form_Load > InitControls","InitControls","169","biz:CommonData.CommonDataList [code=PERIOD_ || PERIOD_DEFAULT]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","event","this.Load","Form_Load > InitControls","InitControls","162","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","event","this.Load","Form_Load > InitControls > SetChangedPeriod","SetChangedPeriod","427","biz:CommonData.CommonDataList [code=PERIOD_{p:value} || PERIOD_DEFAULT]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","event","this.Load","Form_Load > InitControls > SetChangedControl","SetChangedControl","195","biz:CommonData.CommonDataList [code=PlantSiteByDivision]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","event","clbDivision.SelectedIndexChanged","ClbDivision_SelectedIndexChanged > SetChangedControl","SetChangedControl","195","biz:CommonData.CommonDataList [code=PlantSiteByDivision]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","button","FindButton","FindButton > FindData","FindData","371","SCP.SCP0048_GET_ProjectRoute_Warranty","MATCH","SP SCP0048_GET_PROJECTROUTE_WARRANTY","EXEC:SCP0048_GET_PROJECTROUTE_WARRANTY, REF:FN_CHAR_TO_DATE, REF:FN_GET_ITEM_NICKNAME, SELECT:SCP_MST_TACT_TIME, SELECT:SCM_MST_LINE_SN, REF:STRING_SPLIT, SELECT:SCP_MST_OUTSOURCING_CAPA, SELECT:SCP_MST_TACT_TIME_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE_ITEM_PRIORITY, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","button","SaveButton","SaveButton > SaveData","SaveData","598","SCP.SCP0048_SAVE_PROJECTROUTE_Warranty","MATCH","SP SCP0048_SAVE_PROJECTROUTE_WARRANTY","EXEC:SCP0048_SAVE_PROJECTROUTE_WARRANTY, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, SELECT:SCM_MST_SITE_ITEM, EXEC:PR_SCM_MST_SITE_ITEM_HIST, EXEC:PR_SCM_MST_SITE_ITEM_PRIORITY_HIST, MERGE:SCM_MST_SITE_ITEM, UPDATE:SCM_MST_SITE_ITEM_PRIORITY, INSERT:SCM_MST_SITE_ITEM_PRIORITY, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_MST_SITE_ITEM_H, INSERT:SCM_MST_SITE_ITEM_PRIORITY_H"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","button","SaveButton","SaveButton > SaveData > FindData","FindData","371","SCP.SCP0048_GET_ProjectRoute_Warranty","MATCH","SP SCP0048_GET_PROJECTROUTE_WARRANTY","EXEC:SCP0048_GET_PROJECTROUTE_WARRANTY, REF:FN_CHAR_TO_DATE, REF:FN_GET_ITEM_NICKNAME, SELECT:SCP_MST_TACT_TIME, SELECT:SCM_MST_LINE_SN, REF:STRING_SPLIT, SELECT:SCP_MST_OUTSOURCING_CAPA, SELECT:SCP_MST_TACT_TIME_OSP, SELECT:SCM_MST_LINE_OSP, SELECT:SCM_MST_SITE_ITEM_PRIORITY, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_PROJECT"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","unreached","(진입점 미연결)","<field:dtYesOrNo>","<field:dtYesOrNo>","47","biz:CommonData.YesOrNo","BIZ_MATCH","",""
+```
+
+### FILE events.csv (16 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","130","this.txtItemID","KeyDown","txtItemID_KeyDown","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","170","this.clbDivision","SelectedIndexChanged","clbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","264","this.btnButtonList","UsrButtonList_Click_Detected","btnButtonList_UsrButtonList_Click_Detected","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","504","this.spdMain","CellDoubleClick","spdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx",".ctor","156","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty",".ctor","118","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitEvent","146","cboOperationGroup","SelectedIndexChanged","cboOperationGroup_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitEvent","150","dsdm","Changed","spdMain_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","171","clbDivision","SelectedIndexChanged","ClbDivision_SelectedIndexChanged","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","173","this.btnItemId","Click","btnItemId_Click","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","175","spdMain","CellClick","SpdMain_CellClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitControls","176","spdMain","CellDoubleClick","spdMain_CellDoubleClick","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_ClipboardPasted","703","dsdm","Changed","spdMain_Change","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_ClipboardPasted","714","dsdm","Changed","spdMain_Change","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_CellClick","967","dsdm","Changed","spdMain_Change","-="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_CellClick","1008","dsdm","Changed","spdMain_Change","+="
+```
+
+### FILE controls.csv (44 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","txtItemID","System.Windows.Forms.TextBox","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","clbDivision","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","clbScmSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","btnButtonList","GSCM.Windows.Forms.Controls.UsrButtonList","usrLayoutControl2","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","txtProject","GSCM.Windows.Forms.Controls.UsrMultiLineEditor","usrLayoutControl2","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","clbTeam","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","clbEndCustomer","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","lblDivision","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","emptySpaceItem2","DevExpress.XtraLayout.EmptySpaceItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","Team","DevExpress.XtraLayout.LayoutControlItem","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","lblDivision2","DevExpress.XtraLayout.LayoutControlItem","","53"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","lblScmSite","DevExpress.XtraLayout.LayoutControlItem","","54"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","lblProject","DevExpress.XtraLayout.LayoutControlItem","","55"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","56"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","spdMain","FarPoint.Win.Spread.FpSpread","this","57"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","58"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","usrLayoutControl1","GSCM.Windows.Forms.Controls.UsrLayoutControl","","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlGroup1","DevExpress.XtraLayout.LayoutControlGroup","","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","cboValid","GSCM.Windows.Forms.Controls.UsrComboBox","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","clbPlantSite","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","btnItemId","GSCM.Windows.Forms.Controls.UsrButton","usrLayoutControl2","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","cboOperationGroup","GSCM.Windows.Forms.Controls.UsrCombo","usrLayoutControl2","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","txtItemId","System.Windows.Forms.TextBox","usrLayoutControl2","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","clbDivision","GSCM.Windows.Forms.Controls.UsrCheckedList","usrLayoutControl2","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlItem2","DevExpress.XtraLayout.LayoutControlItem","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlItem11","DevExpress.XtraLayout.LayoutControlItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlItem9","DevExpress.XtraLayout.LayoutControlItem","","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","47"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","48"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlItem3","DevExpress.XtraLayout.LayoutControlItem","","49"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","layoutControlItem4","DevExpress.XtraLayout.LayoutControlItem","","50"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","spdMain","FarPoint.Win.Spread.FpSpread","this","51"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","spdMain_Sheet1","FarPoint.Win.Spread.SheetView","","52"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","imageList1","System.Windows.Forms.ImageList","","53"
+```
+
+### FILE props.csv (85 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","81","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","85","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","94","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","99","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","102","usrConditionPanel1","Size","new System.Drawing.Size(1384, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","104","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","116","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","120","usrLayoutControl2","Size","new System.Drawing.Size(1384, 65)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","122","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","128","txtItemID","Size","new System.Drawing.Size(331, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","164","clbDivision","Size","new System.Drawing.Size(263, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","204","clbScmSite","Size","new System.Drawing.Size(250, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","239","btnButtonList","Size","new System.Drawing.Size(239, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","296","txtProject","Size","new System.Drawing.Size(368, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","332","clbTeam","Size","new System.Drawing.Size(376, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","371","clbEndCustomer","Size","new System.Drawing.Size(284, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","394","layoutControlGroup2","Size","new System.Drawing.Size(1384, 78)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","399","layoutControlItem1","Control","this.btnButtonList"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","402","layoutControlItem1","Size","new System.Drawing.Size(243, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","408","lblDivision","Control","this.clbDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","412","lblDivision","Size","new System.Drawing.Size(319, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","413","lblDivision","Text","""Division"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","423","emptySpaceItem2","Size","new System.Drawing.Size(243, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","431","emptySpaceItem1","Size","new System.Drawing.Size(1364, 10)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","436","Team","Control","this.clbTeam"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","441","Team","Size","new System.Drawing.Size(424, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","448","lblDivision2","Control","this.clbEndCustomer"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","453","lblDivision2","Size","new System.Drawing.Size(378, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","454","lblDivision2","Text","""End Customer"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","461","lblScmSite","Control","this.clbScmSite"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","465","lblScmSite","Size","new System.Drawing.Size(319, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","466","lblScmSite","Text","""Sales Site"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","473","lblProject","Control","this.txtProject"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","478","lblProject","Size","new System.Drawing.Size(424, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","479","lblProject","Text","""Project"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","486","layoutControlItem2","Control","this.txtItemID"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","490","layoutControlItem2","Size","new System.Drawing.Size(378, 24)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","491","layoutControlItem2","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","497","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","502","spdMain","Size","new System.Drawing.Size(1384, 405)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","554","this","Text","""Model by DivisionPopup"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","237","txtItemID","Text","sItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","242","clbDivision","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","243","txtProject","Enabled","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","244","clbScmSite","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","245","clbTeam","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","246","clbEndCustomer","Enabled","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","76","usrLayoutControl1","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","80","usrLayoutControl1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","89","layoutControlGroup1","Size","new System.Drawing.Size(657, 184)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","94","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","97","usrConditionPanel1","Size","new System.Drawing.Size(1093, 48)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","99","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","110","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","114","usrLayoutControl2","Size","new System.Drawing.Size(1093, 48)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","116","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","125","cboValid","Size","new System.Drawing.Size(67, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","160","clbPlantSite","Size","new System.Drawing.Size(161, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","196","btnItemId","Size","new System.Drawing.Size(39, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","234","cboOperationGroup","Size","new System.Drawing.Size(84, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","242","txtItemId","Size","new System.Drawing.Size(189, 20)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","277","clbDivision","Size","new System.Drawing.Size(140, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","298","layoutControlGroup2","Size","new System.Drawing.Size(1093, 49)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","303","layoutControlItem2","Control","this.clbPlantSite"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","306","layoutControlItem2","Size","new System.Drawing.Size(222, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","307","layoutControlItem2","Text","""Plant Site"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","314","layoutControlItem11","Control","this.btnItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","320","layoutControlItem11","Size","new System.Drawing.Size(43, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","329","layoutControlItem9","Control","this.cboValid"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","332","layoutControlItem9","Size","new System.Drawing.Size(101, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","333","layoutControlItem9","Text","""Valid"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","343","emptySpaceItem1","Size","new System.Drawing.Size(107, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","348","layoutControlItem1","Control","this.cboOperationGroup"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","352","layoutControlItem1","Size","new System.Drawing.Size(184, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","353","layoutControlItem1","Text","""Operation Group"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","361","layoutControlItem3","Control","this.txtItemId"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","365","layoutControlItem3","Size","new System.Drawing.Size(228, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","366","layoutControlItem3","Text","""Model"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","371","layoutControlItem4","Control","this.clbDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","375","layoutControlItem4","Size","new System.Drawing.Size(188, 29)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","376","layoutControlItem4","Text","""Division"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","384","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","389","spdMain","Size","new System.Drawing.Size(1093, 526)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","446","this","Text","""SCP0048_ProjectRoute_Warranty"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","btnItemId_Click","327","txtItemId","Text","sItemId"
+```
+
+### FILE grid_effective.csv (31 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Main","META+코드연결","ACTION_FLAG_DIV","ACTION_FLAG_DIV","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","CREATED_BY","Created By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","CREATION_DATE","Creation Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","DIVISION_ID","Division*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","FROM_YYYYMMDD","FROM*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","IS_PASS_N1","N1","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","IS_PASS_N2","N2","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","IS_PASS_N3","N3","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","IS_PASS_N4","N4","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","IS_PASS_N5","N5","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","IS_PASS_N6","N6","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","IS_PASS_N7","N7","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","ITEM_ID","Model*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","LAST_UPDATE_DATE","Last Update Date","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","LAST_UPDATED_BY","Last Updated By","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","NICK_NAME","Nick Name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","OPERATION_GROUP","OPERATION_GROUP","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","OPERATION_GROUP_NAME","Operation Group","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","ORG_FROM_YYYYMMDD","ORG_FROM_YYYYMMDD","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","ORG_TO_YYYYMMDD","ORG_TO_YYYYMMDD","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","ORG_VALID_YN","ORG_VALID_YN","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","PLANT_SITE_ID","Plant Site*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","PLANT_SITE_ID_B","PLANT_SITE_ID_B","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","PRIORITY","Priority*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","PRIORITY_SEQ","priority seq","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","PROJECT_CODE","Project","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","ROW_COLOR_INDEX","ROW_COLOR_INDEX","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","SCM_SITE_ID","Sales Site Code","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","TACT_TIME_FLAG","Tact Time Flag","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Main","META+코드연결","TO_YYYYMMDD","TO*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Main","META+코드연결","VALID_YN","Valid*","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+```
+
+### FILE grid_code.csv (24 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","CreateSpread","258","ItemPopup","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ ItemPopup ¦ ItemPopup ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","CreateSpread","259","ItemPopup","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","CreateSpread","260","ItemPopup","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitSpread","269","","META_BUILD","CreateSheetHeaderColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} ¦ 1 ¦ {?GetSpdTitle()}","siObj,iColumnHeaderRowCount,dtSheetColumnConfig","","siMain ¦ 1 ¦ dtTitle"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","520","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","521","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","522","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.Designer.cs","SCP0048_ItembyDivisionPopupEx","InitializeComponent","523","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","CreateSpread","206","Main","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Main ¦ Main ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","CreateSpread","207","Main","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","CreateSpread","208","Main","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitSpread","215","","SHEET","InitSheet","EXPR","","","","{?siMain.SheetName}","","","siMain.SheetName"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InitSpread","217","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{?GetSheetInfo(spdMain.Name, spdMain.ActiveSheetIndex)} || {?GetSheetInfo(spdMain.Name, fps.ActiveSheetIndex)} ¦ 1","siObj,iColumnHeaderRowCount","","siMain ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","EditButton","270","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?fps.ActiveSheetIndex}","","","spdMain.Name ¦ fps.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","InsertRow","453","","OTHER","SetCellTypeCombo","EXPR","","","DIVISION_ID","{?siMain.ActiveRowIndex} ¦ {?siMain.GetColumnIndex(DefColumns.DIVISION_ID)} ¦ {?BLUtils.GetDivisionWithoutEE(false, """")}","iRow,iCol,dt","if(siMain != null && siMain.IsLock(siMain.SheetName) == false) ⟫ if(siMain.SheetName == ""Main"")","siMain.ActiveRowIndex ¦ siMain.GetColumnIndex(DefColumns.DIVISION_ID) ¦ dtMyDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_ClipboardPasted","712","","OTHER","SetCellTypeCombo","EXPR","","","","{?e.CellRange.Row} ¦ {?e.CellRange.Column} ¦ {?Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation, false, division, pOperationGroup, pItemId)}","iRow,iCol,dt","for(iRow < e.CellRange.Row + e.CellRange.RowCount) ⟫ for(iCol < e.CellRange.Column + e.CellRange.ColumnCount) ⟫ if(siMain.ActiveSheet.Cells[iRow, iCol].Text != """" && iCol == siMain.GetColumnIndex(DefColumns.PLANT_SITE_ID)) ⟫ if(division != """" && pItemId != """")","iRow ¦ iCol ¦ dtElectPlantSiteByDivisionTMP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","spdMain_Change","872","","OTHER","SetCellTypeCombo","EXPR","","","PLANT_SITE_ID","{?e.Row} ¦ {?siMain.GetColumnIndex(DefColumns.PLANT_SITE_ID)} ¦ {?Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation, false, division, ""W"", pItemId)} || {?Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation, false, division, pOperationGroup, pItemId)}","iRow,iCol,dt","if(e.Column == siMain.GetColumnIndex(""ITEM_ID"")) ⟫ else!(null== pItemId || """"== pItemId) ⟫ if(drs.Length != 0) ⟫ if(division != """")","e.Row ¦ siMain.GetColumnIndex(DefColumns.PLANT_SITE_ID) ¦ dtElectPlantSiteByDivisionTMP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","spdMain_Change","926","","OTHER","SetCellTypeCombo","EXPR","","","","{?e.Row} ¦ {?e.Column} ¦ {?Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation, false, division, ""W"", pItemId)} || {?Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation, false, division, pOperationGroup, pItemId)}","iRow,iCol,dt","if(e.Column == siMain.GetColumnIndex(""PLANT_SITE_ID"")) ⟫ if(division != """" && pItemId != """")","e.Row ¦ e.Column ¦ dtElectPlantSiteByDivisionTMP"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_CellClick","976","","OTHER","SetCellTypeCombo","HARDCODED","","","","{?e.Row} ¦ {?e.Column} ¦ ?new DataTable()","iRow,iCol,dt","if(fps != null && siMain.IsLock(""Main"") == false && siMain.IsLockCell(e.Row, e.Column) == false) ⟫ if(e.Column == siMain.GetColumnIndex(""PLANT_SITE_ID"")) ⟫ if(division.Equals("""") || division.Length==0)","e.Row ¦ e.Column ¦ new DataTable()"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","SpdMain_CellClick","995","","OTHER","SetCellTypeCombo","EXPR","","","","{?e.Row} ¦ {?e.Column} ¦ {?new DataTable()} || {?Data_SCP.Common(Data_SCP.Type.ElecRoutePlantByOperation, false, division, pOperationGroup, pItemId)}","iRow,iCol,dt","if(fps != null && siMain.IsLock(""Main"") == false && siMain.IsLockCell(e.Row, e.Column) == false) ⟫ if(e.Column == siMain.GetColumnIndex(""PLANT_SITE_ID"")) ⟫ else!(division.Equals("""") || division.Length==0)","e.Row ¦ e.Column ¦ dtElectPlantSiteByDivisionForSpread"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","406","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","407","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","408","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.Designer.cs","SCP0048_ProjectRoute_Warranty","InitializeComponent","409","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (4 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","217","UserInfoContext.Current","NowGroupID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","223","UserInfoContext.Current","NowGroupID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","SCP0048_ItembyDivisionPopupEx","InitControls","230","UserInfoContext.Current","NowGroupID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\SCP0048_ProjectRoute_Warranty.cs","SCP0048_ProjectRoute_Warranty","spdMain_Change","863","drs[0]","nick_name","[]"
+```
+
+### FILE commented_calls.csv (1 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0048_ProjectRoute_Warranty\POPUP\SCP0048_ItembyDivisionPopupEx.cs","502","fox","DM.Get_Division","DM.Get_Division","commented:NOT_IN_FOXQUERY"
+```

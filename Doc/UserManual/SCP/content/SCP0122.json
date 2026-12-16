@@ -1,0 +1,82 @@
+{
+ "id": "SCP0122",
+ "uiName": "Plan Activity Mgmt",
+ "menuPath": "SCP> OPT Plan> Plan Activity Mgmt",
+ "captures": [
+  "captures/SCP0122.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0122/",
+  "Doc/asisfacts/screens/SCP0122/",
+  "Doc/gen/SCP0122/"
+ ],
+ "buttons": [
+  "main:DELETE",
+  "main:EDIT",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Plan Group 과 Process 별로 계획 수립 Activity 와 수행 순서(Act. Seq)를 등록하고 관리하는 화면",
+ "pages": [
+  {
+   "title": "Plan Activity Mgmt",
+   "keyPoint": "같은 Process, Plan Group 안에서 Act. Seq 가 겹치면 저장되지 않음. Activity Name 을 고르면 Activity Code, Link UI Type, Program Name, Confirm Flag, Auto Flag, Option Flag 가 따라 채워짐.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.19
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.225
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 권한이 있는 Division 만 콤보에 나옴. 화면을 열면 첫 항목이 선택됨. 권한 Division 이 없으면 \"권한을 가진 Division이 없습니다.\" 메시지가 뜨고 조회 조건이 비활성됨",
+      "Plan Group: 선택한 Div 의 Plan Group 만 콤보에 나옴. Div 를 바꾸면 Plan Group, Process 와 그리드가 초기화됨",
+      "Process: 공통 코드 OPMZ_PRS_CD 목록에서 고름",
+      "수정 중인 행이 있는 상태에서 Div, Plan Group 을 바꾸면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인창이 나타남"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): 새 행을 추가하고 Div., Process, Plan Group 을 조회 조건 값으로 채움",
+      "Delete(F9): 새 행은 바로 지워지고 기존 행은 삭제 표시 후 Save 때 삭제됨",
+      "Save(F7): 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시. 저장이 끝나면 \"성공적으로 저장되었습니다.\" 메시지 후 다시 조회됨",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Plan Activity Mgmt 그리드",
+     "lines": [
+      "필수 입력: Act. Seq, Activity Name(제목 앞 빨간 점). 입력 가능한 칸도 이 2개임",
+      "Activity Name: 콤보에서 Activity 를 고르면 Activity Code, Link UI Type, Program Name, Confirm Flag, Auto Flag, Option Flag 가 채워짐",
+      "새 행의 Activity Code 가 조회된 행과 같거나, 같은 Process, Plan Group 안에 Act. Seq 가 겹치면 \"신규 입력 데이터 중 중복된 데이터가 있습니다.\" 메시지가 뜨고 저장되지 않음",
+      "Div., Process, Plan Group 은 조회 조건 값이 들어가며 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Division, Plan Group, Process 별로 계획 수립 Activity 목록과 순서를 관리하는 OPT Plan 기준정보 화면임",
+  "위쪽 조회 조건(Div, Plan Group, Process)과 아래 Plan Activity Mgmt 그리드 1개로 구성됨. 팝업 없음",
+  "조회 조건 선택 → Search → Insert → Act. Seq, Activity Name 입력 → Save 순서로 작업함",
+  "저장한 Activity 는 Plan Group Dashboard 화면이 읽음"
+ ]
+}

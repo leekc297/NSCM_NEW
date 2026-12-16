@@ -9,7 +9,9 @@ const fs = require('fs'); const path = require('path');
 const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const { readCsv } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
+// 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로(vibe-ctx absHarnessPaths). 해석 실패 = 원문 값
+const absCfg = h => { try { const vc = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); return vc.absHarnessPaths(h, vc.projectRoot()); } catch (_) { return h; } };
+const cfg = absCfg(JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, '')));
 const PER = Number(opt('--per', 3)), LINES = Number(opt('--lines', 45));
 const outDir = path.join(__dirname, 'prompts', 'examples'); fs.mkdirSync(outDir, { recursive: true });
 const rows = readCsv(path.join(cfg.tobeOutDir, 'asis_mapping.csv')).filter(r => /^구현/.test(r.status) && /:\d+/.test(r.impl_location));

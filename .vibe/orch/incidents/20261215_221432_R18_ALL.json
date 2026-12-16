@@ -1,0 +1,32 @@
+{
+  "id": "20261215_221432_R18_ALL",
+  "at": "2026-12-15T22:14:32+09:00",
+  "ms": 1797340472306,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 6건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "powershell.exe 30900(58MB, 12-15 21:59~) \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy By\npowershell.exe 27572(58MB, 12-15 21:59~) \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy By\npowershell.exe 25544(59MB, 12-15 21:59~) \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy By\npowershell.exe 128092(59MB, 12-15 21:59~) \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy By\npowershell.exe 8004(58MB, 12-15 21:59~) \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy By\npowershell.exe 92440(59MB, 12-15 21:59~) \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy By",
+  "evidence": {
+    "pids": [
+      30900,
+      27572,
+      25544,
+      128092,
+      8004,
+      92440
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-15T22:14:32+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

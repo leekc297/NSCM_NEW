@@ -857,7 +857,7 @@
    "na_pct": 89.5,
    "feature_present": "Y",
    "suspect_na100": "",
-   "na_reasons": "정적 판정 양쪽 모두 ORDER BY 가 없다×2 | ORDER 저장 SP — 조회 결과 대조 대상×2 | ORDER 차등 검증 #1 Delegate/×1 | ORDER 차등 검증 #5 Delegate/×1"
+   "na_reasons": "정적 판정 AS-IS·TO-BE 둘 다 ORDER BY 가 없다×2 | ORDER 저장 SP — 조회 결과 대조 대상×2 | ORDER 차등 검증 #1 Delegate/×1 | ORDER 차등 검증 #5 Delegate/×1"
   },
   {
    "rule_id": "A7",

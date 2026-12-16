@@ -1,0 +1,149 @@
+{
+ "id": "SSP0023",
+ "uiName": "SSP Plan(Electrode)",
+ "menuPath": "SSP> Shipping Schedule> SSP Plan(Electrode)",
+ "captures": [
+  "captures/SSP0023.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SSP0023/",
+  "Doc/asisfacts/screens/SSP0023/",
+  "Doc/gen/SSP0023/"
+ ],
+ "buttons": [
+  "Shipment Plan(Electrode):UPLOAD",
+  "Shipment Plan(Electrode):UPLOAD_SAVE",
+  "calendar:SEARCH",
+  "excel:SEARCH",
+  "main:CHECK_CONFIRM_CHANGETIME",
+  "main:DELETE",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING",
+  "main:DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM",
+  "main:ERP_ERROR_CONFIRM",
+  "main:EXCEL",
+  "main:GET_ERP_SO_NO_CNT",
+  "main:GET_ORDER_DETAIL",
+  "main:GET_REQ_DRAFTING",
+  "main:GET_SHEET_CALENDAR_3SPAN",
+  "main:GET_SHIPMENT_PLAN",
+  "main:GET_SHIPMENT_PLAN_DETAIL",
+  "main:GET_SHIPMENT_PLAN_DETAIL_EXCEL",
+  "main:GET_SHIPMENT_PLAN_RESULT",
+  "main:GET_SHIPMENT_PLAN_STOCK_DETAIL",
+  "main:GET_SHIPMENT_STATUS",
+  "main:IF_CHECK",
+  "main:INSERT",
+  "main:MANUAL",
+  "main:SAVE",
+  "main:SAVE_SHIPMENT_PLAN_SIMU",
+  "main:SEARCH",
+  "main:UPLOAD",
+  "planDetail:SAVE",
+  "planDetail:SEARCH",
+  "requestDraftingMain:SAVE",
+  "shipmentResult:SEARCH",
+  "stockDetail:SEARCH"
+ ],
+ "definition": "전극(Electrode) 품목의 출하계획을 Measure 행과 일자 열로 조회하고, 출하계획 Simulation 값과 Shipment Plan Detail 출하 확정 변경을 저장하는 화면",
+ "pages": [
+  {
+   "title": "SSP Plan(Electrode)",
+   "keyPoint": "Save 는 Shipment Plan Detail 만 저장하고 Simulation 은 위 Shipment Plan(Electrode) 그리드만 저장함. Confirm Qty 를 0 으로 저장하면 해당 PO 가 삭제됨.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.365,
+     "y": 0.265
+    },
+    {
+     "no": 3,
+     "x": 0.145,
+     "y": 0.305
+    },
+    {
+     "no": 4,
+     "x": 0.145,
+     "y": 0.675
+    },
+    {
+     "no": 5,
+     "x": 0.145,
+     "y": 0.72
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div, Company, Plan Date, Period: 필수. 비어 있으면 \"Please enter the required fields.\" 메시지 표시",
+      "Plan Date 를 고르면 Period 가 채워지며 Period 는 입력 불가",
+      "From Site: 복수 선택 가능",
+      "Bucket: Daily, Weekly, Monthly 중 선택. 바꾸면 다시 조회하지 않고 열 표시만 바뀜",
+      "Material, Model/Nickname: 직접 입력하거나 돋보기를 눌러 팝업에서 고름",
+      "UOM Type: UOM, Cell, Pancake m 중 선택. 고른 단위로 BOH 와 일자 수량이 바뀌어 보임",
+      "Search(F5) 오른쪽 화살표: Sum, Including Past Period, My Model, Part Leader, Team Leader, Delegatee Model 체크 칸이 펼쳐짐"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Measure(맨 왼쪽 아이콘): 위 그리드에 보일 Measure 를 고름",
+      "Simulation: 위 그리드에서 고친 계획 수량을 저장함. 0 보다 작은 값이 있으면 \"Quantity must be 0 or greater.\" 메시지 표시",
+      "Excel Form: 지금 조회 조건으로 Shipment Plan Detail 업로드 양식을 내려받음. Excel Upload: 양식을 올려 검증한 뒤 저장함",
+      "Insert(F8): Shipment Plan Detail 에서 고른 행을 복사한 새 행을 생성",
+      "Delete(F9): 저장하지 않은 새 행만 지움",
+      "Save(F7): Shipment Plan Detail 수정분을 저장함. 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음. Excel 은 위 그리드를 내려받음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Shipment Plan(Electrode) 그리드",
+     "lines": [
+      "Div, Model, Nick Name, From Site, Material, Oper. L/T, Elec Type, BOH, Measure 와 일자 열로 구성됨",
+      "고칠 수 있는 칸: Measure 가 P_SHIP_PLAN_SIMU_ETD 인 행, UOM Type 이 UOM 이고 Bucket 이 Daily 일 때 Plan Date ~ Period 끝 일자 셀",
+      "Measure 가 P_SHIP_CONFIRM_ETD 인 행의 일자 셀 더블클릭: 그 행과 클릭한 일자로 Shipment Plan Detail 이 조회됨"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "아래 상세 조회 조건",
+     "lines": [
+      "Shipment Date: 필수",
+      "Material, Model/Nickname, Requestor: 직접 입력하거나 돋보기를 눌러 팝업에서 고름",
+      "고른 탭에 따라 Lot ID, Result Type 조건이 나옴",
+      "Search: 지금 고른 탭만 다시 조회함"
+     ]
+    },
+    {
+     "no": 5,
+     "title": "Shipment Plan Detail 탭",
+     "lines": [
+      "필수 입력: Shipment Date, Confirm Qty, Package Type, Building Desc., Trans Mode(제목 앞 빨간 점). 비어 있으면 \"{0} value is required.\" 메시지 표시",
+      "고칠 수 있는 행: Status 가 C 이고 ERP DO 가 만들어지지 않은 행",
+      "고칠 수 있는 칸: Confirm Qty, Shipment Date, DOM/EXP., Package Type, Building Desc., Trans Mode, Shipment No., Remarks",
+      "같은 SO 번호를 가진 행은 Trans Mode, DOM/EXP., Building Desc., Package Type 을 고치면 나머지 행에도 같은 값이 들어감",
+      "Change Reason 을 고르지 않고 저장하면 T07 로 채워짐",
+      "Confirm Qty 0 인 PO 가 있으면 \"A PO with Confirm Qty of 0 will be deleted. Proceed?\" 확인창이 나타남",
+      "ERP 중단 기간에는 \"The SSP shipment change request cannot be used during the ERP system downtime below. {0}\" 메시지가 뜨고, 직전 저장 뒤 2분 안이면 \"Due to ERP I/F, changes can be made after 2 minutes of previous work.\" 메시지 표시",
+      "기준정보가 없으면 \"기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?\" 메시지가 뜨고, 예를 누르면 SSP 매뉴얼이 열림",
+      "Stock Detail, Shipment Result 탭은 조회만 함"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Div, Company, Plan Date 기준 전극 출하계획을 BOH, Measure, 일자별 수량으로 보여주고 아래 탭에서 출하계획 상세, 재고 상세, 출하실적을 조회함",
+  "위쪽 조회 조건, 버튼 줄, Shipment Plan(Electrode) 그리드, 아래 상세 조회 조건, Shipment Plan Detail, Stock Detail, Shipment Result 탭으로 구성됨",
+  "Search → 확정 Measure 셀 더블클릭 또는 아래 Search → Shipment Plan Detail 수정 → Save 순서로 작업함. 계획 수량 조정은 위 그리드 수정 → Simulation 으로 저장함",
+  "Save 하면 출하 변경요청(Drafting) 등록, ERP I/F 전송이 이어서 처리됨"
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "title": "Plan Group Dashboard",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "81_UC Automotive Battery(UC)",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Group",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plant",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Completed",
+   "required": false,
+   "kind": "콤보",
+   "value": "ALL",
+   "disabled": false,
+   "x": 1376,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": false,
+   "kind": "기간",
+   "value": "2025.12.09 ~ 2025.12.16",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총8건",
+   "headers": [
+    "Plan Date",
+    "Div.",
+    "Plan Group",
+    "Owner",
+    "Completed",
+    "FP Target Y/N",
+    "Progress Status",
+    "Plan ID",
+    "Update User",
+    "Update time"
+   ],
+   "visibleRows": 8,
+   "x": 270,
+   "y": 280,
+   "w": 1620,
+   "h": 764
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0124",
+ "menu": "Plan Group Dashboard",
+ "url": "/view/SCP0124",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "zero_retry": [
+  "Div: 81 Automotive Battery → 40 Mobility & IT Battery",
+  "Div: 81 Automotive Battery → 82 ESS Battery",
+  "Div: 81 Automotive Battery → EE Electrode",
+  "Div: 81 Automotive Battery → 81_UC Automotive Battery(UC)",
+  "Period: 2026.12.09 → 2025.12.09, 2026.12.16 → 2025.12.16"
+ ],
+ "at": "2026-12-16T05:12:13.230Z"
+}

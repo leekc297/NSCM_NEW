@@ -184,24 +184,26 @@ const norm = (root, f) => { const r = path.relative(root, path.resolve(root, Str
 
 /** AI 실행 기록(.vibe/logs/*_claude_orch.log, stream-json)에서 편집 도구 호출과 셸 명령을 읽는다. 실패한 도구 호출(is_error)은 뺀다 */
 function readOps(root, logRel) {
-  const res = { ok: false, ops: [], shells: [], why: '' };
+  // 개선안 20261213000000_SELF: ops 에 실행 기록 줄 번호 at, shellAt(셸 명령과 줄 번호), texts(assistant 글과 줄 번호)를 더함. 종전 칸은 그대로
+  const res = { ok: false, ops: [], shells: [], shellAt: [], texts: [], why: '' };
   if (!logRel) { res.why = '실행 기록 경로 없음'; return res; }
   let txt = ''; try { txt = fs.readFileSync(path.resolve(root, logRel), 'utf8'); } catch (e) { res.why = `실행 기록 읽기 실패: ${e.message}`; return res; }
-  const uses = []; const failed = new Set();
+  const uses = []; const failed = new Set(); let at = 0;
   for (const ln of txt.split(/\r?\n/)) {
+    at++;
     if (!ln || ln[0] !== '{') continue; let j; try { j = JSON.parse(ln); } catch { continue; } if (!j || typeof j !== 'object') continue;
     const content = j.message && Array.isArray(j.message.content) ? j.message.content : [];
-    if (j.type === 'assistant') { for (const c of content) if (c && c.type === 'tool_use') uses.push(c); }
+    if (j.type === 'assistant') { for (const c of content) { if (c && c.type === 'tool_use') uses.push({ u: c, at }); else if (c && c.type === 'text' && c.text) res.texts.push({ at, text: String(c.text) }); } }
     else if (j.type === 'user') { for (const c of content) if (c && c.type === 'tool_result' && c.is_error) failed.add(c.tool_use_id); }
   }
-  for (const u of uses) {
+  for (const { u, at: uAt } of uses) {
     if (failed.has(u.id)) continue; const inp = u.input || {};
     if (EDIT_TOOLS.has(u.name)) {
       const file = norm(root, inp.file_path || inp.notebook_path);
-      if (u.name === 'Edit') res.ops.push({ file, kind: 'edit', edits: [{ old: String(inp.old_string || ''), neu: String(inp.new_string || ''), all: inp.replace_all === true || inp.replace_all === 'true' }] });
-      else if (u.name === 'MultiEdit') res.ops.push({ file, kind: 'edit', edits: (inp.edits || []).map(e => ({ old: String(e.old_string || ''), neu: String(e.new_string || ''), all: e.replace_all === true })) });
-      else res.ops.push({ file, kind: 'write' });
-    } else if (SHELL_TOOLS.has(u.name)) res.shells.push(String(inp.command || ''));
+      if (u.name === 'Edit') res.ops.push({ file, kind: 'edit', at: uAt, edits: [{ old: String(inp.old_string || ''), neu: String(inp.new_string || ''), all: inp.replace_all === true || inp.replace_all === 'true' }] });
+      else if (u.name === 'MultiEdit') res.ops.push({ file, kind: 'edit', at: uAt, edits: (inp.edits || []).map(e => ({ old: String(e.old_string || ''), neu: String(e.new_string || ''), all: e.replace_all === true })) });
+      else res.ops.push({ file, kind: 'write', at: uAt });
+    } else if (SHELL_TOOLS.has(u.name)) { res.shells.push(String(inp.command || '')); res.shellAt.push({ at: uAt, cmd: String(inp.command || '') }); }
   }
   res.ok = true; return res;
 }
@@ -245,7 +247,8 @@ function planUndo(root, rel, info) {
 }
 
 const hms = () => { const d = new Date(); const t = x => String(x).padStart(2, '0'); return `${d.getFullYear()}${t(d.getMonth() + 1)}${t(d.getDate())}_${t(d.getHours())}${t(d.getMinutes())}${t(d.getSeconds())}`; };
-function writeText(f, text) { const tmp = `${f}.tmp_undo`; fs.writeFileSync(tmp, text, 'utf8'); try { fs.renameSync(tmp, f); } catch { fs.copyFileSync(tmp, f); try { fs.unlinkSync(tmp); } catch { } } }
+const fr = require('./fs-retry'); // 개선안 20261215023414_SELF: 쓰기, 복사 일시 잠김 다시 시도
+function writeText(f, text) { fr.writeFileAtomic(f, text, 'utf8'); }
 
 /**
  * 파일 하나를 되돌린다.
@@ -266,9 +269,9 @@ function restoreFile(opt) {
   if (opt.wholeOk && !opt.wholeOk()) return { rel, how: 'skip', why: `AI 편집만 되돌리지 못함(${plan.why}). 반영 뒤 다른 쪽이 고쳐 사본으로 덮지 않음` };
   if (!before) return { rel, how: 'fail', why: `사본 없음 · ${plan.why}` };
   let keep = '';
-  try { if (cur) { keep = `${rel}.bak_prerestore_${hms()}`; fs.writeFileSync(path.resolve(root, keep), cur); } }
+  try { if (cur) { keep = `${rel}.bak_prerestore_${hms()}`; fr.writeFileSyncRetry(path.resolve(root, keep), cur); } }
   catch (e) { return { rel, how: 'fail', why: `덮기 전 보관 실패: ${e.message}` }; }
-  try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.copyFileSync(snapFile, f); }
+  try { fs.mkdirSync(path.dirname(f), { recursive: true }); fr.copyFileSyncRetry(snapFile, f); }
   catch (e) { return { rel, how: 'fail', why: `복원 실패: ${e.message}`, keep }; }
   return { rel, how: 'whole', why: `사본으로 복원(${plan.why})${keep ? `. 덮기 전 파일 ${keep}` : ''}`, keep };
 }

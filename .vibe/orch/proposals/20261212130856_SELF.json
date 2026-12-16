@@ -3,7 +3,7 @@
   "at": "2026-12-12T13:08:56+09:00",
   "ms": 1797048536401,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/routine_work.json|문서대분류에ui사용설명서사용자매뉴얼운영자매뉴얼n건만있음quickjson의",
   "title": "사용자 지시 R555 같은 문제: tools/VibeManager/routine_work.json:86 문서 대분류에 UI 사용설명서, 사용자 매뉴얼, 운영자 매뉴얼 3건만 있음. quick.json 의 VMW 문서 업무 중 '📝 문서 생성'(671 줄, chai",
   "evidence": "규칙 R555 \"정형 업무 목록(routine_work.json)은 VMW 에 등록된 같은 종류 업무(문서 생성)를 빠짐없이 같이 올림\" (원래 지시 2026-12-08 17:45 \"정형화 작업에 문서 작성에 기존에 VMW 에 추가해 놓았던 사용자메뉴얼, 운영자메뉴얼도 추가해주세요.\") · tools/VibeManager/routine_work.json:86 \"cat2\": \"사용설명서\",",
@@ -18,7 +18,92 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:20:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:20:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0920"
+    },
+    {
+      "at": "2026-12-16T09:20:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:23:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 1개 파일 통과, 시험 1개 통과(0.4초) · 0.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:23:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-16 09:2x 반영 전 node tools/VibeManager/test/t_task_pick.js = ALL PASS, '⑪ routine_work.json 문서 > 사용설명서 ... [\"DB:2\",\"문서:3\"]' → 반영 뒤 09:23 같은 명령 = ALL PASS, FAIL 0, '[\"DB:2\",\"문서:5\"]', 새 단언 'PASS ⑪ routine_work.json 문서 > 화면 문서 > 문서 생성, UI 설계서 ... [\"문서 생성\",\"UI 설계서\"]'. node tools/VibeManager/test/t · 변경 10개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_task_pick.js",
+      "log": ".vibe\\logs\\2026-12-16T09-20-58_20261212130856SELF_claude_orch.log",
+      "sec": 144,
+      "costUsd": 1.1806234,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-roles.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_consult_batch.js",
+        "tools/VibeManager/test/t_orch_roles.js",
+        "tools/VibeManager/test/t_task_pick.js",
+        "tools/VibeManager/test/t_task_pick_edge.js",
+        "tools/VibeManager/user_rules.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:52:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:52:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0952"
+    },
+    {
+      "at": "2026-12-16T09:52:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:54:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:54:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전: node test/t_task_pick.js = PASS 83, FAIL 2('⑪ 문서 > 사용설명서 ... [\"DB:2\",\"문서:3\"]', '⑪ 문서 > 화면 문서 > 문서 생성, UI 설계서'), SOME FAIL. 반영 뒤(2026-12-16 09:53:43): node test/t_task_pick.js = PASS 85, FAIL 0, ALL PASS. node test/t_task_pick_edge.js = ALL PASS. run_all.js 전체는 묶음 마지막 VMO 게이트가 실행. · 변경 9개 파일 · 대상 목록 밖 변경 3개: tools/Docs/ops_struct.py, tools/Docs/ops_tobe.py, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-52-36_20261212130856SELF_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.7671912,
+      "files": [
+        "tools/Docs/ops_struct.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/user_rules.json",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "정형 업무 목록(routine_work.json)은 VMW 에 등록된 같은 종류 업무(문서 생성)를 빠짐없이 같이 올림 규칙을 tools/VibeManager/routine_work.json 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +113,51 @@
   "check": "S13",
   "selfKey": "S13|R555|tools/VibeManager/routine_work.json",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382333271,
+  "autoFp": "a78bf7fb71",
+  "applyStartMs": 1797382356001,
+  "aiEndMs": 1797382445363,
+  "verifyJudge": {
+    "at": "2026-12-16T09:54:19+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0952",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/routine_work.json"
+    ],
+    "verify_result": "반영 전: node test/t_task_pick.js = PASS 83, FAIL 2('⑪ 문서 > 사용설명서 ... [\"DB:2\",\"문서:3\"]', '⑪ 문서 > 화면 문서 > 문서 생성, UI 설계서'), SOME FAIL. 반영 뒤(2026-12-16 09:53:43): node test/t_task_pick.js = PASS 85, FAIL 0, ALL PASS. node test/t_task_pick_edge.js = ALL PASS. run_all.js 전체는 묶음 마지막 VMO 게이트가 실행.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "VMO 게이트 판정 항목. 전체 시험 run_all.js 는 묶음의 다른 안 편집이 섞여 지금 실행하지 않음. 대신 해당 시험 t_task_pick.js(PASS 85, FAIL 0), t_task_pick_edge.js(ALL PASS) 실행. 웹뷰 파일 아님"
+      }
+    ],
+    "obsolete": null,
+    "note": "문서 > 화면 문서 중분류 추가. 문서 생성(화면ID, 작성자, 작성일)과 UI 설계서(같은 3칸 + 캡처) 2건, ui false. 글은 quick.json 672줄 📝 문서 생성(체인 docs), 758줄 📐 UI 설계서(체인 uidesign)의 단계 순서를 따름. test/t_task_pick.js 104~108줄은 이미 새 기대값(문서 5건)이라 고치지 않음. _note 에 등록 이력 1줄 추가. JSON 형식(indent 1, 끝 줄바꿈 없음) 유지. pick.json 다시 만들기(node task-pick.js --build)는 범위 밖이라 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261212130856_SELF",
+  "earlyClosed": "2026-12-16T09:54:19+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382459327
 }

@@ -1,0 +1,87 @@
+{
+ "id": "SCP0132",
+ "uiName": "Constraint Of Shipment Qty",
+ "menuPath": "SCP> OPT Plan> Constraint Of Shipment Qty",
+ "captures": [
+  "captures/SCP0132.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0132/",
+  "Doc/asisfacts/screens/SCP0132/"
+ ],
+ "buttons": [
+  "init:SEARCH",
+  "main:DELETE",
+  "main:EDIT",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ],
+ "definition": "Plan Group, Item Group, Model 별 From Site → To Site 출하 수량의 Min, Max 제약값을 유효 기간 단위로 등록하는 화면",
+ "pages": [
+  {
+   "title": "Constraint Of Shipment Qty",
+   "keyPoint": "Min Qty, Max Qty 는 둘 중 1개 이상 입력해야 저장됨. 같은 요일 구분 안에서 Min 값이 Max 값보다 크면 저장되지 않음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.142,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.544,
+     "y": 0.282
+    },
+    {
+     "no": 3,
+     "x": 0.142,
+     "y": 0.31
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 비어 있으면 \"Division을(를) 선택하십시오.\" 메시지 표시",
+      "Div 를 바꾸면 하위 콤보 목록이 선택한 Division 값으로 좁혀짐. 수정 중인 데이터가 있으면 \"수정 중인 데이터가 있습니다. 조회 하시겠습니까?\" 확인 창이 나타남",
+      "Plan Group, Stage, Item Group, From Site, To Site: 복수 선택 가능. ALL 포함",
+      "Model: 직접 입력하거나 돋보기 버튼으로 Model 찾기 팝업을 열어 선택",
+      "Period: 기본값 이번 주 월요일 ~ 52주 뒤 월요일. 없는 날짜를 입력하면 \"유효한 날짜 형식이 아닙니다. (YYYYMMDD)\" 메시지가 뜨고 이전 값으로 돌아감",
+      "Active: ALL, Y, N 중 선택. 기본값 ALL"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8): Div 가 1개 선택돼 있으면 조회 전에도 행을 추가함. Div, Active = Y, Type = A 가 채워짐",
+      "편집 권한(EDIT)이 없으면 Insert 가 동작하지 않고 조회된 행도 고칠 수 없음",
+      "Save(F7): 바뀐 행이 없으면 \"수정한 내용이 없습니다.\" 메시지 표시. 저장되면 \"성공적으로 저장되었습니다.\" 메시지 표시",
+      "Delete(F9), Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Constraint Of Shipment Qty 그리드",
+     "lines": [
+      "저장 필수: Plan Group, Model, From Site, To Site, Valid From, Valid To, Active. 비어 있으면 \"필수 입력란을 입력해 주세요.\" 메시지 표시",
+      "Item Group, Stage: 제목에 * 가 있으나 저장 때 빈 값 검사 없음",
+      "Model: 직접 입력하거나 칸을 더블클릭해 Model 찾기 팝업에서 고름. 선택한 Div 에 없는 Model 이면 \"MODEL: {0} 유효하지 않은 모델입니다!\" 메시지 표시",
+      "Valid From, Valid To: 날짜가 아니면 \"유효한 날짜 형식이 아닙니다. {0}\" 메시지 표시. Valid From 이 Valid To 보다 늦으면 저장되지 않음",
+      "Min Qty, Max Qty, Min Qty(SAT), Max Qty(SAT), Min Qty(SUN), Max Qty(SUN): 정수만 입력함. 정수가 아니면 \"정수값만 입력가능합니다!\" 메시지 표시",
+      "Type: SAT, SUN 수량 4칸 중 값이 있으면 B, 4칸이 비면 A 로 채워짐. 입력 불가",
+      "Div, Plan Group, Item Group: 같은 값이 이어지면 셀이 합쳐져 보임",
+      "Div, Type, Created By, Creation Date, Last Updated By, Last Update Date: 입력 불가"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "OPT Plan 에서 쓰는 출하 수량 제약(Min Qty, Max Qty)을 등록하는 기준정보 화면임. 저장 테이블은 SCP_OPMZ_CONSTRAINT_OF_SHIPMENT_QTY 임",
+  "평일 값과 토요일(SAT), 일요일(SUN) 값을 따로 입력함. 위쪽 조회 조건과 그리드 1개, Model 찾기 팝업으로 구성됨",
+  "Div 선택 → Search(F5) → Insert(F8) → 필수 칸 입력 → Save(F7) 순서로 작업함"
+ ]
+}

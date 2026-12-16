@@ -1,0 +1,130 @@
+{
+ "title": "Delegate",
+ "conditions": [
+  {
+   "label": "Delegatee",
+   "required": true,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 460,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Save",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "UnSet",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Delegate",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 240
+  },
+  {
+   "text": "Delegated List",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 240
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "From",
+    "To",
+    "Delegatee",
+    "Active",
+    "Last Updated By",
+    "Last Update Date"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 276,
+   "w": 1620,
+   "h": 768
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0020",
+ "menu": "Delegate",
+ "url": "/view/SSP0020",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "zero_retry": [],
+ "at": "2026-12-16T05:09:16.687Z"
+}

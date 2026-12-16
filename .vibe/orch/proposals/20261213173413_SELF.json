@@ -3,7 +3,7 @@
   "at": "2026-12-13T17:34:13+09:00",
   "ms": 1797150853414,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "flow.js 지점 n 확정이 gnb_tobe.js 에 by 를 넘김",
   "title": "flow.js 지점 3 확정이 g3b_tobe.js 에 --by 를 넘김",
   "evidence": "tools/Harness/generative/flow.js:119 가 ['--commit', plan] 만 넘김. 118줄 주석 'g3b_tobe.js CLI 는 --by 를 받지 않음'은 20261209025054_SELF 반영 뒤 맞지 않음",
@@ -18,13 +18,102 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T06:53:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T06:53:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9791, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:45:03), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self0653"
+    },
+    {
+      "at": "2026-12-16T06:53:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T06:55:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:55:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 06:54 node --check flow.js → CHECK_OK. 임시 프로젝트 tobe_stack.json by: 사람 확정 → 김확정. flow.js --selftest: 처음 PASS 12 FAIL 1(S4 기대 문자열) → S4 기대값 갱신 뒤 ALL PASS 13. 전체 시험 run_all.js 는 지시대로 실행하지 않았고 VMO 게이트가 묶음 끝에 실행함 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-16T06-53-39_20261213173413SELF_claude_orch.log",
+      "sec": 84,
+      "costUsd": 0.8659523999999998,
+      "files": [
+        "tools/Harness/generative/flow.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T07:03:40+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9800, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209025054_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/Harness/generative/flow.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797371612455,
+  "autoFp": "dd8fe01666",
+  "applyStartMs": 1797371619052,
+  "aiEndMs": 1797371703432,
+  "verifyJudge": {
+    "at": "2026-12-16T06:55:06+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0653",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797371706238,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "C:/Users/LG/AppData/Local/Temp/vmo_flow_by.js 로 MES S 임시 프로젝트를 만들고 flow.js --until G3B 실행, --approve 1, --approve 2 확정 → '승인 대기: 확정 3 TO-BE 구성 확정'. 이어서 --approve 3 --by 김확정 --until G3B 실행 → 종료 코드 0, 'tobe_stack.json by = 김확정'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 '김확정' = 실측 '김확정'(반영 전 같은 절차 실측 '사람 확정')"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/Harness/generative/flow.js --selftest → 'ALL PASS 13', SELFTEST_NONZERO 출력 없음. 첫 실행은 'FAIL S4 ... SOME FAIL PASS 12 FAIL 1' 이었음. S4 는 인자 전체 문자열을 비교하므로 flow.js:271 기대값을 'G3B --commit P2 --by 김확정' 으로 바꾼 뒤 통과함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/generative/flow.js"
+    ],
+    "verify_result": "2026-12-16 06:54 node --check flow.js → CHECK_OK. 임시 프로젝트 tobe_stack.json by: 사람 확정 → 김확정. flow.js --selftest: 처음 PASS 12 FAIL 1(S4 기대 문자열) → S4 기대값 갱신 뒤 ALL PASS 13. 전체 시험 run_all.js 는 지시대로 실행하지 않았고 VMO 게이트가 묶음 끝에 실행함",
+    "obsolete": null,
+    "note": "flow.js:137-138 에 반영함. 개선안의 줄 번호 118-119 는 앞선 반영 20261213182737_SELF 뒤로 밀린 위치이고, 그 안은 지점 4 컴파일 변경이라 이번 변경과 겹치지 않음. 같은 파일 자기 시험 S4(flow.js:271)를 바뀐 인자에 맞게 갱신함. confirm() 의 o.by 는 flow.js:182 기본값 '사람 확정'이 있어 --by 없이 확정해도 tobe_stack.json by 는 종전과 같은 '사람 확정'임. t_gen_flow.js:207 은 g3b_tobe.js 를 --by 없이 직접 불러 영향 없음. 임시 프로젝트 폴더 vmo_flow_by_LaEsUK, vmo_flow_by_uhIcJc 는 %TEMP% 에 남아 있음. 소요 약 6분이고 가장 오래 걸린 단계는 임시 프로젝트 반영 전후 측정 2회임"
+  },
+  "snap": "prop_20261213173413_SELF",
+  "earlyClosed": "2026-12-16T06:55:06+09:00"
 }

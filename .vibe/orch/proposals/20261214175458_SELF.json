@@ -3,7 +3,7 @@
   "at": "2026-12-14T17:54:58+09:00",
   "ms": 1797238498732,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "나머지 cmd psn n개 파일의 고정 경로 n행을 프로젝트 루트 계산으로 바꾸기",
   "title": "나머지 cmd, ps1 5개 파일의 고정 경로 8행을 프로젝트 루트 계산으로 바꾸기",
   "evidence": "Grep Projects.NSCM: tools/E2E/run-e2e.cmd:19, tools/Harness/harness_pipeline.cmd:5, harness_pkg.cmd:5, harness_repair.cmd:5, tools/Harness/hooks/harness-stop-gate.ps1:15,16,59,63. tools/AsisFacts/db.ps1:3 은 설명 주석이라 뺌",
@@ -22,13 +22,132 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:51:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:51:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0551"
+    },
+    {
+      "at": "2026-12-16T05:51:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:55:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:55:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 05:52:01 반영 전 grep 8행 → 05:53:47 반영 뒤 0행. 루트 계산 python -c (Temp 폴더에서 실행) 출력 C:\\Projects\\NSCM. harness-stop-gate.ps1 Parser.ParseFile 오류 0건, $PSScriptRoot 세 단계 위 계산 결과 C:\\Projects\\NSCM. cmd 시험 파일 실행과 NSCM_GATE_DRYRUN=1 시험 실행은 권한 확인 때문에 하지 못함 · 변경 37개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-51-51_20261214175458SELF_claude_orch.log",
+      "sec": 230,
+      "costUsd": 1.1918978,
+      "files": [
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/golden.py",
+        "tools/E2E/run-e2e.cmd",
+        "tools/Harness/actions-checklist.js",
+        "tools/Harness/check-pkg.js",
+        "tools/Harness/check.js",
+        "tools/Harness/gap.js",
+        "tools/Harness/gen-pkg.js",
+        "tools/Harness/gen-register-sql.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/harness_pipeline.cmd",
+        "tools/Harness/harness_pkg.cmd",
+        "tools/Harness/harness_repair.cmd",
+        "tools/Harness/hooks/harness-stop-gate.ps1",
+        "tools/Harness/lib/dyncol.js",
+        "tools/Harness/mine-examples.js",
+        "tools/Harness/new-screen.ps1",
+        "tools/Harness/pipeline.js",
+        "tools/Harness/repair-loop.js",
+        "tools/Harness/snapshot.js",
+        "tools/Harness/suggest-rules.js",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/impl_engine.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/Harness/verify/sp_branch_check.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/Harness/vibe_ctx.py",
+        "tools/Recon/recon.js",
+        "tools/TobeFacts/src/fe.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js",
+        ".gitattributes"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209125649_SELF",
   "kind": "fix",
   "changeKind": "request",
-  "autoWaitMs": 1797239707968,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367903950,
+  "autoFp": "d5d13e3bb5",
+  "applyStartMs": 1797367911835,
+  "aiEndMs": 1797368141525,
+  "verifyJudge": {
+    "at": "2026-12-16T05:55:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0551",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368144230,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c Projects.NSCM 5개 파일: 반영 전 8행(run-e2e.cmd:19, harness_pipeline.cmd:5, harness_pkg.cmd:5, harness_repair.cmd:5, harness-stop-gate.ps1:15,16,59,63, 05:52:01) → 반영 뒤 5개 파일 모두 0(05:53:47)"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/run-e2e.cmd",
+      "tools/Harness/harness_pipeline.cmd",
+      "tools/Harness/harness_pkg.cmd",
+      "tools/Harness/harness_repair.cmd",
+      "tools/Harness/hooks/harness-stop-gate.ps1"
+    ],
+    "verify_result": "2026-12-16 05:52:01 반영 전 grep 8행 → 05:53:47 반영 뒤 0행. 루트 계산 python -c (Temp 폴더에서 실행) 출력 C:\\Projects\\NSCM. harness-stop-gate.ps1 Parser.ParseFile 오류 0건, $PSScriptRoot 세 단계 위 계산 결과 C:\\Projects\\NSCM. cmd 시험 파일 실행과 NSCM_GATE_DRYRUN=1 시험 실행은 권한 확인 때문에 하지 못함",
+    "obsolete": null,
+    "note": "참조로 적힌 grid.cmd 와 harness-gen-context.ps1 에는 지금 vibe_ctx 식이나 VIBE_PROJECT 식이 없음(grid.cmd:2~5 고정 경로 그대로임). vibe_ctx.py 명령줄은 JSON 만 출력하므로 cmd 는 python -c 로 project_root() 를 불러 값을 받음. VIBE_PROJECT 에 프로젝트 목록 id 를 넣은 경우는 ps1 이 처리하지 않고 세 단계 위 계산으로 넘어감. 후속 확인 후보: grid.cmd 고정 경로 4행이 이 안 대상 밖에 남아 있음"
+  },
+  "snap": "prop_20261214175458_SELF",
+  "earlyClosed": "2026-12-16T05:55:44+09:00"
 }

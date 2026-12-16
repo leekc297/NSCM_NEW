@@ -65,6 +65,7 @@ const R_DESC = {
   R16: ['FE 개발 서버 CPU 높음. 실행 중 체인, 프로세스, Claude 가 없는데 5173 이 5분 간격 두 번 코어 90% 이상(30분마다 측정)', '알림. 같은 상태는 24시간에 1건, 재기동은 하지 않음. 끄기 orch.feCpuWatch false'],
   R17: ['시험 시간 초과 연쇄. 실행 중 로그에서 시간 초과 시험 5개 이상, 같은 소스 위치 3개 이상', '알림. 실행(로그)당 1건, 창 다시 로드 뒤 같은 로그는 다시 올리지 않음. 다음 조치 = 계속 진행 또는 화면 중지 후 보완'],
   R18: ['PC 메모리 부족, 남은 프로세스(orch-mem.js, 5분마다). 커밋 85% 이상 또는 사용 가능 3072MB 미만, 부모가 끝난 지 10분 넘은 tail·python·node·셸, 같은 명령 30분 넘게 중복', '알림. 메모리 부족 동안 VMO 자동 AI 작업 멈춤(직접 지시는 진행). VM 원장 프로세스와 그 자식만 자동 종료, 그 밖은 목록 알림. 끄기 orch.memWatch false'],
+  R19: ['PC 멈춤(orch-awake.js). 깨어 있기 도우미가 떠 있는 동안 PC 멈춤(절전)이 1시간에 2번 이상', '알림. 도우미 PID, 멈춤 횟수와 시간, 사용자 할 일을 적음. 같은 알림은 6시간에 1번'],
 };
 const S_DESC = {
   S15: ['진단 사다리. 올림 조건이 참인데 아직 진단이 안 돈 묶음, 개념 재정립(L4) 승인 대기를 알림', '가벼운 점검(10분)'],
@@ -120,7 +121,7 @@ const STATIC = [
 function build(paths) {
   const p = paths(); const out = [];
   const w = mod('orch-watch'); const T = (w && w.TITLE) || {};
-  out.push({ id: 'R', title: '감시 규칙(R1~R18)', src: 'tools/VibeManager/orch-watch.js TITLE · Events 탭(사건, Incidents)', items: Object.keys(Object.assign({}, R_DESC, T)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(k => ({ code: k, name: T[k] || '', desc: (R_DESC[k] || [''])[0], extra: R_DESC[k] ? `조치: ${R_DESC[k][1]}` : '' })) });
+  out.push({ id: 'R', title: '감시 규칙(R1~R19)', src: 'tools/VibeManager/orch-watch.js TITLE · Events 탭(사건, Incidents)', items: Object.keys(Object.assign({}, R_DESC, T)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(k => ({ code: k, name: T[k] || '', desc: (R_DESC[k] || [''])[0], extra: R_DESC[k] ? `조치: ${R_DESC[k][1]}` : '' })) });
   const sc = mod('orch-selfcheck'); const N = (sc && sc.NAMES) || {};
   out.push({ id: 'S', title: '자가진단 항목(S1~S13)', src: 'tools/VibeManager/orch-selfcheck.js NAMES · Health 탭', items: Object.keys(Object.assign({}, S_DESC, N)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(k => ({ code: k, name: N[k] || '', desc: (S_DESC[k] || [''])[0], extra: S_DESC[k] ? `주기: ${S_DESC[k][1]}` : '' })) });
   const L = readJson(path.join(p.root, 'tools', 'VibeManager', 'user_checks.json'), { items: [] });

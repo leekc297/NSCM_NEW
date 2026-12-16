@@ -1,0 +1,107 @@
+{
+ "proposal": {
+  "id": "20261212142729_SELF",
+  "title": "U27 이 네트워크 재시도 대기 중(retryMs 가 남아 있음)에는 '마지막 조회 실패'를 올리지 않음",
+  "evidence": "U27 감지기에 마지막 정상 조회 11분 전, ECONNRESET 실패 1번, nextMs 10분 기록을 넣으면 'AI 주간 한도 마지막 조회 실패' fail 1건(2026-12-12 14:23 실행). claude-usage.js 가 재시도 대기 중 retryMs 를 기록함",
+  "targets": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "tools/VibeManager/test/t_end_after_running.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_job_list.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_offthread.js",
+   "tools/VibeManager/test/t_orch_batch_park.js",
+   "tools/VibeManager/test/t_orch_ccwork.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_usercheck_u21_cause.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_viewlist.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_u33_consult.js",
+   "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: err 가 있고 lastTry 가 lastOk 보다 새로우면 바로 fail. 후: retryMs 가 0보다 크고 그 시각에서 60초가 지나지 않았으면 fail 을 내지 않음. 오래됨 기준 20분과 HTTP 429 판정은 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_usercheck_u17_u28.js 에 시험 추가: 네트워크 실패 1번 + retryMs 60초 뒤 = U27 fail 건수. 지금 값 1건(retryMs 없는 같은 조건에서 측정), 기대값 0건. retryMs 0 + 실패 = 1건 유지",
+  "sig": "un 이 네트워크 재시도 대기 중 retryms 가 남아 있음 에는 마지막 조회 실패 를 올리지 않음",
+  "check": "FU",
+  "selfKey": "FU|20261211155419_INC"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_usercheck_u17_u28.js tools/VibeManager → 'PASS U27 네트워크 실패 1번 + retryMs 60초 뒤 = fail 0건 []', 전체 ALL PASS"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "expect": "ECONNRESET 은 반영 전 0건(경고), EAI_AGAIN + retryMs 는 반영 전 1건 → 반영 뒤 0건",
+    "note": "기대값 바로잡음 인정 안 됨. u27_pre.js 측정: 반영 전 other+retry fail 1 → 반영 뒤 fail 0(S13|U27|aiUsage|net:warn). ECONNRESET retryMs 없음 = 반영 전후 0(경고)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "expect": "retryMs 0 + EAI_AGAIN 실패 = 1건 유지, retryMs 0 + ECONNRESET = 0건(경고) 유지",
+    "note": "기대값 바로잡음 인정 안 됨. 'PASS U27 retryMs 0 + 실패 = fail 1건 유지', 'PASS U27 retryMs 0 + ECONNRESET = 경고만(종전)', 'PASS U27 retryMs 시각에서 60초 지남 = fail 1건', 'PASS U27 retryMs 대기 중이어도 20분 넘음 = 오래됨 fail 유지'"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-usercheck.js",
+   "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "verify_result": "2026-12-16 12:21 실행. node --check orch-usercheck.js, t_usercheck_u17_u28.js = SYNTAX_OK. t_usercheck_u17_u28.js = ALL PASS(추가 5건 포함). U27 측정(반영 전 → 반영 뒤): ECONNRESET+retryMs fail 0→0, ECONNRESET retryMs 없음 0→0, ECONNRESET retryMs0 0→0, 그 밖의 오류+retryMs 1→0, 그 밖의 오류 retryMs0 1→1. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 557 | 위반 0' (반영 전 0 → 반영 뒤 0). 전체 시험 run_all.js 는 묶음 지시로 미실행(VMO 게이트 몫)",
+  "obsolete": null,
+  "note": "ECONNRESET 등 감지기 정규식(orch-usercheck.js:1142)에 있는 오류는 20261211192853_INC 가 이미 경고로 바꿔 둠. 남은 부분은 claude-usage.js:13 NET_ERR 에 있고 감지기 정규식에 없는 EAI_AGAIN 같은 오류이며, retryMs(claude-usage.js:105)가 남아 있는 동안에도 'AI 주간 한도 마지막 조회 실패' fail 이 나옴. orch-usercheck.js:1142 앞에 retryMs > 0 이고 now - retryMs < 60초면 warn(key S13|U27|aiUsage|net)으로 내는 분기를 넣음. 오래됨 20분 판정(1139줄)과 retryMs 0 판정은 그대로임. targets 의 나머지 시험 파일 22개는 이번 변경과 관계없어 고치지 않음.",
+  "followups": [
+   {
+    "title": "U27 개선안 기대값 바로잡음: 반영 전 1건은 ECONNRESET 이 아닌 감지기 정규식 밖 네트워크 오류(EAI_AGAIN)에서만 나옴",
+    "evidence": "orch-usercheck.js:1142 가 ECONNRESET 을 이미 warn 으로 냄(20261211192853_INC). 2026-12-16 12:21 측정: ECONNRESET retryMs 없음 fail 0, EAI_AGAIN 계열 + retryMs fail 1",
+    "targets": [
+     "tools/VibeManager/orch-usercheck.js"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "전: 감지기 연결 오류 정규식에 EAI_AGAIN 없음(claude-usage.js:13 NET_ERR 에는 있음). 후: 두 정규식을 claude-usage.js NET_ERR 하나로 맞춤",
+    "verify": "node tools/VibeManager/test/t_usercheck_u17_u28.js tools/VibeManager · 지금 EAI_AGAIN retryMs 0 = fail 1건, 맞춘 뒤 기대 0건(경고)",
+    "rollback": "정규식을 종전 값으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "12:17:27 VMO 자동(게이트 통과 조건): 승인",
+  "12:19:59 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1217",
+  "12:20:06 VMO: 반영 시작",
+  "12:22:05 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "12:22:06 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v2, v3) 2026-12-16 12:21 실행. node --check orch-usercheck.js, t_usercheck_u17_u28.js = SYNTAX_OK. t_usercheck_u17_u28.js = ALL PASS(추가 5건 포함). U27 측정(반영 전 → 반영 뒤): ECONNRESET+retryMs fail 0→0, ECONNRESET retryMs 없음 0→0, ECONNRESET retryMs0 0→0, 그 밖의 오류+retryMs 1→0, 그 밖의 오류 retryMs · AI 편집만 되돌림(대상 파일 24개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261212142729_SELF",
+ "heldFollowups": [
+  {
+   "title": "U27 개선안 기대값 바로잡음: 반영 전 1건은 ECONNRESET 이 아닌 감지기 정규식 밖 네트워크 오류(EAI_AGAIN)에서만 나옴",
+   "evidence": "orch-usercheck.js:1142 가 ECONNRESET 을 이미 warn 으로 냄(20261211192853_INC). 2026-12-16 12:21 측정: ECONNRESET retryMs 없음 fail 0, EAI_AGAIN 계열 + retryMs fail 1",
+   "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

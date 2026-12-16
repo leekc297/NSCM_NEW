@@ -11,4 +11,4 @@
 "DMF0084","mape","divisionId yyyymmdd bizType endCustomer nickName","o_rc1","","PKG_DMF0084 P_DMF0084_GET_","54"
 "DMF0084","mapeTrend","divisionId yyyymmdd bizType endCustomer nickName","o_rc1","","PKG_DMF0084 P_DMF0084_GET_","54"
 "DMF0084","aiModelAdjTitle","divisionId yyyymmdd fromYyyymm toYyyymm","o_rc1","","PKG_DMF0084 P_DMF0084_GET_","69"
-"DMF0084","aiModelAdj","divisionId yyyymmdd bizType nickName fromYyyymm toYyyymm","o_rc1","","PKG_DMF0084 P_DMF0084_GET_","80"
+"DMF0084","aiModelAdj","divisionId yyyymmdd bizType endCustomer fromYyyymm toYyyymm","o_rc1","","PKG_DMF0084 P_DMF0084_GET_","80"

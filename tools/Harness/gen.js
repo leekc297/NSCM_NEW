@@ -13,7 +13,9 @@ let ID = (a.find(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--feature'
 if (!ID) { console.error('화면ID 를 지정하세요'); process.exit(2); }
 // 2026-12-14 VMO 20261209022934_SELF: harness.json 없음 = 안내와 종료 코드 2(종전 ENOENT 원문, 종료 코드 1)
 const CFG_FILE = opt('--config', HARNESS_JSON); if (!fs.existsSync(CFG_FILE)) { console.error(`프로젝트 harness.json 없음: ${CFG_FILE}`); process.exit(2); }
-const cfg = JSON.parse(fs.readFileSync(CFG_FILE, 'utf8').replace(/^﻿/, ''));
+// 2026-12-16 VMO 20261213154425_SELF: harness.json 경로 키 상대 값 = 프로젝트 루트 기준 절대 경로(vibe-ctx absHarnessPaths). 해석 실패 = 원문 값
+const absCfg = h => { try { const vc = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); return vc.absHarnessPaths(h, vc.projectRoot()); } catch (_) { return h; } };
+const cfg = absCfg(JSON.parse(fs.readFileSync(CFG_FILE, 'utf8').replace(/^﻿/, '')));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 // 2026-12-05 VMO 20261205162010_SELF: 맥락 해석기(vibe-ctx resolve) 값으로 원천을 고름. 해석 실패 = 종전 값
 //   기대값 원천 = 신규(greenfield, generative) 면 project.expectDir(요구 원장 Doc/spec), 그 밖(NSCM 전환) = 종전 cfg.asisOutDir(Doc/asisfacts)
@@ -37,7 +39,8 @@ const genPack = (() => {
   return tobeStack ? { fe: it('fe'), grid: it('grid'), feTemplate: it('feTemplate'), src: 'tobe_stack.json' } : { fe: pk.tobeFe || '', grid: pk.tobeGrid || '', feTemplate: '', src: 'project.json packs' };
 })();
 // templates.js 가 만드는 그리드 틀. wijmo-flexgrid = @mescius/wijmo.grid(@shared DataGrid) · 2026-12-08 VMO 20261205194526_SELF: ag-grid-enterprise = ag-grid-react AgGridReact(templates.js gridTplAg)
-const GEN_GRIDS = ['wijmo-flexgrid', 'ag-grid-enterprise'];
+// 2026-12-16 VMO 20261213182415_SELF: 목록 1곳 = templates.js GRIDS(tanstack-table-v8 추가). 종전 이 파일에 같은 값을 따로 둠
+const GEN_GRIDS = T.GRIDS;
 if (genPack.grid && !GEN_GRIDS.includes(genPack.grid)) { console.error(`생성 팩 그리드 ${genPack.grid}(${genPack.src}) 틀 없음 — templates.js 는 ${GEN_GRIDS.join(', ')} 만 만듦. 생성하지 않음`); process.exit(2); }
 const tobeForbid = (() => { const f = PCTX && PCTX.tobeRules; if (!f || !fs.existsSync(f)) return []; const rows = readCsv(f); readFiles.push(f); return rows.filter(r => /(^|;)\s*forbid\./.test(r.detect_rules || '')).map(r => ({ rule_id: r.rule_id, forbid: (r.detect_rules.match(/forbid\.[\w.]+/) || [''])[0].slice(7), title: r.title, status: r.status })); })();
 if (readFiles.length) console.log(`읽은 TO-BE 원장: ${readFiles.map(f => path.basename(f)).join(', ')} · 생성 팩 fe=${genPack.fe || '-'} grid=${genPack.grid || '-'}(${genPack.src}) · 금지 ${tobeForbid.length}건`);
@@ -284,6 +287,11 @@ if (a.includes('--apply') && !dbModeNoApply) {
     fs.rmSync(target, { recursive: true, force: true }); console.log(`기존 골격 제거 후 재적용: ${target}${why ? '  (--force: ' + why + ')' : ''}`);
   }
   fs.cpSync(path.join(outRoot, pageRel), target, { recursive: true });
+  // 2026-12-16 VMO 20261213174225_SELF: 공용 틀(Doc/gen/<ID>/packages/ — ag-grid, tanstack-table 어댑터)을 FE 루트로 복사. 없는 파일만 쓰고 있는 파일은 그대로 둠(프로젝트에 1벌, 손댄 내용 보존)
+  { const pkgSrc = path.join(outRoot, 'packages'); let put = 0, kept = 0;
+    const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { walk(p); continue; }
+      const dst = path.join(cfg.feRoot, path.relative(outRoot, p)); if (fs.existsSync(dst)) { kept++; continue; } fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(p, dst); put++; } };
+    if (fs.existsSync(pkgSrc)) { walk(pkgSrc); console.log(`공용 틀 복사: ${path.join(cfg.feRoot, 'packages')}  새 파일 ${put} · 있는 파일 그대로 ${kept}`); } }
   require('./lib/applied').writeManifest(target, path.join(cfg.genOutDir, ID)); // 적용 시점 파일 해시 — 이후 변경(Claude/사람 작업) 감지용
   console.log(`적용: ${target}`);
 }

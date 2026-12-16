@@ -1,0 +1,97 @@
+{
+  "id": "20261216_031242_R12_ALL",
+  "at": "2026-12-16T03:12:42+09:00",
+  "ms": 1797358362943,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U51 VMO CPU 값이 작업관리자 값과 15%p 이상 다름 10분 연속 2026-12-16 02:24",
+  "screen": "",
+  "sig": "R12|S13|U51|1797355476325",
+  "count": 1,
+  "repeat": null,
+  "detail": "cpu_check.jsonl 2026-12-16 02:24~2026-12-16 02:34 표본 3개 · 차이 최대 32.6%p · 2026-12-16 02:24 VMO 69% · taskMgr 44% / 2026-12-16 02:29 VMO 48.4% · taskMgr 32% / 2026-12-16 02:34 VMO 23.4% · taskMgr 56%",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U51|1797355476325",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-16T03:17:36+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-16T03:18:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U51 감지기가 비교하는 cpu_check.jsonl 행은 VMO 값과 작업관리자 값을 서로 다른 1초 구간에서 쟀음(orch-state.js:203-210, vmoAt 은 기록 시각보다 0.1~1초 앞, typeperf 는 기록 시각 뒤 1초). orch-state.js:198 실측 = 같은 방식 90초 비교에서 평균 차이 0.0, 초마다 -22~+31. 사건 행 2007~2009 는 차이 방향이 바뀜(02:34 VMO 23.4 < 작업관리자 56) · 감지기 판정 오판(detectorVerdict false) · 같은 개선안이 이미 있음 20261211184038_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-16T03-17-41_inc20261216031242R12ALL_claude_orch.log",
+      "sec": 50,
+      "turns": 9,
+      "costUsd": 0.6559214,
+      "files": []
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U51 감지기가 비교하는 cpu_check.jsonl 행은 VMO 값과 작업관리자 값을 서로 다른 1초 구간에서 쟀음(orch-state.js:203-210, vmoAt 은 기록 시각보다 0.1~1초 앞, typeperf 는 기록 시각 뒤 1초). orch-state.js:198 실측 = 같은 방식 90초 비교에서 평균 차이 0.0, 초마다 -22~+31. 사건 행 2007~2009 는 차이 방향이 바뀜(02:34 VMO 23.4 < 작업관리자 56)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "cpu_check.jsonl 2005~2011행, orch-state.js:184-238, orch-usercheck.js:2188-2213 cpuMetricMismatch 읽음",
+        "result": "구간 어긋남 확인, 같은 날 2010~2011행은 차이 2%p 이하"
+      },
+      {
+        "grade": "A",
+        "what": "같은 원인의 대기 개선안 상태 조회(.vibe/orch/proposals)",
+        "result": "20261210123832_INC 등 pending 4건, 20261212145019_INC pending(일부 겹침)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 바뀐 파일 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "detectorVerdict": "false",
+    "proposal": {
+      "title": "CPU 비교 기록을 같은 1초끼리 짝짓고 U51 감지기는 짝이 맞는 기록만 판정",
+      "dupOf": "20261210123832_INC",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1건. 같은 원인 안이 대기 중이고 반영된 적이 없어 '고친 뒤 재발' 조건이 아님",
+      "evidence": "cpu_check.jsonl 2007~2009행(2026-12-15T17:24~17:34Z), orch-state.js:198, orch-state.js:208-210",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "전: 다른 1초끼리 비교해 15%p 이상 차이가 10분 이어지면 사건이 남 / 후: 같은 초 짝만 비교",
+      "verify": "node tools/VibeManager/test/run_all.js, 사건 행 2007~2009를 넣은 감지기 재현 시험에서 fail 0건 기대. 반영 전 미측정",
+      "rollback": "두 파일을 .bak 사본으로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U51"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-usercheck.js:cpuMetricMismatch",
+          "tools/VibeManager/orch-state.js:cpuCheck"
+        ],
+        "events": []
+      }
+    },
+    "followups": [],
+    "extraCheckCandidates": [
+      "같은 원인 대기 안 5건이 12-10부터 반영되지 않은 사유(BATCH JOB 보류 여부) 미확인"
+    ]
+  },
+  "proposal": "20261211184038_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261211184038_INC",
+    "at": "2026-12-16T03:18:39+09:00"
+  },
+  "progressAt": "2026-12-16T03:18:39+09:00"
+}

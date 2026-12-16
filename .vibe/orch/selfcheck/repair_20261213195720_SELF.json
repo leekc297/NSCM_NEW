@@ -1,0 +1,74 @@
+{
+ "proposal": {
+  "id": "20261213195720_SELF",
+  "title": "ctx_core_root.diff 와 harness.diff 옛 절 3개를 지금 소스에 맞게 다시 만듦",
+  "evidence": "2026-12-13 19:43:27 git apply --check: ctx_core_root.diff 3개 파일(vibe-ctx.js:235, vibe_ctx.py:477, t_vibe_ctx.js:16), harness.diff 3개 파일(align_check.py:16, ledger_diff.py:15, meta_live_check.py:25) 적용 실패. 6개 파일 수정 시각이 diff 생성 뒤임",
+  "targets": [
+   "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+   "Doc/vm_multi_project/p9/patches/harness.diff"
+  ],
+  "before_after": "6개 파일 절의 앞뒤 줄을 지금 원문 기준으로 다시 만듦. 바꾸는 내용(coreRootOf, packsDirOf 의 CORE 분기, 루트 식 치환)은 그대로 둠. vibe-ctx.js module.exports 에 새로 생긴 readHarnessOf 를 유지함",
+  "verify": "저장소 원문 임시 복사본에서 ctx_core_root.diff, harness.diff 순서로 git apply --check: 지금 rc 1, 1(실패 파일 3개, 3개) → 기대 rc 0, 0",
+  "sig": "ctx_core_root.diff 와 harness.diff 옛 절 n개를 지금 소스에 맞게 다시 만듦",
+  "check": "FU",
+  "selfKey": "FU|20261209125653_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "expect": "ctx_core_root.diff rc 0, harness.diff rc 1(실패 파일 28 → 25, 지금 원문과 안 맞는 절 3개 해소)",
+    "note": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py (대상 파일만 담은 임시 git 저장소 + 저장소 작업 폴더 양쪽에서 git apply --check). 반영 전 ctx_core_root.diff rc 1 failfiles 3, harness.diff rc 1 failfiles 28 → 반영 뒤 ctx_core_root.diff rc 0 failfiles 0, harness.diff rc 1 failfiles 25(asis_live_doc.py ~ weaken_check.py 25개, 이번 안 범위 밖). 원래 기대 rc 0, 0 과 다름"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p9/patches/ctx_core_root.diff",
+   "Doc/vm_multi_project/p9/patches/harness.diff"
+  ],
+  "verify_result": "2026-12-16 09:0x. chk.py 반영 전: 'ctx_core_root.diff rc 1 failfiles 3' (vibe-ctx.js, vibe_ctx.py, t_vibe_ctx.js), 'harness.diff rc 1 failfiles 28'. regen.py 출력: vibe-ctx.js hunk1~5 fuzz0~2 적용, hunk6 exports-merge at 572, vibe_ctx.py hunk1~4, t_vibe_ctx.js hunk1~2, align_check.py, ledger_diff.py, meta_live_check.py 각 hunk1 fuzz1 'REGEN ok'. chk.py 반영 뒤: 'ctx_core_root.diff rc 0 failfiles 0', 'repo-worktree rc 0 failfiles 0', 'harness.diff rc 1 failfiles 25'. syn.py: 'apply ctx rc 0', 'apply harness(3 files) rc 0', node --check vibe-ctx.js 0, t_vibe_ctx.js 0, py_compile vibe_ctx.py, align_check.py, ledger_diff.py, meta_live_check.py 0, exports 줄 'projectRoot, toolsRoot, coreRoot, coreRootOf, CORE_DEFAULT_ROOT, harnessFile, harnessFileOf, readHarnessOf, ...'",
+  "obsolete": null,
+  "followups": [
+   {
+    "title": "harness.diff 의 나머지 25개 파일 절을 지금 원문 기준으로 다시 만듦(기대값 바로잡음 1건 포함)",
+    "evidence": "2026-12-16 반영 뒤 chk.py: harness.diff rc 1 failfiles 25(tools/Harness/verify/asis_live_doc.py, backlog_types.py, checker_regress.py, chkspeed_scan.py, dbq.py, display_sort_check.py, doc_proof.py, engine_audit.py, engine_gap_cluster.py, engine_gap_merge.py, gen_param_map.py, improve_discover.py, judge.py, llm_call.py, llm_review.py, port_review.py, proof_backlog.py, repair_plan.py, row_probe.py, set_scope.py, snap_parallel.py, sp_dml_check.py, static_gate.py, toolhealth_scan.py, weaken_check.py). 개선안 20261213195720_SELF 기대값 rc 0, 0 은 6개 파일 절만으로 나올 수 없음. 같은 3개 파일의 원인은 diff 절의 CRLF 줄 끝과 원문 LF 차이, 문맥 줄 이동",
+    "targets": [
+     "Doc/vm_multi_project/p9/patches/harness.diff"
+    ],
+    "newFiles": [],
+    "deletes": [],
+    "before_after": "25개 파일 절을 지금 원문 기준(줄 끝, 문맥)으로 다시 만듦. 바꾸는 내용은 그대로 둠. 재생성 스크립트 C:/Users/LG/AppData/Local/Temp/p9chk/regen.py <diff> <파일>... 를 그대로 쓸 수 있음",
+    "verify": "python C:/Users/LG/AppData/Local/Temp/p9chk/chk.py: 지금 harness.diff rc 1 failfiles 25 → 기대 rc 0 failfiles 0",
+    "rollback": "harness.diff 를 반영 전 .bak 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ],
+  "note": "승인 범위의 6개 파일 절만 고침. 원인 = diff 를 만든 뒤 원문 줄 끝이 바뀜(CRLF ↔ LF)과 문맥 줄 이동. vibe-ctx.js module.exports 는 지금 줄에 coreRoot, coreRootOf, CORE_DEFAULT_ROOT 만 넣고 readHarnessOf 유지. 두 diff 의 다른 절은 바이트 그대로 둠. 앞선 반영 20261213195718_SELF(spec_scan.py), 20261213193630_SELF(g2_scope, ddl_check, g6_spec, g7_build) 절은 이번 6개 파일과 겹치지 않아 건드리지 않음. 백업은 VMO 가 만든 .bak_20261216_self0857 사용. harness.diff 가 rc 0 이 되지 않은 사유는 범위 밖 25개 파일이며 followups 1건으로 올림"
+ },
+ "gate": null,
+ "history": [
+  "08:57:14 VMO 자동(게이트 통과 조건): 승인",
+  "08:57:28 VMO: 반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0857",
+  "08:57:45 VMO: 반영 시작",
+  "09:00:40 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "09:00:40 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-16 09:0x. chk.py 반영 전: 'ctx_core_root.diff rc 1 failfiles 3' (vibe-ctx.js, vibe_ctx.py, t_vibe_ctx.js), 'harness.diff rc 1 failfiles 28'. regen.py 출력: vibe-ctx.js hunk1~5 fuzz0~2 적용, hunk6 exports-merge at 572, vibe_ctx.py hunk1~4, t_vibe_ctx.js hunk1~2, align_check.p · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261213195720_SELF",
+ "heldFollowups": [
+  {
+   "title": "harness.diff 의 나머지 25개 파일 절을 지금 원문 기준으로 다시 만듦(기대값 바로잡음 1건 포함)",
+   "evidence": "2026-12-16 반영 뒤 chk.py: harness.diff rc 1 failfiles 25(tools/Harness/verify/asis_live_doc.py, backlog_types.py, checker_regress.py, chkspeed_scan.py, dbq.py, display_sort_check.py, doc_proof.py, engine_audit.py, engine_gap_cluster.py, engine_gap_merge.py, gen_param_map.py, improve_discover.py, judge.py, llm_call.py, llm_review.py, port_review.py, proof_backlog.py, repair_plan.py, row_probe.py, set_scope.py, snap_parallel.py, sp_dml_check.py, static_gate.py, toolhealth_scan.py, weaken_check.py). 개선안 20261213195720_SELF 기대값 rc 0, 0 은 6개 파일 절만으로 나올 수 없음. 같은 3개 파일의 원인은 diff 절의 CRLF 줄 끝과 원문 LF 차이, ",
+   "targets": [
+    "Doc/vm_multi_project/p9/patches/harness.diff"
+   ]
+  }
+ ],
+ "followups": [],
+ "openFixes": [],
+ "blockers": []
+}

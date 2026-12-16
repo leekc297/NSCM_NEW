@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:02:07+09:00",
   "ms": 1797066127642,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "단독 작업 메뉴 대조표 sn.recondash 에 requiresasis 표시 없음",
   "title": "단독 작업 메뉴 '📋 대조표'(S1.recondash)에 requiresAsis 표시 없음",
   "evidence": "steps.json 작업 정의 S1.recondash 는 requiresAsis true 인데 tools/VibeManager/quick.json:2789-2794 메뉴 항목에는 표시가 없음. chain-runner.js needsAsis 는 항목 표시와 chainId 만 보므로 AS-IS 없는 프로젝트에서 이 메뉴가 숨겨지지 않고 실행 대상이 됨. 정의와 항목을 대조한 결과 이런 항목은 1건",
@@ -18,12 +18,153 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T12:06:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:06:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:32), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1206"
+    },
+    {
+      "at": "2026-12-16T12:07:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:08:28+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T12:15:53+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_propstate.js 0.3초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-16T12:15:53+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 1개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T12:15:53+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_orch_propstate.js 실패: exit 1 · PASS 15 · FAIL 1 · FAIL 3파일에 따로 둔 대체 안 따라가기 식 0곳 orch-usercheck.js / SOME FAIL · AI 편집만 되돌림(대상 파일 1개) · 5건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-16T12-07-00_20261212180207SELF_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.6438938,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_project_roundtrip.js",
+        "tools/packs/spec/doc-spec/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:29:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T12:29:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9945, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:27:04), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1229"
+    },
+    {
+      "at": "2026-12-16T12:30:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:30:01+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 쓰지 않음: 대상 파일이 보관 뒤 바뀜(tools/VibeManager/quick.json)"
+    },
+    {
+      "at": "2026-12-16T12:33:06+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 정의 파일(quick.json, steps.json, package.json) 대상. 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T12:35:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9947, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T12:35:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 12:30:17 반영 전 node vchk.js = req 41 missing 1 [S1.recondash] → 반영 뒤 같은 명령 = req 41 missing 0 []. 추가 확인: node test/t_quick_common.js = ALL PASS, node test/t_quick_tpl.js = ALL PASS. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 실행) · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-16T12-30-01_20261212180207SELF_claude_orch.log",
+      "sec": 181,
+      "costUsd": 0.6769798,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/run-rule.js",
+        "tools/VibeManager/test/t_orch_recursig.js",
+        "tools/VibeManager/test/t_project_roundtrip.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205162923_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797391770853,
+  "autoFp": "5058f853d6",
+  "applyStartMs": 1797391801791,
+  "aiEndMs": 1797391983019,
+  "verifyJudge": {
+    "at": "2026-12-16T12:33:06+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 5,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9947, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261216_self1229",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797392140249,
+  "synced": [
+    "quick.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vchk.js tools/VibeManager (quick.json task 항목과 steps.json requiresAsis 작업 대조): 반영 전 'req 41 missing 1 [\"S1.recondash 📋 대조표\"]' → 반영 뒤 'req 41 missing 0 []'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/quick.json"
+    ],
+    "verify_result": "12:30:17 반영 전 node vchk.js = req 41 missing 1 [S1.recondash] → 반영 뒤 같은 명령 = req 41 missing 0 []. 추가 확인: node test/t_quick_common.js = ALL PASS, node test/t_quick_tpl.js = ALL PASS. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "quick.json:2794 S1.recondash 항목에 \"requiresAsis\": true 1줄 추가(다른 항목과 같이 첫 키 자리). 앞선 반영 3건(20261212183417_SELF, 20261209030411_SELF, 20261205162922_SELF)에는 이 항목 표시가 없었음(반영 전 측정 missing 1). 대조 명령 뒤 ls|grep 이 120초에 걸려 백그라운드로 넘어가 TaskStop 으로 멈춤. 대조 값은 그 앞에서 출력됨",
+    "followups": []
+  },
+  "snap": "prop_20261212180207_SELF"
 }

@@ -1,0 +1,142 @@
+{
+ "title": "SSP Working Day",
+ "conditions": [
+  {
+   "label": "Company",
+   "required": false,
+   "kind": "콤보",
+   "value": "LGES Arizona ESS Inc.",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 634,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.12.16 ~ 2027.12.12",
+   "disabled": false,
+   "x": 981,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Bulk Update",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Company",
+    "Divison",
+    "2026-12",
+    "2027-01",
+    "W51",
+    "W52",
+    "W53",
+    "W01",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 236,
+   "w": 1620,
+   "h": 808
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0005",
+ "menu": "SSP Working Day",
+ "url": "/view/SSP0005",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": false,
+ "zero_retry": [
+  "Div:  → SELECT ALL",
+  "Period 시작: 2026.12.16 → 2026.12.16"
+ ],
+ "at": "2026-12-16T05:08:55.985Z"
+}

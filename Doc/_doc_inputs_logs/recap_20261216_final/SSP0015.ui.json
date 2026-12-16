@@ -1,0 +1,311 @@
+{
+ "title": "SSP Plan(Mobility & IT)",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": false,
+   "kind": "콤보",
+   "value": "40 Mobility & IT Battery",
+   "disabled": true,
+   "x": 287,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "From Site",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 634,
+   "y": 147,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "콤보",
+   "value": "Daily",
+   "disabled": false,
+   "x": 1046,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1393,
+   "y": 147,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Plan Date*",
+   "required": false,
+   "kind": "콤보",
+   "value": "2026-11-21",
+   "disabled": false,
+   "x": 287,
+   "y": 191,
+   "w": 323,
+   "h": 36
+  },
+  {
+   "label": "Period*",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.11.21 ~ 2026.12.22",
+   "disabled": false,
+   "x": 634,
+   "y": 191,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Bucket",
+   "required": false,
+   "kind": "체크박스",
+   "value": "선택 안 함 My Model",
+   "disabled": false,
+   "x": 1046,
+   "y": 191,
+   "w": 670,
+   "h": 36
+  },
+  {
+   "label": "Shipment Date",
+   "required": true,
+   "kind": "기간",
+   "value": "2026.11.21 ~ 2026.12.22",
+   "disabled": false,
+   "x": 278,
+   "y": 708,
+   "w": 388,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 666,
+   "y": 708,
+   "w": 380,
+   "h": 36
+  },
+  {
+   "label": "Requestor",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1046,
+   "y": 708,
+   "w": 380,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 195
+  },
+  {
+   "text": "Insert(F8)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Delete(F9)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Save(F7)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 248
+  },
+  {
+   "text": "Shipment PSI(Mobility & IT)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Shipment PSI(Packer)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 284
+  },
+  {
+   "text": "Search",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 708
+  },
+  {
+   "text": "Shipment Confirm Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "W/H stock",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "W/H stock Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "Hold stock",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "Hold stock Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "Stock Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "WH In Plan Detail",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  },
+  {
+   "text": "Shipment Result",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 752
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총520건",
+   "headers": [
+    "Div",
+    "From Site",
+    "Model",
+    "Nick Name",
+    "Aging L/T",
+    "Yield(%)",
+    "BOH",
+    "PSI",
+    "Measure",
+    "2026-11",
+    "W47",
+    "W48",
+    "W49",
+    "TYPE",
+    "Figure",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+   ],
+   "visibleRows": 16,
+   "x": 270,
+   "y": 320,
+   "w": 1620,
+   "h": 377
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Status",
+    "SO No",
+    "Confirm/Plan ID",
+    "Model",
+    "Nick Name",
+    "From Site",
+    "To Site",
+    "End Customer",
+    "MKT Owner",
+    "Team",
+    "FCST Type",
+    "Shipment Qty",
+    "Shipment Date",
+    "Trans Mode",
+    "Building"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 788,
+   "w": 1620,
+   "h": 256
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SSP0015",
+ "menu": "SSP Plan(Mobility & IT)",
+ "url": "/view/SSP0015",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:57:34.074Z"
+}

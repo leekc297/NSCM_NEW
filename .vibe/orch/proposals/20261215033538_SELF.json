@@ -3,7 +3,7 @@
   "at": "2026-12-15T03:35:38+09:00",
   "ms": 1797273338616,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn screenonly rn 창 다시 로드 화면 확인 제외",
   "title": "자가진단 미확인 추적(S6)과 진단 입력에서 창 다시 로드 뒤 화면 확인만 남은 줄을 열린 일로 세지 않음(R571)",
   "evidence": "diag_in.json checks S6(2026-12-15 03:04:13): 열린 항목 1866건, reloadOpen 1280건(loaded 1246, reload 34), 실측 미실행 90건. diag_in.json unverifiedOpen 40건 중 33건의 글이 'VS Code 실화면(창 다시 로드 필요).'임(Grep 건수). orch-selfcheck.js:512-518 s6() 은 status open 행을 전부 세고, 1282행 unverifiedOpen 은 open 행의 앞 40건을 그대로 넣음. user_rules.json R571 원문 '창을 다시 로드한뒤에 확인을 하는 것은 남은 항목에서 제외해주세요.', rules/10_RULES_KEEP.md:79 19번 항목이 같은 규칙임. 열린 R571 안 20261213054355_SELF(workbench.js), 20261213054401_SELF(run-rule.js)는 대상이 다름. open_proposals.md 에 S6 집계를 고치는 안 0건",
@@ -106,7 +106,72 @@
   "levelWhy": "S6 집계 조건 1곳의 결함. 사용자 지시 R571(2026-12-10)이 S6 에 반영되지 않음. 제목으로 확인한 앞선 S6 안(20261130112707_SELF_2, 20261201022120_SELF, 20261201055141_SELF 등)은 문장 조각, 반영 전 미측정 문구, 닫힌 반영 뒤 확인을 다룬 것이라 원인이 달라 L3 로 올리지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T14:55:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T14:56:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10019, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:52:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1456"
+    },
+    {
+      "at": "2026-12-16T14:56:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:01:21+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 89개(orch-selfcheck.js AI 편집 3건만 되돌림(반영 전과 같음) / t_s6_group.js AI 편집 2건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-16T15:02:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T15:09:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10019, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261216_self1502"
+    },
+    {
+      "at": "2026-12-16T15:09:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T15:16:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10022, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T15:16:56+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 시험 표본에서 기대하는 값: (가) 글 '창 다시 로드 뒤 실화면 확인' 1건과 'VS Code 화면 확인 필요' 1건이 count 와 목록에서 빠지고 info.screenOnly 2, info.open 은 5 그대 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-16T15:16:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 반영 뒤 확인 1건. 2026-12-16 15:11:26. node --check orch-selfcheck.js 통과. t_s6_group.js 12 PASS(반영 전) → 15 PASS ALL PASS(반영 뒤). t_orch_selfcheck.js PASS 111, ALL PASS. t_self_realrun.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → '문장 503 | 위반 0'(반영 전 0 → 반영 뒤 0). run_all.js  · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-selfcheck.js.style.csv, Doc/_doc_inputs_logs/syn397_scan.json",
+      "log": ".vibe\\logs\\2026-12-16T15-09-28_20261215033538SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.068916,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_s6_group.js",
+        "Doc/_doc_inputs_logs/syn397_scan.json"
+      ]
+    },
+    {
+      "at": "2026-12-16T15:25:10+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T15:24:06+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -206,7 +271,76 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797274541126,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797400939550,
+  "autoFp": "f072c36312",
+  "applyStartMs": 1797401368126,
+  "aiEndMs": 1797401506603,
+  "interrupted": true,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "시험 표본에서 기대하는 값: (가) 글 '창 다시 로드 뒤 실화면 확인' 1건과 'VS Code 화면 확인 필요' 1건이 count 와 목록에서 빠지고 info.screenOnly 2, info.open 은 5 그대로 (나) 새로 더한 '반영 뒤 확인 1건: 창 다시 로드 뒤 첫 점검에서 새 줄 0건' 표본은 count 와 목록에 남음 (다) 화면 확인 행만 열려 있으면 목록 0줄 (라) unverified.json 내용 변경 없음.",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-16T15:11:49+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T15:11:49+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 115개 파일 통과, 시험 339/339개 파일 통과(PASS 10022, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261216_self1502",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797401814953,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_s6_group.js tools/VibeManager. 반영 전 12 PASS(ALL PASS, 구 표본) → 반영 뒤 15 PASS(ALL PASS). (가) 묶음 요약 3건, count 3, info.screenOnly 2, info.open 5. (나) 반영 뒤 확인 줄 count 4 목록에 남음. (다) 화면 확인 행만 열림 = 목록 0줄, count 0, info.open 2. (라) unverified.json 변경 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'반영 전 미측정' 문구 항목. 이 세션은 node 실행이 가능해 반영 전 값을 재었음: t_s6_group.js 구 표본 12 PASS, count 5, 묶음 요약 5건(화면 확인 2건 포함)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "같은 문구 7건 1줄, 다른 상태 따로 8줄, 순서 [0,1,2,4,7], 60줄 상한 건수 84 시험을 표본 '창 다시 로드 필요', 'VM 재시작 뒤 …' 글로 바꿔 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_s6_group.js"
+    ],
+    "verify_result": "2026-12-16 15:11:26. node --check orch-selfcheck.js 통과. t_s6_group.js 12 PASS(반영 전) → 15 PASS ALL PASS(반영 뒤). t_orch_selfcheck.js PASS 111, ALL PASS. t_self_realrun.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet → '문장 503 | 위반 0'(반영 전 0 → 반영 뒤 0). run_all.js 는 게이트에서 VMO 가 실행",
+    "obsolete": null,
+    "note": "screenOnly(r) 추가(reload 참 + 글에 실화면 또는 VS Code 화면 + '반영 뒤 확인 N건:' 아님). s6() 의 묶음 요약, 목록, count, groups 는 screenOnly 아닌 열린 행만 씀. info.screenOnly 추가, 요약 끝에 '창 다시 로드 뒤 화면 확인 N건은 세지 않음(R571)'. total, open, confirmed, dropped, reloadOpen, reloadLoaded 는 그대로. diagnose() unverifiedOpen 도 같은 거르기. ledger(), unverified.json, markUnverified 는 바꾸지 않음. 시험 노출용 _screenOnly export 1개 추가. targets 의 나머지 test 파일은 이 변경과 무관해 고치지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261215033538_SELF",
+  "effectiveMs": 1797402246328,
+  "effectiveAt": "2026-12-16T15:24:06+09:00"
 }

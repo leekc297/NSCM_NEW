@@ -20,17 +20,22 @@
     {
       "key": "groups[1].items[0]",
       "ord": 420,
-      "text": "{\r\n          \"label\": \"🎼 VMO - VibeMateOrchestra\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openOrchestra\",\r\n          \"label_en\": \"🎼 VMO - VibeMateOrchestra\",\r\n          \"hint\": \"기능, 감시. 서버, Source Download, VM Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🎼 VMO - VimaestroOrchestra\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openOrchestra\",\r\n          \"label_en\": \"🎼 VMO - VimaestroOrchestra\",\r\n          \"hint\": \"기능, 감시. 서버, Source Download, VM Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트\"\r\n        }"
     },
     {
       "key": "groups[1].items[1]",
       "ord": 430,
-      "text": "{\r\n          \"label\": \"🗂️ VMW - VibeMateWork\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openJobs\",\r\n          \"label_en\": \"🗂️ VMW - VibeMateWork\",\r\n          \"hint\": \"업무 작업, 화면 여러 개 일괄. 업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🗂️ VMW - VimaestroWork\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openJobs\",\r\n          \"label_en\": \"🗂️ VMW - VimaestroWork\",\r\n          \"hint\": \"업무 작업, 화면 여러 개 일괄. 업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시\"\r\n        }"
     },
     {
       "key": "groups[1].items[2]",
       "ord": 440,
-      "text": "{\r\n          \"label\": \"🧰 VMU - VibeMateUI\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbench\",\r\n          \"label_en\": \"🧰 VMU - VibeMateUI\",\r\n          \"hint\": \"화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🧰 VMU - VimaestroUI\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbench\",\r\n          \"label_en\": \"🧰 VMU - VimaestroUI\",\r\n          \"hint\": \"화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창\"\r\n        }"
+    },
+    {
+      "key": "groups[1].items[3]",
+      "ord": 450,
+      "text": "{\r\n          \"label\": \"🧭 VMA - VimaestroAgent\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbenchFree\",\r\n          \"label_en\": \"🧭 VMA - VimaestroAgent\",\r\n          \"hint\": \"화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 AI Agent 로 진행. 창 이름 VMA - 간단명칭\"\r\n        }"
     },
     {
       "key": "groups[2].items[0]",
@@ -58,9 +63,24 @@
       "text": "{\r\n          \"label\": \"👁️ Source Update Status\",\r\n          \"kind\": \"git-status\",\r\n          \"cwd\": \"${root}\",\r\n          \"hint\": \"git status -s + 최근 커밋 5건\",\r\n          \"label_en\": \"👁️ Source Update Status\"\r\n        }"
     },
     {
+      "key": "groups[6].items[0]",
+      "ord": 690,
+      "text": "{\r\n          \"label\": \"⚙️ 설정\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openSettings\",\r\n          \"label_en\": \"⚙️ Settings\",\r\n          \"hint\": \"VM 설정 화면: 환경설정(작업 모드, CheckList·AI 검토, VMO, 실측 화면, 현재 설정값), VM 설정, VS Code 설정\"\r\n        }"
+    },
+    {
       "key": "groups[7].items[1]",
       "ord": 710,
       "text": "{\r\n          \"label\": \"🧠 AI 검토 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.llmReview\",\r\n          \"label_en\": \"🧠 AI Review (On / Off)\",\r\n          \"hint\": \"CheckList 수행 때 Claude Code 로 사용자의견 처리, AS-IS 사실 추출 검토, 판정 검토, 설명 문장 작성을 할지 정한다. 끄면 검사엔진 판정만 하고 지난 AI 검토 결과도 판정에 넣지 않는다. 값은 tools/Harness/harness.json llmReview. 모델은 워크벤치에서 고른 모델을 쓴다. 사용량 Doc/verify/_llm_usage.csv\"\r\n        }"
+    },
+    {
+      "key": "groups[7].items[2]",
+      "ord": 720,
+      "text": "{\r\n          \"label\": \"📉 AI 주간 한도 상한\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.aiWeeklyStop\",\r\n          \"label_en\": \"📉 AI weekly limit stop\",\r\n          \"hint\": \"AI 주간 사용률이 이 값 이상이면 VMO 자가진단, 자동 보완, BATCH JOB 의 자동 AI 호출을 멈춘다. 감시, 사건, 알림, 사람이 직접 시킨 일은 계속. VMO 상단 'AI 검토' 글에 이 값이 나온다. 값은 tools/Harness/harness.json orch.aiWeeklyStopPct · 키가 없으면 100(다 쓴 때만)\"\r\n        }"
+    },
+    {
+      "key": "groups[7].items[3]",
+      "ord": 730,
+      "text": "{\r\n          \"label\": \"⏱️ AI 5시간 한도 상한\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.aiSessionStop\",\r\n          \"label_en\": \"⏱️ AI 5-hour limit stop\",\r\n          \"hint\": \"AI 5시간 사용률이 이 값 이상이면 자동 AI 호출을 멈춘다. 주간과 같음 = 주간 상한 값을 씀. 값은 tools/Harness/harness.json orch.aiSessionStopPct · 키가 없으면 주간과 같음\"\r\n        }"
     },
     {
       "key": "groups[7].items[4]",
@@ -86,6 +106,11 @@
       "key": "groups[7].items[8]",
       "ord": 780,
       "text": "{\r\n          \"label\": \"🤖 VMO 에이전트 자동 진단 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagAgentEnabled\",\r\n          \"label_en\": \"🤖 VMO Agent Auto Diagnosis (On / Off)\",\r\n          \"hint\": \"사건이 생기면 VMO 에이전트가 원인 확인과 조치를 스스로 시작할지 정한다. 끄면 사람이 직접 지시한 진단만 실행한다. 값은 tools/Harness/harness.json orch.agentEnabled · 기본 켬\"\r\n        }"
+    },
+    {
+      "key": "groups[7].items[9]",
+      "ord": 790,
+      "text": "{\r\n          \"label\": \"🎭 VMO Role 적용 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagRoleEnabled\",\r\n          \"label_en\": \"🎭 VMO Roles (On / Off)\",\r\n          \"hint\": \"Role 이 역할 작업, 스스로 점검, Role BATCH JOB 을 실행할지 정한다. 켜면 보관 파일(.vibe/orch/roles/batch_parked.json)의 Role 요청을 BATCH JOB 줄 끝으로 되돌리고, 끄면 줄의 Role 요청을 보관 파일로 옮긴다. 값은 tools/Harness/harness.json orch.roleEnabled, orch.roleBatchPark · 기본 켬\"\r\n        }"
     },
     {
       "key": "groups[7].items[10]",

@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:22:25+09:00",
   "ms": 1797067345144,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "토큰 낭비 점검 tn 경고에서 줄 범위를 지정한 read 를 빼고 경고 연속 횟수는 새 근거가 생긴 스캔만 셈",
   "title": "토큰 낭비 점검 T2 경고에서 줄 범위를 지정한 Read 를 빼고, 경고 연속 횟수는 새 근거가 생긴 스캔만 셈",
   "evidence": "사건 20261212_181420_R12_ALL_2(S17|T2|06f8386c1c). orch-tokwatch.js:36 producerKey 가 ':offset+limit' 을 지우고 :137-138 이 세션 구분 없이 합쳐 tokBigRepeat 5 와 비교함. 세션 4개의 2만 자 넘는 Read 7번은 범위 지정, 통째 읽기 0번, 세션 안 범위 겹침 0건, 반영한 안 4건이 서로 다름. 다시 읽은 추정 0.97M 토큰은 tokBigTokens 10M 미만. orch-tokwatch.js:174-180 escalate 는 경고 key 가 나온 스캔 수만 셈. 스캔 14:42, 16:12, 18:14 중 18:14 는 해당 세션 마지막 기록 14:48 뒤라 새 근거 0건인데 3번째로 셈. 집계 창 24시간, 스캔 간격 60분이라 한 번 난 T2~T5 경고가 새 낭비 없이 실패로 올라감",
@@ -24,6 +24,53 @@
       "at": "2026-12-14T03:13:15+09:00",
       "by": "VMO",
       "what": "같은 파일, 비슷한 문제를 incident 이(가) 다시 올림(제목 겹침 0.91). 새 안 대신 이 안에 붙임: 토큰 낭비 점검 T2 경고에서 줄 범위를 지정한 Read 를 빼고, 경고 연속 횟수는 새 근거가 생긴 스캔만 셈(4번째 사건 근거) · 근거 사건 20261214_030834_R12_ALL_2(S17|T2|d9ba3d769b). orch-usercheck.js 2만 자 넘는 Read 10번이 범위 지정, 통째 읽기 0번, 세션 안 범위 겹침 0건, 세션 8개(01c1d8c2, 2a55e148, 41689a32, 41bdef58, 4724686d, 6fed0f5e, 92e5a658, ef0317a6), 반영한 안 7개. 다시 읽은 추정 1.3M 토큰은 tokBigTokens 10M 미만. 같은 원인 사건 4건째(20261212_181420_R12_ALL_2, 2026121"
+    },
+    {
+      "at": "2026-12-16T11:57:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T11:57:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9897, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1157"
+    },
+    {
+      "at": "2026-12-16T11:57:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T12:00:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.8초), 문장 규칙 위반 0 · 1.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-tokwatch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T12:00:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. node --check orch-tokwatch.js, t_tokwatch.js 통과(SYNTAX_OK). t_tokwatch.js PASS 52 → 57, 반영 전후 모두 ALL PASS(11:58:16 → 11:59:31). 실제 scan T2 06f8386c1c 반영 전 0건 → 반영 뒤 0건(창 밖). doc_style orch-tokwatch.js 위반 0 → 0(문장 21 | 위반 0). t_tokwatch.js 위반 1은 기존 21줄 시험 이름 '…안 id 가 아니라 이번 일…'이고 이번 추가 줄 아님. 새 표본의 re · 변경 7개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-awake.js, tools/VibeManager/test/t_orch_awake.js",
+      "log": ".vibe\\logs\\2026-12-16T11-57-44_20261212182225INC_claude_orch.log",
+      "sec": 137,
+      "costUsd": 1.2862672000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-awake.js",
+        "tools/VibeManager/orch-tokwatch.js",
+        "tools/VibeManager/test/t_orch_awake.js",
+        "tools/VibeManager/test/t_tokwatch.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T12:03:46+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 337/337개 파일 통과(PASS 9928, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 0"
+    },
+    {
+      "at": "2026-12-16T12:42:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T12:42:01+09:00"
     }
   ],
   "recurSig": {
@@ -43,7 +90,68 @@
     "events": []
   },
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797389849994,
+  "autoFp": "37d8c1cfcb",
+  "testsChecked": true,
+  "applyStartMs": 1797389864499,
+  "aiEndMs": 1797390001126,
+  "verifyJudge": {
+    "at": "2026-12-16T12:00:05+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.8초), 문장 규칙 위반 0 · 1.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self1157",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-tokwatch.js"
+  ],
+  "appliedMs": 1797390007064,
+  "synced": [
+    "orch-tokwatch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tokwatch.js tools/VibeManager: 반영 전 11:58:16 PASS 52, ALL PASS → 반영 뒤 11:59:31 PASS 57, ALL PASS. 새 표본: 'T2: 세션 4개가 같은 파일을 서로 다른 범위로 7번 읽음 = 0건 []', 'T2: 같은 표본 tokBigTokens 낮춤 = 실패 1건, 범위 지정 7번, 통째 0번', 'T2: 통째 읽기 5번 = 경고 1건, lastAt 있음', 'escalate: lastAt 같은 경고 3번 = 경고 유지, n 1, lastAt 저장 {\"n\":1,...}', 'escalate: lastAt 이 매번 늦어짐 = 1, 2번 경고, 3번째 실패' 모두 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "orch-tokwatch scan 실제 세션(C:/Users/LG/AppData/Local/Temp/tw_scan.js): 반영 전 11:58 세션 273개, 항목 warn S17|T3, fail S17|T6. S17|T2|06f8386c1c 0건(세션이 24시간 창을 벗어남) → 반영 뒤 11:59:37 세션 273개, 같은 2건, T2 0건. 개선안 문구대로 1) 의 표본으로 확인(v1, v3 pass)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "v1 표본 (가)~(마) 5건 PASS(11:59:31 실행 출력)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-tokwatch.js",
+      "tools/VibeManager/test/t_tokwatch.js"
+    ],
+    "verify_result": "node --check orch-tokwatch.js, t_tokwatch.js 통과(SYNTAX_OK). t_tokwatch.js PASS 52 → 57, 반영 전후 모두 ALL PASS(11:58:16 → 11:59:31). 실제 scan T2 06f8386c1c 반영 전 0건 → 반영 뒤 0건(창 밖). doc_style orch-tokwatch.js 위반 0 → 0(문장 21 | 위반 0). t_tokwatch.js 위반 1은 기존 21줄 시험 이름 '…안 id 가 아니라 이번 일…'이고 이번 추가 줄 아님. 새 표본의 red 확인(종전 코드에서 실패)은 미실행: 같은 묶음의 다른 안이 함께 편집 중이라 되돌려 시험하지 않음. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 1회 실행)",
+    "obsolete": null,
+    "note": "앞선 반영 5건(20261212163356_SELF, 20261213114920_INC, 20261213023714_INC, 20261214183903_INC, 20261212120851_INC)은 T1, propOf, writeFileAtomic 관련이고, T2 범위 구분과 escalate lastAt 은 들어 있지 않았음(orch-tokwatch.js 반영 전 147-149줄, 183-186줄 확인). ranged 판정은 Read 이고 callKey 에 ':offset+limit' 이 붙은 경우(producerKey 결과와 다름)",
+    "followups": []
+  },
+  "snap": "prop_20261212182225_INC",
+  "earlyClosed": "2026-12-16T12:00:07+09:00",
+  "effectiveMs": 1797392521942,
+  "effectiveAt": "2026-12-16T12:42:01+09:00"
 }

@@ -11,7 +11,7 @@ const LIMIT_MS = 150000;
 const NO_RUN = /실행\s*하지\s*말|실행\s*없이|실행\s*금지|쿼리만\s*(제공|주세요|줘)/;
 function looks(text) { return LOOKS.test(String(text || '')); }
 function noRun(text) { return NO_RUN.test(String(text || '')); }
-function enabled(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h.orch && h.orch.vqPrepare === false); } catch { return true; } }
+function enabled(p) { try { const h = require('./vibe-ctx').readHarnessOf(p); return !(h.orch && h.orch.vqPrepare === false); } catch { return true; } }
 function stamp(d = new Date()) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}_${d.getMilliseconds()}`; }
 
 /** 종료 코드와 결과 파일 → { state: none|ok|part|fail, md, rel, note } */

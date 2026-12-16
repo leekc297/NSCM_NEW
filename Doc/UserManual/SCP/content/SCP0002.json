@@ -1,0 +1,100 @@
+{
+ "id": "SCP0002",
+ "uiName": "Line Master",
+ "menuPath": "SCP> Supply Master> Line Master",
+ "captures": [
+  "captures/SCP0002.png"
+ ],
+ "facts": [
+  "Doc/tobefacts/screens/SCP0002/",
+  "Doc/asisfacts/screens/SCP0002/",
+  "Doc/gen/SCP0002/"
+ ],
+ "buttons": [
+  "Packer:DELETE",
+  "Packer:EXCEL",
+  "Packer:INSERT",
+  "Packer:SAVE",
+  "Packer:SEARCH",
+  "Plant:EXCEL",
+  "Plant:SEARCH"
+ ],
+ "definition": "Plant 라인을 조회하고 외주 포장(Packer) 라인을 등록, 수정하는 화면",
+ "pages": [
+  {
+   "title": "Line Master",
+   "keyPoint": "Plant 탭에서 Insert, Delete, Save 를 누르면 \"읽기전용 상태입니다.\" 메시지 표시. Packer 탭에서도 Delete 는 저장 전 신규 행만 지울 수 있음.",
+   "markers": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.135
+    },
+    {
+     "no": 2,
+     "x": 0.545,
+     "y": 0.232
+    },
+    {
+     "no": 3,
+     "x": 0.142,
+     "y": 0.272
+    },
+    {
+     "no": 4,
+     "x": 0.142,
+     "y": 0.31
+    }
+   ],
+   "sections": [
+    {
+     "no": 1,
+     "title": "조회 조건",
+     "lines": [
+      "Div: 필수. 권한이 있는 Division 만 콤보에 나옴. 비워 두고 조회하면 \"{0} 값은 필수 입력 항목입니다.\" 메시지 표시",
+      "권한이 있는 Division 이 없으면 \"Division 을 선택하세요.\" 메시지가 뜨고 조회 조건이 비활성화",
+      "Plant Site, Line: 복수 선택 가능. Plant 탭은 OSP 가 아닌 Plant Site, Packer 탭은 OSP Plant Site 가 콤보에 나옴",
+      "Building, Operation: Plant 탭에서만 쓰는 조건임. Division 을 바꾸면 Plant Site, Building, Operation, Line 콤보가 다시 구성됨",
+      "Active: ALL, Y, N 중 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "title": "버튼",
+     "lines": [
+      "Insert(F8), Delete(F9), Save(F7): Packer 탭에서만 동작함",
+      "Delete: 이미 저장된 행을 고르면 \"신규 입력 (Insert) 한 행만 삭제할 수 있습니다.\" 메시지 표시",
+      "Save: 바뀐 행이 없으면 \"수정한 내용이 없습니다.\", 저장되면 \"성공적으로 저장되었습니다.\" 메시지가 뜨고 다시 조회됨",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 기능과 같음"
+     ]
+    },
+    {
+     "no": 3,
+     "title": "Plant, Packer 탭",
+     "lines": [
+      "탭을 바꾸면 그리드 컬럼과 조회 대상이 바뀜. 화면을 열면 Plant 탭이 선택되어 있음",
+      "Search 는 선택한 탭의 데이터만 조회함"
+     ]
+    },
+    {
+     "no": 4,
+     "title": "그리드",
+     "lines": [
+      "Plant 탭: Div, Plant Site Code, Plant Site, Building Code, Building, Operation Code, Operation, Line Code, Line, Line Setup Group, Electrode Type, Valid 를 보여줌. 입력 불가",
+      "Packer 탭 필수 입력: Plant Site Code, Line Code, Line, Active, Rack(제목 앞 빨간 점)",
+      "Plant Site Code, Line Code, Rack 은 신규 행에서만 입력됨. 저장된 행은 Line, Active, SCS Prod Amend 만 고칠 수 있음",
+      "Plant Site Code: 신규 행에서 OSP Plant Site 콤보로 고르며, 고르면 Plant Site 가 채워짐",
+      "Insert 하면 Div 는 조회한 Division, Active 는 Y, Rack 은 N 으로 채워짐",
+      "Rack 을 Y 로 바꾸면 저장되는 Operation 값 끝에 _R1 이 붙음",
+      "Active, Rack, SCS Prod Amend: Y 또는 N"
+     ]
+    }
+   ]
+  }
+ ],
+ "overview": [
+  "Division 별 공장 라인(Plant)을 조회하고 Packer 라인을 등록하는 SCP 기준정보 화면임",
+  "위쪽 조회 조건, 버튼 줄, Plant 탭과 Packer 탭으로 나뉜 그리드 1개로 구성됨. Plant 탭은 조회 전용이고 Packer 탭만 입력, 저장됨",
+  "Div 선택 → Search → Packer 탭 Insert → Plant Site Code, Line Code, Line, Rack 입력 → Save 순서로 작업함"
+ ]
+}

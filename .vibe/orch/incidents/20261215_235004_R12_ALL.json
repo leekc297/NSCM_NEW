@@ -1,0 +1,116 @@
+{
+  "id": "20261215_235004_R12_ALL",
+  "at": "2026-12-15T23:50:04+09:00",
+  "ms": 1797346204935,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-selfcheck.engine S16 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-selfcheck.engine S16 | 엔진 멈춤",
+  "count": 1,
+  "repeat": null,
+  "detail": "엔진 멈춤 · at failAll (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\vmo-engine.js:24:91) < at kill (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\vmo-engine.js:58:71) · 마지막 2026-12-15T23:47:28+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-selfcheck.engine S16 | 엔진 멈춤",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-15T23:53:49+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-15T23:57:09+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 창 다시 로드(pid 80656, 23:43:35 orch-orbit.js 다시 로드 대상, 23:48:17 R5 사건) 때 extension.js:1207 deactivate 가 vmo-engine.enable(false) → stop → kill(vmo-engine.js:58) → failAll('엔진 멈춤')으로 돌던 S16 호출을 거절함. orch-selfcheck.js:911 runCheck catch 가 의도한 종료와 엔진 고장을 가리지 않고 errlog.note 로 남겨 S5 가 새 서명 사건으로 올림. vm_error · 허용 범위 밖 파일 변경 21개: Doc/asisfacts/agent/SCP0016/_bundle.md, Doc/asisfacts/agent/SCP0016/_prompt.txt, Doc/asisfacts/agent/SCP0017/_gate.csv, Doc/asisfacts/agent/SCP0017/_response2_1.md, Doc/asisfacts/agent/SCP0017/business_analysis.md, Doc/asisfacts/agent/SCP0017/screen_design.md, Doc/asisfacts/agent/SCP0017/unit_test.md, Doc/asisfacts/agent/SCP0084/_bundle.md · 개선안 등록 20261215235709_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-15T23-53-56_claude_orch.log",
+      "sec": 188,
+      "turns": 11,
+      "costUsd": 0.9281654,
+      "files": []
+    },
+    {
+      "at": "2026-12-15T23:57:19+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261215235709_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-15T23:59:52+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라졌지만 개선안 20261215235709_INC 대기라 닫지 않음(개선안 대기)",
+      "grade": "A"
+    }
+  ],
+  "waitWhy": "",
+  "waitAt": "",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "창 다시 로드(pid 80656, 23:43:35 orch-orbit.js 다시 로드 대상, 23:48:17 R5 사건) 때 extension.js:1207 deactivate 가 vmo-engine.enable(false) → stop → kill(vmo-engine.js:58) → failAll('엔진 멈춤')으로 돌던 S16 호출을 거절함. orch-selfcheck.js:911 runCheck catch 가 의도한 종료와 엔진 고장을 가리지 않고 errlog.note 로 남겨 S5 가 새 서명 사건으로 올림. vm_errors.jsonl engine 오류 13건 모두 같은 경로(deactivate)임.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 23:47:28 줄 호출 경로, events.jsonl 23:43~23:48 selfcheck, hotreload, R5 사건 조회",
+        "result": "deactivate → enable(false) → stop → kill 경로 확인. 창 다시 로드와 시각 일치"
+      },
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 에서 orch-selfcheck engine 오류 전체 집계(반증 확인)",
+        "result": "13건 모두 '엔진 멈춤', 13건 모두 호출 경로에 deactivate 있음. 다른 원인 0건"
+      },
+      {
+        "grade": "A",
+        "what": "vmo-engine.js 1~104줄, orch-selfcheck.js runCheck(905~915), orch-history.js collect(643~648) 읽음",
+        "result": "kill 이 사유 구분 없이 '엔진 멈춤'으로 거절함. 두 호출처 catch 가 모두 errlog.note 를 남김"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. tools/VibeManager 수정은 C 등급이라 개선안 반영 뒤 게이트가 검증함. 반영 전 측정값: vm_errors.jsonl engine '엔진 멈춤' 13건(12-10 7건, 12-13 1건, 12-14 4건, 12-15 1건), 13건 모두 deactivate 경로. 조회 시각 2026-12-15 23:5x",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "VMO 엔진을 창 종료로 끈 경우 점검, 이력 취합 호출 거절을 VM 오류로 기록하지 않음",
+      "evidence": "vm_errors.jsonl 2026-12-15T23:47:28 orch-selfcheck 'engine S16' 엔진 멈춤 호출 경로 = vmo-engine.js:24 failAll < :58 kill < :63 stop < :21 enable < extension.js deactivate(:1207). events.jsonl 23:43:35 selfcheck.hotreload reload=[orch-orbit.js], 23:48:17 R5 '창 다시 로드로 끊긴 실행 1건'. 같은 경로 오류 누계 13건(점검 번호마다 서명이 달라 사건이 따로 올라옴). orch-selfcheck.js:911 runCheck catch, orch-history.js:646 collect catch 가 사유 구분 없이 errlog.note 를 남김",
+      "targets": [
+        "tools/VibeManager/vmo-engine.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_vmo_engine.js"
+      ],
+      "newFiles": [],
+      "deletes": [],
+      "before_after": "전: kill(e) 가 항상 new Error('엔진 멈춤')으로 거절하고, 호출처가 errlog.note 를 남기고 같은 프로세스에서 점검을 다시 돌림. 후: kill(e, why, code) 로 사유를 받음. stop() 은 '엔진 끝냄(창 닫힘)' 과 err.code='ENGINE_STOPPED' 로 거절함. 시간 초과 kill 은 종전 문구를 쓰고 code 를 붙이지 않음. orch-selfcheck runCheck, orch-history collect catch 는 code ENGINE_STOPPED 이면 errlog.note 를 건너뜀. 같은 프로세스 재실행은 종전대로 둠. 시간 초과와 엔진 종료(exit) 기록은 그대로 둠",
+      "verify": "node tools/VibeManager/test/t_vmo_engine.js 에 시험 추가: enable(true) → 오래 걸리는 call → enable(false) 일 때 거절 오류 code === 'ENGINE_STOPPED'. 시간 초과 거절에는 code 가 없음. orch-selfcheck runCheck 가 ENGINE_STOPPED 를 받으면 errlog.note 를 부르지 않음(가짜 errlog 로 호출 0번 확인). 반영 전 측정값: engine '엔진 멈춤' 누계 13건. 기대값: 반영 뒤 창 다시 로드 때 vm_errors.jsonl 에 orch-selfcheck 'engine S*' 엔진 멈춤 줄 0건, 이 원인의 R12 S5 사건 0건",
+      "rollback": "대상 4개 파일을 반영 전 백업으로 되돌리고 설치 폴더에 다시 복사함",
+      "level": "L2",
+      "levelWhy": "원인 함수 1곳(vmo-engine.js kill 사유 구분 없음, 호출처 catch 2곳)의 결함임. 13건이 점검 번호별 서명으로 나뉘어 있으나 고친 적이 없어 재발 조건(고친 뒤 다시 남)에 해당하지 않음. 같은 서명 과거 사건 0건",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12|S5|orch-selfcheck.engine"
+        ],
+        "funcs": [
+          "tools/VibeManager/vmo-engine.js:kill",
+          "tools/VibeManager/orch-selfcheck.js:runCheck",
+          "tools/VibeManager/orch-history.js:collect"
+        ],
+        "events": []
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261215235709_INC",
+  "autoRec": "2026-12-15T23:57:19+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261215235709_INC",
+    "at": "2026-12-15T23:57:19+09:00"
+  },
+  "progressAt": "2026-12-15T23:57:19+09:00",
+  "gone": true
+}

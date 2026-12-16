@@ -1,5 +1,5 @@
 {
- "_note": "작업 고르기 Routine work(정형업무) 목록. 2026-12-04 사용자 지시로 DB > 속도개선 아래(대분류 이름 DB보완 → DB, 같은 날 사용자 지시) BATCH JOB 속도개선, UI 속도개선 등록. 대분류(cat1) > 중분류(cat2) > 상세(items). text = 입력 칸에 채울 글, ui = VMU 창에도 보임. fields 가 있으면 누를 때 입력 POPUP(VS Code 상단 입력 상자 안 씀). fields 형식 = multi(여러 개 입력 또는 목록 선택), one(1개 입력 또는 목록 선택), radio(choices 중 1개), checks(src 목록 여러 개 선택, dep = 목록을 거르는 앞 칸), text(글). src = routine_options.json 의 batch, screens, parts(scripts/routine_options.py 가 사내 DB 에서 만듦). default CUR_ID = VMU 지금 화면. text 의 {칸 key} 자리에 값이 들어가고, 값이 빈 칸이 있는 줄은 빠짐. 고친 뒤 node task-pick.js --build <프로젝트 루트> 2026-12-08 사용자 지시로 문서 > 사용설명서 아래 UI 사용설명서(AS-ISvsTO-BE) 등록(같은 날 이름 변경). 같은 날 VMW 사용자 매뉴얼, 운영자 매뉴얼도 문서 > 사용설명서 아래 등록. 같은 날 사용자 지시로 문서 정형업무는 VMA 에만 보임(ui false).",
+ "_note": "작업 고르기 Routine work(정형업무) 목록. 2026-12-04 사용자 지시로 DB > 속도개선 아래(대분류 이름 DB보완 → DB, 같은 날 사용자 지시) BATCH JOB 속도개선, UI 속도개선 등록. 대분류(cat1) > 중분류(cat2) > 상세(items). text = 입력 칸에 채울 글, ui = VMU 창에도 보임. fields 가 있으면 누를 때 입력 POPUP(VS Code 상단 입력 상자 안 씀). fields 형식 = multi(여러 개 입력 또는 목록 선택), one(1개 입력 또는 목록 선택), radio(choices 중 1개), checks(src 목록 여러 개 선택, dep = 목록을 거르는 앞 칸), text(글). src = routine_options.json 의 batch, screens, parts(scripts/routine_options.py 가 사내 DB 에서 만듦). default CUR_ID = VMU 지금 화면. text 의 {칸 key} 자리에 값이 들어가고, 값이 빈 칸이 있는 줄은 빠짐. 고친 뒤 node task-pick.js --build <프로젝트 루트> 2026-12-08 사용자 지시로 문서 > 사용설명서 아래 UI 사용설명서(AS-ISvsTO-BE) 등록(같은 날 이름 변경). 같은 날 VMW 사용자 매뉴얼, 운영자 매뉴얼도 문서 > 사용설명서 아래 등록. 같은 날 사용자 지시로 문서 정형업무는 VMA 에만 보임(ui false). 2026-12-16 R555 로 VMW 문서 업무 📝 문서 생성, 📐 UI 설계서도 문서 > 화면 문서 아래 등록(ui false).",
  "tree": [
   {
    "cat1": "DB",
@@ -237,6 +237,77 @@
         }
        ],
        "text": "운영자 매뉴얼을 만듭니다. VMW 업무 '🛠 운영자 매뉴얼'(체인 opsmanual)과 같은 순서로 진행해 주세요.\n모듈: {모듈}\n작성자: {작성자}\n작성일: {작성일}\nVersion: {버전}\n운영자 매뉴얼 양식: {양식}\n출력 형식: {형식}\n모듈마다 문서 1개를 만들고 DM, SCP, SSP, SYSTEM 순서로 진행해 주세요. 배치, 잡, 로직 기준은 TO-BE 만 씁니다.\n1. 모듈마다 Doc/OpsManual/<모듈>/_inputs.json 에 위 값을 써 주세요(키 author, date, version, template, formats). 비운 값은 기존 _inputs.json 값을 그대로 둡니다. formats 값은 출력 형식 PPTX = [\"pptx\"], PPTX + PDF = [\"pptx\", \"pdf\"], PPTX + Google Slides = [\"pptx\", \"gslides\"] 입니다.\n2. python tools/Docs/ops_manual.py prep --module <모듈>\n3. 내용은 tools/VibeManager/quick.json 의 '🛠 운영자 매뉴얼' 업무 steps 의 claude 글 기준으로 Doc/OpsManual/<모듈>/content/chapters.json 에 써 주세요.\n4. python tools/Docs/ops_manual.py check --module <모듈> 의 [FAIL] 이 0건이 될 때까지 '🛠 운영자 매뉴얼 내용 보완' 업무 글 기준으로 고쳐 주세요.\n5. python tools/Docs/ops_manual.py build --module <모듈> 로 만들고 결과 파일 링크를 알려 주세요."
+      }
+     ]
+    },
+    {
+     "cat2": "화면 문서",
+     "items": [
+      {
+       "label": "문서 생성",
+       "desc": "정형업무 · VMW 📝 문서 생성과 같은 순서 · 화면별 분석서, 설계서, 테스트 MD + Excel",
+       "ui": false,
+       "fields": [
+        {
+         "key": "화면ID",
+         "label": "화면 ID",
+         "type": "multi",
+         "src": "screens",
+         "groups": "prefix",
+         "required": true,
+         "default": "CUR_ID",
+         "placeholder": "예: SSP0046, SSP0021"
+        },
+        {
+         "key": "작성자",
+         "label": "작성자",
+         "type": "text",
+         "placeholder": "예: 조재훈"
+        },
+        {
+         "key": "작성일",
+         "label": "작성일(없으면 오늘)",
+         "type": "text",
+         "placeholder": "예: 2026-12-16"
+        }
+       ],
+       "text": "화면 문서를 만듭니다. VMW 업무 '📝 문서 생성'(체인 docs)과 같은 순서로 진행해 주세요.\n화면 ID: {화면ID}\n작성자: {작성자}\n작성일: {작성일}\n화면마다 아래 순서로 진행해 주세요. 생성 절차는 거치지 않고 이미 있는 UI 를 그대로 문서화합니다.\n1. 화면마다 Doc/gen/<화면ID>/_doc_inputs.json 에 위 값을 써 주세요(키 author, date). 비운 값은 기존 값을 그대로 둡니다.\n2. AS-IS 파싱(Doc/asisfacts/screens/<화면ID>/<화면ID>_summary.md 가 없을 때만), AS-IS 실측(Doc/asislive/<화면ID>/latest.json 이 없을 때만)을 해 주세요.\n3. 문서 사전 준비(TO-BE 파싱, TO-BE 메타 최신화) 뒤 분석서, 설계서, 테스트 MD 를 써 주세요.\n4. Doc/recon/대사표_화면.csv 에 이 화면 행이 없을 때만 대조표를 갱신해 주세요.\n5. 문서 Excel(Doc/화면설계서, Doc/화면분석서, Doc/단위테스트)을 만들고 결과 파일 링크를 알려 주세요."
+      },
+      {
+       "label": "UI 설계서",
+       "desc": "정형업무 · VMW 📐 UI 설계서와 같은 순서 · 화면별 분석서 → UI 캡처를 넣은 UI 설계서",
+       "ui": false,
+       "fields": [
+        {
+         "key": "화면ID",
+         "label": "화면 ID",
+         "type": "multi",
+         "src": "screens",
+         "groups": "prefix",
+         "required": true,
+         "default": "CUR_ID",
+         "placeholder": "예: SSP0046, SSP0021"
+        },
+        {
+         "key": "작성자",
+         "label": "작성자",
+         "type": "text",
+         "placeholder": "예: 조재훈"
+        },
+        {
+         "key": "작성일",
+         "label": "작성일(없으면 오늘)",
+         "type": "text",
+         "placeholder": "예: 2026-12-16"
+        },
+        {
+         "key": "캡처",
+         "label": "UI 캡처 파일 경로(사용자 매뉴얼 캡처가 없는 화면만. PPTX, DOCX, ZIP, 그림. 여러 개는 쉼표. 비우면 지난 값)",
+         "type": "text",
+         "placeholder": "예: C:/Users/LG/Downloads/LGES-Next 화면 정의서 20260930 v1.0.pptx"
+        }
+       ],
+       "text": "UI 설계서를 만듭니다. VMW 업무 '📐 UI 설계서'(체인 uidesign)와 같은 순서로 진행해 주세요.\n화면 ID: {화면ID}\n작성자: {작성자}\n작성일: {작성일}\nUI 캡처: {캡처}\n화면마다 아래 순서로 진행해 주세요.\n1. 화면마다 Doc/UIDesign/<화면ID>/_inputs.json 에 위 값을 써 주세요(키 author, date, captures). 비운 값은 기존 값을 그대로 둡니다. UI 캡처는 사용자 매뉴얼 캡처(Doc/UserManual/<모듈>/captures)가 없는 화면만 씁니다.\n2. 준비(AS-IS, TO-BE 분석 자료, 사내 DB 배선, UI 캡처)와 자료 찾기(GSCM 파일, 공통 파일, AS-IS 프로시저, 메시지, 콤보 위치)를 해 주세요.\n3. tools/Docs/ui_design_analysis.md 를 따라 Doc/UIDesign/<화면ID>/content/analysis.json 을 쓰고, 검사 실패 항목은 '📐 UI 설계서 내용 보완 (check 실패 항목)' 업무 글 기준으로 고친 뒤 분석서 Excel(Doc/화면분석서)을 만들어 주세요.\n4. tools/Docs/ui_design_design.md 를 따라 Doc/UIDesign/<화면ID>/content/design.json 을 쓰고, 검사 실패 항목은 같은 보완 업무 글 기준으로 고친 뒤 UI 설계서 Excel(Doc/화면설계서)을 만들고 결과 파일 링크를 알려 주세요."
       }
      ]
     }

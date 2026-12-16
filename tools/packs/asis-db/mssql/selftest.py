@@ -49,6 +49,35 @@ class FakeConn:
         return FakeCursor(self.rows)
 
 
+class PymssqlCursor:
+    """pymssql 커서 흉내. execute(sql, params) 로 받은 인자를 그대로 남김."""
+    def __init__(self, rows, calls):
+        self.rows = rows
+        self.calls = calls
+
+    def execute(self, sql, *args):
+        SQLS.append(sql)
+        if contract._WRITE_WORD.search(sql):
+            WRITES.append(sql)
+        self.calls.append((sql, args))
+
+    def fetchall(self):
+        return self.rows
+
+
+class PymssqlConn:
+    """모듈 이름이 pymssql 인 가짜 연결. contract._select 의 pymssql 갈래를 지나게 함."""
+    def __init__(self, rows):
+        self.rows = rows
+        self.calls = []
+
+    def cursor(self):
+        return PymssqlCursor(self.rows, self.calls)
+
+
+PymssqlConn.__module__ = 'pymssql._mssql'
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix='mssql_pack_st_')
     try:
@@ -112,6 +141,11 @@ def main():
             check('SELECT 아닌 문장 차단', False)
         except PermissionError:
             check('SELECT 아닌 문장 차단', True)
+        pc = PymssqlConn([('UP_A',)])
+        rows = contract._select(pc, "SELECT name FROM sys.objects WHERE name LIKE ? AND type = '5%'", ('UP_%',))
+        want_sql = "SELECT name FROM sys.objects WHERE name LIKE %s AND type = '5%%'"
+        check('pymssql 연결 = %s 문장, 인자 튜플 1개',
+              rows == [('UP_A',)] and pc.calls == [(want_sql, (('UP_%',),))], str(pc.calls))
         check('보낸 SQL 이 SELECT 만', SQLS and all(s.lstrip().upper().startswith('SELECT') for s in SQLS), f'{len(SQLS)}건')
 
         # 6. execLog(임시 실측 폴더)

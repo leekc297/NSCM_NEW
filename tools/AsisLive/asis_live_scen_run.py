@@ -148,12 +148,122 @@ def plan(mid):
         if d["todo"] == 0: continue
         off = off_main(mid, c, d["files"])
         if c in alias: skipped.append({"control": c, "why": "처리기 이름(컨트롤 아님) · 처리기가 연결된 컨트롤 %s" % ", ".join(alias[c]), "scenarios": d["todo"]})   # 분기는 연결된 컨트롤의 scenarios 에도 들어 있다
-        elif off: skipped.append({"control": c, "why": "팝업 분기 · 메인 화면에 없는 컨트롤(원문 %s)" % ", ".join(off), "scenarios": d["todo"]})
+        elif off:
+            sv = "저장 계열" if ("저장" in d["types"] or any(SAVE.search(e) for e in d["eps"]) or SAVE.search(c)) else "파일·Excel·인쇄" if SKIPNAME.search(c) else "상태 변경 가능성" if RISKY.search(c) else ""
+            skipped.append({"control": c, "why": "팝업 분기 · 메인 화면에 없는 컨트롤(원문 %s)" % ", ".join(off), "scenarios": d["todo"], "files": off, "ids": list(d["ids"]), "name_rule": sv})   # 2026-12-16 files, ids, name_rule = popup_plan 이 팝업 안 버튼 실행 대상으로 씀
         elif "저장" in d["types"] or any(SAVE.search(e) for e in d["eps"]) or SAVE.search(c): skipped.append({"control": c, "why": "저장 계열 분기로 이어짐", "scenarios": d["todo"]})
         elif SKIPNAME.search(c): skipped.append({"control": c, "why": "파일·Excel·인쇄 버튼(이름 규칙)", "scenarios": d["todo"]})
         elif RISKY.search(c): skipped.append({"control": c, "why": "상태 변경·실행 가능성(이름 규칙) — 확인 후 실행", "scenarios": d["todo"]})
         else: todo.append({"control": c, "scenarios": d["ids"]})
     return todo, skipped
+
+
+_HDR = re.compile(r"(?:override|private|protected|public|internal)[^\n;{=]*?\b(\w+)\s*\([^)]*\)\s*\{")
+
+
+def _enclosing(code, pos):
+    """pos 를 감싼 메서드 이름(그 앞 마지막 메서드 머리) — 없으면 None"""
+    last = None
+    for m in _HDR.finditer(code, 0, pos): last = m.group(1)
+    return last
+
+
+def popup_openers(mid, pcls, depth=2):
+    """메인 폼 원문에서 팝업 클래스(pcls)를 new 하는 메서드 → 그 메서드를 부르는 버튼·셀 (2026-12-16 · 개선안 20261213074658_SELF).
+    반환 [{"kind": "button", "control": X, "via": 메서드} | {"kind": "cell", "grid": G, "handler": 메서드, "double": bool}].
+    처리기 이름 X_Click, Designer 연결(this.X.Click += … 메서드), 셀 처리기 G_CellClick/G_CellDoubleClick 순서로 본다. 다른 메서드가 부르면 depth 단계까지 호출자를 따라간다"""
+    _f, code = main_form_code(mid)
+    if not code: return []
+    out, seen = [], set()
+    todo = [_enclosing(code, m.start()) for m in re.finditer(r"\bnew\s+(?:[\w.]+\.)?%s\s*\(" % re.escape(pcls), code)]
+    for lv in range(depth + 1):
+        nxt = []
+        for meth in [x for x in todo if x and x not in seen]:
+            seen.add(meth)
+            mc = re.match(r"^(\w+?)_Click$", meth)
+            wired = re.findall(r"this\.(\w+)\.Click\s*\+=\s*(?:new\s+[\w.]+\s*\(\s*)?(?:this\.)?%s\b" % re.escape(meth), code)
+            cell = re.match(r"^(\w+?)_Cell(Double)?Click$", meth)
+            if cell:
+                if not any(o.get("handler") == meth for o in out): out.append({"kind": "cell", "grid": cell.group(1), "handler": meth, "double": bool(cell.group(2))})
+                continue
+            btns = sorted(set(wired) | ({mc.group(1)} if mc and re.search(r"\b%s\b" % re.escape(mc.group(1)), code) else set()))
+            if btns: out += [{"kind": "button", "control": b, "via": meth} for b in btns if not any(o.get("control") == b for o in out)]; continue
+            if lv < depth: nxt += [_enclosing(code, m.start()) for m in re.finditer(r"(?<![\w.])(?:this\.)?%s\s*\(" % re.escape(meth), code) if _enclosing(code, m.start()) != meth]
+        todo = nxt
+    return out
+
+
+def popup_plan(mid, skipped=None):
+    """plan() 이 '팝업 분기'로 건너뛴 컨트롤 중 팝업을 연 상태에서 누를 대상 (2026-12-16).
+    저장 계열·파일·상태 변경 이름 규칙은 메인 화면 버튼과 같게 적용해 누르지 않는다. 팝업을 여는 버튼·셀을 원문에서 찾지 못한 컨트롤도 따로 남긴다.
+    반환 (대상 [{"control", "popups": [{"form", "openers"}], "scenarios"}], 건너뜀 [{"control", "why"}])"""
+    if skipped is None: skipped = plan(mid)[1]
+    todo, left = [], []
+    for s in skipped:
+        if not s.get("files"): continue
+        if s.get("name_rule"): left.append({"control": s["control"], "why": "팝업 안 버튼 · %s 분기(이름 규칙) — 누르지 않음" % s["name_rule"]}); continue
+        pops = []
+        for fn in s["files"]:
+            cls = os.path.splitext(fn)[0]; op = popup_openers(mid, cls)
+            if op: pops.append({"form": cls, "openers": op})
+        if pops: todo.append({"control": s["control"], "popups": pops, "scenarios": s.get("ids") or []})
+        else: left.append({"control": s["control"], "why": "팝업 안 버튼 · 팝업을 여는 버튼·셀을 메인 원문에서 찾지 못함(원문 %s)" % ", ".join(s["files"]), "no_opener": True, "scenarios": s.get("ids") or []})
+    return todo, left
+
+
+def open_popup(host, opener):
+    """팝업을 여는 버튼 누르기 또는 셀 클릭(닫지 않음) → act 응답"""
+    if opener["kind"] == "button": return host.send("act", timeout=120, click=opener["control"], wait=8, close_popup="0")
+    return host.send("act", timeout=120, grid=opener["grid"], sheet="0", cell="0,0", double="1" if opener.get("double") else "0", wait=8, close_popup="0")
+
+
+def run_popup_btn(host, mid, group):
+    """팝업 안 버튼 분기(2026-12-16): 메인 화면 조회 뒤 팝업을 여는 버튼·셀로 팝업을 열고(닫지 않음), 팝업 안 버튼을 누른 뒤 팝업·대화상자·호출·그리드 변화를 기록하고 닫는다. 저장하지 않는다"""
+    todo, left = popup_plan(mid)
+    todo = only_todo(mid, todo)
+    out = {"id": mid, "group": group, "popbtn": True, "acts": [], "skipped": left, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+    if not todo: out["note"] = "팝업 안에서 누를 버튼 없음"; return out, []
+    if not open_and_find(host, mid, out): close_screen(host, out); return out, []
+    host.send("policy", timeout=30, dialogs="no")
+    calls = []; xb = X.snap()
+    for it in todo:
+        c = it["control"]; done = False
+        for pp in it["popups"]:
+            for op in pp["openers"]:
+                t1 = R.now(); d0 = len((host.send("dialogs", timeout=30).get("dialogs") or []))
+                ro = open_popup(host, op)
+                forms = host.send("ping", timeout=30).get("forms") or []
+                live = [p.get("form") for p in (ro.get("popups") or []) if p.get("form") in forms]
+                pf = pp["form"] if pp["form"] in forms else (live[-1] if live else None)
+                a = {"control": c, "kind": "popbtn", "popup": pf, "expected_form": pp["form"], "opener": op, "open_ok": bool(ro.get("ok")), "open_error": ro.get("error"), "scenarios": it["scenarios"]}
+                if not pf:
+                    a["note"] = "팝업이 열리지 않음(%s)" % (op.get("control") or op.get("handler")); R.wait_quiet(t1, 3, 90); sweep(host, out, c)
+                    cs = R.parse_dbprofile(t1, R.now())
+                    for x in cs: x["phase"] = "action:popbtn_open:" + c
+                    calls += cs; out["acts"].append(a)
+                    print("   %s · 팝업 %s 열지 못함(%s)" % (c, pp["form"], op.get("control") or op.get("handler")), flush=True)
+                    if out.get("restart"): break
+                    continue
+                g0 = grid_snap_form(host, pf, rows=20); t2 = R.now()
+                rr = host.send("act", timeout=120, form=pf, click=c, wait=8, close_popup="0")
+                R.wait_quiet(t2, 3, 120)
+                n, _s = R.db_inflight()
+                if n: R.wait_db_clear(900)
+                forms2 = host.send("ping", timeout=30).get("forms") or []
+                a.update({"ok": bool(rr.get("ok")), "error": rr.get("error"), "popups": [p.get("form") for p in (rr.get("popups") or []) if p.get("form") not in ("ProgressForm",)],
+                          "grid_changes": grid_diff(g0, grid_snap_form(host, pf, rows=20)) if pf in forms2 else [], "popup_closed": pf not in forms2})
+                late = sweep(host, out, c); cs = R.parse_dbprofile(t1, R.now())
+                for x in cs: x["phase"] = "action:popbtn:" + c
+                calls += cs
+                a["late_popups"] = late; a["calls"] = [x.get("sp") for x in cs if "UP_FX_" not in str(x.get("sp"))][:20]
+                a["dialogs"] = [{"text": (x.get("text") or "")[:200], "action": x.get("action")} for x in (host.send("dialogs", timeout=30).get("dialogs") or [])[d0:]]
+                X.close_new(xb, X.host_pids()); out["acts"].append(a); done = True
+                print("   %s · 팝업 %s(연 것 %s) · %s · 호출 %d · 메시지 %d" % (c, pf, op.get("control") or op.get("handler"), "실행" if rr.get("ok") else "실패 " + str(rr.get("error"))[:80], len(cs), len(a["dialogs"])), flush=True)
+                break
+            if done or out.get("restart"): break
+        if out.get("restart"): print("   남은 창을 닫지 못함 → 이 화면 중단", flush=True); break
+    close_screen(host, out)
+    return out, calls
 
 
 def pressed_before(mid):
@@ -1767,12 +1877,19 @@ def print_plan(ids, conds, cells, edit):
         else:
             base = [{"control": c, "scenarios": ids_of(m, c)} for c in need_edit(m)] if edit else plan(m)[0]
             tg = only_todo(m, base); n = {x for t in tg for x in t["scenarios"]}; what = "버튼 %d" % len(tg)
-        print("[%s] 계획 · %s · 실행 분기 %d" % (m, what, len(n)), flush=True)
+        extra = ""
+        if not conds and not cells and not edit:             # 2026-12-16 팝업 안 버튼(--popbtn 단계 대상)은 메인 버튼과 따로 센다
+            pt, pl = popup_plan(m); pt = only_todo(m, pt)
+            no = only_todo(m, [x for x in pl if x.get("no_opener")])
+            extra = " · 팝업 안 버튼 %d(여는 버튼·셀 찾음 %d: %s · 못 찾음 %d: %s) · 실행 분기 %d · 이름 규칙으로 뺀 팝업 안 버튼 %d" % (
+                len(pt) + len(no), len(pt), ", ".join(t["control"] for t in pt) or "-", len(no), ", ".join(t["control"] for t in no) or "-",
+                len({x for t in pt for x in t["scenarios"]}), len([x for x in pl if not x.get("no_opener")]))
+        print("[%s] 계획 · %s · 실행 분기 %d%s" % (m, what, len(n), extra), flush=True)
     return 0
 
 
 KNOWN_OPTS = {"--group", "--groups-list", "--division", "--preset", "--conds", "--cells", "--states", "--pick", "--insert", "--violate",
-              "--pickbtn", "--msgbtn", "--msgcell", "--edit", "--no-sheets", "--plan"}   # --only=<목록 파일> 은 앞부분으로 따로 허용(asis_live_screen.py 가 붙임)
+              "--pickbtn", "--popbtn", "--msgbtn", "--msgcell", "--edit", "--no-sheets", "--plan"}   # --only=<목록 파일> 은 앞부분으로 따로 허용(asis_live_screen.py 가 붙임)
 HELP_OPTS = {"--help", "-h"}
 
 
@@ -1833,6 +1950,7 @@ def main():
         if not presets or any(x is None for x in presets): print("[ERROR] --preset 형식: 이름=iN | 이름=cT | 이름=cF | 이름=kN (여러 개는 ; 로 나눔)"); return 2
     conds = "--conds" in av; cells = "--cells" in av; states = "--states" in av; picks = "--pick" in av; inserts = "--insert" in av; violates = "--violate" in av
     pickbtns = "--pickbtn" in av; picks = picks and not pickbtns; msgbtns = "--msgbtn" in av; msgcells = "--msgcell" in av
+    popbtns = "--popbtn" in av                               # 2026-12-16 팝업을 연 상태에서 팝업 안 버튼 누르기
     edit = "--edit" in av
     global ONLY
     ONLY = only_ids(av)                                      # 2026-12-03 --only=<목록 파일> · run, conds, cells, 수정 모드 재실행에 적용
@@ -1855,10 +1973,13 @@ def main():
     if msgcells and not any(msg_cell_spec(m) for m in ids):
         for m in ids: print("[%s] 경로 메시지 셀 시나리오 없음 — 런처를 띄우지 않음" % m)
         return 0
+    if popbtns and not any(only_todo(m, popup_plan(m)[0]) for m in ids):
+        for m in ids: print("[%s] 팝업 안에서 누를 버튼 없음 — 런처를 띄우지 않음" % m)
+        return 0
     if msgbtns and not any(msg_buttons(m) for m in ids):
         for m in ids: print("[%s] 미관찰 버튼 경로 메시지 없음 — 런처를 띄우지 않음" % m)
         return 0
-    if not conds and not cells and not states and not picks and not pickbtns and not msgbtns and not msgcells and not inserts and not violates and not edit and divs == [""] and presets == [None] and not group and not any(only_todo(m, plan(m)[0]) for m in ids):
+    if not conds and not cells and not states and not picks and not pickbtns and not popbtns and not msgbtns and not msgcells and not inserts and not violates and not edit and divs == [""] and presets == [None] and not group and not any(only_todo(m, plan(m)[0]) for m in ids):
         for m in ids: print("[%s] 누를 버튼 없음 · 건너뛴 버튼 %d — 런처를 띄우지 않음" % (m, len(plan(m)[1])))
         return 0
     if not R.acquire_lock("scenrun"): print("[ERROR] 다른 AS-IS 실측이 끝나지 않음"); return 3
@@ -1885,7 +2006,7 @@ def main():
                 if "" in dlist: print("[%s] [ERROR] sheet_data_cond.json 에 행 있는 Division 없음 — tools/Harness/verify/sheet_data_cond.py %s 먼저" % (mid, mid), flush=True); return 2
                 print("[%s] 시트 데이터 조건 Division %s" % (mid, ",".join(dlist)), flush=True)
             jobs += [(mid, dv, pz, job_sheet.get((mid, dv), "")) for dv in dlist for pz in presets]
-            if divs == [""] and "--no-sheets" not in av and not (msgbtns or msgcells):
+            if divs == [""] and "--no-sheets" not in av and not (msgbtns or msgcells or popbtns):
                 # 11-17 배치 자동: 기본 탭 밖(TabPage 순번 ≠ 0) 시트는 그 탭으로 가서 한 번 더 실행한다 — 사람이 시트를 지정하지 않는다.
                 #   탭 경로 = asis_live_sheet_nav(정적 사실) · Division = 기록된 데이터 조건(data_find.json → sheet_data_cond.json) · 없으면 조회 뒤 ensure_rows 가 찾는다
                 import asis_live_sheet_nav as SN
@@ -1897,8 +2018,8 @@ def main():
             if jsheet: SHEET_TARGET[mid] = jsheet
             else: SHEET_TARGET.pop(mid, None)
             print("[%s] 그룹 %s%s%s%s" % (mid, cur, (" · Division " + division) if division else "", (" · 조건 " + preset["label"]) if preset else "", " · 조건 값 변경 분기" if conds else " · 셀 클릭 분기" if cells else ""), flush=True)
-            if msgbtns or msgcells:
-                out, calls = run_msg_btn(host, mid, cur) if msgbtns else run_msg_cell(host, mid, cur); kd = "msgbtn" if msgbtns else "msgcell"
+            if msgbtns or msgcells or popbtns:
+                out, calls = run_popup_btn(host, mid, cur) if popbtns else run_msg_btn(host, mid, cur) if msgbtns else run_msg_cell(host, mid, cur); kd = "popbtn" if popbtns else "msgbtn" if msgbtns else "msgcell"
                 d = P("Doc", "asislive", mid, "run_%s_acts_%s" % (time.strftime("%Y%m%d_%H%M%S"), kd)); os.makedirs(d, exist_ok=True)
                 json.dump({"calls": calls}, open(os.path.join(d, "calls.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
                 json.dump(out, open(os.path.join(d, "acts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)

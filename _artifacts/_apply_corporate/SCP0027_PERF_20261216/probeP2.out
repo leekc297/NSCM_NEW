@@ -1,0 +1,32 @@
+V0 0 (486, 996156615483) 3.55
+V0 1 (486, 996156615483) 3.09
+XB XC) USE_NL(XA XB XC) INDEX(XA IX03_SCM_MST_MODEL_BOM) USE_HASH(XD) 
+| Id  | Operation                                            | Name                            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+|   0 | SELECT STATEMENT                                     |                                 |      1 |        |      1 |00:00:03.09 |     446K|       |       |          |
+|   1 |  SORT AGGREGATE                                      |                                 |      1 |      1 |      1 |00:00:03.09 |     446K|       |       |          |
+|* 19 |           INDEX RANGE SCAN                           | IX03_SCM_MST_MODEL_BOM          |    227 |     15 |  18951 |00:00:00.01 |     972 |       |       |          |
+|  20 |          TABLE ACCESS BY INDEX ROWID                 | SCM_MST_MODEL_BOM               |  18951 |     36 |  18951 |00:00:00.02 |   15998 |       |       |          |
+R4 0 (486, 996156615483) 6.66
+R4 1 (486, 996156615483) 6.09
+XB XC) USE_NL(XA XB XC) INDEX(XA IX03_SCM_MST_MODEL_BOM) USE_HASH(XD) 
+| Id  | Operation                                            | Name                            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+|   0 | SELECT STATEMENT                                     |                                 |      1 |        |      1 |00:00:06.08 |     634K|       |       |          |
+|   1 |  SORT AGGREGATE                                      |                                 |      1 |      1 |      1 |00:00:06.08 |     634K|       |       |          |
+|* 20 |                 INDEX FAST FULL SCAN                 | IX01_SCM_MST_MODEL_BOM          |      1 |   5750K|   4133K|00:00:00.59 |   99383 |       |       |          |
+|* 28 |           INDEX RANGE SCAN                           | IX03_SCM_MST_MODEL_BOM          |   1313 |     15 |    116K|00:00:00.03 |    5741 |       |       |          |
+|* 29 |          TABLE ACCESS BY INDEX ROWID                 | SCM_MST_MODEL_BOM               |    116K|      6 |  18951 |00:00:00.09 |     100K|       |       |          |
+R4_noIX03 0 (486, 996156615483) 8.53
+R4_noIX03 1 (486, 996156615483) 8.17
+XB XC) USE_NL(XA XB XC) NO_INDEX(XA IX03_SCM_MST_MODEL_BOM) 
+| Id  | Operation                                           | Name                            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+|   0 | SELECT STATEMENT                                    |                                 |      1 |        |      1 |00:00:08.15 |     809K|       |       |          |
+|   1 |  SORT AGGREGATE                                     |                                 |      1 |      1 |      1 |00:00:08.15 |     809K|       |       |          |
+|* 19 |                INDEX FAST FULL SCAN                 | IX01_SCM_MST_MODEL_BOM          |      1 |   5750K|   4133K|00:00:00.67 |   99383 |       |       |          |
+|* 30 |            TABLE ACCESS FULL                        | SCM_MST_MODEL_BOM               |      1 |   2183K|   2183K|00:00:01.32 |     282K|       |       |          |
+PB_only 0 (19, 43365673225) 1.15
+PB_only 1 (19, 43365673225) 1.14
+DIVISION_ID, PLANT_ID FROM SCM_MST_MODEL_BOM WHERE DIVISION_ID IN 
+| Id  | Operation                  | Name                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+|   0 | SELECT STATEMENT           |                        |      1 |        |      1 |00:00:01.13 |   99389 |       |       |          |
+|   1 |  SORT AGGREGATE            |                        |      1 |      1 |      1 |00:00:01.13 |   99389 |       |       |          |
+|*  9 |      INDEX FAST FULL SCAN  | IX01_SCM_MST_MODEL_BOM |      1 |   5750K|   4133K|00:00:00.63 |   99383 |       |       |          |

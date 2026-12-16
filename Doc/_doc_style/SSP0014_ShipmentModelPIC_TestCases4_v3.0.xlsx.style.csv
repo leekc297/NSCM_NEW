@@ -1,0 +1,224 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+0.개요,B9,기호,드 분기 없음 → Divis,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"컬럼 표시가 Division 계열(40, 81, 82, EE)마다 같고, AS-IS 에 특정 Division 코드 분기 없음 → Division 은 데이터 필터·권한 축으로만 작용(권한·Division CASCADE→CRUD 흐름에서 계열별 확인)",문장
+테스트,W25,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+테스트,AQ25,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 9, NA 24
+[PASS I1] t() 코드 7개 KO/EN/CN 전부 등록
+[PASS I1] [자동] KO 언어, 변경 없이 저장 → KO 수정사항 없음 알림: 기대대로 문구 '수정한 내용이 없습니다.', 저장 요청 0, 저장 요청 0, 편집기 null, 언어 시험 계정 hwayoung.lim → lang:0행·신규0·호출1·요청19 → 언어 KOR→KOR → search:0행·신규0·호출1·요청20 → save:7710행·신규0·호출2·요청22 → 언어 복원 → KOR →
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 17건 일치, 사전에 없는 문구 13건",문장
+테스트,AQ49,용어,"8, 병렬 call-proc 첫 응답",call-proc → 서버 호출(규칙 19),"판정필요 1
+[판정필요 H11] [시험 검사 CM-003: FAIL 승격 전(화면 2개 이상 사용자 확인 뒤 검사 확정 목록 status=confirmed)] T98, 병렬 call-proc 첫 응답 기준 허위 FAIL, 실측: USER_ID r0 → luping, 저장 요청 1.5초 지연 동안 로딩 표시 0회, 대조군 조회 지연 때는 35회 관측, 표본 64개·저장 구간 1514ms",문장
+테스트,W62,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,W63,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 조건·결과 모두 영문,문장
+테스트,W82,틀,것은 오류가 아니라 PASS,'A가 아니라 B' 틀 → B 만 쓰기,- SCP·SSP 화면의 컬럼(그리드·팝업 그리드) 명칭과 조회조건 명칭 'Valid' 는 'Active' 로 변경한다(일괄 적용). ① AS-IS 라벨 'Valid'(또는 'Valid*') 이 TO-BE 에서 'Active' 로 바뀐 것은 오류가 아니라 PASS 다. ② 실제 개발·보완 시 TO-BE 에 'Valid' 로 남아 있는 라벨(메타 SHEET_CO,문장
+테스트,W86,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- 제목 등록 문구, '_' 폴백/코드 노출 0",문장
+테스트,AQ86,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'Material by Division', 근거 문서 SCPSSP-16·GAP-33",문장
+테스트,AQ98,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 5, NA 1
+[PASS B1] 조회조건 From Site 후보 30건, 빈 항목 0
+[PASS B2] 조회조건 From Site 후보 30건, 중복 0
+[PASS B4] [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivision @SetChangedControl (SSP0014_ShipmentModelPIC.cs:203 ← SSP0014_ShipmentModelP
+[PASS B6] 조회조건 From Site: 다중선택 기대 true/화면 true, ALL 기대 true/화면 true, 기대 원천 AS-IS 원문 UsrCheckedList",문장
+테스트,T115,수식어,조회 버튼 모두 권한 검사,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"AS-IS 대조: A-3 events F5·조회 버튼 모두 권한 검사 진입점 7개 전수, SubTitle F5 / SearchArea 버튼·F",문장
+테스트,W126,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+테스트,AQ135,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1, NA 1
+[PASS B4] 규칙 B4 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivis | [V-33157
+[NA B8] Team·Sales Site·End Customer·Sold to·Plant Site 조회조건 없음(화면 조건: Div, From Site, Active), 원천 표준 규칙 대상 없음",문장
+테스트,AQ136,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, NA 1
+[PASS B2] [대표 측정] 같은 확인 대표 V-0a7c8441 측정 결과(dup groups 목록): 규칙 B2 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0, [V-c951c278] 조회조건 From Site: 조회조건 From Site 후보 30건, 중복 0 | [V-c8ca1844] Shipment Model PIC.FROM_SITE (From Si
+[PASS B4] 규칙 B4 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivis | [V-33157
+[NA B3] 규칙 B3 대상 일치 2행이 모두 NA: [V-b5faa296] 조회조건 From Si",문장
+테스트,AQ136,수식어,치 2행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 2, NA 1
+[PASS B2] [대표 측정] 같은 확인 대표 V-0a7c8441 측정 결과(dup groups 목록): 규칙 B2 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0, [V-c951c278] 조회조건 From Site: 조회조건 From Site 후보 30건, 중복 0 | [V-c8ca1844] Shipment Model PIC.FROM_SITE (From Si
+[PASS B4] 규칙 B4 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivis | [V-33157
+[NA B3] 규칙 B3 대상 일치 2행이 모두 NA: [V-b5faa296] 조회조건 From Si",문장
+테스트,W137,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,W138,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,AQ139,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS B4] [대표 측정] 같은 확인 대표 V-f4554768 측정 결과(dup groups 목록): 규칙 B4 판정 5행 중 FAIL 0, 판정필요 0, 미검증 0, [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO",문장
+테스트,AQ141,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA G2] 규칙 G2 대상 일치 1행이 모두 NA: [V-785fd6c6] 조회조건 Operation group: Operation group 단일 선택 콤보, ALL/다중 사양 대상 아님",문장
+테스트,AQ179,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1, NA 1
+[PASS B4] 규칙 B4 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivis | [V-33157
+[NA B5] 대상 없음, SSP0014 화면에는 AS From Site 컬럼과 Measure 후보가 없다., 검색어 AS_FROM_SITE, SCM_FCST, MKT_FCST: AS-IS 화면 소스·TO-BE 화면 폴더 14개 파일·요소 목록 0건",문장
+테스트,AQ207,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS B4] 규칙 B4 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivis | [V-33157",문장
+테스트,AQ210,수식어,치 3행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA B3] 규칙 B3 대상 일치 3행이 모두 NA: [V-b5faa296] 조회조건 From Site: [화면 초기(선택 Div=40)] AS-IS 원천에 정렬 근거(ORDER BY) 없음, 순서 기준 없음, 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivision @SetChangedControl (SSP0014_ | [V-d424a771] Shipment Mo",문장
+테스트,W223,수식어,/EN)도 모두 포함해야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 화면과 팝업의 모든 텍스트 조회조건은 부분일치(Like)로 검색되고, 콤마로 넣은 여러 값으로 조회되며, 대소문자를 구분하지 않는다. 검색 대상 컬럼(ID·명칭·영문명, 예: User Name/EN)도 모두 포함해야 한다.",문장
+테스트,W223,추상어,마로 넣은 여러 값으로 조회되,'일부 컬럼' → 컬럼명·건수 적기,"- 화면과 팝업의 모든 텍스트 조회조건은 부분일치(Like)로 검색되고, 콤마로 넣은 여러 값으로 조회되며, 대소문자를 구분하지 않는다. 검색 대상 컬럼(ID·명칭·영문명, 예: User Name/EN)도 모두 포함해야 한다.",문장
+테스트,V225,추상어,특정 값(Y/N·개,'일부 컬럼' → 컬럼명·건수 적기,특정 값(Y/N·개별 Sales Site 등)으로 조회한 뒤 다시 ALL/전체 선택으로 재조회,문장
+테스트,W227,수식어,"여러 값을 모두 조회하며,",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- Project(PROJECT_CODE)·Model/Nickname(ITEM_ID/NICK_NAME)·Owner 등 텍스트 조회조건은 대소문자를 무시해 대문자로 넣었을 때와 같은 건수가 나오고, 콤마로 넣은 여러 값을 모두 조회하며, 부분 일치(like)로도 조회되어야 한다(R10·CR-040·CR-050·CR-055).",문장
+테스트,W227,추상어,마로 넣은 여러 값을 모두 조,'일부 컬럼' → 컬럼명·건수 적기,"- Project(PROJECT_CODE)·Model/Nickname(ITEM_ID/NICK_NAME)·Owner 등 텍스트 조회조건은 대소문자를 무시해 대문자로 넣었을 때와 같은 건수가 나오고, 콤마로 넣은 여러 값을 모두 조회하며, 부분 일치(like)로도 조회되어야 한다(R10·CR-040·CR-050·CR-055).",문장
+테스트,V228,추상어,b 쉼표로 여러 값 ② 소문자,'일부 컬럼' → 컬럼명·건수 적기,"Project(PROJECT_CODE) 또는 Model/Nickname(ITEM_ID/NICK_NAME)에 ① a,b 쉼표로 여러 값 ② 소문자 값 ③ 부분 문자열을 넣고 Search(팝업 조회조건 포함)",문장
+테스트,W228,수식어,"넣은 값을 모두 조회하고,",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- Project(PROJECT_CODE)·Model/Nickname(ITEM_ID/NICK_NAME)·Owner 텍스트 조건은 쉼표로 넣은 값을 모두 조회하고, 결과에는 그 값들만 나온다(CR-040). 대소문자는 무시한다(양쪽 UPPER, R10·CR-055). 부분일치(like)로 조회한다(CR-050).",문장
+테스트,AQ230,수식어,TO-BE 모두 Inser,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS B2] 규칙 B2 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [V-c951c278] 조회조건 From Site: 조회조건 From Site 후보 30건, 중복 0 | [V-c8ca1844] Shipment Model PIC.FROM_SITE (From Site): AS-IS·TO-BE 모두 Insert 없음(AS-IS 근거 [AS-IS 원문] Insert InsertButton ",문장
+테스트,W235,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,AQ237,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS B4] 규칙 B4 판정 5행 중 FAIL 0, 판정필요 0, 미검증 0: [V-0db2d553] 조회조건 From Site: [화면 초기(선택 Div=40)] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점), 조건 동일, AS-IS만 1 ['-'], TO-BE만 0 [], 원천 UP_FX_GetCommonDataList_SCP PlantSiteByDivis | [V-bb9af",문장
+테스트,W243,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,- 팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+테스트,W259,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ259,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W266,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ266,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W273,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ273,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W280,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ280,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W287,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ287,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W294,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ294,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W301,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ301,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W308,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ308,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,W315,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'MUP647363A12,MUP647363A11' → 두 값 모두 조회",문장
+테스트,AQ315,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'MUP647363A12,MUP647363A11' → 두 값 모두 조회, 실제 2행, 'MUP647363A12' true, 'MUP647363A11' true, AS-IS 콤마 분해=true, 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",문장
+테스트,AQ334,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 21
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS",문장
+테스트,AQ334,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 21
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS",문장
+테스트,AQ334,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 21
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS",문장
+테스트,AQ334,수식어,TO-BE 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 21
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS-IS Doc\asisfacts\db\modules\dbo.SSP0014_GET_USER_ID_CHECK.sql: ORDER BY 없음, TO-BE PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK ORDER BY 없음, AS-IS·TO-BE 모두 ORDER BY 없음, 저장·검증 SP(이름 _CHE
+[NA A6] [ORDER] [CR-075 ③, sort_check NA] AS",문장
+테스트,W363,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W381,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W383,틀,있으면 오류가 아니라 TO-BE,'A가 아니라 B' 틀 → B 만 쓰기,- AS-IS 의 CHK 컬럼이 TO-BE 그리드 컬럼에 없어도 행 머리 선택기와 머리글 전체 선택이 있으면 오류가 아니라 TO-BE 룰이다(PASS 로 근거 표시). 선택기가 없으면 종전대로 FAIL. CHK 컬럼을 그대로 표시한 화면(SSP0003 등)도 정상이다.,문장
+테스트,W385,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W385,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W385,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W385,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W386,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W386,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W386,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,W386,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 컬럼 별칭표 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(컬럼 별칭표) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-",문장
+테스트,AQ399,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 7, PASS 3
+[PASS E5] OPERATION_GROUP 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] OPERATION_GROUP: AS-IS COMBO ↔ TO-BE dataType=String, dataMap=Y
+[PASS D5] OPERATION_GROUP: AS-IS COMBO(cell_rules) ↔ TO-BE dataType=1 dataMap=Y
+[NA E5] Division 기본 순회: OPERATION_GROUP 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ400,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 3
+[PASS E5] FROM_SITE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] FROM_SITE: AS-IS COMBO ↔ TO-BE dataType=String, dataMap=Y
+[PASS D5] FROM_SITE: AS-IS COMBO(cell_rules) ↔ TO-BE dataType=1 dataMap=Y
+[NA E5] Division 기본 순회: FROM_SITE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ417,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, PASS 2
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] CREATION_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: CREATION_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ421,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, PASS 2
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ428,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS C1] 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [T-3ac15cff] clbFromSite / From Site: AS-IS clbFromSite 변경 핸들러 없음(연쇄 없음), TO-BE 도 하위 조건 값 변화 없음(앞 실측: 콤보 재요청만, 선택값 유지) | [EG-a07c02b7] SSP0014 연쇄 후보 From Site: 차이 1건 모두 데이터 차이(AS-",문장
+테스트,AQ429,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 1행이 모두 NA: [T-299891aa] TEAM_LEADER / Team Leader: TEAM_LEADER: AS-IS 값 대입이 자기 칸 대입뿐(자기 칸 더블클릭 팝업 선택값, 반영은 M4·G5 에서 판정), 연쇄 채움 대상 아님, AS-IS SpdMain_CellDoubleClick:699 siMain.SetValue(e.Ro",문장
+테스트,AQ430,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS C1] 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [T-3ac15cff] clbFromSite / From Site: AS-IS clbFromSite 변경 핸들러 없음(연쇄 없음), TO-BE 도 하위 조건 값 변화 없음(앞 실측: 콤보 재요청만, 선택값 유지) | [EG-a07c02b7] SSP0014 연쇄 후보 From Site: 차이 1건 모두 데이터 차이(AS-",문장
+테스트,AQ433,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS C1] 규칙 C1 판정 2행 중 FAIL 0, 판정필요 0, 미검증 0: [T-3ac15cff] clbFromSite / From Site: AS-IS clbFromSite 변경 핸들러 없음(연쇄 없음), TO-BE 도 하위 조건 값 변화 없음(앞 실측: 콤보 재요청만, 선택값 유지) | [EG-a07c02b7] SSP0014 연쇄 후보 From Site: 차이 1건 모두 데이터 차이(AS-",문장
+테스트,AQ441,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 1행이 모두 NA: [T-299891aa] TEAM_LEADER / Team Leader: TEAM_LEADER: AS-IS 값 대입이 자기 칸 대입뿐(자기 칸 더블클릭 팝업 선택값, 반영은 M4·G5 에서 판정), 연쇄 채움 대상 아님, AS-IS SpdMain_CellDoubleClick:699 siMain.SetValue(e.Ro",문장
+테스트,AQ443,수식어,치 6행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 6행이 모두 NA: [T-3a988f9b] USER_ID / User ID: USER_ID: AS-IS 값 대입이 자기 칸 대입뿐(자기 칸 더블클릭 팝업 선택값, 반영은 M4·G5 에서 판정), 연쇄 채움 대상 아님, AS-IS SpdMain_CellDoubleClick:649 siMain.SetValue(e.Row, s | [T-23be6f89] MAIL_USE",문장
+테스트,W454,틀,er 소속팀이 아니라 SSPM(,'A가 아니라 B' 틀 → B 만 쓰기,- Team 은 Owner 소속팀이 아니라 SSPM(Sales Site+Project+Item) DEPT_ID 로 자동 세팅·표시되고 편집할 수 없다. End Customer 도 SSPM/Sales Site 기준으로 자동 매핑되고 편집할 수 없다. Energy(WH) 컬럼이 있는 화면에서는 Energy(WH)=SCM_MST_ITEM.ENERGE 로 자동 입력되,문장
+테스트,AQ454,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA C3] 규칙 C3 대상 일치 1행이 모두 NA: [T-299891aa] TEAM_LEADER / Team Leader: TEAM_LEADER: AS-IS 값 대입이 자기 칸 대입뿐(자기 칸 더블클릭 팝업 선택값, 반영은 M4·G5 에서 판정), 연쇄 채움 대상 아님, AS-IS SpdMain_CellDoubleClick:699 siMain.SetValue(e.Ro",문장
+테스트,W457,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,AQ462,기호,재조회 없음 → 콤보 재요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 2
+[PASS C1] 'Div' → '81 Automotive Battery' 변경, 콤보 재요청 4건, 하위 clbFromSite(사전 선택 'AZ Mobile Assy-') 'AZ Mobile Assy-Cell '→'​' 후보 31→28(변경), AS-IS 핸들러 CboDivision_SelectedIndexChanged, AS-IS 하위 후보 = 메모리 필터(DB 재조회 없음 → 콤보 재요청 0건 정
+[PASS C4] 조회 7710행 → 'Div' 변경('81 Automotive Battery') 후 0행(그리드별 0), 자동 재조회 0건: 기대 Div 단일 선택 변경 → 그리드 초기화(CONTRACT:CR-078, AS-IS 핸들러 초기화 없음이지만 공통 규약 우선)",문장
+테스트,AQ463,기호,[try ▸ for (,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 1
+[NA C3] OPERATION_GROUP: AS-IS 값 대입이 자기 칸 대입뿐(조회 후 자기 값 표시 변환, 표시값은 A2·H5 에서 판정), 연쇄 채움 대상 아님, AS-IS FindData_Main:358 siMain.SetValue(i, siMain.GetColumnIndex(DefColumns.OPERATION_GROUP),""Warranty"") [try ▸ for (i< dsBind",문장
+테스트,AQ475,수식어,차이 1건 모두 데이터 차,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS C1] 차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점): 조건 동일, TO-BE 27건, AS-IS 28건",문장
+테스트,AQ477,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 7, PASS 5
+[PASS D1] 기존행 r0 OPERATION_GROUP 편집=false (AS-IS 잠금)
+[PASS E5] OPERATION_GROUP 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] OPERATION_GROUP: AS-IS COMBO ↔ TO-BE dataType=String, dataMap=Y
+[PASS D1] 기존행 r0 OPERATION_GROUP 편집=false (AS-IS 잠금)",문장
+테스트,AQ478,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 6, PASS 5
+[PASS D1] 기존행 r0 FROM_SITE 편집=false (AS-IS 잠금)
+[PASS E5] FROM_SITE 신규행·기존행 모두 편집 불가: 입력 경로 없음
+[PASS D5] FROM_SITE: AS-IS COMBO ↔ TO-BE dataType=String, dataMap=Y
+[PASS D1] 기존행 r0 FROM_SITE 편집=false (AS-IS 잠금)",문장
+테스트,AQ504,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, PASS 4
+[PASS D1] 기존행 r0 CREATION_DATE 편집=false (AS-IS 잠금)
+[PASS D5] CREATION_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] CREATION_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 기존행 r0 CREATION_DATE 편집=false (AS-IS 잠금)",문장
+테스트,AQ508,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1, PASS 4
+[PASS D1] 기존행 r0 LAST_UPDATE_DATE 편집=false (AS-IS 잠금)
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] 기존행 r0 LAST_UPDATE_DATE 편집=false (AS-IS 잠금)",문장
+테스트,AQ539,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 1행이 모두 NA: [T-4b962dfa] FROM_SITE / From Site: FROM_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정",문장
+테스트,W540,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+테스트,W543,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,AQ544,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 2
+[NA D2] 대상 없음, 대상 없음(근거: DYNAMIC_HEADER: plan.dynamicHeader=None)
+[NA D3] 규칙 D3 대상 일치 1행이 모두 NA: [T-4b962dfa] FROM_SITE / From Site: FROM_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정",문장
+테스트,AQ547,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 1행이 모두 NA: [T-4b962dfa] FROM_SITE / From Site: FROM_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정",문장
+테스트,AQ558,수식어,치 1행이 모두 NA: [,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA D3] 규칙 D3 대상 일치 1행이 모두 NA: [T-4b962dfa] FROM_SITE / From Site: FROM_SITE: AS-IS 에 행 조건 잠금(lock_rules ROW_COND) 없음, 편집 가능 여부는 D1 에서 판정",문장
+테스트,W560,수식어,오류' 로 명확히 보인다. 시,삭제,"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,W560,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,AQ589,수식어,값·원복값 모두 재조회에,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS F6] 수정값·원복값 모두 재조회에 그대로(변형 없음), 수정 저장 경로 강제(edit-save), 팝업 입력 칸 USER_ID: 다른 행 실제 값 'njlilian' 로 시험, [1s] 수정 입력 완료, [61s] 저장 응답 USER_CHECK:200 알림=SSP Planner 권한이 없는 사용자 입니다 . User ID : njlilian, [61s] 저장 전 검증 차단 'njlilia",문장
+테스트,AQ590,기호,ME 모사 —,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 1
+[NA E6] ime NA: 기존행 USER_ID 선택(편집기 닫힘·포커스 DIV.wj-cell wj-state-selected wj-s) → IME 조합 '한글' → 편집기 '(안 열림)', 셀 값 'eunjin.choi', 첫 타건에 조합 받을 입력칸 없음(실제 OS IME 에선 첫 글자가 영문으로 들어가는 원인), 대조군(편집기 연 뒤 같은 조합) '한글' = 모사 유효 (CDP IME 모사 —",문장
+테스트,AQ630,기호,ME 모사 —,줄표 삭제 — 문장을 나누거나 쉼표로,"PASS 1
+[PASS E6] ime NA: 기존행 USER_ID 선택(편집기 닫힘·포커스 DIV.wj-cell wj-state-selected wj-s) → IME 조합 '한글' → 편집기 '(안 열림)', 셀 값 'eunjin.choi', 첫 타건에 조합 받을 입력칸 없음(실제 OS IME 에선 첫 글자가 영문으로 들어가는 원인), 대조군(편집기 연 뒤 같은 조합) '한글' = 모사 유효 (CDP IME 모사 —",문장
+테스트,W631,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,W698,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',- 동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트,W711,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트,W726,수식어,키 항목이 모두 비어 있으,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 업로드 성공 후 OK 를 누르면 SQL Error 없이 DB 에 반영된다(Customs Handbook/Project/Model 키 항목이 모두 비어 있으면 Validation Error),문장
+테스트,W736,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장

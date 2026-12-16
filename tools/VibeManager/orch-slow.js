@@ -55,11 +55,23 @@ function park(imp, id, kind, sec, why, st, dep) {
   if (o.say) { try { o.say(kind === 'dep' ? `시간 초과 보류(앞 차례 ${dep}): ${p.title}` : `${KIND_KO[kind]} ${mm(sec)}: ${p.title}`); } catch { } }
   return true;
 }
-/** 보류 안을 앞 차례로 둔 대기 안도 보류(이어서 연쇄) */
+// 개선안 20261214210455_SELF: 문장 규칙 정리 안(selfKey S11|L1)은 앞 차례 보류에 같이 묶지 않음. 이미 slow-dep 로 묶인 안은 풂(slow, slow-skip 은 그대로)
+const DEP_FREE = /^S11\|L1$/;
+const depFree = p => !!p && DEP_FREE.test(String(p.selfKey || ''));
+/** 목록에서 slow-dep 로 묶인 S11|L1 안 보류 풀기. 반환 풀린 id 목록 */
+function freeDepExempt(imp) {
+  if (!imp) return []; const a = readList(); const out = [];
+  for (const r of a) { if (r.released || r.kind !== 'dep') continue; const p = imp.get(r.id); if (!depFree(p)) continue;
+    if (p.park && p.park.group === 'slow-dep') { delete p.park; p.autoWaitMs = 0; p.waitNote = ''; (p.history = p.history || []).push({ at: nowLocal(), by: 'VMO', what: '문장 규칙 정리 안(S11|L1)은 앞 차례 보류에 묶지 않음. 시간 초과 보류(앞 차례) 풀기' }); imp.save(p); }
+    r.released = nowLocal(); out.push(r.id); }
+  if (out.length) { writeList(a); const S = readSt(); for (const x of out) delete S[x]; writeSt(S); }
+  return out;
+}
+/** 보류 안을 앞 차례로 둔 대기 안도 보류(이어서 연쇄). S11|L1 안은 빼고 넘김 */
 function cascade(imp, st) {
   if (!st || !st.deps || !Array.isArray(st.order)) return 0; let n = 0, more = true;
   while (more) { more = false;
-    for (const id of st.order) { const p = imp.get(id); if (!p || p.status !== 'pending' || (p.park && /^slow/.test(String(p.park.group || '')))) continue;
+    for (const id of st.order) { const p = imp.get(id); if (!p || p.status !== 'pending' || depFree(p) || (p.park && /^slow/.test(String(p.park.group || '')))) continue;
       const d = (st.deps[id] || []).map(String).find(x => { const q = imp.get(x); return q && q.park && /^slow/.test(String(q.park.group || '')) && q.status === 'pending'; });
       if (d && park(imp, id, 'dep', 0, '앞 차례 보류', st, d)) { n++; more = true; } } }
   return n;
@@ -67,8 +79,9 @@ function cascade(imp, st) {
 /** 30초마다: 반영 중 기준 넘음 = 실행 끊기 표시, 대기 중 기준 넘음 = 보류, 연쇄 보류 */
 function check(now) {
   const lim = limitSec(); if (!lim) return { off: true }; now = now || Date.now();
-  const imp = o.imp && o.imp(); const st = o.state && o.state(); if (!imp || !st || !Array.isArray(st.order)) return { none: true };
-  const res = { stopped: [], parked: [] }; const S = readSt(); let dirty = false;
+  const imp = o.imp && o.imp(); const st = o.state && o.state(); let freed = []; try { freed = freeDepExempt(imp); } catch (e) { errlog.note('orch-slow', 'freeDepExempt', e); }
+  if (!imp || !st || !Array.isArray(st.order)) return { none: true, freed };
+  const res = { stopped: [], parked: [], freed }; const S = readSt(); let dirty = false;
   for (const id of st.order) {
     const p = imp.get(id); if (!p || (p.park && /^slow/.test(String(p.park.group || '')))) continue;
     const r = S[id] || {};
@@ -114,4 +127,4 @@ function init(opts) { o = opts || {}; if (timer) { clearInterval(timer); timer =
   // 반영 시도가 끝나면 orch-selfcheck 가 selfcheck.autoapply 를 보냄(혼자, 병렬 둘 다). orch-selfcheck 를 고치지 않고 이 사건으로 시도 시간을 셈
   if (o.events !== false) { try { off = require('./orch-events').on(ev => { if (ev && ev.type === 'selfcheck.autoapply' && ev.id) { try { afterAttempt(String(ev.id), null, ev.ms); } catch (e) { errlog.note('orch-slow', 'afterAttempt', e); } } }); } catch (e) { errlog.note('orch-slow', 'on', e); } } if (o.timer !== false) { timer = setInterval(() => { try { check(); } catch (e) { errlog.note('orch-slow', 'check', e); } }, CHECK_MS); if (timer.unref) timer.unref(); } }
 function dispose() { if (timer) { clearInterval(timer); timer = null; } if (off) { try { off(); } catch { } off = null; } }
-module.exports = { init, dispose, check, afterAttempt, release, list, spentSec, limitSec, skipSec, kindOf, cascade, stopRun, KIND_KO, _park: park };
+module.exports = { init, dispose, check, afterAttempt, release, list, spentSec, limitSec, skipSec, kindOf, cascade, stopRun, KIND_KO, _park: park, freeDepExempt, depFree };

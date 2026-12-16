@@ -1,0 +1,609 @@
+﻿당신은 LG에너지솔루션 GSCM(C#.NET WinForms) → NSCM(React + Wijmo + Oracle) 전환 프로젝트의 산출물 작성자입니다.
+아래에는 정적 파서가 추출한 '사실 묶음(Fact Pack)'과, 그것을 근거로 작성된 1차 분석서가 있습니다. **여기에 있는 사실만** 사용하고 없는 것은 '확인 필요'로 표기하세요. 추측으로 업무 규칙을 지어내지 마세요.
+## 문장 규칙 (사용자 상시 지시 2026-11-13 · 모든 설명·문장에 적용 · 정본 tools/VibeManager/rules/50_DOC_STYLE.md)
+1. 수식어를 쓰지 않는다 — 매우·다소·실제로·모두·반드시·정확히·다양한·중요한·적절히·원활하게·효과적으로 같은 꾸밈말 삭제. 정도는 수치·조건으로 적는다.
+2. 문맥으로 아는 주어는 뺀다 — '이 화면은', '본 기능은', '사용자는', '시스템은' 으로 문장을 시작하지 않는다. 주체가 둘 이상이라 헷갈릴 때만 주어를 적는다.
+3. 번역투를 쓰지 않는다 — '~에 대한/관한', '~에 의해', '~로 인해', '~를 통해', '~에 있어서', '~의 경우', '~를 수행한다', '~를 가지고 있다', '~하는 것이 가능하다', '~되어진다', '~것으로 보인다', '~에서의' 금지. '조회 조건 검증', 'SP 가 저장한다', '조회한다', '~이 있다', '~할 수 있다' 처럼 쓴다.
+4. 줄표(—), 장식 기호(⇒ ⭐ ✅ ⚠), 굵은 글씨 표시를 문장 안에 쓰지 않는다. 나열은 가운뎃점 대신 쉼표로, 이어지는 내용은 문장을 나눠 쓴다. 화살표는 순서·변경 전후 표기('조회 → 저장', 'Center → Left')에만 쓰고 문장을 잇는 데 쓰지 않는다.
+5. 괄호 부연은 한 문장에 1개까지. 괄호 안에 문장을 넣지 않는다.
+6. 영문 병기는 문서에서 처음 1회만. 이후는 현업에서 부르는 이름 하나로 쓴다.
+7. 설계서·CheckList·분석서의 셀은 개조식으로 끝낸다('~함', '~임', '~없음', '확인 필요'). '~합니다'는 안내문·보고 본문에만 쓴다. 한 문서에서 어미를 섞지 않는다.
+8. 'A가 아니라 B', '단순한 ~가 아닌', '~뿐만 아니라 ~도' 틀을 쓰지 않는다. B만 쓴다.
+9. 셋씩 묶어 나열하지 않는다. 있는 만큼만 적는다.
+10. 항목마다 같은 틀을 반복하지 않는다. 내용이 한 줄이면 한 줄로 끝낸다.
+11. 접속 부사(또한, 따라서, 한편, 아울러, 더불어, 즉, 특히)로 문장을 시작하지 않는다.
+12. 문서를 소개하는 문장을 쓰지 않는다('이 문서는 ~를 설명한다', '아래 표는 ~를 보여준다', '다음과 같다').
+13. 맺음말을 쓰지 않는다('결론적으로', '요약하면', '참고 바랍니다', 앞 내용을 다시 말하는 마지막 문장).
+14. 추측 어미를 쓰지 않는다('~일 수 있다', '~할 수도 있다', '~로 판단된다', '~것 같다', '필요 시'). 확인했으면 단정하고 못 했으면 '미확인'이라고 쓴다.
+15. 추상어(정합성, 고도화, 효율화, 제고, 측면, 관점, 맥락) 대신 대상과 값을 쓴다. 예: 'PLAN_QTY 컬럼 AS-IS 12건, TO-BE 10건'.
+16. 당연한 내용을 풀어 쓰지 않는다(조회 버튼이 조회한다는 설명, 용어 뜻풀이, 같은 말 반복).
+17. 화면ID, 컬럼명, SP명, 건수, 일자를 적는다. '일부 컬럼', '여러 건', '특정 조건'이라고 쓰지 않는다.
+18. 다 쓴 뒤 담당자가 회의에서 말하는 문장인지 본다. 아니면 고친다.
+AS-IS 원문(라벨·메시지·코드·SP 본문) 인용은 고치지 않고 원문대로 둔다.
+
+출력은 한국어 Markdown 문서 3개이며, 각 문서는 정확히 다음 구분자로 시작합니다: `=== FILE: 파일명 ===`
+
+필수 조건 (프로그램이 기계적으로 검사합니다. 하나라도 빠지면 반려):
+1. business_analysis.md 에 엔드포인트 5개 전부 원문 등장: `SCP.SCP0084_GET_LONG_TERM_STOCK`, `SCP.SCP0084_GET_MONTH_RANGE`, `biz:AppService.GeneralRunProcedureCustomTable`, `SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo`, `SCP.PR_SCM_SYS_LOG_BATCH`
+2. business_analysis.md 에 SP 4개 전부 등장: `SCP0084_GET_LONG_TERM_STOCK`, `SCP0084_GET_MONTH_RANGE`, `SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET`, `PR_SCM_SYS_LOG_BATCH`
+3. screen_design.md 에 컨트롤 8개 전부 등장: `usrConditionPanel1`, `usrLayoutControl2`, `monthPicker`, `cboDivision`, `clbPlant`, `spdMain`, `spdMain_Sheet`, `cboLongTermType`
+4. screen_design.md 에 시트 1개 전부 등장: `Long Term Stock`
+5. screen_design.md 에 이벤트 핸들러 2개와 엔드포인트 전부 등장: `Form_Load`, `CboDivision_SelectedIndexChanged`
+6. unit_test.md 에 이벤트 핸들러 전부, 엔드포인트 전부, 시트 전부가 '근거' 열에 등장 (각각 최소 1개 테스트 케이스).
+7. 주석 처리된 호출(commented_calls)은 현행 기능으로 쓰지 말 것. 테스트 케이스로도 만들지 말 것.
+
+문서별 내용:
+- business_analysis.md (업무분석서): 1 업무 목적·범위, 2 사용자 시나리오(행위→시스템 처리→결과), 3 업무 흐름도(텍스트 단계), 4 업무 규칙(SP 분기 조건·필수값·검증·날짜/버킷 규칙 — 사실에 근거), 5 데이터 흐름 표(엔드포인트 → SP → 읽기/쓰기 테이블), 6 division·권한별 변형, 7 외부 인터페이스(사실에 있을 때만), 8 미확정·확인 필요.
+- screen_design.md (화면설계서): 1 화면 개요(ID, 명칭, 메뉴 위치는 확인 필요), 2 화면 레이아웃 — **props.csv 의 SplitContainer(Orientation·SplitterDistance·Size) 와 controls.csv 의 parent 체인으로 분할 트리를 그대로 그린 텍스트 와이어프레임**(상/하·좌/우, 비율 %), 영역: 조회조건·버튼·그리드·팝업, 3 컨트롤 명세 표(컨트롤명·타입·**라벨=props.csv Text 원문**·초기값·필수여부·연결 이벤트·To-Be 컴포넌트), 4 그리드 명세(시트별 컬럼 표: 컬럼·헤더·타입·출처 META/HARDCODED·division별 표시·편집 가능 여부), 5 액션 명세 표(버튼/이벤트 → 핸들러 → 처리 → 엔드포인트 → 결과 반영), 6 검증·메시지, 7 권한(C/R/U/D) 사실, 8 To-Be 전환 메모(Wijmo·Oracle 관점에서 바뀌는 점), 9 미확정.
+- 세 문서는 서로 참조한다: 업무분석서 §5 데이터 흐름의 엔드포인트 ↔ 화면설계서 §5 액션 명세 ↔ 단위테스트 근거 열이 같은 이름을 쓴다. 화면설계서 §3 컨트롤명은 단위테스트 절차 열에서 그대로 쓴다.
+- unit_test.md (단위테스트): 테스트 케이스 표 — 열: TC-ID(TC-SCP0084-001 형식), 구분(초기화/조회/저장/이벤트/그리드/권한/division), 사전조건, 절차, 입력값, 기대결과, 근거(엔드포인트·SP·핸들러·시트 이름 원문). 이벤트 핸들러마다 1건 이상, 엔드포인트마다 1건 이상, 시트별 컬럼 표시 1건 이상, division 변형이 있으면 division별 1건 이상, 빈 결과·오류 응답 케이스 포함.
+
+# 1차 분석서 — analysis.md
+# SCP0084 Long Term Stock AS-IS 분석
+
+## 1. 화면 개요
+
+| 항목 | 값 |
+|---|---|
+| 화면ID | SCP0084 |
+| 도메인 | SCP (Report) |
+| 클래스 | SCP0084_LongTermStock |
+| 폼 Text | "SCP0084_LongTermStock" (designer.cs:396) |
+| 프로젝트 | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.csproj |
+| 시트 | Long Term Stock 1개 |
+| Grid 구성 방식 | META(프레임워크) (+코드 표시/라벨 변경) |
+
+### 파일 구성
+| 구분 | 파일 | 줄수 |
+|---|---|---:|
+| current | Properties\AssemblyInfo.cs | 37 |
+| current | SCP0084_LongTermStock.cs | 816 |
+| current | SCP0084_LongTermStock.designer.cs | 439 |
+| shared | 없음 | |
+| legacy | 없음 | |
+
+## 2. 기능 흐름
+
+| 진입점 | 경로 | 호출 줄 | 엔드포인트 | 상태 | SP |
+|---|---|---:|---|---|---|
+| this.Load | Form_Load > InitControls > GetMonthRange | 354 | `SCP.SCP0084_GET_MONTH_RANGE` | MATCH | SCP0084_GET_MONTH_RANGE |
+| FindButton | FindButton > Find_Data | 308 | `SCP.SCP0084_GET_LONG_TERM_STOCK` | MATCH | SCP0084_GET_LONG_TERM_STOCK |
+| SaveButton | SaveButton > SaveData_Memo | 450 | `biz:AppService.GeneralRunProcedureCustomTable` [procedure=SaveLongTermStockMemo] | BIZ_MATCH | 아래 행으로 연결됨 |
+| SaveButton | SaveButton > SaveData_Memo | 450 | `SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo` | MATCH | SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET |
+| SaveButton | SaveButton > SaveData_Memo > SCM_SYS_LOG_BATCH | 514 | `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH | PR_SCM_SYS_LOG_BATCH |
+| SaveButton | SaveButton > SaveData_Memo > Find_Data | 308 | `SCP.SCP0084_GET_LONG_TERM_STOCK` | MATCH | 저장 뒤 재조회함 |
+| ExcelButton | ExcelButton > ExportExcelData > SCM_SYS_LOG_BATCH | 514 | `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH | PR_SCM_SYS_LOG_BATCH |
+
+- 저장 호출 경로: DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable
+- 저장 파라미터(SaveData_Memo:411~420): YYYYMM, PLANT_ID, DIVISION_ID, ITEM_ID, CHARG, DEVALUATION_AGE, MEMO, USER_ID, PROGRAM_ID, DEBUG_MODE
+- 저장 결과 판정(SaveData_Memo:455~465): result_code, err_code, err_message 읽음
+- 기준월 범위(SetMonthRange:365~367): MAX_YYYYMM, MIN_YYYYMM 읽음
+- 조회 조건 값(Find_Data:294~296): GetCheckedListValue 3회 호출함
+- EditButton(232)은 GetSheetInfo 만 호출함. 엔드포인트 없음
+
+## 3. 엔드포인트 전체
+
+| 엔드포인트 | 상태 | 호출 수 | SP | 참조 객체 |
+|---|---|---:|---|---|
+| `SCP.SCP0084_GET_LONG_TERM_STOCK` | MATCH | 1 | SCP0084_GET_LONG_TERM_STOCK | W_CELL_CF_BOM, SCP_ANL_LONG_TERM_STOCK, SCM_PLANT_M_SN, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_ITEM_SN, SCM_MST_ITEM_CLASS_M, W_CELL_CF, SCP_MST_PIC_INFO, SCP_MST_NO_USE_3M, SCP_MST_ITEM_CELL_CF, SCM_MODEL_COMP_TEMP_SN, SCM_ITEM_M_SN, SCM_MST_ITEM_CLASS_SN (SELECT 13개), STRING_SPLIT 참조 |
+| `SCP.SCP0084_GET_MONTH_RANGE` | MATCH | 1 | SCP0084_GET_MONTH_RANGE | SELECT SCP_ANL_LONG_TERM_STOCK |
+| `biz:AppService.GeneralRunProcedureCustomTable` | BIZ_MATCH | 1 | procedure=SaveLongTermStockMemo | 아래 행 SP로 해석됨 |
+| `SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo` | MATCH | 1 | SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET | EXEC PR_SCM_SYS_LOG_BATCH_CALL_TRAN, UPDATE A, SELECT SCP_ANL_LONG_TERM_STOCK, INSERT SCM_SYS_LOG_BATCH |
+| `SCP.PR_SCM_SYS_LOG_BATCH` | MATCH | 1 | PR_SCM_SYS_LOG_BATCH | INSERT SCM_SYS_LOG_BATCH |
+
+- 주석 처리된 호출 0건
+
+## 4. 이벤트 배선
+
+| 대상 | 이벤트 | 핸들러 | 배선 위치 |
+|---|---|---|---|
+| this | Load | `Form_Load` | .ctor:117 |
+| cboDivision | SelectedIndexChanged | `CboDivision_SelectedIndexChanged` | InitEvent:213 |
+
+- CboDivision_SelectedIndexChanged 본문 동작: 확인 필요. SetChangedControl:175 의 GetCheckedListValue 호출과 연결 여부 미확인
+
+## 5. Grid 구성 방식
+
+- 구성 방식: META(프레임워크) (+코드 표시/라벨 변경)
+- 시트 생성: CreateSpread:186 AddSheet(SpdSheet.shtMain, 헤더 1행, 고정 1, 30)
+- 메타 컬럼 생성: SetSpreadInit:205 SetSheetHeaderColumn(spdInfo, 1)
+- 메타 원천: SCM_MST_SHEET_COLUMNS 59행. 표시 46개, 숨김 13개
+- 코드 변경은 Excel 내보내기(ExportExcelData)에만 있음. 화면 표시 컬럼은 메타만으로 결정됨
+- Excel 내보내기 컬럼 교체(614, 622): 화면 컬럼 6개 숨기고 _XLS 컬럼 6개 표시함
+- Excel 내보내기 Formula 제거(671), 헤더 스타일 교체(713)
+- SetColumnFooterData:801 이 ColumnFooter 값을 셀로 복사함
+
+### division별 차이
+- 40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC 14개 division 표시 컬럼 46개로 같음
+- 선택 컬럼 0개. 코드의 division 분기 0건
+
+## 6. 확인 필요
+
+| 항목 | 내용 |
+|---|---|
+| CboDivision_SelectedIndexChanged | 핸들러 본문 미확인 |
+| InitControls:155~164 | CODE, NAME 3쌍을 읽음. 각 콤보(cboDivision, clbPlant, cboLongTermType) 데이터 원천 SP 미확인 |
+| CELL_CONVER_QUANTITY, CELL_CONVER_QUANTITY_XLS | ExportExcelData switch 에 있으나 SCM_MST_SHEET_COLUMNS 59행에 없음 |
+| ColumnFooter | 합계 대상 컬럼, 계산식 미확인 |
+| 저장 대상 행 선택 조건 | SaveData_Memo 가 변경 행만 보내는지 미확인 |
+| UPDATE A | 저장 SP 의 별칭 A 실제 테이블 미확인 |
+| GetMonthRange 결과 적용 | monthPicker 최소·최대값 설정 여부 미확인 |
+
+
+# 1차 분석서 — web_components.md
+# SCP0084 컴포넌트 매핑
+
+## 1. 컨트롤 매핑
+
+| AS-IS 컨트롤 | 유형 | 라벨 원문 | TO-BE 후보 |
+|---|---|---|---|
+| usrConditionPanel1 | UsrConditionPanel | 없음 | 조회조건 패널 |
+| monthPicker | UsrMonthPicker | "Month" | 월 선택 InputDate(selectionMode Month) |
+| cboDivision | UsrCheckedList2 | "Division" | 다중 선택 MultiSelect |
+| clbPlant | UsrCheckedList2 | "Plant" | 다중 선택 MultiSelect |
+| cboLongTermType | UsrCheckedList2 | "Long Term Type" | 다중 선택 MultiSelect |
+| spdMain / spdMain_Sheet | FpSpread / SheetView | 없음 | Wijmo FlexGrid |
+| emptySpaceItem1, emptySpaceItem6 | EmptySpaceItem | 없음 | 배치용. 컴포넌트 없음 |
+
+- 라벨 원천: LayoutControlItem.Text (layoutDivision1, layoutPlant1, layoutControlItem1, layoutLongTermType)
+
+## 2. 화면 배치
+
+- SplitContainer 없음
+- 상단 usrConditionPanel1 Dock Top 높이 64, 하단 spdMain Dock Fill 높이 527
+- 상/하 비율 64 : 527 (10.8% : 89.2%)
+- 조건 행 폭: Division 250, Plant 250, Month 173, Long Term Type 832
+
+## 3. 시트별 Grid 컬럼: Long Term Stock
+
+- 연결 규칙: META+코드연결
+- 메타 59행. 표시 46개, 숨김 13개
+- 14개 division 표시 컬럼 46개로 같음. division별 차이 없음
+
+### 표시 컬럼 (46개, 메타 기본)
+| 컬럼 | 라벨 |
+|---|---|
+| YYYYMM | YY.MM |
+| DIVISION_ID | DIV |
+| PLANT_ID | Plant |
+| PLANT_DESCRIPTION | Plant Site |
+| ITEM_ID | Material |
+| ITEM_NAME | Description |
+| ITEM_TYPE | Item Type |
+| ITEM_UOM | Unit |
+| LEVEL_1_NAME | MDM class_Lv1 |
+| LEVEL_2_NAME | MDM class_Lv2 |
+| LEVEL_3_NAME | MDM class_Lv3 |
+| LEVEL_4_NAME | MDM class_Lv4 |
+| PROCESS_GROUP | Process Group |
+| PROCESS_DETAIL | Material Group |
+| VALUATION_CLASS | Valuation class |
+| MDM_NICK_NAME | MDM Project Nick name |
+| SCP_EXTRA_SPEC | Extra Spec |
+| GPLM_CELL_MODEL | GPLM Cell Model |
+| GPLM_CELL_CONVERSION_FACTOR | GPLM Cell Conversion factor |
+| LONG_TERM_TYPE | Long term Type |
+| DEVALUATION_AGE | Devaluation Age |
+| LONG_TERM_STOCK_QTY | Quantity |
+| LONG_TERM_STOCK_AMOUNT | Amount(KRW) |
+| CURRENCY | Currency |
+| UNIT_PRICE | Unit Price |
+| AMOUNT | Amount |
+| EX_TO_BAMT | Exchange Rate |
+| UNIT_PRICE_KRW | Unit Price(KRW) |
+| PIC | PIC |
+| OCCR_RSN_CD | 발생사유 유형 |
+| OCCR_RSN_CTN | 발생사유 상세 |
+| EXHT_TP_CD | 소진방안 유형 |
+| EXHT_TP_CTN | 소진방안 상 |
+| MEMO | Memo |
+| QTY_1 ~ QTY_12 | QTY_1 ~ QTY_12 (12개) |
+
+- 컬럼 순서는 SCM_MST_SHEET_COLUMNS 정렬 기준 미확인. 위 표는 업무 묶음 순서임
+
+### 숨김 컬럼 (13개)
+AMOUNT_KRW, AMOUNT_XLS, CHARG, ENDING_STOCK_CONVERSION_QTY, ENDING_STOCK_QTY, EXTH_TP_CTN, LONG_TERM_STOCK_AMOUNT_XLS, LONG_TERM_STOCK_QTY_XLS, NO_USAGE_IN_3M, OCCR_RSN_CD_ATTRIBUTE1, UNIT_PRICE_KRW_XLS, UNIT_PRICE_XLS, YYYYMM_VAL
+
+- CHARG 는 숨김이나 저장 파라미터로 씀(SaveData_Memo:415)
+
+### 코드 하드코딩, 변경
+| 위치 | 변경 |
+|---|---|
+| ExportExcelData:614 | CELL_CONVER_QUANTITY, LONG_TERM_STOCK_QTY, LONG_TERM_STOCK_AMOUNT, UNIT_PRICE, AMOUNT, UNIT_PRICE_KRW 숨김 |
+| ExportExcelData:622 | 같은 이름 _XLS 6개 표시 |
+| ExportExcelData:671 | Formula 비움 |
+| ExportExcelData:713 | 헤더 DefaultStyle 교체 |
+| SetColumnFooterData:801 | Footer 값을 내보내기 행으로 복사 |
+| designer.cs:297~300 | 컬럼 헤더 정렬 General, 메모 표시 색 Red |
+
+- 화면 표시에는 코드 변경 없음. Excel 파일에만 적용됨
+
+## 4. 시트 연결 규칙
+
+- 시트 1개. 시트 간 연결 없음
+- CreateSpread:186 AddSheet → InitSpread:200 ChangeActiveSheet → SetSpreadInit:205 SetSheetHeaderColumn 순서로 구성함
+
+
+# 1차 분석서 — tobe_design.md
+# SCP0084 TO-BE 설계 입력
+
+## 1. 조회조건
+
+| 순서 | 라벨 | AS-IS 컨트롤 | 유형 | 비고 |
+|---:|---|---|---|---|
+| 1 | Division | cboDivision | 다중 선택 | 변경 시 CboDivision_SelectedIndexChanged 실행. 동작 미확인 |
+| 2 | Plant | clbPlant | 다중 선택 | |
+| 3 | Month | monthPicker | 월 선택 | 범위 원천 SCP0084_GET_MONTH_RANGE(MIN_YYYYMM, MAX_YYYYMM) |
+| 4 | Long Term Type | cboLongTermType | 다중 선택 | |
+
+- 표시 순서는 designer.cs 선언 순서 기준임. 화면 배치 순서 확인 필요
+- 다중 선택 값은 GetCheckedListValue(CODE)로 만듦(Find_Data:294~296)
+- TB_FX_SearchCondition 30행 있음. 저장 조건 사용 방식 미확인
+
+## 2. 액션별 호출 API 후보
+
+| 액션 | AS-IS 경로 | 호출 SP | TO-BE API 후보 |
+|---|---|---|---|
+| 화면 진입 | Form_Load > InitControls > GetMonthRange | SCP0084_GET_MONTH_RANGE | 월 범위 조회 API |
+| 화면 진입 | InitControls 콤보 3개 | 미확인 | 콤보 메타 조회 |
+| Division 변경 | CboDivision_SelectedIndexChanged | 미확인 | 미확정 |
+| 조회 | FindButton > Find_Data | SCP0084_GET_LONG_TERM_STOCK | 목록 조회 API |
+| 저장 | SaveButton > SaveData_Memo | SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET, PR_SCM_SYS_LOG_BATCH | 메모 저장 API. 저장 뒤 목록 재조회 |
+| Excel | ExcelButton > ExportExcelData | PR_SCM_SYS_LOG_BATCH | FE 내보내기 + 로그 API |
+| 편집 | EditButton | 없음 | GetSheetInfo 만 호출. 편집 대상 컬럼 미확인 |
+
+- 저장 키: YYYYMM, PLANT_ID, DIVISION_ID, ITEM_ID, CHARG, DEVALUATION_AGE
+- 저장 값: MEMO
+- 저장 결과: result_code 판정, 실패 시 err_code, err_message 표시함
+
+## 3. division별 Grid 변형
+
+- Long Term Stock 시트 1개
+- 14개 division(40, 81, 81_HD, 81_HG, 81_HM, 81_ST, 81_UC, 82, EE, EE_HD, EE_HG, EE_HM, EE_ST, EE_UC) 표시 46개, 숨김 13개로 같음
+- 코드 division 분기 0건
+- Excel 내보내기만 컬럼 6개를 _XLS 컬럼으로 바꿈. 정렬 숫자 컬럼과 내보내기용 텍스트 컬럼 분리 목적 여부 확인 필요
+- Footer 합계 행 있음(SetColumnFooterData:801). 합계 컬럼 미확인
+
+## 4. 권한(C/R/U/D)
+
+- TB_FX_GroupMenuAuth 8행, TB_FX_MenuItemInfo 1행, TB_FX_ProgramInfo 1행 있음. 행 값 미확인
+- 진입 버튼: FindButton, SaveButton, ExcelButton, EditButton
+- 저장 대상은 MEMO 1개 컬럼임. 삭제, 신규 행 추가 호출 없음
+
+## 5. 미확정 사항
+
+| 항목 | 상태 |
+|---|---|
+| CboDivision_SelectedIndexChanged 동작 | 미확인 |
+| 콤보 3개 데이터 원천 | 미확인 |
+| MEMO 외 편집 가능 컬럼(OCCR_RSN_CD, EXHT_TP_CD 등) | 미확인. 저장 파라미터에는 MEMO 만 있음 |
+| 저장 대상 행 범위(변경 행만인지) | 미확인 |
+| CELL_CONVER_QUANTITY 컬럼 | 메타 59행에 없음 |
+| Footer 합계 컬럼 | 미확인 |
+| STRING_SPLIT 대체 방식 | 미확정 |
+| UPDATE A 실제 테이블 | 미확인 |
+| 권한 그룹 8행 내용 | 미확인 |
+
+
+# Fact Pack — SCP0084
+# SCP0084 화면 Fact Pack
+
+> AsisFacts 정적 추출 결과. 본문 표는 현행(current/only) 파일 기준이며, 구버전 사본(legacy)은 CSV 에 함께 있습니다.
+
+## 1. 파일 구성
+| 구분 | 파일 | 프로젝트 | 줄수 |
+|---|---|---|---:|
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\Properties\AssemblyInfo.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.csproj | 37 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.csproj | 816 |
+| current | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs | 06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.csproj | 439 |
+
+## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
+| 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
+|---|---|---:|---|---|---|
+| button:ExcelButton | ExcelButton > ExportExcelData > SCM_SYS_LOG_BATCH | 514 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
+| button:FindButton | FindButton > Find_Data | 308 | SCP.SCP0084_GET_LONG_TERM_STOCK | MATCH | SP SCP0084_GET_LONG_TERM_STOCK |
+| button:SaveButton | SaveButton > SaveData_Memo > Find_Data | 308 | SCP.SCP0084_GET_LONG_TERM_STOCK | MATCH | SP SCP0084_GET_LONG_TERM_STOCK |
+| button:SaveButton | SaveButton > SaveData_Memo | 450 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveLongTermStockMemo] | BIZ_MATCH |  |
+| button:SaveButton | SaveButton > SaveData_Memo | 450 | SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo | MATCH | SP SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET |
+| button:SaveButton | SaveButton > SaveData_Memo > SCM_SYS_LOG_BATCH | 514 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
+| event:this.Load | Form_Load > InitControls > GetMonthRange | 354 | SCP.SCP0084_GET_MONTH_RANGE | MATCH | SP SCP0084_GET_MONTH_RANGE |
+
+## 3. 엔드포인트 목록
+| 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
+|---|---|---:|---|---|---|
+| biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveLongTermStockMemo] | BIZ_MATCH | 1 |  |  |  |
+| SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 1 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0084_GET_LONG_TERM_STOCK | MATCH | 1 | SP SCP0084_GET_LONG_TERM_STOCK | EXEC:SCP0084_GET_LONG_TERM_STOCK, SELECT:W_CELL_CF_BOM, SELECT:SCP_ANL_LONG_TERM_STOCK, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:W_CELL_CF, SELECT:SCP_MST_PIC_INFO, SELECT:SCP_MST_NO_USE_3M, REF:STRING_SPLIT, SELECT:SCP_MST_ITEM_CELL_CF, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN |  |
+| SCP.SCP0084_GET_MONTH_RANGE | MATCH | 1 | SP SCP0084_GET_MONTH_RANGE | EXEC:SCP0084_GET_MONTH_RANGE, SELECT:SCP_ANL_LONG_TERM_STOCK |  |
+| SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo | MATCH | 1 | SP SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET | EXEC:SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, UPDATE:A, SELECT:SCP_ANL_LONG_TERM_STOCK, INSERT:SCM_SYS_LOG_BATCH |  |
+
+## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
+| 메서드 | 대상 | 컬럼 |
+|---|---|---|
+| InitControls | dataRow | CODE, NAME |
+| SaveData_Memo | dr | YYYYMM, PLANT_ID, DIVISION_ID, ITEM_ID, CHARG, DEVALUATION_AGE, MEMO, USER_ID, PROGRAM_ID, DEBUG_MODE |
+| SaveData_Memo | result.Rows[0] | result_code, err_code, err_message |
+| SetMonthRange | dtMonthRange.Rows[0] | MAX_YYYYMM, MIN_YYYYMM |
+
+### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
+| 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
+|---|---|---|---|
+| GetCheckedListValue | SetChangedControl:175, Find_Data:294, Find_Data:295, Find_Data:296 | CString.GetCheckedListValue | CODE |
+| SetSheetHeaderColumn | SetSpreadInit:205 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
+
+## 5. 이벤트 배선
+| 대상 | 이벤트 | 핸들러 | 위치 |
+|---|---|---|---|
+| this | Load | Form_Load | .ctor:117 |
+| cboDivision | SelectedIndexChanged | CboDivision_SelectedIndexChanged | InitEvent:213 |
+
+## 6. 컨트롤 (15개, 상세는 controls.csv)
+| 유형 | 개수 | 컨트롤 |
+|---|---:|---|
+| LayoutControlItem | 4 | layoutDivision1, layoutPlant1, layoutControlItem1, layoutLongTermType |
+| UsrCheckedList2 | 3 | cboDivision, clbPlant, cboLongTermType |
+| EmptySpaceItem | 2 | emptySpaceItem1, emptySpaceItem6 |
+| UsrConditionPanel | 1 | usrConditionPanel1 |
+| UsrLayoutControl | 1 | usrLayoutControl2 |
+| UsrMonthPicker | 1 | monthPicker |
+| LayoutControlGroup | 1 | layoutControlGroup2 |
+| FpSpread | 1 | spdMain |
+| SheetView | 1 | spdMain_Sheet |
+
+## 7. 확인 필요 (0건)
+| 줄 | 메서드 | 값 | 상태 | 비고 |
+|---:|---|---|---|---|
+
+## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
+| 메타 테이블 | 행 수 | 파일 |
+|---|---:|---|
+| dbo.SCM_ADM_DB_SCRIPT_BACKUP | 29 | dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv |
+| dbo.SCM_MST_SHEET_COLUMNS | 59 | dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv |
+| dbo.TB_FX_Favorite | 7 | dbmeta_dbo_TB_FX_Favorite.csv |
+| dbo.TB_FX_GroupMenuAuth | 8 | dbmeta_dbo_TB_FX_GroupMenuAuth.csv |
+| dbo.TB_FX_MenuItemInfo | 1 | dbmeta_dbo_TB_FX_MenuItemInfo.csv |
+| dbo.TB_FX_ProgramInfo | 1 | dbmeta_dbo_TB_FX_ProgramInfo.csv |
+| dbo.TB_FX_SearchCondition | 30 | dbmeta_dbo_TB_FX_SearchCondition.csv |
+
+## 9. 주석/비활성 처리된 호출 (0건, 활성 집계 제외)
+| 줄 | 값 | 상태 |
+|---:|---|---|
+
+## 10. Division별 Grid 정의 (메타 규칙 전개, 상세 grid_rule.csv)
+규칙: DIVISION_ID 빈값=전체 / VISIBLE_FLAG·VALID_YN='Y' / USER_SELECTABLE_FLAG='N'=필수 / DEFAULT_FLAG='Y'=기본 / 그 외=선택. 셀 값은 `필수+기본/선택` 컬럼 수.
+
+| 테이블 | 프로그램 | 시트 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SCM_MST_SHEET_COLUMNS | SCP0084 | Long Term Stock | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 | 46/0 |
+
+실제 SP 실행 결과와 매칭되는 시트가 없습니다 (grid 단계 미실행 또는 시트명 불일치).
+
+## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
+메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
+- 코드에서 생성하는 시트: Long Term Stock
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@SetSpreadInit:205
+
+| 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
+|---|---|---:|---|---|---|---|---|
+| ExportExcelData |  | 614 | 표시/라벨 변경 | set:Visible | Visible = {?false} |  | for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ switch(columnName)case "CELL_CONVER_QUANTITY"/"LONG_TERM_STOCK_QTY"/"LONG_TERM_STOCK_AMOUNT"/"UNIT_PRICE"/"AMOUNT"/"UNIT_PRICE_KRW" |
+| ExportExcelData |  | 622 | 표시/라벨 변경 | set:Visible | Visible = {?true} |  | for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ switch(columnName)case "CELL_CONVER_QUANTITY_XLS"/"LONG_TERM_STOCK_QTY_XLS"/"LONG_TERM_STOCK_AMOUNT_XLS"/"UNIT_PRICE_XLS"/"AMOUNT_XLS"/"UNIT_PRICE_KRW_XLS" |
+| ExportExcelData |  | 671 | 표시/라벨 변경 | set:Formula | Formula =  |  | for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ else!(newSheet.Columns[i].Visible == false) ⟫ if(newSheet.Columns[i].CellType != null) ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == "FarPoint.Win.Spread.CellType.ComboBoxCellType") ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == "FarPoint.Win.Spread.CellType.MultiColumnComboBoxCellType") ⟫ if(newSheet.Columns[i].Formula != string.Empty) |
+| ExportExcelData |  | 713 | 표시/라벨 변경 | set:DefaultStyle | DefaultStyle = {?siNewColHeader} |  |  |
+| InitializeComponent |  | 297 | 표시/라벨 변경 | set:HorizontalAlignment | HorizontalAlignment = {?FarPoint.Win.Spread.CellHorizontalAlignment.General} |  |  |
+| InitializeComponent |  | 298 | 표시/라벨 변경 | set:NoteIndicatorColor | NoteIndicatorColor = {?System.Drawing.Color.Red} |  |  |
+| InitializeComponent |  | 299 | 표시/라벨 변경 | set:Parent | Parent = ColumnHeaderDefaultEnhanced |  |  |
+| InitializeComponent |  | 300 | 표시/라벨 변경 | set:VerticalAlignment | VerticalAlignment = {?FarPoint.Win.Spread.CellVerticalAlignment.General} |  |  |
+
+## 12. 최종 Grid (메타 + 코드 합성, division별 표시 컬럼 수 — 상세 grid_effective.csv)
+최종 표시 = 메타(필수/기본) 또는 코드추가, 단 마지막 코드 변경이 →숨김이면 제외. `?` = 분기 조건을 정적으로 판단 못 한 건(실행 확인 필요).
+
+| 시트 | 연결 규칙 | 40 | 81 | 81_HD | 81_HG | 81_HM | 81_ST | 81_UC | 82 | EE | EE_HD | EE_HG | EE_HM | EE_ST | EE_UC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Long Term Stock | META+코드연결 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 | 46 |
+
+연결 규칙: `META+코드연결` 메타 시트를 코드가 AddSheet/ChangeSheet 로 사용 · `메타 미연결(코드는 하드코딩)` 메타에 시트 정의가 있지만 코드는 그 이름을 쓰지 않고 Add*Column 으로 직접 구성(메타 행은 사실상 미사용) · `메타 정의만, 코드 미참조` 메타에만 있고 코드 어디서도 안 씀(폐기 후보) · `코드 하드코딩 전용` 메타 없이 코드로만 구성.
+분기 조건 판단불가 적용 0건. 코드 분기는 division 변수 비교(==, Equals, StartsWith, Substring 등)만 평가합니다.
+
+
+### FILE endpoints.csv (5 rows)
+```csv
+"variant","file","class","member","line","site_kind","kind","candidate","key","status","sp_or_sql","objects","via","detail"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","Find_Data","308","ctor","fox","SCP.SCP0084_GET_LONG_TERM_STOCK","SCP.SCP0084_GET_LONG_TERM_STOCK","MATCH","SP SCP0084_GET_LONG_TERM_STOCK","EXEC:SCP0084_GET_LONG_TERM_STOCK, SELECT:W_CELL_CF_BOM, SELECT:SCP_ANL_LONG_TERM_STOCK, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:W_CELL_CF, SELECT:SCP_MST_PIC_INFO, SELECT:SCP_MST_NO_USE_3M, REF:STRING_SPLIT, SELECT:SCP_MST_ITEM_CELL_CF, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","GetMonthRange","354","ctor","fox","SCP.SCP0084_GET_MONTH_RANGE","SCP.SCP0084_GET_MONTH_RANGE","MATCH","SP SCP0084_GET_MONTH_RANGE","EXEC:SCP0084_GET_MONTH_RANGE, SELECT:SCP_ANL_LONG_TERM_STOCK","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","450","derived","biz","AppService.GeneralRunProcedureCustomTable [procedure=SaveLongTermStockMemo]","biz:AppService.GeneralRunProcedureCustomTable","BIZ_MATCH","","","DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","450","derived","biz","SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo","SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo","MATCH","SP SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET","EXEC:SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, UPDATE:A, SELECT:SCP_ANL_LONG_TERM_STOCK, INSERT:SCM_SYS_LOG_BATCH","DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > DataService.CommonRunProcedure2 > DataService._innerRunProcedureCustomTable",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SCM_SYS_LOG_BATCH","514","ctor","fox","SCP.PR_SCM_SYS_LOG_BATCH","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH","",""
+```
+
+### FILE flow.csv (7 rows)
+```csv
+"variant","file","class","entry_kind","entry","path","member","line","endpoint","status","sp_or_sql","objects"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","event","this.Load","Form_Load > InitControls > GetMonthRange","GetMonthRange","354","SCP.SCP0084_GET_MONTH_RANGE","MATCH","SP SCP0084_GET_MONTH_RANGE","EXEC:SCP0084_GET_MONTH_RANGE, SELECT:SCP_ANL_LONG_TERM_STOCK"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","button","FindButton","FindButton > Find_Data","Find_Data","308","SCP.SCP0084_GET_LONG_TERM_STOCK","MATCH","SP SCP0084_GET_LONG_TERM_STOCK","EXEC:SCP0084_GET_LONG_TERM_STOCK, SELECT:W_CELL_CF_BOM, SELECT:SCP_ANL_LONG_TERM_STOCK, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:W_CELL_CF, SELECT:SCP_MST_PIC_INFO, SELECT:SCP_MST_NO_USE_3M, REF:STRING_SPLIT, SELECT:SCP_MST_ITEM_CELL_CF, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","button","SaveButton","SaveButton > SaveData_Memo","SaveData_Memo","450","biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveLongTermStockMemo]","BIZ_MATCH","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","button","SaveButton","SaveButton > SaveData_Memo","SaveData_Memo","450","SCP\Report\SCP0084_LongTermStock#SaveLongTermStockMemo","MATCH","SP SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET","EXEC:SCP0084_SAVE_LONG_TERM_STOCK_MEMO_ROW_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, UPDATE:A, SELECT:SCP_ANL_LONG_TERM_STOCK, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","button","SaveButton","SaveButton > SaveData_Memo > Find_Data","Find_Data","308","SCP.SCP0084_GET_LONG_TERM_STOCK","MATCH","SP SCP0084_GET_LONG_TERM_STOCK","EXEC:SCP0084_GET_LONG_TERM_STOCK, SELECT:W_CELL_CF_BOM, SELECT:SCP_ANL_LONG_TERM_STOCK, SELECT:SCM_PLANT_M_SN, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_ITEM_SN, SELECT:SCM_MST_ITEM_CLASS_M, SELECT:W_CELL_CF, SELECT:SCP_MST_PIC_INFO, SELECT:SCP_MST_NO_USE_3M, REF:STRING_SPLIT, SELECT:SCP_MST_ITEM_CELL_CF, SELECT:SCM_MODEL_COMP_TEMP_SN, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_ITEM_CLASS_SN"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","button","SaveButton","SaveButton > SaveData_Memo > SCM_SYS_LOG_BATCH","SCM_SYS_LOG_BATCH","514","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","button","ExcelButton","ExcelButton > ExportExcelData > SCM_SYS_LOG_BATCH","SCM_SYS_LOG_BATCH","514","SCP.PR_SCM_SYS_LOG_BATCH","MATCH","SP PR_SCM_SYS_LOG_BATCH","EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH"
+```
+
+### FILE events.csv (2 rows)
+```csv
+"variant","file","class","member","line","target","event","handler","op"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock",".ctor","117","this","Load","Form_Load","+="
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitEvent","213","cboDivision","SelectedIndexChanged","CboDivision_SelectedIndexChanged","+="
+```
+
+### FILE controls.csv (15 rows)
+```csv
+"variant","file","class","name","type","parent","line"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","usrConditionPanel1","GSCM.Windows.Forms.Controls.UsrConditionPanel","this","33"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","usrLayoutControl2","GSCM.Windows.Forms.Controls.UsrLayoutControl","usrConditionPanel1","34"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","monthPicker","GSCM.Windows.Forms.Controls.UsrMonthPicker","usrLayoutControl2","35"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","cboDivision","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","36"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","clbPlant","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","37"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","layoutControlGroup2","DevExpress.XtraLayout.LayoutControlGroup","","38"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","emptySpaceItem1","DevExpress.XtraLayout.EmptySpaceItem","","39"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","layoutDivision1","DevExpress.XtraLayout.LayoutControlItem","","40"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","layoutPlant1","DevExpress.XtraLayout.LayoutControlItem","","41"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","layoutControlItem1","DevExpress.XtraLayout.LayoutControlItem","","42"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","spdMain","FarPoint.Win.Spread.FpSpread","this","43"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","spdMain_Sheet","FarPoint.Win.Spread.SheetView","","44"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","emptySpaceItem6","DevExpress.XtraLayout.EmptySpaceItem","","45"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","cboLongTermType","GSCM.Windows.Forms.Controls.UsrCheckedList2","usrLayoutControl2","46"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","layoutLongTermType","DevExpress.XtraLayout.LayoutControlItem","","47"
+```
+
+### FILE props.csv (33 rows)
+```csv
+"variant","file","class","member","line","target","prop","value"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","614","newSheet.Columns[i]","Visible","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","622","newSheet.Columns[i]","Visible","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","655","newSheet.Cells[idx.Index, i]","Text","sText"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","665","newSheet.Cells[idx.Index, i]","Text","sText"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SetColumnFooterData","801","sv.Cells[newIdx, col]","Text","sv.ColumnFooter.Cells[0, col].Text"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","67","usrConditionPanel1","Dock","System.Windows.Forms.DockStyle.Top"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","70","usrConditionPanel1","Size","new System.Drawing.Size(1525, 64)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","72","usrConditionPanel1","UsrPanelType","GSCM.Windows.Forms.Controls.UsrConditionPanel.PanelType.HidePanel"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","81","usrLayoutControl2","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","86","usrLayoutControl2","Size","new System.Drawing.Size(1525, 64)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","88","usrLayoutControl2","Text","""usrLayoutControl2"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","121","monthPicker","Size","new System.Drawing.Size(131, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","160","cboDivision","Size","new System.Drawing.Size(202, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","201","clbPlant","Size","new System.Drawing.Size(214, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","221","layoutControlGroup2","Size","new System.Drawing.Size(1525, 64)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","229","emptySpaceItem1","Size","new System.Drawing.Size(1505, 19)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","234","layoutDivision1","Control","this.cboDivision"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","240","layoutDivision1","Size","new System.Drawing.Size(250, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","242","layoutDivision1","Text","""Division"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","249","layoutPlant1","Control","this.clbPlant"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","255","layoutPlant1","Size","new System.Drawing.Size(250, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","257","layoutPlant1","Text","""Plant"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","264","layoutControlItem1","Control","this.monthPicker"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","268","layoutControlItem1","Size","new System.Drawing.Size(173, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","269","layoutControlItem1","Text","""Month"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","275","spdMain","Dock","System.Windows.Forms.DockStyle.Fill"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","280","spdMain","Size","new System.Drawing.Size(1525, 527)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","328","emptySpaceItem6","Size","new System.Drawing.Size(90, 10)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","364","cboLongTermType","Size","new System.Drawing.Size(149, 21)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","374","layoutLongTermType","Control","this.cboLongTermType"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","380","layoutLongTermType","Size","new System.Drawing.Size(832, 25)"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","382","layoutLongTermType","Text","""Long Term Type"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","396","this","Text","""SCP0084_LongTermStock"""
+```
+
+### FILE grid_effective.csv (59 rows)
+```csv
+"sheet","sheet_rule","column","label","source","40","81","81_HD","81_HG","81_HM","81_ST","81_UC","82","EE","EE_HD","EE_HG","EE_HM","EE_ST","EE_UC"
+"Long Term Stock","META+코드연결","AMOUNT","Amount","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","AMOUNT_KRW","AMOUNT KRW","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","AMOUNT_XLS","Amount","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","CHARG","CHARG","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","CURRENCY","Currency","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","DEVALUATION_AGE","Devaluation Age","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","DIVISION_ID","DIV","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","ENDING_STOCK_CONVERSION_QTY","Q'ty(Cell)","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","ENDING_STOCK_QTY","Q'ty(All)","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","EX_TO_BAMT","Exchange Rate","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","EXHT_TP_CD","소진방안 유형","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","EXHT_TP_CTN","소진방안 상","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","EXTH_TP_CTN","EXTH_TP_CTN","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","GPLM_CELL_CONVERSION_FACTOR","GPLM Cell Conversion factor","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","GPLM_CELL_MODEL","GPLM Cell Model","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","ITEM_ID","Material","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","ITEM_NAME","Description","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","ITEM_TYPE","Item Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","ITEM_UOM","Unit","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LEVEL_1_NAME","MDM class_Lv1","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LEVEL_2_NAME","MDM class_Lv2","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LEVEL_3_NAME","MDM class_Lv3","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LEVEL_4_NAME","MDM class_Lv4","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LONG_TERM_STOCK_AMOUNT","Amount(KRW)","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LONG_TERM_STOCK_AMOUNT_XLS","Amount(KRW)","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","LONG_TERM_STOCK_QTY","Quantity","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","LONG_TERM_STOCK_QTY_XLS","Quantity","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","LONG_TERM_TYPE","Long term Type","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","MDM_NICK_NAME","MDM Project Nick name","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","MEMO","Memo","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","NO_USAGE_IN_3M","No usage in 3M","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","OCCR_RSN_CD","발생사유 유형","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","OCCR_RSN_CD_ATTRIBUTE1","Test OCC_RSN_CD","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","OCCR_RSN_CTN","발생사유 상세","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","PIC","PIC","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","PLANT_DESCRIPTION","Plant Site","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","PLANT_ID","Plant","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","PROCESS_DETAIL","Material Group","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","PROCESS_GROUP","Process Group","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_1","QTY_1","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_10","QTY_10","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_11","QTY_11","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_12","QTY_12","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_2","QTY_2","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_3","QTY_3","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_4","QTY_4","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_5","QTY_5","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_6","QTY_6","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_7","QTY_7","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_8","QTY_8","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","QTY_9","QTY_9","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","SCP_EXTRA_SPEC","Extra Spec","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","UNIT_PRICE","Unit Price","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","UNIT_PRICE_KRW","Unit Price(KRW)","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","UNIT_PRICE_KRW_XLS","Unit Price(KRW)","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","UNIT_PRICE_XLS","Unit Price","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+"Long Term Stock","META+코드연결","VALUATION_CLASS","Valuation class","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","YYYYMM","YY.MM","META","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본","기본"
+"Long Term Stock","META+코드연결","YYYYMM_VAL","YYYYMM_VAL","META","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김","숨김"
+```
+
+### FILE grid_code.csv (15 rows)
+```csv
+"variant","file","class","member","line","sheet_hint","kind","api","source","header","field","columns","args","arg_names","conditions","raw"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","CreateSpread","186","Long Term Stock","SHEET","AddSheet","HARDCODED","","","","{?new FarPoint.Win.Spread.FpSpread()} ¦ Long Term Stock ¦ Long Term Stock ¦ 1 ¦ 1 ¦ 30","","","spdMain ¦ SpdSheet.shtMain ¦ SpdSheet.shtMain ¦ 1 ¦ 1 ¦ 30"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","CreateSpread","188","Long Term Stock","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?spdMain.ActiveSheetIndex}","","","spdMain.Name ¦ spdMain.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","CreateSpread","190","Long Term Stock","SHEET","ChangeSheet","EXPR","","","","","","",""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitSpread","199","0","SHEET","ChangeSheet","EXPR","","","","0","","","0"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitSpread","200","Long Term Stock","SHEET","ChangeActiveSheet","HARDCODED","","","","Long Term Stock","sSheetName","","SpdSheet.shtMain"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SetSpreadInit","205","","META_BUILD","SetSheetHeaderColumn","EXPR","","","","{p:spdInfo} ¦ 1","siObj,iColumnHeaderRowCount","","spdInfo ¦ 1"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","EditButton","232","","SHEET","GetSheetInfo","EXPR","","","","{?spdMain.Name} ¦ {?fps.ActiveSheetIndex}","","","spdMain.Name ¦ fps.ActiveSheetIndex"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","614","","OVERRIDE","set:Visible","EXPR","","","","{?false}","Visible","for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ switch(columnName)case ""CELL_CONVER_QUANTITY""/""LONG_TERM_STOCK_QTY""/""LONG_TERM_STOCK_AMOUNT""/""UNIT_PRICE""/""AMOUNT""/""UNIT_PRICE_KRW""","false"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","622","","OVERRIDE","set:Visible","EXPR","","","","{?true}","Visible","for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ switch(columnName)case ""CELL_CONVER_QUANTITY_XLS""/""LONG_TERM_STOCK_QTY_XLS""/""LONG_TERM_STOCK_AMOUNT_XLS""/""UNIT_PRICE_XLS""/""AMOUNT_XLS""/""UNIT_PRICE_KRW_XLS""","true"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","671","","OVERRIDE","set:Formula","EXPR","","","","","Formula","for(iSheetIndex < spSpread.Sheets.Count) ⟫ for(i >= 0) ⟫ else!(newSheet.Columns[i].Visible == false) ⟫ if(newSheet.Columns[i].CellType != null) ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == ""FarPoint.Win.Spread.CellType.ComboBoxCellType"") ⟫ else!(newSheet.Columns[i].CellType.GetType().FullName == ""FarPoint.Win.Spread.CellType.MultiColumnComboBoxCellType"") ⟫ if(newSheet.Columns[i].Formula != string.Empty)",""""""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","ExportExcelData","713","","OVERRIDE","set:DefaultStyle","EXPR","","","","{?siNewColHeader}","DefaultStyle","","siNewColHeader"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","297","","OVERRIDE","set:HorizontalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellHorizontalAlignment.General}","HorizontalAlignment","","FarPoint.Win.Spread.CellHorizontalAlignment.General"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","298","","OVERRIDE","set:NoteIndicatorColor","EXPR","","","","{?System.Drawing.Color.Red}","NoteIndicatorColor","","System.Drawing.Color.Red"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","299","","OVERRIDE","set:Parent","HARDCODED","","","","ColumnHeaderDefaultEnhanced","Parent","","""ColumnHeaderDefaultEnhanced"""
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.designer.cs","SCP0084_LongTermStock","InitializeComponent","300","","OVERRIDE","set:VerticalAlignment","EXPR","","","","{?FarPoint.Win.Spread.CellVerticalAlignment.General}","VerticalAlignment","","FarPoint.Win.Spread.CellVerticalAlignment.General"
+```
+
+### FILE meta_reads.csv (22 rows)
+```csv
+"variant","file","class","member","line","receiver","column","via"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitControls","155","dataRow","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitControls","156","dataRow","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitControls","159","dataRow","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitControls","160","dataRow","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitControls","163","dataRow","CODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","InitControls","164","dataRow","NAME","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SetMonthRange","365","dtMonthRange.Rows[0]","MAX_YYYYMM","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SetMonthRange","366","dtMonthRange.Rows[0]","MIN_YYYYMM","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SetMonthRange","367","dtMonthRange.Rows[0]","MAX_YYYYMM","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","411","dr","YYYYMM","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","412","dr","PLANT_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","413","dr","DIVISION_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","414","dr","ITEM_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","415","dr","CHARG","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","416","dr","DEVALUATION_AGE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","417","dr","MEMO","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","418","dr","USER_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","419","dr","PROGRAM_ID","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","420","dr","DEBUG_MODE","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","455","result.Rows[0]","result_code","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","463","result.Rows[0]","err_code","[]"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Report\SCP0084_LongTermStock\SCP0084_LongTermStock.cs","SCP0084_LongTermStock","SaveData_Memo","465","result.Rows[0]","err_message","[]"
+```
+
+### FILE commented_calls.csv (0 rows)
+```csv
+"variant","file","line","kind","candidate","key","status"
+```

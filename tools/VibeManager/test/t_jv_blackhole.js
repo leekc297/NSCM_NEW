@@ -18,7 +18,7 @@ chk('③ 그림 = 가운데 V 핵 틀(검은 원 지름 30px = 종전 1/3, 빨�
 chk('④ 끝난 카드 감지 = 지금 실행 중(#bRun .a-card) 목록 변경, 키에 경과 시간 없음', /box\.querySelectorAll\('\.a-card'\)/.test(bh) && /new MutationObserver/.test(bh) && !/\.el'/.test(bh));
 chk('④ 한 번에 운석 6개, 동시 12개까지', /n < 6 && spawn\(r\)/.test(bh) && /mets\.length >= 12/.test(bh));
 chk('⑤ 운석 단계 = 카드 윤곽이 줄어 운석 → 위로 휘었다 떨어짐(빨라짐) → 가까이서 나선 흡수, 빛 고리 번쩍임', /m\.ph === 0/.test(bh) && /function ease\(u\)/.test(bh) && /m\.ph = 2/.test(bh) && /flare = 1; rings\.push/.test(bh));
-chk('⑥ 움직임 줄이기 설정 = 정지 그림, 운석 없음', /if \(reduce\) \{ drawHole\(0\); return; \}/.test(bh) && /if \(reduce \|\| !r/.test(bh));
+chk('⑥ 움직임 줄이기 설정 = 정지 그림, 운석 없음', /if \(reduce && !JV_MOTION\.blackhole\) \{ drawHole\(0\); return; \}/.test(bh) && /if \(\(reduce && !JV_MOTION\.meteor\) \|\| !r/.test(bh) && require(path.join(dir, 'orch-orbit')).MOTION_POLICY.blackhole === false && require(path.join(dir, 'orch-orbit')).MOTION_POLICY.meteor === false); // 개선안 20261212072622_VISION 움직임 정책 표
 chk('⑥ 창이 숨으면 그리기 멈춤(다시 보이면 이어감)', /document\.visibilityState !== 'hidden'\) raf = requestAnimationFrame\(bhTick\)/.test(bh));
 chk('⑦ 밝은 테마 = 운석 진한 파랑, 테 색 진하게', /light = \/vscode-light\|vscode-high-contrast-light\//.test(bh) && /const rim = light \? '60,64,76' : '150,158,176'/.test(bh));
 // 2026-12-04 08:10 사용자 지시 '색감 은은하게, 천천히 회전, 운석도 천천히'

@@ -1,0 +1,9 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,D88,주어,해당없음: 이 화면은 Column,문맥으로 아는 주어 삭제,"해당없음: 이 화면은 Column/Measure 설정 UI(ColumnLayoutModal/MeasureSelectModal)가 없다. 31컬럼은 SCM_MST_SHEET_COLUMNS admin 메타 구동(fetchStaticColumns), PIVOT measure 없음",문장
+4.AS-IS↔TO-BE 매핑,A98,기호,보유 못 함 → elect,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"2. GAP-2 N0 전극아이템 대조: AS-IS 는 전극아이템 팝업 데이터셋(tblAll) 전체에 대조하나 FE 저장시점에 전체 목록을 신뢰성 있게 보유 못 함 → electrodeItemIds 있을 때만 N0 대조, 없으면 skip(BE SAVE SP 최종 방어). 04_react-gap 기록.",문장
+4.AS-IS↔TO-BE 매핑,A103,틀,index 가 아니라 dataI,'A가 아니라 B' 틀 → B 만 쓰기,"7. 저장검증 실패 셀 하이라이트: invalidCells(dataItem 참조 + 컬럼 binding)를 Grid formatItem 처리 함수가 배경 강조, 뷰행 index 가 아니라 dataItem 식별이라 스크롤·정렬 후에도 유지(INVALID_CELL_BG_COLOR='#cce5ff').",문장
+4.AS-IS↔TO-BE 매핑,A109,수식어,두 화면 모두 단일 gr,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"자매화면: SCP0048 Project Route Warranty(features/supply/src/pages/project-route-warranty), 골격/처리 함수 준용. 두 화면 모두 단일 grid(spdMain) + Edit 토글. 차이점은 아래 각 절과 04_react-gap 에 명시.",문장
+4.AS-IS↔TO-BE 매핑,B112,용어,병렬배열 payload + deb,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,14 CLOB ^-delim 병렬배열 payload + debugMode='F' → POST /SCP0027/Main/SAVE/call-proc. 14 CLOB 키 집합은 SCP0048 과 동일(BE call-proc key-name 매핑),문장
+4.AS-IS↔TO-BE 매핑,B112,용어,/SAVE/call-proc. 14 C,call-proc → 서버 호출(규칙 19),14 CLOB ^-delim 병렬배열 payload + debugMode='F' → POST /SCP0027/Main/SAVE/call-proc. 14 CLOB 키 집합은 SCP0048 과 동일(BE call-proc key-name 매핑),문장
+4.AS-IS↔TO-BE 매핑,B112,용어,동일(BE call-proc key-n,call-proc → 서버 호출(규칙 19),14 CLOB ^-delim 병렬배열 payload + debugMode='F' → POST /SCP0027/Main/SAVE/call-proc. 14 CLOB 키 집합은 SCP0048 과 동일(BE call-proc key-name 매핑),문장

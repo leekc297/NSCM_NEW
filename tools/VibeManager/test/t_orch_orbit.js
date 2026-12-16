@@ -25,7 +25,7 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: 메뉴 그룹 = #vmiMenu 순서 그대로(VMO 포함), 같은 'cmd' 메시지`, /#vmiMenu \.vmit/.test(js) && /\.filter\(function \(b\) \{ return !!b\.dataset\.c; \}\)/.test(js) && !/b\.dataset\.c !== 'vibeManager\.openOrchestra'/.test(js) && /type: 'cmd', command: M\[j\]\.c/.test(js));
   chk(`${lang}: 첫 누름 = 고름, 다시 누름 = 실행(3초)`, /if \(armed === j\) \{ armed = -1;[^}]*postMessage/.test(js) && /armT = setTimeout\(function \(\) \{ armed = -1;[\s\S]{0,40}\}, 3000\)/.test(js));
   chk(`${lang}: 메뉴 단추 누름은 끌기 회전으로 안 받음`, js.includes("e.target.closest('.jv-n, .jv-m')"));
-  chk(`${lang}: 두 번째 은하 회전 = 첫 은하와 반대, 마우스 올림·고름·끌기·칸 열림이면 멈춤`, /if \(MN && !ringHold && armed < 0 && !drag && !sels\.length && t > idleAt\) \{ ringA -= /.test(fnBody(js, 'tick')));
+  chk(`${lang}: 두 번째 은하 회전 = 첫 은하와 반대, 마우스 올림·고름·끌기·칸 열림이면 멈춤`, /if \(MN && \(!reduce \|\| JV_MOTION\.ring\) && !ringHold && armed < 0 && !drag && !sels\.length && t > idleAt\) \{ ringA -= /.test(fnBody(js, 'tick')));
   // 2026-12-03 사용자 지시(13:41): 처음 방식 = 같은 핵 둘레 기울어진 궤도, 같은 카메라, 구와 반대 방향. 두 번째 은하 없음
   // 2026-12-14 사용자 지시(R592): 일반 모드 상단에 부하를 보이지 않음. 부하 = Overview 부하 고리(#bLoad), PULSE 모드 띠(#jvBand)
   chk(`${lang}: 일반 모드 상단 부하 칩 없음`, !html.includes('cload'));
@@ -50,7 +50,7 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: 내용이 다시 그려지면 zHeal(같은 id 로 다시 찾음)`, /zI >= 0 && !force\) zHeal\(\)/.test(js) && /document\.getElementById\(id\)/.test(fnBody(js, 'zHeal')));
   chk(`${lang}: 애니메이션 = FLIP(zFlip) + 퍼지는 고리(zRing) + 은하 확대`, /function zFlip\(/.test(js) && /function zRing\(/.test(js) && html.includes('@keyframes jvZr{') && /body\.jv\.jvzoom #jvStage\{transform:scale\(1\.45\)/.test(html));
   chk(`${lang}: 세계 = 화면 일부(--jvZx 좌우 여백), 뒤 은하·왼쪽 칸 흐리게 남김`, html.includes('--jvZx:clamp(12px,9vw,170px)') && html.includes('left:var(--jvZx);right:var(--jvZx);width:auto') && /jvzoom #jvStage\{[^}]*opacity:\.42/.test(html) && /jvzoom \.jvdock\{opacity:\.35/.test(html));
-  chk(`${lang}: 움직임 줄이기 설정이면 ZOOM 애니메이션 끔`, /@media \(prefers-reduced-motion:reduce\)\{body\.jv #jvStage\{transition:none\}/.test(html) && /if \(reduce \|\| !r0/.test(js));
+  chk(`${lang}: 움직임 줄이기 설정이면 ZOOM 애니메이션 끔`, /@media \(prefers-reduced-motion:reduce\)\{body\.jv #jvStage\{transition:none\}/.test(html) && /if \(\(reduce && !JV_MOTION\.zoomAnim\) \|\| !r0/.test(js));
   chk(`${lang}: 일반 모드로 바꾸면 ZOOM 닫음, 방식 저장 jvView`, /if \(!on\) \{ zShut\(true\);/.test(js) && /jvView2: view/.test(js) && /setView\(s0 && s0\.jvView2 === 'side' \? 'side' : 'zoom', false\);/.test(js) && /let view = 'zoom',/.test(js));
   // 2026-12-03 사용자 지시: 가운데 V 아이콘 더블클릭 = 은하 순환(항목 → 메뉴 → 둘 다 → 항목). 21:3x 사용자 지시: 처음 = 둘 다(기능과 메뉴 같이)
   chk(`${lang}: 은하 순환 순서 obj → menu → both, 처음 both(기능과 메뉴 같이)`, /const GM = \['obj', 'menu', 'both'\]; let gm = 'both'/.test(js) && /  setGm\(\(window\.JV_CFG && window\.JV_CFG\.galaxy\) \|\| 'both'\);/.test(js) && !/  setGm\('obj'\);/.test(js) && /\? v : 'both';/.test(js) && /setGm\(GM\[\(GM\.indexOf\(gm\) \+ 1\) % GM\.length\]\)/.test(js));
@@ -103,9 +103,12 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: BATCH JOB 막대 숨김`, html.includes('body.jv #jvDockBj::-webkit-scrollbar{display:none}'));
   chk(`${lang}: BATCH JOB 이름 줄 칸 위 고정, 이름 = 요청 이름 + 전체 요청 진척율`, html.includes('body.jv #jvDockBj .bj-top{position:sticky;top:0') && html.includes('function bjName(d)') && html.includes('j.done+\'/\'+j.total+\' (\'+j.pct+\'%)</b>') && html.includes('<div class="bj-top">\'+bjName(d)'));
   chk(`${lang}: 두 칸 내용 흐리게(불투명도 45%, 마우스 올리면 90%)`, html.includes('body.jv .jvdock>section{opacity:.45') && html.includes('body.jv .jvdock:hover>section{opacity:.9}'));
-  chk(`${lang}: BATCH JOB 자동 스크롤(끝 2초 머문 뒤 처음으로)`, js.includes('BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0') && /bjPos = 0; bj\.scrollTop = 0/.test(fnBody(js, 'bjAuto')) && /bjAutoStart\(\)/.test(fnBody(js, 'setMode')));
+  chk(`${lang}: BATCH JOB 자동 스크롤(R554 끝에 표 사본을 붙여 맨 위로 튀지 않고 이어 흐름)`, js.includes('BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0') && /if \(bjPos >= per\) bjPos -= per/.test(fnBody(js, 'bjAuto')) && /bjAutoStart\(\)/.test(fnBody(js, 'setMode'))
+    && /'bj-loop'/.test(fnBody(js, 'bjLoopSync')) && /aria-hidden/.test(fnBody(js, 'bjLoopSync')) && /'inert'/.test(fnBody(js, 'bjLoopSync')) && /removeAttribute\('id'\)/.test(fnBody(js, 'bjLoopSync'))
+    && /bj\.scrollHeight - bjPer\(bj\)/.test(fnBody(js, 'dockScale')) && /bjLoopSync\(bjDirty\)/.test(fnBody(js, 'dockScale')) && /new MutationObserver/.test(fnBody(js, 'dockAll')) && /bjLoopEl\(/.test(fnBody(js, 'undockAll'))
+    && html.includes('body.jv #jvDockBj .bj-loop{pointer-events:none'));
   chk(`${lang}: 두 칸 유리 음영(흐림 16px)`, html.includes('backdrop-filter:blur(16px) saturate(120%)!important'));
-  chk(`${lang}: 선택 해제 뒤 대기 중에도 회전 루프 유지(12-08 움직임 줄이기여도 회전)`, /!drag && !sels\.length\) \{ if \(t > idleAt && !skyHold\) rotY \+= [^;]+; more = true; \}/.test(fnBody(js, 'tick')));
+  chk(`${lang}: 선택 해제 뒤 대기 중에도 회전 루프 유지(12-08 움직임 줄이기여도 회전)`, /!drag && !sels\.length\) \{ if \(t > idleAt && !skyHold && \(!reduce \|\| JV_MOTION\.spin\)\) rotY \+= [^;]+; more = true; \}/.test(fnBody(js, 'tick')));
   chk(`${lang}: BATCH JOB 멈춤 = 매 프레임 실제 :hover 로 판단(나가면 다시 흐름)`, /bj\.matches\(':hover'\)/.test(fnBody(js, 'bjAuto')) && !/pointerenter', function \(\) \{ bjHover = true/.test(js));
   // 2026-12-02 여러 개 선택(오른쪽 위아래 분할)
   chk(`${lang}: 칸 CSS(.pane.jvslot, .jvbs, .jvsh)`, ['body.jv .pane.jvslot{display:flex!important', 'body.jv .jvbs{display:flex', 'body.jv .jvsh{display:flex'].every(x => html.includes(x)));
@@ -157,7 +160,7 @@ try {
   chk('점프 로봇: script 가 hopClient 를 client 앞에 실행, setMode 가 start/stop', J.script().indexOf('function hopClient(') > 0 && J.script().indexOf('function hopClient(') < J.script().indexOf('function client(') && /if \(window\.jvHop\) \{ if \(on && HOP_ON\) window\.jvHop\.start\(\); else window\.jvHop\.stop\(\); \}/.test(jsrc));
   chk('점프 로봇: 대상 = 은하 모드별(.jv-n / .jv-m), 앞쪽 z 150 이상, 가까운 4개 중 하나', /jvgm-menu'\)\) out\.push\.apply\(out, stage\.querySelectorAll\('#jvSky \.jv-n'\)\)/.test(hb) && /jvgm-obj'\)\) out\.push\.apply\(out, stage\.querySelectorAll\('#jvRing \.jv-m'\)\)/.test(hb) && /zIndex \|\| 0\) >= 150/.test(hb) && /Math\.min\(4, d\.length\)/.test(hb));
   // 2026-12-09 사용자 'PULSE MODE 에서 외계인을 살렸는데, 보이지 않습니다': 움직임 줄이기여도 설정에서 켜면 보임(먼지만 끔). 창 숨김, 확대 때는 멈춤 그대로
-  chk('점프 로봇: 움직임 줄이기여도 보임(먼지만 끔), 창 숨김, 확대 때 멈춤', !/if \(reduce\) \{ el\.style\.display = 'none'/.test(hb) && /function hopStart\(\) \{ el\.style\.display = ''; bub\.style\.display = '';/.test(hb) && /function dust\(x, y\) \{ if \(reduce\) return;/.test(hb) && /visibilityState !== 'hidden' && !document\.body\.classList\.contains\('jvzoom'\)/.test(hb) && /body\.jv\.jvzoom #jvHop,body\.jv\.jvzoom #jvHopBub\{display:none\}/.test(J.css()));
+  chk('점프 로봇: 움직임 줄이기여도 보임(먼지만 끔), 창 숨김, 확대 때 멈춤', !/if \(reduce\) \{ el\.style\.display = 'none'/.test(hb) && /function hopStart\(\) \{ if \(reduce && !JV_MOTION\.robot\) return; el\.style\.display = ''; bub\.style\.display = '';/.test(hb) && J.MOTION_POLICY.robot === true && /function dust\(x, y\) \{ if \(reduce && !JV_MOTION\.dust\) return;/.test(hb) && J.MOTION_POLICY.dust === false && /visibilityState !== 'hidden' && !document\.body\.classList\.contains\('jvzoom'\)/.test(hb) && /body\.jv\.jvzoom #jvHop,body\.jv\.jvzoom #jvHopBub\{display:none\}/.test(J.css()));
   chk('점프 로봇: 그림 = VM 색(--vm) 로봇, 앉음/공중 2자세', /const SIT = '<line[^']*var\(--vm,#7c9cff\)/.test(hb) && /const AIR = '/.test(hb) && /paint\('air'\)/.test(hb));
   chk('점프 로봇 천천히(사용자 \'조금 천천히\'): 점프 0.7~1.4초, 머묾 1.4~2.6초, 함수 이름 hopTick(client tick 과 안 겹침)', /dur = 700 \+ Math\.min\(700, D \* 1\.5\)/.test(hb) && /wait = 1400 \+ Math\.random\(\) \* 1200/.test(hb) && /function hopTick\(t\)/.test(hb) && !/function tick\(/.test(hb));
   chk('점프 로봇 Enter = 앉은 객체 누름(입력칸, 무대 밖 초점 제외, capture, 3.2초 머묾), 말풍선에 Enter 글자 없음(사용자 12-07)', /if \(e\.key !== 'Enter' \|\| e\.repeat[^\n]*st !== 'sit'/.test(hb) && /if \(a && a !== document\.body && !stage\.contains\(a\)\) return;/.test(hb) && /wait = Math\.max\(wait, 3200\); n\.click\(\);\r?\n  \}, true\);/.test(hb) && !/' · Enter'/.test(hb) && /const t = label\(n\);/.test(hb) && /enter: hopEnter/.test(hb));
@@ -225,9 +228,15 @@ try {
     chk('R488 bhTick: 멈춤 동안 step, stepMet 의 dt = 0, 그리기는 계속, 풀리면 dt 20', log.step.join() === '16,20,0,0,20' && log.met.join() === '16,20,0,0,20' && held && log.draw === 5, log.step.join());
     chk('R488 drawHole 시각도 멈춤 동안 그대로(안으로 줄어드는 고리)', log.hole[1] === log.hole[2] && log.hole[2] === log.hole[3] && log.hole[4] - log.hole[3] === 20, log.hole.join());
     const bj = { scrollHeight: 1000, clientHeight: 100, scrollTop: 0, dataset: {}, matches: () => false }; win.jvHold = false;
-    const bjAuto = new Function('window', 'document', 'requestAnimationFrame', '$', 'getComputedStyle', 'const on = true, reduce = false, BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0, bjWait = 0, bjHover = false, bjT0 = 0, bjRaf = 0; return (' + ab + ')')(win, doc, raf, () => bj, () => ({ display: 'block' }));
+    const bjAuto = new Function('window', 'document', 'requestAnimationFrame', '$', 'getComputedStyle', 'bjPer', 'const on = true, reduce = false, BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0, bjWait = 0, bjHover = false, bjT0 = 0, bjRaf = 0; return (' + ab + ')')(win, doc, raf, () => bj, () => ({ display: 'block' }), () => 0);
     bjAuto(1000); bjAuto(1100); const p1 = bj.scrollTop; win.jvHold = true; bjAuto(1200); bjAuto(1300); const p2 = bj.scrollTop; win.jvHold = false; bjAuto(1400); const p3 = bj.scrollTop;
     chk('R488 bjAuto: 멈춤 동안 스크롤 그대로, 풀리면 그 자리에서 이어감', p1 > 0 && p2 === p1 && Math.abs(p3 - p1 * 2) < 0.001, `${p1} ${p2} ${p3}`);
+    // R554: 사본이 있으면(bjPer = 원본 높이 500) 끝에서 멈추지 않고 원본 높이를 빼서 이어 흐름(맨 위 0 으로 튀지 않음)
+    const bj2 = { scrollHeight: 1000, clientHeight: 100, scrollTop: 0, dataset: {}, matches: () => false };
+    const mk = per => new Function('window', 'document', 'requestAnimationFrame', '$', 'getComputedStyle', 'bjPer', 'const on = true, reduce = false, BJ_SPEED = 27, BJ_HOLD = 2000; let bjPos = 0, bjWait = 0, bjHover = false, bjT0 = 0, bjRaf = 0; return (' + ab + ')')(win, doc, raf, () => bj2, () => ({ display: 'block' }), () => per);
+    const lp = mk(500); bj2.scrollTop = 0; let tt = 1000, seen = [], ends = 0; for (let i = 0; i < 260; i++) { lp(tt); tt += 100; seen.push(bj2.scrollTop); if (bj2.dataset.end) ends++; }
+    const drops = seen.slice(1).map((v, i) => seen[i] - v).filter(d => d > 0); const step = 27 * 0.1;
+    chk('R554 bjAuto: 사본이 있으면 끝 멈춤 없이 원본 높이(500)만 빼서 이어감, 위치는 0~500', ends === 0 && drops.length >= 1 && drops.every(d => Math.abs(d - (500 - step)) < 0.01) && seen.every(v => v >= 0 && v < 500), `ends ${ends} drops ${drops.slice(0, 3).join()} max ${Math.max(...seen).toFixed(1)}`);
   }
   if (sb) {
     const stepMet = new Function('TAU', 'R', 'CR', 'orbit', 'window', 'rings', 'let absorbed = 0, flare = 0; return (' + sb + ')')(Math.PI * 2, 10, 20, () => [0, 0], { innerWidth: 1000, innerHeight: 1000 }, []);

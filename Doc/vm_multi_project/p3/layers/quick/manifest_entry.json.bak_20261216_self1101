@@ -1,0 +1,39 @@
+{
+  "file": "tools/VibeManager/quick.json",
+  "mode": "rows",
+  "frame_layer": "PROJECT",
+  "frame": "Doc/vm_multi_project/p3/layers/quick/frame.json",
+  "layers": {
+    "BASE": "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "BASE-TPL": "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+    "PACK": "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+    "PROJECT": "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json"
+  },
+  "key": "groups[i].items[j]",
+  "eol": "CRLF",
+  "bom": false,
+  "final_newline": false,
+  "encoding": "utf-8",
+  "sha256": "82208bfe1401f1107821ec3b33f08bc02dea364367e4549ee648e7bdd6e60914",
+  "bytes": 212581,
+  "proposal": "20261202204458_SELF",
+  "counts": {
+    "BASE": 28,
+    "BASE-TPL": 13,
+    "PACK": 17,
+    "PROJECT": 34
+  },
+  "unclassified": [
+    "groups[0].items[34]",
+    "groups[1].items[3]",
+    "groups[6].items[0]",
+    "groups[7].items[2]",
+    "groups[7].items[3]",
+    "groups[7].items[9]"
+  ],
+  "resplit": {
+    "proposal": "20261203200056_SELF",
+    "at": "2026-12-13T12:08:41.958Z",
+    "rule": "asset_class.csv title = label 대응. 이름이 바뀐 4행(VMO, VMW, VMU, VM Source Backup)은 예전 title 의 분류. 대응 없는 행 = PROJECT"
+  }
+}

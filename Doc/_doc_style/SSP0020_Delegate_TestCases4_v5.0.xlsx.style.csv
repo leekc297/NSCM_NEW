@@ -1,0 +1,5 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+테스트,AQ250,기호,RROR) —,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language), 조회영역 칸은 입력 영역이라 검사 대상 아님, 원 판정: Delegate, [측정 전제 미충족] 조회 행 0(호출 5건), 측정 실패(ERROR) —",문장
+테스트,AQ252,기호,RROR) —,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language), 조회영역 칸은 입력 영역이라 검사 대상 아님, 원 판정: Delegate, [측정 전제 미충족] 조회 행 0(호출 7건), 측정 실패(ERROR) —",문장

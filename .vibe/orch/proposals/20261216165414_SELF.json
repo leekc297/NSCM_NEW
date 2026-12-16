@@ -1,0 +1,31 @@
+{
+  "id": "20261216165414_SELF",
+  "at": "2026-12-16T16:54:14+09:00",
+  "ms": 1797407654930,
+  "source": "self",
+  "status": "pending",
+  "sig": "nscm 에 남긴 condplan.selftest popkn.selftest 가 core 로 옮기는 .ts 파일을 같은 폴더에서 읽음",
+  "title": "NSCM 에 남긴 condplan.selftest, popk3.selftest 가 CORE 로 옮기는 .ts 파일을 같은 폴더에서 읽음",
+  "evidence": "tools/E2E/lib/condplan.selftest.js:5 가 condplan.ts 를 읽음(move_list.csv:1773 이동). popk3.selftest.js:5, 6 이 popk3.ts(move_list.csv:1912 이동)와 condcol.ts 를 읽음. 지금 NSCM 사본에는 세 파일이 남아 있어 2026-12-16 16:49 실행에서 통과함(ALL PASS, 52/52). 전환 때 NSCM 쪽 원본을 지우는지는 미확인.",
+  "targets": [
+    "tools/E2E/lib/condplan.selftest.js",
+    "tools/E2E/lib/popk3.selftest.js"
+  ],
+  "before_after": "같은 폴더(__dirname)에서만 .ts 를 읽음 → 파일이 없으면 VIBE_CORE 또는 VIBE_PROJECT 의 tools/E2E/lib 에서 읽음",
+  "verify": "NSCM 사본에서 condplan.ts, popk3.ts, condcol.ts 를 뺀 뒤 두 selftest 실행. 반영 전 미측정. 기대 rc 0",
+  "rollback": "두 selftest 파일의 읽기 줄을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213204714_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797408864539,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

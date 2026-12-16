@@ -1,3 +1,4 @@
 path_regex,reason,evidence
 /facts_auth_db\.py$,판정 5종 모두 사내 DB 접속(measure·column·groups·literal·reqgroup),tools/Harness/verify/facts_auth_db.py:60
 /_tmp_new_sort\.py$,facts_sortrules.py 옛 임시 사본(진입점 없음 · 원본에 --selftest 있음),tools/Harness/verify/_tmp_new_sort.py:4
+/run_docs_batch\.py$,run_verify.py·save_residue.py 메뉴별 실행 껍데기(판정 함수 없음 · 메뉴 고르기는 main 안),tools/Harness/verify/run_docs_batch.py:56

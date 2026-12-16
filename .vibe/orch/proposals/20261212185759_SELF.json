@@ -3,7 +3,7 @@
   "at": "2026-12-12T18:57:59+09:00",
   "ms": 1797069479062,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "toolhealth_scan tn 범위에 tools/vibemanager/scripts 추가",
   "title": "toolhealth_scan T6 범위에 tools/VibeManager/scripts 추가",
   "evidence": "tools/Harness/verify/toolhealth_scan.py:34 T6_DIRS = DIRS + tools/Docs, tools/AsisLive, tools/Gen. tools/VibeManager/scripts 가 없어 prompt_catalog.py 는 t6_check 로 (645, 379) 검출되는데도 전체 스캔 출력에 나오지 않았음(2026-12-12 반영 전 실행)",
@@ -18,12 +18,135 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:53:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:53:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0553"
+    },
+    {
+      "at": "2026-12-16T05:53:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:55:41+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/toolhealth_scan.py, tools/harness/verify/toolhealth_scan.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T06:08:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. python -m py_compile 통과(COMPILE_OK). toolhealth_scan.py --selftest 반영 전 PASS 28, ALL PASS(2026-12-16 05:53:50) → 반영 뒤 PASS 29, ALL PASS(05:54:32). 이 폴더를 빼고 돌리면 새 항목 FAIL, SOME FAIL. 실제 폴더 T6 검출 2건(prompt_catalog_ai.py:99, routine_options.py:14) · 변경 36개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-53-06_20261212185759SELF_claude_orch.log",
+      "sec": 152,
+      "costUsd": 0.7716116,
+      "files": [
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/golden.py",
+        "tools/E2E/run-e2e.cmd",
+        "tools/Harness/actions-checklist.js",
+        "tools/Harness/check-pkg.js",
+        "tools/Harness/check.js",
+        "tools/Harness/gap.js",
+        "tools/Harness/gen-pkg.js",
+        "tools/Harness/gen-register-sql.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/harness_pipeline.cmd",
+        "tools/Harness/harness_pkg.cmd",
+        "tools/Harness/harness_repair.cmd",
+        "tools/Harness/hooks/harness-stop-gate.ps1",
+        "tools/Harness/lib/dyncol.js",
+        "tools/Harness/mine-examples.js",
+        "tools/Harness/new-screen.ps1",
+        "tools/Harness/pipeline.js",
+        "tools/Harness/repair-loop.js",
+        "tools/Harness/snapshot.js",
+        "tools/Harness/suggest-rules.js",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/impl_engine.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/Harness/verify/sp_branch_check.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/Harness/vibe_ctx.py",
+        "tools/Recon/recon.js",
+        "tools/TobeFacts/src/fe.js",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261210074401_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797367979793,
+  "autoFp": "d5d13e3bb5",
+  "applyStartMs": 1797367986300,
+  "aiEndMs": 1797368138587,
+  "verifyJudge": {
+    "at": "2026-12-16T05:55:41+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261216_self0553",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368881520,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "자체 시험에 tools/VibeManager/scripts/vs.py 표본(옵션 검사 없음, 쓰기 있음)과 영역표 VM 행을 넣고 python tools/Harness/verify/toolhealth_scan.py --selftest 실행. 'PASS T6 tools/VibeManager/scripts 검사 없음 1건(영역 VM)'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 PASS 28, ALL PASS(05:53:50) → 반영 뒤 PASS 29, ALL PASS(05:54:32). T6_DIRS 에서 이 폴더를 빼고 selftest() 를 돌리면 'FAIL T6 tools/VibeManager/scripts 검사 없음 1건(영역 VM)', SOME FAIL 이라 새 시험이 이 변경을 잡음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 미측정 항목. 반영 뒤 t6_check 로 tools/VibeManager/scripts/*.py 3개를 잼. prompt_catalog_ai.py (99, 81), routine_options.py (14, 128) 2건 검출, prompt_catalog.py None"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/toolhealth_scan.py"
+    ],
+    "verify_result": "python -m py_compile 통과(COMPILE_OK). toolhealth_scan.py --selftest 반영 전 PASS 28, ALL PASS(2026-12-16 05:53:50) → 반영 뒤 PASS 29, ALL PASS(05:54:32). 이 폴더를 빼고 돌리면 새 항목 FAIL, SOME FAIL. 실제 폴더 T6 검출 2건(prompt_catalog_ai.py:99, routine_options.py:14)",
+    "obsolete": null,
+    "note": "t6_area 70~76행은 고치지 않음. vmo_work_areas.csv:6 VM 행(^tools/VibeManager/, covered)으로 영역 VM 이 나옴. 실제 폴더 검출 2건은 대상 밖이라 고치지 않음, 다음 전체 스캔에서 T6 사건으로 올라옴. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행이고 VMO 게이트가 돌림."
+  },
+  "snap": "prop_20261212185759_SELF"
 }

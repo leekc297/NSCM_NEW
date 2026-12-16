@@ -1,0 +1,26 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+1.화면 대조,B33,수식어,To-Be 모두 존재: 목,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),개발대상 목록에 없으나 As-is·To-Be 모두 존재: 목록 갱신 필요,문장
+4.AS-IS↔TO-BE 매핑,C28,용어,CHECK call-proc) → ca,call-proc → 서버 호출(규칙 19),ShipmentPlan.tsx sspUserCheck useQuery(USER_CHECK call-proc) → canEdit 합산 + MSG01261 1회 알럿,문장
+4.AS-IS↔TO-BE 매핑,D28,수식어,/BODY 모두 VALID,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"R7a 이식(2026-10-08). PKG_SSP0002 는 PACKAGE/BODY 모두 VALID(ora.py 실측), 04 A01 의 ""0건 미배포"" 는 낡은 기술. 버튼·권한 = design/18_register_user_check_btn_auth.sql(사용자 실행 대기)",문장
+4.AS-IS↔TO-BE 매핑,C91,용어,조회 콤보 payload 의존 재발,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,store setCompany + 재조회 콤보 payload 의존 재발사,문장
+4.AS-IS↔TO-BE 매핑,D99,용어,"te 공백 폴백), I04",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"TransMode 행단위 재조회 = 메타 연동(design/20_*.sql, 사용자 실행 대기) + utils/shipment-plan.transMode.ts 파생키(EE 치환·site 공백 폴백), I04 이식 2026-10-08",문장
+4.AS-IS↔TO-BE 매핑,C259,추상어,ldSet 가시성,추상어 → 대상과 값으로,Form/DetailBar 의 각 FormItem label + fieldSet 가시성,문장
+4.AS-IS↔TO-BE 매핑,D259,추상어,R1 가시성은 deta,추상어 → 대상과 값으로,R1 가시성은 detailFieldSet,문장
+4.AS-IS↔TO-BE 매핑,A390,접속,즉 AS-IS,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,"즉 AS-IS 에서 이 버튼은 한 번도 보이지 않는다. 종전 TO-BE 의 ""게이트 재현 수단 미확정(01 §5-3)",문장
+4.AS-IS↔TO-BE 매핑,A399,접속,에서 무효다. 따라서 이 게이트가,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,//if (!bEdit_Auth) return; //임시제거 로 주석 처리돼 AS-IS 에서 무효다. 따라서 이 게이트가,문장
+4.AS-IS↔TO-BE 매핑,A402,수식어,그룹에는 실제로 보인다. 다,삭제,SSP Planner 3행이 있어 AS-IS 에서 그 그룹에는 실제로 보인다. 다만 TO-BE 도 같은 사유로,문장
+4.AS-IS↔TO-BE 매핑,A442,틀,리드 이벤트가 아니라 hostE,'A가 아니라 B' 틀 → B 만 쓰기,원인: 두 그리드가 Wijmo 그리드 이벤트가 아니라 hostElement 에 DOM dblclick 을 직접 걸고,문장
+4.AS-IS↔TO-BE 매핑,A457,틀,여부가 아니라 파라미터,'A가 아니라 B' 틀 → B 만 쓰기,여부가 아니라 파라미터 출처(행 값 vs 2차 조회조건)를 가른다. 그래서 더블클릭 드릴다운 자체는,문장
+4.AS-IS↔TO-BE 매핑,A467,틀,존재는 공백이 아니라 '-' 다,'A가 아니라 B' 틀 → B 만 쓰기,원인: SO 미존재는 공백이 아니라 '-' 다. PKG_SSP0060.P_SSP0060_GET_SHIPMENT_PLAN_DETAIL,문장
+4.AS-IS↔TO-BE 매핑,A472,수식어,"'-' 를 모두 ""SO 없",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"수정: ShipmentPlanDetailGrid ERP_SO_NO 분기에서 ''·'-' 를 모두 ""SO 없음""으로 보고 팝업을",문장
+4.AS-IS↔TO-BE 매핑,A475,주어,규약 근거: 이 화면은 이미 CHA,문맥으로 아는 주어 삭제,규약 근거: 이 화면은 이미 CHANGE_REASON_CODE·CHANGE_REASON_DETAIL 에서 ''·'-' 를 같은,문장
+4.AS-IS↔TO-BE 매핑,A477,틀,만든 것이 아니라 그 규약을,'A가 아니라 B' 틀 → B 만 쓰기,만든 것이 아니라 그 규약을 SO 에도 적용한 것이다.,문장
+4.AS-IS↔TO-BE 매핑,A479,틀,파리티 복원이 아니라 사용자 지,'A가 아니라 B' 틀 → B 만 쓰기,팝업이 열렸다. 즉 이 수정은 파리티 복원이 아니라 사용자 지시에 따른 개선이다.,문장
+4.AS-IS↔TO-BE 매핑,A479,접속,업이 열렸다. 즉 이 수정은,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,팝업이 열렸다. 즉 이 수정은 파리티 복원이 아니라 사용자 지시에 따른 개선이다.,문장
+4.AS-IS↔TO-BE 매핑,A491,수식어,기는 양쪽 모두 같은,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"인 것만 LockRange(i, j, i, j, false) 로 해제한다. EDIT_YN 분기는 양쪽 모두 같은",문장
+4.AS-IS↔TO-BE 매핑,A493,접속,즉 AS-IS,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,즉 AS-IS 는 편집가능 셀에 색을 주지 않는다(TO-BE 노랑은 NSCM 공통 규약,문장
+4.AS-IS↔TO-BE 매핑,A516,접속,즉 바로 재조회,접속 부사로 시작하지 않기 — 삭제하거나 앞 문장에 잇기,"즉 바로 재조회 시 원값 그대로인 것은 워크플로상 정상이고, 진짜 저장은 그다음 Request 팝업에서",문장
+4.AS-IS↔TO-BE 매핑,A535,수식어,"SP 가 모두 달랐다,",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"AS-IS 와 팝업·저장 SP 가 모두 달랐다, Change Reason 확정 단계가 없어 변경요청이 확정되지 않았다.",문장
+4.AS-IS↔TO-BE 매핑,C540,수식어,구 불가. 특히 I04 파생,삭제,도구 불가. 특히 I04 파생키는 wijmo CollectionView 가 행 객체를 복제하지 않는다는 전제에 의존하므로 EE 행 드롭다운 실물 확인이 필요하다,문장
+4.AS-IS↔TO-BE 매핑,A541,용어,04 저장 payload 오염,개발 용어 → 업무 단어(규칙 19): unfold → 저장할 셀 목록 만들기 · payload → 서버로 보내는 값 · fallback → 대신 쓰는 값 · stub/mock → 시험용 가짜 값 · delta → 바뀐 양,I04 저장 payload 오염,문장
+4.AS-IS↔TO-BE 매핑,D566,용어,sp) 후 call-proc 실행값 확,call-proc → 서버 호출(규칙 19),PROC_M 등재(convert-sp) 후 call-proc 실행값 확인: SP 축,문장

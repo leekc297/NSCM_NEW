@@ -3,7 +3,7 @@
   "at": "2026-12-14T14:03:23+09:00",
   "ms": 1797224603214,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vm 설정 화면과 프롬프트 패널도 quick.json kinds 거르기 적용",
   "title": "VM 설정 화면과 프롬프트 패널도 quick.json kinds 거르기 적용",
   "evidence": "vm-settings-env.js:39 loadQuick, :46 rows 가 area settings 항목을 kinds 확인 없이 그림. prompt-panel.js:146 html 이 그룹 전체를 그림. 두 곳은 workbench.quickByKind 를 부르지 않음",
@@ -25,7 +25,49 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T09:54:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:54:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0954"
+    },
+    {
+      "at": "2026-12-16T09:54:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:56:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 12개 파일 통과, 시험 6개 통과(0.9초), 문장 규칙 위반 0 · 1.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-settings-env.js, prompt-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:56:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-16 09:55~09:56. node --check vm-settings-env.js, prompt-panel.js → SYNTAX_OK. 개별 시험: t_vm_settings_env ALL PASS(새 2건 PASS), t_quick_common ALL PASS('vm-settings-env quickByKind = workbench quickByKind 와 같은 결과' PASS), t_ai_gate ALL PASS, t_quick_tpl ALL PASS, t_tiptheme ALL PASS, t_webview_th · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-54-15_20261214140323SELF_claude_orch.log",
+      "sec": 136,
+      "costUsd": 1.3037984000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/test/t_orch_proptarget.js",
+        "tools/VibeManager/test/t_quick_common.js",
+        "tools/VibeManager/test/t_vm_settings_env.js",
+        "tools/VibeManager/vm-settings-env.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261209030411_SELF",
@@ -38,7 +80,71 @@
     "tools/VibeManager/test/t_tiptheme.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "autoWaitMs": 1797225810762,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797382442102,
+  "autoFp": "bcf7aa8f59",
+  "applyStartMs": 1797382455681,
+  "aiEndMs": 1797382591979,
+  "verifyJudge": {
+    "at": "2026-12-16T09:56:39+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 12개 파일 통과, 시험 6개 통과(0.9초), 문장 규칙 위반 0 · 1.9초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0954",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-settings-env.js",
+    "prompt-panel.js"
+  ],
+  "appliedMs": 1797382602524,
+  "synced": [
+    "vm-settings-env.js",
+    "prompt-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_vm_settings_env.js 에 kinds ['greenfield'] 표본 항목 '표본 신규 전용' 추가. node test/t_vm_settings_env.js . → 'PASS 설정 항목 kinds 거르기: conversion 프로젝트 0건, greenfield 프로젝트 1건 {\"nConv\":0,\"nGreen\":1}', ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/v1_pre.js(실제 quick.json + 설정 항목 그룹에 greenfield 전용 표본 1건, conversion 프로젝트) 반영 전 09:55:03 'greenfield sample rows in conversion = 1' → 반영 뒤 09:56:15 '= 0'. 기대값 0건과 맞음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node -e 로 quick.json kinds 항목 수 셈 → 'quick.json kinds items = 0'. 실제 보이는 항목 수는 반영 전과 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-settings-env.js",
+      "tools/VibeManager/prompt-panel.js",
+      "tools/VibeManager/test/t_vm_settings_env.js",
+      "tools/VibeManager/test/t_quick_common.js"
+    ],
+    "verify_result": "2026-12-16 09:55~09:56. node --check vm-settings-env.js, prompt-panel.js → SYNTAX_OK. 개별 시험: t_vm_settings_env ALL PASS(새 2건 PASS), t_quick_common ALL PASS('vm-settings-env quickByKind = workbench quickByKind 와 같은 결과' PASS), t_ai_gate ALL PASS, t_quick_tpl ALL PASS, t_tiptheme ALL PASS, t_webview_theme_sel ALL PASS. v1 표본 건수 반영 전 1 → 반영 뒤 0. 문장 규칙 python tools/Docs/doc_style.py vm-settings-env.js prompt-panel.js --quiet → 'vm-settings-env.js | 문장 31 | 위반 0', 'prompt-panel.js | 문장 17 | 위반 0'(반영 전 0, 0 그대로). 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 묶음 끝에 1회)",
+    "obsolete": null,
+    "note": "vm-settings-env.js 는 vscode 없이 쓰여 workbench.js 를 부를 수 없음. 그래서 workbench.js 520~524 줄과 같은 projectKind, quickByKind 를 이 파일에 두고 내보냄. 같은 결과는 t_quick_common.js 가 workbench 판과 비교해 확인함. prompt-panel.js html() 은 이 함수로 거른 목록을 단추(data-i)와 qjson 에 함께 씀. 이름으로 찾는 multi 실행(118 줄)은 workbench 주석대로 전체 목록 유지. targets 의 t_ai_gate.js, t_quick_tpl.js, t_tiptheme.js, t_webview_theme_sel.js 는 고칠 것이 없어 실행만 함(ALL PASS)",
+    "followups": []
+  },
+  "snap": "prop_20261214140323_SELF",
+  "earlyClosed": "2026-12-16T09:56:42+09:00",
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

@@ -1,0 +1,604 @@
+{
+ "key": "SSP",
+ "auto": true,
+ "screenNotes": {},
+ "jobNotes": {},
+ "tableNotes": {},
+ "processOf": {},
+ "processOrder": [
+  "기준 정보 동기화",
+  "인터페이스 수신",
+  "계획 생성",
+  "컷오프",
+  "인터페이스 송신",
+  "분석과 KPI",
+  "메일과 SMS 알림",
+  "기타"
+ ],
+ "chapters": [
+  {
+   "id": "C1",
+   "title": "1. 업무 개요",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "1. 업무 개요",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/screens.csv",
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "2. 전체 업무 흐름",
+   "slides": [
+    {
+     "kind": "flow",
+     "title": "2. 전체 업무 흐름",
+     "nodes": [
+      {
+       "id": "기준 정보 동기화",
+       "label": "기준 정보 동기화",
+       "sub": "잡 2개"
+      },
+      {
+       "id": "인터페이스 수신",
+       "label": "인터페이스 수신",
+       "sub": "잡 12개"
+      },
+      {
+       "id": "계획 생성",
+       "label": "계획 생성",
+       "sub": "잡 3개"
+      },
+      {
+       "id": "컷오프",
+       "label": "컷오프",
+       "sub": "잡 2개"
+      },
+      {
+       "id": "인터페이스 송신",
+       "label": "인터페이스 송신",
+       "sub": "잡 1개"
+      },
+      {
+       "id": "분석과 KPI",
+       "label": "분석과 KPI",
+       "sub": "잡 14개"
+      },
+      {
+       "id": "메일과 SMS 알림",
+       "label": "메일과 SMS 알림",
+       "sub": "잡 6개"
+      },
+      {
+       "id": "기타",
+       "label": "기타",
+       "sub": "잡 5개"
+      }
+     ],
+     "edges": [
+      {
+       "from": "기준 정보 동기화",
+       "to": "인터페이스 수신",
+       "label": ""
+      },
+      {
+       "from": "인터페이스 수신",
+       "to": "계획 생성",
+       "label": ""
+      },
+      {
+       "from": "계획 생성",
+       "to": "컷오프",
+       "label": ""
+      },
+      {
+       "from": "컷오프",
+       "to": "인터페이스 송신",
+       "label": ""
+      },
+      {
+       "from": "인터페이스 송신",
+       "to": "분석과 KPI",
+       "label": ""
+      },
+      {
+       "from": "분석과 KPI",
+       "to": "메일과 SMS 알림",
+       "label": ""
+      },
+      {
+       "from": "메일과 SMS 알림",
+       "to": "기타",
+       "label": ""
+      }
+     ],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/flow_edges.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "title": "3. 프로세스 구조",
+   "slides": [
+    {
+     "kind": "divider",
+     "title": "기준 정보 동기화"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 기준 정보 동기화",
+     "nodes": [
+      {
+       "id": "JOB_PR_DM_SSP_SYNC",
+       "label": "JOB_PR_DM_SSP_SYNC",
+       "sub": "월 07:50"
+      },
+      {
+       "id": "JOB_PR_SSP_MST_WS_CALL_BATCH",
+       "label": "JOB_PR_SSP_MST_WS_CALL_BATCH",
+       "sub": "매일 01:00"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "인터페이스 수신"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 인터페이스 수신",
+     "nodes": [
+      {
+       "id": "JOB_PR_SCM_DNM_SCS_PROD_PLAN",
+       "label": "JOB_PR_SCM_DNM_SCS_PROD_PLAN",
+       "sub": "매일 10:31, 11:31, 13:31 / 매일 16"
+      },
+      {
+       "id": "JOB_PR_SCM_DNM_SCS_PROD_RESULT",
+       "label": "JOB_PR_SCM_DNM_SCS_PROD_RESULT",
+       "sub": "매일 10:31, 11:31, 13:31, 15:31 "
+      },
+      {
+       "id": "JOB_PR_SCM_DNM_SCS_SHIP_RESULT",
+       "label": "JOB_PR_SCM_DNM_SCS_SHIP_RESULT",
+       "sub": "매일 10:32, 11:32, 13:32, 15:32 "
+      },
+      {
+       "id": "JOB_PR_SCM_DNM_SCS_STOCK",
+       "label": "JOB_PR_SCM_DNM_SCS_STOCK",
+       "sub": "매일 10:32, 11:32, 13:32, 15:32 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_IWMS_STOCK_EE_R",
+       "label": "JOB_PR_SSP_XIF_IWMS_STOCK_EE_R",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_MES_STOCK_40_R",
+       "label": "JOB_PR_SSP_XIF_MES_STOCK_40_R",
+       "sub": "매일 06:05~10:55 10분 간격(06:05, 0"
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_MES_STOCK_81_82_R",
+       "label": "JOB_PR_SSP_XIF_MES_STOCK_81_82_R",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_MES_STOCK_EE_R",
+       "label": "JOB_PR_SSP_XIF_MES_STOCK_EE_R",
+       "sub": "매일 30분 간격(00:00, 00:30, 01:00 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_OWMS_SHIP_RESULT_R",
+       "label": "JOB_PR_SSP_XIF_OWMS_SHIP_RESULT_R",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_OWMS_SHIP_RETURN_R",
+       "label": "JOB_PR_SSP_XIF_OWMS_SHIP_RETURN_R",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_OWMS_STOCK_EE_R",
+       "label": "JOB_PR_SSP_XIF_OWMS_STOCK_EE_R",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_OWMS_STOCK_R",
+       "label": "JOB_PR_SSP_XIF_OWMS_STOCK_R",
+       "sub": "매일 5분 간격(00:00, 00:05, 00:10 외"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "계획 생성"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 계획 생성",
+     "nodes": [
+      {
+       "id": "JOB_PR_SSP_DNM_FP_PLAN_FROZEN",
+       "label": "JOB_PR_SSP_DNM_FP_PLAN_FROZEN",
+       "sub": "매일 1시간 간격(00:00, 01:00, 02:00 "
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_FP_SHIP_TARGET_ALL",
+       "label": "JOB_PR_SSP_PLN_FP_SHIP_TARGET_ALL",
+       "sub": "매일 1시간 간격(00:00, 01:00, 02:00 "
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_FP_SHIP_TARGET_WA",
+       "label": "JOB_PR_SSP_PLN_FP_SHIP_TARGET_WA",
+       "sub": "매일 3시간 간격(00:00, 03:00, 06:00 "
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "컷오프"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 컷오프",
+     "nodes": [
+      {
+       "id": "JOB_PR_SSP_DAILY_PLAN_CUTOFF_CHECK_SMS_SEND",
+       "label": "JOB_PR_SSP_DAILY_PLAN_CUTOFF_CHECK_SMS_S",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_SHIP_PLAN_81_82",
+       "label": "JOB_PR_SSP_PLN_SHIP_PLAN_81_82",
+       "sub": "매일 05:07~23:57 10분 간격(05:07, 0"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "인터페이스 송신"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 인터페이스 송신",
+     "nodes": [
+      {
+       "id": "JOB_PR_SSP_XIF_DW_SHIP_CHANGE_HISTORY_S",
+       "label": "JOB_PR_SSP_XIF_DW_SHIP_CHANGE_HISTORY_S",
+       "sub": "매일 07:00"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "분석과 KPI"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 분석과 KPI",
+     "nodes": [
+      {
+       "id": "JOB_PR_SSP_ANL_ESS_SHIP_CONFIRM",
+       "label": "JOB_PR_SSP_ANL_ESS_SHIP_CONFIRM",
+       "sub": "매일 1시간 간격(00:00, 01:00, 02:00 "
+      },
+      {
+       "id": "JOB_PR_SSP_ANL_SHIP_ERP_DOC_BATCH",
+       "label": "JOB_PR_SSP_ANL_SHIP_ERP_DOC_BATCH",
+       "sub": "매일 1분 간격(00:00, 00:01, 00:02 외"
+      },
+      {
+       "id": "JOB_PR_SSP_ANL_SHIP_ERP_PO_BATCH",
+       "label": "JOB_PR_SSP_ANL_SHIP_ERP_PO_BATCH",
+       "sub": "매일 1분 간격(00:00, 00:01, 00:02 외"
+      },
+      {
+       "id": "JOB_PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH",
+       "label": "JOB_PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH",
+       "sub": "매일 1분 간격(00:00, 00:01, 00:02 외"
+      },
+      {
+       "id": "JOB_PR_SSP_ANL_SHIP_PLAN_ALL",
+       "label": "JOB_PR_SSP_ANL_SHIP_PLAN_ALL",
+       "sub": "매일 30분 간격(00:00, 00:30, 01:00 "
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_ASR_AUTO_SO_RATE",
+       "label": "JOB_PR_SSP_KPI_ASR_AUTO_SO_RATE",
+       "sub": "일,월 07:00"
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_BR_BOD_REGISTRATION",
+       "label": "JOB_PR_SSP_KPI_BR_BOD_REGISTRATION",
+       "sub": "매일 07:10"
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_DIA_DELIVERY_INSTRUCTION_ACCURACY",
+       "label": "JOB_PR_SSP_KPI_DIA_DELIVERY_INSTRUCTION_",
+       "sub": "월 11:00"
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_SHIPMENT_PSI_DW",
+       "label": "JOB_PR_SSP_KPI_SHIPMENT_PSI_DW",
+       "sub": "월 06:00"
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_SPA_OTD1",
+       "label": "JOB_PR_SSP_KPI_SPA_OTD1",
+       "sub": "월 01:00~21:45 15분 간격(01:00, 01"
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_SPA_SHIPPING_PLAN_ACCURACY",
+       "label": "JOB_PR_SSP_KPI_SPA_SHIPPING_PLAN_ACCURAC",
+       "sub": "월 11:20"
+      },
+      {
+       "id": "JOB_PR_SSP_KPI_USR_URGENT_SHIP_REQ",
+       "label": "JOB_PR_SSP_KPI_USR_URGENT_SHIP_REQ",
+       "sub": "매일 07:00"
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_SHIP_PLAN_EE",
+       "label": "JOB_PR_SSP_PLN_SHIP_PLAN_EE",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_SHIP_PLAN_P",
+       "label": "JOB_PR_SSP_PLN_SHIP_PLAN_P",
+       "sub": "매일 07:15"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "메일과 SMS 알림"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 메일과 SMS 알림",
+     "nodes": [
+      {
+       "id": "JOB_PR_SSP_IF_CHECK_SMS_SEND",
+       "label": "JOB_PR_SSP_IF_CHECK_SMS_SEND",
+       "sub": "매일 1시간 간격(00:00, 01:00, 02:00 "
+      },
+      {
+       "id": "JOB_PR_SSP_MAIL_SEND_SCS_NORECEIVE_BOH",
+       "label": "JOB_PR_SSP_MAIL_SEND_SCS_NORECEIVE_BOH",
+       "sub": "월,화,수,목,금,토 16:00 / 일 10:00"
+      },
+      {
+       "id": "JOB_PR_SSP_MAIL_SEND_SHIP_PLAN_INTER_COM_PO",
+       "label": "JOB_PR_SSP_MAIL_SEND_SHIP_PLAN_INTER_COM",
+       "sub": "매일 10분 간격(00:00, 00:10, 00:20 "
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_SHIP_PLAN_40",
+       "label": "JOB_PR_SSP_PLN_SHIP_PLAN_40",
+       "sub": "매일 08:00"
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_SHIP_PLAN_40_AZ",
+       "label": "JOB_PR_SSP_PLN_SHIP_PLAN_40_AZ",
+       "sub": "매일 10:30"
+      },
+      {
+       "id": "JOB_PR_SSP_PLN_SHIP_PLAN_40_C",
+       "label": "JOB_PR_SSP_PLN_SHIP_PLAN_40_C",
+       "sub": "매일 11:00"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    },
+    {
+     "kind": "divider",
+     "title": "기타"
+    },
+    {
+     "kind": "flow",
+     "title": "3. 프로세스 구조 - 기타",
+     "nodes": [
+      {
+       "id": "JOB_PR_SSP_BI_SSP_RESULT_H",
+       "label": "JOB_PR_SSP_BI_SSP_RESULT_H",
+       "sub": "매일 07:30"
+      },
+      {
+       "id": "JOB_PR_SSP_DNM_TABLE_COMPRESS",
+       "label": "JOB_PR_SSP_DNM_TABLE_COMPRESS",
+       "sub": "매일 13:00"
+      },
+      {
+       "id": "JOB_PR_SSP_INT_SYSTEMEXEC_RUNJOB",
+       "label": "JOB_PR_SSP_INT_SYSTEMEXEC_RUNJOB",
+       "sub": "매일 1분 간격(00:00, 00:01, 00:02 외"
+      },
+      {
+       "id": "JOB_PR_SSP_XIF_FP_AMEND_SHIPAVAL",
+       "label": "JOB_PR_SSP_XIF_FP_AMEND_SHIPAVAL",
+       "sub": "매일 2분 간격(00:00, 00:02, 00:04 외"
+      },
+      {
+       "id": "JOB_SSP_WIP_LOT_40_NULL_LOTID_RT_UPDATE",
+       "label": "JOB_SSP_WIP_LOT_40_NULL_LOTID_RT_UPDATE",
+       "sub": "매일 07:05"
+      }
+     ],
+     "edges": [],
+     "notes": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv",
+      "Doc/OpsManual/SSP/facts/sp_tables.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CT",
+   "title": "T. TO-BE 변경 사항과 개선점",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "T. TO-BE 변경 사항과 개선점",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "title": "9. 일상 운영 점검표",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "9. 일상 운영 점검표",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "title": "10. 장애 대응",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "10. 장애 대응",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "title": "11. 로그와 모니터링",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "11. 로그와 모니터링",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "title": "12. 기준 정보 관리",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "12. 기준 정보 관리",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "title": "13. 권한과 메뉴 관리",
+   "slides": [
+    {
+     "kind": "text",
+     "title": "13. 권한과 메뉴 관리",
+     "lines": [
+      "작성 필요(AI 단계)"
+     ],
+     "src": [
+      "Doc/OpsManual/SSP/facts/jobs.csv"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "title": "Master Validation",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "81 Automotive Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Group",
+   "required": false,
+   "kind": "콤보",
+   "value": "",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Model/Nickname",
+   "required": false,
+   "kind": "입력 + 찾기 팝업",
+   "value": "",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 204
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 287
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 287
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 307
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 307
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 327
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 327
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 347
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 347
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 367
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 367
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 387
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 387
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 407
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 407
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 427
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 427
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 447
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 447
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 467
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 467
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 487
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 487
+  },
+  {
+   "text": "QUERY",
+   "disabled": false,
+   "grid": "",
+   "y": 507
+  },
+  {
+   "text": "OPEN",
+   "disabled": false,
+   "grid": "",
+   "y": 507
+  },
+  {
+   "text": "BOM",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Project Route",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Project Route (Elec)",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "BOD / BOD Item",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "CAPA : Line Assign",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "CAPA : Tact Time",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Tact Time(OSP) [82]",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Outsourcing Capacity [40]",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Stock OSP",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Plan Group",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "Intransit Inventory",
+   "disabled": false,
+   "grid": "그리드 2",
+   "y": 240
+  },
+  {
+   "text": "CAPA : Yield (Formation)",
+   "disabled": false,
+   "grid": "",
+   "y": 240
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총1건",
+   "headers": [
+    "Validation Type",
+    "Count",
+    "Action"
+   ],
+   "visibleRows": 12,
+   "x": 270,
+   "y": 236,
+   "w": 420,
+   "h": 808
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Div",
+    "Model",
+    "Nick Name",
+    "Basic Nick/PLAN GROUP",
+    "ERROR MESSAGE",
+    "SALES SITE",
+    "PROJECT",
+    "INCOTERMS",
+    "QTY"
+   ],
+   "visibleRows": 0,
+   "x": 706,
+   "y": 276,
+   "w": 1184,
+   "h": 768
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0039",
+ "menu": "Master Validation",
+ "url": "/view/SCP0039",
+ "searched": true,
+ "search_message": "",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:46:42.634Z"
+}

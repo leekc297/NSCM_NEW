@@ -1,0 +1,12 @@
+diff --git a/tools/Role/dbeng/batch_duration_rank.py b/tools/Role/dbeng/batch_duration_rank.py
+--- a/tools/Role/dbeng/batch_duration_rank.py
++++ b/tools/Role/dbeng/batch_duration_rank.py
+@@ -35,7 +35,7 @@
+ from decimal import Decimal, ROUND_HALF_UP
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ BRACKET_MMSS = re.compile(r"\[(\d{1,4}):(\d{2})\]")
+ # 호출 1번에 START 를 2번 남기는 SP(진행순서_20261204.md 25, 36행). --double-start 를 주면 이 목록 대신 씀
+ KNOWN_DOUBLE_START = ("PR_SCP_XLS_PSI_GLOBAL_S", "PR_SCP_RPT_GLOBAL_PSI_STD_DIO")

@@ -1221,6 +1221,16 @@
      "at": "2026-12-14T22:06:27+09:00",
      "what": "VMO 원장 진행: 단계 1 하위 안 20261214220626_SELF 등록",
      "step": 1
+    },
+    {
+     "at": "2026-12-16T12:50:27+09:00",
+     "what": "단계 1 applied(20261214220626_SELF applied)",
+     "step": 1
+    },
+    {
+     "at": "2026-12-16T12:50:28+09:00",
+     "what": "VMO 원장 진행: 단계 2 하위 안 20261216125028_SELF 등록",
+     "step": 2
     }
    ],
    "steps": [
@@ -1230,10 +1240,11 @@
      "change": "orch-ladder.js parseSteps 가 '- 단계: 1) … 2) …' 한 줄 형식도 읽게 하고, conceptPrompt 와 vmo-concept-review SKILL.md 에 '- 단계 N: 내용",
      "check": "…' 형식을 적는다. 단계를 못 읽은 L4 안은 이력에 '단계 줄 없음, 한 번에 반영' 을 남긴다. 확인 = t_orch_plans.js 에 12-10, 12-11 U3 문서의 단계 줄을 넣어 4개, 5개를 읽음(지금 0개, 0개).",
      "observe": false,
-     "status": "proposed",
+     "status": "applied",
      "proposal": "20261214220626_SELF",
      "readyMs": 1797253586003,
-     "proposedAt": "2026-12-14T22:06:27+09:00"
+     "proposedAt": "2026-12-14T22:06:27+09:00",
+     "effMs": 1797393019492
     },
     {
      "n": 2,
@@ -1241,8 +1252,10 @@
      "change": "orch-ladder.js scan 의 L3 → L4 판정이 같은 묶음의 L3 runs 와 L4|struct runs 를 합쳐 효력이 가장 늦은 반영 완료 안을 기준으로 쓴다",
      "check": "t_orch_ladder.js 에 L3 효력 12-10 08:57, L4 효력 12-12 10:58, 근거 12-12 09:30 을 넣으면 L4 0건, 근거가 효력 뒤이고 전환 표시가 없으면 L4 1건.",
      "observe": false,
-     "status": "todo",
-     "proposal": ""
+     "status": "proposed",
+     "proposal": "20261216125028_SELF",
+     "readyMs": 1797393027285,
+     "proposedAt": "2026-12-16T12:50:28+09:00"
     },
     {
      "n": 3,
@@ -1320,6 +1333,16 @@
      "at": "2026-12-14T23:11:31+09:00",
      "what": "VMO 원장 진행: 단계 1 하위 안 20261214231131_SELF 등록",
      "step": 1
+    },
+    {
+     "at": "2026-12-16T12:35:46+09:00",
+     "what": "단계 1 applied(20261214231131_SELF applied)",
+     "step": 1
+    },
+    {
+     "at": "2026-12-16T12:35:48+09:00",
+     "what": "VMO 원장 진행: 단계 2 하위 안 20261216123548_SELF 등록",
+     "step": 2
     }
    ],
    "steps": [
@@ -1329,10 +1352,11 @@
      "change": "대기 안 20261212181926_INC 와 20261211154921_INC 를 먼저 반영함",
      "check": "t_orch_recursig.js 에 20261211160454_SELF 의 조건 원문 2개를 넣으면 events 0개, unparsed 2개. t_orch_selfcheck.js 에서 효력 뒤 12건, 기준 22건이면 S8 항목 0건.",
      "observe": false,
-     "status": "proposed",
+     "status": "applied",
      "proposal": "20261214231131_SELF",
      "readyMs": 1797257490840,
-     "proposedAt": "2026-12-14T23:11:31+09:00"
+     "proposedAt": "2026-12-14T23:11:31+09:00",
+     "effMs": 1797391997904
     },
     {
      "n": 2,
@@ -1340,8 +1364,10 @@
      "change": "orch-recursig.js 가 종류만 있고 표본이 없는 조건을 unproven 으로 표시하고 세지 않음. 셀 조건이 남지 않으면 unmeasured 로 돌려줌. orch-ladder.js 와 S8 의 sigCountable 이 이 결과를 같이 쓰고, orch-ladder.js:268 근거 글은 조건에 있는 칸만 적음",
      "check": "t_orch_ladder.js 에 효력 뒤 46줄과 효력 전 39줄을 넣으면 L4|struct|edits|orch-selfcheck.js 0건이고 why 에 '재발 미측정'. user.stop runId 없음 실행 중 재발 표본은 종전대로 L4 1건.",
      "observe": false,
-     "status": "todo",
-     "proposal": ""
+     "status": "proposed",
+     "proposal": "20261216123548_SELF",
+     "readyMs": 1797392146998,
+     "proposedAt": "2026-12-16T12:35:48+09:00"
     },
     {
      "n": 3,
@@ -1371,7 +1397,7 @@
      "proposal": ""
     }
    ],
-   "lastSeenAt": "2026-12-15T04:06:42+09:00"
+   "lastSeenAt": "2026-12-16T14:38:36+09:00"
   }
  }
 }

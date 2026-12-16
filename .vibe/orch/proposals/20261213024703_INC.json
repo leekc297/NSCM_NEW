@@ -63,6 +63,11 @@
         "tools/VibeManager/claude-usage.js",
         "tools/VibeManager/test/t_claude_usage.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "recurSig": {
@@ -175,5 +180,7 @@
     "note": "before_after 1~4 를 반영함. worker 조회 중에는 새 조회를 시작하지 않는 표시(fetching)를 더함. 호출 제한 600초와 조회 주기 10분이 같아 겹친 조회의 worker 를 먼저 끝난 쪽이 끊는 것을 막음. targets 중 t_decide_popup_np.js(PASS 30), t_usercheck_u17_u28.js(PASS 26)는 고치지 않아도 통과해 변경 없음. 효력은 설치 폴더 복사와 창 다시 로드 뒤 시작됨",
     "followups": []
   },
-  "snap": "prop_20261213024703_INC"
+  "snap": "prop_20261213024703_INC",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

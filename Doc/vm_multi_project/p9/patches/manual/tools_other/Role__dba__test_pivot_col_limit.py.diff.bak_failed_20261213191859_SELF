@@ -1,0 +1,12 @@
+diff --git a/tools/Role/dba/test_pivot_col_limit.py b/tools/Role/dba/test_pivot_col_limit.py
+--- a/tools/Role/dba/test_pivot_col_limit.py
++++ b/tools/Role/dba/test_pivot_col_limit.py
+@@ -3,7 +3,7 @@
+ import pathlib, sys, tempfile, unittest
+ 
+ HERE = pathlib.Path(__file__).resolve().parent
+-ROOT = HERE.parents[2]
++ROOT = pathlib.Path((lambda _h: (_h in __import__('sys').path or __import__('sys').path.append(_h), __import__('vibe_ctx').project_root())[1])(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'Harness')))
+ sys.path.insert(0, str(HERE))
+ import pivot_col_limit as pcl  # noqa: E402
+ 

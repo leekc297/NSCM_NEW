@@ -1,0 +1,86 @@
+== mkT_cur rc 0
+세션이 변경되었습니다.
+패키지가 생성되었습니다.
+패키지 본문이 생성되었습니다.
+STATUS
+-------
+VALID
+VALID
+== T_00_PRECHECK rc 0
+세션이 변경되었습니다.
+VQ|HEAD|SCP0027|DS_00|ZIOUI1|SYSTEM|2026-12-16 17:08:16
+VQ|P1|optimizer_adaptive_plans|TRUE
+VQ|P1|optimizer_adaptive_statistics|FALSE
+VQ|P1|optimizer_dynamic_sampling|2
+VQ|P1|optimizer_features_enable|23.1.0
+VQ|P2|PACKAGE|VALID|LAST_DDL 2026-12-16 17:08:15
+VQ|P2|PACKAGE BODY|VALID|LAST_DDL 2026-12-16 17:08:15
+VQ|P3|12-09 변경 표시 줄|4줄|4줄이어야 10_PATCH 진행
+VQ|P3|이번 변경 표시 줄|0줄|0줄 = 적용 전, 1줄 = 적용됨
+VQ|P4|BODY 줄, 글자|899줄 / 45625자|사내 적용 전 899줄
+VQ|END|2026-12-16 17:08:16
+== T_10_PATCH rc 0
+세션이 변경되었습니다.
+VQ|HEAD|SCP0027|DS_10|ZIOUI1|SYSTEM|2026-12-16 17:08:16
+VQ|D1|[적용] PKG_SCP0027_T PACKAGE BODY 1줄 추가
+VQ|D2|PACKAGE BODY|VALID|LAST_DDL 2026-12-16 17:08:18
+VQ|D2|컴파일 오류|0건
+VQ|D2|이번 변경 표시 줄|1줄|1줄이어야 함
+VQ|END|2026-12-16 17:08:18
+== T_10_PATCH rc 0
+세션이 변경되었습니다.
+VQ|HEAD|SCP0027|DS_10|ZIOUI1|SYSTEM|2026-12-16 17:08:18
+VQ|D1|[건너뜀] 이미 적용됨. 바꾼 객체 0개
+VQ|D2|PACKAGE BODY|VALID|LAST_DDL 2026-12-16 17:08:18
+VQ|D2|컴파일 오류|0건
+VQ|D2|이번 변경 표시 줄|1줄|1줄이어야 함
+VQ|END|2026-12-16 17:08:18
+== T_90_VERIFY rc 0
+세션이 변경되었습니다.
+VQ|HEAD|SCP0027|DS_90|ZIOUI1|SYSTEM|2026-12-16 17:08:19
+VQ|V1|PACKAGE BODY|VALID|LAST_DDL 2026-12-16 17:08:18
+VQ|V1|이번 변경 표시 줄|1줄|1줄이어야 함
+VQ|V2|사업부 81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG|1회차|프로시저 0.00초|RC1 20295행 0.38초|RC2 19528행 0.10초|RC3 10240행 0.04초|0
+VQ|V2|사업부 81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG|2회차|프로시저 0.00초|RC1 20295행 0.37초|RC2 19528행 0.10초|RC3 10240행 0.04초|0
+VQ|V2|사업부 (전체)|1회차|프로시저 0.00초|RC1 20295행 0.36초|RC2 19528행 0.10초|RC3 10240행 0.03초|0
+VQ|V2|사업부 (전체)|2회차|프로시저 0.00초|RC1 20295행 0.37초|RC2 19528행 0.10초|RC3 10240행 0.04초|0
+VQ|V3|이 세션 optimizer_dynamic_sampling|2|2 면 프로시저 첫 줄이 적용됨
+VQ|V4|결과 1번 문장|dq40w1c65j9wb #9|PHV 3812445909|실행 11|1번 .35초|버퍼 34209
+VQ|V5|줄 401|VIEW |VW_SSQ_1|시작 1|추정 92094|실제 62544|.11초|버퍼 31547
+VQ|V5|줄 404|TABLE ACCESS FULL|SCM_ITEM_M|시작 1|추정 110795|실제 110795|.09초|버퍼 31547
+VQ|V5|줄 403|JOIN FILTER USE|:BF0000|시작 1|추정 110795|실제 110795|.09초|버퍼 31547
+VQ|V5|줄 4|JOIN FILTER CREATE|:BF0000|시작 1|추정 2|실제 20295|.12초|버퍼 2477
+VQ|V5|줄 32|INDEX RANGE SCAN|IX01_SCP_ANL_PRODUCTION_PLAN|시작 154|추정 38705|실제 0|0초|버퍼 1199
+VQ|V5|줄 389|JOIN FILTER USE|:BF0001|시작 1|추정 10373|실제 9676|.01초|버퍼 861
+VQ|V5|줄 392|INDEX FAST FULL SCAN|IDX01_SCM_LINE_M|시작 1|추정 32151|실제 32151|0초|버퍼 706
+VQ|V5|줄 355|JOIN FILTER CREATE|:BF0001|시작 1|추정 2|실제 20295|.03초|버퍼 404
+VQ|V5|줄 357|JOIN FILTER CREATE|:BF0002|시작 1|추정 2|실제 20295|.02초|버퍼 386
+VQ|V5|줄 359|JOIN FILTER CREATE|:BF0003|시작 1|추정 2|실제 20295|.01초|버퍼 362
+VQ|END|2026-12-16 17:08:21
+== diff rc 0
+세션이 변경되었습니다.
+	 3
+== T_99 rc 0
+세션이 변경되었습니다.
+VQ|HEAD|SCP0027|DS_99|ZIOUI1|SYSTEM|2026-12-16 17:08:22
+VQ|B1|[되돌림] PKG_SCP0027_T PACKAGE BODY
+VQ|B2|VALID|LAST_DDL 2026-12-16 17:08:22
+== after99 rc 0
+세션이 변경되었습니다.
+	 0
+== mkT_old rc 0
+세션이 변경되었습니다.
+패키지 본문이 생성되었습니다.
+1 행이 삭제되었습니다.
+커밋이 완료되었습니다.
+== T_10_old rc 0
+세션이 변경되었습니다.
+VQ|HEAD|SCP0027|DS_10|ZIOUI1|SYSTEM|2026-12-16 17:08:23
+DECLARE
+*
+1행에 오류:
+ORA-20014: 12-09 변경 표시가 0줄임(4줄이어야 함). 12-09 패키지 SCP0027_PERF_CLOUD_20261209 를 먼저 적용. 바꾼 객체 0개 ORA-06512:  22행
+== clean rc 0
+세션이 변경되었습니다.
+테이블이 삭제되었습니다.
+패키지가 삭제되었습니다.

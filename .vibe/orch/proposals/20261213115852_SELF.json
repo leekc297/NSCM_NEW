@@ -3,7 +3,7 @@
   "at": "2026-12-13T11:58:52+09:00",
   "ms": 1797130732597,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "파일 전체 판이 신규 대상 아님 이면 빠지지 않고 text_pending 으로 남음",
   "title": "파일 전체 판이 '신규 대상 아님'이면 빠지지 않고 TEXT_PENDING 으로 남음",
   "evidence": "toolhealth_rc.csv 는 색인 상태 '초안(신규 대상 아님)'인데 vibe-merge.js wholeSpec 에 specDrop 분기가 없어 원문이 그대로 나감. 2026-12-13 11:57 집계 TEXT_PENDING 1(key *), DROP 17",
@@ -19,12 +19,206 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:59:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:59:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0859"
+    },
+    {
+      "at": "2026-12-16T09:00:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:03:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-merge.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:03:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:03. node --check vibe-merge.js, t_vibe_merge.js → CHECK_BOTH_OK. node test/t_vibe_merge.js tools/VibeManager → 'ALL PASS 78/78'(첫 실행 'SOME FAIL 1/78' = 새 시험 기대값 오류 naAll.length 2 → 1 로 고침). node vibe-merge.js --selftest → 'ALL PASS 22/22'. 집계 반영 전 → 반영 뒤: DROP 17 → 18, TEXT_PENDING 1 → · 변경 9개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-00-26_20261213115852SELF_claude_orch.log",
+      "sec": 183,
+      "costUsd": 1.1825928,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:08:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:14:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:14:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0914"
+    },
+    {
+      "at": "2026-12-16T09:14:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:14:48+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:08:03.764Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:15:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 13초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-merge.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:15:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:03. node --check vibe-merge.js, t_vibe_merge.js → CHECK_BOTH_OK. node test/t_vibe_merge.js tools/VibeManager → 'ALL PASS 78/78'(첫 실행 'SOME FAIL 1/78' = 새 시험 기대값 오류 naAll.length 2 → 1 로 고침). node vibe-merge.js --selftest → 'ALL PASS 22/22'. 집계 반영 전 → 반영 뒤: DROP 17 → 18, TEXT_PENDING 1 → · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-00-26_20261213115852SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:00+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:02+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:45:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:46:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0946"
+    },
+    {
+      "at": "2026-12-16T09:46:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:46:30+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:00.997Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:48:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(7.6초), 문장 규칙 위반 0 · 95.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-merge.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T09:48:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-16 09:03. node --check vibe-merge.js, t_vibe_merge.js → CHECK_BOTH_OK. node test/t_vibe_merge.js tools/VibeManager → 'ALL PASS 78/78'(첫 실행 'SOME FAIL 1/78' = 새 시험 기대값 오류 naAll.length 2 → 1 로 고침). node vibe-merge.js --selftest → 'ALL PASS 22/22'. 집계 반영 전 → 반영 뒤: DROP 17 → 18, TEXT_PENDING 1 → · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-00-26_20261213115852SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:06:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:04:32+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261205170229_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381943616,
+  "autoFp": "b843a94a7f",
+  "applyStartMs": 1797381989910,
+  "aiEndMs": 1797381990116,
+  "verifyJudge": {
+    "at": "2026-12-16T09:46:47+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(7.6초), 문장 규칙 위반 0 · 95.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0946",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-merge.js"
+  ],
+  "synced": [
+    "vibe-merge.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_spec_measure/measure.js C:/Projects/NSCM (spec_text.json rows + layers 5개 manifest_entry + key '*' whole 21개, kind greenfield mergeAll specReport 집계). 반영 전 ACTIONS {NO_ROW 1, SWAP 86, DROP 17, TEXT_PENDING 1}, 반영 뒤 {NO_ROW 1, SWAP 86, DROP 18}"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "DROP 17 → 18, TEXT_PENDING 1 → 0. 남은 TEXT_PENDING 0. toolhealth_rc.csv 결과 포함 true → false, FILES_OUT 26 → 25 (2026-12-16 09:03:02)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-merge.js",
+      "tools/VibeManager/test/t_vibe_merge.js"
+    ],
+    "verify_result": "2026-12-16 09:03. node --check vibe-merge.js, t_vibe_merge.js → CHECK_BOTH_OK. node test/t_vibe_merge.js tools/VibeManager → 'ALL PASS 78/78'(첫 실행 'SOME FAIL 1/78' = 새 시험 기대값 오류 naAll.length 2 → 1 로 고침). node vibe-merge.js --selftest → 'ALL PASS 22/22'. 집계 반영 전 → 반영 뒤: DROP 17 → 18, TEXT_PENDING 1 → 0. doc_style.py vibe-merge.js --quiet → '위반 0'(반영 전 0), t_vibe_merge.js → '위반 0'. 전체 시험 run_all.js 는 지시대로 미실행(묶음 끝 VMO 게이트)",
+    "obsolete": null,
+    "note": "wholeSpec: text 없음 + specDrop 이면 DROP 보고, {drop:true} 반환. merge whole, text 는 이때 null 반환. mergeAll 은 null 파일을 결과에서 빼고 specReport 에는 DROP 을 남김. 전환(kind 없음, conversion)은 spec 을 읽지 않아 바이트 같음(시험 추가). followups 없음"
+  },
+  "snap": "prop_20261213115852_SELF",
+  "earlyClosed": "2026-12-16T09:48:22+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382102693,
+  "effectiveMs": 1797383072167,
+  "effectiveAt": "2026-12-16T10:04:32+09:00"
 }

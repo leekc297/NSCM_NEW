@@ -1,0 +1,178 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,기호,trol ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls
+│   ├─ SetChangedControl ─▶ SSP.SSP0060_GET_SHIPMENT_DIVISION   (Division/Site, 권한 필터)
+│   ├─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE     (Bucket 콤보)
+│   ├─ dtShipmentInputPeriod.Rows[0..1] VALUE/Diff_VALUE  (입력 기간)
+│   └─ FP_Log2 (429, 440)
+└─ CreateSpread > InitSpread
+├─ SetSheetHeaderColumn × 7 (META: SCM_MST_SHEET_COLUMNS)
+└─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN (날짜 헤더) + InitSpreadDateColumn",문장
+2.전체흐름,C6,기호,─▶ DM.DM,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls
+│   ├─ SetChangedControl ─▶ SSP.SSP0060_GET_SHIPMENT_DIVISION   (Division/Site, 권한 필터)
+│   ├─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE     (Bucket 콤보)
+│   ├─ dtShipmentInputPeriod.Rows[0..1] VALUE/Diff_VALUE  (입력 기간)
+│   └─ FP_Log2 (429, 440)
+└─ CreateSpread > InitSpread
+├─ SetSheetHeaderColumn × 7 (META: SCM_MST_SHEET_COLUMNS)
+└─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN (날짜 헤더) + InitSpreadDateColumn",문장
+2.전체흐름,C6,기호,itle ─▶ SCP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls
+│   ├─ SetChangedControl ─▶ SSP.SSP0060_GET_SHIPMENT_DIVISION   (Division/Site, 권한 필터)
+│   ├─ GetBucketType     ─▶ DM.DM0003_GET_BUCKET_TYPE_CODE     (Bucket 콤보)
+│   ├─ dtShipmentInputPeriod.Rows[0..1] VALUE/Diff_VALUE  (입력 기간)
+│   └─ FP_Log2 (429, 440)
+└─ CreateSpread > InitSpread
+├─ SetSheetHeaderColumn × 7 (META: SCM_MST_SHEET_COLUMNS)
+└─ GetSpdTitle ─▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN (날짜 헤더) + InitSpreadDateColumn",문장
+2.전체흐름,C9,기호,in   ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,) ├─ ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,├─ ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,├─ ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,sChk ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,Time ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,SoNo ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,o    ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,kNew ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,─▶ SSP.P,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C9,기호,) ├─ ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton
+├─ SaveData_Main   ─▶ SSP.SSP0060_SAVE_SHIPMENT_PLAN
+└─ SaveData_Detail
+├─ Validation_Check (confirm_id 단위 비교) / chkERPIFBlockYn (BLOCK_YN, PERIOD)
+├─ ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_CONFIRM
+├─ GetERPInterface
+│   ├─ ─▶ SSP.SCM_SSP_ANL_SHIP_ERP_ERROR_CONFIRM
+│   ├─ ─▶ SSP.SCM_SSP_DELETE_SHIPMENT_REQUEST_DRAFTING_BY_CONFIRM
+│   ├─ GetErpSoNoCnt        ─▶ SSP.SSP0060_GET_ERP_SO_NO_CNT  (CNT)
+│   ├─ GetShipmentStatusChk ─▶ SSP.SSP0060_GET_SHIPMENT_STATUS (Tables[0..2].CONFIRM_ID)
+│ ",문장
+2.전체흐름,C12,기호,42)  ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"RequestPopup.GetErpIFCheck(842)  ─▶ SSP.SSP0202_SAVE_SHIPMENT_REQUEST_CONFIRM_IF_CHECK
+Main.GetErpIFCheck(4579), GetErpIFCheckNew_(5042) ─▶ SSP.SSP0060_DELETE_SHIPMENT_REQUEST_DRAFTING
+Main.NewNonSoNo(4928) ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_DRAFTING
+<field:dtFcstType>(37, 41) ─▶ biz:CommonData.CommonDataList [code=LookupCommon]  (Request Info FCST Type 콤보 소스)",문장
+2.전체흐름,C12,기호,042) ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"RequestPopup.GetErpIFCheck(842)  ─▶ SSP.SSP0202_SAVE_SHIPMENT_REQUEST_CONFIRM_IF_CHECK
+Main.GetErpIFCheck(4579), GetErpIFCheckNew_(5042) ─▶ SSP.SSP0060_DELETE_SHIPMENT_REQUEST_DRAFTING
+Main.NewNonSoNo(4928) ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_DRAFTING
+<field:dtFcstType>(37, 41) ─▶ biz:CommonData.CommonDataList [code=LookupCommon]  (Request Info FCST Type 콤보 소스)",문장
+2.전체흐름,C12,기호,928) ─▶ SSP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"RequestPopup.GetErpIFCheck(842)  ─▶ SSP.SSP0202_SAVE_SHIPMENT_REQUEST_CONFIRM_IF_CHECK
+Main.GetErpIFCheck(4579), GetErpIFCheckNew_(5042) ─▶ SSP.SSP0060_DELETE_SHIPMENT_REQUEST_DRAFTING
+Main.NewNonSoNo(4928) ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_DRAFTING
+<field:dtFcstType>(37, 41) ─▶ biz:CommonData.CommonDataList [code=LookupCommon]  (Request Info FCST Type 콤보 소스)",문장
+2.전체흐름,C12,기호,41) ─▶ biz:C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"RequestPopup.GetErpIFCheck(842)  ─▶ SSP.SSP0202_SAVE_SHIPMENT_REQUEST_CONFIRM_IF_CHECK
+Main.GetErpIFCheck(4579), GetErpIFCheckNew_(5042) ─▶ SSP.SSP0060_DELETE_SHIPMENT_REQUEST_DRAFTING
+Main.NewNonSoNo(4928) ─▶ SSP.SSP0060_SAVE_SHIPMENT_REQUEST_DRAFTING
+<field:dtFcstType>(37, 41) ─▶ biz:CommonData.CommonDataList [code=LookupCommon]  (Request Info FCST Type 콤보 소스)",문장
+4.MATRIX_Division,A14,수식어,ision 모두 컬럼 구성,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),메타 기준으로 14개 Division 모두 컬럼 구성이 같습니다. Division 변형 없이 단일 컬럼 정의로 구현합니다.,문장
+8.가시성_LAYER종속,A9,수식어,ad 귀속(특히 Hold s,삭제,시트별 Spread 귀속(특히 Hold stock Detail)과 더블클릭 셀별 조회 분기,문장

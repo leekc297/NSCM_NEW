@@ -1,0 +1,223 @@
+{
+ "title": "Plan Management",
+ "conditions": [
+  {
+   "label": "Div",
+   "required": true,
+   "kind": "콤보",
+   "value": "40 Mobility & IT Battery",
+   "disabled": false,
+   "x": 287,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Year",
+   "required": true,
+   "kind": "콤보",
+   "value": "2026",
+   "disabled": false,
+   "x": 650,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  },
+  {
+   "label": "Plan Date",
+   "required": true,
+   "kind": "콤보",
+   "value": "20260907-W37",
+   "disabled": false,
+   "x": 1013,
+   "y": 147,
+   "w": 339,
+   "h": 36
+  }
+ ],
+ "buttons": [
+  {
+   "text": "Search(F5)",
+   "disabled": false,
+   "grid": "조회 영역",
+   "y": 151
+  },
+  {
+   "text": "Sort(F3)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Filter(F4)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Condition(F6)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Reset Condition(F10)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Excel(F2)",
+   "disabled": false,
+   "grid": "그리드 1",
+   "y": 204
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 287
+  },
+  {
+   "text": "Create",
+   "disabled": false,
+   "grid": "",
+   "y": 287
+  },
+  {
+   "text": "Cancel",
+   "disabled": true,
+   "grid": "",
+   "y": 287
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 287
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 307
+  },
+  {
+   "text": "Create",
+   "disabled": false,
+   "grid": "",
+   "y": 307
+  },
+  {
+   "text": "Cancel",
+   "disabled": true,
+   "grid": "",
+   "y": 307
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 307
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 327
+  },
+  {
+   "text": "Create",
+   "disabled": false,
+   "grid": "",
+   "y": 327
+  },
+  {
+   "text": "Cancel",
+   "disabled": true,
+   "grid": "",
+   "y": 327
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 327
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 347
+  },
+  {
+   "text": "Create",
+   "disabled": false,
+   "grid": "",
+   "y": 347
+  },
+  {
+   "text": "Cancel",
+   "disabled": true,
+   "grid": "",
+   "y": 347
+  },
+  {
+   "text": "Run",
+   "disabled": false,
+   "grid": "",
+   "y": 347
+  }
+ ],
+ "grids": [
+  {
+   "title": "",
+   "total": "총4건",
+   "headers": [
+    "Div",
+    "Plan Type",
+    "Action",
+    "Revision No",
+    "Status",
+    "Update Time",
+    "Update User",
+    "Engine Run",
+    "Ver. Create",
+    "Ver. Cancel",
+    "Ship Req. Create"
+   ],
+   "visibleRows": 4,
+   "x": 270,
+   "y": 236,
+   "w": 1620,
+   "h": 396
+  },
+  {
+   "title": "",
+   "total": "",
+   "headers": [
+    "Plan ID",
+    "Step",
+    "Progress",
+    "Status",
+    "Start Date",
+    "End Date",
+    "Details"
+   ],
+   "visibleRows": 0,
+   "x": 270,
+   "y": 648,
+   "w": 1620,
+   "h": 396
+  }
+ ],
+ "tabs": [],
+ "screen_id": "SCP0134",
+ "menu": "Plan Management",
+ "url": "/view/SCP0134",
+ "searched": true,
+ "search_message": "실행하시겠습니까? Cancel Confirm / [-20001]ORA-20001: Plan Version Not Found : 40 / Confirm",
+ "auto_picked": [],
+ "detail_clicked": true,
+ "at": "2026-12-16T04:53:22.770Z"
+}

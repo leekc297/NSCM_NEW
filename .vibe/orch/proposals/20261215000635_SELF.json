@@ -3,7 +3,7 @@
   "at": "2026-12-15T00:06:35+09:00",
   "ms": 1797260795099,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "preflight note clear on pass",
   "title": "준비 확인을 통과한 안의 지난 '준비 확인' 대기 사유를 지움",
   "evidence": "입력 S13|U43|B20261212_102540 의 '남은 안 56건 중 사유 없는 안 5건'. 소스: orch-selfcheck.js:1705 가 kind next 일 때 waitNote 에 '준비 확인: …' 을 적음. 1703 은 통과(pf.ok)면 바로 continue 라 지우지 않음. 같은 루프의 1697(앞 차례 대기), 1702(창 다시 로드 대기)는 지움. 영향: orch-usercheck.js:1418 이 '준비 확인' 으로 시작하는 안을 다음 항목에서 빼고 사유 있는 안으로 셈. orch-batch.js:571 은 같은 글을 카드 대기 사유로 보냄. 측정(2026-12-15 00시대, python 으로 proposals/*.json 읽음): 목록의 pending 중 '준비 확인: 다른 세션이 같은 파일을 고치는 중' 33건, 파일 저장 시각 12-13 22:18 3건, 12-14 11:32 3건, 12-14 19:26 27건. 19:24 에 시작한 묶음(20261205055958_SELF, 20261212204450_SELF)은 19:35:18 에 끝남. 지금 막는 원인 없음 확인: claimedBy 이고 autoWaitMs 가 남은 안 0건, 최근 5시간에 orch-improve.js 를 고친 세션 5개는 첫 요청 글이 orch-busy.js:27 VMO_MARK 에 맞아 겹침에서 빠짐",
@@ -101,7 +101,59 @@
   "levelWhy": "대기 사유를 지우는 코드가 빠진 결함 1곳. 앞 차례 대기, 창 다시 로드 대기는 이미 지우고 있어 빠진 종류는 준비 확인 1가지",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T10:08:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T10:11:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9875, FAIL 0)(시험 다시 잼: 앞 S2 결과 skip), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261216_self1008"
+    },
+    {
+      "at": "2026-12-16T10:11:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T10:20:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9877, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16T10:20:32+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v5 실가동 확인: 반영 중인 안이 없을 때 자동 반영 차례 1회 뒤, 목록 pending 중 저장 시각이 2026-12-14 19:26 이전인 '준비 확인' 사유 33건 → 0건 (관찰 항목(효력 시작 뒤 24시간, 반영 게이트 밖, 열린 일로 판정))"
+    },
+    {
+      "at": "2026-12-16T10:20:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 반영 뒤 확인 1건. 2026-12-16 10:13~10:15. node tools/VibeManager/test/t_orch_selfapply.js: 반영 전 PASS 102, FAIL 0 → 반영 뒤 PASS 104, FAIL 0(ALL PASS). 수정을 끈 실행: 새 시험 1 FAIL로 시험이 수정을 잡는지 확인. node --check orch-selfcheck.js, t_orch_selfapply.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: · 변경 11개 파일 · 대상 목록 밖 변경 9개: Doc/_doc_style/orch-selfcheck.js.style.csv, tools/Docs/make_docs.py, Doc/_doc_inputs_logs/dz_ids_85.txt, Doc/_doc_inputs_logs/report_menu_before_20261216.json, Doc/화면설계서/_captures/SCP0055.png, Doc/화면설계서/_captures/SCP0084.png",
+      "log": ".vibe\\logs\\2026-12-16T10-11-47_20261215000635SELF_claude_orch.log",
+      "sec": 206,
+      "costUsd": 0.8896416,
+      "files": [
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "tools/Docs/make_docs.py",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfapply.js",
+        "Doc/_doc_inputs_logs/dz_ids_85.txt",
+        "Doc/_doc_inputs_logs/report_menu_before_20261216.json",
+        "Doc/화면설계서/_captures/SCP0055.png",
+        "Doc/화면설계서/_captures/SCP0084.png",
+        "Doc/화면설계서/_captures/SCP0085.png",
+        "Doc/화면설계서/_captures/SCP0101.png",
+        "Doc/화면설계서/_captures/_capture_log.csv"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:31:31+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-16T10:30:24+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -196,7 +248,89 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797261997871,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-selfcheck.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1797383326728,
+  "autoFp": "9b6c29df72",
+  "applyStartMs": 1797383507573,
+  "aiEndMs": 1797383713388,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "실가동 확인: 반영 중인 안이 없을 때 자동 반영 차례 1회 뒤, 목록 pending 중 저장 시각이 2026-12-14 19:26 이전인 '준비 확인' 사유 33건 → 0건",
+      "why": "관찰 항목(효력 시작 뒤 24시간, 반영 게이트 밖, 열린 일로 판정)",
+      "status": "open",
+      "at": "2026-12-16T10:15:20+09:00"
+    }
+  ],
+  "observe": [
+    {
+      "n": 5,
+      "text": "실가동 확인: 반영 중인 안이 없을 때 자동 반영 차례 1회 뒤, 목록 pending 중 저장 시각이 2026-12-14 19:26 이전인 '준비 확인' 사유 33건 → 0건",
+      "hours": 24,
+      "status": "open",
+      "at": "2026-12-16T10:15:20+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T10:15:20+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9877, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+  },
+  "selfTag": "20261216_self1008",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1797384030435,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfapply.js 출력 66줄 'PASS 준비 확인 통과 = 고른 안, 고르지 않은 안의 '준비 확인' 사유가 빈 값 · Claude 호출 0회 [{\"id\":\"20261216101331_SELF_2\",\"ok\":false,\"busy\":true},\"\",\"\",\"pending\"]'. 수정 줄을 잠시 끈 실행에서는 FAIL(사유 '준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/a.js' 남음)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행 67줄 'PASS 준비 확인 통과 = 다른 대기 사유 글은 그대로 [\"시간 초과 보류: 시험\",\"pending\"]'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 측정: 편집 전 같은 시험 실행 PASS 102, FAIL 0, ALL PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "반영 뒤 PASS 104, FAIL 0, ALL PASS. 시험 2개 늘고 2개 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfapply.js"
+    ],
+    "verify_result": "2026-12-16 10:13~10:15. node tools/VibeManager/test/t_orch_selfapply.js: 반영 전 PASS 102, FAIL 0 → 반영 뒤 PASS 104, FAIL 0(ALL PASS). 수정을 끈 실행: 새 시험 1 FAIL로 시험이 수정을 잡는지 확인. node --check orch-selfcheck.js, t_orch_selfapply.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: '문장 501 | 위반 1 | 수식어 1'(반영 전 1 → 반영 뒤 1, 늘지 않음). v5 실가동 확인은 반영 뒤 관찰 항목이라 실행하지 않음",
+    "obsolete": null,
+    "note": "orch-selfcheck.js:2075-2076 에 준비 확인 통과(pf.ok) 안의 '준비 확인: ' 대기 사유를 빈 값으로 저장하는 줄 추가. 다른 대기 사유는 건드리지 않음. targets 중 시험 파일은 t_orch_selfapply.js 만 고침. 나머지 시험 파일은 고칠 내용 없음",
+    "followups": []
+  },
+  "snap": "prop_20261215000635_SELF",
+  "effectiveMs": 1797384624868,
+  "effectiveAt": "2026-12-16T10:30:24+09:00"
 }

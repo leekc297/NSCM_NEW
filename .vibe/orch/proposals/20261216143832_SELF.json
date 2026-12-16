@@ -1,0 +1,30 @@
+{
+  "id": "20261216143832_SELF",
+  "at": "2026-12-16T14:38:32+09:00",
+  "ms": 1797399512516,
+  "source": "self",
+  "status": "pending",
+  "sig": "check_excl.py stay_list 와 겹침 검사가 move_list 이동 남김 행 n건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
+  "title": "check_excl.py 'stay_list 와 겹침' 검사가 move_list 이동·남김 행 357건을 함께 세어 제외 행 겹침을 따로 볼 수 없음",
+  "evidence": "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py:23-24 가 move_list 전체 경로와 겹침을 셈. 개선안 20261213191153_SELF 기대 2는 12-13 기준이고, 20261216111033_SELF 반영 뒤 의도된 겹침이 357건이 됨",
+  "targets": [
+    "C:/Users/LG/AppData/Local/Temp/p9mv/check_excl.py"
+  ],
+  "before_after": "겹침 1줄 → 'stay_list 와 겹침(제외)', 'stay_list 와 겹침(이동·남김)' 2줄로 나눠 출력",
+  "verify": "python %TEMP%/p9mv/check_excl.py. 지금 'stay_list 와 겹침 357' → 기대 '겹침(제외) 0', '겹침(이동·남김) 357'",
+  "rollback": "check_excl.py 23-24줄 원래대로",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261213191153_SELF",
+  "kind": "fix",
+  "changeKind": "request",
+  "autoWaitMs": 1797400717345,
+  "batchWait": "B20261216_051801",
+  "waitNote": "BATCH JOB B20261216_051801 마무리 뒤 일괄 진행"
+}

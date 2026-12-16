@@ -3,7 +3,7 @@
   "at": "2026-12-13T09:07:46+09:00",
   "ms": 1797120466546,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pymssql 접속에 조회 n번 상한 n초 이 걸리지 않음",
   "title": "pymssql 접속에 조회 1번 상한(300초)이 걸리지 않음",
   "evidence": "tools/DbConn/dbconn.py:134-140 pyodbc 는 cx.timeout = lim 을 넣음. 141-144 pymssql 은 login_timeout=15 만 넘기고 lim 을 쓰지 않음",
@@ -18,12 +18,122 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T05:56:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T05:56:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 333/334개 파일 통과(PASS 9755, FAIL 2)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0556"
+    },
+    {
+      "at": "2026-12-16T05:56:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T05:57:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T05:57:34+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v1 pyodbc 를 빼고 connect('asis', limit=2) 로 WAITFOR DELAY '00:00:05' 실행. (C:/Users/LG/AppData/Local/Temp/v_pymssql_to.py(pyodbc 막고 con) / v2 기대값 = 5초 전에 시간 초과 오류. (5초 전 시간 초과 오류 확인은 v1 과 같은 사유(pymssql 미설치)로 실행 불가. 확인된 것은 tim)"
+    },
+    {
+      "at": "2026-12-16T05:57:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 2건. 2026-12-16 05:56. 반영 전: v_pymssql_to.py 실행 시 'No module named pymssql' 로 미측정. 반영 뒤: python -m py_compile tools/DbConn/dbconn.py → COMPILE_OK, v_pymssql_kw.py(가짜 pymssql) → 'timeout= 2 login_timeout= 15'. git diff --stat: dbconn.py 3 insertions, 1 deletion · 변경 6개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-16T05-56-25_20261213090746SELF_claude_orch.log",
+      "sec": 65,
+      "costUsd": 0.5423916,
+      "files": [
+        "tools/DbConn/dbconn.py",
+        "tools/Harness/verify/gen_param_map.py",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/llm_review.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:08:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 114개 파일 통과, 시험 335/335개 파일 통과(PASS 9776, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204095115_SELF",
   "kind": "fix",
-  "autoWaitMs": 1797219856298,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797368177360,
+  "autoFp": "dd7a6385ba",
+  "applyStartMs": 1797368185367,
+  "aiEndMs": 1797368250670,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "pyodbc 를 빼고 connect('asis', limit=2) 로 WAITFOR DELAY '00:00:05' 실행.",
+      "why": "C:/Users/LG/AppData/Local/Temp/v_pymssql_to.py(pyodbc 막고 connect('asis', limit=2) 뒤 WAITFOR DELAY '00:00:05') 실행 결과 ModuleNotFoundError: No module named 'pymssql'. pymssql 미설치라 실DB 시험 불가. 패키지 설치는 targ",
+      "status": "open",
+      "at": "2026-12-16T05:57:34+09:00"
+    },
+    {
+      "n": 2,
+      "text": "기대값 = 5초 전에 시간 초과 오류.",
+      "why": "5초 전 시간 초과 오류 확인은 v1 과 같은 사유(pymssql 미설치)로 실행 불가. 확인된 것은 timeout=2 가 pymssql.connect 에 전달됨까지임",
+      "status": "open",
+      "at": "2026-12-16T05:57:34+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-16T05:57:34+09:00",
+    "verified": true,
+    "text": "실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0556",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1797368254228,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "C:/Users/LG/AppData/Local/Temp/v_pymssql_to.py(pyodbc 막고 connect('asis', limit=2) 뒤 WAITFOR DELAY '00:00:05') 실행 결과 ModuleNotFoundError: No module named 'pymssql'. pymssql 미설치라 실DB 시험 불가. 패키지 설치는 targets 밖이라 하지 않음. 대신 가짜 pymssql 모듈로 인자 전달 확인: timeout= 2 login_timeout= 15"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "5초 전 시간 초과 오류 확인은 v1 과 같은 사유(pymssql 미설치)로 실행 불가. 확인된 것은 timeout=2 가 pymssql.connect 에 전달됨까지임"
+      }
+    ],
+    "changed_files": [
+      "tools/DbConn/dbconn.py"
+    ],
+    "verify_result": "2026-12-16 05:56. 반영 전: v_pymssql_to.py 실행 시 'No module named pymssql' 로 미측정. 반영 뒤: python -m py_compile tools/DbConn/dbconn.py → COMPILE_OK, v_pymssql_kw.py(가짜 pymssql) → 'timeout= 2 login_timeout= 15'. git diff --stat: dbconn.py 3 insertions, 1 deletion",
+    "obsolete": null,
+    "note": "pymssql.connect 에 timeout=int(lim or 0) 추가, login_timeout=15 유지, 0 = 상한 없음. 이 PC 에 pymssql 이 없어 실DB 시간 초과는 미확인. pymssql 설치 뒤 C:/Users/LG/AppData/Local/Temp/v_pymssql_to.py 를 다시 돌리면 확인 가능"
+  },
+  "snap": "prop_20261213090746_SELF",
+  "earlyClosed": "2026-12-16T05:57:34+09:00"
 }

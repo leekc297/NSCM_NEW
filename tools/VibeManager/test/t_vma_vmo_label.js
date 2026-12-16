@@ -34,5 +34,33 @@ const w = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const o = fs.
 chk('③ claude.start label = 화면 ID 없는 실행만 요약', w.includes("label: String(hmeta.label || (!s.id ? promptBrief(hmeta.text || prompt) : '')).slice(0, 140)"));
 chk('③ 진행 중 추가 글 = claude.label 사건', w.includes("if (!s.id) { const lb = promptBrief(text); if (lb) try { evt(p, 'claude.label', Object.assign({}, evCB, { label: lb })); }"));
 chk("③ VMO 카드 = 화면 ID 없고 요약 있으면 '-' 자리에 요약(풍선에 전체)", o.includes(`'<b title="'+esc(c.label)+'">'+esc(c.label)+'</b><span>'+esc(c.source||'AI Agent')+'</span>'`) && o.includes("esc(c.screen||(c.wb===0?'VMO':'-'))"));
+// ④ 2026-12-16 R574: VMO Agent 입력칸 전송 뒤 '보내는 중 · VM 대기 N초' 칩(workbench.js 와 같은 문구)
+chk('④ agSend 가 전송 뒤 칩을 붙임', /vscode\.postMessage\(\{type:'orch:agentAsk',text:v\}\); agPend\(\);/.test(o));
+chk('④ agent user 이벤트, agentQueue 가 칩을 지움 · agentStatus 는 지우지 않음', o.includes("if(m.type==='agent'){ if(m.kind==='user') agPendOff();") && o.includes("if(m.type==='agentQueue'){ agPendOff();") && o.includes("if(m.type==='agentStatus'){ agStatus(m.status); return; }"));
+chk('④ workbench.js 문구와 같음', w.includes("' · VM 대기 '+Math.round(w/1000)+'초'") && o.includes("'보내는 중 · VM 대기 '+Math.round(w/1000)+'초'"));
+{ const a = o.indexOf('const AGP='), b = o.indexOf('function agSend(){', a); const src = a >= 0 && b > a ? o.slice(a, b) : '';
+  const mk = () => { const n = { className: '', textContent: '', isConnected: false, remove() { n.isConnected = false; } }; return n; };
+  const box = { appendChild(n) { n.isConnected = true; this.last = n; } };
+  const ivs = []; const env = { $: () => box, document: { createElement: mk }, setInterval: f => { ivs.push(f); return ivs.length; }, clearInterval: () => { } };
+  const run = new Function(...Object.keys(env), src + '; return {AGP,agPend,agPendOff,agPendTick};')(...Object.values(env));
+  run.agPend(); const el = box.last; const t0 = run.AGP.t0;
+  const s0 = el.textContent; run.agPendTick(t0 + 1000); const s1 = el.textContent; run.agPendTick(t0 + 7400); const s7 = el.textContent;
+  run.agPendTick(t0 + 300001); const gone = !run.AGP.el && !el.isConnected;
+  run.agPend(); const el2 = box.last; run.agPendOff(); const off = !run.AGP.el && !el2.isConnected;
+  run.agPend(); box.last.isConnected = false; run.agPendTick(run.AGP.t0 + 2000); const cleared = !run.AGP.el;
+  chk('④ 칩 동작: 처음 보내는 중 → 1.5초 안 그대로 → 7초 VM 대기 → 300초 넘으면 지움 → 끄기, 로그 지우기 정리', src && s0 === '보내는 중' && s1 === '보내는 중' && s7 === '보내는 중 · VM 대기 7초' && gone && off && cleared && el.className === 'vmpend', JSON.stringify([s0, s1, s7, gone, off, cleared])); }
+// ⑤ 2026-12-16 R576: VMO Agent 추천 글이 보낸 글(AH.list 끝 5개)과 같거나 비슷하면 보이지 않음. 기본 추천이면 SG.rec 는 둬서 AI 지시문(sugg:rec)을 받음
+chk('⑤ sgEvt = 보낸 글과 비슷하면 빈 추천, 기본 추천은 SG.rec 유지, sugg:ask 그대로', o.includes("r=sgPick(L), dup=sgSent(r.text); sgSet(dup?'':r.text,r.tag,r.rec); if(dup&&r.rec) SG.rec=true;") && o.includes("if(live&&r.rec) vscode.postMessage({type:'sugg:ask'"));
+{ const a = o.indexOf('function sgNorm('), b = o.indexOf('function sgTake(', a); const src = a >= 0 && b > a ? o.slice(a, b) : '';
+  const AH = { list: ['앞 글 1', 'SCP0009 조회 속도 다시 재 주세요', '남은 항목 진행해 주세요. 1) SSP0046 화면 점검 2) 문서 갱신'] };
+  const np = require(path.join(dir, 'next-prompt')); const run = src ? new Function('AH', src + '; return {sgSim,sgSent};')(AH) : null;
+  const same = run && run.sgSent('남은 항목 진행해 주세요. 1) SSP0046 화면 점검 2) 문서 갱신');
+  const near = run && run.sgSent('남은 항목 진행해 주세요 1) SSP0046 화면 점검, 2) 문서 갱신.');
+  const other = run && run.sgSent('이번 변경 결과를 다시 점검하고 남은 문제가 있으면 이어서 고쳐 주세요');
+  const old = run && (AH.list.unshift('이번 변경 결과를 다시 점검하고 남은 문제가 있으면 이어서 고쳐 주세요'), AH.list.push('a', 'b', 'c'), run.sgSent('이번 변경 결과를 다시 점검하고 남은 문제가 있으면 이어서 고쳐 주세요'));
+  const pairs = [['SCP0009 조회 속도 다시 재 주세요', 'SCP0009 조회 속도 재 주세요'], ['남은 항목 진행해 주세요', '점검 결과 회신합니다.'], ['abc', 'abd']];
+  const sameAsNp = !!run && np.ECHO_MIN === 0.6 && pairs.every(([x, y]) => run.sgSim(x, y) === np.similar(x, y));
+  chk('⑤ 같은 글, 기호만 다른 글 = 숨김 · 다른 글, 끝 5개 밖 글 = 보임', src && same === true && near === true && other === false && old === false, JSON.stringify([same, near, other, old]));
+  chk('⑤ 비교 값 = next-prompt.js similar, 기준 0.6 과 같음', sameAsNp, JSON.stringify(pairs.map(([x, y]) => run && run.sgSim(x, y)))); }
 fs.rmSync(root, { recursive: true, force: true });
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

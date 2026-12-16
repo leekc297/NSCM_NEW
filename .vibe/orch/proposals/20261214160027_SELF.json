@@ -3,7 +3,7 @@
   "at": "2026-12-14T16:00:27+09:00",
   "ms": 1797231627417,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pack_tokens 에 없는 팩 n개 reactn vite tailwind express mssql powerbuilder sp first 상속 미리보기 오류",
   "title": "PACK_TOKENS 에 없는 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 상속 미리보기 오류",
   "evidence": "inheritPreview(['react19-vite-tailwind','express-mssql','powerbuilder','sp-first'],'conversion') 가 ok false, '팩 낱말 대응 없음' 4건(2026-12-14 15:57:01). 팩 폴더 4개는 tools/packs 아래에 있음",
@@ -19,13 +19,194 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-16T08:59:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T08:59:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:56:19), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0859"
+    },
+    {
+      "at": "2026-12-16T09:00:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16 09:02:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-16T09:02:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 3개 파일 통과, 시험 1개 통과(0.7초), 문장 규칙 위반 0 · 0.9초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-model.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-16 09:02:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261216090231_SELF"
+    },
+    {
+      "at": "2026-12-16T09:02:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. v1 반영 전 4 → 반영 뒤 0. node --check 대상 2개 SYNTAX_OK. node tools/VibeManager/test/t_wizard_model.js tools/VibeManager 종료 0, 'ALL PASS', 새 시험 'PASS 팩 4개(...) 오류 0 []', 'PASS 팩 폴더 중 PACK_TOKENS 대응 없음 0 []'. 2026-12-16 09:01:43. run_all.js 는 지시대로 미실행(VMO 게이트가 실행) · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p11/flow_test.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/vm-wizard-model.js",
+      "log": ".vibe\\logs\\2026-12-16T09-00-20_20261214160027SELF_claude_orch.log",
+      "sec": 117,
+      "costUsd": 0.8891472,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p9/rehearsal_env.md",
+        "Doc/vm_multi_project/p9/tools/p9_gates.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:08:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.3s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.2초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 6건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:13:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:14:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 336/336개 파일 통과(PASS 9823, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261216_self0914"
+    },
+    {
+      "at": "2026-12-16T09:14:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:16:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(3.6초) · 14.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:16:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 09:15:23. node --check vm-wizard-model.js, t_wizard_model.js 통과(SYNTAX_OK). v1 출력 0(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/t_wizard_model.js: PASS 142줄, FAIL 0줄, 새 줄 'PASS 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 오류 0 []'. run_all.js 는 지시대로 미실행(VMO 게이트가 실행 · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-16T09-14-48_20261214160027SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5696764000000001,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-16T09:28:03+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 보관(다시 반영 때 대상 파일 2개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)"
+    },
+    {
+      "at": "2026-12-16T09:28:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 31 · FAIL 2 · FAIL R1 팩 csharp-winforms(asisLang, NSCM) selftest 종료 코드 1 21.2s 오류 selftest 종료 코드 1 · FAIL T2 members, rules = pack_members.csv · 5/6 PASS · 21.1초 / FAIL R1 팩 15/16(NSCM 7, 새 팩 9) · 기대 NSCM 7팩 · 종료 코드 1(기대 0) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 13건 이하 묶음으로 다시(실패로 세지 않음) · 관련 안만 고르지 않음: t_packs.js 관련 안을 찾지 못함"
+    },
+    {
+      "at": "2026-12-16T09:44:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-16T09:46:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트:구문 검사 114개 파일 통과, 시험 335/336개 파일 통과(PASS 9828, FAIL 2)(반영 전 시험 결과 재사용, 잰 시각 09:41:01), 정의 정합 통과, 문장 규칙 위반 2 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261216_self0946"
+    },
+    {
+      "at": "2026-12-16T09:46:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-16T09:46:30+09:00",
+      "by": "VMO",
+      "what": "AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(2026-12-16T00:28:03.322Z)이 안 자체 실패 없이 되돌려졌고 대상 파일 2개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎"
+    },
+    {
+      "at": "2026-12-16T09:47:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.1초) · 38.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-16T09:47:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-16 09:15:23. node --check vm-wizard-model.js, t_wizard_model.js 통과(SYNTAX_OK). v1 출력 0(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/t_wizard_model.js: PASS 142줄, FAIL 0줄, 새 줄 'PASS 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 오류 0 []'. run_all.js 는 지시대로 미실행(VMO 게이트가 실행 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-16T09-14-48_20261214160027SELF_claude_orch.log",
+      "sec": 0,
+      "files": [
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261204202937_SELF",
   "kind": "fix",
   "changeKind": "defect",
-  "autoWaitMs": 1797232834274,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1797381887784,
+  "autoFp": "b843a94a7f",
+  "applyStartMs": 1797381990270,
+  "aiEndMs": 1797381990432,
+  "verifyJudge": {
+    "at": "2026-12-16T09:47:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(6.1초) · 38.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261216_self0946",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e inheritPreview(['react19-vite-tailwind','express-mssql','powerbuilder','sp-first'],'conversion').errors.length 출력 0(반영 전 0 → 반영 뒤 0). 개선안에 적힌 '지금 4'는 PACK_TOKENS 4줄이 앞서 들어가 있어 이번 반영 전 측정에서 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_wizard_model.js"
+    ],
+    "verify_result": "2026-12-16 09:15:23. node --check vm-wizard-model.js, t_wizard_model.js 통과(SYNTAX_OK). v1 출력 0(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/t_wizard_model.js: PASS 142줄, FAIL 0줄, 새 줄 'PASS 팩 4개(react19-vite-tailwind, express-mssql, powerbuilder, sp-first) 오류 0 []'. run_all.js 는 지시대로 미실행(VMO 게이트가 실행)",
+    "obsolete": null,
+    "note": "PACK_TOKENS 4줄은 이미 vm-wizard-model.js:214-219 에 들어가 있어 고치지 않음. targets 중 시험 파일에 팩 4개 사례가 없어 inheritPreview 오류 0 시험 1건만 추가함"
+  },
+  "snap": "prop_20261214160027_SELF",
+  "earlyClosed": "2026-12-16T09:47:50+09:00",
+  "waveMax": 13,
+  "appliedMs": 1797382070248
 }

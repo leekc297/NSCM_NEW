@@ -1,3 +1,6 @@
 ﻿"page_key","menu_id","file","line","in_function","component","props"
-"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","52","SampleStatusTree","Switch","type=contained-label"
-"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","63","SampleStatusTree","Tree","variant=triangle"
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","33","renderProjectLabel","Tag",""
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","161","SampleStatusTree","ControlAddIcon",""
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","164","SampleStatusTree","ControlSubstractIcon",""
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","168","SampleStatusTree","Switch","type=contained-label"
+"spms-demand/components/sample-status-tree","","features/spms-demand/src/components/sample-status-tree/SampleStatusTree.tsx","180","SampleStatusTree","Tree","variant=triangle"

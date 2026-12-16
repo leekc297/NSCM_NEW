@@ -1,0 +1,128 @@
+﻿screen_id,asis_name,asis_folder,type,parent,popups,asis_pack,tobe_pack,tobe_menu,tobe_group,tobe_desc,route,use_yn,asis_sp,tobe_sp,asis_entries,tobe_calls
+SCM0014,ValidationShipmentResult,,Main,,SCM0002 SCM0002,N,Y,SCM0014,Validation,Intransit Inventory,supply/validation-shipment-result,Y,5,2,0,8
+SCP0001,PlantSite,Master,Main,,SCM0002 SCM0002,Y,Y,SCP0001,Supply Master,Plant Site,supply/plant-site,Y,8,12,7,22
+SCP0002,LineMaster,Master,Main,,SCM0002,Y,Y,SCP0002,Supply Master,Line Master,supply/line-master,Y,5,3,7,7
+SCP0003,ProductionCapacity,Master,Main,,SCM0002 SCM0003,Y,N,,(TO-BE 메뉴 없음),,,,4,0,10,0
+SCP0004,SetupMatrix,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,1,0,5,0
+SCP0005,DistributionRoute,Master,Main,,,Y,Y,SCP0005,Shipping Master,Distribution Route,shipping/shipping-master/distribution-route,Y,4,6,3,8
+SCP0006,ProjectRoute,Master,Main,,SCM0002 SCM0002 SCM0002 SCP0049,Y,Y,SCP0006,Supply Master,Project Route,supply/supply-master/project-route,Y,14,4,6,11
+SCP0007,BOD,Master,Main,,SCP0007,Y,Y,SCP0007,Supply Master,BOD,supply/bod,Y,4,6,3,11
+SCP0008,ItemMaster,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,1,0,1,0
+SCP0009,Shipment_Plan_FG,Analysis,Main,,SCM0002 SCM0002 SCM0002 SCM0002 SCM0002 SCM0002,Y,Y,SCP0009,Supply Plan,Shipment Plan FG,supply/shipment-plan-fg,Y,15,10,16,16
+SCP0010,Shipment_Plan_SEMI,Analysis,Main,,SCM0002 SCM0002 SCM0002 SCM0002 SCM0002,Y,Y,SCP0010,Supply Plan,Shipment Plan SEMI,supply/shipment-plan-semi,Y,14,9,13,16
+SCP0011,ProductionPlan,Analysis,Main,,SCM0002 SCM0002,Y,Y,SCP0011,Supply Plan,Production Plan,supply/production-plan,Y,11,8,6,10
+SCP0012,PSI,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,9,0,2,0
+SCP0013,ProductionPlanLine,Analysis,Main,,SCM0002 SCM0002 SCM0002 SCM0002 SCP0013,Y,Y,SCP0013,Supply Plan,Production Plan Line,supply/supply-master/production-plan-line,Y,16,12,18,19
+SCP0014,Problem_Report,Analysis,Main,,SCM0002 SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,9,0,3,0
+SCP0015,PlanManagement,Analysis,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,7,0,5,0
+SCP0016,WaterfallShipmentPlanFG,Analysis,Main,,SCM0002 SCM0002 SCM0002,Y,Y,SCP0016,Waterfall,Shipment Plan FG Waterfall,supply/waterfall-shipment-plan-fg,Y,7,5,6,8
+SCP0017,WaterfallProductionPlan,Analysis,Main,,SCM0002 SCM0002,Y,Y,SCP0017,Waterfall,Production Plan Waterfall,supply/production-plan-waterfall,Y,6,4,8,7
+SCP0018,WaterfallShipmentPlanSemi,Analysis,Main,,SCM0002 SCM0002,Y,Y,SCP0018,Waterfall,Shipment Plan Semi Waterfall,supply/waterfall-shipment-plan-semi,Y,6,3,4,8
+SCP0019,WorkingTime,Master,Main,,,Y,Y,SCP0019,Supply Master,Work Calendar(OSP),supply/supply-master/working-time,Y,5,3,3,7
+SCP0020,TactTime,Master,Main,,SCM0002,Y,Y,SCP0020,Supply Master,Tact Time(OSP),supply/supply-master/tact-time,Y,11,7,4,10
+SCP0021,LossTime,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,5,0,10,0
+SCP0022,Formation,Master,Main,,SCM0002,Y,Y,SCP0022,Supply Master,Formation,supply/supply-master/formation,Y,8,6,2,9
+SCP0023,OutsourcingCapacity,Master,Main,,SCM0002,Y,Y,SCP0023,Supply Master,Outsourcing Capacity,supply/supply-master/outsourcing-capacity,Y,5,3,4,5
+SCP0024,ProductionPlanFix,Analysis,Main,,SCM0002,Y,Y,SCP0024,Supply Plan,Production Plan Fix,supply/production-plan-fix,Y,10,2,7,8
+SCP0025,ShipmentPlanFix,Analysis,Main,,SCM0002,Y,Y,SCP0025,Supply Plan,Shipment Plan Fix,supply/supply-plan/shipment-plan-fix,Y,10,3,7,8
+SCP0026,DemandGrouping,Master,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,5,0,3,0
+SCP0027,ProjectRoute_Electrode,Master,Main,,SCM0002 SCM0002,Y,Y,SCP0027,Supply Master,ProjectRoute(Electrode),supply/project-route-electrode,Y,6,2,3,12
+SCP0028,Shipment_Lot_Size,Master,Main,,SCM0002 SCM0002,Y,Y,SCP0028,Shipping Master,Shipment Lot Size,shipping/shipping-master/shipment-lot-size,Y,6,4,6,8
+SCP0029,ProductionPlanLine_SMALL,Analysis,Main,,SCM0002 SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,12,0,12,0
+SCP0030,BOD_ITEM,Master,Main,,SCM0002 SCM0002 SCM0002,Y,Y,SCP0030,Supply Master,BOD ITEM,supply/supply-master/bod-item,Y,8,6,2,8
+SCP0031,GlobalPSI,Analysis,Main,,SCM0002 SCM0002,Y,Y,SCP0031,Supply Plan,Global PSI,supply/global-psi,Y,5,2,6,9
+SCP0032,,,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,0,0,0,0
+SCP0033,Shipment_semi_dept_day,Master,Main,,SCM0002,Y,Y,SCP0033,Shipping Master,Shipment Semi Dept Day,shipping/shipment-semi-dept-day,Y,5,3,2,5
+SCP0034,PSI_Electrode,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,5,0,2,0
+SCP0035,JigMaster,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,2,0,3,0
+SCP0036,JigItem,Master,Main,,SCM0002 SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,5,0,3,0
+SCP0037,OperationLT,Master,Main,,SCM0002 SCM0002,Y,Y,SCP0037,Supply Master,Operation LT,supply/operation-lt,Y,4,2,3,7
+SCP0038,GlobalPSI_small,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,6,0,3,0
+SCP0039,ValidationMaster,Master,Main,,,Y,Y,SCP0039,Validation,Master Validation,supply/master-validation,Y,3,16,3,6
+SCP0040,CharacteristicCapacity,Master,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,4,0,2,0
+SCP0041,StockOSP,Master,Main,,SCM0002,Y,Y,SCP0041,Supply Master,Stock OSP,supply/supply-master/stock-osp,Y,8,4,4,9
+SCP0042,TactTime_Test,Master,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,7,0,7,0
+SCP0043,WOCreate,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,11,0
+SCP0044,GlobalPSI_ESS,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,5,0,3,0
+SCP0045,ShipmentRequest,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,9,0,5,0
+SCP0046,ModelAllocation,Master,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,9,0,5,0
+SCP0047,KPI_Target,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,3,0
+SCP0048,ProjectRoute_Warranty,Master,Main,,SCM0002 SCM0002,Y,Y,SCP0048,Supply Master,ProjectRoute(Warranty),supply/project-route-warranty,Y,10,2,7,10
+SCP0049,CAPA.UIL,CAPA,Main,,FPC0095 SCM0002 SCP0049 SCP0049 SCP0049 SCP0049,Y,Y,SCP0049,Supply Master,CAPA,supply/supply-master/capa,Y,16,14,24,17
+SCP0050,CAPA_PIC.UIL,CAPA,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,4,0,11,0
+SCP0051,ProductionPlanTarget,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,7,0,5,0
+SCP0052,CAPA_Report.UIL,CAPA,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,7,0,12,0
+SCP0053,SCPBOM,Master,Main,,,Y,Y,SCP0053,Supply Master,SCP BOM (Cell~Pack),supply/supply-master/scp-bom,Y,2,2,2,5
+SCP0054,CAPA_Simulation.UIL,CAPA,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,7,0
+SCP0055,Shipment_Allo_Report,Analysis,Main,,SCM0002,Y,Y,SCP0055,SCM Supply,Shipment(Allo) Report,supply/shipment-allo-report,Y,8,3,3,7
+SCP0056,MPP_Result_Mgmt,Analysis,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,8,0
+SCP0057,ProductionPlanLine_JV,Analysis,Main,,SCM0002 SCM0002 SCM0002 SCM0002 SCP0013,Y,N,,(TO-BE 메뉴 없음),,,,14,0,17,0
+SCP0058,Shipment_Plan_FG_JV,Analysis,Main,,SCM0002 SCM0002 SCM0002 SCM0002 SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,14,0,18,0
+SCP0059,Shipment_Plan_SEMI_JV,Analysis,Main,,SCM0002 SCM0002 SCM0002 SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,12,0,13,0
+SCP0060,ProductionPlan_JV,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,13,0,10,0
+SCP0061,ProductionPlanFix_JV,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,11,0,8,0
+SCP0062,ShipmentPlanFix_JV,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,10,0,7,0
+SCP0063,PSI_JV,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,11,0,6,0
+SCP0064,GlobalPSI_JV,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,7,0,8,0
+SCP0065,ProductionPlanTarget_JV,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,8,0,5,0
+SCP0067,GlobalPSI,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,7,0,4,0
+SCP0069,GlobalPSI_EE,Analysis,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,7,0,5,0
+SCP0070,DemandRTF_Balance,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,7,0,5,0
+SCP0071,CAPA_Balance_Small,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,5,0,5,0
+SCP0072,CAPA_Balance,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,5,0,5,0
+SCP0073,CAPA_Balance_Electrode,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,5,0,6,0
+SCP0074,PSI_RTF_Balance,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,7,0,5,0
+SCP0075,Allo_Target,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,6,0,3,0
+SCP0076,Production_Result_Check,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,8,0
+SCP0077,Shipping_Result_Check,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,5,0,6,0
+SCP0078,GSCM_VOC,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,9,0,8,0
+SCP0079,RTF_Analysis_Report,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,4,0,6,0
+SCP0080,GroupCodeManagement,Master,Main,,,Y,Y,SCP0080,Supply Master,Model Code Master,supply/supply-master/group-code-management,Y,3,3,6,9
+SCP0081,ProductionPlanReport,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,4,0
+SCP0083,DIOReport,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,12,0,7,0
+SCP0084,LongTermStock,Report,Main,,,Y,Y,SCP0084,SCM Supply,Long-term stock,supply/long-term-stock,Y,4,4,4,5
+SCP0085,EndingInventory,Report,Main,,,Y,Y,SCP0085,SCM Supply,Ending Inventory,supply/ending-inventory,Y,3,4,6,7
+SCP0087,MDMClassMaster,Master,Main,,,Y,Y,SCP0087,Supply Master,MDM Class Master,supply/supply-master/mdm-class-master,Y,3,3,3,5
+SCP0090,Allo_Target_Request,Analysis,Main,,SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,9,0,8,0
+SCP0091,INTRANSIT,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,4,0,4,0
+SCP0092,RTF_ArcheivementRate,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,15,0,10,0
+SCP0093,DIO_Trend_Report,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,9,0,10,0
+SCP0094,GlobalPSI_Auto,Analysis,Main,,SCM0002 SCM0002,Y,N,,(TO-BE 메뉴 없음),,,,6,0,8,0
+SCP0095,GlobalPSI_Elec,Analysis,Main,,SCM0002,Y,Y,SCP0095,Supply Plan,Global PSI Elec,supply/global-psi-elec,Y,4,2,4,8
+SCP0096,Shipment_Working_Day_OSP,Master,Main,,,Y,Y,SCP0096,Supply Master,Shipment Working Day(OSP),supply/supply-master/shipment-working-day-osp,Y,4,4,3,9
+SCP0097,SCP_BOM_Elec,Master,Main,,,Y,Y,SCP0097,Supply Master,SCP BOM(Elec),supply/scp-bom-elec,Y,2,2,2,5
+SCP0098,CAPAReprotSmall,Master,Main,,,Y,Y,SCP0098,Supply Master,CAPA (Mobility IT),supply/capa-mobility-it,Y,10,8,7,11
+SCP0099,Business_Plan_LongTerm,Analysis,Main,,SCP0099 SCP0099 SCP0099 SCP0099,Y,N,,(TO-BE 메뉴 없음),,,,14,0,12,0
+SCP0100,Global_PSI_Report,Report,Main,,,Y,Y,SCP0100,Supply Plan,Global PSI New,supply/global-psi-report,Y,4,4,10,13
+SCP0101,InventoryTrend,Report,Main,,,Y,Y,SCP0101,SCM Supply,Inventory Trend,supply/inventory-trend,Y,3,2,3,4
+SCP0102,BOD_Validation_Report,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,4,0,7,0
+SCP0103,MaterialVisibility,Analysis,Main,,SCM0002 SCP0103,Y,N,,(TO-BE 메뉴 없음),,,,4,0,7,0
+SCP0104,CAPA_Line_Assign,Master,Main,,,Y,Y,SCP0104,Capa Plan,Line Assign,supply/capa-line-assign,Y,10,14,12,21
+SCP0105,CAPA_Speed_Plan,Master,Main,,,Y,Y,SCP0105,Capa Plan,Speed Plan,supply/capa-speed-plan,Y,3,3,9,8
+SCP0106,CAPA_Loss_Plan,Master,Main,,,Y,Y,SCP0106,Capa Plan,Loss Plan,supply/capa-loss-plan,Y,4,4,14,7
+SCP0107,CAPA_TEEP_Report,Report,Main,,,Y,Y,SCP0107,Capa Plan,TEEP Report,supply/capa-teep-report,Y,4,4,8,7
+SCP0108,CAPA_LOB_Report,Report,Main,,,Y,Y,SCP0108,Capa Plan,LOB Report,supply/capa-lob-report,Y,3,7,7,6
+SCP0109,CAPA_Version,Master,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,1,0,2,0
+SCP0110,GroupModelMapping,Master,Main,,,Y,Y,SCP0110,Supply Master,Demand Group Master,supply/supply-master/demand-group-master,Y,4,4,4,9
+SCP0111,IntegrationPSI,Analysis,Main,,SCM0002,Y,Y,SCP0111,Supply Plan,Integration PSI,supply/integration-psi,Y,8,4,8,12
+SCP0112,CellTraySimulation,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,3,0,3,0
+SCP0113,LongTermStockMgmt,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,19,0,14,0
+SCP0114,CAPA_LineMaster,Master,Main,,,Y,Y,SCP0114,Capa Plan,CAPA LineMaster,supply/capa-line-master,Y,4,2,8,9
+SCP0115,PolicyInvManagement,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,4,0,4,0
+SCP0116,Global_PSI_Report_New_ESS,Report,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,4,0,10,0
+SCP0120,ConstraintMgmt,Master,Main,,,Y,Y,SCP0120,OPT Plan,Constraint Mgmt,supply/constraint-mgmt,Y,7,4,4,9
+SCP0121,PlanGroupMaster,Master,Main,,,Y,Y,SCP0121,OPT Plan,Plan Group Master,supply/plan-group-master,Y,7,8,5,12
+SCP0122,PlanActivityMgmt,Master,Main,,,Y,Y,SCP0122,OPT Plan,Plan Activity Mgmt,supply/plan-activity-mgmt,Y,3,3,2,6
+SCP0123,PlanControl,Master,Popup,,,Y,Y,SCP0123_PLAN_ID,SupplyPopup,Plan ID Create Popup (SCP0123),-/-/-,Y,7,8,7,16
+SCP0124,PlanGroupDashboard,Master,Main,,,Y,Y,SCP0124,OPT Plan,Plan Group Dashboard,supply/plan-group-dashboard,Y,2,3,2,5
+SCP0125,Workbench,Master,Main,,,Y,Y,SCP0125,OPT Plan,Workbench,supply/opt-plan/workbench,Y,12,12,2,11
+SCP0126,CAPA,Master,Main,,,Y,Y,SCP0126,OPT Plan,OPT CAPA,supply/opt-capa,Y,22,21,5,12
+SCP0127,PrecedeSafetyStockDay,Master,Main,,,Y,Y,SCP0127,OPT Plan,Precede/Safety Stock Day,supply/precede-safety-stock-day,Y,3,5,3,9
+SCP0128,SafetyStock,Master,Main,,,Y,Y,SCP0128,OPT Plan,Precede/Safety Stock Qty,supply/safety-stock,Y,3,3,3,9
+SCP0129,DemandException,Master,Main,,,Y,Y,SCP0129,OPT Plan,Demand Exception,supply/demand-exception,Y,3,3,3,9
+SCP0130,ScheduledRecieptInformation,Master,Main,,,Y,Y,SCP0130,OPT Plan,Scheduled Receipt Information,supply/scheduled-receipt-information,Y,5,7,4,12
+SCP0131,SalesSitePriority,Master,Main,,,Y,Y,SCP0131,OPT Plan,Sales Site Priority,supply/sales-site-priority,Y,3,2,3,7
+SCP0132,ConstraintOfShipmentQty,Master,Main,,,Y,Y,SCP0132,OPT Plan,Constraint Of Shipment Qty,supply/constraint-of-shipment-qty,Y,3,5,3,6
+SCP0133,WarehouseCapacity,Master,Main,,,Y,Y,SCP0133,OPT Plan,Warehouse Capacity,supply/warehouse-capacity,Y,5,9,4,12
+SCP0134,,,Main,,,N,Y,SCP0134,Supply Plan,Plan Management,supply/plan-management,Y,0,3,0,6
+SCP0201,CAPA.UIL,CAPA,Main,,,Y,N,,(TO-BE 메뉴 없음),,,,7,0,15,0

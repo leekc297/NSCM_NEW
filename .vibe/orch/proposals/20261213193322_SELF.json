@@ -127,6 +127,11 @@
         "tools/VibeManager/test/t_improve_link.js",
         "tools/VibeManager/test/t_orch_improve_prior.js"
       ]
+    },
+    {
+      "at": "2026-12-15T23:00:14+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-15T06:25:59+09:00"
     }
   ],
   "plain": {
@@ -228,9 +233,7 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1797221025827,
-  "batchWait": "B20261212_102540",
-  "waitNote": "BATCH JOB B20261212_102540 마무리 뒤 일괄 진행",
+  "waitNote": "",
   "autoTried": true,
   "auto": true,
   "gated": true,
@@ -289,5 +292,7 @@
     "note": "before_after (1), (2) 의 자르지 않는 목록 판정은 이미 코드에 있어(주석 기준 20261209194954_SELF) 남은 (3) priorLines 만 고침. laterOnSame 의 max 인자는 쓰는 곳이 없어 넣지 않음. (4) t_improve_link.js 11번 정규식은 지금 코드와 맞아 바꾸지 않음. 선행 안 20261212144520_INC 는 pending 상태임",
     "followups": []
   },
-  "snap": "prop_20261213193322_SELF"
+  "snap": "prop_20261213193322_SELF",
+  "effectiveMs": 1797283559218,
+  "effectiveAt": "2026-12-15T06:25:59+09:00"
 }

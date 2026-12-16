@@ -102,8 +102,10 @@ chk('⑩ 검색 중 대분류는 눌러야 범위 바꿈, 결과 누름 = 입력
 { const rw = tp.routine();
   const sub = rw[0] && rw[0].subs[0]; const labels = sub ? sub.items.map(x => x.label) : [];
   // 2026-12-08 사용자 지시로 문서 > 사용설명서 3개 등록(routine_work.json, VMA 에만 보임). 시험 기준 = routine_work.json
-  const doc = rw[1] && rw[1].subs[0];
-  chk('⑪ routine_work.json 문서 > 사용설명서 > UI 사용설명서(AS-ISvsTO-BE), 사용자 매뉴얼, 운영자 매뉴얼(VMA 에만)', rw[1] && rw[1].cat1 === '문서' && rw[1].n === 3 && doc.cat2 === '사용설명서' && doc.items.map(x => x.label).join() === 'UI 사용설명서(AS-ISvsTO-BE),사용자 매뉴얼,운영자 매뉴얼' && doc.items.every(x => x.ui === false), JSON.stringify(rw.map(c => c.cat1 + ':' + c.n)));
+  // 2026-12-16 R555 로 VMW 문서 업무 📝 문서 생성, 📐 UI 설계서도 문서 > 화면 문서 아래 등록(VMA 에만)
+  const doc = rw[1] && rw[1].subs[0]; const scr = rw[1] && rw[1].subs[1];
+  chk('⑪ routine_work.json 문서 > 사용설명서 > UI 사용설명서(AS-ISvsTO-BE), 사용자 매뉴얼, 운영자 매뉴얼(VMA 에만)', rw[1] && rw[1].cat1 === '문서' && rw[1].n === 5 && doc.cat2 === '사용설명서' && doc.items.map(x => x.label).join() === 'UI 사용설명서(AS-ISvsTO-BE),사용자 매뉴얼,운영자 매뉴얼' && doc.items.every(x => x.ui === false), JSON.stringify(rw.map(c => c.cat1 + ':' + c.n)));
+  chk('⑪ routine_work.json 문서 > 화면 문서 > 문서 생성, UI 설계서(VMA 에만, 화면 ID·작성자·작성일 칸, UI 설계서는 캡처 칸)', scr && scr.cat2 === '화면 문서' && scr.items.map(x => x.label).join() === '문서 생성,UI 설계서' && scr.items.every(x => x.ui === false && x.fields && ['화면ID', '작성자', '작성일'].every(k => x.fields.some(f => f.key === k))) && scr.items[1].fields.some(f => f.key === '캡처') && scr.items[0].text.includes("'📝 문서 생성'(체인 docs)") && scr.items[1].text.includes("'📐 UI 설계서'(체인 uidesign)"), JSON.stringify(scr && scr.items.map(x => x.label)));
   chk('⑪ routine_work.json = DB > 속도개선 > BATCH JOB 속도개선(VMA), UI 속도개선(VMA, VMU · 화면 ID 자리)', rw.length === 2 && rw[0].cat1 === 'DB' && rw[0].n === 2 && sub.cat2 === '속도개선' && labels.join() === 'BATCH JOB 속도개선,UI 속도개선' && sub.items[0].ui === false && sub.items[1].ui === true && sub.items[1].text.startsWith('{화면ID} '), JSON.stringify(labels));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tpr-')); const f = path.join(tmp, 'r.json');
   fs.writeFileSync(f, '{깨짐'); const bad = tp.routine(f);

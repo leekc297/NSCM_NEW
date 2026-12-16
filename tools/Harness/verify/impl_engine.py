@@ -73,9 +73,10 @@ def main():
     fixl = rdcsv(os.path.join(od, 'fixlist.csv')); fix_by_row = {r['row_id']: r for r in fixl}
     # TO-BE 흔적(W4 구현 의심 판정) — 화면 FE 소스 · SHEET_COLUMNS · 문구로 환산한 TO-BE MSG ID
     page = os.path.join(ROOT, summ.get('fe_page') or '__none__'); fe_txt = ''
-    for dp, _, fs in os.walk(page) if os.path.isdir(page) else []:
+    for dp, dn, fs in os.walk(page) if os.path.isdir(page) else []:
+        dn[:] = [x for x in dn if x not in ('node_modules', '__tests__')]  # R561 시험 폴더 제외
         for f in fs:
-            if f.endswith(('.ts', '.tsx')):
+            if f.endswith(('.ts', '.tsx')) and not re.search(r'\.(test|spec|asis\.spec)\.', f):  # R561 시험 파일 제외(i18n_static.py:145 와 같음)
                 try: fe_txt += open(os.path.join(dp, f), encoding='utf-8').read() + '\n'
                 except Exception: pass
     meta_cols = {r['column_name'] for r in rdcsv(os.path.join(DOC, 'tobefacts', 'db', 'sheet_columns.csv')) if r.get('column_name')}
